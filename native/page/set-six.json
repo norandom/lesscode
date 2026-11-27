@@ -4421,7 +4421,7 @@
           "before": 20,
           "after": 23,
           "expected": null,
-          "result": null,
+          "result": "not judged",
           "evidence": "measured",
           "source": "lesscode-core step check"
         },

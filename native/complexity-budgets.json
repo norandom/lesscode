@@ -459,6 +459,20 @@
    "disposition": null
   },
   {
+   "path": "dashboard/set.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The report set, format version 1: its types, its constants and the writer that gives the same bytes for the same set (task 3.1; requirements 1.1 to 1.9, 3.7, 10.2, 11.3, 13.1)",
+   "disposition": null
+  },
+  {
+   "path": "dashboard/set_read.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The one reader of a report set, which names the part it refuses, and the checks of its steps and rows against the carried vocabulary; split from set.rs under the token ceiling (task 3.1; requirements 1.10, 3.7, 10.2, 13.1)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/text.rs",
    "max_logical_units": 300,
    "owner": "run-dashboard",
