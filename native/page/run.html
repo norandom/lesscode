@@ -215,7 +215,7 @@ const set = /*SET*/null;
   var QUIET = 15, STOPPED = 60;
 
   // What the page knows. Drawn from this and from nothing else.
-  var store = { snapshot: null, problem: null, linked: null, listeners: [], shown: null, shownFrom: null, message: null };
+  var store = { snapshot: null, problem: null, linked: null, listeners: [], shown: null, shownFrom: null, message: null, loads: 0 };
   var seen = { reads: 0, misses: 0, different: 0, failures: 0, last: '' };
   function note() {
     var root = document.documentElement;
@@ -305,7 +305,7 @@ const set = /*SET*/null;
       try { value = JSON.parse(String(reader.result)); } catch (x) { refuse('It is not JSON'); return; }
       var why = checkSet(value);
       if (why) { refuse(why); return; }
-      store.shown = value; store.shownFrom = text(file.name, 'a file'); store.message = null; store.problem = null;
+      store.shown = value; store.shownFrom = text(file.name, 'a file'); store.message = null; store.problem = null; store.loads += 1;
       tell();
     };
     reader.readAsText(file);
@@ -1048,9 +1048,9 @@ const set = /*SET*/null;
       </tbody></table></div>`;
     var plural = width === 'projects' ? 's' : '';
     return html`<main class="body set" data-width=${width}>
-      <p class="kicker"><${T} id="refactoring" /> report, ${width === 'run' ? 'one ' + lower('run') : width === 'project' ? 'one ' + lower('project') : count(projects.length, lower('project'))}</p>
-      <h1>${title}</h1>
-      <dl class="meta head">
+      <p key="kicker" class="kicker"><${T} id="refactoring" /> report, ${width === 'run' ? 'one ' + lower('run') : width === 'project' ? 'one ' + lower('project') : count(projects.length, lower('project'))}</p>
+      <h1 key="title">${title}</h1>
+      <dl key="head" class="meta head">
         <dt><${T} id="project" />${plural}</dt><dd>${projects.map(named).join(', ')}</dd>
         ${one ? html`<dt><${T} id="repository" /></dt><dd><${Stated} of=${one.code.repository} code=${true} withheld=${one.code.withheld === true} /></dd>
           <dt><${T} id="branch" /></dt><dd><${Stated} of=${one.code.branch} withheld=${one.code.withheld === true} /></dd>
@@ -1061,37 +1061,36 @@ const set = /*SET*/null;
         <dt><${T} id="tool" /></dt><dd>${tools.length ? tools.join(', ') : writer}${tools.length && tools.indexOf(writer) < 0 ? html`<span class="q"> measured; the report was written by ${writer}</span>` : ''}</dd>
         <dt><${T} id="report-date" /></dt><dd>${when(shown.as_of)}<span class="q"> ${store.shownFrom ? 'report loaded from ' + store.shownFrom : 'report written into this page'}</span></dd>
       </dl>
-      <div class="setbar noprint">
+      <div key="bar" class="setbar noprint">
         <label class="pick">Load another set<input type="file" accept=".json,application/json" onChange=${function (e) { var f = e.target.files && e.target.files[0]; if (f) load(f); e.target.value = ''; }} /></label>
         <button type="button" onClick=${savePdf}>Save as PDF</button>
         <span>A set file can also be dropped on this page.</span>
       </div>
-      ${store.message ? html`<div class="notice bad noprint" role="alert">${store.message} What was shown before is still shown.</div>` : ''}
-      ${revisions}
-      <h2>Summary</h2>
-      ${kpis}
-      ${results}
-      <h2>How to read this report</h2>
-      <dl class="gloss">${read.concat(GROUPS).map(function (id) { var t = term(id); return t ? html`<dt><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; })}</dl>
-      <p class="q">Every term is defined in the glossary, appendix C.</p>
-      ${things(shown.notes).length ? html`<h2>Author's notes</h2><p class="q">Written by hand; lesscode did not check them.</p><${Notes} notes=${shown.notes} />` : ''}
-      ${steps.map(function (st) { return html`<${SetStep} step=${st} project=${project(st.project)} alone=${one !== null} />`; })}
-      <section class="appendix">
+      ${store.message ? html`<div key="notice" class="notice bad noprint" role="alert">${store.message} What was shown before is still shown.</div>` : ''}
+      <div key="code" class="part">${revisions}</div>
+      <section key="summary" class="part summary"><h2>Summary</h2>${kpis}</section>
+      <section key="results" class="part">${results}</section>
+      <section key="read" class="part"><h2>How to read this report</h2>
+        <dl class="gloss">${read.concat(GROUPS).map(function (id) { var t = term(id); return t ? html`<dt><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; })}</dl>
+        <p class="q">Every term is defined in the glossary, appendix C.</p></section>
+      <section key="notes" class="part">${things(shown.notes).length ? html`<h2>Author's notes</h2><p class="q">Written by hand; lesscode did not check them.</p><${Notes} notes=${shown.notes} />` : ''}</section>
+      <div key="steps" class="part">${steps.map(function (st) { return html`<${SetStep} key=${text(st.id)} step=${st} project=${project(st.project)} alone=${one !== null} />`; })}</div>
+      <section key="appendix-a" class="appendix">
         <h2>Appendix A: all metrics</h2>
-        ${steps.map(function (st) { var rows = metricsOf(st); return html`${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}
+        ${steps.map(function (st) { var rows = metricsOf(st); return html`<div key=${text(st.id)}>${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}
           <div class="wide"><table><thead><tr><th scope="col"><${T} id="dimension" /></th><th scope="col"><${T} id="metric" /></th><th scope="col">Before</th><th scope="col">After</th><th scope="col"><${T} id="expected-change" /></th><th scope="col"><${T} id="metric-result" /></th><th scope="col"><${T} id="evidence-source" /></th><th scope="col">Source</th></tr></thead><tbody>
             ${rows.map(function (r) { var none = r.result === 'not measured'; return html`<tr><td><${T} id=${r.dimension} /></td>${none ? html`<td class="none">none</td>` : html`<td>${typeof r.metric === 'string' ? html`<${T} id=${r.metric} />` : nameOf(r)}${customOf(r) ? html`<span class="q"> ${lower('custom-metric')}</span>` : ''}${typeof r.detail === 'string' && r.detail ? html`<span class="q"> ${r.detail}</span>` : ''}</td>`}<td class="num">${none ? '' : value(r.before)}</td><td class="num">${none ? '' : value(r.after)}</td><td>${typeof r.expected === 'string' && !none ? r.expected : ''}</td><td class="res"><${Mark} is=${r.result} of="metric-result" /></td><td>${none ? '' : text(r.evidence)}</td><td>${none || typeof r.source !== 'string' ? '' : r.evidence === 'measured' ? html`<code>${r.source}</code>` : r.source}</td></tr>`; })}
-          </tbody></table></div>`; })}
+          </tbody></table></div></div>`; })}
       </section>
-      ${steps.some(function (st) { return fnsOf(st).length; }) ? html`<section class="appendix">
+      ${steps.some(function (st) { return fnsOf(st).length; }) ? html`<section key="appendix-b" class="appendix">
         <h2>Appendix B: mutation results per function</h2>
-        ${steps.filter(function (st) { return fnsOf(st).length; }).map(function (st) { return html`${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}<${MutantRows} rows=${fnsOf(st)} />`; })}
+        ${steps.filter(function (st) { return fnsOf(st).length; }).map(function (st) { return html`<div key=${text(st.id)}>${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}<${MutantRows} rows=${fnsOf(st)} /></div>`; })}
       </section>` : ''}
-      <section class="appendix">
+      <section key="appendix-c" class="appendix">
         <h2>Appendix C: glossary</h2>
         <${Glossary} steps=${steps} />
       </section>
-      <section class="appendix">
+      <section key="appendix-d" class="appendix">
         <h2>Appendix D: provenance</h2>
         <dl class="facts">
           <dt>Report</dt><dd>${store.shownFrom ? 'loaded from ' + store.shownFrom : 'written into this page'}</dd>
@@ -1110,7 +1109,8 @@ const set = /*SET*/null;
   function App() {
     var tick = useState(0);
     useEffect(function () { var l = function () { tick[1](function (x) { return x + 1; }); }; store.listeners.push(l); return function () { store.listeners = store.listeners.filter(function (x) { return x !== l; }); }; }, []);
-    if (store.shown) return html`<${SetPage} shown=${store.shown} />`;
+    // Each set is drawn afresh, not changed into from the one before: the parts of two sets differ.
+    if (store.shown) return html`<${SetPage} key=${store.loads} shown=${store.shown} />`;
     var state = stateOf();
     if (state === 'cannot-read') return html`<${CannotRead} why=${store.problem} />`;
     if (state === 'waiting') return html`<${Waiting} />`;

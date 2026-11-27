@@ -179,7 +179,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     and the label check, and the existing checks of the run page and of the list pass unchanged.
   - _Requirements, amended: 3.6, 3.7, 4.2, 4.5, 4.6, 4.7, 4.8, 4.11 to 4.18, 8.3, 8.4, 10.1, 10.6, 11.1, 11.2, 11.4, 11.5, 12.2, 12.3, 12.4, 13.1 to 13.4_
   - _Depends: 2.0_
-- [ ] 2.2 Loading another set in the page
+- [x] 2.2 Loading another set in the page
   - One control picks a file, and a file can be dropped on the page. A set that passes the page's
     check replaces the set that is shown, and the page names the file it came from.
   - The page's check follows the reader's rules for the head: the kind, a format version the page

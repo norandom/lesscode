@@ -120,7 +120,7 @@ test('bars before and after: every value of a refactoring once in the body, no c
   // 4.17: two bars where both values are numbers; the summed bars name only terms.
   const numeric = set.steps.flatMap((s) => s.metrics.map((r, i) => [s.id + ':' + i, r])).filter(([, r]) => typeof r.before === 'number' && typeof r.after === 'number').map(([k]) => k);
   for (const k of numeric) await expect(page.locator(`.brow[data-row="${k}"] .bl`)).toHaveCount(2);
-  const summed = page.locator('main.set > figure.bars .brow');
+  const summed = page.locator('.summary figure.bars .brow');
   expect(await summed.count()).toBeGreaterThan(0);
   const named = await summed.locator('.bname [data-term]').evaluateAll((all) => all.map((e) => e.dataset.term));
   expect(named.length).toBe(await summed.count());
@@ -143,7 +143,7 @@ test('one report at three widths: across projects, one project, one refactoring'
   await expect(page.locator('main.set')).toHaveAttribute('data-width', 'run');
   await expect(page.locator('table.results')).toHaveCount(0);
   await expect(page.locator('table.revs')).toHaveCount(0);
-  await expect(page.locator('main.set > figure.bars')).toHaveCount(0);
+  await expect(page.locator('.summary figure.bars')).toHaveCount(0);
   const head = await page.locator('dl.meta.head dt').allInnerTexts();
   expect(head).toEqual(['Project', 'Repository', 'Branch', 'Commit before', 'Commit after', 'Uncommitted changes', 'Author', 'Tool', 'Date']);
   await expect(page.locator('dl.meta.head dd').nth(4)).toHaveText(one.steps[0].code.after);
@@ -167,6 +167,54 @@ test('work in which a model took part: the endpoint check beside the verdict, re
   await expect(kpi(page, 'Accepted by lesscode')).toHaveText(/ of 2$/);
   await expect(page.locator('main.set h1')).toContainText('1 not valid');
   await expect(page.locator('table.results tbody tr[data-valid="false"]')).toHaveCount(1);
+  clean(seen);
+});
+
+// Task 2.2: a set picked or dropped replaces the one shown; a file that is not one leaves it in place.
+test('a set handed to the page replaces the first; what is not a set leaves it and names the part', async ({ page }, testInfo) => {
+  const out = testInfo.config.metadata.out, files = join(out, 'files');
+  mkdirSync(files, { recursive: true });
+  const six = fixed('set-six'), project = fixed('set-project');
+  const file = (name, text) => { const path = join(files, name); writeFileSync(path, text); return path; };
+  const picked = file('drift-rdp.json', JSON.stringify(project));
+  const wrong = {
+    'another-kind.json': [JSON.stringify({ ...project, kind: 'lesscode report' }), 'kind'],
+    'not-json.txt': ['steps: 6', 'not JSON'],
+    'newer.json': [JSON.stringify({ ...project, schema: 2 }), 'schema'],
+    'no-steps.json': [JSON.stringify({ ...project, steps: undefined }), 'steps'],
+    'no-vocabulary.json': [JSON.stringify({ ...project, vocabulary: undefined }), 'vocabulary'],
+  };
+  const seen = await open(page, testInfo, 'set-load', six);
+  const from = page.locator('dl.meta.head dd').last();
+  const pick = page.locator('.setbar input[type=file]');
+  await expect(from).toContainText('report written into this page');
+  await pick.setInputFiles(picked);
+  await expect(page.locator('main.set')).toHaveAttribute('data-width', 'project');
+  await expect(from).toContainText('report loaded from drift-rdp.json');
+  for (const [name, [text, part]] of Object.entries(wrong)) {
+    await pick.setInputFiles(file(name, text));
+    await expect(page.locator('.set .notice')).toContainText(name);
+    await expect(page.locator('.set .notice')).toContainText(part);
+    await expect(page.locator('main.set')).toHaveAttribute('data-width', 'project');
+    await expect(from).toContainText('report loaded from drift-rdp.json');
+  }
+  // Dropped on the page; a set with an anonymized project looks as it does when written in (5.5).
+  await page.evaluate((text) => {
+    const carried = new DataTransfer();
+    carried.items.add(new File([text], 'dropped.json', { type: 'application/json' }));
+    document.dispatchEvent(new DragEvent('drop', { dataTransfer: carried, bubbles: true, cancelable: true }));
+  }, JSON.stringify(six));
+  await expect(from).toContainText('report loaded from dropped.json');
+  await expect(page.locator('.set .notice')).toHaveCount(0);
+  const body = () => page.locator('main.set').evaluate((m) => [...m.children].filter((c) => !c.matches('dl.meta.head, .setbar, .appendix:last-child')).map((c) => c.innerText).join('\n'));
+  const loaded = await body();
+  // Nothing is kept between openings (5.6).
+  await page.reload();
+  await expect(from).toContainText('report written into this page');
+  const again = await body();
+  writeFileSync(join(out, 'loaded.txt'), loaded);
+  writeFileSync(join(out, 'written-in.txt'), again);
+  expect(again).toBe(loaded);
   clean(seen);
 });
 
