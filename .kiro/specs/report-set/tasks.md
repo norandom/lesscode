@@ -12,6 +12,18 @@ and must be read by it unchanged; the example of task 8.1 cannot hold the names 
 project, so its inputs for that project are committed with numbers already in place; whether
 `lib.rs` can take the one line of task 1.1 under its size ceiling is not known before that task.
 
+**Amended 2026-11-27, about 15:30, for the amended requirements (approved about 14:40) and the
+amended design (approved about 15:15, with D10 to D14); the amendment is not approved yet.** Group
+1 is done (R201) and unchanged. Added: task 2.0 (the vocabulary inside the binary, every definition
+checked) and task 6.4 (the three widths through the command). Amended: 2.1, 2.2, 2.3, 3.1, 3.2,
+4.1, 4.2, 4.3, 5.2, 8.1, 8.2 and 9. Each amended task keeps its approved text, and the replaced
+parts are marked. The fixed set of task 2.1 now comes from the prototype the owner accepted
+(`out-restructure`, R202), not from the gate's first set. Task-graph sanity review of the amendment:
+inline, verdict PASS, with two notes:
+- 2.0 comes before 2.1, because the fixed set carries the vocabulary's definitions and none may be
+  unchecked (10.8).
+- 6.4 needs 3.2, where narrowing is built, and 6.2.
+
 Rules for every task group (owner rules of 2026-11-07, 2026-11-10, 2026-11-17 and 2026-11-23):
 
 - Foreground execution; one commit per completed task on main; Rust tests with cargo-nextest; format
@@ -91,6 +103,33 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements: 8.4_
 
 - [ ] 2. The set page
+- [ ] 2.0 The vocabulary inside the binary, with every definition checked (added 2026-11-27; can fail)
+  - The five definitions marked "verify" in `.kiro/vocabulary.toml` are checked against the code
+    that computes each number, and corrected where they differ:
+    - state write sites;
+    - lock-guarded fields;
+    - branches per function;
+    - function length;
+    - mutants not judged.
+
+    Each check names the file and function it read. The marks are then removed. If a definition
+    cannot be stated from the code, the term stays marked, and that goes to the owner before the
+    group goes on.
+  - `dashboard::vocabulary` reads the file inside the binary with `toml_edit`. It is a direct
+    dependency at the version already in `Cargo.lock`, and the lock gains no crate (D11). The
+    reader applies the format's rules that lesscode relies on.
+  - Every Dagger function that mounts `native/` also mounts `.kiro/vocabulary.toml` at its place
+    relative to it (D10).
+  - Can fail: the Dagger mount is not shown yet, and nor is whether `toml_edit` builds as a normal
+    dependency with the features the lock has.
+  - Done when:
+    - tests show each refusal of the reader, and the bundled vocabulary is read;
+    - a test fails while a `# verify` line stands in the file;
+    - the suites pass on Windows and through Dagger on Linux;
+    - `cargo tree` shows no new crate;
+    - `kiro-cli vocab validate` reports no finding, with its output kept as the task's evidence.
+  - _Boundary: dashboard::vocabulary, .kiro/vocabulary.toml, .dagger/main.go_
+  - _Requirements: 10.7, 10.8, 10.9_
 - [ ] 2.1 The page shows a set that is written into it (can fail)
   - The tool's own page gets a third place where data can stand, beside the run's stream and the
     run itself. With a set there, the page shows the set; with none, it shows what it shows today.
@@ -112,6 +151,33 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     page, and the existing checks of the run page and of the list pass unchanged.
   - _Boundary: set mode of run.html_
   - _Requirements: 3.6, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 8.3, 8.4_
+  - *Amended 2026-11-27.* The second, third and fourth points above (the order, the side-by-side
+    table, the section built from the run page's parts, "handed in") are replaced. The page shows a
+    set in the order of the design's set mode:
+    - head, code, summary with six tiles and bars, results table and reading guide;
+    - the notes, then one block per refactoring;
+    - appendices A to D.
+
+    It has its own parts for these. Only `Graph`, `Shapes` and `PerFunction` are shared with the run
+    mode, and `Tiles`, `Lenses` and `Result` are not used in a set.
+  - Every label of the kinds in 10.1 is printed through `term(id)` from the set's vocabulary, on an
+    element that carries `data-term`. Overall results and headline numbers are computed in the page
+    (D12).
+  - "mixed" and "unchanged" carry the neutral mark. An anonymized project's repository and branch
+    read "withheld". The page takes its width from the set. The endpoint line follows Requirement 13.
+  - Fixed sets for the checks:
+    - `set-six.json`, from the accepted prototype's set `across-projects`, with the definitions of
+      task 2.0;
+    - a set of one project and a set of one refactoring, from the same inputs;
+    - a set of three refactorings with no `model`, with `model` but no check, and with a check that
+      says "endpoint lowered the process".
+
+    None holds a name of the Python project.
+  - Can fail, in addition: the prototype's page was a copy. Done when the browser checks listed in
+    the design under "Added 2026-11-27" pass, among them the prototype's numbers on `set-six.json`
+    and the label check, and the existing checks of the run page and of the list pass unchanged.
+  - _Requirements, amended: 3.6, 3.7, 4.2, 4.5, 4.6, 4.7, 4.8, 4.11 to 4.18, 8.3, 8.4, 10.1, 10.6, 11.1, 11.2, 11.4, 11.5, 12.2, 12.3, 12.4, 13.1 to 13.4_
+  - _Depends: 2.0_
 - [ ] 2.2 Loading another set in the page
   - One control picks a file, and a file can be dropped on the page. A set that passes the page's
     check replaces the set that is shown, and the page names the file it came from.
@@ -125,6 +191,9 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     first set; no request left the page.
   - _Boundary: set mode of run.html_
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
+  - *Amended 2026-11-27.* The page's check also requires the set's vocabulary with its terms, and for
+    each step its code and its metric rows. A loaded set prints its labels from its own vocabulary.
+    One more wrong file is checked: a set without `vocabulary`.
 - [ ] 2.3 The layout for paper and the control that saves as PDF
   - Printed, the page uses the light scheme, hides every control, opens every folded part, keeps a
     drawing and a table row whole, and names on its first sheet the set, when it was made and the
@@ -136,6 +205,11 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     shut, light colours under a dark screen; and the control starts the browser's print.
   - _Boundary: set mode of run.html_
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
+  - *Amended 2026-11-27.* The first sheet holds the title, the head, the code and the summary. Where
+    the results table does not fit as well, the first sheet still holds the title, the head and the
+    summary (6.6 as amended). The owner's remarks of R202 are taken up already. Done also when the
+    print check shows those parts before the first page break of `set-six.json` and of the set of
+    one refactoring.
 - [ ] 2.4 Both colour schemes, the width of a phone, and the keyboard
   - The set page is checked light and dark, at 1,280 and at 400 wide, without the page scrolling
     sideways; every control is reached and used by keyboard alone.
@@ -157,6 +231,18 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: dashboard::set_
   - _Depends: 2.1_
   - _Requirements: 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10_
+  - *Amended 2026-11-27.* The types gain:
+    - the author and the carried vocabulary;
+    - for each step its code, its metric rows and an optional model part (design, `dashboard::set`
+      as amended).
+
+    The format version stays 1. "A step without one of the six lenses" is replaced by: a step
+    without a row for each dimension of the three groups. The reader also refuses:
+    - a term id in a row that the set's vocabulary does not hold;
+    - a row with both a metric and a custom metric, or with neither;
+    - a code marked withheld that still holds a repository or a branch;
+    - an endpoint verdict the format does not know.
+  - _Requirements, amended: 1.1, 1.2, 1.3, 1.5 to 1.10, 3.7, 10.2, 11.3, 13.1_
 - [ ] 3.2 Building a set from inputs that are already read
   - Steps stand in the order the inputs were named and are numbered from 1; projects are numbered
     in the order they first appear; a set of one step is a set.
@@ -168,6 +254,18 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     the set, and the same bytes from the same inputs twice.
   - _Boundary: dashboard::set_
   - _Requirements: 1.4, 2.1, 2.2, 2.7, 2.10_
+  - *Amended 2026-11-27.*
+    - "Every step has all six lenses" now reads: every dimension appears as metric rows, or as one
+      row "not measured".
+    - The set carries the terms of `carried`: the report's terms, the groups and dimensions, the
+      metrics used, and the terms of the drawings the steps have.
+    - Narrowing is built here: the refactorings of one named project, the one at a named place, or
+      both. The kept ones are numbered from 1, the notes about the whole set are left out, and a
+      name that matches nothing is a refusal.
+  - Done also when tests show the carried terms of a fixture, a dimension without values as one
+    row, and the three widths from the same inputs.
+  - _Requirements, amended: 1.4, 2.1, 2.2, 2.7, 2.10, 10.2, 12.1, 12.5, 12.6_
+  - _Depends, amended: 2.0_
 
 - [ ] 4. The inputs of a set
 - [ ] 4.1 A report page as an input, with its label
@@ -181,6 +279,22 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     run's lenses, faults, drawing, commits and outcome, and each refusal with its message.
   - _Boundary: set_inputs_
   - _Requirements: 1.2, 2.1, 2.8_
+  - *Amended 2026-11-27.*
+    - The run's lens rows become metric rows through `map_row`: dimension and metric by label or
+      alternative label; the row of three mutant counts as three metrics; the present wordings of
+      the expected change and of `moved` as the vocabulary's values.
+    - A wording that names no term is a custom metric. Its definition comes from the notes file,
+      and is refused without one.
+    - The code is taken from the run's subject: repository, branch, the commit compared with, the
+      commit, and uncommitted changes.
+    - A lens that names no dimension is refused.
+  - Done also when tests show:
+    - every lens wording of `step check` and `step plan` on the fixture pages mapped to a term;
+    - the three mutant metrics;
+    - a custom metric with its definition, and the refusal without one;
+    - the code of a fixture run.
+  - _Requirements, amended: 1.2, 2.1, 2.8, 10.3, 10.4, 10.9, 11.3, 11.6_
+  - _Depends, amended: 2.0_
 - [ ] 4.2 A step file: a rework stated by hand
   - A step file states project, title, commits, outcome and where the outcome is from, rows for any
     of the six lenses, shapes of a type, and faults per function. Its rows have the form the
@@ -194,6 +308,18 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     the refusals.
   - _Boundary: set_inputs_
   - _Requirements: 1.3, 1.6, 1.7, 2.3, 2.4_
+  - *Amended 2026-11-27.*
+    - "Its rows have the form the existing file of handed-in measures has" is replaced. A step
+      file's rows name their metric by term id, or state a custom metric with its dimension, label
+      and definition. The file of `step check --measures` is still not changed.
+    - A step file may state its branch, uncommitted changes, and that a model took part, with or
+      without the endpoint check's verdict (D13).
+    - Refused: an unknown term id; a metric under a dimension that is not its parent; a row with
+      both or neither.
+  - Done also when tests show these refusals with the file and the term named, and a stated step
+    with a model part.
+  - _Requirements, amended: 1.3, 1.6, 1.7, 2.3, 2.4, 10.3, 10.4, 10.5, 11.3, 13.1, 13.2_
+  - _Depends, amended: 2.0_
 - [ ] 4.3 The notes file, and inputs that contradict each other
   - A note is about the set or about one step, by its number, and may say who wrote it. It is
     placed there as plain text.
@@ -203,6 +329,10 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - Done when tests show notes at the set and at a step, and each refusal with its message.
   - _Boundary: set_inputs_
   - _Requirements: 2.5, 2.8_
+  - *Amended 2026-11-27.* The notes file states the author, and the definitions of custom metrics by
+    their wording. Without an author the set holds none.
+  - Done also when tests show the author carried, and no author when none is stated.
+  - _Requirements, amended: 2.5, 2.8, 10.4, 11.2_
 
 - [ ] 5. A project shown by counts only
 - [ ] 5.1 The removal of names gives back what it took (can fail)
@@ -224,6 +354,9 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     the same counts and calls as before, and no path or command of the project in the set.
   - _Boundary: dashboard::set_names_
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
+  - *Amended 2026-11-27.* The code of such a project's steps holds neither repository nor branch, and
+    is marked withheld. Done also when the test shows that.
+  - _Requirements, amended: 3.1, 3.2, 3.3, 3.4, 3.7_
 - [ ] 5.3 The last search for names: refused when distinctive, warned when an everyday word
   - Before a set is written, the names taken out of a project are searched as whole words in the
     texts of that project's own steps, in the notes of the set, and in the file names of the
@@ -271,6 +404,18 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     writes the set and prints the warning on standard error.
   - _Depends: 5.3, 6.2_
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+- [ ] 6.4 One report at three widths, through the command (added 2026-11-27)
+  - `step set` takes `--only-project <project>` and `--only-step <n>`. `n` is the place among the
+    inputs, as a note names a step. Every input is still read and checked before anything is
+    narrowed.
+  - Done when tests through the binary show:
+    - from the example's inputs, the set across projects, the set of drift-rdp and the set of the
+      display-path refactoring, each with its page;
+    - a narrowed set numbers from 1 and holds none of the set's notes;
+    - a project or a place that names nothing ends with 3 and writes nothing.
+  - _Boundary: step set_
+  - _Depends: 3.2, 6.2_
+  - _Requirements: 12.1, 12.5, 12.6, 8.1, 8.5_
 
 - [ ] 7. The PDF by command
 - [ ] 7.1 (P) Finding a browser that is already there
@@ -329,6 +474,15 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     set, and the check of task 7.4 makes the example's PDF.
   - _Depends: 6.3, 7.4_
   - _Requirements: 9.3, 9.4_
+  - *Amended 2026-11-27.*
+    - The notes file of the example states the author and the labels, and the definitions of its
+      three custom metrics. The step files name their metrics by term.
+    - The example is committed at the three widths: across projects, drift-rdp, and the
+      display-path refactoring.
+  - Done also when the check builds all three again from the committed inputs and each equals its
+    committed file.
+  - _Depends, amended: 6.3, 6.4, 7.4_
+  - _Requirements, amended: 9.3, 9.4, 9.6_
 - [ ] 8.2 How to make a set, and the three formats
   - The documentation of the step commands gets a section with one command each for: making a set,
     leaving a project's names out, writing notes and labels, loading a set in the page, and getting
@@ -340,6 +494,13 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     result the text says.
   - _Depends: 8.1_
   - _Requirements: 7.4, 9.1, 9.2_
+  - *Amended 2026-11-27.* The section also describes:
+    - the vocabulary, and how a step file names a metric by its term;
+    - how to state a custom metric, the author, a project's name and a refactoring's title;
+    - one command for each of the three widths.
+
+    The format description names the set's vocabulary, code and model parts.
+  - _Requirements, amended: 7.4, 9.1, 9.2, 9.5_
 
 - [ ] 9. The gate's expectations, on the tool itself
   - The start script of the gate is run again with the tool's commands in place of the research
@@ -354,5 +515,12 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     run that asks for no set writes none.
   - Done when a research entry sets each expectation of the gate beside what the tool showed, and
     names what differs from R200.
+  - *Amended 2026-11-27.*
+    - The three PDFs of the example (across projects, one project, one refactoring) are made by
+      `step set-pdf` and set beside the prototype's three of R202: sheets, first-sheet content and
+      headline numbers.
+    - They are shown to the owner, whose look decides, as at R202.
+    - The research entry also names what the tool prints that the prototype did not, and the
+      reverse.
   - _Depends: 8.1_
   - _Requirements: 1.1, 3.6, 4.2, 5.4, 6.3, 6.7, 7.2, 7.8, 8.3, 8.4, 9.4_

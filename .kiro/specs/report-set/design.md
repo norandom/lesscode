@@ -10,7 +10,7 @@ section is built from the page's smaller parts. **Approved by the owner on 2026-
 Discovery and decisions: [research.md](research.md).
 
 **Amended 2026-11-27, about 15:00, for the amended requirements (approved about 14:40); the
-amendment is not approved yet.** It follows the prototype the owner accepted at the fourth look
+amendment was approved by the owner about 15:15 ("approved"), with D10 to D14 as proposed.** It follows the prototype the owner accepted at the fourth look
 ([R202](../../../docs/research/2026-11-27/03-report-structure-and-vocabulary.md),
 [report-structure-amendment.md](report-structure-amendment.md)). Changed: Goals, This Spec Owns,
 Allowed Dependencies, Revalidation Triggers, the boundary map, the file plan, the traceability rows,
@@ -1046,6 +1046,6 @@ Checked: [requirements](requirements.md), [brief](brief.md), `product.md`, `tech
 | C18 | The prototype's `--only-step <n>` against 12.1 ("the one refactoring the person names") | prototype; requirement 12.1 | `n` is the place among the inputs, as a note names a step. A refactoring's title is not unique enough to name it | resolved in this design |
 | C19 | The approved format version 1 against the new fields | this design | Version 1 is the amended shape. No set of the earlier shape was written by the tool, and the gate's sets are not read by the tool | resolved in this design |
 
-Nothing is open except the owner's choice on D10 to D14. Not shown by the gate and left to the first task: the tool's own page, changed in
+Nothing is open: D10 to D14 were decided by the owner as proposed (2026-11-27, about 15:15). Not shown by the gate and left to the first task: the tool's own page, changed in
 place, still passes `states.spec.mjs` and `list.spec.mjs`; and `dashboard::names::leave_out`, which the
 prototype did not run, gives numbers that can be made to agree across two steps.
