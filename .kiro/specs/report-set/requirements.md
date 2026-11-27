@@ -8,7 +8,8 @@ three projects, put together by hand), [R178](../../../docs/research/2026-11-23/
 [R179](../../../docs/research/2026-11-23/16-run-page-group-7.md) (several reports listed, names left
 out of the page).
 
-**Amended 2026-11-27, about 14:30 (Europe/Berlin); the amendment is not approved yet.** The owner
+**Amended 2026-11-27, about 14:30 (Europe/Berlin); approved by the owner about 14:40 ("approved"),
+with the six points below.** The owner
 rejected the look of the first PDF and accepted a rebuilt structure at the fourth look ("good
 structure"), with the rule that a refactoring which does not simplify is a finding, not a failure.
 Evidence: [R202](../../../docs/research/2026-11-27/03-report-structure-and-vocabulary.md), proposal

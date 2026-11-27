@@ -9,6 +9,16 @@ rule for names searches only the project's own texts and refuses on distinctive 
 section is built from the page's smaller parts. **Approved by the owner on 2026-11-27** ("approved"), and amended the same day in its structure: the dashboard code is a module of its own (D7 to D9). Tasks: [tasks.md](tasks.md).
 Discovery and decisions: [research.md](research.md).
 
+**Amended 2026-11-27, about 15:00, for the amended requirements (approved about 14:40); the
+amendment is not approved yet.** It follows the prototype the owner accepted at the fourth look
+([R202](../../../docs/research/2026-11-27/03-report-structure-and-vocabulary.md),
+[report-structure-amendment.md](report-structure-amendment.md)). Changed: Goals, This Spec Owns,
+Allowed Dependencies, Revalidation Triggers, the boundary map, the file plan, the traceability rows,
+`dashboard::set`, the new `dashboard::vocabulary`, `set_inputs`, the command line, the set mode of
+the page, the data model, errors and tests. Five decisions are proposed for the owner (D10 to D14),
+and the contradictions C13 to C19 are added. Text that the amendment replaces is marked and stays
+readable.
+
 ## Overview
 
 **Purpose**: a person who wants to show what several reworks did gets one file that holds them, one
@@ -24,8 +34,15 @@ filled. No existing command changes its output, exit codes or receipts.
 - A set is made from report pages that already exist, and from step files for reworks the tool did
   not run. Nothing of a project is run to make it.
 - The same parts of the page draw a step in a run's report and in a set.
+  *Amended 2026-11-27:* only the drawings and the per-function table are shared (`PerFunction`,
+  `Graph`, `Shapes`). The set has its own parts for the head, the summary, the results, the blocks
+  and the appendices, because Requirements 4.11 to 4.18 replace the repetition of a step's report.
 - A project shown by counts only has no name in the set, the page or the PDF.
 - The PDF is the page, printed by a browser that is already installed.
+- *Added 2026-11-27.* Every label the set page prints for a group, dimension, metric, verdict,
+  result, expected change, kind of evidence or part of the head is a term of `.kiro/vocabulary.toml`.
+  The set carries those terms, and the page takes every such label from the set.
+- *Added 2026-11-27.* One format and one page at three widths: one run, one project, across projects.
 
 ### Non-Goals
 - Measuring state or local complexity in the tool. They stay handed in.
@@ -46,6 +63,10 @@ filled. No existing command changes its output, exit codes or receipts.
 - Finding an installed browser and driving it without a window.
 - The section on sets in `docs/steps.md`, `docs/report-set.md`, and the example under
   `docs/examples/report-set/`.
+- *Added 2026-11-27.* Reading the vocabulary inside the binary (`dashboard::vocabulary`), mapping a
+  run's rows to its terms, and the checks that keep the page's labels and the vocabulary in step.
+  The vocabulary file itself is the owner's (decision 1 of the amendment). This spec adds no term
+  for a count made once.
 
 - The module `dashboard`: one directory, `native/src/dashboard/`, that holds everything that shows
   a run or a set and nothing else (decided by the owner on 2026-11-27, D7 to D9). The ten existing
@@ -83,6 +104,9 @@ filled. No existing command changes its output, exit codes or receipts.
   `TypeShapes`), `dashboard::snapshot::Snapshot`, `dashboard::text` (`data_of`, the markers), `dashboard::names`
   (`leave_out`), `adapters::driver::process` for running a program under a time limit.
 - `serde`, `serde_json`, `sha2`, `clap`: already in the crate. No new crate.
+  *Amended 2026-11-27 (D11):* `toml_edit`, to read the vocabulary. It is already in `Cargo.lock` as a
+  dependency of `proc-macro-crate`, and becomes a direct dependency pinned to the locked version. No
+  crate enters the lock.
 - The page's view library as it is in the binary.
 - A Chromium-based browser on the machine, for `step set-pdf` only.
 - Playwright in `verification/`, for the checks only.
@@ -99,6 +123,11 @@ is the allowed direction.
 - A change of `leave_out`: the search for names in a set (3.1, 3.5) is run again on the example.
 - A change of the page's parts `Lenses`, `PerFunction`, `Graph`, `Shapes`: the set's browser checks.
 - A new major version of the browsers named: the PDF check on both systems.
+- *Added 2026-11-27.* A change of `.kiro/vocabulary.toml`: the binary is built again, and the label
+  check, the term check of the example and the browser checks run again. A term that is removed or
+  renamed while a set in the repository names it fails the example check.
+- *Added 2026-11-27.* A change of the wording of a lens row in `step check` or `step plan`: the
+  mapping by alternative labels (10.3, 10.9) is checked again on the example's report pages.
 
 ## Architecture
 
@@ -121,6 +150,8 @@ flowchart LR
     stepfiles["step files (.json)"] --> inputs
     notes["notes file (.json)"] --> inputs
     inputs["step::set_inputs<br/>read, check, order"] --> build
+    vocab[".kiro/vocabulary.toml<br/>inside the binary"] --> terms["driver::dashboard::vocabulary<br/>terms, labels, rules"]
+    terms --> build
     build["driver::dashboard::set<br/>build, leave names out, check"] --> set["set.json"]
     build --> text["driver::dashboard::text::set"]
     text --> page["set page (.html)"]
@@ -137,6 +168,8 @@ flowchart LR
 - **Kept from the existing code**: the page as one file, the markers, the report types, the removal
   of names.
 - **New**: the set's head, the step file, the set part of the page, the browser.
+- *Added 2026-11-27.* **New**: the vocabulary in the binary. `build` maps each lens row of a run to a
+  term and writes metric rows; the page prints labels only from the terms the set carries.
 
 ### Technology Stack
 
@@ -177,6 +210,7 @@ native/
 │   │   ├── names.rs                  # moved from page_names.rs; then modified: gives back the names
 │   │   ├── set.rs                    # new: the set's types, reader, checker, builder
 │   │   ├── set_names.rs              # new: names out of a set; one number per name; the last search
+│   │   ├── vocabulary.rs             # new (amendment): the vocabulary in the binary, its rules, the mapping
 │   │   └── pdf.rs                    # new: find a browser, drive it, time limit
 │   └── step/
 │       ├── set.rs                    # new: `step set`, arguments and outcome
@@ -187,7 +221,10 @@ native/
     ├── report_set.rs                 # new: format, building, refusals, determinism
     ├── report_set_names.rs           # new: counts only
     ├── report_set_pdf.rs             # new: the PDF command with a stand-in browser and a real one
+    ├── report_set_vocabulary.rs      # new (amendment): terms, mapping, refusals, the three widths
     └── fixtures/report_set/          # new: pages, step files, notes, changed sets
+.kiro/vocabulary.toml                 # read by the binary (amendment, D10); the owner's file
+.dagger/main.go                       # modified (amendment, D10): the vocabulary file is mounted beside native/
 docs/
 ├── steps.md                          # modified: section "A set of reports"
 ├── report-set.md                     # new: the three formats
@@ -213,6 +250,10 @@ verification/playwright.config.mjs    # modified: one more test file
 - `native/src/step/mod.rs`: `StepCommand::Set`, `StepCommand::SetPdf`.
 - `verification/playwright.config.mjs`: `set.spec.mjs` in `testMatch`.
 - `docs/steps.md`.
+- *Added 2026-11-27.* `native/Cargo.toml`: `toml_edit` as a direct dependency at its locked version
+  (D11). `.dagger/main.go`: every function that mounts `native/` also mounts `.kiro/vocabulary.toml`
+  at the same place relative to it (D10). `.kiro/vocabulary.toml`: the five definitions marked
+  "verify" are checked against the code and the marks removed (D14); no term is added by this spec.
 
 ## System Flows
 
@@ -272,7 +313,24 @@ sequenceDiagram
 | 3.6 | page and PDF show only what the set holds | `run.html` | the page draws from the set alone | |
 | 4.1, 4.10 | the page written with the set, only when asked | `set`, `dashboard::text` | `--page`, `dashboard::text::set` | Making a set |
 | 4.2 | from disk, no request | `run.html` | no address in set mode | |
-| 4.3, 4.4, 4.6 | steps side by side; each step as a report; refused alike | `run.html` | `Set`, `SetStep`, `Tiles`, `Lenses`, `PerFunction`, `Graph`, `Shapes` | |
+| ~~4.3, 4.4~~, 4.6 | ~~steps side by side; each step as a report~~ (replaced 2026-11-27); refused alike | `run.html` | ~~`Set`, `SetStep`, `Tiles`, `Lenses`,~~ `Refactoring`, `PerFunction`, `Graph`, `Shapes` | |
+| 4.11, 4.12 | the title states the result; summary with six headline numbers and the limit of the evidence | `run.html` | `SetHead`, `Summary`, `counts` | |
+| 4.13, 4.14 | one row per refactoring with the overall result of each group; neutral marks for mixed and unchanged | `run.html` | `Results`, `overall`, `Mark` | |
+| 4.15, 4.16 | guide to reading, notes, one block per refactoring in fixed order; dimensions not measured in one line | `run.html` | `HowToRead`, `Refactoring`, `PerFunction`, `Graph`, `Shapes` | |
+| 4.17 | bars before and after, own scale per metric, sums without custom metrics | `run.html` | `Bars` | |
+| 4.18 | each value once in the body; appendices | `run.html` | `AppendixMetrics`, `AppendixFunctions`, `Glossary`, `Provenance` | |
+| 1.2 as amended, 1.4 as amended | title, code, metric rows named by term; not measured per dimension | `dashboard::set`, `dashboard::vocabulary` | `Step.code`, `Step.metrics`, `MetricRow` | Making a set |
+| 3.7 | repository and branch withheld | `dashboard::set_names` | `Code.withheld` | Making a set |
+| 6.6 as amended | first sheet: title, head, code, summary | `run.html` | rules under `@media print` | |
+| 9.5, 9.6 | documentation of terms, author, widths; the example at three widths | `docs/report-set.md`, `report_set_vocabulary.rs` | | |
+| 10.1, 10.2, 10.6, 10.7 | labels only from terms; the set carries them; glossary; label check and format rules | `dashboard::vocabulary`, `run.html`, `set.spec.mjs` | `Carried`, `term()`, `data-term` | |
+| 10.3, 10.4, 10.5, 10.9 | step file names metrics by id; rows mapped by labels and alternative labels; custom metrics; refusals | `dashboard::vocabulary`, `set_inputs` | `map_row`, `StatedMetric`, `Custom` | Making a set |
+| 10.8 | no unchecked definition is printed | `report_set_vocabulary.rs` | no line `# verify` in the vocabulary (D14) | |
+| 11.1 to 11.5 | head; author or "not stated"; code per refactoring | `dashboard::set`, `run.html` | `ReportSet.author`, `Code`, `SetCode` | Making a set |
+| 11.6 | project name and title from the notes file, or a refusal | `set_inputs` | `Label` (D4) | Making a set |
+| 12.1, 12.5, 12.6 | three widths from the same inputs; narrowed numbering and notes; not found refused | `set`, `dashboard::set` | `--only-project`, `--only-step`, `Narrow` | Making a set |
+| 12.2 to 12.4 | the page takes its width from the set | `run.html` | `width(set)` | |
+| 13.1 to 13.4 | the endpoint check's verdict, "endpoint not checked", results not valid, nothing without a model | `dashboard::set`, `run.html` | `Step.model`, `ModelUse` (D13) | |
 | 4.5, 4.7, 4.8 | marks; notes as text; versions and inputs | `run.html` | `Set`, text nodes only | |
 | 4.9 | both schemes, phone width, keyboard | `run.html`, `set.spec.mjs` | | |
 | 5.1, 5.2, 5.3, 5.5, 5.6 | load a set; say which is shown; refuse a bad file; counts only alike; reopen shows the first | `run.html` | `load`, `checkSet` | |
@@ -298,7 +356,8 @@ sequenceDiagram
 | `set` | step | the command `step set` | 2, 4.1, 4.10, 8 | the three above, `dashboard::text` | Batch |
 | `dashboard::pdf` | dashboard | a browser, found and driven | 7.3 to 7.8 | `process` | Service |
 | `set_pdf` | step | the command `step set-pdf` | 7, 8 | `dashboard::set`, `dashboard::text`, `dashboard::pdf` | Batch |
-| set mode of `run.html` | page | show, load, print | 3.6, 4, 5, 6 | the page's parts | State |
+| set mode of `run.html` | page | show, load, print | 3.6, 4, 5, 6, 10 to 13 | the page's parts | State |
+| `dashboard::vocabulary` (2026-11-27) | dashboard | the vocabulary in the binary: terms, labels, the format's rules, the mapping of rows | 10, 1.2 | `toml_edit` | Service |
 
 ### Dashboard
 
@@ -354,6 +413,61 @@ pub fn write(set: &ReportSet) -> Result<String, String>;   // the same bytes for
   `ended`; `read(write(set))` gives the same set.
 - Invariants: a `Step.project` names an entry of `projects`; step ids are unique.
 
+*Amended 2026-11-27.* The set's types gain what Requirements 10 to 13 need. The format version
+stays 1: no set of the earlier shape was ever written by the tool (task group 1 only moved code),
+and the gate's sets are outputs of a research program that the tool does not read (C19).
+
+```rust
+pub struct ReportSet {
+    // … the fields above, and:
+    pub author: Option<String>,      // from the notes file (11.2); None prints "not stated"
+    pub vocabulary: Carried,         // the terms the set uses (10.2)
+}
+pub struct Carried { pub file: String, pub sha256: String, pub terms: BTreeMap<String, Term> }
+pub struct Term {
+    pub topic: String, pub label: String, pub kind: String, pub definition: String,
+    pub broader: Vec<String>, pub values: Vec<String>,
+}
+pub struct Step {
+    // … the fields above, and:
+    pub code: Code,                  // 11.3
+    pub metrics: Vec<MetricRow>,     // 1.2 as amended; the run's `report.lenses` is written empty
+    pub model: Option<ModelUse>,     // 13; None: no model's output went in (D13)
+}
+pub struct Code {
+    pub repository: Option<String>, pub branch: Option<String>,
+    pub before: Option<String>, pub after: Option<String>,
+    pub uncommitted: Option<bool>,
+    pub withheld: bool,              // 3.7: repository and branch removed for an anonymized project
+}
+pub struct MetricRow {
+    pub dimension: String,           // a term id under a group
+    pub metric: Option<String>,      // a term id under `dimension`; None for a custom metric or a dimension not measured
+    pub custom: Option<Custom>,      // 10.4
+    pub detail: Option<String>,
+    pub before: Option<Value>, pub after: Option<Value>,   // numbers, or a pass/fail word of a term's values
+    pub expected: Option<String>,    // a value of `expected-change`
+    pub result: String,              // a value of `metric-result`
+    pub evidence: Option<String>,    // a value of `evidence-source`; None when not measured
+    pub source: Option<String>,      // the command that measured it
+}
+pub struct Custom { pub label: String, pub definition: String }
+pub struct ModelUse { pub check: Option<EndpointCheck> }
+pub struct EndpointCheck {
+    pub verdict: String,             // "endpoint as at the reference" or "endpoint lowered the process"
+    pub compared: Vec<Compared>,
+}
+pub struct Compared { pub measure: String, pub reference: f64, pub now: f64, pub tolerance: f64 }
+```
+- Postconditions as amended: every dimension of the three groups appears in `metrics`, as metric
+  rows or as one row with `result` "not measured" (1.4). Every term id in a row is a key of
+  `vocabulary.terms`. `code.withheld` is true exactly where the project is shown by counts only,
+  and then `repository` and `branch` are `None`.
+- `Code` is taken from the run's `Subject` (`repository`, `branch`, `compared_with` as before,
+  `commit` as after, `dirty` as uncommitted), or from the step file.
+- The overall results of the groups and the headline numbers are not stored. The page computes
+  them from the metric rows (D12).
+
 **Implementation Notes**
 - `read` refuses with the part named: `schema` (newer or missing), a missing head field, a field the
   format does not know, `steps[2].run` that is not a run.
@@ -393,6 +507,60 @@ pub fn names_in(set: &ReportSet, project: &str, names: &[String], page: &str) ->
   be worded another way.
 - The names of the input files stand in the head of a set. For a project shown by counts only they
   are searched like a note.
+
+#### `dashboard::vocabulary` (added 2026-11-27)
+
+| Field | Detail |
+| --- | --- |
+| Intent | The vocabulary inside the binary, and the one place that turns a lens row into metric rows |
+| Requirements | 1.2 as amended, 1.4 as amended, 10.1 to 10.9 |
+
+##### Service Interface
+```rust
+pub struct Vocabulary { /* terms by id; every label and alternative label, normalised, to its id */ }
+pub fn bundled() -> &'static Vocabulary;          // read once from the file inside the binary (D10)
+pub fn parse(text: &str) -> Result<Vocabulary, Refused>;
+impl Vocabulary {
+    pub fn named(&self, word: &str) -> Option<&str>;            // label or alternative label to id
+    pub fn under(&self, id: &str, parent: &str) -> bool;        // `broader`
+    pub fn carried(&self, used: &BTreeSet<String>) -> Carried;  // the terms a set holds
+}
+pub fn map_row(v: &Vocabulary, lens: &Lens, at: &str, used: &mut BTreeSet<String>)
+    -> Result<Vec<MetricRow>, Refused>;
+pub fn stated_rows(v: &Vocabulary, metrics: &[StatedMetric], at: &str, used: &mut BTreeSet<String>)
+    -> Result<Vec<MetricRow>, Refused>;
+```
+- `parse` applies the rules of openidea-kiro's format that lesscode relies on:
+  - schema version "2";
+  - ids by the format's grammar;
+  - topic, label and definition present in every term;
+  - `values` present for an `enum`;
+  - `broader` naming a term of the same topic;
+  - no label or alternative label naming two terms.
+
+  The full validator, `kiro-cli vocab validate`, runs as well where it is installed. It is not a
+  dependency of the checks (C16).
+- Labels are normalised as the format says: trimmed, inner whitespace collapsed, lower case.
+- `map_row` is the prototype's mapping, which the owner accepted in R202:
+  - The lens names its dimension by label or alternative label.
+  - The row's metric comes from its `metric` id where one is given. Otherwise it comes from its
+    measure wording through the alternative labels.
+  - A wording that names no metric of that dimension becomes a custom metric. Its definition comes
+    from the notes file's `custom` entries, and a custom metric without one is refused (10.4).
+  - The tool's row of three mutant counts becomes the three metrics `mutants-killed`,
+    `mutants-survived` and `mutants-not-judged`. Only the survived count carries the expected change
+    and the result, because that is what the check judges.
+  - The present wordings of an expected change map to the values of `expected-change`.
+  - `moved` maps to the values of `metric-result`: true is "as expected"; false with equal values is
+    "unchanged"; false otherwise is "not as expected"; absent is "not judged".
+- A metric id that is unknown, or that is not under the row's dimension, is a refusal naming the
+  step and the id (10.5).
+- `carried` keeps:
+  - every term of the topic `refactoring-report`;
+  - the groups and the dimensions;
+  - the metrics the set uses;
+  - the terms its drawings and tables print, such as the state space, mutant and the call-graph
+    metrics, where the step has them.
 
 #### `dashboard::pdf`
 
@@ -457,6 +625,38 @@ pub struct Label { pub about: String, pub project: String, pub title: String }  
 - `HandedLens` is the type of `step::check_handed`, made `pub(crate)`; that file's format is not
   changed.
 
+*Amended 2026-11-27.* The step file names its metrics by term (10.3) and states the code and a
+model's part. The notes file carries the author and the definitions of custom metrics.
+
+```rust
+#[serde(deny_unknown_fields)]
+pub struct StepFile {
+    // … as above, with `lenses: Vec<HandedLens>` replaced by:
+    pub metrics: Vec<StatedMetric>,
+    pub branch: Option<String>, pub uncommitted: Option<bool>,
+    pub model: Option<ModelUse>,                 // 13; absent: no model's output went in
+}
+#[serde(deny_unknown_fields)]
+pub struct StatedMetric {
+    pub metric: Option<String>,                  // a term id; or
+    pub custom: Option<Custom>,                  // with its dimension:
+    pub dimension: Option<String>,               // required for a custom metric, derived otherwise
+    pub detail: Option<String>,
+    pub before: Option<Value>, pub after: Option<Value>,
+    pub expected: Option<String>, pub moved: Option<bool>, pub command: Option<String>,
+}
+#[serde(deny_unknown_fields)]
+pub struct NotesFile {
+    // … as above, and:
+    pub author: Option<String>,                  // 11.2
+    pub custom: Vec<Custom>,                     // definitions for wordings of a run's rows that name no term
+}
+```
+- The step file format was never released, so it changes in place. A row with both `metric` and
+  `custom`, or with neither, is refused.
+- A report page keeps its format (Requirement 8.4). Its rows are mapped by `map_row`.
+- As before, a report page without a label is refused (11.6, D4).
+
 #### `set` and `set_pdf`
 
 ##### Batch / Job Contract
@@ -475,6 +675,21 @@ lesscode-core step set-pdf <set.json> --out <report.pdf> [--browser <path>] [--s
   found, or the browser made no PDF in time. `1` is not used.
 - **Idempotency**: the same inputs give the same set and the same page. The PDF's bytes are the
   browser's and are not promised to be the same.
+
+*Amended 2026-11-27 (Requirement 12).*
+```
+lesscode-core step set <input>... --out <set.json> [--notes <file>] [--page [place]]
+                       [--without-names-of <project>]... [--only-project <project>]
+                       [--only-step <n>] [--force]
+```
+- `--only-project` keeps the refactorings of the named project. `--only-step` keeps the one
+  refactoring at place `n` among the inputs, counted from 1 as a note names a step (C18). Both may
+  be given; a refactoring has to satisfy both.
+- Every input is still read and checked, so that a narrowed set is made from the same checked
+  inputs as the whole one.
+- The kept refactorings are numbered from 1. Notes about the whole set are left out, and notes about
+  a kept refactoring move with it (12.5).
+- A project or a place that names nothing among the inputs is a refusal with exit 3 (12.6).
 
 ### Page
 
@@ -504,6 +719,60 @@ lesscode-core step set-pdf <set.json> --out <report.pdf> [--browser <path>] [--s
 - Every text of a set goes onto the page as a text node. No part of a set is used as markup, as an
   address or as a script.
 - The page asks for nothing from another machine in set mode: no address appears in it.
+
+*Amended 2026-11-27.* The second, third and fourth points above (the order of `Set`, `SetStep` with
+`Tiles` and `Lenses`, the "handed in" wording) are replaced by the following. It is the structure of
+the prototype the owner accepted (R202, section 5 of the amendment file). The run mode of the page is
+not changed (Requirement 8.4).
+
+- **Labels.** `term(id)` gives a term's label from `set.vocabulary`. Every label of a group,
+  dimension, metric, verdict, result, expected change, kind of evidence and head field is printed
+  through it, on an element that carries `data-term="<id>"`. Set mode holds no such label as a
+  literal string (10.1, 10.7).
+- **Order of `Set`:**
+  1. `SetHead`: the title sentence (4.11), then projects, author or "not stated", the tool that
+     measured and its version, the program that wrote the set where it is another, and the date
+     (11.1, 11.2).
+  2. `SetCode`: the code the report is about, one row per refactoring, or inside the head for a set
+     of one (11.3 to 11.5). An anonymized project's repository and branch read "withheld" (3.7).
+  3. `Summary`: the six headline tiles, the limit of the evidence in words, and `Bars` summed over
+     the refactorings that have each metric, with custom metrics in no sum (4.12, 4.17).
+  4. `Results`: one row per refactoring with project, scope, verdict, evidence and a `Mark` with the
+     overall result of each group and the number of metrics behind it (4.13).
+  5. `HowToRead`: the model of the report in at most eight lines (4.15).
+  6. The notes of the set, marked as written by hand.
+  7. One `Refactoring` block per refactoring (4.15, 4.16), in this order:
+     - the head line: number, title, project and verdict, and the endpoint line of Requirement 13;
+     - Simplicity, then Safety, then Cost, each as `Bars` of its metrics that have values;
+     - the drawings: `Graph` before and after to one scale, and `Shapes`, each with a caption;
+     - `PerFunction` for the functions whose mutation result changed;
+     - one line that names the dimensions not measured.
+  8. Appendices: A, all metrics with their source; B, the mutation results per function; C, the
+     glossary of the carried terms; D, provenance with the tool, the date and the inputs (4.18,
+     10.6).
+- **Computed in the page (D12).**
+  - `overall(rows)` is the prototype's rule (R202), which the vocabulary defines under
+    `overall-result`.
+  - `counts(steps)` gives the headline numbers and the title sentence.
+  - A refactoring whose endpoint check says "endpoint lowered the process" is counted only in a
+    count of its own, "not valid", and in none of the other numbers (13.3).
+- **`Mark`.** A shape and its word, never colour alone. "improved" and "worse" have marks of their
+  own; "mixed" and "unchanged" share a neutral mark (4.14).
+- **`Bars`.** Horizontal SVG bars, before lighter and after darker, in one hue. Each metric has its
+  own scale, and the figure says so. The hue's two steps keep the values the prototype validated for
+  both schemes. A metric against its expected change is drawn like any other, and its mark says
+  which way it went (4.17).
+- **Width, by `width(set)`.** One refactoring: the refactoring's own tiles, the code in the head, no
+  results table and no sums (12.3). One project: the title and the tiles name the project, and
+  `Results` has no project column (12.4). Otherwise across projects (12.2).
+- **Model use.** Where `model` is absent, nothing is shown (13.4). Where it is present without a
+  check, the line reads "endpoint not checked" (13.2). Where a check is present, its verdict and its
+  compared measures are shown (13.1).
+- **Shared parts.** `Graph`, `Shapes` and `PerFunction` are shared with the run mode. `Tiles`,
+  `Lenses` and `Result` are not used in set mode.
+- **Wording inside a set.** A number handed in reads "reported" and one lesscode measured reads
+  "measured", both through `term()`. A refactoring without a verdict of lesscode reads "not judged"
+  (4.5 as amended).
 
 ##### State Management
 - **State**: `shown`: the set written in, or a loaded one with its file name; `message`: why the
@@ -544,6 +813,26 @@ lesscode-core step set-pdf <set.json> --out <report.pdf> [--browser <path>] [--s
 The step file and the notes file are given under `set_inputs`. All three are described for other
 programs in `docs/report-set.md`.
 
+*Amended 2026-11-27.* A step of the amended set, cut down:
+
+```json
+{
+  "author": "…",
+  "vocabulary": { "file": ".kiro/vocabulary.toml", "sha256": "…",
+                  "terms": { "verdict": { "topic": "refactoring-report", "label": "Verdict", "kind": "enum",
+                                          "definition": "…", "broader": [], "values": ["accepted", "rejected", "not judged"] } } },
+  "steps": [ { "id": "1", "project": "p1", "title": "Display path", "judged": true,
+               "code": { "repository": "D:/Source/drift-rdp", "branch": "display-path", "before": "…",
+                         "after": "…", "uncommitted": false, "withheld": false },
+               "metrics": [ { "dimension": "mutable-state", "metric": "state-write-sites", "custom": null,
+                              "detail": null, "before": 5, "after": 4, "expected": "decrease",
+                              "result": "as expected", "evidence": "reported", "source": null } ],
+               "model": null, "notes": [], "run": { "…": "a snapshot, report.lenses empty" } } ]
+}
+```
+- An anonymized project's step has `code.repository` and `code.branch` null and `withheld` true.
+- The JSON example of version 1 above stays valid for every field it shows.
+
 ## Error Handling
 
 ### Error Strategy
@@ -566,6 +855,11 @@ the exit code of its kind.
 | A file is in the way and `--force` is not given | the file | 3 |
 | No browser found | which were looked for, and where | 2 |
 | The browser made no PDF, or the time ran out | which, and after how long | 2 |
+| *(2026-11-27)* A step file names a term the vocabulary does not have, or a metric under a dimension that is not its parent | the step file and the term | 3 |
+| *(2026-11-27)* A metric row has both `metric` and `custom`, or neither; a custom metric has no definition | the input and the row | 3 |
+| *(2026-11-27)* A lens of a run names no dimension of the vocabulary | the input and the lens | 3 |
+| *(2026-11-27)* `--only-project` or `--only-step` names nothing among the inputs | what was named | 3 |
+| *(2026-11-27)* A step file's endpoint check has a verdict the format does not know | the step file and the word | 3 |
 
 ### Monitoring
 None. The commands print what they wrote and why they refused, on standard error for refusals.
@@ -619,6 +913,44 @@ None. The commands print what they wrote and why they refused, on standard error
 - Every control is reached and used by keyboard (4.9).
 - `states.spec.mjs` and `list.spec.mjs` pass unchanged (8.4).
 
+### Added 2026-11-27, for the amended requirements
+- Unit, `dashboard::vocabulary`:
+  - `parse` refuses a missing definition, an id against the grammar, an enum without values, a
+    `broader` into another topic, and one label naming two terms.
+  - `bundled()` parses.
+  - `map_row` maps each lens wording of the example's report pages to a term. It splits the row of
+    three mutant counts. It maps the expected-change wordings and the four values of `moved`.
+  - `map_row` turns an unknown wording into a custom metric, and refuses that custom metric when
+    the notes give no definition.
+- Unit, the vocabulary file: no line `# verify` stands in `.kiro/vocabulary.toml` (10.8, D14).
+- Integration, `report_set_vocabulary.rs`:
+  - A step file naming an unknown term, and one naming a metric under the wrong dimension, each
+    end with 3 and name the term (10.5).
+  - A set's terms are exactly the carried ones (10.2).
+  - An anonymized project's code has neither repository nor branch (3.7).
+  - Without an author in the notes the set holds none (11.2).
+  - `--only-project` and `--only-step` give the narrowed sets with refactorings numbered from 1 and
+    without the set's notes, and a name not found ends with 3 (12.1, 12.5, 12.6).
+  - The example is made at the three widths and equals the committed files (9.6).
+- Browser checks, `set.spec.mjs`, replacing the first two points above:
+  - The page with `set-six.json` has its title sentence and the six tiles with the prototype's
+    numbers: simplicity improved in 4 and mixed in 2; the test suite passed at both revisions in 5
+    of 6; 1 accepted and 5 not judged; 18 of 36 values reported; 9 of 27 functions with mutation
+    results had no killed mutant before (4.11, 4.12).
+  - `Results` has six rows. "mixed" carries the neutral mark and its word (4.13, 4.14).
+  - The blocks are in the order of 4.15. A dimension not measured is one line (4.16).
+  - Bars are drawn for every metric with two values, and no custom metric is in a sum (4.17).
+  - Each value appears once outside the appendices (4.18).
+  - Every element in set mode with a label of the kinds in 10.1 has a `data-term` that is a key of
+    `set.vocabulary.terms`, and the glossary lists exactly those keys (10.1, 10.6, 10.7).
+  - A set of one refactoring and a set of one project have the widths of 12.3 and 12.4.
+  - A step with `model` and no check reads "endpoint not checked"; one with a lowering verdict is
+    counted as not valid and in no other number; one without `model` shows no endpoint (13).
+  - With print media emulated, the first sheet holds title, head, code and summary (6.6 as amended).
+- `kiro-cli vocab validate` is run on the vocabulary at each task that changes it, where the tool is
+  installed, and its output is kept with the task's evidence. It is not part of the automated checks
+  (C16).
+
 ### Not covered by a check
 - 6.3, that no drawing or table row is cut across two sheets, is read by a person in the PDF of the
   example; the rules are in the page, and no check measures a page break.
@@ -669,6 +1001,16 @@ structure only; no format, command or behaviour changes.
 | D8 | Whether the run page's ten existing files move too. Alternatives: only the new files; new now and the move after the last group | All move, as the first task group, before anything of this spec is built |
 | D9 | Where the commands that write pages live. Alternative: move them with the module | They stay under `step`; `step` decides, the dashboard shows |
 
+## Decisions proposed to the owner with the amendment of 2026-11-27
+
+| # | Decision | Proposed | Alternatives |
+| --- | --- | --- | --- |
+| D10 | How the binary gets `.kiro/vocabulary.toml`, when Dagger mounts only `native/` and the owner made `.kiro/` the vocabulary's home | `include_str!` of the file at its home; every Dagger function that mounts `native/` also mounts this one file at the same relative place. The release workflow builds from a whole checkout and needs nothing | Move the vocabulary into `native/` and point `kiro-cli` at it; keep a copy in `native/` with a test that it equals the home file |
+| D11 | How the vocabulary is read | `toml_edit`, already in `Cargo.lock` through `proc-macro-crate`, as a direct dependency at its locked version | The crate `toml`, which is new to the lock; a JSON copy of the vocabulary next to it |
+| D12 | Where the overall results and the headline numbers are computed | In the page, from the metric rows, as in the prototype. A set written by another program (9.2) then holds no derived number that could disagree with its rows | In `build`, stored in the set; the page prints them |
+| D13 | How a refactoring records that a model took part (Requirement 13) before the endpoint check exists | A `model` part of the step file now. The check fills `model.check` with its verdict and compared measures when the `model-seam` amendment defines it, and the format version rises if that amendment needs another shape. Runs of today have no `model` | Leave `model` out until the check exists, and amend this spec then |
+| D14 | How 10.8 (no unchecked definition is printed) is kept | The five "verify" definitions are checked against the code that computes each number, and the marks are removed in the vocabulary task. A test fails while a `# verify` line stands in the file | A field `checked` on a term, which openidea-kiro's format does not have; a list of unchecked ids in lesscode |
+
 ## Contradictions and disposition
 
 Checked: [requirements](requirements.md), [brief](brief.md), `product.md`, `tech.md`,
@@ -692,6 +1034,18 @@ Checked: [requirements](requirements.md), [brief](brief.md), `product.md`, `tech
 | C11 | The `run-dashboard` design and its handovers place the run page's files in `adapters/driver/`, against the owner's wish of 2026-11-27 for a module of its own | `run-dashboard` design; owner, 2026-11-27 | The files move to `native/src/dashboard/` in the first task group. The `run-dashboard` spec gets a dated note with the new paths; its records are not rewritten | resolved by the owner, 2026-11-27 (D7, D8) |
 | C12 | "No new crate" in this design against a separation the compiler enforces | this design; owner, 2026-11-27 | One crate. The border is kept by a test that reads the source tree | resolved by the owner, 2026-11-27 (D7) |
 
-Nothing is open. Not shown by the gate and left to the first task: the tool's own page, changed in
+*Added 2026-11-27, with the amendment.*
+
+| # | Competing claims | Authority | Resolution | Status |
+| --- | --- | --- | --- | --- |
+| C13 | Goal "the same parts of the page draw a step in a run's report and in a set", and D6, against amended 4.3 and 4.4 | requirements as amended 2026-11-27 | Shared are `Graph`, `Shapes` and `PerFunction`. The set mode has its own parts for everything else; `Result`, `Tiles` and `Lenses` are not used in set mode | resolved by the amended requirements |
+| C14 | "No new crate" against reading TOML | this design; `tech.md` | `toml_edit`, already in the lock | proposed, D11 |
+| C15 | Owner's decision 1 (the vocabulary lives in `.kiro/`) against the Dagger pipeline, which mounts only `native/` | owner, 2026-11-27; `.dagger/main.go` | The file is mounted beside `native/` | proposed, D10 |
+| C16 | Requirement 10.7 ("the validator of its format") against `kiro-cli` not being on the CI runners | requirement 10.7; CI preferences (prebuilt pinned tools) | lesscode's reader applies the format's rules it relies on and runs in every check. `kiro-cli vocab validate` runs where it is installed, with its output kept as task evidence | resolved in this design; the owner sees it here |
+| C17 | Requirement 1.2 as amended (metrics named by term) against Requirement 8.4 (the reports of `step check` and `step plan` unchanged) | requirements | Report pages keep their lens rows. `build` maps them to terms through alternative labels (10.9) | resolved |
+| C18 | The prototype's `--only-step <n>` against 12.1 ("the one refactoring the person names") | prototype; requirement 12.1 | `n` is the place among the inputs, as a note names a step. A refactoring's title is not unique enough to name it | resolved in this design |
+| C19 | The approved format version 1 against the new fields | this design | Version 1 is the amended shape. No set of the earlier shape was written by the tool, and the gate's sets are not read by the tool | resolved in this design |
+
+Nothing is open except the owner's choice on D10 to D14. Not shown by the gate and left to the first task: the tool's own page, changed in
 place, still passes `states.spec.mjs` and `list.spec.mjs`; and `dashboard::names::leave_out`, which the
 prototype did not run, gives numbers that can be made to agree across two steps.
