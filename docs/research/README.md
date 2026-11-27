@@ -1,6 +1,21 @@
 # Research log
 
-## Latest · R204 The tool's own page shows a report set; the vocabulary's definitions checked, and two faults of the prototype's page found (2026-11-27)
+## Latest · R205 The report set is a file the tool reads and builds; three fixed sets were refused at first, and corrected (2026-11-27)
+
+Task group 3 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **The format.** The report set of format version 1 is a type of the tool, and `write` gives the same bytes for the same set.
+- **The reader.** One reader checks a set and names the part it refuses: the format version, the head, a step, a missing dimension, a row whose terms or metrics are wrong, withheld code that still names a repository.
+- **Three fixed sets refused, then corrected.** The fixed sets of group 2 gave the mutants-killed row an empty result where the vocabulary says "not judged". The rows say so now; the page's counts did not change.
+- **Building a set.** `build` makes a set from inputs already read, in the order they were named. It reads no clock, gives every dimension rows or "not measured", carries the terms it uses, and narrows to one project or one refactoring. From the fixed sets' inputs it gives them again, byte for byte, at the three widths.
+- **Checks.** Windows: 577 of 578 tests, the one failure a timing figure under load that passes alone; 78 browser checks. Linux: every check passes, 577 tests and 1 skipped.
+- **Deviations for the owner.** `build` takes types of the dashboard, not of `step`, because the module border forbids naming `step`. The vocabulary's hash is taken over LF line ends. The reader is a file of its own.
+- **Correction.** The times in R204 and its handover are wrong; the commits are one to three hours earlier. R204 carries an amendment.
+- **Not shown yet.** The tool has no command that writes a set; that is group 6.
+
+[Entry](2026-11-27/06-set-file.md).
+
+## R204 The tool's own page shows a report set; the vocabulary's definitions checked, and two faults of the prototype's page found (2026-11-27)
 
 Task group 2 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 

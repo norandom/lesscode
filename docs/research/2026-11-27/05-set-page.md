@@ -113,3 +113,11 @@ directory was removed by mistake when the run was repeated; its log is kept (`da
 
 Results first, with each number's place of evidence. Failures and deviations are named with what was
 done about them. Nothing beyond the page is claimed: the tool does not write a set yet.
+
+## Amendment 2026-11-27, about 15:45 Europe/Berlin (R205)
+
+The times above are wrong, although they say "from the clock". The group's commits are from 14:30
+(`b86a941`) to 14:43 (`ba0f77a`), +01:00, and this entry was committed at 14:53 (`9f837a6`). The
+execution interval was therefore about 14:02 (the owner's approval of the amended tasks, `97ecabc`) to
+14:53. The times in `task_96_handover.md` and in the notes of `spec.json` are wrong in the same way;
+the commit times are the ones to trust. The results are not affected. See [R205](06-set-file.md).

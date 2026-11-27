@@ -217,7 +217,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - Done when those browser checks pass and one picture per scheme and width is in the record.
   - _Requirements: 4.9_
 
-- [ ] 3. The set as a file
+- [x] 3. The set as a file
 - [x] 3.1 (P) What a set is, and the one reader that checks it
   - The set's own types and its format version 1: the head with the tool, the inputs with their
     hashes, the projects with whether each is shown by counts only, the notes, and the steps; each
