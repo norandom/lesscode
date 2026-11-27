@@ -1,0 +1,3820 @@
+{
+  "schema": 1,
+  "kind": "lesscode report set",
+  "tool": {
+    "name": "report-set-gate",
+    "version": "0.0.0"
+  },
+  "as_of": "2026-11-26T13:48:39.489Z",
+  "author": "Marius Ciepluch",
+  "vocabulary": {
+    "file": ".kiro/vocabulary.toml",
+    "sha256": "29d914b32caf2ef32124a88640b93b35fa2239e140a8dc83865ec7c6ad30b650",
+    "terms": {
+      "report-set": {
+        "topic": "refactoring-report",
+        "label": "Report set",
+        "kind": "entity",
+        "definition": "One file that holds several refactorings with their metrics at both revisions.",
+        "broader": [],
+        "values": []
+      },
+      "refactoring": {
+        "topic": "refactoring-report",
+        "label": "Refactoring",
+        "kind": "entity",
+        "definition": "One change to a named scope of code that is meant to preserve behaviour. It is compared at two revisions: before and after.",
+        "broader": [],
+        "values": []
+      },
+      "scope": {
+        "topic": "refactoring-report",
+        "label": "Scope",
+        "kind": "entity",
+        "definition": "The files a refactoring may change. Every metric is taken on these files.",
+        "broader": [],
+        "values": []
+      },
+      "revision": {
+        "topic": "refactoring-report",
+        "label": "Revision",
+        "kind": "enum",
+        "definition": "The state of the scope a value was taken from: before the refactoring or after it.",
+        "broader": [],
+        "values": [
+          "before",
+          "after"
+        ]
+      },
+      "dimension": {
+        "topic": "refactoring-report",
+        "label": "Dimension",
+        "kind": "entity",
+        "definition": "A group of metrics that answer one question about the code, for example mutable state or test strength.",
+        "broader": [],
+        "values": []
+      },
+      "metric": {
+        "topic": "refactoring-report",
+        "label": "Metric",
+        "kind": "entity",
+        "definition": "A property of the scope at one revision that can be counted or checked. Every metric belongs to one dimension.",
+        "broader": [],
+        "values": []
+      },
+      "custom-metric": {
+        "topic": "refactoring-report",
+        "label": "Custom metric",
+        "kind": "entity",
+        "definition": "A metric that is not in this vocabulary. The author of a refactoring states it in their own words; it has no shared definition and cannot be compared across refactorings.",
+        "broader": [],
+        "values": []
+      },
+      "expected-change": {
+        "topic": "refactoring-report",
+        "label": "Expected change",
+        "kind": "enum",
+        "definition": "The change a metric must show from before to after for the refactoring to count as an improvement. no increase above limit: no function that is above its limit gets worse.",
+        "broader": [],
+        "values": [
+          "decrease",
+          "no change",
+          "no increase",
+          "no increase above limit"
+        ]
+      },
+      "metric-result": {
+        "topic": "refactoring-report",
+        "label": "Result",
+        "kind": "enum",
+        "definition": "How a metric changed against its expected change. unchanged: a decrease was expected and the value is the same at both revisions. not judged: there are values but no rule was applied to them. not measured: there is no value.",
+        "broader": [],
+        "values": [
+          "as expected",
+          "not as expected",
+          "unchanged",
+          "not judged",
+          "not measured"
+        ]
+      },
+      "overall-result": {
+        "topic": "refactoring-report",
+        "label": "Overall result",
+        "kind": "enum",
+        "definition": "The results of all metrics of one group for one refactoring, taken together. improved: at least one metric changed as expected and none against. mixed: some changed as expected and some against. worse: none as expected and at least one against. unchanged: no metric changed.",
+        "broader": [],
+        "values": [
+          "improved",
+          "mixed",
+          "worse",
+          "unchanged",
+          "not measured"
+        ]
+      },
+      "evidence-source": {
+        "topic": "refactoring-report",
+        "label": "Evidence",
+        "kind": "enum",
+        "definition": "Where a value is from. measured: lesscode ran the command named as the source. reported: the author of the refactoring supplied the value and lesscode did not check it.",
+        "broader": [],
+        "values": [
+          "measured",
+          "reported"
+        ]
+      },
+      "verdict": {
+        "topic": "refactoring-report",
+        "label": "Verdict",
+        "kind": "enum",
+        "definition": "The decision of lesscode's check on a refactoring. accepted: every check passed. rejected: at least one check failed. not judged: lesscode did not run its check; the values are reported by the author.",
+        "broader": [],
+        "values": [
+          "accepted",
+          "rejected",
+          "not judged"
+        ]
+      },
+      "rejection-reason": {
+        "topic": "refactoring-report",
+        "label": "Rejection reason",
+        "kind": "entity",
+        "definition": "The check that failed when a refactoring was rejected, with the values it failed on.",
+        "broader": [],
+        "values": []
+      },
+      "anonymized-project": {
+        "topic": "refactoring-report",
+        "label": "Anonymized project",
+        "kind": "bool",
+        "definition": "A project whose file and function names are removed from the report, with its repository and its branch. Only its numbers are shown.",
+        "broader": [],
+        "values": []
+      },
+      "project": {
+        "topic": "refactoring-report",
+        "label": "Project",
+        "kind": "entity",
+        "definition": "The code base a refactoring belongs to. A report is about one run, one project or several projects.",
+        "broader": [],
+        "values": []
+      },
+      "run": {
+        "topic": "refactoring-report",
+        "label": "Run",
+        "kind": "entity",
+        "definition": "One execution of lesscode's check on one refactoring. A run records the repository, the branch, both commits, whether there were uncommitted changes, and the tool's version.",
+        "broader": [],
+        "values": []
+      },
+      "repository": {
+        "topic": "refactoring-report",
+        "label": "Repository",
+        "kind": "entity",
+        "definition": "The git repository the run was made in, as a path on the machine of the run.",
+        "broader": [],
+        "values": []
+      },
+      "branch": {
+        "topic": "refactoring-report",
+        "label": "Branch",
+        "kind": "entity",
+        "definition": "The git branch that held the refactoring when it was measured.",
+        "broader": [],
+        "values": []
+      },
+      "commit": {
+        "topic": "refactoring-report",
+        "label": "Commit",
+        "kind": "entity",
+        "definition": "A git commit, named by its hash. A refactoring has two: the commit before it and the commit after it.",
+        "broader": [],
+        "values": []
+      },
+      "uncommitted-changes": {
+        "topic": "refactoring-report",
+        "label": "Uncommitted changes",
+        "kind": "bool",
+        "definition": "Whether tracked files had changes that were not committed when the run began. If so, the commit after does not fully name the code that was measured.",
+        "broader": [],
+        "values": []
+      },
+      "author": {
+        "topic": "refactoring-report",
+        "label": "Author",
+        "kind": "entity",
+        "definition": "The person who answers for a report. Stated by hand by whoever makes the report.",
+        "broader": [],
+        "values": []
+      },
+      "tool": {
+        "topic": "refactoring-report",
+        "label": "Tool",
+        "kind": "entity",
+        "definition": "The program that measured, with its version.",
+        "broader": [],
+        "values": []
+      },
+      "report-date": {
+        "topic": "refactoring-report",
+        "label": "Date",
+        "kind": "entity",
+        "definition": "When the newest run a report was made from ended, in UTC. A report reads no clock: made again from the same inputs, it carries the same date.",
+        "broader": [],
+        "values": []
+      },
+      "simplicity": {
+        "topic": "code-metric",
+        "label": "Simplicity",
+        "kind": "entity",
+        "definition": "The group of dimensions that say whether the code is simpler: mutable state, function complexity and the call graph.",
+        "broader": [],
+        "values": []
+      },
+      "safety": {
+        "topic": "code-metric",
+        "label": "Safety",
+        "kind": "entity",
+        "definition": "The group of dimensions that say whether behaviour is preserved: behaviour preservation and test strength.",
+        "broader": [],
+        "values": []
+      },
+      "cost": {
+        "topic": "code-metric",
+        "label": "Cost",
+        "kind": "entity",
+        "definition": "The group that says what the refactoring cost in size. Size is a guard: it is not the aim of a refactoring.",
+        "broader": [],
+        "values": []
+      },
+      "mutable-state": {
+        "topic": "code-metric",
+        "label": "Mutable state",
+        "kind": "entity",
+        "definition": "The dimension of state that can change while the program runs: where it is written and how many states it can take.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "state-space": {
+        "topic": "code-metric",
+        "label": "State space of a type",
+        "kind": "entity",
+        "definition": "All representable states of one type, each marked as reachable or not and as covered by tests or not.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "state-write-sites": {
+        "topic": "code-metric",
+        "label": "State write sites",
+        "kind": "int",
+        "definition": "Number of calls in the scope's source that write to stored state, found as text by a fixed list of database write calls: the methods execute, add, add_all, commit, flush, delete and merge, and the functions insert, update and delete.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "representable-states": {
+        "topic": "code-metric",
+        "label": "Representable states",
+        "kind": "int",
+        "definition": "Number of distinct states the fields of one type can encode: every combination of values the fields allow.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "reachable-states": {
+        "topic": "code-metric",
+        "label": "Reachable states",
+        "kind": "int",
+        "definition": "Number of representable states that the code of the type can produce.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "tested-states": {
+        "topic": "code-metric",
+        "label": "States covered by tests",
+        "kind": "int",
+        "definition": "Number of reachable states that occurred while the project's tests ran.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "write-only-fields": {
+        "topic": "code-metric",
+        "label": "Write-only fields",
+        "kind": "int",
+        "definition": "Number of fields that are assigned and never read.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "lock-guarded-fields": {
+        "topic": "code-metric",
+        "label": "Lock-guarded fields",
+        "kind": "int",
+        "definition": "Number of fields of state shared between threads that each hold a lock of their own, such as a Mutex, counted by hand from the declaration. Each is a separate place a thread has to lock to read or write it.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "function-complexity": {
+        "topic": "code-metric",
+        "label": "Function complexity",
+        "kind": "entity",
+        "definition": "The dimension of how complex single functions are: branches, nesting, parameters and length.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "cyclomatic-complexity": {
+        "topic": "code-metric",
+        "label": "Cyclomatic complexity",
+        "kind": "int",
+        "definition": "Cyclomatic complexity of one function as kiro-cli code check counts it: 1, plus one per branching construct (if, elif, a loop with a condition, case, catch, a conditional expression), per match arm beyond the first, and per short-circuit operator.",
+        "broader": [
+          "function-complexity"
+        ],
+        "values": []
+      },
+      "call-graph": {
+        "topic": "code-metric",
+        "label": "Call graph",
+        "kind": "entity",
+        "definition": "The dimension of how the functions of the scope depend on each other. Functions are the nodes, calls the edges. The graph is static: an edge says that a call is written in the source, found by name, not that it happens when the code runs.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "function-count": {
+        "topic": "code-metric",
+        "label": "Functions",
+        "kind": "int",
+        "definition": "Number of functions defined in the files of the scope.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "call-edges": {
+        "topic": "code-metric",
+        "label": "Call-graph edges",
+        "kind": "int",
+        "definition": "Number of pairs of functions in the scope where one calls the other.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "cross-file-call-edges": {
+        "topic": "code-metric",
+        "label": "Cross-file call edges",
+        "kind": "int",
+        "definition": "Number of call-graph edges whose two functions are in different files.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "coupled-file-pairs": {
+        "topic": "code-metric",
+        "label": "Coupled file pairs",
+        "kind": "int",
+        "definition": "Number of pairs of files in the scope with at least one call-graph edge between them.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "behaviour-preservation": {
+        "topic": "code-metric",
+        "label": "Behaviour preservation",
+        "kind": "entity",
+        "definition": "The dimension of whether the code does the same after the refactoring as before, as far as the tests can tell.",
+        "broader": [
+          "safety"
+        ],
+        "values": []
+      },
+      "test-result": {
+        "topic": "code-metric",
+        "label": "Test suite result",
+        "kind": "enum",
+        "definition": "Result of the project's test command on the unmodified code of one revision.",
+        "broader": [
+          "behaviour-preservation"
+        ],
+        "values": [
+          "pass",
+          "fail"
+        ]
+      },
+      "test-strength": {
+        "topic": "code-metric",
+        "label": "Test strength",
+        "kind": "entity",
+        "definition": "The dimension of how well the tests detect faults in the scope, measured by mutation testing.",
+        "broader": [
+          "safety"
+        ],
+        "values": []
+      },
+      "mutant": {
+        "topic": "code-metric",
+        "label": "Mutant",
+        "kind": "entity",
+        "definition": "A copy of the code with one small deliberate fault. It is built and tested to see whether the tests detect the fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-killed": {
+        "topic": "code-metric",
+        "label": "Mutants killed",
+        "kind": "int",
+        "definition": "Number of mutants for which at least one test failed: the tests detect that fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-survived": {
+        "topic": "code-metric",
+        "label": "Mutants survived",
+        "kind": "int",
+        "definition": "Number of mutants for which every test passed: the tests do not detect that fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-not-judged": {
+        "topic": "code-metric",
+        "label": "Mutants not judged",
+        "kind": "int",
+        "definition": "Number of mutants that are neither killed nor survived: the mutant or the tests did not build or load, a step reached its time limit, or a command or the machine failed. They say nothing about the tests.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "functions-without-killed-mutant": {
+        "topic": "code-metric",
+        "label": "Functions with no killed mutant",
+        "kind": "int",
+        "definition": "Number of functions in which mutants were run and none was killed: no test detects a fault there. For such a function an unchanged result shows only that the refactoring made nothing worse.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "size": {
+        "topic": "code-metric",
+        "label": "Size",
+        "kind": "entity",
+        "definition": "The dimension of how much code the scope holds.",
+        "broader": [
+          "cost"
+        ],
+        "values": []
+      },
+      "token-count": {
+        "topic": "code-metric",
+        "label": "Tokens",
+        "kind": "int",
+        "definition": "Number of lexical tokens in the files of the scope.",
+        "broader": [
+          "size"
+        ],
+        "values": []
+      },
+      "ast-node-count": {
+        "topic": "code-metric",
+        "label": "AST nodes",
+        "kind": "int",
+        "definition": "Number of syntax-tree nodes in the files of the scope.",
+        "broader": [
+          "size"
+        ],
+        "values": []
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "notes.json",
+      "sha256": "b908e1f6b4b56a2cead770971cef6a0d1f0a1646905fe451e208743ae7bfebc4",
+      "kind": "notes",
+      "ended": null
+    },
+    {
+      "name": "step-1-monitors.json",
+      "sha256": "573a2bc38868c320259c08af8a5b0a739ad7de3255327a89c0850f771a393267",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "step-2-envelope.json",
+      "sha256": "0122d8cfe1009cc94b3093a0e7c1860f8f591e36e73b6a1d91574eea5d04014b",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "step-3-clipboard.json",
+      "sha256": "a920e2db38f3c68e5289d2456edd2e1eb37c7e608d6eb14de712112aba85b372",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "step-4-batch.json",
+      "sha256": "6dcccbc9fac07e8c4a8b903511c9110c3c42197de3c40dabae1f8c9a8bbfb620",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "step-5-shared-frame.json",
+      "sha256": "47c8b3a948338fc5f409a166052c53c8e1a81065a104d40845dca596890f9309",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "check.html",
+      "sha256": "c1d1717b1a73f1dab3090ee91181440ae0ea2cf209bed666c35810c5d6272558",
+      "kind": "report",
+      "ended": "2026-11-26T13:48:39.489Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "name": null,
+      "counts_only": true
+    },
+    {
+      "id": "p2",
+      "name": "drift-rdp",
+      "counts_only": false
+    },
+    {
+      "id": "p3",
+      "name": "lesscode",
+      "counts_only": false
+    }
+  ],
+  "notes": [
+    {
+      "text": "These are the six refactorings of the progress report of 26 November 2026 (research entry R199). Five are reported from that report's table; the sixth is a report page written by lesscode.",
+      "by": "agent, for the prototype gate"
+    },
+    {
+      "text": "The two Python subsystems are 7.5% and 9.8% smaller in tokens, by the same report. Its table does not say which is which, so neither refactoring carries a size.",
+      "by": "agent, for the prototype gate"
+    }
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "project": "p1",
+      "title": "Lifecycle monitors, 7 files",
+      "judged": false,
+      "outcome_from": "the progress report of 2026-11-26 (research entry R199), with entries R138 and R139",
+      "notes": [],
+      "code": {
+        "repository": null,
+        "branch": null,
+        "before": null,
+        "after": null,
+        "uncommitted": null,
+        "withheld": true
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "function-count",
+          "custom": null,
+          "detail": null,
+          "before": 69,
+          "after": 50,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "call-edges",
+          "custom": null,
+          "detail": null,
+          "before": 89,
+          "after": 61,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "coupled-file-pairs",
+          "custom": null,
+          "detail": null,
+          "before": 12,
+          "after": 9,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": "state-write-sites",
+          "custom": null,
+          "detail": null,
+          "before": 12,
+          "after": 11,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199)"
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": "tests of the subsystem",
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199)"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-killed",
+          "custom": null,
+          "detail": "of 4 mutants",
+          "before": 4,
+          "after": 4,
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "research entry R138"
+        }
+      ],
+      "model": null,
+      "run": {
+        "schema": 1,
+        "command": "stated in a step file",
+        "ended": true,
+        "outcome": "The tests of the subsystem pass on both versions",
+        "exit_code": null,
+        "seconds": null,
+        "subject": {
+          "commit": null,
+          "compared_with": null
+        },
+        "faults": {
+          "files": null,
+          "functions": null
+        },
+        "report": {
+          "lenses": [],
+          "functions": [],
+          "refusal": null,
+          "graph": {
+            "before": {
+              "files": [
+                {
+                  "file": "file 1",
+                  "functions": [
+                    "function 1",
+                    "function 2",
+                    "function 3",
+                    "function 4",
+                    "function 5",
+                    "function 6",
+                    "function 7",
+                    "function 8",
+                    "function 9",
+                    "function 10",
+                    "function 11",
+                    "function 12",
+                    "function 13",
+                    "function 14"
+                  ]
+                },
+                {
+                  "file": "file 2",
+                  "functions": [
+                    "function 15",
+                    "function 16",
+                    "function 17",
+                    "function 18",
+                    "function 19",
+                    "function 20",
+                    "function 21",
+                    "function 22",
+                    "function 23",
+                    "function 24",
+                    "function 25",
+                    "function 26",
+                    "function 27",
+                    "function 28",
+                    "function 29",
+                    "function 30",
+                    "function 31"
+                  ]
+                },
+                {
+                  "file": "file 3",
+                  "functions": [
+                    "function 32",
+                    "function 33",
+                    "function 34",
+                    "function 35",
+                    "function 36",
+                    "function 37",
+                    "function 38",
+                    "function 39",
+                    "function 40"
+                  ]
+                },
+                {
+                  "file": "file 4",
+                  "functions": [
+                    "function 41",
+                    "function 42",
+                    "function 43",
+                    "function 44",
+                    "function 45",
+                    "function 46",
+                    "function 47",
+                    "function 48",
+                    "function 49",
+                    "function 50",
+                    "function 51"
+                  ]
+                },
+                {
+                  "file": "file 5",
+                  "functions": [
+                    "function 52",
+                    "function 53",
+                    "function 54",
+                    "function 55",
+                    "function 56",
+                    "function 57",
+                    "function 58",
+                    "function 59",
+                    "function 60"
+                  ]
+                },
+                {
+                  "file": "file 6",
+                  "functions": [
+                    "function 61",
+                    "function 62",
+                    "function 63",
+                    "function 47",
+                    "function 64"
+                  ]
+                },
+                {
+                  "file": "file 7",
+                  "functions": [
+                    "function 65",
+                    "function 29",
+                    "function 66",
+                    "function 67"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "file 4",
+                  "function 41",
+                  "file 4",
+                  "function 42"
+                ],
+                [
+                  "file 4",
+                  "function 43",
+                  "file 4",
+                  "function 45"
+                ],
+                [
+                  "file 4",
+                  "function 47",
+                  "file 4",
+                  "function 43"
+                ],
+                [
+                  "file 4",
+                  "function 47",
+                  "file 4",
+                  "function 44"
+                ],
+                [
+                  "file 4",
+                  "function 47",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 4",
+                  "function 48",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 4",
+                  "function 48",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 4",
+                  "function 48",
+                  "file 6",
+                  "function 47"
+                ],
+                [
+                  "file 4",
+                  "function 49",
+                  "file 4",
+                  "function 41"
+                ],
+                [
+                  "file 3",
+                  "function 36",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 37",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 4",
+                  "function 48"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 32"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 33"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 34"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 35"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 3",
+                  "function 39",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 7",
+                  "function 29"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 24"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 27"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 1",
+                  "function 1",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 1",
+                  "function 2",
+                  "file 1",
+                  "function 11"
+                ],
+                [
+                  "file 1",
+                  "function 3",
+                  "file 1",
+                  "function 2"
+                ],
+                [
+                  "file 1",
+                  "function 3",
+                  "file 1",
+                  "function 5"
+                ],
+                [
+                  "file 1",
+                  "function 5",
+                  "file 1",
+                  "function 7"
+                ],
+                [
+                  "file 1",
+                  "function 7",
+                  "file 1",
+                  "function 6"
+                ],
+                [
+                  "file 1",
+                  "function 7",
+                  "file 1",
+                  "function 9"
+                ],
+                [
+                  "file 1",
+                  "function 8",
+                  "file 1",
+                  "function 10"
+                ],
+                [
+                  "file 1",
+                  "function 11",
+                  "file 1",
+                  "function 9"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 3"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 4"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 8"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 13"
+                ],
+                [
+                  "file 5",
+                  "function 53",
+                  "file 5",
+                  "function 58"
+                ],
+                [
+                  "file 5",
+                  "function 56",
+                  "file 5",
+                  "function 59"
+                ],
+                [
+                  "file 5",
+                  "function 58",
+                  "file 5",
+                  "function 59"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 52"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 53"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 54"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 55"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 56"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 57"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 5",
+                  "function 60"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 7",
+                  "function 29"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 7",
+                  "function 66"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 7",
+                  "function 29",
+                  "file 5",
+                  "function 60"
+                ],
+                [
+                  "file 7",
+                  "function 29",
+                  "file 7",
+                  "function 66"
+                ],
+                [
+                  "file 7",
+                  "function 29",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 7",
+                  "function 66",
+                  "file 2",
+                  "function 24"
+                ],
+                [
+                  "file 6",
+                  "function 61",
+                  "file 6",
+                  "function 62"
+                ],
+                [
+                  "file 6",
+                  "function 61",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 6",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 2",
+                  "function 22"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 6",
+                  "function 63",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 63",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 6",
+                  "function 63",
+                  "file 6",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 64",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 6",
+                  "function 64",
+                  "file 2",
+                  "function 22"
+                ],
+                [
+                  "file 2",
+                  "function 15",
+                  "file 2",
+                  "function 25"
+                ],
+                [
+                  "file 2",
+                  "function 16",
+                  "file 2",
+                  "function 30"
+                ],
+                [
+                  "file 2",
+                  "function 18",
+                  "file 2",
+                  "function 15"
+                ],
+                [
+                  "file 2",
+                  "function 19",
+                  "file 2",
+                  "function 20"
+                ],
+                [
+                  "file 2",
+                  "function 20",
+                  "file 2",
+                  "function 17"
+                ],
+                [
+                  "file 2",
+                  "function 21",
+                  "file 2",
+                  "function 30"
+                ],
+                [
+                  "file 2",
+                  "function 22",
+                  "file 7",
+                  "function 29"
+                ],
+                [
+                  "file 2",
+                  "function 22",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 2",
+                  "function 23",
+                  "file 2",
+                  "function 16"
+                ],
+                [
+                  "file 2",
+                  "function 24",
+                  "file 2",
+                  "function 15"
+                ],
+                [
+                  "file 2",
+                  "function 26",
+                  "file 2",
+                  "function 15"
+                ],
+                [
+                  "file 2",
+                  "function 27",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 2",
+                  "function 29",
+                  "file 2",
+                  "function 15"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 7",
+                  "function 29"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 18"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 19"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 20"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 29"
+                ]
+              ]
+            },
+            "after": {
+              "files": [
+                {
+                  "file": "file 1",
+                  "functions": [
+                    "function 1",
+                    "function 2",
+                    "function 3",
+                    "function 4",
+                    "function 6",
+                    "function 8",
+                    "function 9",
+                    "function 12",
+                    "function 13",
+                    "function 14"
+                  ]
+                },
+                {
+                  "file": "file 2",
+                  "functions": [
+                    "function 17",
+                    "function 20",
+                    "function 22",
+                    "function 23",
+                    "function 24",
+                    "function 25",
+                    "function 26",
+                    "function 27",
+                    "function 28",
+                    "function 29",
+                    "function 30",
+                    "function 68"
+                  ]
+                },
+                {
+                  "file": "file 3",
+                  "functions": [
+                    "function 32",
+                    "function 33",
+                    "function 34",
+                    "function 36",
+                    "function 37",
+                    "function 38",
+                    "function 39",
+                    "function 40"
+                  ]
+                },
+                {
+                  "file": "file 4",
+                  "functions": [
+                    "function 41",
+                    "function 42",
+                    "function 43",
+                    "function 45",
+                    "function 46",
+                    "function 47",
+                    "function 48",
+                    "function 49",
+                    "function 69",
+                    "function 50"
+                  ]
+                },
+                {
+                  "file": "file 5",
+                  "functions": [
+                    "function 58",
+                    "function 59",
+                    "function 60"
+                  ]
+                },
+                {
+                  "file": "file 6",
+                  "functions": [
+                    "function 61",
+                    "function 62",
+                    "function 63",
+                    "function 64"
+                  ]
+                },
+                {
+                  "file": "file 7",
+                  "functions": [
+                    "function 65",
+                    "function 66",
+                    "function 70"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "file 4",
+                  "function 41",
+                  "file 4",
+                  "function 42"
+                ],
+                [
+                  "file 4",
+                  "function 43",
+                  "file 4",
+                  "function 45"
+                ],
+                [
+                  "file 4",
+                  "function 47",
+                  "file 4",
+                  "function 43"
+                ],
+                [
+                  "file 4",
+                  "function 47",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 4",
+                  "function 48",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 4",
+                  "function 48",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 4",
+                  "function 49",
+                  "file 4",
+                  "function 41"
+                ],
+                [
+                  "file 3",
+                  "function 36",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 37",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 4",
+                  "function 48"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 32"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 33"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 3",
+                  "function 34"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 3",
+                  "function 38",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 3",
+                  "function 39",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 24"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 27"
+                ],
+                [
+                  "file 3",
+                  "function 40",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 1",
+                  "function 1",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 1",
+                  "function 2",
+                  "file 1",
+                  "function 9"
+                ],
+                [
+                  "file 1",
+                  "function 3",
+                  "file 1",
+                  "function 2"
+                ],
+                [
+                  "file 1",
+                  "function 3",
+                  "file 1",
+                  "function 6"
+                ],
+                [
+                  "file 1",
+                  "function 3",
+                  "file 1",
+                  "function 9"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 3"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 4"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 8"
+                ],
+                [
+                  "file 1",
+                  "function 14",
+                  "file 1",
+                  "function 13"
+                ],
+                [
+                  "file 5",
+                  "function 58",
+                  "file 5",
+                  "function 59"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 58"
+                ],
+                [
+                  "file 5",
+                  "function 60",
+                  "file 5",
+                  "function 59"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 1",
+                  "function 12"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 5",
+                  "function 60"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 7",
+                  "function 66"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 28"
+                ],
+                [
+                  "file 7",
+                  "function 65",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 7",
+                  "function 66",
+                  "file 2",
+                  "function 24"
+                ],
+                [
+                  "file 6",
+                  "function 61",
+                  "file 6",
+                  "function 62"
+                ],
+                [
+                  "file 6",
+                  "function 61",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 2",
+                  "function 22"
+                ],
+                [
+                  "file 6",
+                  "function 62",
+                  "file 2",
+                  "function 23"
+                ],
+                [
+                  "file 6",
+                  "function 63",
+                  "file 4",
+                  "function 47"
+                ],
+                [
+                  "file 6",
+                  "function 63",
+                  "file 4",
+                  "function 49"
+                ],
+                [
+                  "file 6",
+                  "function 64",
+                  "file 4",
+                  "function 46"
+                ],
+                [
+                  "file 6",
+                  "function 64",
+                  "file 2",
+                  "function 22"
+                ],
+                [
+                  "file 2",
+                  "function 20",
+                  "file 2",
+                  "function 17"
+                ],
+                [
+                  "file 2",
+                  "function 22",
+                  "file 2",
+                  "function 29"
+                ],
+                [
+                  "file 2",
+                  "function 23",
+                  "file 2",
+                  "function 30"
+                ],
+                [
+                  "file 2",
+                  "function 24",
+                  "file 2",
+                  "function 25"
+                ],
+                [
+                  "file 2",
+                  "function 26",
+                  "file 2",
+                  "function 25"
+                ],
+                [
+                  "file 2",
+                  "function 27",
+                  "file 2",
+                  "function 26"
+                ],
+                [
+                  "file 2",
+                  "function 29",
+                  "file 2",
+                  "function 25"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 20"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 25"
+                ],
+                [
+                  "file 2",
+                  "function 30",
+                  "file 2",
+                  "function 29"
+                ]
+              ]
+            }
+          },
+          "shapes": []
+        },
+        "next": []
+      }
+    },
+    {
+      "id": "2",
+      "project": "p1",
+      "title": "Report envelope, 6 files",
+      "judged": false,
+      "outcome_from": "the progress report of 2026-11-26 (research entry R199), with entry R138",
+      "notes": [],
+      "code": {
+        "repository": null,
+        "branch": null,
+        "before": null,
+        "after": null,
+        "uncommitted": null,
+        "withheld": true
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "function-count",
+          "custom": null,
+          "detail": null,
+          "before": 102,
+          "after": 63,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "call-edges",
+          "custom": null,
+          "detail": null,
+          "before": 145,
+          "after": 101,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "coupled-file-pairs",
+          "custom": null,
+          "detail": null,
+          "before": 10,
+          "after": 10,
+          "expected": "decrease",
+          "result": "unchanged",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": "state-write-sites",
+          "custom": null,
+          "detail": null,
+          "before": 4,
+          "after": 4,
+          "expected": "decrease",
+          "result": "unchanged",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199)"
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": "tests of the subsystem",
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199)"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-killed",
+          "custom": null,
+          "detail": "of 4 mutants",
+          "before": 4,
+          "after": 4,
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "research entry R138"
+        }
+      ],
+      "model": {
+        "check": null
+      },
+      "run": {
+        "schema": 1,
+        "command": "stated in a step file",
+        "ended": true,
+        "outcome": "The tests of the subsystem pass on both versions",
+        "exit_code": null,
+        "seconds": null,
+        "subject": {
+          "commit": null,
+          "compared_with": null
+        },
+        "faults": {
+          "files": null,
+          "functions": null
+        },
+        "report": {
+          "lenses": [],
+          "functions": [],
+          "refusal": null,
+          "graph": {
+            "before": {
+              "files": [
+                {
+                  "file": "file 8",
+                  "functions": [
+                    "function 71",
+                    "function 72",
+                    "function 73",
+                    "function 74",
+                    "function 75",
+                    "function 76",
+                    "function 77",
+                    "function 78",
+                    "function 79",
+                    "function 80",
+                    "function 81",
+                    "function 82",
+                    "function 83",
+                    "function 84",
+                    "function 85",
+                    "function 86",
+                    "function 87",
+                    "function 88",
+                    "function 89",
+                    "function 90",
+                    "function 91",
+                    "function 92",
+                    "function 93"
+                  ]
+                },
+                {
+                  "file": "file 9",
+                  "functions": [
+                    "function 71",
+                    "function 94",
+                    "function 95",
+                    "function 96",
+                    "function 97",
+                    "function 98",
+                    "function 99",
+                    "function 100",
+                    "function 69"
+                  ]
+                },
+                {
+                  "file": "file 10",
+                  "functions": [
+                    "function 101",
+                    "function 102",
+                    "function 103",
+                    "function 104",
+                    "function 105",
+                    "function 106",
+                    "function 107",
+                    "function 108",
+                    "function 109",
+                    "function 110",
+                    "function 51"
+                  ]
+                },
+                {
+                  "file": "file 11",
+                  "functions": [
+                    "function 111",
+                    "function 112",
+                    "function 113",
+                    "function 114",
+                    "function 115",
+                    "function 116",
+                    "function 117",
+                    "function 118",
+                    "function 119",
+                    "function 120",
+                    "function 121",
+                    "function 122",
+                    "function 123",
+                    "function 124",
+                    "function 125",
+                    "function 126",
+                    "function 127",
+                    "function 128",
+                    "function 129",
+                    "function 130",
+                    "function 131"
+                  ]
+                },
+                {
+                  "file": "file 12",
+                  "functions": [
+                    "function 132",
+                    "function 133",
+                    "function 70"
+                  ]
+                },
+                {
+                  "file": "file 13",
+                  "functions": [
+                    "function 134",
+                    "function 135",
+                    "function 136",
+                    "function 137",
+                    "function 138",
+                    "function 139",
+                    "function 140",
+                    "function 141",
+                    "function 142",
+                    "function 143",
+                    "function 144",
+                    "function 145",
+                    "function 146",
+                    "function 147",
+                    "function 148",
+                    "function 149",
+                    "function 150",
+                    "function 151",
+                    "function 152",
+                    "function 153",
+                    "function 154",
+                    "function 155",
+                    "function 93",
+                    "function 156",
+                    "function 157",
+                    "function 158",
+                    "function 159",
+                    "function 160",
+                    "function 161",
+                    "function 162",
+                    "function 163",
+                    "function 164",
+                    "function 165",
+                    "function 166",
+                    "function 167"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "file 13",
+                  "function 134",
+                  "file 13",
+                  "function 138"
+                ],
+                [
+                  "file 13",
+                  "function 135",
+                  "file 13",
+                  "function 140"
+                ],
+                [
+                  "file 13",
+                  "function 136",
+                  "file 13",
+                  "function 138"
+                ],
+                [
+                  "file 13",
+                  "function 137",
+                  "file 13",
+                  "function 138"
+                ],
+                [
+                  "file 13",
+                  "function 139",
+                  "file 13",
+                  "function 146"
+                ],
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 142"
+                ],
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 143"
+                ],
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 144"
+                ],
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 145"
+                ],
+                [
+                  "file 13",
+                  "function 142",
+                  "file 13",
+                  "function 141"
+                ],
+                [
+                  "file 13",
+                  "function 143",
+                  "file 13",
+                  "function 149"
+                ],
+                [
+                  "file 13",
+                  "function 144",
+                  "file 13",
+                  "function 141"
+                ],
+                [
+                  "file 13",
+                  "function 145",
+                  "file 13",
+                  "function 141"
+                ],
+                [
+                  "file 13",
+                  "function 145",
+                  "file 13",
+                  "function 147"
+                ],
+                [
+                  "file 13",
+                  "function 145",
+                  "file 13",
+                  "function 152"
+                ],
+                [
+                  "file 13",
+                  "function 148",
+                  "file 13",
+                  "function 151"
+                ],
+                [
+                  "file 13",
+                  "function 150",
+                  "file 13",
+                  "function 151"
+                ],
+                [
+                  "file 13",
+                  "function 153",
+                  "file 13",
+                  "function 138"
+                ],
+                [
+                  "file 13",
+                  "function 154",
+                  "file 13",
+                  "function 139"
+                ],
+                [
+                  "file 13",
+                  "function 155",
+                  "file 13",
+                  "function 141"
+                ],
+                [
+                  "file 11",
+                  "function 111",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 11",
+                  "function 115",
+                  "file 11",
+                  "function 123"
+                ],
+                [
+                  "file 11",
+                  "function 117",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 11",
+                  "function 118",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 11",
+                  "function 120",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 11",
+                  "function 121",
+                  "file 11",
+                  "function 129"
+                ],
+                [
+                  "file 11",
+                  "function 122",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 122",
+                  "file 11",
+                  "function 111"
+                ],
+                [
+                  "file 11",
+                  "function 127",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 127",
+                  "file 11",
+                  "function 111"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 129"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 82"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 83"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 84"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 85"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 86"
+                ],
+                [
+                  "file 8",
+                  "function 72",
+                  "file 8",
+                  "function 80"
+                ],
+                [
+                  "file 8",
+                  "function 74",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 8",
+                  "function 75",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 8",
+                  "function 75",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 75",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 76",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 8",
+                  "function 76",
+                  "file 11",
+                  "function 116"
+                ],
+                [
+                  "file 8",
+                  "function 76",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 76",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 113"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 118"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 125"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 8",
+                  "function 75"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 8",
+                  "function 76"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 8",
+                  "function 78"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 8",
+                  "function 79"
+                ],
+                [
+                  "file 8",
+                  "function 78",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 8",
+                  "function 78",
+                  "file 11",
+                  "function 116"
+                ],
+                [
+                  "file 8",
+                  "function 78",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 78",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 78",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 8",
+                  "function 79",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 80",
+                  "file 8",
+                  "function 72"
+                ],
+                [
+                  "file 8",
+                  "function 80",
+                  "file 8",
+                  "function 87"
+                ],
+                [
+                  "file 8",
+                  "function 81",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 82",
+                  "file 8",
+                  "function 90"
+                ],
+                [
+                  "file 8",
+                  "function 83",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 8",
+                  "function 85",
+                  "file 11",
+                  "function 129"
+                ],
+                [
+                  "file 8",
+                  "function 86",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 8",
+                  "function 86",
+                  "file 11",
+                  "function 123"
+                ],
+                [
+                  "file 8",
+                  "function 87",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 88",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 88",
+                  "file 8",
+                  "function 91"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 74"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 77"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 80"
+                ],
+                [
+                  "file 8",
+                  "function 90",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 90",
+                  "file 8",
+                  "function 91"
+                ],
+                [
+                  "file 8",
+                  "function 91",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 91",
+                  "file 8",
+                  "function 73"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 8",
+                  "function 81"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 8",
+                  "function 88"
+                ],
+                [
+                  "file 9",
+                  "function 71",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 9",
+                  "function 94",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 94",
+                  "file 8",
+                  "function 89"
+                ],
+                [
+                  "file 9",
+                  "function 95",
+                  "file 12",
+                  "function 133"
+                ],
+                [
+                  "file 9",
+                  "function 96",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 96",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 9",
+                  "function 97",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 97",
+                  "file 11",
+                  "function 127"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 9",
+                  "function 94"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 9",
+                  "function 95"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 9",
+                  "function 96"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 8",
+                  "function 92"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 9",
+                  "function 94"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 9",
+                  "function 95"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 9",
+                  "function 96"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 114"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 122"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 8",
+                  "function 89"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 9",
+                  "function 97"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 11",
+                  "function 122"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 11",
+                  "function 127"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 103"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 105"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 107"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 108"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 109"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 110"
+                ],
+                [
+                  "file 10",
+                  "function 102",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 114"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 117"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 118"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 119"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 10",
+                  "function 104",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 105",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 106",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 10",
+                  "function 106",
+                  "file 10",
+                  "function 104"
+                ],
+                [
+                  "file 10",
+                  "function 107",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 108",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 108",
+                  "file 11",
+                  "function 127"
+                ],
+                [
+                  "file 10",
+                  "function 110",
+                  "file 10",
+                  "function 102"
+                ],
+                [
+                  "file 10",
+                  "function 110",
+                  "file 10",
+                  "function 106"
+                ]
+              ]
+            },
+            "after": {
+              "files": [
+                {
+                  "file": "file 8",
+                  "functions": [
+                    "function 71",
+                    "function 73",
+                    "function 74",
+                    "function 77",
+                    "function 80",
+                    "function 81",
+                    "function 87",
+                    "function 88",
+                    "function 89",
+                    "function 90",
+                    "function 91",
+                    "function 92",
+                    "function 168"
+                  ]
+                },
+                {
+                  "file": "file 9",
+                  "functions": [
+                    "function 71",
+                    "function 169",
+                    "function 170",
+                    "function 97",
+                    "function 98",
+                    "function 99",
+                    "function 100",
+                    "function 171"
+                  ]
+                },
+                {
+                  "file": "file 10",
+                  "functions": [
+                    "function 101",
+                    "function 102",
+                    "function 103",
+                    "function 172",
+                    "function 105",
+                    "function 106",
+                    "function 107",
+                    "function 108",
+                    "function 109",
+                    "function 50"
+                  ]
+                },
+                {
+                  "file": "file 11",
+                  "functions": [
+                    "function 173",
+                    "function 112",
+                    "function 113",
+                    "function 114",
+                    "function 115",
+                    "function 116",
+                    "function 117",
+                    "function 118",
+                    "function 119",
+                    "function 120",
+                    "function 121",
+                    "function 122",
+                    "function 123",
+                    "function 124",
+                    "function 125",
+                    "function 126",
+                    "function 127",
+                    "function 128",
+                    "function 129",
+                    "function 130"
+                  ]
+                },
+                {
+                  "file": "file 12",
+                  "functions": [
+                    "function 132",
+                    "function 133",
+                    "function 70"
+                  ]
+                },
+                {
+                  "file": "file 13",
+                  "functions": [
+                    "function 138",
+                    "function 139",
+                    "function 141",
+                    "function 143",
+                    "function 174",
+                    "function 153",
+                    "function 154",
+                    "function 155",
+                    "function 69"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 143"
+                ],
+                [
+                  "file 13",
+                  "function 141",
+                  "file 13",
+                  "function 174"
+                ],
+                [
+                  "file 13",
+                  "function 153",
+                  "file 13",
+                  "function 138"
+                ],
+                [
+                  "file 13",
+                  "function 154",
+                  "file 13",
+                  "function 139"
+                ],
+                [
+                  "file 13",
+                  "function 155",
+                  "file 13",
+                  "function 141"
+                ],
+                [
+                  "file 11",
+                  "function 173",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 114",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 11",
+                  "function 115",
+                  "file 11",
+                  "function 123"
+                ],
+                [
+                  "file 11",
+                  "function 117",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 11",
+                  "function 118",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 11",
+                  "function 120",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 11",
+                  "function 121",
+                  "file 11",
+                  "function 129"
+                ],
+                [
+                  "file 11",
+                  "function 122",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 122",
+                  "file 11",
+                  "function 173"
+                ],
+                [
+                  "file 11",
+                  "function 127",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 11",
+                  "function 127",
+                  "file 11",
+                  "function 173"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 123"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 11",
+                  "function 129"
+                ],
+                [
+                  "file 8",
+                  "function 71",
+                  "file 8",
+                  "function 90"
+                ],
+                [
+                  "file 8",
+                  "function 74",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 113"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 116"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 118"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 125"
+                ],
+                [
+                  "file 8",
+                  "function 77",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 8",
+                  "function 80",
+                  "file 8",
+                  "function 87"
+                ],
+                [
+                  "file 8",
+                  "function 81",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 87",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 88",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 88",
+                  "file 8",
+                  "function 91"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 74"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 77"
+                ],
+                [
+                  "file 8",
+                  "function 89",
+                  "file 8",
+                  "function 80"
+                ],
+                [
+                  "file 8",
+                  "function 90",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 90",
+                  "file 8",
+                  "function 91"
+                ],
+                [
+                  "file 8",
+                  "function 91",
+                  "file 13",
+                  "function 153"
+                ],
+                [
+                  "file 8",
+                  "function 91",
+                  "file 8",
+                  "function 73"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 13",
+                  "function 154"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 8",
+                  "function 81"
+                ],
+                [
+                  "file 8",
+                  "function 92",
+                  "file 8",
+                  "function 88"
+                ],
+                [
+                  "file 9",
+                  "function 71",
+                  "file 11",
+                  "function 128"
+                ],
+                [
+                  "file 9",
+                  "function 169",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 169",
+                  "file 11",
+                  "function 126"
+                ],
+                [
+                  "file 9",
+                  "function 169",
+                  "file 8",
+                  "function 89"
+                ],
+                [
+                  "file 9",
+                  "function 170",
+                  "file 12",
+                  "function 133"
+                ],
+                [
+                  "file 9",
+                  "function 97",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 97",
+                  "file 11",
+                  "function 127"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 9",
+                  "function 169"
+                ],
+                [
+                  "file 9",
+                  "function 98",
+                  "file 9",
+                  "function 170"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 8",
+                  "function 92"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 9",
+                  "function 169"
+                ],
+                [
+                  "file 9",
+                  "function 99",
+                  "file 9",
+                  "function 170"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 114"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 11",
+                  "function 122"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 8",
+                  "function 89"
+                ],
+                [
+                  "file 9",
+                  "function 100",
+                  "file 9",
+                  "function 97"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 11",
+                  "function 122"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 11",
+                  "function 127"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 102"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 103"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 105"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 106"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 107"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 108"
+                ],
+                [
+                  "file 10",
+                  "function 101",
+                  "file 10",
+                  "function 109"
+                ],
+                [
+                  "file 10",
+                  "function 102",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 114"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 115"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 117"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 118"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 119"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 120"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 121"
+                ],
+                [
+                  "file 10",
+                  "function 103",
+                  "file 11",
+                  "function 124"
+                ],
+                [
+                  "file 10",
+                  "function 172",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 105",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 106",
+                  "file 11",
+                  "function 112"
+                ],
+                [
+                  "file 10",
+                  "function 106",
+                  "file 10",
+                  "function 172"
+                ],
+                [
+                  "file 10",
+                  "function 107",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 108",
+                  "file 12",
+                  "function 132"
+                ],
+                [
+                  "file 10",
+                  "function 108",
+                  "file 11",
+                  "function 127"
+                ]
+              ]
+            }
+          },
+          "shapes": []
+        },
+        "next": []
+      }
+    },
+    {
+      "id": "3",
+      "project": "p2",
+      "title": "Clipboard lease",
+      "judged": false,
+      "outcome_from": "research entry R160",
+      "notes": [],
+      "code": {
+        "repository": null,
+        "branch": null,
+        "before": null,
+        "after": null,
+        "uncommitted": null,
+        "withheld": false
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "call-graph",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": null,
+          "custom": {
+            "label": "cells holding the lease",
+            "definition": "Number of fields of the clipboard code that hold a part of the clipboard lease, counted by hand from their declarations."
+          },
+          "detail": null,
+          "before": 3,
+          "after": 1,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": null,
+          "custom": {
+            "label": "conditions",
+            "definition": "Number of if conditions in the part of the file that holds the clipboard lease, counted in the text."
+          },
+          "detail": null,
+          "before": 5,
+          "after": 3,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": "416 tests of the project",
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        }
+      ],
+      "model": {
+        "check": {
+          "verdict": "endpoint lowered the process",
+          "compared": [
+            {
+              "measure": "share of first replies accepted",
+              "reference": 0.85,
+              "now": 0.55,
+              "tolerance": 0.1
+            },
+            {
+              "measure": "seconds per accepted answer",
+              "reference": 40,
+              "now": 41,
+              "tolerance": 15
+            }
+          ]
+        }
+      },
+      "run": {
+        "schema": 1,
+        "command": "stated in a step file",
+        "ended": true,
+        "outcome": "416 tests pass before and after",
+        "exit_code": null,
+        "seconds": null,
+        "subject": {
+          "branch": null,
+          "commit": null,
+          "compared_with": null
+        },
+        "faults": {},
+        "report": {
+          "lenses": [],
+          "functions": [],
+          "refusal": null,
+          "graph": null,
+          "shapes": []
+        },
+        "next": []
+      }
+    }
+  ]
+}

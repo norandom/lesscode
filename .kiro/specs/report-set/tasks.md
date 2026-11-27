@@ -131,7 +131,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     - `kiro-cli vocab validate` reports no finding, with its output kept as the task's evidence.
   - _Boundary: dashboard::vocabulary, .kiro/vocabulary.toml, .dagger/main.go_
   - _Requirements: 10.7, 10.8, 10.9_
-- [ ] 2.1 The page shows a set that is written into it (can fail)
+- [x] 2.1 The page shows a set that is written into it (can fail)
   - The tool's own page gets a third place where data can stand, beside the run's stream and the
     run itself. With a set there, the page shows the set; with none, it shows what it shows today.
   - The set is shown in this order: which set, as of when, the tool's version and the inputs; the

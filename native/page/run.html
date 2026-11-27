@@ -10,17 +10,19 @@
   --bg: #f7f8fa; --panel: #ffffff; --line: #d3d5db; --ink: #1f2329; --quiet: #5c6370; --hover: #e9ebf0;
   --select: #d4e2ff; --focus: #3574f0; --ok: #1f8a4c; --warn: #b26a00; --bad: #c9352b; --off: #8c93a0;
   --ok-bg: #dff3e6; --warn-bg: #fdefd3; --bad-bg: #fbe1df;
+  /* The bars of a set: one hue, the lighter step before, the darker after. */
+  --bar-before: #89abf1; --bar-after: #2f62cc;
   --ui: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #1e1f22; --panel: #2b2d30; --line: #43454a; --ink: #dfe1e5; --quiet: #9da0a8; --hover: #393b40;
   --select: #2e436e; --focus: #548af7; --ok: #5fad65; --warn: #d6a24a; --bad: #e0685f; --off: #7a7e85;
-  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; color-scheme: dark } }
+  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; --bar-before: #3a5a9e; --bar-after: #548af7; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #1e1f22; --panel: #2b2d30; --line: #43454a; --ink: #dfe1e5; --quiet: #9da0a8; --hover: #393b40;
   --select: #2e436e; --focus: #548af7; --ok: #5fad65; --warn: #d6a24a; --bad: #e0685f; --off: #7a7e85;
-  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; color-scheme: dark }
+  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; --bar-before: #3a5a9e; --bar-after: #548af7; color-scheme: dark }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 var(--ui); }
@@ -125,6 +127,74 @@ th { color: var(--quiet); font-weight: 500; } td.num { font-variant-numeric: tab
 .foot { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 3px 10px; background: var(--panel); border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
 .big { padding: 40px 20px; max-width: 70ch; margin: 0 auto; }
 @media (max-width: 640px) { .main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 38%) minmax(0, 1fr); } .tree { border-right: 0; border-bottom: 1px solid var(--line); } }
+/* A report set: several steps on one page that scrolls as a whole, and lays itself out for paper. */
+:root[data-mode="set"], :root[data-mode="set"] body, :root[data-mode="set"] #app { height: auto; }
+:root[data-mode="set"] #app { display: block; }
+.set.body { overflow: visible; max-width: 1100px; margin: 0 auto; padding: 14px 16px 40px; }
+.set h1 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; max-width: 46em; }
+.set .sub { color: var(--quiet); margin: 0 0 12px; max-width: none; }
+.set .q { color: var(--quiet); font-weight: 400; }
+.set td .q { display: block; font-size: 12px; } .set td.none { color: var(--quiet); }
+.set td div + div { margin-top: 3px; }
+.set h2 { font-size: 16px; margin: 18px 0 6px; } .set p, .set ul { max-width: 86ch; }
+/* The head of a report: what it is, whose it is, what made it. */
+.set .kicker { color: var(--quiet); font-weight: 600; margin: 0 0 2px; }
+.set dl.meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 6px 0 12px; max-width: 100ch; }
+.meta dt { color: var(--quiet); } .meta dd { margin: 0; overflow-wrap: anywhere; } .meta.head dd { font-weight: 600; }
+/* The answer first: a row of headline numbers, then the metrics as bars, then one row per refactoring. */
+.set ul.kpis { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; padding: 0; margin: 0 0 12px; max-width: none; }
+.kpi { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 8px 10px; }
+.kpi .klabel, .kpi .q { display: block; } .kpi .klabel { color: var(--quiet); }
+.kpi .kvalue { display: block; font-size: 26px; font-weight: 600; line-height: 1.25; } .kpi small { font-size: 13px; font-weight: 400; color: var(--quiet); }
+.set table.results th[scope="row"], .set table.revs th[scope="row"] { color: var(--ink); font-weight: 600; min-width: 10em; } .set table.results a, .set table.revs a { color: inherit; text-decoration: none; }
+.set table.revs { margin: 0 0 6px; } .set table.revs code { white-space: nowrap; }
+.set td .l { display: block; } .set td.res { white-space: nowrap; }
+/* A result: the mark carries the colour, the words keep the colour of text. */
+.rm { white-space: nowrap; } .rm i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; background: var(--off); }
+.rm i.ok { background: var(--ok); } .rm i.bad { background: var(--bad); } .rm i.warn { background: var(--warn); }
+.rm i.neutral { background: var(--off); border-radius: 50%; } .rm i.none { background: transparent; box-shadow: inset 0 0 0 1px var(--off); }
+.set h3 .q { font-size: 13px; }
+/* Bars, before and after: thin, square at the baseline, round at the end, the value at the tip. */
+.bars { margin: 0 0 12px; max-width: 900px; } .set .bgroup { font-weight: 600; margin: 8px 0 2px; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--quiet); font-size: 12px; margin: 0 0 4px; }
+.sw2 { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.sw2.b, .bl i.b { background: var(--bar-before); } .sw2.a, .bl i.a { background: var(--bar-after); }
+.brow { display: grid; grid-template-columns: minmax(8em, 13em) minmax(0, 1fr) minmax(10em, 15em); gap: 2px 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.bname .q, .bres .q { display: block; font-size: 12px; } .bres .num { font-variant-numeric: tabular-nums; margin-right: 10px; }
+.btrack { border-left: 1px solid var(--off); display: grid; gap: 2px; padding: 1px 0; min-width: 0; }
+.bl { display: flex; align-items: center; gap: 6px; height: 10px; }
+.bl i { display: block; flex: none; height: 10px; width: calc((100% - 5em) * var(--f)); border-radius: 0 4px 4px 0; }
+.bl span { font-size: 11px; line-height: 10px; font-variant-numeric: tabular-nums; }
+.btext { padding-left: 6px; }
+@media (max-width: 640px) { .brow { grid-template-columns: minmax(0, 1fr); } }
+/* Terms and their definitions, from the vocabulary of the set. */
+.set dl.gloss { display: grid; grid-template-columns: minmax(9em, max-content) minmax(0, 1fr); gap: 4px 16px; margin: 0 0 12px; max-width: 110ch; }
+.gloss dt { font-weight: 600; } .gloss dd { margin: 0; } .gloss dt.l1 { padding-left: 14px; } .gloss dt.l2 { padding-left: 28px; font-weight: 400; }
+.appendix { border-top: 2px solid var(--line); margin-top: 26px; padding-top: 4px; }
+@media (max-width: 640px) { .set dl.gloss { grid-template-columns: minmax(0, 1fr); } .gloss dd { margin: 0 0 6px 14px; } }
+.setbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; color: var(--quiet); }
+.setbar button, .setbar .pick { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); padding: 4px 10px; cursor: pointer; }
+.setbar input { margin-left: 8px; max-width: 100%; }
+.set .notice { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 10px; }
+.setstep { border-top: 2px solid var(--line); margin-top: 22px; padding-top: 10px; }
+.set .verdict h3 { margin-top: 0; } .set.body details { max-width: none; }
+.set p.limit { margin: 0 0 12px; }
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --bg: #ffffff; --panel: #ffffff; --line: #d3d5db; --ink: #1f2329; --quiet: #5c6370; --hover: #e9ebf0;
+    --select: #d4e2ff; --focus: #3574f0; --ok: #1f8a4c; --warn: #b26a00; --bad: #c9352b; --off: #8c93a0;
+    --ok-bg: #dff3e6; --warn-bg: #fdefd3; --bad-bg: #fbe1df; --bar-before: #89abf1; --bar-after: #2f62cc; color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .noprint { display: none !important; }
+  .set.body { max-width: none; padding: 0; }
+  .set .wide { overflow: visible; }
+  figure, tr, .tile, .cell, .verdict, .kpi, .brow, .gloss dd { break-inside: avoid; }
+  figure.bars { break-inside: auto; }
+  h1, h2, h3, h4, summary, .bgroup, .legend2, .gloss dt { break-after: avoid; }
+  .appendix { break-before: page; border-top: 0; margin-top: 0; }
+  details::details-content { content-visibility: visible; }
+  @page { size: A4; margin: 14mm; }
+}
 </style>
 </head>
 <body>
@@ -134,6 +204,8 @@ th { color: var(--quiet); font-weight: 500; } td.num { font-variant-numeric: tab
 // Filled by the tool: the address of the run's stream while it goes on, or the run itself at its end.
 const events = /*EVENTS*/null;
 const data = /*DATA*/null;
+// A report set written into the page: several steps, each a run.
+const set = /*SET*/null;
 </script>
 <script>
 (function () {
@@ -143,11 +215,12 @@ const data = /*DATA*/null;
   var QUIET = 15, STOPPED = 60;
 
   // What the page knows. Drawn from this and from nothing else.
-  var store = { snapshot: null, problem: null, linked: null, listeners: [] };
+  var store = { snapshot: null, problem: null, linked: null, listeners: [], shown: null, shownFrom: null, message: null };
   var seen = { reads: 0, misses: 0, different: 0, failures: 0, last: '' };
   function note() {
     var root = document.documentElement;
     root.dataset.state = stateOf();
+    root.dataset.mode = store.shown ? 'set' : 'run';
     root.dataset.reads = seen.reads; root.dataset.misses = seen.misses;
     root.dataset.different = seen.different; root.dataset.failures = seen.failures;
     root.dataset.sideways = String(root.scrollWidth > root.clientWidth + 1);
@@ -179,6 +252,7 @@ const data = /*DATA*/null;
     return isFinite(t) ? Math.max(0, (Date.now() - t) / 1000) : Infinity;
   }
   function stateOf() {
+    if (store.shown) return 'set';
     if (store.problem) return 'cannot-read';
     var s = store.snapshot;
     if (!s) return 'waiting';
@@ -191,6 +265,58 @@ const data = /*DATA*/null;
   // How the snapshot travels: inside the page, or over the tool's stream.
   var opened = Date.now();
   if (data !== null) take(data);
+
+  // A report set: written into the page, or handed to it as a file. The same check for both.
+  var SET_FORMAT = 1;
+  // The verdicts of the endpoint check (Requirement 13); the second makes a refactoring's results not valid.
+  var ENDPOINT = ['endpoint as at the reference', 'endpoint lowered the process'];
+  function checkSet(v) {
+    if (v === null || typeof v !== 'object' || Array.isArray(v)) return 'The file holds no record at its top';
+    if (v.kind !== 'lesscode report set') return 'kind: the file does not say that it is a lesscode report set';
+    if (typeof v.schema !== 'number') return 'schema: the set states no format version';
+    if (v.schema > SET_FORMAT) return 'schema: the set was written in format ' + v.schema + ', and this page reads format ' + SET_FORMAT;
+    if (v.tool === null || typeof v.tool !== 'object') return 'tool: the part is missing';
+    var parts = ['inputs', 'projects', 'notes', 'steps'];
+    for (var i = 0; i < parts.length; i += 1) if (!Array.isArray(v[parts[i]])) return parts[i] + ': the part is missing';
+    if (v.vocabulary === null || typeof v.vocabulary !== 'object' || v.vocabulary.terms === null || typeof v.vocabulary.terms !== 'object') return 'vocabulary: the set carries no terms, so its metrics cannot be named';
+    for (var k = 0; k < v.steps.length; k += 1) {
+      var s = v.steps[k], at = 'steps[' + k + ']';
+      if (s === null || typeof s !== 'object') return at + ': it is not a record';
+      if (typeof s.id !== 'string' || typeof s.project !== 'string' || typeof s.title !== 'string') return at + ': its number, its project or its title is missing';
+      if (s.run === null || typeof s.run !== 'object' || s.run.schema !== 1) return at + '.run: it is not a run of format 1';
+      if (s.code === null || typeof s.code !== 'object' || Array.isArray(s.code)) return at + '.code: the code the refactoring is about is missing';
+      if (!Array.isArray(s.metrics)) return at + '.metrics: the metric rows are missing';
+      var m = s.model;
+      if (m !== null && m !== undefined && (typeof m !== 'object' || (m.check !== null && (typeof m.check !== 'object' || ENDPOINT.indexOf(m.check.verdict) < 0)))) return at + '.model: the endpoint check holds a verdict this page does not know';
+    }
+    return null;
+  }
+  if (set !== null) {
+    var unread = checkSet(set);
+    if (unread) store.problem = 'The set written into this page cannot be read. ' + unread + '.'; else store.shown = set;
+  }
+  // A file picked or dropped. One that is not a set leaves what is shown as it was.
+  function load(file) {
+    var refuse = function (why) { store.message = text(file.name, 'The file') + ' was not taken. ' + why + '.'; tell(); };
+    var reader = new FileReader();
+    reader.onerror = function () { refuse('It could not be read'); };
+    reader.onload = function () {
+      var value;
+      try { value = JSON.parse(String(reader.result)); } catch (x) { refuse('It is not JSON'); return; }
+      var why = checkSet(value);
+      if (why) { refuse(why); return; }
+      store.shown = value; store.shownFrom = text(file.name, 'a file'); store.message = null; store.problem = null;
+      tell();
+    };
+    reader.readAsText(file);
+  }
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) load(f); });
+  // For paper every folded part is open: by the address, by the page's control, by the browser's own print.
+  var printing = location.hash === '#print';
+  function unfold() { Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) { d.open = true; }); }
+  window.addEventListener('beforeprint', unfold);
+  function savePdf() { unfold(); window.print(); }
   if (events && window.EventSource) {
     var stream = new EventSource(events);
     stream.onopen = function () { store.linked = true; tell(); };
@@ -489,7 +615,10 @@ const data = /*DATA*/null;
     });
     var edges = list(p.calls.edges).filter(Array.isArray).map(function (e) { return { from: at[e[0] + '\n' + e[1]], to: at[e[2] + '\n' + e[3]], out: e[0] !== e[2] }; })
       .filter(function (e) { return e.from && e.to; });
-    var said = p.label + ': ' + show(dots.length) + ' functions, ' + show(edges.length) + ' calls, ' + show(edges.filter(function (e) { return e.out; }).length) + ' of them across files';
+    // A set names the counts by the terms of its vocabulary; the report of a run keeps its own words.
+    var across = edges.filter(function (e) { return e.out; }).length;
+    var said = store.shown ? p.label + ': ' + show(dots.length) + ' ' + lower('function-count') + ', ' + show(edges.length) + ' ' + lower('call-edges') + ', ' + show(across) + ' ' + lower('cross-file-call-edges')
+      : p.label + ': ' + show(dots.length) + ' functions, ' + show(edges.length) + ' calls, ' + show(across) + ' of them across files';
     return html`<figure class="bowl"><svg viewBox="-190 -128 380 256" role="img" aria-label=${said}>
       <circle class="rim" r="100" />
       ${edges.map(function (e) { return html`<path class=${e.out ? 'call out' : 'call'} d=${'M' + fix(e.from.x) + ' ' + fix(e.from.y) + 'Q0 0 ' + fix(e.to.x) + ' ' + fix(e.to.y)} />`; })}
@@ -505,7 +634,8 @@ const data = /*DATA*/null;
     if (most > 400 || calls > 2500) return html`<p>The scope is too large to draw here: up to ${show(most)} functions and ${show(calls)} calls on a side. The numbers are in the rows of the lens Structure.</p>`;
     var step = 2 * Math.PI / (most + files);
     return html`<div class="bowls"><${Bowl} label="Before" calls=${b} step=${step} /><${Bowl} label="After" calls=${a} step=${step} /></div>
-      <p>Every dot is a function and every line a call from one function to another; a dashed line is a call across files. Both sides are drawn to one scale. A call is found by name in the source: it need not happen when the code runs.</p>`;
+      ${store.shown ? html`<p class="q">Each dot is a function, each line a call-graph edge; a dashed line is a cross-file call edge. Both revisions are drawn to one scale. The graph is static: an edge is a call written in the source, found by name.</p>`
+        : html`<p>Every dot is a function and every line a call from one function to another; a dashed line is a call across files. Both sides are drawn to one scale. A call is found by name in the source: it need not happen when the code runs.</p>`}`;
   }
   // The shapes the state of one type can be written in: which the code reaches, which the tests see.
   function Shapes(p) {
@@ -651,9 +781,336 @@ const data = /*DATA*/null;
     return html`<div class="big" role="alert"><h2>This page cannot read the run's data</h2><p>${p.why}</p><p>Write the page again with the version of lesscode that made the data. The run itself is not affected: its result is its exit code and its receipt.</p></div>`;
   }
 
+  // The notes of a set or of a step: plain text, and who wrote it.
+  function Notes(p) {
+    var notes = things(p.notes);
+    if (!notes.length) return '';
+    return html`<ul>${notes.map(function (x) { return html`<li>${text(x.text)}${typeof x.by === 'string' && x.by ? html` <span class="q">(${x.by})</span>` : ''}</li>`; })}</ul>`;
+  }
+  // ---- The set page. Every word it prints for a dimension, a metric, a verdict or a kind of
+  // evidence is the label of a term in the vocabulary the set carries; the glossary is that vocabulary.
+  var GROUPS = ['simplicity', 'safety', 'cost'];
+  var DIMENSIONS = ['mutable-state', 'function-complexity', 'call-graph', 'behaviour-preservation', 'test-strength', 'size'];
+  function terms() { var v = store.shown && store.shown.vocabulary; return v !== null && typeof v === 'object' && v.terms !== null && typeof v.terms === 'object' ? v.terms : {}; }
+  function term(id) { var t = typeof id === 'string' && Object.prototype.hasOwnProperty.call(terms(), id) ? terms()[id] : null; return t !== null && typeof t === 'object' ? t : null; }
+  function label(id) { var t = term(id); return t ? text(t.label) : text(id); }
+  function lower(id) { return label(id).toLowerCase(); }
+  // A label printed from the vocabulary, marked with its term so that a check can find it (10.1, 10.7).
+  function T(p) { return html`<span data-term=${p.id}>${p.lower ? lower(p.id) : label(p.id)}</span>`; }
+  function parent(id) { var t = term(id); return t && list(t.broader).length ? String(t.broader[0]) : null; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function reportOf(st) { var r = ((st || {}).run || {}).report; return r !== null && typeof r === 'object' ? r : {}; }
+  function place(dimension) { var i = DIMENSIONS.indexOf(dimension); return i < 0 ? DIMENSIONS.length : i; }
+  // The metric rows of a refactoring, in the order of the dimensions; the set holds them beside the run.
+  function metricsOf(st) {
+    return things((st || {}).metrics).map(function (r, i) { return [r, i]; }).sort(function (a, b) { return place(a[0].dimension) - place(b[0].dimension) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  }
+  function inGroup(rows, group) { return rows.filter(function (r) { return parent(r.dimension) === group; }); }
+  function had(rows) { return rows.filter(function (r) { return r.result !== 'not measured'; }); }
+  function customOf(r) { return r.custom !== null && typeof r.custom === 'object' ? r.custom : null; }
+  function nameOf(r) { return typeof r.metric === 'string' ? label(r.metric) : text((customOf(r) || {}).label, 'not named'); }
+  // A refactoring whose endpoint check found that the endpoint lowered the process: its results are not valid (13.3).
+  function lowered(st) { var m = (st || {}).model; return m !== null && typeof m === 'object' && m.check !== null && typeof m.check === 'object' && m.check.verdict === ENDPOINT[1]; }
+  function valid(steps) { return steps.filter(function (st) { return !lowered(st); }); }
+  // The overall result of a group of metrics, as the term `overall-result` defines it.
+  function overall(rows) {
+    var m = had(rows), better = m.filter(function (r) { return r.result === 'as expected' && r.before !== r.after; }), against = m.filter(function (r) { return r.result === 'not as expected'; });
+    return { rows: m, better: better, against: against, is: !m.length ? 'not measured' : better.length && against.length ? 'mixed' : against.length ? 'worse' : better.length ? 'improved' : 'unchanged' };
+  }
+  // How the metrics of a group came out, in the values of the term `metric-result`.
+  function tally(o) {
+    var rest = o.rows.length - o.better.length - o.against.length;
+    return [o.better.length ? o.better.length + ' as expected' : '', o.against.length ? o.against.length + ' not as expected' : '', rest ? rest + ' unchanged or not judged' : ''].filter(Boolean).join(', ');
+  }
+  function testsOf(rows) { return had(rows).filter(function (r) { return r.metric === 'test-result'; })[0] || null; }
+  function verdictOf(st) { var s = st.run || {}; return st.judged !== true ? 'not judged' : reportOf(st).refusal || s.exit_code !== 0 ? 'rejected' : 'accepted'; }
+  // The two values of a metric; they stay on one line.
+  function pair(r) { return value(r.before) + '\u00a0→\u00a0' + value(r.after); }
+  // The change from before to after, with its share of the value before.
+  function delta(b, a) {
+    var d = a - b, sign = d > 0 ? '+' : d < 0 ? '−' : '±', share = b > 0 ? Math.abs(d) / b * 100 : 0;
+    return sign + show(Math.abs(d)) + (share ? ' (' + (share < 0.1 ? 'under 0.1%' : sign + share.toFixed(share < 10 ? 1 : 0) + '%') + ')' : '');
+  }
+  function evidenceOf(rows) { var m = had(rows), measured = m.filter(function (r) { return r.evidence === 'measured'; }).length; return { measured: measured, reported: m.length - measured }; }
+  function unmeasured(rows) { return DIMENSIONS.filter(function (d) { return term(d) && !had(rows).some(function (r) { return r.dimension === d; }); }); }
+  // A function in which mutants were run and none was killed.
+  function bare(c) { return c !== null && typeof c === 'object' && n(c.noticed) === 0 && ((n(c.unnoticed) || 0) + (n(c.neither) || 0)) > 0; }
+  function fnsOf(st) { return things(reportOf(st).functions); }
+  function count(k, one) { return show(k) + ' ' + (k === 1 ? one : one + 's'); }
+  function when(t) { return typeof t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t) ? t.slice(0, 10) + ' ' + t.slice(11, 16) + ' UTC' : text(t); }
+  function totals(steps) {
+    var c = { improved: 0, mixed: 0, worse: 0, unchanged: 0, 'not measured': 0, pass: 0, fail: 0, untested: 0, accepted: 0, rejected: 0, 'not judged': 0, measured: 0, reported: 0, fns: 0, bare: 0 };
+    steps.forEach(function (st) {
+      var rows = metricsOf(st), t = testsOf(rows), e = evidenceOf(rows), fns = fnsOf(st);
+      c[overall(inGroup(rows, 'simplicity')).is] += 1;
+      if (!t) c.untested += 1; else if (t.before === 'pass' && t.after === 'pass') c.pass += 1; else c.fail += 1;
+      c[verdictOf(st)] += 1; c.measured += e.measured; c.reported += e.reported;
+      c.fns += fns.length; c.bare += fns.filter(function (f) { return bare(f.before); }).length;
+    });
+    return c;
+  }
+  // The metrics of the vocabulary, summed over the refactorings that have both values. A custom
+  // metric has no shared definition and is in no sum.
+  function sums(steps) {
+    var by = {}, order = [];
+    steps.forEach(function (st) { metricsOf(st).forEach(function (r) {
+      if (typeof r.metric !== 'string' || n(r.before) === null || n(r.after) === null) return;
+      if (!by[r.metric]) { by[r.metric] = { metric: r.metric, dimension: r.dimension, before: 0, after: 0, k: 0 }; order.push(r.metric); }
+      by[r.metric].before += r.before; by[r.metric].after += r.after; by[r.metric].k += 1;
+    }); });
+    return order.map(function (id, i) { return [by[id], i]; }).sort(function (a, b) { return place(a[0].dimension) - place(b[0].dimension) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  }
+  // A result, a verdict or an overall result: a mark carries the colour, the words keep the colour of text.
+  // `of` names the term whose value it is. "mixed" and "unchanged" share a neutral mark: a refactoring
+  // that does not simplify is a finding, not a failure (4.14). A value without a judgement has a hollow mark.
+  function Mark(p) {
+    var r = p.is, good = ['as expected', 'accepted', 'improved'], poor = ['not as expected', 'rejected', 'worse'], neutral = ['mixed', 'unchanged'];
+    var kind = good.indexOf(r) >= 0 ? 'ok' : poor.indexOf(r) >= 0 ? 'bad' : neutral.indexOf(r) >= 0 ? 'neutral' : 'none';
+    return typeof r === 'string' && r ? html`<span class="rm" data-value-of=${p.of || null}><i class=${kind} aria-hidden="true"></i>${r}</span>` : '';
+  }
+  // What a refactoring records of its code (11.3). What is not recorded is said, and so is what an
+  // anonymized project withholds (3.7).
+  function codeOf(st) { var c = (st || {}).code; return c !== null && typeof c === 'object' ? c : {}; }
+  function Stated(p) { return typeof p.of === 'string' && p.of ? (p.code ? html`<code>${p.of}</code>` : p.of) : html`<span class="q">${p.withheld ? 'withheld' : 'not stated'}</span>`; }
+  function Commit(p) { return typeof p.of === 'string' && p.of ? html`<code title=${p.of}>${p.full ? p.of : p.of.slice(0, 12)}</code>` : html`<span class="q">not stated</span>`; }
+  function changes(code) { return typeof code.uncommitted === 'boolean' ? (code.uncommitted ? 'yes, when the run began' : 'none') : html`<span class="q">not stated</span>`; }
+  // What a refactoring says of a model's part in it (Requirement 13). Nothing when no model took part.
+  function Endpoint(p) {
+    var m = (p.step || {}).model;
+    if (m === null || typeof m !== 'object') return '';
+    var c = m.check !== null && typeof m.check === 'object' ? m.check : null;
+    if (!c) return html`<dt>Model</dt><dd data-endpoint="not checked">a model's output went in; <b>endpoint not checked</b></dd>`;
+    return html`<dt>Model</dt><dd data-endpoint=${c.verdict}>a model's output went in; <b>${c.verdict}</b>${lowered(p.step) ? html`<span class="q"> The results of this refactoring are not valid and are counted apart.</span>` : ''}
+      <ul>${things(c.compared).map(function (x) { return html`<li>${text(x.measure)}: reference ${show(x.reference)}, now ${show(x.now)}, tolerance ${show(x.tolerance)}</li>`; })}</ul></dd>`;
+  }
+  // One headline number: what it counts, the number, and what it is a share of.
+  function Kpi(p) {
+    return html`<li class="kpi"><span class="klabel">${p.label}</span><b class="kvalue">${typeof p.value === 'string' ? p.value : show(p.value)}${n(p.of) !== null ? html`<small> of ${show(p.of)}</small>` : ''}</b><span class="q">${p.sub}</span></li>`;
+  }
+  // Horizontal bars, before and after, one row per metric. Each row has its own scale: the metrics
+  // have different units, so a length compares the two revisions of one metric and nothing else.
+  function Bars(p) {
+    if (!p.rows.length) return '';
+    return html`<figure class="bars" role="group" aria-label=${p.title}>
+      <div class="legend2"><span><i class="sw2 b" aria-hidden="true"></i>before</span><span><i class="sw2 a" aria-hidden="true"></i>after</span><span>each metric to its own scale</span></div>
+      ${p.rows.map(function (r) {
+        var b = n(r.before), a = n(r.after), both = b !== null && a !== null, top = Math.max(b || 0, a || 0), f = function (v) { return top ? (v / top).toFixed(4) : '0'; };
+        var says = r.name + ': before ' + value(r.before) + ', after ' + value(r.after) + (both ? ', change ' + delta(b, a) : '') + (r.result ? ', ' + r.result : '') + (r.note ? ', ' + r.note : '');
+        return html`<div class="brow" title=${says} data-row=${r.row || null}>
+          <div class="bname"><span data-term=${r.term || null}>${r.name}</span>${r.sub ? html`<span class="q">${r.sub}</span>` : ''}</div>
+          <div class="btrack">${both ? html`<div class="bl"><i class="b" style=${'--f:' + f(b)}></i><span>${show(b)}</span></div><div class="bl"><i class="a" style=${'--f:' + f(a)}></i><span>${show(a)}</span></div>` : html`<span class="btext">${pair(r)}</span>`}</div>
+          <div class="bres">${both ? html`<span class="num">${delta(b, a)}</span>` : ''}<${Mark} is=${r.result} of="metric-result" />${r.note ? html`<span class="q">${r.note}</span>` : ''}</div>
+        </div>`; })}
+    </figure>`;
+  }
+  // A row of a refactoring's metrics as a row of bars. `row` names the row, so that a check can see
+  // that each value stands once in the body (4.18).
+  function barOf(st) {
+    return function (r) {
+      var sub = [customOf(r) ? lower('custom-metric') : '', typeof r.detail === 'string' ? r.detail : ''].filter(Boolean).join(', ');
+      var note = [typeof r.expected === 'string' ? lower('expected-change') + ': ' + r.expected : '', typeof r.evidence === 'string' ? r.evidence : ''].filter(Boolean).join(', ');
+      return { name: nameOf(r), term: typeof r.metric === 'string' ? r.metric : null, sub: sub, before: r.before, after: r.after, result: r.result, note: note, row: text(st.id) + ':' + things(st.metrics).indexOf(r) };
+    };
+  }
+  // Mutation results of single functions at both revisions.
+  function MutantRows(p) {
+    var side = function (c) { return c !== null && typeof c === 'object' ? show(c.noticed) + ' killed, ' + show(c.unnoticed) + ' survived' + (n(c.neither) ? ', ' + show(c.neither) + ' not judged' : '') : 'not present'; };
+    return html`<div class="wide"><table><thead><tr><th scope="col">Function</th><th scope="col">File</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Note</th></tr></thead><tbody>
+      ${p.rows.slice(0, 400).map(function (x) { return html`<tr><td class="res"><code>${text(x.function)}</code></td><td><code>${text(x.file)}</code></td><td>${side(x.before)}</td><td>${side(x.after)}</td>
+        <td>${bare(x.before) ? 'No mutant killed before. ' : ''}${typeof x.out_of_reach === 'string' && x.out_of_reach ? 'Excluded by the author: ' + x.out_of_reach : ''}</td></tr>`; })}
+    </tbody></table></div>
+    ${p.rows.length > 400 ? html`<p>${p.rows.length - 400} more functions are not shown.</p>` : ''}`;
+  }
+  // The state space of one type: which representable states are reachable, which are covered by tests.
+  function StateSpace(p) {
+    var t = p.of, cells = things(t.cells), rev = t.side === 'before' || t.side === 'after' ? ', ' + t.side : '';
+    var of = function (key) { var known = cells.filter(function (c) { return typeof c[key] === 'boolean'; }); return known.length ? show(known.filter(function (c) { return c[key]; }).length) : 'not measured'; };
+    return html`<h4><code>${text(t.type)}</code>${rev}</h4>
+      <p><${T} id="representable-states" />: ${show(cells.length)}. <${T} id="reachable-states" />: ${of('reached')}. <${T} id="tested-states" />: ${of('seen')}.</p>
+      <ul class="cells">${cells.slice(0, 256).map(function (c) { return html`<li class=${'cell' + (c.reached === true ? (c.seen === true ? ' on' : ' part') : '')}><b>${text(c.shape)}</b>
+        <span>${c.reached === true ? 'reachable' : c.reached === false ? 'not reachable' : 'reachability not measured'}</span><span>${c.seen === true ? 'covered by tests' : c.seen === false ? 'not covered by tests' : 'coverage not measured'}</span></li>`; })}</ul>
+      ${cells.length > 256 ? html`<p>${cells.length - 256} more states are not shown.</p>` : ''}
+      <p class="q"><${T} id="evidence-source" />: reported. Source: ${text(t.command)}.</p>`;
+  }
+  // One refactoring: who and what, its verdict, then simplicity, safety and cost as bars, then the drawings.
+  function SetStep(p) {
+    var st = p.step, s = st.run || {}, r = reportOf(st), code = codeOf(st), rows = metricsOf(st), verdict = verdictOf(st);
+    var simple = overall(inGroup(rows, 'simplicity')), safe = overall(inGroup(rows, 'safety')), cost = overall(inGroup(rows, 'cost')), e = evidenceOf(rows);
+    var fns = fnsOf(st), none = fns.filter(function (f) { return bare(f.before); }), differ = fns.filter(function (f) { return JSON.stringify(f.before) !== JSON.stringify(f.after); });
+    var missing = unmeasured(rows), bar = barOf(st);
+    var group = function (g, o) { return html`<h3><${T} id=${g} />: <${Mark} is=${o.is} of="overall-result" />${o.rows.length ? html`<span class="q"> of ${count(o.rows.length, 'metric')}, ${tally(o)}</span>` : ''}</h3>`; };
+    return html`<section class="setstep" id=${'step-' + text(st.id)} data-valid=${lowered(st) ? 'false' : 'true'}>
+      <h2>${p.alone ? '' : text(st.id) + '. '}${text(st.title)}${p.alone ? '' : html`<span class="q"> · ${p.project} · </span>`}${p.alone ? '' : html`<${Mark} is=${verdict} of="verdict" />`}</h2>
+      <dl class="meta">
+        ${p.alone ? '' : html`<dt><${T} id="branch" /></dt><dd><${Stated} of=${code.branch} withheld=${code.withheld === true} /></dd>
+        <dt><${T} id="commit" />s</dt><dd><span class="q">before </span><${Commit} of=${code.before} full=${true} /><span class="q"> after </span><${Commit} of=${code.after} full=${true} /></dd>
+        <dt><${T} id="uncommitted-changes" /></dt><dd>${changes(code)}</dd>`}
+        <dt><${T} id="verdict" /></dt><dd><${Mark} is=${verdict} of="verdict" />${verdict === 'not judged' ? html`<span class="q"> lesscode did not run its check; the author reports: "${text(s.outcome, 'nothing')}"</span>` : html`<span class="q"> by ${text((s.tool || {}).name, 'lesscode')} ${text((s.tool || {}).version, '')}, command <code>${text(s.command)}</code></span>`}</dd>
+        <dt><${T} id="evidence-source" /></dt><dd>${e.measured} measured, ${e.reported} reported${typeof st.outcome_from === 'string' && st.outcome_from ? html`<span class="q"> source named by the author: ${st.outcome_from}</span>` : ''}</dd>
+        <${Endpoint} step=${st} />
+      </dl>
+      ${things(st.notes).length ? html`<p class="q">Notes written by hand; lesscode did not check them.</p><${Notes} notes=${st.notes} />` : ''}
+      ${group('simplicity', simple)}
+      ${simple.rows.length ? html`<${Bars} title=${label('simplicity')} rows=${simple.rows.map(bar)} />` : html`<p class="q">No metric of this group was measured.</p>`}
+      ${group('safety', safe)}
+      ${safe.rows.length ? html`<${Bars} title=${label('safety')} rows=${safe.rows.map(bar)} />` : html`<p class="q">No metric of this group was measured.</p>`}
+      ${none.length ? html`<p><b>${none.length} of ${count(fns.length, 'function')} had no killed mutant before the refactoring:</b> ${none.map(function (f) { return html`<code>${text(f.function)}</code> `; })}. For these the verdict shows only that nothing got worse.</p>` : ''}
+      ${differ.length ? html`<h4><${T} id="mutant" />s per function, where the result changed</h4><${MutantRows} rows=${differ} /><p class="q">All ${count(fns.length, 'function')}: appendix B.</p>` : ''}
+      ${cost.rows.length ? html`${group('cost', cost)}<${Bars} title=${label('cost')} rows=${cost.rows.map(bar)} />` : ''}
+      ${r.graph !== null && typeof r.graph === 'object' ? html`<h3><${T} id="call-graph" /></h3><${Graph} graph=${r.graph} />` : ''}
+      ${things(r.shapes).length ? html`<h3><${T} id="state-space" /></h3>${things(r.shapes).map(function (x) { return html`<${StateSpace} of=${x} />`; })}` : ''}
+      ${missing.length ? html`<p class="q" data-missing=${missing.join(' ')}>Not measured: ${missing.map(function (d, i) { return html`${i ? ', ' : ''}<${T} id=${d} />`; })}.</p>` : ''}
+    </section>`;
+  }
+  function Glossary(p) {
+    var all = Object.keys(terms()), by = function (a, b) { return label(a).localeCompare(label(b)); };
+    var entry = function (id, level) { var t = term(id); return t ? html`<dt class=${'l' + level} data-glossary=${id}><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; };
+    var report = all.filter(function (id) { return term(id).topic === 'refactoring-report'; }).sort(by);
+    var placed = report.concat(GROUPS, DIMENSIONS, all.filter(function (id) { return DIMENSIONS.indexOf(parent(id)) >= 0; }));
+    var rest = all.filter(function (id) { return placed.indexOf(id) < 0; }).sort(by);
+    // Counts without a term, with the definition their author gave (10.4).
+    var custom = [], seen = {};
+    things(p.steps).forEach(function (st) { things(st.metrics).forEach(function (r) { var c = customOf(r); if (c && !seen[c.label]) { seen[c.label] = true; custom.push(c); } }); });
+    return html`<dl class="gloss">${report.map(function (id) { return entry(id, 0); })}</dl>
+      <dl class="gloss">${GROUPS.map(function (g) { return html`${entry(g, 0)}${DIMENSIONS.filter(function (d) { return parent(d) === g; }).map(function (d) {
+        return html`${entry(d, 1)}${all.filter(function (id) { return parent(id) === d; }).sort(by).map(function (id) { return entry(id, 2); })}`; })}`; })}
+        ${rest.map(function (id) { return entry(id, 0); })}</dl>
+      ${custom.length ? html`<h3><${T} id="custom-metric" />s of this report</h3><dl class="gloss">${custom.map(function (c) { return html`<dt>${text(c.label)}</dt><dd>${text(c.definition)}</dd>`; })}</dl>` : ''}`;
+  }
+  // One format at three widths: the report of one run, of one project, or across projects (12.2).
+  // A refactoring whose results are not valid (13.3) is counted apart and in no other headline number.
+  function SetPage(p) {
+    var shown = p.shown, steps = things(shown.steps), projects = things(shown.projects), inputs = things(shown.inputs), voc = shown.vocabulary || {};
+    var good = valid(steps), c = totals(good), notValid = steps.length - good.length, all = sums(good);
+    var named = function (x, i) { return typeof x.name === 'string' && x.name ? x.name : 'project ' + (i + 1) + ' (anonymized)'; };
+    var project = function (id) { for (var i = 0; i < projects.length; i += 1) if (projects[i].id === id) return named(projects[i], i); return 'not known'; };
+    useEffect(function () {
+      var root = document.documentElement;
+      root.dataset.steps = String(document.querySelectorAll('.setstep').length);
+      root.dataset.bowls = String(document.querySelectorAll('.bowl svg').length);
+      root.dataset.drawn = 'true';
+    });
+    var width = steps.length === 1 ? 'run' : projects.length === 1 ? 'project' : 'projects';
+    var first = steps[0] || {}, one = width === 'run' ? { rows: metricsOf(first), code: codeOf(first), verdict: verdictOf(first), run: first.run || {} } : null;
+    var simpler = [c.improved ? 'improved in ' + c.improved : '', c.mixed ? 'mixed in ' + c.mixed : '', c.worse ? 'worse in ' + c.worse : '', c.unchanged ? 'unchanged in ' + c.unchanged : '', c['not measured'] ? 'not measured in ' + c['not measured'] : ''].filter(Boolean).join(', ');
+    var other = [c.mixed ? c.mixed + ' mixed' : '', c.worse ? c.worse + ' worse' : '', c.unchanged ? c.unchanged + ' unchanged' : '', c['not measured'] ? c['not measured'] + ' not measured' : ''].filter(Boolean).join(', ');
+    // The tools that measured, each once, and the tool that wrote the set.
+    var writer = text((shown.tool || {}).name) + ' ' + text((shown.tool || {}).version, ''), tools = [];
+    steps.forEach(function (st) {
+      var t = (st.run || {}).tool;
+      if (st.judged === true && t !== null && typeof t === 'object') { var said = text(t.name) + ' ' + text(t.version, ''); if (tools.indexOf(said) < 0) tools.push(said); }
+    });
+    var read = ['refactoring', 'metric', 'expected-change', 'metric-result', 'overall-result', 'evidence-source', 'verdict'];
+    var simple = one ? overall(inGroup(one.rows, 'simplicity')) : null, tests = one ? testsOf(one.rows) : null;
+    var killed = one ? had(one.rows).filter(function (r) { return r.metric === 'mutants-killed'; })[0] : null;
+    var judged = c.accepted + c.rejected, apart = notValid ? '; ' + notValid + ' not valid, the endpoint lowered the process' : '';
+    // The result of the set in one sentence, made from its data (4.11).
+    var title = one
+      ? text(first.title) + ': ' + lower('simplicity') + ' ' + simple.is + '; ' + lower('test-result') + ' ' + (tests ? pair(tests) : 'not measured') + '; ' + one.verdict + apart
+      : count(steps.length, lower('refactoring')) + ' in ' + (width === 'project' ? named(projects[0], 0) : count(projects.length, 'project')) + ': ' + lower('simplicity') + ' ' + simpler
+        + '; tests pass before and after in ' + c.pass + ' of ' + good.length + '; ' + judged + ' judged by lesscode, ' + c['not judged'] + ' reported by their authors' + apart;
+    var measured = html`<${Kpi} label="Values measured by lesscode" value=${c.measured} of=${c.measured + c.reported} sub=${c.reported ? c.reported + ' reported by the ' + (one ? 'author' : 'authors') + ', not checked' : 'none is only reported'} />`;
+    var untested = c.fns ? html`<${Kpi} label=${html`<${T} id="functions-without-killed-mutant" />`} value=${c.bare} of=${c.fns} sub="before the refactoring; a verdict there shows only that nothing got worse" />` : '';
+    var invalid = notValid ? html`<${Kpi} label="Not valid" value=${notValid} of=${steps.length} sub="the endpoint lowered the process; counted in no other number" />` : '';
+    // The limit of the evidence, in words (4.12).
+    var limit = html`<p class="limit">${c.reported ? html`${show(c.reported)} of ${show(c.measured + c.reported)} values are reported by the ${one ? 'author' : 'authors'} and were not checked by lesscode. ` : 'Every value was measured by lesscode. '}${c.bare ? html`In ${show(c.bare)} of ${count(c.fns, 'function')} no mutant was killed before the refactoring; an acceptance there shows only that nothing got worse.` : ''}</p>`;
+    var kpis = one
+      ? html`<ul class="kpis">
+          <${Kpi} label=${html`<${T} id="verdict" />`} value=${one.verdict} sub=${one.verdict === 'not judged' ? 'lesscode did not run its check' : 'by ' + text((one.run.tool || {}).name, 'lesscode') + ' ' + text((one.run.tool || {}).version, '')} />
+          <${Kpi} label=${html`<${T} id="simplicity" />`} value=${simple.is} sub=${simple.rows.length ? 'of ' + count(simple.rows.length, 'metric') + ': ' + tally(simple) : 'no metric of the group measured'} />
+          <${Kpi} label=${html`<${T} id="test-result" />`} value=${tests ? pair(tests) : 'not measured'} sub="before and after" />
+          ${killed ? html`<${Kpi} label=${html`<${T} id="mutants-killed" />`} value=${killed.after} sub=${'before: ' + value(killed.before)} />` : ''}
+          ${measured}${untested}${invalid}
+        </ul>${limit}`
+      : html`<ul class="kpis">
+          <${Kpi} label=${html`<${T} id="refactoring" />s`} value=${steps.length} sub=${width === 'project' ? 'in ' + named(projects[0], 0) : 'in ' + count(projects.length, 'project')} />
+          <${Kpi} label=${html`<${T} id="simplicity" /> improved`} value=${c.improved} of=${good.length} sub=${other || 'none mixed or worse'} />
+          <${Kpi} label="Tests pass before and after" value=${c.pass} of=${good.length} sub=${[c.fail ? c.fail + ' fail' : '', c.untested ? c.untested + ' not measured' : ''].filter(Boolean).join(', ') || 'none fail'} />
+          <${Kpi} label="Accepted by lesscode" value=${c.accepted} of=${good.length} sub=${[c.rejected ? c.rejected + ' rejected' : '', c['not judged'] ? c['not judged'] + ' not judged' : ''].filter(Boolean).join(', ') || 'none rejected'} />
+          ${measured}${untested}${invalid}
+        </ul>${limit}
+        ${all.length ? html`<h3>Metrics before and after, summed over the refactorings that have them</h3>
+          ${GROUPS.map(function (g) { var mine = all.filter(function (x) { return parent(x.dimension) === g; }); return mine.length ? html`<p class="bgroup"><${T} id=${g} /></p><${Bars} title=${label(g)} rows=${mine.map(function (x) { return { name: label(x.metric), term: x.metric, sub: x.k === 1 ? '1 ' + lower('refactoring') : 'sum of ' + x.k + ' ' + lower('refactoring') + 's', before: x.before, after: x.after }; })} />` : ''; })}` : ''}`;
+    // Which code each refactoring is about: the first thing after the head (11.4).
+    var revisions = one ? '' : html`<div class="wide"><table class="revs"><thead><tr><th scope="col"><${T} id="refactoring" /></th>${width === 'projects' ? html`<th scope="col"><${T} id="project" /></th>` : ''}<th scope="col"><${T} id="branch" /></th><th scope="col"><${T} id="commit" /> before</th><th scope="col"><${T} id="commit" /> after</th><th scope="col"><${T} id="uncommitted-changes" /></th></tr></thead><tbody>
+        ${steps.map(function (st) { var code = codeOf(st); return html`<tr><th scope="row"><a href=${'#step-' + text(st.id)}>${text(st.id)}. ${text(st.title)}</a></th>${width === 'projects' ? html`<td>${project(st.project)}</td>` : ''}<td><${Stated} of=${code.branch} withheld=${code.withheld === true} /></td><td><${Commit} of=${code.before} /></td><td><${Commit} of=${code.after} /></td><td>${changes(code)}</td></tr>`; })}
+      </tbody></table></div>`;
+    // One row per refactoring with the overall result of each group, without the metrics' values (4.13).
+    var results = one ? '' : html`<h2>Results</h2>
+      <div class="wide"><table class="results"><thead><tr><th scope="col"><${T} id="refactoring" /></th>${width === 'projects' ? html`<th scope="col"><${T} id="project" /></th>` : ''}<th scope="col"><${T} id="verdict" /></th>${GROUPS.map(function (g) { return html`<th scope="col"><${T} id=${g} /></th>`; })}<th scope="col"><${T} id="evidence-source" /></th></tr></thead><tbody>
+        ${steps.map(function (st) {
+          var rows = metricsOf(st), e = evidenceOf(rows), missing = unmeasured(rows);
+          return html`<tr data-valid=${lowered(st) ? 'false' : 'true'}><th scope="row"><a href=${'#step-' + text(st.id)}>${text(st.id)}. ${text(st.title)}</a>${lowered(st) ? html`<span class="q">not valid: the endpoint lowered the process</span>` : ''}</th>
+            ${width === 'projects' ? html`<td>${project(st.project)}</td>` : ''}
+            <td><${Mark} is=${verdictOf(st)} of="verdict" /></td>
+            ${GROUPS.map(function (g) { var o = overall(inGroup(rows, g)); return html`<td><${Mark} is=${o.is} of="overall-result" />${o.rows.length ? html`<span class="q">${count(o.rows.length, 'metric')}</span>` : ''}</td>`; })}
+            <td>${e.measured} measured, ${e.reported} reported${missing.length ? html`<span class="q">${count(missing.length, 'dimension')} not measured</span>` : ''}</td></tr>`; })}
+      </tbody></table></div>`;
+    var plural = width === 'projects' ? 's' : '';
+    return html`<main class="body set" data-width=${width}>
+      <p class="kicker"><${T} id="refactoring" /> report, ${width === 'run' ? 'one ' + lower('run') : width === 'project' ? 'one ' + lower('project') : count(projects.length, lower('project'))}</p>
+      <h1>${title}</h1>
+      <dl class="meta head">
+        <dt><${T} id="project" />${plural}</dt><dd>${projects.map(named).join(', ')}</dd>
+        ${one ? html`<dt><${T} id="repository" /></dt><dd><${Stated} of=${one.code.repository} code=${true} withheld=${one.code.withheld === true} /></dd>
+          <dt><${T} id="branch" /></dt><dd><${Stated} of=${one.code.branch} withheld=${one.code.withheld === true} /></dd>
+          <dt><${T} id="commit" /> before</dt><dd><${Commit} of=${one.code.before} full=${true} /></dd>
+          <dt><${T} id="commit" /> after</dt><dd><${Commit} of=${one.code.after} full=${true} /></dd>
+          <dt><${T} id="uncommitted-changes" /></dt><dd>${changes(one.code)}</dd>` : ''}
+        <dt><${T} id="author" /></dt><dd>${text(shown.author, 'not stated')}</dd>
+        <dt><${T} id="tool" /></dt><dd>${tools.length ? tools.join(', ') : writer}${tools.length && tools.indexOf(writer) < 0 ? html`<span class="q"> measured; the report was written by ${writer}</span>` : ''}</dd>
+        <dt><${T} id="report-date" /></dt><dd>${when(shown.as_of)}<span class="q"> ${store.shownFrom ? 'report loaded from ' + store.shownFrom : 'report written into this page'}</span></dd>
+      </dl>
+      <div class="setbar noprint">
+        <label class="pick">Load another set<input type="file" accept=".json,application/json" onChange=${function (e) { var f = e.target.files && e.target.files[0]; if (f) load(f); e.target.value = ''; }} /></label>
+        <button type="button" onClick=${savePdf}>Save as PDF</button>
+        <span>A set file can also be dropped on this page.</span>
+      </div>
+      ${store.message ? html`<div class="notice bad noprint" role="alert">${store.message} What was shown before is still shown.</div>` : ''}
+      ${revisions}
+      <h2>Summary</h2>
+      ${kpis}
+      ${results}
+      <h2>How to read this report</h2>
+      <dl class="gloss">${read.concat(GROUPS).map(function (id) { var t = term(id); return t ? html`<dt><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; })}</dl>
+      <p class="q">Every term is defined in the glossary, appendix C.</p>
+      ${things(shown.notes).length ? html`<h2>Author's notes</h2><p class="q">Written by hand; lesscode did not check them.</p><${Notes} notes=${shown.notes} />` : ''}
+      ${steps.map(function (st) { return html`<${SetStep} step=${st} project=${project(st.project)} alone=${one !== null} />`; })}
+      <section class="appendix">
+        <h2>Appendix A: all metrics</h2>
+        ${steps.map(function (st) { var rows = metricsOf(st); return html`${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}
+          <div class="wide"><table><thead><tr><th scope="col"><${T} id="dimension" /></th><th scope="col"><${T} id="metric" /></th><th scope="col">Before</th><th scope="col">After</th><th scope="col"><${T} id="expected-change" /></th><th scope="col"><${T} id="metric-result" /></th><th scope="col"><${T} id="evidence-source" /></th><th scope="col">Source</th></tr></thead><tbody>
+            ${rows.map(function (r) { var none = r.result === 'not measured'; return html`<tr><td><${T} id=${r.dimension} /></td>${none ? html`<td class="none">none</td>` : html`<td>${typeof r.metric === 'string' ? html`<${T} id=${r.metric} />` : nameOf(r)}${customOf(r) ? html`<span class="q"> ${lower('custom-metric')}</span>` : ''}${typeof r.detail === 'string' && r.detail ? html`<span class="q"> ${r.detail}</span>` : ''}</td>`}<td class="num">${none ? '' : value(r.before)}</td><td class="num">${none ? '' : value(r.after)}</td><td>${typeof r.expected === 'string' && !none ? r.expected : ''}</td><td class="res"><${Mark} is=${r.result} of="metric-result" /></td><td>${none ? '' : text(r.evidence)}</td><td>${none || typeof r.source !== 'string' ? '' : r.evidence === 'measured' ? html`<code>${r.source}</code>` : r.source}</td></tr>`; })}
+          </tbody></table></div>`; })}
+      </section>
+      ${steps.some(function (st) { return fnsOf(st).length; }) ? html`<section class="appendix">
+        <h2>Appendix B: mutation results per function</h2>
+        ${steps.filter(function (st) { return fnsOf(st).length; }).map(function (st) { return html`${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}<${MutantRows} rows=${fnsOf(st)} />`; })}
+      </section>` : ''}
+      <section class="appendix">
+        <h2>Appendix C: glossary</h2>
+        <${Glossary} steps=${steps} />
+      </section>
+      <section class="appendix">
+        <h2>Appendix D: provenance</h2>
+        <dl class="facts">
+          <dt>Report</dt><dd>${store.shownFrom ? 'loaded from ' + store.shownFrom : 'written into this page'}</dd>
+          <dt><${T} id="author" /></dt><dd>${text(shown.author, 'not stated')}</dd>
+          <dt><${T} id="report-date" /></dt><dd>${when(shown.as_of)}</dd>
+          <dt>Written by</dt><dd><code>${writer}</code></dd>
+          <dt>Vocabulary</dt><dd><code>${text(voc.file)}</code>, ${count(Object.keys(terms()).length, 'term')} carried in this report, SHA-256 <code>${text(voc.sha256).slice(0, 16)}</code></dd>
+        </dl>
+        <div class="wide"><table><thead><tr><th scope="col">Input</th><th scope="col">Kind</th><th scope="col">SHA-256</th></tr></thead><tbody>
+          ${inputs.map(function (x) { return html`<tr><td><code>${text(x.name)}</code></td><td>${text(x.kind)}</td><td><code>${text(x.sha256).slice(0, 16)}</code></td></tr>`; })}
+        </tbody></table></div>
+      </section>
+    </main>`;
+  }
+
   function App() {
     var tick = useState(0);
     useEffect(function () { var l = function () { tick[1](function (x) { return x + 1; }); }; store.listeners.push(l); return function () { store.listeners = store.listeners.filter(function (x) { return x !== l; }); }; }, []);
+    if (store.shown) return html`<${SetPage} shown=${store.shown} />`;
     var state = stateOf();
     if (state === 'cannot-read') return html`<${CannotRead} why=${store.problem} />`;
     if (state === 'waiting') return html`<${Waiting} />`;

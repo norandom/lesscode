@@ -173,6 +173,15 @@ label = "Tool"
 kind = "entity"
 definition = "The program that measured, with its version."
 
+# Added 2026-11-27 (report-set task 2.1): the head of a report prints its date. Checked against the
+# design of report-set (as_of: the end of the newest input's run; the set reads no clock).
+[terms.report-date]
+topic = "refactoring-report"
+label = "Date"
+kind = "entity"
+definition = "When the newest run a report was made from ended, in UTC. A report reads no clock: made again from the same inputs, it carries the same date."
+alt_labels = ["as of"]
+
 # ------------------------------------------------------------------ topic: code-metric, the groups
 
 [terms.simplicity]

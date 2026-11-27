@@ -1,0 +1,3492 @@
+{
+  "schema": 1,
+  "kind": "lesscode report set",
+  "tool": {
+    "name": "report-set-gate",
+    "version": "0.0.0"
+  },
+  "as_of": "2026-11-26T13:48:39.489Z",
+  "author": "Marius Ciepluch",
+  "vocabulary": {
+    "file": ".kiro/vocabulary.toml",
+    "sha256": "29d914b32caf2ef32124a88640b93b35fa2239e140a8dc83865ec7c6ad30b650",
+    "terms": {
+      "report-set": {
+        "topic": "refactoring-report",
+        "label": "Report set",
+        "kind": "entity",
+        "definition": "One file that holds several refactorings with their metrics at both revisions.",
+        "broader": [],
+        "values": []
+      },
+      "refactoring": {
+        "topic": "refactoring-report",
+        "label": "Refactoring",
+        "kind": "entity",
+        "definition": "One change to a named scope of code that is meant to preserve behaviour. It is compared at two revisions: before and after.",
+        "broader": [],
+        "values": []
+      },
+      "scope": {
+        "topic": "refactoring-report",
+        "label": "Scope",
+        "kind": "entity",
+        "definition": "The files a refactoring may change. Every metric is taken on these files.",
+        "broader": [],
+        "values": []
+      },
+      "revision": {
+        "topic": "refactoring-report",
+        "label": "Revision",
+        "kind": "enum",
+        "definition": "The state of the scope a value was taken from: before the refactoring or after it.",
+        "broader": [],
+        "values": [
+          "before",
+          "after"
+        ]
+      },
+      "dimension": {
+        "topic": "refactoring-report",
+        "label": "Dimension",
+        "kind": "entity",
+        "definition": "A group of metrics that answer one question about the code, for example mutable state or test strength.",
+        "broader": [],
+        "values": []
+      },
+      "metric": {
+        "topic": "refactoring-report",
+        "label": "Metric",
+        "kind": "entity",
+        "definition": "A property of the scope at one revision that can be counted or checked. Every metric belongs to one dimension.",
+        "broader": [],
+        "values": []
+      },
+      "custom-metric": {
+        "topic": "refactoring-report",
+        "label": "Custom metric",
+        "kind": "entity",
+        "definition": "A metric that is not in this vocabulary. The author of a refactoring states it in their own words; it has no shared definition and cannot be compared across refactorings.",
+        "broader": [],
+        "values": []
+      },
+      "expected-change": {
+        "topic": "refactoring-report",
+        "label": "Expected change",
+        "kind": "enum",
+        "definition": "The change a metric must show from before to after for the refactoring to count as an improvement. no increase above limit: no function that is above its limit gets worse.",
+        "broader": [],
+        "values": [
+          "decrease",
+          "no change",
+          "no increase",
+          "no increase above limit"
+        ]
+      },
+      "metric-result": {
+        "topic": "refactoring-report",
+        "label": "Result",
+        "kind": "enum",
+        "definition": "How a metric changed against its expected change. unchanged: a decrease was expected and the value is the same at both revisions. not judged: there are values but no rule was applied to them. not measured: there is no value.",
+        "broader": [],
+        "values": [
+          "as expected",
+          "not as expected",
+          "unchanged",
+          "not judged",
+          "not measured"
+        ]
+      },
+      "overall-result": {
+        "topic": "refactoring-report",
+        "label": "Overall result",
+        "kind": "enum",
+        "definition": "The results of all metrics of one group for one refactoring, taken together. improved: at least one metric changed as expected and none against. mixed: some changed as expected and some against. worse: none as expected and at least one against. unchanged: no metric changed.",
+        "broader": [],
+        "values": [
+          "improved",
+          "mixed",
+          "worse",
+          "unchanged",
+          "not measured"
+        ]
+      },
+      "evidence-source": {
+        "topic": "refactoring-report",
+        "label": "Evidence",
+        "kind": "enum",
+        "definition": "Where a value is from. measured: lesscode ran the command named as the source. reported: the author of the refactoring supplied the value and lesscode did not check it.",
+        "broader": [],
+        "values": [
+          "measured",
+          "reported"
+        ]
+      },
+      "verdict": {
+        "topic": "refactoring-report",
+        "label": "Verdict",
+        "kind": "enum",
+        "definition": "The decision of lesscode's check on a refactoring. accepted: every check passed. rejected: at least one check failed. not judged: lesscode did not run its check; the values are reported by the author.",
+        "broader": [],
+        "values": [
+          "accepted",
+          "rejected",
+          "not judged"
+        ]
+      },
+      "rejection-reason": {
+        "topic": "refactoring-report",
+        "label": "Rejection reason",
+        "kind": "entity",
+        "definition": "The check that failed when a refactoring was rejected, with the values it failed on.",
+        "broader": [],
+        "values": []
+      },
+      "anonymized-project": {
+        "topic": "refactoring-report",
+        "label": "Anonymized project",
+        "kind": "bool",
+        "definition": "A project whose file and function names are removed from the report, with its repository and its branch. Only its numbers are shown.",
+        "broader": [],
+        "values": []
+      },
+      "project": {
+        "topic": "refactoring-report",
+        "label": "Project",
+        "kind": "entity",
+        "definition": "The code base a refactoring belongs to. A report is about one run, one project or several projects.",
+        "broader": [],
+        "values": []
+      },
+      "run": {
+        "topic": "refactoring-report",
+        "label": "Run",
+        "kind": "entity",
+        "definition": "One execution of lesscode's check on one refactoring. A run records the repository, the branch, both commits, whether there were uncommitted changes, and the tool's version.",
+        "broader": [],
+        "values": []
+      },
+      "repository": {
+        "topic": "refactoring-report",
+        "label": "Repository",
+        "kind": "entity",
+        "definition": "The git repository the run was made in, as a path on the machine of the run.",
+        "broader": [],
+        "values": []
+      },
+      "branch": {
+        "topic": "refactoring-report",
+        "label": "Branch",
+        "kind": "entity",
+        "definition": "The git branch that held the refactoring when it was measured.",
+        "broader": [],
+        "values": []
+      },
+      "commit": {
+        "topic": "refactoring-report",
+        "label": "Commit",
+        "kind": "entity",
+        "definition": "A git commit, named by its hash. A refactoring has two: the commit before it and the commit after it.",
+        "broader": [],
+        "values": []
+      },
+      "uncommitted-changes": {
+        "topic": "refactoring-report",
+        "label": "Uncommitted changes",
+        "kind": "bool",
+        "definition": "Whether tracked files had changes that were not committed when the run began. If so, the commit after does not fully name the code that was measured.",
+        "broader": [],
+        "values": []
+      },
+      "author": {
+        "topic": "refactoring-report",
+        "label": "Author",
+        "kind": "entity",
+        "definition": "The person who answers for a report. Stated by hand by whoever makes the report.",
+        "broader": [],
+        "values": []
+      },
+      "tool": {
+        "topic": "refactoring-report",
+        "label": "Tool",
+        "kind": "entity",
+        "definition": "The program that measured, with its version.",
+        "broader": [],
+        "values": []
+      },
+      "report-date": {
+        "topic": "refactoring-report",
+        "label": "Date",
+        "kind": "entity",
+        "definition": "When the newest run a report was made from ended, in UTC. A report reads no clock: made again from the same inputs, it carries the same date.",
+        "broader": [],
+        "values": []
+      },
+      "simplicity": {
+        "topic": "code-metric",
+        "label": "Simplicity",
+        "kind": "entity",
+        "definition": "The group of dimensions that say whether the code is simpler: mutable state, function complexity and the call graph.",
+        "broader": [],
+        "values": []
+      },
+      "safety": {
+        "topic": "code-metric",
+        "label": "Safety",
+        "kind": "entity",
+        "definition": "The group of dimensions that say whether behaviour is preserved: behaviour preservation and test strength.",
+        "broader": [],
+        "values": []
+      },
+      "cost": {
+        "topic": "code-metric",
+        "label": "Cost",
+        "kind": "entity",
+        "definition": "The group that says what the refactoring cost in size. Size is a guard: it is not the aim of a refactoring.",
+        "broader": [],
+        "values": []
+      },
+      "mutable-state": {
+        "topic": "code-metric",
+        "label": "Mutable state",
+        "kind": "entity",
+        "definition": "The dimension of state that can change while the program runs: where it is written and how many states it can take.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "state-space": {
+        "topic": "code-metric",
+        "label": "State space of a type",
+        "kind": "entity",
+        "definition": "All representable states of one type, each marked as reachable or not and as covered by tests or not.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "representable-states": {
+        "topic": "code-metric",
+        "label": "Representable states",
+        "kind": "int",
+        "definition": "Number of distinct states the fields of one type can encode: every combination of values the fields allow.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "reachable-states": {
+        "topic": "code-metric",
+        "label": "Reachable states",
+        "kind": "int",
+        "definition": "Number of representable states that the code of the type can produce.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "tested-states": {
+        "topic": "code-metric",
+        "label": "States covered by tests",
+        "kind": "int",
+        "definition": "Number of reachable states that occurred while the project's tests ran.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "write-only-fields": {
+        "topic": "code-metric",
+        "label": "Write-only fields",
+        "kind": "int",
+        "definition": "Number of fields that are assigned and never read.",
+        "broader": [
+          "mutable-state"
+        ],
+        "values": []
+      },
+      "function-complexity": {
+        "topic": "code-metric",
+        "label": "Function complexity",
+        "kind": "entity",
+        "definition": "The dimension of how complex single functions are: branches, nesting, parameters and length.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "cyclomatic-complexity": {
+        "topic": "code-metric",
+        "label": "Cyclomatic complexity",
+        "kind": "int",
+        "definition": "Cyclomatic complexity of one function as kiro-cli code check counts it: 1, plus one per branching construct (if, elif, a loop with a condition, case, catch, a conditional expression), per match arm beyond the first, and per short-circuit operator.",
+        "broader": [
+          "function-complexity"
+        ],
+        "values": []
+      },
+      "call-graph": {
+        "topic": "code-metric",
+        "label": "Call graph",
+        "kind": "entity",
+        "definition": "The dimension of how the functions of the scope depend on each other. Functions are the nodes, calls the edges. The graph is static: an edge says that a call is written in the source, found by name, not that it happens when the code runs.",
+        "broader": [
+          "simplicity"
+        ],
+        "values": []
+      },
+      "function-count": {
+        "topic": "code-metric",
+        "label": "Functions",
+        "kind": "int",
+        "definition": "Number of functions defined in the files of the scope.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "call-edges": {
+        "topic": "code-metric",
+        "label": "Call-graph edges",
+        "kind": "int",
+        "definition": "Number of pairs of functions in the scope where one calls the other.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "cross-file-call-edges": {
+        "topic": "code-metric",
+        "label": "Cross-file call edges",
+        "kind": "int",
+        "definition": "Number of call-graph edges whose two functions are in different files.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "coupled-file-pairs": {
+        "topic": "code-metric",
+        "label": "Coupled file pairs",
+        "kind": "int",
+        "definition": "Number of pairs of files in the scope with at least one call-graph edge between them.",
+        "broader": [
+          "call-graph"
+        ],
+        "values": []
+      },
+      "behaviour-preservation": {
+        "topic": "code-metric",
+        "label": "Behaviour preservation",
+        "kind": "entity",
+        "definition": "The dimension of whether the code does the same after the refactoring as before, as far as the tests can tell.",
+        "broader": [
+          "safety"
+        ],
+        "values": []
+      },
+      "test-result": {
+        "topic": "code-metric",
+        "label": "Test suite result",
+        "kind": "enum",
+        "definition": "Result of the project's test command on the unmodified code of one revision.",
+        "broader": [
+          "behaviour-preservation"
+        ],
+        "values": [
+          "pass",
+          "fail"
+        ]
+      },
+      "test-strength": {
+        "topic": "code-metric",
+        "label": "Test strength",
+        "kind": "entity",
+        "definition": "The dimension of how well the tests detect faults in the scope, measured by mutation testing.",
+        "broader": [
+          "safety"
+        ],
+        "values": []
+      },
+      "mutant": {
+        "topic": "code-metric",
+        "label": "Mutant",
+        "kind": "entity",
+        "definition": "A copy of the code with one small deliberate fault. It is built and tested to see whether the tests detect the fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-killed": {
+        "topic": "code-metric",
+        "label": "Mutants killed",
+        "kind": "int",
+        "definition": "Number of mutants for which at least one test failed: the tests detect that fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-survived": {
+        "topic": "code-metric",
+        "label": "Mutants survived",
+        "kind": "int",
+        "definition": "Number of mutants for which every test passed: the tests do not detect that fault.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "mutants-not-judged": {
+        "topic": "code-metric",
+        "label": "Mutants not judged",
+        "kind": "int",
+        "definition": "Number of mutants that are neither killed nor survived: the mutant or the tests did not build or load, a step reached its time limit, or a command or the machine failed. They say nothing about the tests.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "functions-without-killed-mutant": {
+        "topic": "code-metric",
+        "label": "Functions with no killed mutant",
+        "kind": "int",
+        "definition": "Number of functions in which mutants were run and none was killed: no test detects a fault there. For such a function an unchanged result shows only that the refactoring made nothing worse.",
+        "broader": [
+          "test-strength"
+        ],
+        "values": []
+      },
+      "size": {
+        "topic": "code-metric",
+        "label": "Size",
+        "kind": "entity",
+        "definition": "The dimension of how much code the scope holds.",
+        "broader": [
+          "cost"
+        ],
+        "values": []
+      },
+      "token-count": {
+        "topic": "code-metric",
+        "label": "Tokens",
+        "kind": "int",
+        "definition": "Number of lexical tokens in the files of the scope.",
+        "broader": [
+          "size"
+        ],
+        "values": []
+      },
+      "ast-node-count": {
+        "topic": "code-metric",
+        "label": "AST nodes",
+        "kind": "int",
+        "definition": "Number of syntax-tree nodes in the files of the scope.",
+        "broader": [
+          "size"
+        ],
+        "values": []
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "notes.json",
+      "sha256": "b908e1f6b4b56a2cead770971cef6a0d1f0a1646905fe451e208743ae7bfebc4",
+      "kind": "notes",
+      "ended": null
+    },
+    {
+      "name": "step-3-clipboard.json",
+      "sha256": "a920e2db38f3c68e5289d2456edd2e1eb37c7e608d6eb14de712112aba85b372",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "step-5-shared-frame.json",
+      "sha256": "47c8b3a948338fc5f409a166052c53c8e1a81065a104d40845dca596890f9309",
+      "kind": "step file",
+      "ended": null
+    },
+    {
+      "name": "check.html",
+      "sha256": "c1d1717b1a73f1dab3090ee91181440ae0ea2cf209bed666c35810c5d6272558",
+      "kind": "report",
+      "ended": "2026-11-26T13:48:39.489Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "name": "drift-rdp",
+      "counts_only": false
+    }
+  ],
+  "notes": [],
+  "steps": [
+    {
+      "id": "1",
+      "project": "p1",
+      "title": "Clipboard lease",
+      "judged": false,
+      "outcome_from": "research entry R160",
+      "notes": [],
+      "code": {
+        "repository": null,
+        "branch": null,
+        "before": null,
+        "after": null,
+        "uncommitted": null,
+        "withheld": false
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "call-graph",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": null,
+          "custom": {
+            "label": "cells holding the lease",
+            "definition": "Number of fields of the clipboard code that hold a part of the clipboard lease, counted by hand from their declarations."
+          },
+          "detail": null,
+          "before": 3,
+          "after": 1,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": null,
+          "custom": {
+            "label": "conditions",
+            "definition": "Number of if conditions in the part of the file that holds the clipboard lease, counted in the text."
+          },
+          "detail": null,
+          "before": 5,
+          "after": 3,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": "416 tests of the project",
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R160"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": null,
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        }
+      ],
+      "model": null,
+      "run": {
+        "schema": 1,
+        "command": "stated in a step file",
+        "ended": true,
+        "outcome": "416 tests pass before and after",
+        "exit_code": null,
+        "seconds": null,
+        "subject": {
+          "branch": null,
+          "commit": null,
+          "compared_with": null
+        },
+        "faults": {},
+        "report": {
+          "lenses": [],
+          "functions": [],
+          "refusal": null,
+          "graph": null,
+          "shapes": []
+        },
+        "next": []
+      }
+    },
+    {
+      "id": "2",
+      "project": "p1",
+      "title": "SharedFrame, one type",
+      "judged": false,
+      "outcome_from": "research entry R173",
+      "notes": [],
+      "code": {
+        "repository": null,
+        "branch": null,
+        "before": "e4d3b2c",
+        "after": "e02154e",
+        "uncommitted": null,
+        "withheld": false
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": null,
+          "custom": {
+            "label": "tokens more than before",
+            "definition": "Tokens the refactoring added to the files in scope. The totals before and after were not reported, so the value before is 0 and the value after is the difference."
+          },
+          "detail": null,
+          "before": 0,
+          "after": 57,
+          "expected": "decrease",
+          "result": "not as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "function-count",
+          "custom": null,
+          "detail": null,
+          "before": 15,
+          "after": 17,
+          "expected": "decrease",
+          "result": "not as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "call-edges",
+          "custom": null,
+          "detail": null,
+          "before": 8,
+          "after": 12,
+          "expected": "decrease",
+          "result": "not as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "coupled-file-pairs",
+          "custom": null,
+          "detail": null,
+          "before": 0,
+          "after": 0,
+          "expected": "decrease",
+          "result": "unchanged",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope, from its receipts"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": "representable-states",
+          "custom": null,
+          "detail": null,
+          "before": 16,
+          "after": 6,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": "reachable-states",
+          "custom": null,
+          "detail": null,
+          "before": 12,
+          "after": 6,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": "write-only-fields",
+          "custom": null,
+          "detail": null,
+          "before": 1,
+          "after": 0,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": "cyclomatic-complexity",
+          "custom": null,
+          "detail": "one function",
+          "before": 1,
+          "after": 3,
+          "expected": "no increase above limit",
+          "result": "not judged",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": "542 unchanged tests of the project",
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-survived",
+          "custom": null,
+          "detail": null,
+          "before": 4,
+          "after": 2,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "reported",
+          "source": "progress report of 2026-11-26 (research entry R199), from entry R173"
+        }
+      ],
+      "model": null,
+      "run": {
+        "schema": 1,
+        "command": "stated in a step file",
+        "ended": true,
+        "outcome": "Accepted, after one refusal for size",
+        "exit_code": null,
+        "seconds": null,
+        "subject": {
+          "branch": null,
+          "commit": "e02154e",
+          "compared_with": "e4d3b2c"
+        },
+        "faults": {},
+        "report": {
+          "lenses": [],
+          "functions": [],
+          "refusal": null,
+          "graph": {
+            "before": {
+              "files": [
+                {
+                  "file": "src-tauri/src/renderer/shared_frame.rs",
+                  "functions": [
+                    "begin_write",
+                    "copy_region",
+                    "dimensions",
+                    "height",
+                    "mark_dirty",
+                    "new",
+                    "publish",
+                    "set_wake",
+                    "take_damage",
+                    "take_full",
+                    "union",
+                    "update_full",
+                    "update_rect",
+                    "version",
+                    "width"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "union"
+                ]
+              ]
+            },
+            "after": {
+              "files": [
+                {
+                  "file": "src-tauri/src/renderer/shared_frame.rs",
+                  "functions": [
+                    "begin_write",
+                    "copy_region",
+                    "dimensions",
+                    "height",
+                    "mark_dirty",
+                    "new",
+                    "publish",
+                    "set_wake",
+                    "take_damage",
+                    "take_full",
+                    "union",
+                    "update_full",
+                    "update_rect",
+                    "version",
+                    "whole",
+                    "width",
+                    "with"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "version"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "whole"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "whole"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "with"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "with",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "union"
+                ]
+              ]
+            }
+          },
+          "shapes": [
+            {
+              "type": "SharedFrame",
+              "side": "before",
+              "command": "the walk of the type's methods (R166) and the watch of the project's tests (R170), research programs",
+              "cells": [
+                {
+                  "shape": "dirty no, damage none, full no",
+                  "reached": true,
+                  "seen": true
+                },
+                {
+                  "shape": "dirty no, damage none, full yes",
+                  "reached": false,
+                  "seen": false
+                },
+                {
+                  "shape": "dirty no, damage some, full no",
+                  "reached": true,
+                  "seen": true
+                },
+                {
+                  "shape": "dirty no, damage some, full yes",
+                  "reached": true,
+                  "seen": true
+                },
+                {
+                  "shape": "dirty yes, damage none, full no",
+                  "reached": true,
+                  "seen": true
+                },
+                {
+                  "shape": "dirty yes, damage none, full yes",
+                  "reached": false,
+                  "seen": false
+                },
+                {
+                  "shape": "dirty yes, damage some, full no",
+                  "reached": true,
+                  "seen": true
+                },
+                {
+                  "shape": "dirty yes, damage some, full yes",
+                  "reached": true,
+                  "seen": true
+                }
+              ]
+            }
+          ]
+        },
+        "next": []
+      }
+    },
+    {
+      "id": "3",
+      "project": "p1",
+      "title": "Display path, 6 files",
+      "judged": true,
+      "outcome_from": null,
+      "notes": [
+        {
+          "text": "Three mutants sit in glue code that no test of the project can reach. The owner chose to refactor with them reported, not killed.",
+          "by": "progress report of 2026-11-26 (research entry R199)"
+        }
+      ],
+      "code": {
+        "repository": "D:/BuildArtifacts/drift-rdp/lesscode-renderer-rework",
+        "branch": "lesscode/renderer-rework",
+        "before": "949127d9dfa1663e5cff8acbf92052e17a24cd7a",
+        "after": "ba2963bc5338f26b113af3cc104491cc467b4115",
+        "uncommitted": false,
+        "withheld": false
+      },
+      "metrics": [
+        {
+          "dimension": "size",
+          "metric": "token-count",
+          "custom": null,
+          "detail": null,
+          "before": 16769,
+          "after": 16761,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core step check"
+        },
+        {
+          "dimension": "size",
+          "metric": "ast-node-count",
+          "custom": null,
+          "detail": null,
+          "before": 13111,
+          "after": 13094,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core step check"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "function-count",
+          "custom": null,
+          "detail": null,
+          "before": 70,
+          "after": 70,
+          "expected": "decrease",
+          "result": "unchanged",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "call-edges",
+          "custom": null,
+          "detail": null,
+          "before": 83,
+          "after": 84,
+          "expected": "decrease",
+          "result": "not as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope"
+        },
+        {
+          "dimension": "call-graph",
+          "metric": "coupled-file-pairs",
+          "custom": null,
+          "detail": null,
+          "before": 18,
+          "after": 13,
+          "expected": "decrease",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core deconvolute measure-scope"
+        },
+        {
+          "dimension": "mutable-state",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": "decrease",
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "function-complexity",
+          "metric": null,
+          "custom": null,
+          "detail": null,
+          "before": null,
+          "after": null,
+          "expected": "no increase above limit",
+          "result": "not measured",
+          "evidence": null,
+          "source": null
+        },
+        {
+          "dimension": "behaviour-preservation",
+          "metric": "test-result",
+          "custom": null,
+          "detail": null,
+          "before": "pass",
+          "after": "pass",
+          "expected": "no change",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "cargo nextest run --locked --manifest-path src-tauri/Cargo.toml --lib --no-fail-fast"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-killed",
+          "custom": null,
+          "detail": null,
+          "before": 20,
+          "after": 23,
+          "expected": null,
+          "result": null,
+          "evidence": "measured",
+          "source": "lesscode-core step check"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-survived",
+          "custom": null,
+          "detail": null,
+          "before": 110,
+          "after": 108,
+          "expected": "no increase",
+          "result": "as expected",
+          "evidence": "measured",
+          "source": "lesscode-core step check"
+        },
+        {
+          "dimension": "test-strength",
+          "metric": "mutants-not-judged",
+          "custom": null,
+          "detail": null,
+          "before": 1,
+          "after": 1,
+          "expected": null,
+          "result": "unchanged",
+          "evidence": "measured",
+          "source": "lesscode-core step check"
+        }
+      ],
+      "model": null,
+      "run": {
+        "schema": 1,
+        "sequence": 1029,
+        "tool": {
+          "name": "lesscode-core",
+          "version": "2.1.0"
+        },
+        "command": "step check",
+        "started": "2026-11-26T12:45:40.934Z",
+        "heartbeat": "2026-11-26T13:48:39.489Z",
+        "ended": true,
+        "outcome": "Accepted",
+        "outcome_detail": "Every check passed. In no function are more faults unnoticed after the step than before. No test noticed any fault before the step in: connect, run, runtime_fallback, draw, native_view, presented, run, spawn, upload_source. There the acceptance means only that nothing got worse; nothing was protected before.",
+        "exit_code": 0,
+        "seconds": 3778.555,
+        "subject": {
+          "repository": "D:/BuildArtifacts/drift-rdp/lesscode-renderer-rework",
+          "branch": "lesscode/renderer-rework",
+          "commit": "ba2963bc5338f26b113af3cc104491cc467b4115",
+          "dirty": false,
+          "on_main_branch": false,
+          "compared_with": "949127d9dfa1663e5cff8acbf92052e17a24cd7a"
+        },
+        "tests": {
+          "command_given": true,
+          "passed_unchanged": true,
+          "tests_run": null,
+          "reason": null
+        },
+        "faults": {
+          "total": 263,
+          "done": 263,
+          "noticed": 43,
+          "unnoticed": 214,
+          "not_built": 0,
+          "timed_out": 0,
+          "not_judged": 0,
+          "not_compiled_here": 6,
+          "files": [
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": null,
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 7,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/lib.rs",
+              "function": null,
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 35,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 3,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": null,
+              "side": "after",
+              "noticed": 8,
+              "unnoticed": 2,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": null,
+              "side": "after",
+              "noticed": 6,
+              "unnoticed": 62,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": null,
+              "side": "after",
+              "noticed": 9,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 8,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/lib.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 36,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 3,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 1,
+              "unnoticed": 2,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 4,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 6,
+              "unnoticed": 62,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": null,
+              "side": "before",
+              "noticed": 9,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            }
+          ],
+          "functions": [
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": "connect",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 7,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/lib.rs",
+              "function": "run",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 35,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 3,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "fall_back",
+              "side": "after",
+              "noticed": 1,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "get",
+              "side": "after",
+              "noticed": 2,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "info",
+              "side": "after",
+              "noticed": 1,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "register",
+              "side": "after",
+              "noticed": 4,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "runtime_fallback",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 2,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "draw",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 9,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "native_view",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "new",
+              "side": "after",
+              "noticed": 3,
+              "unnoticed": 11,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "presented",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "run",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 29,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "set_view",
+              "side": "after",
+              "noticed": 3,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "spawn",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "upload_source",
+              "side": "after",
+              "noticed": 0,
+              "unnoticed": 9,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "mark_dirty",
+              "side": "after",
+              "noticed": 5,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "new",
+              "side": "after",
+              "noticed": 2,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "publish",
+              "side": "after",
+              "noticed": 2,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": "connect",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 8,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/lib.rs",
+              "function": "run",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 36,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 3,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "fall_back",
+              "side": "before",
+              "noticed": 1,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "runtime_fallback",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 2,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": "get",
+              "side": "before",
+              "noticed": 1,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": "register",
+              "side": "before",
+              "noticed": 3,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "draw",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 9,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "native_view",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "new",
+              "side": "before",
+              "noticed": 3,
+              "unnoticed": 11,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "presented",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "run",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 29,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "set_view",
+              "side": "before",
+              "noticed": 3,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "spawn",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 1,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "upload_source",
+              "side": "before",
+              "noticed": 0,
+              "unnoticed": 9,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": true,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "mark_dirty",
+              "side": "before",
+              "noticed": 5,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "new",
+              "side": "before",
+              "noticed": 2,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "publish",
+              "side": "before",
+              "noticed": 2,
+              "unnoticed": 0,
+              "not_built": 0,
+              "timed_out": 0,
+              "not_judged": 0,
+              "not_compiled_here": 0,
+              "left": 0,
+              "unprotected": false,
+              "reaches_out": []
+            }
+          ]
+        },
+        "report": {
+          "lenses": [],
+          "functions": [
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": "connect",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 8,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 7,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/commands/session.rs",
+              "function": "share_source",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/lib.rs",
+              "function": "run",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 38,
+                "neither": 1
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 37,
+                "neither": 1
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "fall_back",
+              "before": {
+                "noticed": 1,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 1,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "get",
+              "before": null,
+              "after": {
+                "noticed": 2,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "get_display_path",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "info",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 1,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "new",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "path",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "register",
+              "before": null,
+              "after": {
+                "noticed": 4,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "runtime_fallback",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 2,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 2,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "try_gpu",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/display_path.rs",
+              "function": "wake",
+              "before": null,
+              "after": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": "get",
+              "before": {
+                "noticed": 1,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": null,
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": "register",
+              "before": {
+                "noticed": 3,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": null,
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/frame_stores.rs",
+              "function": "wake",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": null,
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "draw",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 9,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 9,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "native_view",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "new",
+              "before": {
+                "noticed": 3,
+                "unnoticed": 11,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 3,
+                "unnoticed": 11,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "presented",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "run",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 29,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 29,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "set_view",
+              "before": {
+                "noticed": 3,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 3,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "spawn",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 1,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/gpu.rs",
+              "function": "upload_source",
+              "before": {
+                "noticed": 0,
+                "unnoticed": 9,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 0,
+                "unnoticed": 9,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "mark_dirty",
+              "before": {
+                "noticed": 5,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 5,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "new",
+              "before": {
+                "noticed": 2,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 2,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            },
+            {
+              "file": "src-tauri/src/renderer/shared_frame.rs",
+              "function": "publish",
+              "before": {
+                "noticed": 2,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "after": {
+                "noticed": 2,
+                "unnoticed": 0,
+                "neither": 0
+              },
+              "out_of_reach": null
+            }
+          ],
+          "refusal": null,
+          "graph": {
+            "before": {
+              "files": [
+                {
+                  "file": "src-tauri/src/commands/session.rs",
+                  "functions": [
+                    "cancel_reconnect",
+                    "connect",
+                    "desktop_scale",
+                    "disconnect",
+                    "frame_consumed",
+                    "get_frame",
+                    "get_session_info",
+                    "initial_config",
+                    "list_sessions",
+                    "pause_display",
+                    "resize_session",
+                    "resume_display",
+                    "send_key_event",
+                    "send_mouse_event",
+                    "send_text",
+                    "session_password",
+                    "session_view_returned",
+                    "share_source"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/lib.rs",
+                  "functions": [
+                    "run"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/display_path.rs",
+                  "functions": [
+                    "choose",
+                    "collect",
+                    "current",
+                    "decide",
+                    "event",
+                    "fall_back",
+                    "fmt",
+                    "from_env_or",
+                    "get_display_path",
+                    "info",
+                    "layer_backends",
+                    "new",
+                    "parse",
+                    "path",
+                    "precondition",
+                    "runtime_fallback",
+                    "try_gpu",
+                    "worth_trying_gpu"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/frame_stores.rs",
+                  "functions": [
+                    "get",
+                    "register",
+                    "wake"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/gpu.rs",
+                  "functions": [
+                    "bytes",
+                    "configure",
+                    "count_present",
+                    "create_picture",
+                    "draw",
+                    "native_frames",
+                    "native_view",
+                    "new",
+                    "presented",
+                    "run",
+                    "set_view",
+                    "spawn",
+                    "upload",
+                    "upload_source",
+                    "view"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/mod.rs",
+                  "functions": []
+                },
+                {
+                  "file": "src-tauri/src/renderer/shared_frame.rs",
+                  "functions": [
+                    "begin_write",
+                    "copy_region",
+                    "dimensions",
+                    "height",
+                    "mark_dirty",
+                    "new",
+                    "publish",
+                    "set_wake",
+                    "take_damage",
+                    "take_full",
+                    "union",
+                    "update_full",
+                    "update_rect",
+                    "version",
+                    "width"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "initial_config"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "session_password"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "share_source"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "path"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "register"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "initial_config",
+                  "src-tauri/src/commands/session.rs",
+                  "desktop_scale"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "resize_session",
+                  "src-tauri/src/commands/session.rs",
+                  "desktop_scale"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "current"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "fall_back"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "path"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "wake"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "choose",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "precondition"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "choose"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "collect"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "current"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "from_env_or"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "worth_trying_gpu"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "from_env_or",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "parse"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get_display_path",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "info"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "fall_back"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "info"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "layer_backends"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "worth_trying_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "precondition"
+                ],
+                [
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "register",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "set_wake"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "bytes"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "native_frames",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "presented"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "native_view",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "set_view"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "layer_backends"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "presented",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "parse"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "configure"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "count_present"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "view"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "set_view",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "wake"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/lib.rs",
+                  "run"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "create_picture"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "create_picture"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty",
+                  "src-tauri/src/renderer/frame_stores.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "union"
+                ]
+              ]
+            },
+            "after": {
+              "files": [
+                {
+                  "file": "src-tauri/src/commands/session.rs",
+                  "functions": [
+                    "cancel_reconnect",
+                    "connect",
+                    "desktop_scale",
+                    "disconnect",
+                    "frame_consumed",
+                    "get_frame",
+                    "get_session_info",
+                    "initial_config",
+                    "list_sessions",
+                    "pause_display",
+                    "resize_session",
+                    "resume_display",
+                    "send_key_event",
+                    "send_mouse_event",
+                    "send_text",
+                    "session_password",
+                    "session_view_returned",
+                    "share_source"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/lib.rs",
+                  "functions": [
+                    "run"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/display_path.rs",
+                  "functions": [
+                    "choose",
+                    "collect",
+                    "current",
+                    "decide",
+                    "event",
+                    "fall_back",
+                    "fmt",
+                    "from_env_or",
+                    "get",
+                    "get_display_path",
+                    "info",
+                    "layer_backends",
+                    "new",
+                    "parse",
+                    "path",
+                    "precondition",
+                    "register",
+                    "runtime_fallback",
+                    "try_gpu",
+                    "wake",
+                    "worth_trying_gpu"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/gpu.rs",
+                  "functions": [
+                    "bytes",
+                    "configure",
+                    "count_present",
+                    "create_picture",
+                    "draw",
+                    "native_frames",
+                    "native_view",
+                    "new",
+                    "presented",
+                    "run",
+                    "set_view",
+                    "spawn",
+                    "upload",
+                    "upload_source",
+                    "view"
+                  ]
+                },
+                {
+                  "file": "src-tauri/src/renderer/mod.rs",
+                  "functions": []
+                },
+                {
+                  "file": "src-tauri/src/renderer/shared_frame.rs",
+                  "functions": [
+                    "begin_write",
+                    "copy_region",
+                    "dimensions",
+                    "height",
+                    "mark_dirty",
+                    "new",
+                    "publish",
+                    "set_wake",
+                    "take_damage",
+                    "take_full",
+                    "union",
+                    "update_full",
+                    "update_rect",
+                    "version",
+                    "width"
+                  ]
+                }
+              ],
+              "edges": [
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "initial_config"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "session_password"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/commands/session.rs",
+                  "share_source"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "path"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "register"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "connect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "initial_config",
+                  "src-tauri/src/commands/session.rs",
+                  "desktop_scale"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "resize_session",
+                  "src-tauri/src/commands/session.rs",
+                  "desktop_scale"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/commands/session.rs",
+                  "share_source",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "current"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "fall_back"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "path"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "wake"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn"
+                ],
+                [
+                  "src-tauri/src/lib.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "choose",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "precondition"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "choose"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "collect"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "current"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "from_env_or"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "decide",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "worth_trying_gpu"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "from_env_or",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "parse"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get_display_path",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "info"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "path",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "info"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "register",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "set_wake"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "fall_back"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "info"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "runtime_fallback",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "layer_backends"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "try_gpu",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/display_path.rs",
+                  "worth_trying_gpu",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "precondition"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "bytes"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "native_frames",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "presented"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "native_view",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "set_view"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "layer_backends"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "presented",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "parse"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "configure"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "count_present"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "draw"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "view"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "set_view",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "wake"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/lib.rs",
+                  "run"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "run"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "spawn",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "create_picture"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "create_picture"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload"
+                ],
+                [
+                  "src-tauri/src/renderer/gpu.rs",
+                  "upload_source",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "get"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/display_path.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/gpu.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "publish",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "new"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_damage",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "take_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "copy_region"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_full",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "begin_write"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "mark_dirty"
+                ],
+                [
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "update_rect",
+                  "src-tauri/src/renderer/shared_frame.rs",
+                  "union"
+                ]
+              ]
+            }
+          },
+          "shapes": []
+        },
+        "next": [
+          "Put the step on the ledger with `step record`.",
+          "Tests come first: write tests for the functions named above before another step changes them.",
+          "Remove the copies when you are done: delete the directory named under Your code."
+        ]
+      }
+    }
+  ]
+}
