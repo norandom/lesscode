@@ -265,6 +265,47 @@ test('for paper: no control, the light scheme under a dark screen, and the resul
   }
 });
 
+// Task 2.4: both colour schemes, the width of a phone, and the keyboard (4.9).
+test('light and dark, 1,280 and 400 wide, without the page scrolling sideways', async ({ page }, testInfo) => {
+  for (const name of ['set-six', 'set-run']) {
+    for (const scheme of ['light', 'dark']) {
+      for (const width of [1280, 400]) {
+        await page.emulateMedia({ colorScheme: scheme });
+        const seen = await open(page, testInfo, `${name}-${scheme}-${width}`, fixed(name), width);
+        await page.waitForTimeout(300);
+        const wide = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, ink: getComputedStyle(document.body).color, bg: getComputedStyle(document.body).backgroundColor }));
+        expect(wide.scroll, `${name}, ${scheme}, ${width}: the page is ${wide.scroll} px wide in a window of ${wide.client}`).toBeLessThanOrEqual(wide.client + 1);
+        expect(wide.bg).toBe(scheme === 'dark' ? 'rgb(30, 31, 34)' : 'rgb(247, 248, 250)');
+        await page.screenshot({ path: join(testInfo.config.metadata.out, 'pictures', `${name}-${scheme}-${width}.png`) });
+        clean(seen);
+      }
+    }
+  }
+});
+
+test('every control is reached and used by keyboard alone', async ({ page }, testInfo) => {
+  await page.addInitScript(FOLDED);
+  const seen = await open(page, testInfo, 'set-keyboard', fixed('set-six'));
+  const focused = () => page.evaluate(() => { const e = document.activeElement; return e ? e.tagName + (e.type ? ':' + e.type : '') + (e.textContent ? ':' + e.textContent.trim().slice(0, 20) : '') : ''; });
+  // Tab until the file control has the focus, open it by keyboard, and give it a set.
+  let steps = 0;
+  while (!(await focused()).startsWith('INPUT:file') && steps < 40) { await page.keyboard.press('Tab'); steps += 1; }
+  expect(await focused()).toMatch(/^INPUT:file/);
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Space')]);
+  const file = join(testInfo.config.metadata.out, 'files', 'by-keyboard.json');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify(fixed('set-run')));
+  await chooser.setFiles(file);
+  await expect(page.locator('main.set')).toHaveAttribute('data-width', 'run');
+  // The control that saves as PDF, by keyboard.
+  steps = 0;
+  while (!(await focused()).startsWith('BUTTON') && steps < 40) { await page.keyboard.press('Tab'); steps += 1; }
+  expect(await focused()).toContain('Save as PDF');
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => window.printed)).toBe(1);
+  clean(seen);
+});
+
 test('the text of a set is shown as text, never as markup or a program', async ({ page }, testInfo) => {
   const set = fixed('set-six');
   const evil = '<script>window.ran = true</script><b>bold</b>';

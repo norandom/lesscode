@@ -103,7 +103,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: dashboard_
   - _Requirements: 8.4_
 
-- [ ] 2. The set page
+- [x] 2. The set page
 - [x] 2.0 The vocabulary inside the binary, with every definition checked (added 2026-11-27; can fail)
   - The five definitions marked "verify" in `.kiro/vocabulary.toml` are checked against the code
     that computes each number, and corrected where they differ:
@@ -211,7 +211,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     summary (6.6 as amended). The owner's remarks of R202 are taken up already. Done also when the
     print check shows those parts before the first page break of `set-six.json` and of the set of
     one refactoring.
-- [ ] 2.4 Both colour schemes, the width of a phone, and the keyboard
+- [x] 2.4 Both colour schemes, the width of a phone, and the keyboard
   - The set page is checked light and dark, at 1,280 and at 400 wide, without the page scrolling
     sideways; every control is reached and used by keyboard alone.
   - Done when those browser checks pass and one picture per scheme and width is in the record.
