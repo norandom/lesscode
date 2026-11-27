@@ -18,7 +18,15 @@ the result, so that validity holds. Open, with the owner:
 - the annotation sites, which stayed below their target (R85);
 - drift of one model over time.
 
-Proposal and open points: [R203](../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md).
+Proposal: [R203](../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md). Decided by the owner the
+same day:
+- the guard is an amendment to `model-seam`, and each spec that adds a model integration supplies its own
+  task set;
+- tolerances come from the measured spread of the unchanged endpoint, with a short check before and after
+  each run and a full measurement only when it moves;
+- on a breach the run goes on, its results are marked as not valid, and it exits with a code of its own;
+- report-set comes first, and its reports of model-driven work show the guard's verdict. The guard's
+  requirements and prototype gate follow.
 
 ## Next spec, owner, 2026-11-26: a report of several reworks from the tool
 

@@ -2,7 +2,11 @@
 
 ## Latest · R203 Closing pack authoring did not close drift hardening; every model integration iterates, and a conditional loop guards against the endpoint (2026-11-27)
 
-A correction and a proposal; nothing was run. The roadmap had said since 12 November that drift hardening was closed and only drift over time unmeasured. Closed are only the language pack and the annotation sites a model writes (11 November), and pack authoring (R104). A frontier in those cases says nothing about other places where lesscode uses a model, and annotations never reached their target (R85). The owner's direction: every model integration gets the iterative loop, and a conditional loop checks that the endpoint has not lowered the process and reports it when it has. Proposed: a reference measurement per integration point, compared before and after each run together with the endpoint's own failures. It must compare rates and costs, not only the verdict, which R110 showed cannot separate four real models. To be refuted with a stand-in endpoint made worse on purpose. Four open points for the owner. [Entry](2026-11-27/04-llm-iteration-and-endpoint-guard.md).
+A correction and a proposal; nothing was run. The roadmap had said since 12 November that drift hardening was closed and only drift over time unmeasured. Closed are only the language pack and the annotation sites a model writes (11 November), and pack authoring (R104). A frontier in those cases says nothing about other places where lesscode uses a model, and annotations never reached their target (R85). The owner's direction: every model integration gets the iterative loop, and a conditional loop checks that the endpoint has not lowered the process and reports it when it has. Proposed: a reference measurement per integration point, compared before and after each run together with the endpoint's own failures. It must compare rates and costs, not only the verdict, which R110 showed cannot separate four real models. To be refuted with a stand-in endpoint made worse on purpose. The owner's choices on the four open points:
+- the guard is an amendment to `model-seam`, with a task set from each spec;
+- tolerances come from the measured spread;
+- on a breach the run goes on, marked, with an exit code of its own;
+- report-set comes first. [Entry](2026-11-27/04-llm-iteration-and-endpoint-guard.md).
 
 ## R202 The owner rejected the look of the report set; rebuilt on a vocabulary, with the result first, it was accepted at the fourth look (2026-11-27)
 

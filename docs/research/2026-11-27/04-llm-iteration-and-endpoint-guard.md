@@ -118,6 +118,23 @@ Not run.
   4. Order relative to the report-set spec, whose requirements are being amended. The report itself makes no
      model call. A report of model-driven work would show the guard's verdict.
 
+### Amendment, 2026-11-27 about 14:00: the owner's choices on the four open points
+
+Chosen by the owner from a menu of three options for each point:
+1. **Placement.** The generic guard goes into the seam as an amendment to `model-seam`: reference, compare
+   and report, built on `measure` and the record of every call. Each spec that adds a model integration
+   supplies its own task set and check.
+2. **Tolerance and cost.** The tolerances come from measured spread. First the unchanged endpoint (GLM 5.3)
+   is measured several times, and each tolerance is set just above its spread. Each run then gets a short
+   check of five trials before and after. During the run, the endpoint's failures and the cost are counted
+   from the run's own calls. A full measurement of twenty trials runs only when the short check moves.
+3. **On a breach,** after repair and the optimiser did not recover it: the run goes on. The report names
+   what moved, by how much, and which results were made under it. Those results are not counted as valid or
+   stable. The command exits with a code of its own, so that a pipeline can react unattended.
+4. **Order.** The report-set spec comes first: requirements, design, tasks and task group 2. It gets one
+   requirement now: a report of model-driven work shows the guard's verdict. The guard follows with its
+   requirements and a prototype gate on a stand-in endpoint.
+
 ## COBESY check
 
 The correction comes first and says plainly what was wrong. The concept is labelled as a proposal and as the
