@@ -1,6 +1,20 @@
 # Research log
 
-## Latest · R203 Closing pack authoring did not close drift hardening; every model integration iterates, and a conditional loop guards against the endpoint (2026-11-27)
+## Latest · R204 The tool's own page shows a report set; the vocabulary's definitions checked, and two faults of the prototype's page found (2026-11-27)
+
+Task group 2 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **The vocabulary.** It is now inside the binary, and a test fails while any definition is unchecked. Checking the five unchecked ones against the code corrected four of them. "Branches per function" became the standard "Cyclomatic complexity": the value it named (1 to 3) is `kiro-cli`'s cyclomatic complexity, and the old definition would have printed one too many.
+- **The page.** It shows a set in the structure the owner accepted (R202) and reproduces the prototype's numbers on the six refactorings: 4 improved and 2 mixed; 5 of 6; 1 accepted; 18 of 36 reported; 9 of 27.
+- **Labels.** Every label the page prints is a term of the set, and the glossary holds exactly the set's terms.
+- **Two faults of the prototype's page, fixed.** A refused file left the next set drawn out of order. The `#print` address did nothing.
+- **Checks.** 78 browser checks and the suites pass on Windows and Linux.
+- **Deviations for the owner.** One term was added, "Date". Set mode keeps its own parts for mutation results and state spaces.
+- **Not shown yet.** The tool does not write a set yet, and the owner has not looked at the page.
+
+[Entry](2026-11-27/05-set-page.md).
+
+## R203 Closing pack authoring did not close drift hardening; every model integration iterates, and a conditional loop guards against the endpoint (2026-11-27)
 
 A correction and a proposal; nothing was run. The roadmap had said since 12 November that drift hardening was closed and only drift over time unmeasured. Closed are only the language pack and the annotation sites a model writes (11 November), and pack authoring (R104). A frontier in those cases says nothing about other places where lesscode uses a model, and annotations never reached their target (R85). The owner's direction: every model integration gets the iterative loop, and a conditional loop checks that the endpoint has not lowered the process and reports it when it has. Proposed: a reference measurement per integration point, compared before and after each run together with the endpoint's own failures. It must compare rates and costs, not only the verdict, which R110 showed cannot separate four real models. To be refuted with a stand-in endpoint made worse on purpose. The owner's choices on the four open points:
 - the guard is an amendment to `model-seam`, with a task set from each spec;
