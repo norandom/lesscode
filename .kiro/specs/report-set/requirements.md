@@ -8,6 +8,37 @@ three projects, put together by hand), [R178](../../../docs/research/2026-11-23/
 [R179](../../../docs/research/2026-11-23/16-run-page-group-7.md) (several reports listed, names left
 out of the page).
 
+**Amended 2026-11-27, about 14:30 (Europe/Berlin); the amendment is not approved yet.** The owner
+rejected the look of the first PDF and accepted a rebuilt structure at the fourth look ("good
+structure"), with the rule that a refactoring which does not simplify is a finding, not a failure.
+Evidence: [R202](../../../docs/research/2026-11-27/03-report-structure-and-vocabulary.md), proposal
+and the owner's decisions in [report-structure-amendment.md](report-structure-amendment.md). One
+criterion comes from the owner's decision on model endpoints the same day
+([R203](../../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md)). Changed: 1.2,
+1.4, 3.7 (new), 4.3 and 4.4 (replaced by 4.11 to 4.18), 4.5, 6.6, 9.5 and 9.6 (new), Requirements 10
+to 13 (new). The approved text stays readable where it was replaced.
+
+## Points proposed for approval with the amendment of 2026-11-27
+
+1. **4.3 and 4.4 are replaced.** The page no longer sets every lens of every step side by side, and
+   no longer repeats a step's report. It states its result first, then each refactoring as
+   Simplicity, Safety and Cost, with bars before and after; the full tables move to appendices
+   (4.11 to 4.18). Nothing is dropped from the document, so 6.1 holds.
+2. **The vocabulary is strict.** The page prints no label of a dimension, metric, verdict, result or
+   kind of evidence that is not a term of `.kiro/vocabulary.toml`. A count without a term is
+   allowed only as a marked custom metric with its own definition, and it enters no sum
+   (Requirement 10). The vocabulary does not grow for counts made once for one refactoring.
+3. **A definition that is not checked against the code is not printed.** Five definitions are
+   marked "verify" today; the glossary needs them checked first (10.8).
+4. **Project name and title come from the notes file.** A run's report holds neither. A run
+   without them is refused with the reason, as in the prototype (11.6). The alternative is to
+   take the repository's folder name and print "not stated" for the title; it was not built.
+5. **Model-driven work shows the endpoint check** (Requirement 13). Today's inputs come from
+   commands that make no model call, so for them the page shows nothing about an endpoint. The
+   check itself is specified later, as an amendment of `model-seam` (owner, 2026-11-27).
+6. **Requirement 8 and the owner's decision 2 stand.** The run page, the reports of `step plan` and
+   `step check`, the README and `docs/steps.md` keep their present words until a follow-up spec.
+
 ## Project Description (Input)
 
 **Who has the problem.** The owner, and after the owner a developer or maintainer who wants to see
@@ -62,6 +93,15 @@ that shows a set. A number is *handed in* when it was measured outside the tool 
 file. A *note* is text a person or an agent wrote. A project is *shown by counts only* when none of
 its file, function or type names may appear.
 
+*Amended 2026-11-27.* The words the set page and its PDF print are the terms of the vocabulary
+`.kiro/vocabulary.toml` (owner's decision 1). A step is printed as a *refactoring*; a lens is a
+*dimension*, which has *metrics*; the six lenses are grouped as *Simplicity* (mutable state, function
+complexity, call graph), *Safety* (behaviour preservation, test strength) and *Cost* (size). A number
+is *measured* when lesscode ran the command named beside it and *reported* when it was handed in. A
+project shown by counts only is printed as an *anonymized project*. In this document "step" and "lens"
+keep their meaning; the criteria added on 2026-11-27 use the vocabulary's words. The *head* is the
+part of the first sheet that names who and what the report is about.
+
 ## Boundary Context
 
 - **In scope**: the report set as a file; the command that makes a set from the outputs of finished
@@ -71,6 +111,10 @@ its file, function or type names may appear.
 - **Out of scope**: what the commands measure or judge; measuring state or local complexity in the
   tool; writing notes; any model call; a server for the set page; a PDF made without a browser;
   editing a set in the page; uploading or sharing.
+  *Amended 2026-11-27:* in scope also are the vocabulary of the report and its glossary, the head with
+  the code a report is about, and the three widths of one report. Out of scope also are renaming the
+  words of the run page and of the other commands (owner's decision 2) and the endpoint check
+  itself, which the set only reads (Requirement 13).
 - **Adjacent expectations**: `step plan`, `step check`, `step protect result` and `step reports`
   behave as today, with the same output, exit codes and receipts. The set reads what those commands
   wrote and runs nothing of the project. The live run page and its states are not changed. The
@@ -88,10 +132,15 @@ so that I can keep it, send it and have it drawn again later.
 2. The report set shall hold for each step the project, the scope, the commits before and after,
    the outcome, and for each of the six lenses the measures before and after with the direction
    that was expected.
+   *Amended 2026-11-27:* for each refactoring the report set shall also hold its title and the code
+   it is about (Requirement 11). Each measure is a metric named by its term, with its dimension,
+   the values before and after, the expected change, the result and the evidence (Requirement 10).
 3. The report set shall hold for each number where it is from: the command that produced it and the
    version of the tool, or that it was handed in and by which command it was counted.
 4. Where a lens of a step was not measured, the report set shall say so for that lens and shall not
    leave the lens out.
+   *Amended 2026-11-27:* the set shall say so per dimension; the page shows it as one line per
+   refactoring (4.16), not as a row per metric.
 5. Where planted faults were run for a step, the report set shall hold per function how many were
    noticed, not noticed and written off, before and after.
 6. Where the functions and calls of a step's scope were measured, the report set shall hold what is
@@ -152,6 +201,9 @@ everything that leaves my machine, so that I can still show what a rework did to
    run of the tests took longer." because the project has a function named `run`.
 6. While a set says that a project is shown by counts only, the set page and its PDF shall show for
    that project only what the set holds.
+7. *Added 2026-11-27.* Where a project is shown by counts only, the report set shall hold neither its
+   repository nor its branch, and the set page shall print "withheld" in their place, since a path
+   or a branch name can carry the project's name.
 
 ### Requirement 4: The page of a set
 **Objective:** As someone who reads a report, I want one page that shows the whole set, so that I
@@ -162,14 +214,18 @@ see first what changed across the reworks and then each rework by itself.
    inside it, where the person asked for the page.
 2. The set page shall display from disk without the tool and without any request to another
    machine.
-3. The set page shall show first the steps of the set side by side, with for each step the project,
-   the outcome and each lens before and after.
-4. The set page shall show for each step what the report of that step shows today: the lenses with
+3. ~~The set page shall show first the steps of the set side by side, with for each step the project,
+   the outcome and each lens before and after.~~ *Replaced 2026-11-27 by 4.11 to 4.14.*
+4. ~~The set page shall show for each step what the report of that step shows today: the lenses with
    the expected direction and whether each moved that way, the planted faults per function on both
    sides, the drawing of functions and calls before and after to one scale, and the shapes of a
-   type's state.
+   type's state.~~ *Replaced 2026-11-27 by 4.15 to 4.18.* The drawing of functions and calls before
+   and after to one scale and the shapes of a type's state stay; they are part of 4.15.
 5. The set page shall mark every lens that was not measured as not measured, every number that was
    handed in as handed in, and every step that the tool did not judge as not judged.
+   *Amended 2026-11-27:* a dimension that was not measured is named in one line (4.16); a number
+   handed in is marked "reported", one that lesscode measured "measured"; a refactoring without a
+   verdict of lesscode is marked "not judged".
 6. The set page shall show a step that was refused, or in which a lens got worse, as prominently as
    one that was accepted.
 7. The set page shall show notes as text, marked as written by hand, and shall interpret nothing in
@@ -179,6 +235,39 @@ see first what changed across the reworks and then each rework by itself.
 9. The set page shall be readable in a light and in a dark colour scheme and at the width of a
    phone, and every control on it shall be reachable and usable by keyboard.
 10. Where the person did not ask for the page, the tool shall write the set and no page.
+11. *Added 2026-11-27.* The set page shall open with a title that states the result of the set in
+    one sentence made from its data: how many refactorings in how many projects, in how many the
+    test suite passed at both revisions, in how many simplicity improved, how many carry a verdict of
+    lesscode and how many rest on reported numbers.
+12. *Added 2026-11-27.* Under the head and the code it is about (Requirement 11), the set page shall
+    show a summary with six headline numbers: refactorings, simplicity improved, test suite passed
+    before and after, accepted by lesscode, values measured by lesscode, and functions with no
+    killed mutant. The summary shall state the limit of the evidence in words: how many values are
+    reported and not measured, and that an acceptance in a function with no killed mutant before
+    means only that nothing got worse there.
+13. *Added 2026-11-27.* After the summary, the set page shall show one row per refactoring with its
+    project, scope, verdict, evidence and the overall result of each group (Simplicity, Safety,
+    Cost) with the number of metrics behind it, without repeating the metrics' values.
+14. *Added 2026-11-27.* The overall result of a group shall be one of improved, mixed, worse,
+    unchanged and not measured. The set page shall show it as a mark beside its word and not by
+    colour alone, and shall give "mixed" and "unchanged" a neutral mark: a refactoring that does not
+    simplify is a finding, not a failure.
+15. *Added 2026-11-27.* Then the set page shall show a short guide to reading the report, the notes
+    marked as written by hand, and one block per refactoring headed by its number, title, project
+    and verdict, in the same order in every block: Simplicity, Safety, Cost, and the drawings of
+    functions and calls before and after to one scale, and of the shapes of a type's state, each with
+    a caption that says what changed.
+16. *Added 2026-11-27.* In a block, the set page shall show only the metrics whose values it has, and
+    shall name the dimensions that were not measured in one line.
+17. *Added 2026-11-27.* For every metric with a value before and after, the set page shall draw
+    horizontal bars before and after: in the summary summed over the refactorings that have the
+    metric, and in each block. Each metric shall be drawn to its own scale, and the figure shall say
+    so. A custom metric shall be in no sum. A metric that moved against the expected change shall be
+    drawn as prominently as one that moved with it.
+18. *Added 2026-11-27.* In the body each value shall appear once. The table of all metrics with the
+    command that measured each, the mutation results per function, the glossary and the provenance
+    of the set shall be appendices, and the body shall show only the functions whose mutation result
+    changed.
 
 ### Requirement 5: Loading another set in the page
 **Objective:** As someone who was sent a report set, I want to open it in a page I already have, so
@@ -211,6 +300,9 @@ of it, so that the report can be attached, filed and printed.
 5. The set page shall have one control that starts saving the page as PDF through the browser.
 6. The printed page shall name on its first sheet the set, when it was made and the version of the
    tool that wrote it.
+   *Amended 2026-11-27:* the first sheet shall hold the title, the head, the code the report is
+   about and the summary (4.11, 4.12, Requirement 11). Where the table of refactorings does not fit
+   on it as well, the first sheet shall still hold the title, the head and the summary.
 7. Where a project is shown by counts only, the printed page shall show no more of it than the
    screen does.
 
@@ -262,3 +354,93 @@ make one, so that I can make my own.
 3. The repository shall hold one example set and the page made from it.
 4. The tool's own checks shall make the page and the PDF from the example set, so that the example
    cannot fall behind the format.
+5. *Added 2026-11-27.* The documentation shall describe the vocabulary and how a step file names a
+   metric by its term, how to state a custom metric, the author, a project's name and a
+   refactoring's title, and how to ask for each of the three widths of Requirement 12.
+6. *Added 2026-11-27.* The tool's own checks shall make the example at the three widths: across
+   projects, for one project, and for one refactoring.
+
+### Requirement 10: The words of the report come from a vocabulary
+*Added 2026-11-27.*
+**Objective:** As a programmer who was sent the report and does not know lesscode, I want every word
+of it to be a term with one definition, so that I can check each claim against the code and look up
+any word without leaving the document.
+
+#### Acceptance Criteria
+1. Every label of a group, dimension, metric, verdict, result, expected change, kind of evidence and
+   part of the head that the set page prints shall be the label of a term of the vocabulary
+   `.kiro/vocabulary.toml`.
+2. The report set shall hold the terms it uses, with their labels and definitions, so that the set
+   page needs no other file to print them.
+3. A step file shall name each metric by the id of its term. The tool shall map a row of a run's
+   report to a term by the term's label and alternative labels.
+4. Where a count has no term, the report set shall hold it as a custom metric with its own label and
+   definition, and the set page shall mark it as custom.
+5. If a step file names a term the vocabulary does not have, or a metric under a dimension that is not
+   its parent, then the tool shall write no set, name the step file and the term, and end with an
+   exit code that is not 0.
+6. The set page and its PDF shall carry a glossary of the terms the set uses, and only those.
+7. The tool's own checks shall fail when the set page prints such a label that is not a term of the
+   vocabulary, and when the vocabulary does not pass the validator of its format.
+8. The glossary shall print no definition that is marked in the vocabulary as not yet checked against
+   the code that computes the number.
+9. The present words of the run page and of the reports of `step plan` and `step check` shall be
+   alternative labels of their terms, so that old and new resolve to the same term.
+
+### Requirement 11: Who and which code the report is about
+*Added 2026-11-27.*
+**Objective:** As someone who reads a report, I want to see first which projects, which author,
+which tool and which commits it is about, so that I can find the code it describes.
+
+#### Acceptance Criteria
+1. The set page shall show in its head the projects, the author, the tool that measured with its
+   version, the program that wrote the set where it is another one, and the date the set was made.
+2. The author shall be stated in the notes file. Where no author is stated, the report set shall
+   hold none and the set page shall print "not stated".
+3. The report set shall hold for each refactoring the repository, the branch, the commit before, the
+   commit after and whether there were uncommitted changes, taken from the run's record or from the
+   step file. What neither records shall be printed as "not stated".
+4. Where the set holds several refactorings, the set page shall show the code they are about as one
+   row per refactoring directly under the head.
+5. Where the set holds one refactoring, the set page shall show the code it is about in the head.
+6. The tool shall take a project's name and a refactoring's title from the notes file. If a run
+   that is named for the set has no project name and title there, then the tool shall write no set,
+   name the run and what is missing, and end with an exit code that is not 0.
+
+### Requirement 12: One report at three widths
+*Added 2026-11-27.*
+**Objective:** As someone who reports on refactorings, I want the same report for one run, for one
+project and across projects, so that I need to learn only one format.
+
+#### Acceptance Criteria
+1. From the same inputs, the tool shall make a set of all of them, a set of the refactorings of one
+   project the person names, or a set of the one refactoring the person names.
+2. The set page shall take its width from what the set holds and shall need no setting for it.
+3. Where the set holds one refactoring, the set page shall show the refactoring's own headline
+   numbers (verdict, simplicity, test suite result, mutants killed, values measured, functions with
+   no killed mutant), and no table of refactorings and no sum.
+4. Where the set holds the refactorings of one project, the title and the headline numbers shall name
+   the project, and the table of refactorings shall have no column of projects.
+5. A narrowed set shall number its refactorings from 1 and shall hold none of the notes about the
+   whole set.
+6. If the project or the refactoring the person names is not among the inputs, then the tool shall
+   write no set, name what was not found, and end with an exit code that is not 0.
+
+### Requirement 13: Work in which a model took part
+*Added 2026-11-27, from the owner's decision on model endpoints
+([R203](../../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md)).*
+**Objective:** As someone who reads a report of work in which a model wrote part of a refactoring, I
+want to see whether the model's endpoint was checked and what the check found, so that I know
+whether the results are valid.
+
+#### Acceptance Criteria
+1. Where the record of a refactoring says that a model's output went into it and holds the verdict
+   of the endpoint check, the report set shall hold that verdict with the numbers it compared, and
+   the set page shall show it beside the refactoring's verdict.
+2. Where a model's output went into a refactoring and no verdict of the endpoint check is recorded,
+   the set page shall print "endpoint not checked" beside the refactoring's verdict.
+3. Where the endpoint check found that the endpoint lowered the process, the set page shall mark the
+   results made under it as not valid and shall count them apart from the others in the headline
+   numbers.
+4. Where no model's output went into a refactoring, the set page shall show nothing about an
+   endpoint for it.

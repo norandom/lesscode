@@ -4,6 +4,8 @@ Status, 2026-11-27 about 13:00 Europe/Berlin: the structure is accepted by the o
 look ("good structure"), on the rebuilt prototype of section 8. Evidence:
 [R202](../../../docs/research/2026-11-27/03-report-structure-and-vocabulary.md). Requirements, design
 and tasks are not amended yet; that is the next step and needs the owner's approval phase by phase.
+Update about 14:30: the requirements are amended ([requirements.md](requirements.md), points proposed
+with the amendment of 2026-11-27); not approved yet. Design and tasks follow.
 The owner's last remark is a rule for the wording: a refactoring that does not simplify is natural;
 "mixed" and "unchanged" are findings, not failures.
 
