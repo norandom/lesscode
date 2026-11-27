@@ -108,3 +108,10 @@ times, about two and a half.
 3. Otherwise run without annotations. Every eligible site is the one selection that does not vary.
 4. If a result will be compared over time, pin the pack by its hash (receipts carry it) and keep the
    annotation list with the receipt.
+
+## Amendment, 2026-11-27
+
+This summary closes the work on the language pack and the annotation sites. It does not show that other
+places where lesscode uses a model need no iterative loop, and it should not be read that way. By the
+owner's direction every model integration iterates, and a conditional loop reports when the endpoint has
+lowered the process. See [R203](../research/2026-11-27/04-llm-iteration-and-endpoint-guard.md).

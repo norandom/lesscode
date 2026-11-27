@@ -1,5 +1,25 @@
 # Roadmap
 
+## Correction, owner, 2026-11-27: drift hardening is not closed; every model integration iterates, guarded against the endpoint
+
+The wording below that drift hardening "stays closed (R104); only the drift of one model over time is
+unmeasured" generalised too far. Closed are two things only. The owner closed the work package on the
+language pack and the annotation sites a model writes (2026-11-11). Pack authoring is closed too: packs are
+published once and not written again (R104). A frontier reached in those cases does not show that other
+places where lesscode uses a model need no iterative process.
+
+Owner's direction the same day: every place where lesscode uses a model gets the iterative loop (propose,
+judge, repair; an optimiser around the instruction, bounded and verified). A conditional loop checks that
+the model endpoint has not lowered the process: it measures against a reference before and after a run and
+counts the endpoint's own failures. When the endpoint has lowered the process, the loop reports it beside
+the result, so that validity holds. Open, with the owner:
+- hardening of the planned step in which a model proposes a simplification;
+- the model seam with GLM or another model behind the tool;
+- the annotation sites, which stayed below their target (R85);
+- drift of one model over time.
+
+Proposal and open points: [R203](../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md).
+
 ## Next spec, owner, 2026-11-26: a report of several reworks from the tool
 
 After the progress report of 26 November ([R199](../../docs/research/2026-11-26/03-progress-report.md)),
@@ -7,9 +27,10 @@ which was put together by hand, the owner wants such a report from the tool: one
 file that holds a set of reworks across projects, drawn by the page inside the binary, with an export
 to PDF. Decided by the owner the same day: one format for a set of reworks; the command writes the
 JSON and the page, and the page also opens a file; a print layout plus a command that drives an
-installed browser headless. Brief, not approved: [report-set](../specs/report-set/brief.md). Drift
-hardening, the second work package of the driver research, stays closed by the owner (R104); only
-the drift of one model over time is unmeasured.
+installed browser headless. Brief, not approved: [report-set](../specs/report-set/brief.md). Earlier
+wording, superseded on 2026-11-27 by the correction at the top: "Drift hardening, the second work
+package of the driver research, stays closed by the owner (R104); only the drift of one model over
+time is unmeasured."
 
 ## Next spec, owner, 2026-11-17: state consolidation
 
@@ -32,7 +53,8 @@ estimated wait time; the internal endpoint on localhost is included. Discovery b
 `.kiro/specs/model-seam/brief.md` (not approved). Evidence: R102 (the present model path fails on three
 vendors), R103 (prototype on an existing library). Order after it: a spec in which a model proposes a
 simplification and the step flow judges it, then the onboarding spec (`.kiro/handover.md`). Slice B stays
-closed; today's runs on it (R96 to R101) are recorded under `docs/research/2026-11-12/`.
+closed; today's runs on it (R96 to R101) are recorded under `docs/research/2026-11-12/`. (Amended
+2026-11-27: closed for pack authoring only; see the correction at the top.)
 
 ## Next question, owner, 2026-11-11
 
@@ -49,7 +71,9 @@ prototype gate named in it). This replaces "how much smaller" as the leading que
    it yet; a release is the owner's decision.
 2. **Slice B: hardening against LLM inference drift**: **closed by the owner on 2026-11-11** with the summary
    [docs/reports/slice-b-drift-hardening.md](../../docs/reports/slice-b-drift-hardening.md); unmeasured and named there:
-   drift of one model over time. History follows. (`constraint-guided-compression`, requirements
+   drift of one model over time. (Amended 2026-11-27: the closure covers the language pack and the
+   annotation sites; hardening of every other model integration stays open, see the correction at the top
+   and R203.) History follows. (`constraint-guided-compression`, requirements
    Amendment 5; blueprint in `.kiro/task_26_handover.md`). The owner's second priority, explicitly not to be
    forgotten. Started 2026-11-10: the pack-authoring baseline ran on the current endpoint
    ([R68](../../docs/research/2026-11-10/14-slice-b-pack-authoring-drift-baseline.md)): admission 20 of 20, but Rust
