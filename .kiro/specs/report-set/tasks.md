@@ -13,7 +13,8 @@ project, so its inputs for that project are committed with numbers already in pl
 `lib.rs` can take the one line of task 1.1 under its size ceiling is not known before that task.
 
 **Amended 2026-11-27, about 15:30, for the amended requirements (approved about 14:40) and the
-amended design (approved about 15:15, with D10 to D14); the amendment is not approved yet.** Group
+amended design (approved about 15:15, with D10 to D14); the amendment was approved by the owner
+about 15:40 ("approved").** Group
 1 is done (R201) and unchanged. Added: task 2.0 (the vocabulary inside the binary, every definition
 checked) and task 6.4 (the three widths through the command). Amended: 2.1, 2.2, 2.3, 3.1, 3.2,
 4.1, 4.2, 4.3, 5.2, 8.1, 8.2 and 9. Each amended task keeps its approved text, and the replaced
