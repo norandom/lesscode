@@ -218,6 +218,53 @@ test('a set handed to the page replaces the first; what is not a set leaves it a
   clean(seen);
 });
 
+// Task 2.3: the layout for paper. The set page has no folded part of its own; a folded part is added
+// beside it, so that the three ways into the state for paper can be seen to open it.
+const FOLDED = () => document.addEventListener('DOMContentLoaded', () => {
+  const d = document.createElement('details'); d.id = 'probe'; d.innerHTML = '<summary>folded</summary><p>inside</p>'; document.body.prepend(d);
+  window.printed = 0; window.print = () => { window.printed += 1; };
+});
+
+test('for paper: the control, the browser\'s own print and the address each open what is folded', async ({ page }, testInfo) => {
+  await page.addInitScript(FOLDED);
+  const set = fixed('set-six'), seen = await open(page, testInfo, 'set-print', set);
+  const probe = page.locator('#probe');
+  await expect(probe).not.toHaveAttribute('open', '');
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(probe).toHaveAttribute('open', '');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-drawn', 'true');
+  await expect(probe).not.toHaveAttribute('open', '');
+  await page.getByRole('button', { name: 'Save as PDF' }).click();
+  await expect(probe).toHaveAttribute('open', '');
+  expect(await page.evaluate(() => window.printed)).toBe(1);
+  await page.goto(page.url() + '#print');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-drawn', 'true');
+  await expect(probe).toHaveAttribute('open', '');
+  clean(seen);
+});
+
+test('for paper: no control, the light scheme under a dark screen, and the result on the first sheet', async ({ page }, testInfo) => {
+  // A sheet of A4 with the page's margins of 14 mm, in CSS pixels of 1/96 inch.
+  const SHEET = { width: Math.floor((210 - 28) / 25.4 * 96), height: Math.floor((297 - 28) / 25.4 * 96) };
+  for (const name of ['set-six', 'set-run']) {
+    const seen = await open(page, testInfo, `${name}-paper`, fixed(name), SHEET.width);
+    await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+    await expect(page.locator('.setbar')).toBeHidden();
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
+    // 6.6 as amended: title, head, code and summary end before the first sheet does.
+    const bottom = (selector) => page.locator(selector).first().evaluate((e) => e.getBoundingClientRect().bottom + window.scrollY);
+    const parts = { title: await bottom('main.set h1'), head: await bottom('dl.meta.head'), summary: await bottom('p.limit') };
+    if (name === 'set-six') parts.code = await bottom('table.revs');
+    testInfo.annotations.push({ type: `${name} first sheet`, description: JSON.stringify({ sheet: SHEET, parts }) });
+    for (const [part, at] of Object.entries(parts)) expect(at, `${name}: ${part} ends at ${Math.round(at)} px`).toBeLessThanOrEqual(SHEET.height);
+    await shot(page, testInfo, `${name}-print-dark`);
+    await page.emulateMedia({ media: 'screen', colorScheme: 'light' });
+    clean(seen);
+  }
+});
+
 test('the text of a set is shown as text, never as markup or a program', async ({ page }, testInfo) => {
   const set = fixed('set-six');
   const evil = '<script>window.ran = true</script><b>bold</b>';

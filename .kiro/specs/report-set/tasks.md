@@ -195,7 +195,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - *Amended 2026-11-27.* The page's check also requires the set's vocabulary with its terms, and for
     each step its code and its metric rows. A loaded set prints its labels from its own vocabulary.
     One more wrong file is checked: a set without `vocabulary`.
-- [ ] 2.3 The layout for paper and the control that saves as PDF
+- [x] 2.3 The layout for paper and the control that saves as PDF
   - Printed, the page uses the light scheme, hides every control, opens every folded part, keeps a
     drawing and a table row whole, and names on its first sheet the set, when it was made and the
     tool's version.

@@ -988,6 +988,8 @@ const set = /*SET*/null;
       var root = document.documentElement;
       root.dataset.steps = String(document.querySelectorAll('.setstep').length);
       root.dataset.bowls = String(document.querySelectorAll('.bowl svg').length);
+      // For paper by the address: every folded part open before the page says it is drawn.
+      if (printing) unfold();
       root.dataset.drawn = 'true';
     });
     var width = steps.length === 1 ? 'run' : projects.length === 1 ? 'project' : 'projects';
