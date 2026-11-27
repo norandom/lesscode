@@ -15,7 +15,7 @@ type LesscodeCi struct{}
 // Use Check to enforce the recorded result.
 func (m *LesscodeCi) Evidence(
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) *dagger.Directory {
@@ -26,6 +26,8 @@ func (m *LesscodeCi) Evidence(
 		WithExec([]string{"bash", "/workspace/tools/install_nextest.sh"}).
 		WithMountedCache("/usr/local/cargo/registry", dag.CacheVolume("lesscode-cargo-registry-1.98.1")).
 		WithDirectory("/workspace/native", source.Directory("native")).
+		// The report's vocabulary, which the core takes in as text (spec report-set, decision D10).
+		WithFile("/workspace/.kiro/vocabulary.toml", source.File(".kiro/vocabulary.toml")).
 		// The seam: its source scan, and the guide optimiser's dependency on it.
 		WithDirectory("/workspace/model", source.Directory("model")).
 		WithFile("/workspace/tools/check_native.sh", source.File("tools/check_native.sh")).
@@ -52,7 +54,7 @@ func (m *LesscodeCi) Evidence(
 func (m *LesscodeCi) Check(
 	ctx context.Context,
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) (string, error) {

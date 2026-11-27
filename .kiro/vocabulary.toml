@@ -3,8 +3,10 @@
 # evidence is the label of a term in this file. The words the tool used before are alt_labels, so
 # that an old word and a new one resolve to the same term.
 #
-# A definition says what the tool computes. Terms marked "verify" are written from the tool's
-# output and are not yet checked against the code that computes the number.
+# A definition says what the tool computes. A term preceded by a comment line that says only
+# "verify" is written from the tool's output and not yet checked against the code that computes the
+# number; lesscode's checks fail while such a line stands (report-set, Requirement 10.8). Each
+# checked definition names in a comment the code or the rule it was checked against.
 
 schema_version = "2"
 
@@ -209,13 +211,14 @@ definition = "All representable states of one type, each marked as reachable or 
 broader = ["mutable-state"]
 alt_labels = ["shapes of the state"]
 
-# verify
+# Checked 2026-11-27 against native/src/measures.rs (write_matches, WRITE_ATTRS, WRITE_FUNCS, used by
+# measure_written), which gave the counts of the two Python reworks (R135).
 [terms.state-write-sites]
 topic = "code-metric"
 label = "State write sites"
 kind = "int"
 min = 0
-definition = "Number of places in the scope's source that assign to state which outlives the call."
+definition = "Number of calls in the scope's source that write to stored state, found as text by a fixed list of database write calls: the methods execute, add, add_all, commit, flush, delete and merge, and the functions insert, update and delete."
 broader = ["mutable-state"]
 alt_labels = ["places that write stored state"]
 
@@ -255,13 +258,14 @@ definition = "Number of fields that are assigned and never read."
 broader = ["mutable-state"]
 alt_labels = ["holders set and never read"]
 
-# verify
+# Checked 2026-11-27: no code of lesscode computes this count. It was counted by hand from the
+# declaration of the shared state (R161; docs/state-refactoring.md, the struct Shared).
 [terms.lock-guarded-fields]
 topic = "code-metric"
 label = "Lock-guarded fields"
 kind = "int"
 min = 0
-definition = "Number of fields that are read and written under a lock."
+definition = "Number of fields of state shared between threads that each hold a lock of their own, such as a Mutex, counted by hand from the declaration. Each is a separate place a thread has to lock to read or write it."
 broader = ["mutable-state"]
 alt_labels = ["locked fields"]
 
@@ -275,15 +279,19 @@ definition = "The dimension of how complex single functions are: branches, nesti
 broader = ["simplicity"]
 alt_labels = ["Local complexity"]
 
-# verify
-[terms.branch-count]
+# Checked 2026-11-27 against the rules of kiro-cli code check (openidea-kiro, docs/code-rules.md,
+# metric cyclomatic). Corrected: the term was "Branches per function", cyclomatic complexity minus
+# one, but the value it was used for (R173, 1 to 3) is kiro-cli's cyclomatic complexity itself.
+# The term now names that standard metric; "decisions" (cyclomatic minus one) is no longer one of
+# its labels.
+[terms.cyclomatic-complexity]
 topic = "code-metric"
-label = "Branches per function"
+label = "Cyclomatic complexity"
 kind = "int"
-min = 0
-definition = "Number of branch points in one function: its cyclomatic complexity minus one."
+min = 1
+definition = "Cyclomatic complexity of one function as kiro-cli code check counts it: 1, plus one per branching construct (if, elif, a loop with a condition, case, catch, a conditional expression), per match arm beyond the first, and per short-circuit operator."
 broader = ["function-complexity"]
-alt_labels = ["decisions", "decisions of one routine"]
+alt_labels = ["cyclomatic", "branches per function", "decisions of one routine"]
 
 [terms.nesting-depth]
 topic = "code-metric"
@@ -303,15 +311,16 @@ definition = "Number of parameters of one function."
 broader = ["function-complexity"]
 alt_labels = ["parameters"]
 
-# verify
+# Checked 2026-11-27 against the rules of kiro-cli code check (openidea-kiro, docs/code-rules.md,
+# metric code_lines), the counter of the function lengths in the research entries (R173).
 [terms.function-length]
 topic = "code-metric"
 label = "Function length"
 kind = "int"
 min = 0
-definition = "Length of the body of one function."
+definition = "Code lines of one function as kiro-cli code check counts them: lines that hold at least one token that is not a comment (in Python, nor a docstring)."
 broader = ["function-complexity"]
-alt_labels = ["length"]
+alt_labels = ["length", "code lines", "lines"]
 
 # ------------------------------------------------------------------ simplicity: call graph
 
@@ -413,13 +422,14 @@ definition = "Number of mutants for which every test passed: the tests do not de
 broader = ["test-strength"]
 alt_labels = ["unnoticed planted faults"]
 
-# verify
+# Checked 2026-11-27 against native/src/adapters/driver/classes.rs (classify) and
+# native/src/step/functions.rs (Tally::other, every class other than killed and survived).
 [terms.mutants-not-judged]
 topic = "code-metric"
 label = "Mutants not judged"
 kind = "int"
 min = 0
-definition = "Number of mutants that are neither killed nor survived, for example because they did not build. They say nothing about the tests."
+definition = "Number of mutants that are neither killed nor survived: the mutant or the tests did not build or load, a step reached its time limit, or a command or the machine failed. They say nothing about the tests."
 broader = ["test-strength"]
 alt_labels = ["planted faults neither noticed nor unnoticed"]
 

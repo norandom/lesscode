@@ -16,4 +16,5 @@ pub mod serve;
 pub mod snapshot;
 pub mod subject;
 pub mod text;
+pub mod vocabulary;
 pub mod watch;

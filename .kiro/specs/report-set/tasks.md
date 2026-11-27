@@ -104,7 +104,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements: 8.4_
 
 - [ ] 2. The set page
-- [ ] 2.0 The vocabulary inside the binary, with every definition checked (added 2026-11-27; can fail)
+- [x] 2.0 The vocabulary inside the binary, with every definition checked (added 2026-11-27; can fail)
   - The five definitions marked "verify" in `.kiro/vocabulary.toml` are checked against the code
     that computes each number, and corrected where they differ:
     - state write sites;

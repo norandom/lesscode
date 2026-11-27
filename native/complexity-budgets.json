@@ -480,6 +480,13 @@
    "disposition": null
   },
   {
+   "path": "dashboard/vocabulary.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The report's vocabulary inside the binary: the terms of .kiro/vocabulary.toml and the rules of its format that lesscode relies on (task 2.0; requirements 10.7 to 10.9; decisions D10, D11, D14)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/mod.rs",
    "max_logical_units": 300,
    "owner": "report-set",

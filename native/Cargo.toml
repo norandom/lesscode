@@ -16,5 +16,8 @@ sha2 = "=0.11.0"
 clap = { version = "=4.6.0", features = ["derive"] }
 syn = { version = "=2.0.119", features = ["full", "visit"] }
 proc-macro2 = { version = "=1.0.107", features = ["span-locations"] }
+# Reads the report's vocabulary (spec report-set, decision D11). Not pinned exactly: Cargo.lock holds
+# 0.25.17, and the guide optimiser, which builds the core too, keeps its own newer one.
+toml_edit = { version = "0.25.17", default-features = false, features = ["parse"] }
 # No HTTP client: a model is reached through the executable lesscode-model
 # (spec model-seam), which keeps its client library in its own lock file.
