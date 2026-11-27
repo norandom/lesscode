@@ -14,6 +14,7 @@ pub mod open;
 pub mod report;
 pub mod serve;
 pub mod set;
+pub mod set_build;
 pub mod set_read;
 pub mod snapshot;
 pub mod subject;

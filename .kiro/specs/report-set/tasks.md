@@ -244,7 +244,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     - a code marked withheld that still holds a repository or a branch;
     - an endpoint verdict the format does not know.
   - _Requirements, amended: 1.1, 1.2, 1.3, 1.5 to 1.10, 3.7, 10.2, 11.3, 13.1_
-- [ ] 3.2 Building a set from inputs that are already read
+- [x] 3.2 Building a set from inputs that are already read
   - Steps stand in the order the inputs were named and are numbered from 1; projects are numbered
     in the order they first appear; a set of one step is a set.
   - Every step has all six lenses, each marked measured or not. A step that was refused, or in

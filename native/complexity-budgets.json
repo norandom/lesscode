@@ -466,6 +466,13 @@
    "disposition": null
   },
   {
+   "path": "dashboard/set_build.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "Building a report set from inputs already read: order, numbering, every dimension as rows or one row not measured, the carried terms, the run cut down, narrowing; no input or output and no clock (task 3.2; requirements 1.4, 2.1, 2.2, 2.7, 2.10, 10.2, 12.1, 12.5, 12.6)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/set_read.rs",
    "max_logical_units": 300,
    "owner": "report-set",

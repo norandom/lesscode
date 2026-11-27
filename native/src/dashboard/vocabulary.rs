@@ -249,6 +249,15 @@ pub fn bundled() -> Result<&'static Vocabulary, Invalid> {
         .map_err(Clone::clone)
 }
 
+/// The hash of the vocabulary inside the binary, taken over its text with LF line ends, so that a
+/// checkout with CRLF line ends gives the same hash and the same set.
+pub fn sha256() -> String {
+    crate::receipt::sha256_hex(TEXT.replace("\r\n", "\n").as_bytes())
+}
+
+/// The topic whose terms every report set carries.
+pub const REPORT_TOPIC: &str = "refactoring-report";
+
 impl Vocabulary {
     pub fn terms(&self) -> &BTreeMap<String, Term> {
         &self.terms
@@ -261,6 +270,13 @@ impl Vocabulary {
     /// The term a label or an alternative label names.
     pub fn named(&self, word: &str) -> Option<&str> {
         self.by_word.get(&normal(word)).map(String::as_str)
+    }
+
+    /// The terms a report set carries: every term of the report's topic, and the terms named.
+    pub fn carried(&self, used: &BTreeSet<String>) -> BTreeMap<String, Term> {
+        let kept = |(id, t): &(&String, &Term)| t.topic == REPORT_TOPIC || used.contains(*id);
+        let terms = self.terms.iter().filter(kept);
+        terms.map(|(id, t)| (id.clone(), t.clone())).collect()
     }
 
     /// Whether `parent` is a broader term of `id`.
