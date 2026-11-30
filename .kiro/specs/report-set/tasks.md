@@ -296,7 +296,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     - the code of a fixture run.
   - _Requirements, amended: 1.2, 2.1, 2.8, 10.3, 10.4, 10.9, 11.3, 11.6_
   - _Depends, amended: 2.0_
-- [ ] 4.2 A step file: a rework stated by hand
+- [x] 4.2 A step file: a rework stated by hand
   - A step file states project, title, commits, outcome and where the outcome is from, rows for any
     of the six lenses, shapes of a type, and faults per function. Its rows have the form the
     existing file of handed-in measures has; that file's format does not change.

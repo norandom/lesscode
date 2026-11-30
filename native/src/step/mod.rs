@@ -36,6 +36,7 @@ pub mod record;
 pub mod reports;
 pub mod revisions;
 pub mod set_inputs;
+mod set_stated;
 pub mod signers;
 pub mod sshsig;
 pub mod trees;

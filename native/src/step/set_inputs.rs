@@ -3,7 +3,8 @@
 //!
 //! Governed by `.kiro/specs/report-set/design.md` (`set_inputs`, as amended 2026-11-27) and the
 //! tasks of group 4. Nothing here reads a file: the command hands over each input's name and bytes,
-//! in the order they were named. A file is a report page when a run can be taken out of it, in any
+//! in the order they were named, and the bytes of a file that a step file names, such as a receipt,
+//! through `beside`. A file is a report page when a run can be taken out of it, in any
 //! version of the page; a step file or the notes file when its `kind` says so. A report page names
 //! neither its project nor the refactoring, so both come from a label in the notes file, found by
 //! the page's file name (D4). Every refusal names the file.
@@ -13,6 +14,7 @@ use std::collections::BTreeMap;
 use serde::Deserialize;
 use serde_json::Value;
 
+use super::set_stated::stated;
 use crate::dashboard::set::{Code, Custom, Input, InputKind, Refused};
 use crate::dashboard::set_build::{Entry, Notes, PlacedNote};
 use crate::dashboard::set_map::map_row;
@@ -25,6 +27,9 @@ pub const NOTES_KIND: &str = "lesscode notes";
 pub const STEP_KIND: &str = "lesscode step";
 /// The version of the notes file's format.
 pub const NOTES_FORMAT: u32 = 1;
+
+/// Gives the bytes of a file an input names, by the input and the place it gives.
+pub type Beside = dyn Fn(&Named, &str) -> Result<Vec<u8>, String>;
 
 /// One input as it was named: its file name, which labels and the set use, and its bytes.
 #[derive(Debug, Clone)]
@@ -74,7 +79,7 @@ struct Label {
 /// One input, told apart by what it holds.
 enum File {
     Page(Value),
-    Stated,
+    Stated(Value),
     Notes(NotesFile),
 }
 
@@ -98,7 +103,8 @@ fn kind_of(input: &Named) -> Result<File, Refused> {
         let run = text::data_of(text).or_else(|why| refuse(name, format!("{NEITHER}: {why}")))?;
         return Ok(File::Page(run));
     };
-    match value.get("kind").and_then(Value::as_str) {
+    let kind = value.get("kind").and_then(Value::as_str).map(str::to_owned);
+    match kind.as_deref() {
         Some(NOTES_KIND) => {
             let notes = NotesFile::deserialize(&value).or_else(|e| refuse(name, e.to_string()))?;
             if notes.schema != NOTES_FORMAT {
@@ -107,7 +113,7 @@ fn kind_of(input: &Named) -> Result<File, Refused> {
             }
             Ok(File::Notes(notes))
         }
-        Some(STEP_KIND) => Ok(File::Stated),
+        Some(STEP_KIND) => Ok(File::Stated(value)),
         _ => refuse(
             name,
             format!("{NEITHER}: its kind is neither {NOTES_KIND:?} nor {STEP_KIND:?}"),
@@ -128,7 +134,7 @@ fn labels<'a>(
         let about = &label.about;
         match files.iter().find(|(input, _)| &input.name == about) {
             Some((_, File::Page(_))) => {}
-            Some((_, File::Stated)) => {
+            Some((_, File::Stated(_))) => {
                 let why = format!("{about:?} is a step file, which states its own project and title; a label is for a report page");
                 return refuse(at, why);
             }
@@ -250,8 +256,8 @@ fn the_notes<'a>(
 }
 
 /// The refactorings of the inputs, in the order they were named, and the notes file if one is
-/// among them.
-pub fn read(inputs: &[Named]) -> Result<(Vec<Entry>, Option<Notes>), Refused> {
+/// among them. `beside` gives the bytes of a file an input names, by the place the input gives.
+pub fn read(inputs: &[Named], beside: &Beside) -> Result<(Vec<Entry>, Option<Notes>), Refused> {
     for (k, input) in inputs.iter().enumerate() {
         if inputs[..k].iter().any(|earlier| earlier.name == input.name) {
             return refuse(
@@ -275,7 +281,10 @@ pub fn read(inputs: &[Named]) -> Result<(Vec<Entry>, Option<Notes>), Refused> {
                 let label = labels.get(input.name.as_str()).copied();
                 entries.push(page(input, run.clone(), label, &file.custom)?);
             }
-            File::Stated => return refuse(&input.name, "a step file is not taken yet"),
+            File::Stated(value) => {
+                let beside = |place: &str| beside(input, place);
+                entries.push(stated(&input.name, &input.bytes, value, &beside)?);
+            }
             File::Notes(_) => {}
         }
     }
@@ -319,6 +328,11 @@ mod tests {
         let mut run = text::data_of(page).unwrap();
         change(&mut run);
         text::with_data(page, &run).unwrap().into_bytes()
+    }
+
+    /// The inputs, with no file beside them.
+    fn read(inputs: &[Named]) -> Result<(Vec<Entry>, Option<Notes>), Refused> {
+        super::read(inputs, &|_, place| Err(format!("no file {place}")))
     }
 
     fn refused(inputs: &[Named]) -> String {

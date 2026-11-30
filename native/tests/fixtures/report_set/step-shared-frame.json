@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "lesscode step",
+  "project": "drift-rdp",
+  "title": "SharedFrame, one type",
+  "before": "e4d3b2c",
+  "after": "e02154e",
+  "outcome": "Accepted, after one refusal for size",
+  "outcome_from": "research entry R173",
+  "metrics": [
+    {
+      "custom": {
+        "label": "tokens more than before",
+        "definition": "Tokens the refactoring added to the files in scope. The totals before and after were not reported, so the value before is 0 and the value after is the difference."
+      },
+      "dimension": "size",
+      "before": 0,
+      "after": 57,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "representable-states",
+      "before": 16,
+      "after": 6,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "reachable-states",
+      "before": 12,
+      "after": 6,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "write-only-fields",
+      "before": 1,
+      "after": 0,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "cyclomatic-complexity",
+      "detail": "one function",
+      "before": 1,
+      "after": 3,
+      "expected": "no routine above its limit gets worse",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "test-result",
+      "detail": "542 unchanged tests of the project",
+      "before": "pass",
+      "after": "pass",
+      "expected": "stays",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    },
+    {
+      "metric": "mutants-survived",
+      "before": 4,
+      "after": 2,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R173"
+    }
+  ],
+  "shapes": [
+    {
+      "type": "SharedFrame",
+      "side": "before",
+      "command": "the walk of the type's methods (R166) and the watch of the project's tests (R170), research programs",
+      "cells": [
+        {
+          "shape": "dirty no, damage none, full no",
+          "reached": true,
+          "seen": true
+        },
+        {
+          "shape": "dirty no, damage none, full yes",
+          "reached": false,
+          "seen": false
+        },
+        {
+          "shape": "dirty no, damage some, full no",
+          "reached": true,
+          "seen": true
+        },
+        {
+          "shape": "dirty no, damage some, full yes",
+          "reached": true,
+          "seen": true
+        },
+        {
+          "shape": "dirty yes, damage none, full no",
+          "reached": true,
+          "seen": true
+        },
+        {
+          "shape": "dirty yes, damage none, full yes",
+          "reached": false,
+          "seen": false
+        },
+        {
+          "shape": "dirty yes, damage some, full no",
+          "reached": true,
+          "seen": true
+        },
+        {
+          "shape": "dirty yes, damage some, full yes",
+          "reached": true,
+          "seen": true
+        }
+      ]
+    }
+  ],
+  "functions": [],
+  "scope_before": "sf-before.json",
+  "scope_after": "sf-after.json",
+  "seconds": null
+}

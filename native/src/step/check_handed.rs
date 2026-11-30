@@ -89,7 +89,7 @@ fn lens(row: HandedLens) -> Result<Lens, String> {
 }
 
 /// The shapes of a type need the type, its shapes and where they are from.
-fn shapes(of: &TypeShapes) -> Result<(), String> {
+pub(super) fn shapes(of: &TypeShapes) -> Result<(), String> {
     let side = of.side.as_deref();
     let named = !of.name.trim().is_empty() && !of.command.trim().is_empty();
     match (named, of.cells.is_empty(), side) {

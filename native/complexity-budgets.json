@@ -795,7 +795,14 @@
    "path": "step/set_inputs.rs",
    "max_logical_units": 300,
    "owner": "report-set",
-   "allocation": "The inputs of a set: a report page with its label, a step file, the notes file; each refusal names the file (tasks 4.1 to 4.3; requirements 1.2, 2.1, 2.8, 11.3, 11.6)",
+   "allocation": "The inputs of a set: report pages with their labels, the notes file, step files handed on to set_stated; each refusal names the file (tasks 4.1 to 4.3; requirements 1.2, 2.1, 2.8, 11.3, 11.6)",
+   "disposition": null
+  },
+  {
+   "path": "step/set_stated.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "A step file: a refactoring stated by hand, its metrics by term id or as custom metrics, the drawing and call-graph rows from two receipts of measure-scope, the model part; split from set_inputs.rs under the token ceiling (task 4.2; requirements 1.3, 1.6, 1.7, 2.3, 2.4, 10.3, 10.5, 13.1, 13.2)",
    "disposition": null
   },
   {

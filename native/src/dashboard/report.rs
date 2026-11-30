@@ -132,7 +132,8 @@ impl Lens {
 }
 
 /// Planted faults by what the tests made of them.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Counts {
     pub noticed: u64,
     pub unnoticed: u64,
@@ -142,7 +143,8 @@ pub struct Counts {
 
 /// The faults of one function on both sides of a change. A side is absent
 /// where the function does not exist on it.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Protection {
     pub file: String,
     pub function: String,

@@ -1,7 +1,7 @@
-//! A run's lens rows as metric rows in the terms of the vocabulary.
+//! A run's lens rows, and the rows of a step file, as metric rows in the terms of the vocabulary.
 //!
-//! Governed by `.kiro/specs/report-set/design.md` (`dashboard::vocabulary`, `map_row`, as amended
-//! 2026-11-27) and task 4.1. This is the prototype's mapping, which the owner accepted in R202. It
+//! Governed by `.kiro/specs/report-set/design.md` (`dashboard::vocabulary`, `map_row` and
+//! `stated_rows`, as amended 2026-11-27) and tasks 4.1 and 4.2. This is the prototype's mapping, which the owner accepted in R202. It
 //! stands beside `vocabulary.rs`, not inside it, so that each file stays under its ceiling. A row is
 //! read as any version of the page wrote it: parts a version did not write are absent.
 
@@ -80,16 +80,21 @@ fn expected(v: &Vocabulary, wording: &str, at: &str) -> Result<Option<String>, R
     }
 }
 
-/// The value of `metric-result` the row's `moved` is.
-fn result(row: &Row) -> &'static str {
-    if !row.measured {
-        return "not measured";
-    }
-    match row.moved {
+/// The value of `metric-result` that `moved` is, for values that were measured or stated.
+fn judged(moved: Option<bool>, before: &Option<Value>, after: &Option<Value>) -> &'static str {
+    match moved {
         Some(true) => "as expected",
-        Some(false) if row.before == row.after => "unchanged",
+        Some(false) if before == after => "unchanged",
         Some(false) => "not as expected",
         None => "not judged",
+    }
+}
+
+/// The value of `metric-result` of a lens row.
+fn result(row: &Row) -> &'static str {
+    match row.measured {
+        true => judged(row.moved, &row.before, &row.after),
+        false => "not measured",
     }
 }
 
@@ -214,6 +219,145 @@ pub fn map_row(
         after: worded(row.after),
         ..base
     }])
+}
+
+/// A row of a step file: a metric named by its term id, or a custom metric with its dimension.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StatedMetric {
+    pub metric: Option<String>,
+    pub custom: Option<Custom>,
+    /// Required for a custom metric; for a metric, its parent, which may be left out.
+    pub dimension: Option<String>,
+    pub detail: Option<String>,
+    pub before: Option<Value>,
+    pub after: Option<Value>,
+    pub expected: Option<String>,
+    /// Whether it moved as expected, where the numbers cannot say.
+    pub moved: Option<bool>,
+    /// Where the numbers are from.
+    pub command: Option<String>,
+}
+
+/// The dimension of a stated row: the parent of its metric, or the one stated for its custom
+/// metric.
+fn dimension_of(v: &Vocabulary, row: &StatedMetric, at: &str) -> Result<String, Refused> {
+    match (&row.metric, &row.custom) {
+        (Some(_), Some(_)) => refuse(at, "the row has both a metric and a custom metric"),
+        (None, None) => refuse(at, "the row has neither a metric nor a custom metric"),
+        (Some(id), None) => {
+            let Some(term) = v.term(id) else {
+                return refuse(
+                    format!("{at}: {id}"),
+                    "the vocabulary has no term of this id",
+                );
+            };
+            let parent = term
+                .broader
+                .iter()
+                .find(|b| DIMENSIONS.contains(&b.as_str()));
+            let Some(parent) = parent else {
+                return refuse(
+                    format!("{at}: {id}"),
+                    "the term is no metric of a dimension",
+                );
+            };
+            match &row.dimension {
+                Some(stated) if stated != parent => refuse(
+                    format!("{at}: {id}"),
+                    format!("the metric is under the dimension {parent}, not under {stated}"),
+                ),
+                _ => Ok(parent.clone()),
+            }
+        }
+        (None, Some(custom)) => {
+            let Some(dimension) = &row.dimension else {
+                return refuse(at, "a custom metric states its dimension");
+            };
+            if !DIMENSIONS.contains(&dimension.as_str()) {
+                return refuse(
+                    format!("{at}: {dimension}"),
+                    "the vocabulary has no dimension of this id",
+                );
+            }
+            if custom.label.trim().is_empty() || custom.definition.trim().is_empty() {
+                return refuse(at, "a custom metric states its label and its definition");
+            }
+            Ok(dimension.clone())
+        }
+    }
+}
+
+/// A stated value is a number, or for a metric a value of its term.
+fn value_of(
+    v: &Vocabulary,
+    row: &StatedMetric,
+    value: &Option<Value>,
+    at: &str,
+) -> Result<(), Refused> {
+    match (value, &row.metric) {
+        (None, _) | (Some(Value::Number(_)), _) => Ok(()),
+        (Some(Value::String(word)), Some(id)) => {
+            let values = v.term(id).map(|t| t.values.as_slice()).unwrap_or_default();
+            match values.contains(word) {
+                true => Ok(()),
+                false => refuse(
+                    format!("{at}: {id}"),
+                    format!("{word:?} is not a value of the metric"),
+                ),
+            }
+        }
+        (Some(Value::String(word)), None) => refuse(
+            at,
+            format!("{word:?} stands where a custom metric has a number"),
+        ),
+        (Some(other), _) => refuse(
+            at,
+            format!("{other} is neither a number nor a value of the metric"),
+        ),
+    }
+}
+
+/// Whether the stated values moved the way the expected change says; where the numbers cannot say,
+/// as the file states it.
+fn moved(row: &StatedMetric, expected: Option<&str>) -> Option<bool> {
+    let number = |v: &Option<Value>| v.as_ref().and_then(Value::as_f64);
+    match (expected, number(&row.before).zip(number(&row.after))) {
+        (Some("decrease"), Some((before, after))) => Some(after < before),
+        (Some("no increase"), Some((before, after))) => Some(after <= before),
+        (Some("no change"), _) => Some(row.before == row.after),
+        _ => row.moved,
+    }
+}
+
+/// The metric rows of a step file. Every row is marked as reported. `at` names the file.
+pub fn stated_rows(
+    v: &Vocabulary,
+    metrics: &[StatedMetric],
+    at: &str,
+) -> Result<Vec<MetricRow>, Refused> {
+    let mut rows = Vec::new();
+    for (k, row) in metrics.iter().enumerate() {
+        let at = format!("{at}: metrics[{k}]");
+        let dimension = dimension_of(v, row, &at)?;
+        value_of(v, row, &row.before, &at)?;
+        value_of(v, row, &row.after, &at)?;
+        let expected = expected(v, row.expected.as_deref().unwrap_or_default(), &at)?;
+        let moved = moved(row, expected.as_deref());
+        rows.push(MetricRow {
+            dimension,
+            metric: row.metric.clone(),
+            custom: row.custom.clone(),
+            detail: row.detail.clone(),
+            before: row.before.clone(),
+            after: row.after.clone(),
+            result: judged(moved, &row.before, &row.after).to_owned(),
+            expected,
+            evidence: Some("reported".to_owned()),
+            source: row.command.clone(),
+        });
+    }
+    Ok(rows)
 }
 
 #[cfg(test)]
@@ -481,5 +625,133 @@ mod tests {
     /// A group is not a dimension.
     fn why_group() -> String {
         why(json!({"lens": "simplicity", "measured": false}), &[])
+    }
+
+    fn stated(rows: Value) -> Result<Vec<MetricRow>, Refused> {
+        let rows: Vec<StatedMetric> = serde_json::from_value(rows).unwrap();
+        stated_rows(bundled().unwrap(), &rows, "step.json")
+    }
+
+    fn stated_why(row: Value) -> String {
+        stated(json!([row])).unwrap_err().to_string()
+    }
+
+    #[test]
+    fn a_stated_row_is_reported_and_takes_its_dimension_from_its_metric() {
+        let rows = stated(json!([
+            {"metric": "representable-states", "before": 16, "after": 6, "expected": "falls", "command": "R173"},
+            {"metric": "test-result", "dimension": "behaviour-preservation", "detail": "542 tests",
+             "before": "pass", "after": "pass", "expected": "stays"},
+            {"metric": "cyclomatic-complexity", "before": 1, "after": 3, "expected": "no increase above limit"},
+            {"metric": "mutants-killed", "before": 4, "after": 4, "expected": "no increase"},
+        ]))
+        .unwrap();
+        let seen: Vec<_> = rows
+            .iter()
+            .map(|r| {
+                (
+                    r.dimension.as_str(),
+                    r.expected.as_deref(),
+                    r.result.as_str(),
+                )
+            })
+            .collect();
+        assert_eq!(
+            seen,
+            vec![
+                ("mutable-state", Some("decrease"), "as expected"),
+                ("behaviour-preservation", Some("no change"), "as expected"),
+                (
+                    "function-complexity",
+                    Some("no increase above limit"),
+                    "not judged"
+                ),
+                ("test-strength", Some("no increase"), "as expected"),
+            ]
+        );
+        assert!(rows
+            .iter()
+            .all(|r| r.evidence.as_deref() == Some("reported")));
+        assert_eq!(
+            (rows[0].source.as_deref(), rows[1].detail.as_deref()),
+            (Some("R173"), Some("542 tests"))
+        );
+    }
+
+    #[test]
+    fn a_stated_custom_metric_needs_its_dimension_and_definition() {
+        let custom = json!({"label": "tokens more than before", "definition": "Tokens added."});
+        let rows = stated(json!([{"custom": custom, "dimension": "size", "before": 0, "after": 57, "expected": "falls"}])).unwrap();
+        assert_eq!(
+            (rows[0].dimension.as_str(), rows[0].result.as_str()),
+            ("size", "not as expected")
+        );
+        assert_eq!(
+            stated_why(json!({"custom": custom})),
+            "step.json: metrics[0]: a custom metric states its dimension"
+        );
+        let why = stated_why(json!({"custom": custom, "dimension": "simplicity"}));
+        assert_eq!(
+            why,
+            "step.json: metrics[0]: simplicity: the vocabulary has no dimension of this id"
+        );
+        let why =
+            stated_why(json!({"custom": {"label": "x", "definition": " "}, "dimension": "size"}));
+        assert!(
+            why.ends_with("a custom metric states its label and its definition"),
+            "{why}"
+        );
+        let why = stated_why(json!({"custom": custom, "dimension": "size", "before": "many"}));
+        assert!(
+            why.ends_with("\"many\" stands where a custom metric has a number"),
+            "{why}"
+        );
+    }
+
+    #[test]
+    fn an_unknown_term_and_a_metric_under_another_dimension_are_refused_with_the_term() {
+        let why = stated_why(json!({"metric": "branch-count"}));
+        assert_eq!(
+            why,
+            "step.json: metrics[0]: branch-count: the vocabulary has no term of this id"
+        );
+        let why = stated_why(json!({"metric": "call-edges", "dimension": "size"}));
+        assert_eq!(why, "step.json: metrics[0]: call-edges: the metric is under the dimension call-graph, not under size");
+        let why = stated_why(json!({"metric": "verdict"}));
+        assert_eq!(
+            why,
+            "step.json: metrics[0]: verdict: the term is no metric of a dimension"
+        );
+        let why = stated_why(json!({"metric": "test-result", "after": "do not pass"}));
+        assert_eq!(
+            why,
+            "step.json: metrics[0]: test-result: \"do not pass\" is not a value of the metric"
+        );
+    }
+
+    #[test]
+    fn a_stated_row_with_both_kinds_of_metric_or_neither_is_refused() {
+        let both = json!({"metric": "call-edges", "custom": {"label": "x", "definition": "y"}, "dimension": "call-graph"});
+        assert_eq!(
+            stated_why(both),
+            "step.json: metrics[0]: the row has both a metric and a custom metric"
+        );
+        assert_eq!(
+            stated_why(json!({"before": 1})),
+            "step.json: metrics[0]: the row has neither a metric nor a custom metric"
+        );
+    }
+
+    #[test]
+    fn where_the_numbers_cannot_say_the_stated_moved_is_taken() {
+        let rows = stated(json!([
+            {"metric": "call-edges", "before": 3, "after": 5, "expected": "no increase above limit", "moved": true},
+            {"metric": "call-edges", "before": 3, "after": 2}
+        ]))
+        .unwrap();
+        assert_eq!(
+            (rows[0].result.as_str(), rows[1].result.as_str()),
+            ("as expected", "not judged")
+        );
     }
 }
