@@ -35,6 +35,7 @@ mod protect_write;
 pub mod record;
 pub mod reports;
 pub mod revisions;
+pub mod set;
 pub mod set_inputs;
 mod set_stated;
 pub mod signers;
@@ -62,6 +63,8 @@ pub enum StepCommand {
     Record(record::RecordArgs),
     /// Write one page that lists several reports and links to each.
     Reports(reports::ReportsArgs),
+    /// Write one file that holds several refactorings, and the page that shows them.
+    Set(set::SetArgs),
     /// Install a pre-push hook that runs the budgets and the step guard.
     InstallHook(hook::InstallHookArgs),
     /// What the installed hook runs: budgets, step guard, spec audit.
@@ -77,6 +80,7 @@ pub fn run(command: StepCommand) -> Result<u8, String> {
         StepCommand::Guard(args) => guard::run_guard(args),
         StepCommand::Record(args) => record::run_record(args),
         StepCommand::Reports(args) => reports::run_reports(args),
+        StepCommand::Set(args) => set::run_set(args),
         StepCommand::InstallHook(args) => hook::run_install_hook(args),
         StepCommand::PrePush(args) => hook::run_pre_push_hook(args),
     }

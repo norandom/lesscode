@@ -381,7 +381,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: dashboard::text_
   - _Depends: 2.1, 3.1_
   - _Requirements: 4.1, 8.4_
-- [ ] 6.2 `step set`: check everything, then write
+- [x] 6.2 `step set`: check everything, then write
   - The command takes the inputs in order, the place for the set, and optionally a notes file, the
     wish for a page with or without a place, the projects to show by counts only, and the wish to
     overwrite. It asks nothing.

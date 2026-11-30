@@ -799,6 +799,13 @@
    "disposition": null
   },
   {
+   "path": "step/set.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The command step set: every input read and checked before anything is written, the set first, then the page where it is asked for; a file in the way only with --force (task 6.2; requirements 2.1, 2.2, 2.6, 2.8, 2.9, 4.1, 4.10, 8.1, 8.2, 8.5)",
+   "disposition": null
+  },
+  {
    "path": "step/set_inputs.rs",
    "max_logical_units": 300,
    "owner": "report-set",
