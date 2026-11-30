@@ -255,6 +255,33 @@ fn the_notes<'a>(
     }
 }
 
+/// Two inputs about one project at the same commits must not differ in their outcome. Inputs
+/// that name no commit say nothing about which refactoring they are, and are not compared.
+fn contradictions(entries: &[Entry]) -> Result<(), Refused> {
+    let commits = |e: &Entry| (e.code.before.clone(), e.code.after.clone());
+    for (k, later) in entries.iter().enumerate() {
+        let known = commits(later) != (None, None);
+        let same = |e: &&Entry| e.project == later.project && commits(e) == commits(later);
+        let Some(earlier) = entries[..k].iter().filter(same).find(|_| known) else {
+            continue;
+        };
+        let (a, b) = (&earlier.run["outcome"], &later.run["outcome"]);
+        if a != b {
+            let (before, after) = commits(later);
+            let at = |c: Option<String>| c.unwrap_or_else(|| "none".to_owned());
+            let why = format!(
+                "both are about {} from commit {} to {}, and their outcomes differ: {a} in {}, {b} in {}",
+                later.project, at(before), at(after), earlier.input.name, later.input.name
+            );
+            return refuse(
+                format!("{} and {}", earlier.input.name, later.input.name),
+                why,
+            );
+        }
+    }
+    Ok(())
+}
+
 /// The refactorings of the inputs, in the order they were named, and the notes file if one is
 /// among them. `beside` gives the bytes of a file an input names, by the place the input gives.
 pub fn read(inputs: &[Named], beside: &Beside) -> Result<(Vec<Entry>, Option<Notes>), Refused> {
@@ -288,6 +315,7 @@ pub fn read(inputs: &[Named], beside: &Beside) -> Result<(Vec<Entry>, Option<Not
             File::Notes(_) => {}
         }
     }
+    contradictions(&entries)?;
     Ok((entries, notes.map(|(input, file)| notes_of(input, file))))
 }
 
@@ -520,6 +548,121 @@ mod tests {
         assert!(
             why.starts_with("notes.json: unknown field `colour`"),
             "{why}"
+        );
+    }
+
+    fn labelled(more: Value) -> Named {
+        let mut file = json!({"labels": [label("check.html")]});
+        file.as_object_mut()
+            .unwrap()
+            .extend(more.as_object().unwrap().clone());
+        notes(file)
+    }
+
+    fn set_of(inputs: &[Named]) -> Result<crate::dashboard::set::ReportSet, Refused> {
+        let (entries, notes) = read(inputs)?;
+        let tool = snapshot::Tool {
+            name: "lesscode-core".into(),
+            version: "test".into(),
+        };
+        build(entries, notes, &Narrow::default(), tool)
+    }
+
+    #[test]
+    fn notes_stand_at_the_set_and_at_a_step_with_who_wrote_them() {
+        let placed = json!({"notes": [
+            {"about": "set", "text": "Six refactorings of one report.", "by": "the owner"},
+            {"about": "1", "text": "Three mutants sit in glue code."},
+        ]});
+        let set = set_of(&[named("check.html", CHECK), labelled(placed)]).unwrap();
+        let note = |n: &crate::dashboard::set::Note| (n.text.clone(), n.by.clone());
+        let at_set: Vec<_> = set.notes.iter().map(note).collect();
+        assert_eq!(
+            at_set,
+            vec![(
+                "Six refactorings of one report.".to_owned(),
+                Some("the owner".to_owned())
+            )]
+        );
+        let at_step: Vec<_> = set.steps[0].notes.iter().map(note).collect();
+        assert_eq!(
+            at_step,
+            vec![("Three mutants sit in glue code.".to_owned(), None)]
+        );
+    }
+
+    #[test]
+    fn a_note_about_a_step_that_is_not_there_is_refused() {
+        let placed = json!({"notes": [{"about": "2", "text": "About nothing."}]});
+        let why = set_of(&[named("check.html", CHECK), labelled(placed)])
+            .unwrap_err()
+            .to_string();
+        assert!(why.starts_with("notes.json: notes[0]: it is about \"2\", which is neither the set nor a refactoring"), "{why}");
+    }
+
+    #[test]
+    fn the_author_is_carried_and_without_one_the_set_holds_none() {
+        let set = set_of(&[
+            named("check.html", CHECK),
+            labelled(json!({"author": "Marius Ciepluch"})),
+        ])
+        .unwrap();
+        assert_eq!(set.author.as_deref(), Some("Marius Ciepluch"));
+        let set = set_of(&[named("check.html", CHECK), labelled(json!({}))]).unwrap();
+        assert_eq!(set.author, None);
+    }
+
+    /// A step file about the page's refactoring: the same project and commits.
+    fn again(outcome: &str) -> Named {
+        let step = json!({"schema": 1, "kind": STEP_KIND, "project": "drift-rdp", "title": "Display path again",
+            "before": "949127d9dfa1663e5cff8acbf92052e17a24cd7a", "after": "ba2963bc5338f26b113af3cc104491cc467b4115",
+            "outcome": outcome});
+        named("again.json", step.to_string())
+    }
+
+    #[test]
+    fn two_inputs_that_contradict_each_other_are_refused_with_both_files_and_what_differs() {
+        let why = refused(&[
+            named("check.html", CHECK),
+            again("Rejected"),
+            labelled(json!({})),
+        ]);
+        let expected = "check.html and again.json: both are about drift-rdp from commit 949127d9dfa1663e5cff8acbf92052e17a24cd7a \
+            to ba2963bc5338f26b113af3cc104491cc467b4115, and their outcomes differ: \"Accepted\" in check.html, \"Rejected\" in again.json";
+        assert_eq!(why, expected);
+        let (entries, _) = read(&[
+            named("check.html", CHECK),
+            again("Accepted"),
+            labelled(json!({})),
+        ])
+        .unwrap();
+        assert_eq!(entries.len(), 2);
+    }
+
+    #[test]
+    fn inputs_without_commits_are_not_compared() {
+        let step = |outcome: &str, name: &str| {
+            let file = json!({"schema": 1, "kind": STEP_KIND, "project": "p", "title": name, "outcome": outcome});
+            named(name, file.to_string())
+        };
+        let (entries, _) = read(&[step("Accepted", "a.json"), step("Rejected", "b.json")]).unwrap();
+        assert_eq!(entries.len(), 2);
+    }
+
+    #[test]
+    fn an_input_that_cannot_be_read_as_text_is_refused() {
+        let why = refused(&[named("picture.png", vec![0x89, 0x50, 0xff, 0xfe])]);
+        assert_eq!(why, "picture.png: it is neither a report page lesscode wrote, nor a step file, nor a notes file: it is not text");
+        let why = refused(&[
+            named("check.html", CHECK),
+            named(
+                "notes.json",
+                "{\"kind\": \"lesscode notes\", \"schema\": 2}",
+            ),
+        ]);
+        assert_eq!(
+            why,
+            "notes.json: schema: 2 is not a format version of the notes file"
         );
     }
 }

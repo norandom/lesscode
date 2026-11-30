@@ -268,7 +268,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements, amended: 1.4, 2.1, 2.2, 2.7, 2.10, 10.2, 12.1, 12.5, 12.6_
   - _Depends, amended: 2.0_
 
-- [ ] 4. The inputs of a set
+- [x] 4. The inputs of a set
 - [x] 4.1 A report page as an input, with its label
   - A file is a report page when the tool can take a run out of it, in any version of the page.
     The run enters cut down: no stages, no copies, no commands of the project, no example fault.
@@ -321,7 +321,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     with a model part.
   - _Requirements, amended: 1.3, 1.6, 1.7, 2.3, 2.4, 10.3, 10.4, 10.5, 11.3, 13.1, 13.2_
   - _Depends, amended: 2.0_
-- [ ] 4.3 The notes file, and inputs that contradict each other
+- [x] 4.3 The notes file, and inputs that contradict each other
   - A note is about the set or about one step, by its number, and may say who wrote it. It is
     placed there as plain text.
   - Refused: a note about a step that is not there; an input that cannot be read or is neither a
