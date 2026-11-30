@@ -269,7 +269,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Depends, amended: 2.0_
 
 - [ ] 4. The inputs of a set
-- [ ] 4.1 A report page as an input, with its label
+- [x] 4.1 A report page as an input, with its label
   - A file is a report page when the tool can take a run out of it, in any version of the page.
     The run enters cut down: no stages, no copies, no commands of the project, no example fault.
   - A page does not say which project it is about nor what the step is called. Both come from a

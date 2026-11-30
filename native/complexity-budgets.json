@@ -473,6 +473,13 @@
    "disposition": null
   },
   {
+   "path": "dashboard/set_map.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "A run's lens rows as metric rows of the vocabulary: dimension and metric by label or alternative label, the three mutant counts, expected changes and results as values, custom metrics with their definitions; beside vocabulary.rs under the token ceiling (task 4.1; requirements 1.2, 10.3, 10.4, 10.9)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/set_read.rs",
    "max_logical_units": 300,
    "owner": "report-set",
@@ -782,6 +789,13 @@
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",
    "allocation": "Read-only git: resolve revisions, copy a tree at a revision (design: Revisions, REQ 10.1, 10.4)",
+   "disposition": null
+  },
+  {
+   "path": "step/set_inputs.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The inputs of a set: a report page with its label, a step file, the notes file; each refusal names the file (tasks 4.1 to 4.3; requirements 1.2, 2.1, 2.8, 11.3, 11.6)",
    "disposition": null
   },
   {

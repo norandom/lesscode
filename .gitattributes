@@ -26,3 +26,5 @@ native/tests/fixtures/driver/controls/** text eol=lf
 tools/guide-optimizer/vendor/** -text
 # The run page and its view library are embedded; the library is identified by hash. Keep their bytes as they are.
 native/page/** -text
+# Report-set fixtures are hashed into the sets made from them: keep their bytes.
+native/tests/fixtures/report_set/** -text
