@@ -373,7 +373,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements: 3.5_
 
 - [ ] 6. The command that makes a set
-- [ ] 6.1 The page written with a set inside it
+- [x] 6.1 The page written with a set inside it
   - The tool writes the page with a set at the place of task 2.1, so that a set cannot end the
     script it stands in. The same set gives the same page.
   - Done when a test shows that a set with markup and a script's end tag in a note is written and
