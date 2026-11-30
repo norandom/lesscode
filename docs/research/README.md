@@ -1,6 +1,19 @@
 # Research log
 
-## Latest · R208 `step set` writes a set and its page from checked inputs; a list of function names in an accepted run's last sentence had escaped the removal of names (2026-11-30)
+## Latest · R209 `step set-pdf` prints a set with a browser that is already there, on Windows with Edge and on Linux with Chromium; as root in a container Chromium needs a switch the tool does not give (2026-11-30)
+
+Task group 7 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **The command.** `lesscode-core step set-pdf <set.json> --out <report.pdf>` checks the set and finds a Chrome, Chromium or Edge already installed. It prints the set's page without a window and within a time limit. It ends with 0 when the PDF is written, 3 for a refused set or a file in the way, and 2 when no browser is found or no PDF is made in time; with 2 or 3 nothing is written.
+- **Real browsers.** The set of six refactorings: Edge 158 on Windows in 1.6 s, 21 pages; Chromium 156 in a Debian 12 container without a network in 2.5 s, 22 pages. Both PDFs hold the count of functions of all 8 drawings and every name along the rims, and no text of a control.
+- **Nothing left running.** A page that never finishes is stopped at the limit: 17 processes of Edge and 10 of Chromium while they ran, none after. Stand-ins with a child of their own show the same on Windows and on Linux.
+- **Found on the way.** As root in a container, Chromium exits at once without `--no-sandbox`. The tool gives no such switch. It now passes on the browser's last line of output, so the reason can be read. The documentation (task 8.2) has to say this.
+- **Checks.** Windows: 661 tests and 78 browser checks pass. Linux: every check passes, 660 tests and 1 skipped.
+- **Deviations for the owner.** Seven. Chiefly: the browser's directory stands beside the PDF, not in the working directory. The PDF's text is checked in the recorded run, not in the Rust test. No set page has a folded part, so "the folded table" has nothing to show.
+
+[Entry](2026-11-30/04-set-pdf.md).
+
+## R208 `step set` writes a set and its page from checked inputs; a list of function names in an accepted run's last sentence had escaped the removal of names (2026-11-30)
 
 Task group 6 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 
