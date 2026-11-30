@@ -1,6 +1,19 @@
 # Research log
 
-## Latest · R206 Report pages and step files are read into a set; both give the prototype's steps exactly (2026-11-30)
+## Latest · R207 A project shown by counts only loses its names across all its steps; a name left in a person's text is refused or warned (2026-11-30)
+
+Task group 5 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **Names given back.** The removal of names returns each name with its number; the list of reports is unchanged.
+- **One number per name.** The names in the runs of all a project's steps are numbered together. Counts, calls and rows of faults per function stay; repository and branch go, and the code is marked withheld; a command of the project that measured a row is left out.
+- **The last search.** A name left in a title, a note, a row's text or an input's file name refuses the set with the part and the word, unless it is also a word of the page (`run`, `path`), which is a warning.
+- **Checks.** Windows: 627 tests and 78 browser checks pass. Linux: every check passes, 626 tests and 1 skipped.
+- **Deviations for the owner.** Seven: chiefly, what a person wrote is searched, not rewritten, because the project's function `path` would turn "Display path" into "Display function 47".
+- **Not shown yet.** No command writes a set; that is group 6.
+
+[Entry](2026-11-30/02-counts-only.md).
+
+## R206 Report pages and step files are read into a set; both give the prototype's steps exactly (2026-11-30)
 
 Task group 4 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 
