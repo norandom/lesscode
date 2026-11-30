@@ -11,8 +11,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::set_inputs::{self, Named};
-use crate::dashboard::set::{self, ReportSet};
+use crate::dashboard::set::{self, Refused, ReportSet};
 use crate::dashboard::set_build::{build, Narrow};
+use crate::dashboard::set_names::{last_search, without_names, Found};
 use crate::dashboard::snapshot::Tool;
 use crate::dashboard::text;
 
@@ -30,9 +31,34 @@ pub struct SetArgs {
     /// Also write the page with the set inside; without a place, beside the set with .html.
     #[arg(long, value_name = "PAGE", num_args = 0..=1)]
     pub page: Option<Option<PathBuf>>,
+    /// Show this project by counts only: the names of its files, functions and types, its commands, repository and branch are left out of the set and the page. Repeat for several projects.
+    #[arg(long = "without-names-of", value_name = "PROJECT")]
+    pub without_names_of: Vec<String>,
     /// Write over a set or a page that is already there.
     #[arg(long)]
     pub force: bool,
+}
+
+/// Takes the names of each project named out of the set, then searches the texts of the set for
+/// them. A distinctive name left in refuses the set; an everyday word of the page is a warning.
+fn counted_only(set: &mut ReportSet, projects: &[String]) -> Result<Vec<Found>, Refused> {
+    let mut left = Vec::new();
+    for (k, project) in projects.iter().enumerate() {
+        if projects[..k].contains(project) {
+            continue;
+        }
+        let id = set
+            .projects
+            .iter()
+            .find(|p| p.name.as_deref() == Some(project));
+        let id = id.map(|p| p.id.clone()).unwrap_or_default();
+        left.push((id, without_names(set, project)?));
+    }
+    let mut warnings = Vec::new();
+    for (id, names) in &left {
+        warnings.extend(last_search(set, id, names, text::own())?);
+    }
+    Ok(warnings)
 }
 
 fn said(place: &Path, error: impl std::fmt::Display) -> String {
@@ -89,7 +115,7 @@ fn free(places: &[PathBuf], inputs: &[&PathBuf], force: bool) -> Result<(), Stri
     Ok(())
 }
 
-/// The set from the inputs, checked; nothing is written here.
+/// The set from the inputs; nothing is written here.
 fn made(inputs: &[&PathBuf]) -> Result<ReportSet, String> {
     let named = inputs
         .iter()
@@ -117,16 +143,22 @@ fn made(inputs: &[&PathBuf]) -> Result<ReportSet, String> {
         name: "lesscode-core".to_owned(),
         version: env!("CARGO_PKG_VERSION").to_owned(),
     };
-    let set = build(entries, notes, &Narrow::default(), tool).map_err(|r| r.to_string())?;
-    set::check(&set).map_err(|r| format!("the set made: {r}"))?;
-    Ok(set)
+    build(entries, notes, &Narrow::default(), tool).map_err(|r| r.to_string())
 }
 
 pub fn run_set(args: SetArgs) -> Result<u8, String> {
     let places = places(&args)?;
     let inputs: Vec<&PathBuf> = args.inputs.iter().chain(&args.notes).collect();
     free(&places, &inputs, args.force)?;
-    let set = made(&inputs)?;
+    let mut set = made(&inputs)?;
+    let warnings = counted_only(&mut set, &args.without_names_of).map_err(|r| r.to_string())?;
+    set::check(&set).map_err(|r| format!("the set made: {r}"))?;
+    for found in warnings {
+        eprintln!(
+            "warning: {}: \"{}\" is a name of a project shown by counts only and a word of the page; it stays as written",
+            found.place, found.word
+        );
+    }
     let mut texts = vec![("set", set::write(&set)?)];
     if places.len() > 1 {
         texts.push(("page", text::set(&set)?));

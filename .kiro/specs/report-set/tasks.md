@@ -397,7 +397,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: step set_
   - _Depends: 3.2, 4.3_
   - _Requirements: 2.1, 2.2, 2.6, 2.8, 2.9, 4.1, 4.10, 8.1, 8.2, 8.5_
-- [ ] 6.3 Counts only, through the command
+- [x] 6.3 Counts only, through the command
   - Integration of the command with the removal of names and the last search.
   - Done when tests through the binary show: with a project named as counts only, none of its
     names is in the set or in the page, and counts and calls are as before; a note with a

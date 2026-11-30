@@ -42,6 +42,23 @@ const OWN: [&str; 20] = [
 ];
 /// What a row of a lens says in the tool's words, unless it was handed in.
 const ROW: [&str; 4] = ["lens", "measure", "expected", "note"];
+/// The last sentence of an accepted run is the tool's own, except for the functions it lists
+/// after this as not protected before the step (`step::check_page`, requirement 6.4); the list
+/// ends where the next sentence begins.
+const BARE: &str = "No test noticed any fault before the step in: ";
+const BARE_ENDS: &str = ". There the acceptance";
+
+/// The list of functions in the last sentence of an accepted run, where it has one: the text
+/// up to it, the list, and the text after it.
+fn bare_list(detail: &str) -> Option<(&str, &str, &str)> {
+    let (head, rest) = detail.split_once(BARE)?;
+    let ends = rest.find(BARE_ENDS).unwrap_or(rest.len());
+    Some((
+        &detail[..head.len() + BARE.len()],
+        &rest[..ends],
+        &rest[ends..],
+    ))
+}
 
 /// The names a run has, by kind.
 #[derive(Default)]
@@ -239,6 +256,12 @@ impl Names {
     fn rewrite(&self, run: &mut Value, accepted: bool) {
         let mut plain = |_: &str, text: &mut String| *text = self.plain(text, true);
         project_texts(run, "", false, accepted, &mut plain);
+        let Some(Value::String(detail)) = run.get_mut("outcome_detail").filter(|_| accepted) else {
+            return;
+        };
+        if let Some((head, list, tail)) = bare_list(detail) {
+            *detail = format!("{head}{}{tail}", self.plain(list, true));
+        }
     }
 }
 
@@ -280,6 +303,13 @@ pub(super) fn texts_of(run: &Value) -> Vec<(String, String)> {
     let accepted = run.get("exit_code") == Some(&json!(0));
     let mut keep = |at: &str, text: &mut String| texts.push((at.to_owned(), text.clone()));
     project_texts(&mut run, "", false, accepted, &mut keep);
+    let detail = run
+        .get("outcome_detail")
+        .and_then(Value::as_str)
+        .filter(|_| accepted);
+    if let Some((_, list, _)) = detail.and_then(bare_list) {
+        texts.push(("/outcome_detail".to_owned(), list.to_owned()));
+    }
     texts
 }
 

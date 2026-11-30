@@ -159,6 +159,17 @@ fn what_is_left_out_as_a_whole_and_what_the_tool_says_stays() {
     leave_out(&mut accepted);
     let detail = "In no function did the run find more.";
     assert_eq!(accepted["outcome_detail"], detail);
+    // Except for the functions it lists as not protected before the step (report-set, R208).
+    let sentence = |list: &str| {
+        format!("Every check passed. No test noticed any fault before the step in: {list}. There the acceptance means only that nothing got worse; nothing was protected before.")
+    };
+    let mut accepted = a_run();
+    accepted["exit_code"] = json!(0);
+    accepted["outcome_detail"] = json!(sentence("run, runner"));
+    let left = leave_out(&mut accepted);
+    let number = |name: &str| left.iter().find(|l| l.name == name).unwrap().with.clone();
+    let list = format!("{}, {}", number("run"), number("runner"));
+    assert_eq!(accepted["outcome_detail"], sentence(&list));
 }
 
 /// The run or the list inside a written page.

@@ -58,6 +58,12 @@ pub fn write_report(place: &Path, snapshot: &Snapshot) -> Result<(), String> {
     std::fs::write(place, report(snapshot)?).map_err(|e| format!("{}: {e}", place.display()))
 }
 
+/// The page's own text, its style and script, without the library: a name
+/// that stands in it as a word is an everyday word of the page.
+pub fn own() -> &'static str {
+    TEMPLATE
+}
+
 /// The page with a report set inside. The set is the JSON of its file,
 /// with nothing in it that could end the script it stands in; the same set
 /// gives the same page.

@@ -1,110 +1,13 @@
 //! `step set` through the binary (`.kiro/specs/report-set`, task 6.2): every input is read and
 //! checked before anything is written; the set first, then the page where it is asked for.
 
+mod set_support;
+
 use lesscode_core::dashboard::set;
 use lesscode_core::dashboard::text;
-use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use serde_json::json;
+use set_support::{Scratch, STEP_FILES};
 use std::fs;
-use std::path::{Path, PathBuf};
-use std::process::Command;
-
-const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/report_set");
-/// The step file of the fixtures and the two receipts it names beside it.
-const STEP_FILES: [&str; 3] = ["step-shared-frame.json", "sf-before.json", "sf-after.json"];
-
-/// A new directory of its own for one test, with the inputs in `inputs` and nothing in `out`.
-struct Scratch {
-    root: PathBuf,
-}
-
-impl Scratch {
-    fn new(name: &str) -> Scratch {
-        let root = std::env::temp_dir().join(format!("lc-set-{name}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&root);
-        fs::create_dir_all(root.join("inputs")).unwrap();
-        fs::create_dir_all(root.join("out")).unwrap();
-        for file in STEP_FILES {
-            fs::copy(
-                Path::new(FIXTURES).join(file),
-                root.join("inputs").join(file),
-            )
-            .unwrap();
-        }
-        let check = fs::read(Path::new(FIXTURES).join("check.html")).unwrap();
-        for page in ["a.html", "b.html"] {
-            fs::write(root.join("inputs").join(page), &check).unwrap();
-        }
-        Scratch { root }
-    }
-
-    fn input(&self, name: &str) -> PathBuf {
-        self.root.join("inputs").join(name)
-    }
-
-    fn out(&self, name: &str) -> PathBuf {
-        self.root.join("out").join(name)
-    }
-
-    fn write_input(&self, name: &str, text: &str) {
-        fs::write(self.input(name), text).unwrap();
-    }
-
-    /// The notes file, with a label for each named page.
-    fn notes(&self, pages: &[(&str, &str, &str)], more: Value) -> PathBuf {
-        let labels: Vec<Value> = pages
-            .iter()
-            .map(|(about, project, title)| json!({"about": about, "project": project, "title": title}))
-            .collect();
-        let mut file = json!({"schema": 1, "kind": "lesscode notes", "labels": labels});
-        file.as_object_mut()
-            .unwrap()
-            .extend(more.as_object().unwrap().clone());
-        self.write_input("notes.json", &file.to_string());
-        self.input("notes.json")
-    }
-
-    /// Every file of a directory with its bytes.
-    fn files(&self, dir: &str) -> BTreeMap<String, Vec<u8>> {
-        fs::read_dir(self.root.join(dir))
-            .unwrap()
-            .map(|e| e.unwrap())
-            .map(|e| {
-                (
-                    e.file_name().to_string_lossy().into_owned(),
-                    fs::read(e.path()).unwrap(),
-                )
-            })
-            .collect()
-    }
-
-    fn names_in(&self, dir: &str) -> Vec<String> {
-        self.files(dir).into_keys().collect()
-    }
-
-    /// `step set` with `args`, from the scratch directory: exit code, standard output and error.
-    fn set(&self, args: &[&dyn AsRef<std::ffi::OsStr>]) -> (Option<i32>, String, String) {
-        let output = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
-            .arg("step")
-            .arg("set")
-            .args(args.iter().map(|a| a.as_ref()))
-            .current_dir(&self.root)
-            .output()
-            .unwrap();
-        let text = |bytes: Vec<u8>| String::from_utf8(bytes).unwrap();
-        (
-            output.status.code(),
-            text(output.stdout),
-            text(output.stderr),
-        )
-    }
-}
-
-impl Drop for Scratch {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.root);
-    }
-}
 
 const A: (&str, &str, &str) = ("a.html", "drift-rdp", "Display path, 6 files");
 const B: (&str, &str, &str) = (
