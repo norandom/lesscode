@@ -480,6 +480,13 @@
    "disposition": null
   },
   {
+   "path": "dashboard/set_names.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "A project shown by counts only: the names of the runs of all its steps numbered together, repository and branch withheld, a command of the project that measured a row left out; the last search for names left in a person's texts (tasks 5.2, 5.3; requirements 3.1 to 3.5, 3.7)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/set_read.rs",
    "max_logical_units": 300,
    "owner": "report-set",

@@ -98,15 +98,15 @@ pub struct Left {
     pub with: String,
 }
 
-struct Names {
+/// The names of one or more runs of a project, each with one number for all
+/// of them (`.kiro/specs/report-set`, task 5.2).
+pub(super) struct Names {
     /// Every name by kind and then by its place in the alphabet; a name of two
     /// kinds stands twice.
     left: Vec<Left>,
     exact: HashMap<String, String>,
     /// The longest name first, so that a name inside another is not taken.
     free: Vec<Swap>,
-    /// The run was accepted: its last sentence is the tool's own.
-    accepted: bool,
 }
 
 fn is_word(c: char) -> bool {
@@ -121,9 +121,11 @@ fn alone(text: &str, at: usize, len: usize) -> bool {
 }
 
 impl Names {
-    fn of(run: &Value) -> Names {
+    /// The names of `runs`, numbered together: a name has the same number in
+    /// each of them.
+    pub(super) fn of(runs: &[&Value]) -> Names {
         let mut found = Found::default();
-        found.read("", run);
+        runs.iter().for_each(|run| found.read("", run));
         let kinds = [
             ("file", found.files, false),
             ("function", found.functions, true),
@@ -143,12 +145,25 @@ impl Names {
             }
         }
         free.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(&b.0)));
-        Names {
-            left,
-            exact,
-            free,
-            accepted: run.get("exit_code") == Some(&json!(0)),
-        }
+        Names { left, exact, free }
+    }
+
+    /// Every name with its number.
+    pub(super) fn left(&self) -> &[Left] {
+        &self.left
+    }
+
+    /// A command of the tool without the names of the project's files.
+    pub(super) fn files_out(&self, text: &str) -> String {
+        self.plain(text, false)
+    }
+
+    /// Takes the names out of `run`, one of the runs they were found in.
+    pub(super) fn apply(&self, run: &mut Value) {
+        let project = project_of(run).unwrap_or_else(|| "a project".to_owned());
+        let accepted = run.get("exit_code") == Some(&json!(0));
+        self.withhold(run, &project);
+        self.rewrite(run, false, accepted);
     }
 
     /// The name that begins at `at`, if one does.
@@ -221,18 +236,22 @@ impl Names {
         }
     }
 
-    fn rewrite(&self, value: &mut Value, own: bool) {
+    /// `accepted`: the run was accepted, so its last sentence is the tool's own.
+    fn rewrite(&self, value: &mut Value, own: bool, accepted: bool) {
         match value {
             Value::String(text) if !own => *text = self.plain(text, true),
-            Value::Array(items) => items.iter_mut().for_each(|item| self.rewrite(item, own)),
+            Value::Array(items) => {
+                let each = |item: &mut Value| self.rewrite(item, own, accepted);
+                items.iter_mut().for_each(each);
+            }
             Value::Object(map) => {
                 let row = map.get("handed_in") == Some(&Value::Bool(false));
                 for (key, value) in map.iter_mut() {
                     let key = key.as_str();
                     let tools = OWN.contains(&key)
                         || (row && ROW.contains(&key))
-                        || (self.accepted && key == "outcome_detail");
-                    self.rewrite(value, own || tools);
+                        || (accepted && key == "outcome_detail");
+                    self.rewrite(value, own || tools, accepted);
                 }
             }
             _ => {}
@@ -250,9 +269,7 @@ fn items<'a>(value: &'a mut Value, at: &str) -> impl Iterator<Item = &'a mut Val
 /// back with the numbers that stand for them, files first, then functions,
 /// then types, each kind in the order of the alphabet.
 pub fn leave_out(run: &mut Value) -> Vec<Left> {
-    let names = Names::of(run);
-    let project = project_of(run).unwrap_or_else(|| "a project".to_owned());
-    names.withhold(run, &project);
-    names.rewrite(run, false);
+    let names = Names::of(&[&*run]);
+    names.apply(run);
     names.left
 }

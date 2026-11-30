@@ -345,7 +345,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     of the list of reports pass unchanged.
   - _Boundary: dashboard::names_
   - _Requirements: 3.1, 3.2, 8.4_
-- [ ] 5.2 Names out of every step of a project, one number per name
+- [x] 5.2 Names out of every step of a project, one number per name
   - For a project named as counts only, every file, function and type name is taken out of each of
     its steps; the same name gets the same number in every step of the set. No source text, command
     or path of the project stays.
