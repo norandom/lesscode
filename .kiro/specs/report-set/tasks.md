@@ -335,7 +335,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - Done also when tests show the author carried, and no author when none is stated.
   - _Requirements, amended: 2.5, 2.8, 10.4, 11.2_
 
-- [ ] 5. A project shown by counts only
+- [x] 5. A project shown by counts only
 - [x] 5.1 The removal of names gives back what it took (can fail)
   - The existing removal of names from one run returns the names it replaced with their numbers.
     The list of reports ignores the result and writes what it wrote before.
@@ -358,7 +358,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - *Amended 2026-11-27.* The code of such a project's steps holds neither repository nor branch, and
     is marked withheld. Done also when the test shows that.
   - _Requirements, amended: 3.1, 3.2, 3.3, 3.4, 3.7_
-- [ ] 5.3 The last search for names: refused when distinctive, warned when an everyday word
+- [x] 5.3 The last search for names: refused when distinctive, warned when an everyday word
   - Before a set is written, the names taken out of a project are searched as whole words in the
     texts of that project's own steps, in the notes of the set, and in the file names of the
     inputs. The names of the format's parts and the steps of other projects are not searched.

@@ -163,7 +163,7 @@ impl Names {
         let project = project_of(run).unwrap_or_else(|| "a project".to_owned());
         let accepted = run.get("exit_code") == Some(&json!(0));
         self.withhold(run, &project);
-        self.rewrite(run, false, accepted);
+        self.rewrite(run, accepted);
     }
 
     /// The name that begins at `at`, if one does.
@@ -236,27 +236,60 @@ impl Names {
         }
     }
 
-    /// `accepted`: the run was accepted, so its last sentence is the tool's own.
-    fn rewrite(&self, value: &mut Value, own: bool, accepted: bool) {
-        match value {
-            Value::String(text) if !own => *text = self.plain(text, true),
-            Value::Array(items) => {
-                let each = |item: &mut Value| self.rewrite(item, own, accepted);
-                items.iter_mut().for_each(each);
-            }
-            Value::Object(map) => {
-                let row = map.get("handed_in") == Some(&Value::Bool(false));
-                for (key, value) in map.iter_mut() {
-                    let key = key.as_str();
-                    let tools = OWN.contains(&key)
-                        || (row && ROW.contains(&key))
-                        || (accepted && key == "outcome_detail");
-                    self.rewrite(value, own || tools, accepted);
-                }
-            }
-            _ => {}
-        }
+    fn rewrite(&self, run: &mut Value, accepted: bool) {
+        let mut plain = |_: &str, text: &mut String| *text = self.plain(text, true);
+        project_texts(run, "", false, accepted, &mut plain);
     }
+}
+
+/// Hands each text of the project in `value` to `f` with its place, as a JSON
+/// pointer; a text under `own` is the tool's. `accepted`: the run was
+/// accepted, so its last sentence is the tool's own.
+fn project_texts(
+    value: &mut Value,
+    at: &str,
+    own: bool,
+    accepted: bool,
+    f: &mut dyn FnMut(&str, &mut String),
+) {
+    match value {
+        Value::String(text) if !own => f(at, text),
+        Value::Array(items) => {
+            for (i, item) in items.iter_mut().enumerate() {
+                project_texts(item, &format!("{at}/{i}"), own, accepted, f);
+            }
+        }
+        Value::Object(map) => {
+            let row = map.get("handed_in") == Some(&Value::Bool(false));
+            for (key, value) in map.iter_mut() {
+                let tools = OWN.contains(&key.as_str())
+                    || (row && ROW.contains(&key.as_str()))
+                    || (accepted && key == "outcome_detail");
+                project_texts(value, &format!("{at}/{key}"), own || tools, accepted, f);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The texts of the project in a run, each with its place as a JSON pointer:
+/// those `leave_out` numbers names in, not the tool's own sentences
+/// (`.kiro/specs/report-set`, task 5.3).
+pub(super) fn texts_of(run: &Value) -> Vec<(String, String)> {
+    let (mut run, mut texts) = (run.clone(), Vec::new());
+    let accepted = run.get("exit_code") == Some(&json!(0));
+    let mut keep = |at: &str, text: &mut String| texts.push((at.to_owned(), text.clone()));
+    project_texts(&mut run, "", false, accepted, &mut keep);
+    texts
+}
+
+/// Whether `name` stands in `text` as a word of its own: `run` is not in
+/// `runtime`.
+pub(super) fn stands_in(text: &str, name: &str) -> bool {
+    !name.is_empty()
+        && text
+            .match_indices(name)
+            .any(|(at, _)| alone(text, at, name.len()))
 }
 
 /// The items of the list at `at`; none where there is no list.

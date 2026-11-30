@@ -12,8 +12,18 @@
 
 use serde_json::Value;
 
-use super::names::Names;
-use super::set::{MetricRow, Refused, ReportSet, Step};
+use super::names::{stands_in, texts_of, Names};
+use super::set::{MetricRow, Note, Refused, ReportSet, Step};
+
+/// A name of a project shown by counts only that still stands in a text of the set.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Found {
+    /// The part of the set, as a refusal names it: `notes[0]`, `steps[1].title`.
+    pub place: String,
+    pub word: String,
+    /// The word stands in the page's own text, as `run` and `load` do.
+    pub everyday: bool,
+}
 
 /// What stands for a command of the project that measured a row.
 const COMMAND: &str = "a command of the project, left out";
@@ -79,6 +89,82 @@ fn source_without(row: &mut MetricRow, names: &Names, tool: &str) {
             COMMAND.to_owned()
         };
     }
+}
+
+/// The texts of a step that a person or the project wrote, each with its part.
+fn texts_of_step(step: &Step, at: &str) -> Vec<(String, String)> {
+    let mut texts = vec![(format!("{at}.title"), step.title.clone())];
+    let from = step.outcome_from.iter();
+    texts.extend(from.map(|t| (format!("{at}.outcome_from"), t.clone())));
+    texts.extend(texts_of_notes(&step.notes, &format!("{at}.notes")));
+    for (j, row) in step.metrics.iter().enumerate() {
+        let custom = row.custom.iter();
+        let custom = custom.flat_map(|c| [c.label.clone(), c.definition.clone()]);
+        let said = row.detail.iter().chain(&row.source).cloned().chain(custom);
+        texts.extend(said.map(|t| (format!("{at}.metrics[{j}]"), t)));
+    }
+    let run = texts_of(&step.run).into_iter();
+    texts.extend(run.map(|(pointer, t)| (format!("{at}.run{pointer}"), t)));
+    texts
+}
+
+fn texts_of_notes(notes: &[Note], at: &str) -> Vec<(String, String)> {
+    let each = notes.iter().enumerate();
+    let both = each.flat_map(|(k, n)| n.by.iter().chain([&n.text]).map(move |t| (k, t)));
+    both.map(|(k, t)| (format!("{at}[{k}]"), t.clone()))
+        .collect()
+}
+
+/// Where the `names` of the project with the id `project` still stand as whole words: in the texts
+/// of its own steps, in the notes of the set and in the file names of the inputs. Never in the
+/// names of the format's parts, never in another project's steps. A name is everyday when it stands
+/// as a whole word in `page`, the text of the page inside the binary.
+pub fn names_in(set: &ReportSet, project: &str, names: &[String], page: &str) -> Vec<Found> {
+    let mut texts = texts_of_notes(&set.notes, "notes");
+    let inputs = set.inputs.iter().enumerate();
+    texts.extend(inputs.map(|(i, input)| (format!("inputs[{i}].name"), input.name.clone())));
+    for (i, step) in set.steps.iter().enumerate() {
+        if step.project == project {
+            texts.extend(texts_of_step(step, &format!("steps[{i}]")));
+        }
+    }
+    let mut found: Vec<Found> = Vec::new();
+    for (place, text) in texts {
+        for word in names.iter().filter(|name| stands_in(&text, name)) {
+            let again = found.iter().any(|f| f.place == place && &f.word == word);
+            if !again {
+                let (place, word) = (place.clone(), word.clone());
+                let everyday = stands_in(page, &word);
+                found.push(Found {
+                    place,
+                    word,
+                    everyday,
+                });
+            }
+        }
+    }
+    found
+}
+
+/// The last search before a set is written: the first distinctive name refuses the set, naming the
+/// part and the word; everyday names are given back as warnings, and the set may be written.
+pub fn last_search(
+    set: &ReportSet,
+    project: &str,
+    names: &[String],
+    page: &str,
+) -> Result<Vec<Found>, Refused> {
+    let found = names_in(set, project, names, page);
+    if let Some(f) = found.iter().find(|f| !f.everyday) {
+        return Err(Refused::Part {
+            part: f.place.clone(),
+            why: format!(
+                "names \"{}\", a name of the project shown by counts only; word it another way",
+                f.word
+            ),
+        });
+    }
+    Ok(found)
 }
 
 #[cfg(test)]
@@ -209,6 +295,96 @@ mod tests {
         let sources: Vec<_> = rows.iter().filter_map(|r| r.source.as_deref()).collect();
         assert!(sources.contains(&"lesscode-core deconvolute measure-scope"));
         assert!(sources.contains(&COMMAND));
+    }
+
+    const PAGE: &str = include_str!("../../page/run.html");
+
+    /// The one-step set of drift-rdp, its names out, with a note about the set.
+    fn counted_only(note: &str) -> (ReportSet, Vec<String>) {
+        let mut set = read(RUN).unwrap();
+        let names = without_names(&mut set, PROJECT).unwrap();
+        set.notes = vec![Note {
+            text: note.to_owned(),
+            by: None,
+        }];
+        (set, names)
+    }
+
+    /// The fixture's own title, "Display path, 6 files", names the function `path`, an everyday
+    /// word of the page; it is a warning in every test below.
+    fn title() -> Found {
+        Found {
+            place: "steps[0].title".to_owned(),
+            word: "path".to_owned(),
+            everyday: true,
+        }
+    }
+
+    #[test]
+    fn a_note_with_a_distinctive_name_is_refused_with_the_word() {
+        let (set, names) = counted_only("try_gpu falls back once on this machine.");
+        let Err(Refused::Part { part, why }) = last_search(&set, "p1", &names, PAGE) else {
+            panic!("a distinctive name in a note was let through");
+        };
+        assert_eq!(part, "notes[0]");
+        assert!(why.contains("\"try_gpu\""), "{why}");
+    }
+
+    #[test]
+    fn a_note_with_an_everyday_word_is_a_warning_and_the_set_is_written() {
+        let note = "The first run of the tests took longer.";
+        let (set, names) = counted_only(note);
+        assert!(names.contains(&"run".to_owned()));
+        let warned = last_search(&set, "p1", &names, PAGE).unwrap();
+        let run = Found {
+            place: "notes[0]".to_owned(),
+            word: "run".to_owned(),
+            everyday: true,
+        };
+        assert_eq!(warned, vec![run, title()]);
+        let written = read(&write(&set).unwrap()).unwrap();
+        assert_eq!(written.notes[0].text, note);
+    }
+
+    #[test]
+    fn a_name_inside_a_longer_word_is_not_found() {
+        let (set, names) = counted_only("The runtime grew; see the display_path_v2 notes.");
+        assert_eq!(names_in(&set, "p1", &names, PAGE), vec![title()]);
+    }
+
+    #[test]
+    fn a_distinctive_name_left_in_a_text_of_the_step_is_refused() {
+        let (mut set, names) = counted_only("");
+        set.notes.clear();
+        set.steps[0].title = "Display path, after get_display_path".to_owned();
+        let Err(Refused::Part { part, why }) = last_search(&set, "p1", &names, PAGE) else {
+            panic!("a distinctive name in a title was let through");
+        };
+        assert_eq!(part, "steps[0].title");
+        assert!(why.contains("\"get_display_path\""), "{why}");
+        // In a text of the run that is the project's, and in the name of an input. The last
+        // sentence of a refused run is the project's; that of an accepted one is the tool's.
+        let (mut set, _) = counted_only("");
+        set.steps[0].run["outcome_detail"] = json!("worth_trying_gpu was kept");
+        let at = "steps[0].run/outcome_detail";
+        let found = |set: &ReportSet| names_in(set, "p1", &names, PAGE);
+        assert!(!found(&set).iter().any(|f| f.place == at));
+        set.steps[0].run["exit_code"] = json!(1);
+        assert!(found(&set).iter().any(|f| f.place == at));
+        set.inputs[0].name = "share_source.html".to_owned();
+        let found = names_in(&set, "p1", &names, PAGE);
+        assert!(found.iter().any(|f| f.place == "inputs[0].name"));
+    }
+
+    #[test]
+    fn the_parts_of_the_format_and_another_projects_steps_are_not_searched() {
+        // `run` is the name of a part of every step; it is no text.
+        let (mut set, names) = counted_only("");
+        set.notes.clear();
+        assert_eq!(names_in(&set, "p1", &names, PAGE), vec![title()]);
+        // A step of another project may name what it likes.
+        set.steps[0].title = "try_gpu".to_owned();
+        assert_eq!(names_in(&set, "p2", &names, PAGE), vec![]);
     }
 
     #[test]
