@@ -1,6 +1,20 @@
 # Research log
 
-## Latest · R205 The report set is a file the tool reads and builds; three fixed sets were refused at first, and corrected (2026-11-27)
+## Latest · R206 Report pages and step files are read into a set; both give the prototype's steps exactly (2026-11-30)
+
+Task group 4 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **A report page.** A page of any version becomes one refactoring. Its project and title come from its label in the notes file, and its code from the run's subject. Read from the page the accepted prototype used, it gives step 1 of `set-run.json` row for row.
+- **The mapping.** Every lens wording `step check` writes names a term. The row of three mutant counts is three metrics, and the tool's wordings of an expected change, of `moved` and of a failing test suite are the vocabulary's values. A wording without a term is a custom metric and needs its definition in the notes file.
+- **A step file.** It names its metrics by term id and is marked reported and not judged. Two receipts of the scope measure give the drawing and the rows of the call graph, measured. Rewritten in the amended format, the prototype's SharedFrame step file gives step 5 of `set-six.json` exactly.
+- **The notes file.** Notes stand at the set or at a step, the author is carried or none, and two inputs about one project and the same commits with different outcomes are refused with both files named.
+- **Checks.** Windows: 618 tests and 78 browser checks pass. Linux: every check passes, 617 tests and 1 skipped.
+- **Deviations for the owner.** Nine: among them, an expected change the tool did not write (such as a handed-in "rises") is refused, "do not pass" is read as "fail", and receipts beside stated call-graph rows are refused.
+- **Not shown yet.** No command writes a set; that is group 6.
+
+[Entry](2026-11-30/01-set-inputs.md).
+
+## R205 The report set is a file the tool reads and builds; three fixed sets were refused at first, and corrected (2026-11-27)
 
 Task group 3 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 
