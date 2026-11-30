@@ -452,6 +452,13 @@
    "disposition": null
   },
   {
+   "path": "dashboard/pdf.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The PDF of a page: finding a browser that is already there, in a fixed order (task 7.1; requirements 7.4, 7.5)",
+   "disposition": null
+  },
+  {
    "path": "dashboard/serve.rs",
    "max_logical_units": 300,
    "owner": "run-dashboard",

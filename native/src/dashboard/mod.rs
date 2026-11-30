@@ -11,6 +11,7 @@ pub mod list;
 pub mod log;
 pub mod names;
 pub mod open;
+pub mod pdf;
 pub mod report;
 pub mod serve;
 pub mod set;
