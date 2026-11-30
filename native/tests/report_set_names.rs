@@ -200,7 +200,7 @@ fn a_project_that_is_not_among_the_inputs_ends_with_3() {
     let (code, _, stderr) = s.set(&args);
     assert_eq!(code, Some(3));
     assert!(
-        stderr.contains("projects: no refactoring of the inputs is of the project drift"),
+        stderr.contains("--without-names-of: no input is about the project drift"),
         "{stderr}"
     );
     assert_eq!(s.names_in("out"), Vec::<String>::new());

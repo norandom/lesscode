@@ -802,7 +802,7 @@
    "path": "step/set.rs",
    "max_logical_units": 300,
    "owner": "report-set",
-   "allocation": "The command step set: every input read and checked before anything is written, the set first, then the page where it is asked for; a file in the way only with --force; projects shown by counts only, then the last search (tasks 6.2, 6.3; requirements 2.1, 2.2, 2.6, 2.8, 2.9, 3.1 to 3.5, 4.1, 4.10, 8.1, 8.2, 8.5)",
+   "allocation": "The command step set: every input read and checked before anything is written, the set first, then the page where it is asked for; a file in the way only with --force; projects shown by counts only, then the last search; a set narrowed to one project or one refactoring (tasks 6.2 to 6.4; requirements 2.1, 2.2, 2.6, 2.8, 2.9, 3.1 to 3.5, 4.1, 4.10, 8.1, 8.2, 8.5, 12.1, 12.5, 12.6)",
    "disposition": null
   },
   {

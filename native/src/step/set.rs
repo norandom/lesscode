@@ -34,6 +34,12 @@ pub struct SetArgs {
     /// Show this project by counts only: the names of its files, functions and types, its commands, repository and branch are left out of the set and the page. Repeat for several projects.
     #[arg(long = "without-names-of", value_name = "PROJECT")]
     pub without_names_of: Vec<String>,
+    /// Keep only the refactorings of this project.
+    #[arg(long = "only-project", value_name = "PROJECT")]
+    pub only_project: Option<String>,
+    /// Keep only the refactoring at this place among the inputs, counted from 1 as a note names it.
+    #[arg(long = "only-step", value_name = "N")]
+    pub only_step: Option<usize>,
     /// Write over a set or a page that is already there.
     #[arg(long)]
     pub force: bool,
@@ -41,17 +47,29 @@ pub struct SetArgs {
 
 /// Takes the names of each project named out of the set, then searches the texts of the set for
 /// them. A distinctive name left in refuses the set; an everyday word of the page is a warning.
-fn counted_only(set: &mut ReportSet, projects: &[String]) -> Result<Vec<Found>, Refused> {
+/// A project must be one of the inputs' (`among`); one that a narrowed set left out has nothing
+/// in it, and a project named twice is taken once.
+fn counted_only(
+    set: &mut ReportSet,
+    projects: &[String],
+    among: &[String],
+) -> Result<Vec<Found>, Refused> {
     let mut left = Vec::new();
-    for (k, project) in projects.iter().enumerate() {
-        if projects[..k].contains(project) {
-            continue;
+    for project in projects {
+        if !among.contains(project) {
+            return Err(Refused::Part {
+                part: "--without-names-of".to_owned(),
+                why: format!("no input is about the project {project}"),
+            });
         }
-        let id = set
-            .projects
-            .iter()
-            .find(|p| p.name.as_deref() == Some(project));
-        let id = id.map(|p| p.id.clone()).unwrap_or_default();
+        let named = set.projects.iter();
+        let Some(id) = named
+            .into_iter()
+            .find(|p| p.name.as_deref() == Some(project))
+            .map(|p| p.id.clone())
+        else {
+            continue;
+        };
         left.push((id, without_names(set, project)?));
     }
     let mut warnings = Vec::new();
@@ -115,8 +133,9 @@ fn free(places: &[PathBuf], inputs: &[&PathBuf], force: bool) -> Result<(), Stri
     Ok(())
 }
 
-/// The set from the inputs; nothing is written here.
-fn made(inputs: &[&PathBuf]) -> Result<ReportSet, String> {
+/// The set from the inputs, narrowed as `narrow` says, and the projects of all inputs; nothing
+/// is written here.
+fn made(inputs: &[&PathBuf], narrow: &Narrow) -> Result<(ReportSet, Vec<String>), String> {
     let named = inputs
         .iter()
         .map(|place| named(place))
@@ -143,15 +162,22 @@ fn made(inputs: &[&PathBuf]) -> Result<ReportSet, String> {
         name: "lesscode-core".to_owned(),
         version: env!("CARGO_PKG_VERSION").to_owned(),
     };
-    build(entries, notes, &Narrow::default(), tool).map_err(|r| r.to_string())
+    let projects = entries.iter().map(|e| e.project.clone()).collect();
+    let set = build(entries, notes, narrow, tool).map_err(|r| r.to_string())?;
+    Ok((set, projects))
 }
 
 pub fn run_set(args: SetArgs) -> Result<u8, String> {
     let places = places(&args)?;
     let inputs: Vec<&PathBuf> = args.inputs.iter().chain(&args.notes).collect();
     free(&places, &inputs, args.force)?;
-    let mut set = made(&inputs)?;
-    let warnings = counted_only(&mut set, &args.without_names_of).map_err(|r| r.to_string())?;
+    let narrow = Narrow {
+        project: args.only_project.clone(),
+        step: args.only_step,
+    };
+    let (mut set, projects) = made(&inputs, &narrow)?;
+    let warnings =
+        counted_only(&mut set, &args.without_names_of, &projects).map_err(|r| r.to_string())?;
     set::check(&set).map_err(|r| format!("the set made: {r}"))?;
     for found in warnings {
         eprintln!(

@@ -405,7 +405,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     writes the set and prints the warning on standard error.
   - _Depends: 5.3, 6.2_
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
-- [ ] 6.4 One report at three widths, through the command (added 2026-11-27)
+- [x] 6.4 One report at three widths, through the command (added 2026-11-27)
   - `step set` takes `--only-project <project>` and `--only-step <n>`. `n` is the place among the
     inputs, as a note names a step. Every input is still read and checked before anything is
     narrowed.
