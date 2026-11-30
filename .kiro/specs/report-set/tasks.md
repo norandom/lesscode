@@ -336,7 +336,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements, amended: 2.5, 2.8, 10.4, 11.2_
 
 - [ ] 5. A project shown by counts only
-- [ ] 5.1 The removal of names gives back what it took (can fail)
+- [x] 5.1 The removal of names gives back what it took (can fail)
   - The existing removal of names from one run returns the names it replaced with their numbers.
     The list of reports ignores the result and writes what it wrote before.
   - Can fail: the gate did not run this part of the tool. If its numbers cannot be made to agree

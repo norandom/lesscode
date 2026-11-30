@@ -91,6 +91,35 @@ fn every_name_of_a_run_gets_a_number_wherever_it_stands() {
 }
 
 #[test]
+fn the_removal_gives_back_each_name_with_its_number() {
+    let mut run = a_run();
+    let left: Vec<(String, String)> = leave_out(&mut run)
+        .into_iter()
+        .map(|l| (l.name, l.with))
+        .collect();
+    let want = [
+        ("src/a.py", "file 1"),
+        ("src/data.py", "file 2"),
+        ("Frame.send", "function 1"),
+        ("run", "function 2"),
+        ("runner", "function 3"),
+        ("Frame", "type 1"),
+    ];
+    let want: Vec<(String, String)> = want
+        .iter()
+        .map(|(n, w)| ((*n).to_owned(), (*w).to_owned()))
+        .collect();
+    assert_eq!(left, want);
+    // Each number given back is the one the run now shows for that name.
+    let fault = &run["faults"]["functions"][0];
+    assert_eq!(
+        (&fault["file"], &fault["function"]),
+        (&json!("file 2"), &json!("function 2"))
+    );
+    assert_eq!(run["report"]["shapes"][0]["type"], "type 1");
+}
+
+#[test]
 fn what_is_left_out_as_a_whole_and_what_the_tool_says_stays() {
     let (was, mut run) = (a_run(), a_run());
     leave_out(&mut run);

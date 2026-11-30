@@ -89,7 +89,19 @@ impl Found {
 /// A name, what stands for it, and whether it counts only as a whole word.
 type Swap = (String, String, bool);
 
+/// A name taken out of a run, and the number that stands for it there
+/// (`.kiro/specs/report-set`, task 5.1).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Left {
+    pub name: String,
+    /// As it stands in the run: "file 2", "function 1", "type 1".
+    pub with: String,
+}
+
 struct Names {
+    /// Every name by kind and then by its place in the alphabet; a name of two
+    /// kinds stands twice.
+    left: Vec<Left>,
     exact: HashMap<String, String>,
     /// The longest name first, so that a name inside another is not taken.
     free: Vec<Swap>,
@@ -117,17 +129,22 @@ impl Names {
             ("function", found.functions, true),
             ("type", found.types, true),
         ];
-        let (mut exact, mut free) = (HashMap::new(), Vec::new());
+        let (mut left, mut exact, mut free) = (Vec::new(), HashMap::new(), Vec::new());
         for (kind, names, whole) in kinds {
             let names = names.into_iter().filter(|name| !name.is_empty());
             for (at, name) in names.enumerate() {
                 let with = format!("{kind} {}", at + 1);
                 exact.entry(name.clone()).or_insert_with(|| with.clone());
+                left.push(Left {
+                    name: name.clone(),
+                    with: with.clone(),
+                });
                 free.push((name, with, whole));
             }
         }
         free.sort_by(|a, b| b.0.len().cmp(&a.0.len()).then_with(|| a.0.cmp(&b.0)));
         Names {
+            left,
             exact,
             free,
             accepted: run.get("exit_code") == Some(&json!(0)),
@@ -229,10 +246,13 @@ fn items<'a>(value: &'a mut Value, at: &str) -> impl Iterator<Item = &'a mut Val
     list.into_iter().flatten()
 }
 
-/// Takes the names of files, functions and types out of a run.
-pub fn leave_out(run: &mut Value) {
+/// Takes the names of files, functions and types out of a run and gives them
+/// back with the numbers that stand for them, files first, then functions,
+/// then types, each kind in the order of the alphabet.
+pub fn leave_out(run: &mut Value) -> Vec<Left> {
     let names = Names::of(run);
     let project = project_of(run).unwrap_or_else(|| "a project".to_owned());
     names.withhold(run, &project);
     names.rewrite(run, false);
+    names.left
 }
