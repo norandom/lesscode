@@ -1,6 +1,20 @@
 # Research log
 
-## Latest · R207 A project shown by counts only loses its names across all its steps; a name left in a person's text is refused or warned (2026-11-30)
+## Latest · R208 `step set` writes a set and its page from checked inputs; a list of function names in an accepted run's last sentence had escaped the removal of names (2026-11-30)
+
+Task group 6 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **The command.** `lesscode-core step set` reads and checks every input, then writes the set and, with `--page`, the page with the set inside. A refusal ends with 3, names the file or the part and writes nothing. The same inputs give the same bytes.
+- **The page.** A note holding markup and a script's end tag is written into the page and read back unchanged. Opened in Chromium, a page the command wrote shows the set and does not run the note's script.
+- **Counts only.** `--without-names-of` takes a project's names out and runs the last search: a distinctive name in a note ends with 3 and names the word, and an everyday word is a warning on standard error.
+- **A leak found and fixed.** An accepted run's last sentence lists the functions no test protected before the step. The removal of names treated it as the tool's own and left the names in, in a set and in the copies `step reports --without-names-of` writes. The list is numbered now, and R207 carries an amendment.
+- **Three widths.** `--only-project` and `--only-step` give one project or one refactoring from the same inputs, renumbered from 1 and without the set's notes.
+- **Checks.** Windows: 645 tests and 78 browser checks pass. Linux: every check passes, 644 tests and 1 skipped.
+- **Deviations for the owner.** Seven. Chiefly: the three widths are tested on the fixture inputs, because the example's inputs come with task 8.1. The fix also changes what `step reports --without-names-of` writes for accepted reports.
+
+[Entry](2026-11-30/03-step-set.md).
+
+## R207 A project shown by counts only loses its names across all its steps; a name left in a person's text is refused or warned (2026-11-30)
 
 Task group 5 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 

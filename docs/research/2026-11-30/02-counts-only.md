@@ -114,3 +114,13 @@ Other limits:
 The results come first, each with where its evidence is. The gate condition of 5.1 is answered by a test,
 not by argument. Deviation 1 changes what the task text asked for, so it stands first among the
 deviations, with the example that forced it. Nothing is claimed for the command or the page.
+
+## Amendment, 2026-11-30, about 11:50 Europe/Berlin
+
+Expectation 3 ("nothing of the project stays") held for the names this entry lists, not for every name.
+The last sentence of an accepted run is one of "the tool's own sentences" in the limits above. It lists
+the functions no test protected before the step ("No test noticed any fault before the step in: connect,
+run, …"), and those names stayed in the set. The fixture's run is accepted and has such a list. The test
+of group 6 that checks every distinctive name through the command found it. The list is numbered since
+`0089a41`, and the last search reads it. The same leak was in the copies of `step reports
+--without-names-of`. See [R208](03-step-set.md). The text above is left as it was written.
