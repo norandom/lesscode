@@ -464,7 +464,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements: 7.2, 7.3, 7.8_
 
 - [ ] 8. The example and the documentation
-- [ ] 8.1 The example: the six reworks of the progress report, kept true by the checks
+- [x] 8.1 The example: the six reworks of the progress report, kept true by the checks
   - The repository holds the inputs, the set and the page made from them: one report page of the
     tool, five step files, a notes file with the labels. The Python project is shown by counts
     only; its inputs are committed with numbers already in place of names, and none of its names

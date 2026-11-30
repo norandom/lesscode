@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "lesscode notes",
+  "author": "Marius Ciepluch",
+  "notes": [
+    {
+      "about": "set",
+      "text": "These are the six refactorings of the progress report of 26 November 2026 (research entry R199). Five are stated by hand from that report and the research entries it names; the sixth is a report page that lesscode wrote.",
+      "by": "agent, for the example of the report set"
+    },
+    {
+      "about": "set",
+      "text": "The Python finance application is shown by counts only. Its file and function names were replaced by numbers before these inputs were committed.",
+      "by": "agent, for the example of the report set"
+    },
+    {
+      "about": "5",
+      "text": "The file has 12 calls after the refactoring, measured at the accepted commit e02154e. The progress report and research entry R173 give 11: that count is of the first commit, which was refused, before publish was changed to call version().",
+      "by": "agent, for the example of the report set"
+    },
+    {
+      "about": "6",
+      "text": "Three mutants sit in glue code that no test of the project can reach. The owner chose to refactor with them reported, not killed.",
+      "by": "progress report of 2026-11-26 (research entry R199)"
+    }
+  ],
+  "labels": [
+    {
+      "about": "check.html",
+      "project": "drift-rdp",
+      "title": "Display path, 6 files"
+    }
+  ]
+}

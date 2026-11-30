@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "lesscode step",
+  "project": "drift-rdp",
+  "title": "Clipboard lease",
+  "outcome": "416 tests pass before and after",
+  "outcome_from": "research entry R160",
+  "metrics": [
+    {
+      "custom": {
+        "label": "cells holding the lease",
+        "definition": "Number of fields of the clipboard code that hold a part of the clipboard lease, counted by hand from their declarations."
+      },
+      "dimension": "mutable-state",
+      "before": 3,
+      "after": 1,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R160"
+    },
+    {
+      "custom": {
+        "label": "conditions",
+        "definition": "Number of if conditions in the part of the file that holds the clipboard lease, counted in the text."
+      },
+      "dimension": "function-complexity",
+      "before": 5,
+      "after": 3,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R160"
+    },
+    {
+      "metric": "test-result",
+      "detail": "416 tests of the project",
+      "before": "pass",
+      "after": "pass",
+      "expected": "stays",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R160"
+    }
+  ]
+}

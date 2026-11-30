@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "lesscode step",
+  "project": "python-finance",
+  "title": "Report envelope, 6 files",
+  "outcome": "The tests of the subsystem pass on both versions",
+  "outcome_from": "the progress report of 2026-11-26 (research entry R199), with entry R138",
+  "metrics": [
+    {
+      "metric": "token-count",
+      "before": 11132,
+      "after": 10036,
+      "expected": "falls",
+      "command": "research entry R87, from the receipt of deconvolute density"
+    },
+    {
+      "metric": "ast-node-count",
+      "before": 10885,
+      "after": 9809,
+      "expected": "falls",
+      "command": "research entry R87, from the receipt of deconvolute density"
+    },
+    {
+      "metric": "state-write-sites",
+      "before": 4,
+      "after": 4,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199)"
+    },
+    {
+      "metric": "test-result",
+      "detail": "tests of the subsystem",
+      "before": "pass",
+      "after": "pass",
+      "expected": "stays",
+      "command": "progress report of 2026-11-26 (research entry R199)"
+    },
+    {
+      "metric": "mutants-killed",
+      "detail": "of 4 mutants",
+      "before": 4,
+      "after": 4,
+      "expected": "stays",
+      "command": "research entry R138"
+    }
+  ],
+  "scope_before": "receipts/envelope-before.json",
+  "scope_after": "receipts/envelope-after.json"
+}

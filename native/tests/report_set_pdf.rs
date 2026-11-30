@@ -414,8 +414,11 @@ fn a_refused_set_or_a_place_in_the_way_ends_with_3_and_writes_nothing() {
 
 // --- A real browser (task 7.4) -----------------------------------------------------------------
 
-/// The fixed set of six refactorings with eight drawings, beside the page.
-const SET_SIX: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/page/set-six.json");
+/// The example's set of six refactorings with eight drawings (task 8.1).
+const SET_SIX: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../docs/examples/report-set/set.json"
+);
 
 #[test]
 fn a_real_browser_prints_the_set_of_six_where_one_is_found() {

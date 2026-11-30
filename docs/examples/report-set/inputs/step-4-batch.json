@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "lesscode step",
+  "project": "lesscode",
+  "title": "Batch progress",
+  "outcome": "Accepted by the tool's own check on the second run",
+  "outcome_from": "research entry R161",
+  "metrics": [
+    {
+      "metric": "lock-guarded-fields",
+      "before": 3,
+      "after": 1,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R161"
+    },
+    {
+      "metric": "mutants-survived",
+      "before": 13,
+      "after": 13,
+      "expected": "does not rise",
+      "moved": true,
+      "command": "progress report of 2026-11-26 (research entry R199), from entry R161"
+    }
+  ]
+}

@@ -89,6 +89,12 @@ How to do this yourself, with the commands: [Untangling scattered state](../stat
 | [Reply side channel](reply-side-channel/README.md) | this repository, the repair loop of `lesscode-model` | A cell that carried one fact between two closures is gone; one rule moved from one caller into the loop, for all three callers |
 | [Clipboard lease](clipboard-lease/README.md) | `drift-rdp`, a remote desktop client | Three cells that held one machine became one value; conditions 5 to 3; 416 tests pass before and after |
 
+## Several refactorings in one report
+
+[Report set](report-set/README.md): six refactorings from three projects, among them the clipboard
+lease and the batch progress above, as one report set with its page, made by `step set`. The
+checks of the tool make it again from its inputs.
+
 ## Earlier
 
 - [Self-evaluation](self-evaluation.md): archived; describes the retired Python prototype.

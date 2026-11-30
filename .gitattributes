@@ -28,3 +28,5 @@ tools/guide-optimizer/vendor/** -text
 native/page/** -text
 # Report-set fixtures are hashed into the sets made from them: keep their bytes.
 native/tests/fixtures/report_set/** -text
+# The report-set example: its inputs are hashed into the sets, and the sets and pages are compared byte for byte.
+docs/examples/report-set/** -text

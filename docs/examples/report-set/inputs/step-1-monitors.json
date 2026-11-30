@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "lesscode step",
+  "project": "python-finance",
+  "title": "Lifecycle monitors, 7 files",
+  "outcome": "The tests of the subsystem pass on both versions",
+  "outcome_from": "the progress report of 2026-11-26 (research entry R199), with entries R138 and R139",
+  "metrics": [
+    {
+      "metric": "token-count",
+      "before": 11241,
+      "after": 10400,
+      "expected": "falls",
+      "command": "research entry R87, from the receipt of deconvolute density"
+    },
+    {
+      "metric": "ast-node-count",
+      "before": 11076,
+      "after": 10161,
+      "expected": "falls",
+      "command": "research entry R87, from the receipt of deconvolute density"
+    },
+    {
+      "metric": "state-write-sites",
+      "before": 12,
+      "after": 11,
+      "expected": "falls",
+      "command": "progress report of 2026-11-26 (research entry R199)"
+    },
+    {
+      "metric": "test-result",
+      "detail": "tests of the subsystem",
+      "before": "pass",
+      "after": "pass",
+      "expected": "stays",
+      "command": "progress report of 2026-11-26 (research entry R199)"
+    },
+    {
+      "metric": "mutants-killed",
+      "detail": "of 4 mutants",
+      "before": 4,
+      "after": 4,
+      "expected": "stays",
+      "command": "research entry R138"
+    }
+  ],
+  "scope_before": "receipts/monitors-before.json",
+  "scope_after": "receipts/monitors-after.json"
+}

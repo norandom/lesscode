@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesscode run</title>
+<style>
+/* A tool window: toolbar, one bar for the run, a tree on the left, tabs on the right, a status line. */
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --line: #d3d5db; --ink: #1f2329; --quiet: #5c6370; --hover: #e9ebf0;
+  --select: #d4e2ff; --focus: #3574f0; --ok: #1f8a4c; --warn: #b26a00; --bad: #c9352b; --off: #8c93a0;
+  --ok-bg: #dff3e6; --warn-bg: #fdefd3; --bad-bg: #fbe1df;
+  /* The bars of a set: one hue, the lighter step before, the darker after. */
+  --bar-before: #89abf1; --bar-after: #2f62cc;
+  --ui: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1e1f22; --panel: #2b2d30; --line: #43454a; --ink: #dfe1e5; --quiet: #9da0a8; --hover: #393b40;
+  --select: #2e436e; --focus: #548af7; --ok: #5fad65; --warn: #d6a24a; --bad: #e0685f; --off: #7a7e85;
+  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; --bar-before: #3a5a9e; --bar-after: #548af7; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1e1f22; --panel: #2b2d30; --line: #43454a; --ink: #dfe1e5; --quiet: #9da0a8; --hover: #393b40;
+  --select: #2e436e; --focus: #548af7; --ok: #5fad65; --warn: #d6a24a; --bad: #e0685f; --off: #7a7e85;
+  --ok-bg: #263b2b; --warn-bg: #45381f; --bad-bg: #4a2a28; --bar-before: #3a5a9e; --bar-after: #548af7; color-scheme: dark }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 var(--ui); }
+#app { height: 100%; display: flex; flex-direction: column; min-width: 0; }
+code, .mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* Inside the tree, the tabs and the pane an outline outside the box would be cut off. */
+.row:focus-visible, .tab:focus-visible, .body:focus-visible { outline-offset: -2px; }
+.said { margin-left: 6px; color: var(--quiet); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.head h1 { font-size: 13px; font-weight: 600; margin: 0; }
+.head .what { color: var(--quiet); min-width: 0; overflow-wrap: anywhere; }
+.pill { border-radius: 10px; padding: 1px 9px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); } .pill.off { background: var(--hover); color: var(--quiet); }
+.touch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 4px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tool { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 4px; background: none; cursor: pointer; }
+.tool:hover { background: var(--hover); } .tool[aria-pressed="true"] { background: var(--select); border-color: var(--focus); }
+.tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sep { width: 1px; height: 18px; background: var(--line); margin: 0 5px; }
+.bar { display: flex; height: 6px; background: var(--hover); }
+.bar i { display: block; height: 100%; } .bar .n { background: var(--ok); } .bar .u { background: var(--warn); } .bar .x { background: var(--off); } .bar .h { background: repeating-linear-gradient(45deg, var(--off) 0 2px, transparent 2px 5px); }
+.notice { padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--warn-bg); }
+.notice.bad { background: var(--bad-bg); }
+.main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); }
+.tree { overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 4px 0; min-width: 0; }
+.row { display: flex; align-items: baseline; gap: 6px; width: 100%; padding: 2px 8px; border: 0; background: none; text-align: left; cursor: pointer; }
+.row:hover { background: var(--hover); } .row[aria-current="true"] { background: var(--select); }
+.row .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.row .count { color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mark { width: 14px; flex: none; text-align: center; font-weight: 700; }
+.mark.ok { color: var(--ok); } .mark.warn { color: var(--warn); } .mark.bad { color: var(--bad); } .mark.off { color: var(--off); }
+.d1 { padding-left: 20px; } .d2 { padding-left: 54px; cursor: default; }
+.fold { width: 10px; flex: none; color: var(--quiet); }
+.pane { min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+.tab { border: 0; border-bottom: 2px solid transparent; background: none; padding: 6px 12px; cursor: pointer; color: var(--quiet); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--focus); }
+.body { overflow: auto; padding: 12px 14px 24px; min-width: 0; }
+.body h2 { font-size: 15px; margin: 0 0 6px; } .body h3 { font-size: 13px; margin: 14px 0 4px; }
+.body p { margin: 0 0 8px; max-width: 70ch; } .body ul { margin: 0 0 8px; padding-left: 18px; max-width: 70ch; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0 0 10px; }
+.facts dt { color: var(--quiet); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+.meter { height: 8px; border-radius: 4px; background: var(--hover); overflow: hidden; max-width: 420px; margin: 4px 0; }
+.meter i { display: block; height: 100%; background: var(--focus); }
+.meter.busy i { width: 30%; animation: slide 1.6s linear infinite; }
+@keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .meter.busy i { animation: none; width: 100%; opacity: .35; } }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--quiet); font-weight: 500; } td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wide { overflow-x: auto; }
+/* The two drawings of the report: functions and calls on a rim, and the shapes of a type's state. */
+.bowls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; max-width: 900px; }
+.bowl { margin: 0; min-width: 0; } .bowl svg { display: block; width: 100%; height: auto; } .bowl figcaption { color: var(--quiet); }
+.rim { fill: none; stroke: var(--line); } .fn { fill: var(--ink); } .bowl text { font: 9px var(--ui); fill: var(--quiet); }
+.call { fill: none; stroke: var(--focus); stroke-width: .8; opacity: .75; } .call.out { stroke: var(--warn); stroke-dasharray: 3 2; }
+.body h4 { font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+.body ul.cells { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 0; max-width: 900px; }
+.cell { border: 1px dashed var(--line); border-radius: 4px; padding: 5px 7px; color: var(--quiet); }
+.cell b { display: block; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; } .cell span { display: block; }
+.cell.part { border-style: solid; border-color: var(--warn); } .cell.on { border-style: solid; border-color: var(--ok); background: var(--ok-bg); color: var(--ink); }
+/* The outcome of a run: accepted, refused and not judged stand alike. */
+.verdict { border-left: 4px solid var(--off); background: var(--hover); padding: 8px 12px 2px; margin: 0 0 12px; max-width: 74ch; }
+.verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.bad { border-color: var(--bad); background: var(--bad-bg); } .verdict.warn { border-color: var(--warn); background: var(--warn-bg); }
+/* Short first: the question the page answers, one sentence, a picture; what explains more can be opened. */
+.head .ask { font-weight: 600; }
+.lead { font-size: 14px; }
+.body details { max-width: 74ch; border-top: 1px solid var(--line); }
+.body summary { cursor: pointer; padding: 5px 0; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 3px 10px; background: var(--panel); border-bottom: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
+.sw { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; border: 1px solid var(--line); background: var(--hover); }
+.sw.n { background: var(--ok); border-color: var(--ok); } .sw.u { background: var(--warn); border-color: var(--warn); } .sw.x { background: var(--off); border-color: var(--off); } .sw.h { background: repeating-linear-gradient(45deg, var(--off) 0 2px, transparent 2px 5px); }
+.key { margin-top: 8px; padding: 6px 8px 2px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
+.key div { display: flex; align-items: baseline; gap: 6px; }
+.sign { width: 14px; flex: none; text-align: center; font-weight: 700; }
+.sign.ok { color: var(--ok); } .sign.warn { color: var(--warn); } .sign.bad { color: var(--bad); } .sign.off { color: var(--off); }
+/* The steps of the run in one row, in order: what is done, where it is, what comes. */
+.lane { list-style: none; display: flex; margin: 0; padding: 5px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.lane li { flex: 1 1 0; min-width: 0; display: flex; align-items: stretch; }
+.lane li + li::before { content: ""; flex: none; align-self: center; width: 14px; height: 1px; background: var(--off); margin: 0 3px; }
+.stop { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; text-align: left; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 4px 8px; cursor: pointer; }
+.stop:hover { background: var(--hover); } .stop[aria-current="true"] { background: var(--select); border-color: var(--focus); }
+.stop .t { min-width: 0; } .stop b { display: block; font-weight: 600; } .stop .t span { color: var(--quiet); }
+.grp .name { font-weight: 600; } .body ul.todo { list-style: none; padding: 0; } .todo li { border-left: 3px solid var(--line); padding: 1px 0 1px 8px; margin: 0 0 5px; }
+@media (max-width: 640px) { .lane { flex-direction: column; gap: 3px; } .lane li + li::before { display: none; } }
+.notice details { margin-top: 2px; } .notice summary { cursor: pointer; color: var(--quiet); } .raw { margin: 4px 0 2px; padding: 6px 8px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font: 12px/1.4 var(--mono); }
+/* One square per function: what the tests made of the faults planted in it. */
+.strip { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 6px; max-width: 74ch; }
+.strip i { width: 16px; height: 16px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line); background: var(--hover); color: var(--quiet); font: 700 10px/1 var(--ui); }
+.strip i.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); } .strip i.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); } .strip i.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+/* How a fault is planted, in four steps. */
+.body ol.how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; padding: 0; margin: 0 0 10px; max-width: 900px; }
+.how li { counter-increment: how; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); padding: 6px 8px; }
+.how b { display: block; font-weight: 600; } .how b::before { content: counter(how) ". "; color: var(--focus); } .how span { color: var(--quiet); }
+/* One tile per lens: its name in plain words, whether it moved as expected, and the first of its numbers. */
+.body ul.tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 0; margin: 0 0 10px; max-width: 900px; }
+.tile { border: 1px solid var(--line); border-left: 4px solid var(--off); border-radius: 4px; background: var(--panel); padding: 5px 8px; }
+.tile.ok { border-left-color: var(--ok); } .tile.warn { border-left-color: var(--warn); }
+.tile b, .tile span { display: block; } .tile span { color: var(--quiet); } .tile .verd { color: var(--ink); font-weight: 600; } .tile .num { color: var(--ink); }
+.foot { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 3px 10px; background: var(--panel); border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
+.big { padding: 40px 20px; max-width: 70ch; margin: 0 auto; }
+@media (max-width: 640px) { .main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 38%) minmax(0, 1fr); } .tree { border-right: 0; border-bottom: 1px solid var(--line); } }
+/* A report set: several steps on one page that scrolls as a whole, and lays itself out for paper. */
+:root[data-mode="set"], :root[data-mode="set"] body, :root[data-mode="set"] #app { height: auto; }
+:root[data-mode="set"] #app { display: block; }
+.set.body { overflow: visible; max-width: 1100px; margin: 0 auto; padding: 14px 16px 40px; }
+.set h1 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; max-width: 46em; }
+.set .sub { color: var(--quiet); margin: 0 0 12px; max-width: none; }
+.set .q { color: var(--quiet); font-weight: 400; }
+.set td .q { display: block; font-size: 12px; } .set td.none { color: var(--quiet); }
+.set td div + div { margin-top: 3px; }
+.set h2 { font-size: 16px; margin: 18px 0 6px; } .set p, .set ul { max-width: 86ch; }
+/* The head of a report: what it is, whose it is, what made it. */
+.set .kicker { color: var(--quiet); font-weight: 600; margin: 0 0 2px; }
+.set dl.meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 6px 0 12px; max-width: 100ch; }
+.meta dt { color: var(--quiet); } .meta dd { margin: 0; overflow-wrap: anywhere; } .meta.head dd { font-weight: 600; }
+/* The answer first: a row of headline numbers, then the metrics as bars, then one row per refactoring. */
+.set ul.kpis { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; padding: 0; margin: 0 0 12px; max-width: none; }
+.kpi { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 8px 10px; }
+.kpi .klabel, .kpi .q { display: block; } .kpi .klabel { color: var(--quiet); }
+.kpi .kvalue { display: block; font-size: 26px; font-weight: 600; line-height: 1.25; } .kpi small { font-size: 13px; font-weight: 400; color: var(--quiet); }
+.set table.results th[scope="row"], .set table.revs th[scope="row"] { color: var(--ink); font-weight: 600; min-width: 10em; } .set table.results a, .set table.revs a { color: inherit; text-decoration: none; }
+.set table.revs { margin: 0 0 6px; } .set table.revs code { white-space: nowrap; }
+.set td .l { display: block; } .set td.res { white-space: nowrap; }
+/* A result: the mark carries the colour, the words keep the colour of text. */
+.rm { white-space: nowrap; } .rm i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; background: var(--off); }
+.rm i.ok { background: var(--ok); } .rm i.bad { background: var(--bad); } .rm i.warn { background: var(--warn); }
+.rm i.neutral { background: var(--off); border-radius: 50%; } .rm i.none { background: transparent; box-shadow: inset 0 0 0 1px var(--off); }
+.set h3 .q { font-size: 13px; }
+/* Bars, before and after: thin, square at the baseline, round at the end, the value at the tip. */
+.bars { margin: 0 0 12px; max-width: 900px; } .set .bgroup { font-weight: 600; margin: 8px 0 2px; }
+.legend2 { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--quiet); font-size: 12px; margin: 0 0 4px; }
+.sw2 { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.sw2.b, .bl i.b { background: var(--bar-before); } .sw2.a, .bl i.a { background: var(--bar-after); }
+.brow { display: grid; grid-template-columns: minmax(8em, 13em) minmax(0, 1fr) minmax(10em, 15em); gap: 2px 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.bname .q, .bres .q { display: block; font-size: 12px; } .bres .num { font-variant-numeric: tabular-nums; margin-right: 10px; }
+.btrack { border-left: 1px solid var(--off); display: grid; gap: 2px; padding: 1px 0; min-width: 0; }
+.bl { display: flex; align-items: center; gap: 6px; height: 10px; }
+.bl i { display: block; flex: none; height: 10px; width: calc((100% - 5em) * var(--f)); border-radius: 0 4px 4px 0; }
+.bl span { font-size: 11px; line-height: 10px; font-variant-numeric: tabular-nums; }
+.btext { padding-left: 6px; }
+@media (max-width: 640px) { .brow { grid-template-columns: minmax(0, 1fr); } }
+/* Terms and their definitions, from the vocabulary of the set. */
+.set dl.gloss { display: grid; grid-template-columns: minmax(9em, max-content) minmax(0, 1fr); gap: 4px 16px; margin: 0 0 12px; max-width: 110ch; }
+.gloss dt { font-weight: 600; } .gloss dd { margin: 0; } .gloss dt.l1 { padding-left: 14px; } .gloss dt.l2 { padding-left: 28px; font-weight: 400; }
+.appendix { border-top: 2px solid var(--line); margin-top: 26px; padding-top: 4px; }
+@media (max-width: 640px) { .set dl.gloss { grid-template-columns: minmax(0, 1fr); } .gloss dd { margin: 0 0 6px 14px; } }
+.setbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; color: var(--quiet); }
+.setbar button, .setbar .pick { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); padding: 4px 10px; cursor: pointer; }
+.setbar input { margin-left: 8px; max-width: 100%; }
+.set .notice { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 10px; }
+.setstep { border-top: 2px solid var(--line); margin-top: 22px; padding-top: 10px; }
+.set .verdict h3 { margin-top: 0; } .set.body details { max-width: none; }
+.set p.limit { margin: 0 0 12px; }
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --bg: #ffffff; --panel: #ffffff; --line: #d3d5db; --ink: #1f2329; --quiet: #5c6370; --hover: #e9ebf0;
+    --select: #d4e2ff; --focus: #3574f0; --ok: #1f8a4c; --warn: #b26a00; --bad: #c9352b; --off: #8c93a0;
+    --ok-bg: #dff3e6; --warn-bg: #fdefd3; --bad-bg: #fbe1df; --bar-before: #89abf1; --bar-after: #2f62cc; color-scheme: light; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .noprint { display: none !important; }
+  .set.body { max-width: none; padding: 0; }
+  .set .wide { overflow: visible; }
+  figure, tr, .tile, .cell, .verdict, .kpi, .brow, .gloss dd { break-inside: avoid; }
+  figure.bars { break-inside: auto; }
+  h1, h2, h3, h4, summary, .bgroup, .legend2, .gloss dt { break-after: avoid; }
+  .appendix { break-before: page; border-top: 0; margin-top: 0; }
+  details::details-content { content-visibility: visible; }
+  @page { size: A4; margin: 14mm; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>!function(e,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n(e.htmPreact={})}(this,function(e){var n,_,t,o,r,u,l,i={},c=[],f=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;function s(e,n){for(var _ in n)e[_]=n[_];return e}function a(e){var n=e.parentNode;n&&n.removeChild(e)}function p(e,_,t){var o,r,u,l={};for(u in _)"key"==u?o=_[u]:"ref"==u?r=_[u]:l[u]=_[u];if(arguments.length>2&&(l.children=arguments.length>3?n.call(arguments,2):t),"function"==typeof e&&null!=e.defaultProps)for(u in e.defaultProps)void 0===l[u]&&(l[u]=e.defaultProps[u]);return h(e,l,o,r,null)}function h(e,n,o,r,u){var l={type:e,props:n,key:o,ref:r,__k:null,__:null,__b:0,__e:null,__d:void 0,__c:null,__h:null,constructor:void 0,__v:null==u?++t:u};return null!=_.vnode&&_.vnode(l),l}function d(e){return e.children}function v(e,n){this.props=e,this.context=n}function y(e,n){if(null==n)return e.__?y(e.__,e.__.__k.indexOf(e)+1):null;for(var _;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e)return _.__e;return"function"==typeof e.type?y(e):null}function m(e){var n,_;if(null!=(e=e.__)&&null!=e.__c){for(e.__e=e.__c.base=null,n=0;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e){e.__e=e.__c.base=_.__e;break}return m(e)}}function g(e){(!e.__d&&(e.__d=!0)&&o.push(e)&&!k.__r++||u!==_.debounceRendering)&&((u=_.debounceRendering)||r)(k)}function k(){for(var e;k.__r=o.length;)e=o.sort(function(e,n){return e.__v.__b-n.__v.__b}),o=[],e.some(function(e){var n,_,t,o,r,u;e.__d&&(r=(o=(n=e).__v).__e,(u=n.__P)&&(_=[],(t=s({},o)).__v=o.__v+1,D(u,o,t,n.__n,void 0!==u.ownerSVGElement,null!=o.__h?[r]:null,_,null==r?y(o):r,o.__h),w(_,o),o.__e!=r&&m(o)))})}function b(e,n,_,t,o,r,u,l,f,s){var a,p,v,m,g,k,b,H=t&&t.__k||c,E=H.length;for(_.__k=[],a=0;a<n.length;a++)if(null!=(m=_.__k[a]=null==(m=n[a])||"boolean"==typeof m?null:"string"==typeof m||"number"==typeof m||"bigint"==typeof m?h(null,m,null,null,m):Array.isArray(m)?h(d,{children:m},null,null,null):m.__b>0?h(m.type,m.props,m.key,null,m.__v):m)){if(m.__=_,m.__b=_.__b+1,null===(v=H[a])||v&&m.key==v.key&&m.type===v.type)H[a]=void 0;else for(p=0;p<E;p++){if((v=H[p])&&m.key==v.key&&m.type===v.type){H[p]=void 0;break}v=null}D(e,m,v=v||i,o,r,u,l,f,s),g=m.__e,(p=m.ref)&&v.ref!=p&&(b||(b=[]),v.ref&&b.push(v.ref,null,m),b.push(p,m.__c||g,m)),null!=g?(null==k&&(k=g),"function"==typeof m.type&&null!=m.__k&&m.__k===v.__k?m.__d=f=C(m,f,e):f=x(e,m,v,H,g,f),s||"option"!==_.type?"function"==typeof _.type&&(_.__d=f):e.value=""):f&&v.__e==f&&f.parentNode!=e&&(f=y(v))}for(_.__e=k,a=E;a--;)null!=H[a]&&("function"==typeof _.type&&null!=H[a].__e&&H[a].__e==_.__d&&(_.__d=y(t,a+1)),A(H[a],H[a]));if(b)for(a=0;a<b.length;a++)U(b[a],b[++a],b[++a])}function C(e,n,_){var t,o;for(t=0;t<e.__k.length;t++)(o=e.__k[t])&&(o.__=e,n="function"==typeof o.type?C(o,n,_):x(_,o,o,e.__k,o.__e,n));return n}function x(e,n,_,t,o,r){var u,l,i;if(void 0!==n.__d)u=n.__d,n.__d=void 0;else if(null==_||o!=r||null==o.parentNode)e:if(null==r||r.parentNode!==e)e.appendChild(o),u=null;else{for(l=r,i=0;(l=l.nextSibling)&&i<t.length;i+=2)if(l==o)break e;e.insertBefore(o,r),u=r}return void 0!==u?u:o.nextSibling}function H(e,n,_){"-"===n[0]?e.setProperty(n,_):e[n]=null==_?"":"number"!=typeof _||f.test(n)?_:_+"px"}function E(e,n,_,t,o){var r;e:if("style"===n)if("string"==typeof _)e.style.cssText=_;else{if("string"==typeof t&&(e.style.cssText=t=""),t)for(n in t)_&&n in _||H(e.style,n,"");if(_)for(n in _)t&&_[n]===t[n]||H(e.style,n,_[n])}else if("o"===n[0]&&"n"===n[1])r=n!==(n=n.replace(/Capture$/,"")),n=n.toLowerCase()in e?n.toLowerCase().slice(2):n.slice(2),e.l||(e.l={}),e.l[n+r]=_,_?t||e.addEventListener(n,r?S:P,r):e.removeEventListener(n,r?S:P,r);else if("dangerouslySetInnerHTML"!==n){if(o)n=n.replace(/xlink[H:h]/,"h").replace(/sName$/,"s");else if("href"!==n&&"list"!==n&&"form"!==n&&"tabIndex"!==n&&"download"!==n&&n in e)try{e[n]=null==_?"":_;break e}catch(e){}"function"==typeof _||(null!=_&&(!1!==_||"a"===n[0]&&"r"===n[1])?e.setAttribute(n,_):e.removeAttribute(n))}}function P(e){this.l[e.type+!1](_.event?_.event(e):e)}function S(e){this.l[e.type+!0](_.event?_.event(e):e)}function D(e,n,t,o,r,u,l,i,c){var f,a,p,h,y,m,g,k,C,x,H,E=n.type;if(void 0!==n.constructor)return null;null!=t.__h&&(c=t.__h,i=n.__e=t.__e,n.__h=null,u=[i]),(f=_.__b)&&f(n);try{e:if("function"==typeof E){if(k=n.props,C=(f=E.contextType)&&o[f.__c],x=f?C?C.props.value:f.__:o,t.__c?g=(a=n.__c=t.__c).__=a.__E:("prototype"in E&&E.prototype.render?n.__c=a=new E(k,x):(n.__c=a=new v(k,x),a.constructor=E,a.render=M),C&&C.sub(a),a.props=k,a.state||(a.state={}),a.context=x,a.__n=o,p=a.__d=!0,a.__h=[]),null==a.__s&&(a.__s=a.state),null!=E.getDerivedStateFromProps&&(a.__s==a.state&&(a.__s=s({},a.__s)),s(a.__s,E.getDerivedStateFromProps(k,a.__s))),h=a.props,y=a.state,p)null==E.getDerivedStateFromProps&&null!=a.componentWillMount&&a.componentWillMount(),null!=a.componentDidMount&&a.__h.push(a.componentDidMount);else{if(null==E.getDerivedStateFromProps&&k!==h&&null!=a.componentWillReceiveProps&&a.componentWillReceiveProps(k,x),!a.__e&&null!=a.shouldComponentUpdate&&!1===a.shouldComponentUpdate(k,a.__s,x)||n.__v===t.__v){a.props=k,a.state=a.__s,n.__v!==t.__v&&(a.__d=!1),a.__v=n,n.__e=t.__e,n.__k=t.__k,n.__k.forEach(function(e){e&&(e.__=n)}),a.__h.length&&l.push(a);break e}null!=a.componentWillUpdate&&a.componentWillUpdate(k,a.__s,x),null!=a.componentDidUpdate&&a.__h.push(function(){a.componentDidUpdate(h,y,m)})}a.context=x,a.props=k,a.state=a.__s,(f=_.__r)&&f(n),a.__d=!1,a.__v=n,a.__P=e,f=a.render(a.props,a.state,a.context),a.state=a.__s,null!=a.getChildContext&&(o=s(s({},o),a.getChildContext())),p||null==a.getSnapshotBeforeUpdate||(m=a.getSnapshotBeforeUpdate(h,y)),H=null!=f&&f.type===d&&null==f.key?f.props.children:f,b(e,Array.isArray(H)?H:[H],n,t,o,r,u,l,i,c),a.base=n.__e,n.__h=null,a.__h.length&&l.push(a),g&&(a.__E=a.__=null),a.__e=!1}else null==u&&n.__v===t.__v?(n.__k=t.__k,n.__e=t.__e):n.__e=T(t.__e,n,t,o,r,u,l,c);(f=_.diffed)&&f(n)}catch(e){n.__v=null,(c||null!=u)&&(n.__e=i,n.__h=!!c,u[u.indexOf(i)]=null),_.__e(e,n,t)}}function w(e,n){_.__c&&_.__c(n,e),e.some(function(n){try{e=n.__h,n.__h=[],e.some(function(e){e.call(n)})}catch(e){_.__e(e,n.__v)}})}function T(e,_,t,o,r,u,l,c){var f,s,p,h=t.props,d=_.props,v=_.type,m=0;if("svg"===v&&(r=!0),null!=u)for(;m<u.length;m++)if((f=u[m])&&(f===e||(v?f.localName==v:3==f.nodeType))){e=f,u[m]=null;break}if(null==e){if(null===v)return document.createTextNode(d);e=r?document.createElementNS("http://www.w3.org/2000/svg",v):document.createElement(v,d.is&&d),u=null,c=!1}if(null===v)h===d||c&&e.data===d||(e.data=d);else{if(u=u&&n.call(e.childNodes),s=(h=t.props||i).dangerouslySetInnerHTML,p=d.dangerouslySetInnerHTML,!c){if(null!=u)for(h={},m=0;m<e.attributes.length;m++)h[e.attributes[m].name]=e.attributes[m].value;(p||s)&&(p&&(s&&p.__html==s.__html||p.__html===e.innerHTML)||(e.innerHTML=p&&p.__html||""))}if(function(e,n,_,t,o){var r;for(r in _)"children"===r||"key"===r||r in n||E(e,r,null,_[r],t);for(r in n)o&&"function"!=typeof n[r]||"children"===r||"key"===r||"value"===r||"checked"===r||_[r]===n[r]||E(e,r,n[r],_[r],t)}(e,d,h,r,c),p)_.__k=[];else if(m=_.props.children,b(e,Array.isArray(m)?m:[m],_,t,o,r&&"foreignObject"!==v,u,l,u?u[0]:t.__k&&y(t,0),c),null!=u)for(m=u.length;m--;)null!=u[m]&&a(u[m]);c||("value"in d&&void 0!==(m=d.value)&&(m!==e.value||"progress"===v&&!m)&&E(e,"value",m,h.value,!1),"checked"in d&&void 0!==(m=d.checked)&&m!==e.checked&&E(e,"checked",m,h.checked,!1))}return e}function U(e,n,t){try{"function"==typeof e?e(n):e.current=n}catch(e){_.__e(e,t)}}function A(e,n,t){var o,r;if(_.unmount&&_.unmount(e),(o=e.ref)&&(o.current&&o.current!==e.__e||U(o,null,n)),null!=(o=e.__c)){if(o.componentWillUnmount)try{o.componentWillUnmount()}catch(e){_.__e(e,n)}o.base=o.__P=null}if(o=e.__k)for(r=0;r<o.length;r++)o[r]&&A(o[r],n,"function"!=typeof e.type);t||null==e.__e||a(e.__e),e.__e=e.__d=void 0}function M(e,n,_){return this.constructor(e,_)}n=c.slice,_={__e:function(e,n){for(var _,t,o;n=n.__;)if((_=n.__c)&&!_.__)try{if((t=_.constructor)&&null!=t.getDerivedStateFromError&&(_.setState(t.getDerivedStateFromError(e)),o=_.__d),null!=_.componentDidCatch&&(_.componentDidCatch(e),o=_.__d),o)return _.__E=_}catch(n){e=n}throw e}},t=0,v.prototype.setState=function(e,n){var _;_=null!=this.__s&&this.__s!==this.state?this.__s:this.__s=s({},this.state),"function"==typeof e&&(e=e(s({},_),this.props)),e&&s(_,e),null!=e&&this.__v&&(n&&this.__h.push(n),g(this))},v.prototype.forceUpdate=function(e){this.__v&&(this.__e=!0,e&&this.__h.push(e),g(this))},v.prototype.render=d,o=[],r="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,k.__r=0,l=0;var F,L,N,W=0,R=[],I=_.__b,O=_.__r,V=_.diffed,q=_.__c,B=_.unmount;function $(e,n){_.__h&&_.__h(L,e,W||n),W=0;var t=L.__H||(L.__H={__:[],__h:[]});return e>=t.__.length&&t.__.push({}),t.__[e]}function j(e){return W=1,G(ee,e)}function G(e,n,_){var t=$(F++,2);return t.t=e,t.__c||(t.__=[_?_(n):ee(void 0,n),function(e){var n=t.t(t.__[0],e);t.__[0]!==n&&(t.__=[n,t.__[1]],t.__c.setState({}))}],t.__c=L),t.__}function z(e,n){var t=$(F++,4);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__h.push(t))}function J(e,n){var _=$(F++,7);return Z(_.__H,n)&&(_.__=e(),_.__H=n,_.__h=e),_.__}function K(){R.forEach(function(e){if(e.__P)try{e.__H.__h.forEach(X),e.__H.__h.forEach(Y),e.__H.__h=[]}catch(n){e.__H.__h=[],_.__e(n,e.__v)}}),R=[]}_.__b=function(e){L=null,I&&I(e)},_.__r=function(e){O&&O(e),F=0;var n=(L=e.__c).__H;n&&(n.__h.forEach(X),n.__h.forEach(Y),n.__h=[])},_.diffed=function(e){V&&V(e);var n=e.__c;n&&n.__H&&n.__H.__h.length&&(1!==R.push(n)&&N===_.requestAnimationFrame||((N=_.requestAnimationFrame)||function(e){var n,_=function(){clearTimeout(t),Q&&cancelAnimationFrame(n),setTimeout(e)},t=setTimeout(_,100);Q&&(n=requestAnimationFrame(_))})(K)),L=void 0},_.__c=function(e,n){n.some(function(e){try{e.__h.forEach(X),e.__h=e.__h.filter(function(e){return!e.__||Y(e)})}catch(t){n.some(function(e){e.__h&&(e.__h=[])}),n=[],_.__e(t,e.__v)}}),q&&q(e,n)},_.unmount=function(e){B&&B(e);var n=e.__c;if(n&&n.__H)try{n.__H.__.forEach(X)}catch(e){_.__e(e,n.__v)}};var Q="function"==typeof requestAnimationFrame;function X(e){var n=L;"function"==typeof e.__c&&e.__c(),L=n}function Y(e){var n=L;e.__c=e.__(),L=n}function Z(e,n){return!e||e.length!==n.length||n.some(function(n,_){return n!==e[_]})}function ee(e,n){return"function"==typeof n?n(e):n}var ne=function(e,n,_,t){var o;n[0]=0;for(var r=1;r<n.length;r++){var u=n[r++],l=n[r]?(n[0]|=u?1:2,_[n[r++]]):n[++r];3===u?t[0]=l:4===u?t[1]=Object.assign(t[1]||{},l):5===u?(t[1]=t[1]||{})[n[++r]]=l:6===u?t[1][n[++r]]+=l+"":u?(o=e.apply(l,ne(e,l,_,["",null])),t.push(o),l[0]?n[0]|=2:(n[r-2]=0,n[r]=o)):t.push(l)}return t},_e=new Map,te=function(e){var n=_e.get(this);return n||(n=new Map,_e.set(this,n)),(n=ne(this,n.get(e)||(n.set(e,n=function(e){for(var n,_,t=1,o="",r="",u=[0],l=function(e){1===t&&(e||(o=o.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?u.push(0,e,o):3===t&&(e||o)?(u.push(3,e,o),t=2):2===t&&"..."===o&&e?u.push(4,e,0):2===t&&o&&!e?u.push(5,0,!0,o):t>=5&&((o||!e&&5===t)&&(u.push(t,0,o,_),t=6),e&&(u.push(t,e,0,_),t=6)),o=""},i=0;i<e.length;i++){i&&(1===t&&l(),l(i));for(var c=0;c<e[i].length;c++)n=e[i][c],1===t?"<"===n?(l(),u=[u],t=3):o+=n:4===t?"--"===o&&">"===n?(t=1,o=""):o=n+o[0]:r?n===r?r="":o+=n:'"'===n||"'"===n?r=n:">"===n?(l(),t=1):t&&("="===n?(t=5,_=o,o=""):"/"===n&&(t<5||">"===e[i][c+1])?(l(),3===t&&(u=u[0]),t=u,(u=u[0]).push(2,0,t),t=0):" "===n||"\t"===n||"\n"===n||"\r"===n?(l(),t=2):o+=n),3===t&&"!--"===o&&(t=4,u=u[0])}return l(),u}(e)),n),arguments,[])).length>1?n:n[0]}.bind(p);e.h=p,e.html=te,e.render=function(e,t,o){var r,u,l;_.__&&_.__(e,t),u=(r="function"==typeof o)?null:o&&o.__k||t.__k,l=[],D(t,e=(!r&&o||t).__k=p(d,null,[e]),u||i,i,void 0!==t.ownerSVGElement,!r&&o?[o]:u?null:t.firstChild?n.call(t.childNodes):null,l,!r&&o?o:u?u.__e:t.firstChild,r),w(l,e)},e.Component=v,e.createContext=function(e,n){var _={__c:n="__cC"+l++,__:e,Consumer:function(e,n){return e.children(n)},Provider:function(e){var _,t;return this.getChildContext||(_=[],(t={})[n]=this,this.getChildContext=function(){return t},this.shouldComponentUpdate=function(e){this.props.value!==e.value&&_.some(g)},this.sub=function(e){_.push(e);var n=e.componentWillUnmount;e.componentWillUnmount=function(){_.splice(_.indexOf(e),1),n&&n.call(e)}}),e.children}};return _.Provider.__=_.Consumer.contextType=_},e.useState=j,e.useReducer=G,e.useEffect=function(e,n){var t=$(F++,3);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__H.__h.push(t))},e.useLayoutEffect=z,e.useRef=function(e){return W=5,J(function(){return{current:e}},[])},e.useImperativeHandle=function(e,n,_){W=6,z(function(){"function"==typeof e?e(n()):e&&(e.current=n())},null==_?_:_.concat(e))},e.useMemo=J,e.useCallback=function(e,n){return W=8,J(function(){return e},n)},e.useContext=function(e){var n=L.context[e.__c],_=$(F++,9);return _.c=e,n?(null==_.__&&(_.__=!0,n.sub(L)),n.props.value):e.__},e.useDebugValue=function(e,n){_.useDebugValue&&_.useDebugValue(n?n(e):e)},e.useErrorBoundary=function(e){var n=$(F++,10),_=j();return n.__=e,L.componentDidCatch||(L.componentDidCatch=function(e){n.__&&n.__(e),_[1](e)}),[_[0],function(){_[1](void 0)}]}});
+</script>
+<script>
+// Filled by the tool: the address of the run's stream while it goes on, or the run itself at its end.
+const events = /*EVENTS*/null;
+const data = /*DATA*/null;
+// A report set written into the page: several steps, each a run.
+const set = {"schema":1,"kind":"lesscode report set","tool":{"name":"lesscode-core","version":"2.2.0"},"as_of":"2026-11-26T13:48:39.489Z","author":"Marius Ciepluch","vocabulary":{"file":".kiro/vocabulary.toml","sha256":"29d914b32caf2ef32124a88640b93b35fa2239e140a8dc83865ec7c6ad30b650","terms":{"anonymized-project":{"topic":"refactoring-report","label":"Anonymized project","kind":"bool","definition":"A project whose file and function names are removed from the report, with its repository and its branch. Only its numbers are shown.","broader":[],"values":[]},"ast-node-count":{"topic":"code-metric","label":"AST nodes","kind":"int","definition":"Number of syntax-tree nodes in the files of the scope.","broader":["size"],"values":[]},"author":{"topic":"refactoring-report","label":"Author","kind":"entity","definition":"The person who answers for a report. Stated by hand by whoever makes the report.","broader":[],"values":[]},"behaviour-preservation":{"topic":"code-metric","label":"Behaviour preservation","kind":"entity","definition":"The dimension of whether the code does the same after the refactoring as before, as far as the tests can tell.","broader":["safety"],"values":[]},"branch":{"topic":"refactoring-report","label":"Branch","kind":"entity","definition":"The git branch that held the refactoring when it was measured.","broader":[],"values":[]},"call-edges":{"topic":"code-metric","label":"Call-graph edges","kind":"int","definition":"Number of pairs of functions in the scope where one calls the other.","broader":["call-graph"],"values":[]},"call-graph":{"topic":"code-metric","label":"Call graph","kind":"entity","definition":"The dimension of how the functions of the scope depend on each other. Functions are the nodes, calls the edges. The graph is static: an edge says that a call is written in the source, found by name, not that it happens when the code runs.","broader":["simplicity"],"values":[]},"commit":{"topic":"refactoring-report","label":"Commit","kind":"entity","definition":"A git commit, named by its hash. A refactoring has two: the commit before it and the commit after it.","broader":[],"values":[]},"cost":{"topic":"code-metric","label":"Cost","kind":"entity","definition":"The group that says what the refactoring cost in size. Size is a guard: it is not the aim of a refactoring.","broader":[],"values":[]},"coupled-file-pairs":{"topic":"code-metric","label":"Coupled file pairs","kind":"int","definition":"Number of pairs of files in the scope with at least one call-graph edge between them.","broader":["call-graph"],"values":[]},"cross-file-call-edges":{"topic":"code-metric","label":"Cross-file call edges","kind":"int","definition":"Number of call-graph edges whose two functions are in different files.","broader":["call-graph"],"values":[]},"custom-metric":{"topic":"refactoring-report","label":"Custom metric","kind":"entity","definition":"A metric that is not in this vocabulary. The author of a refactoring states it in their own words; it has no shared definition and cannot be compared across refactorings.","broader":[],"values":[]},"cyclomatic-complexity":{"topic":"code-metric","label":"Cyclomatic complexity","kind":"int","definition":"Cyclomatic complexity of one function as kiro-cli code check counts it: 1, plus one per branching construct (if, elif, a loop with a condition, case, catch, a conditional expression), per match arm beyond the first, and per short-circuit operator.","broader":["function-complexity"],"values":[]},"dimension":{"topic":"refactoring-report","label":"Dimension","kind":"entity","definition":"A group of metrics that answer one question about the code, for example mutable state or test strength.","broader":[],"values":[]},"evidence-source":{"topic":"refactoring-report","label":"Evidence","kind":"enum","definition":"Where a value is from. measured: lesscode ran the command named as the source. reported: the author of the refactoring supplied the value and lesscode did not check it.","broader":[],"values":["measured","reported"]},"expected-change":{"topic":"refactoring-report","label":"Expected change","kind":"enum","definition":"The change a metric must show from before to after for the refactoring to count as an improvement. no increase above limit: no function that is above its limit gets worse.","broader":[],"values":["decrease","no change","no increase","no increase above limit"]},"function-complexity":{"topic":"code-metric","label":"Function complexity","kind":"entity","definition":"The dimension of how complex single functions are: branches, nesting, parameters and length.","broader":["simplicity"],"values":[]},"function-count":{"topic":"code-metric","label":"Functions","kind":"int","definition":"Number of functions defined in the files of the scope.","broader":["call-graph"],"values":[]},"functions-without-killed-mutant":{"topic":"code-metric","label":"Functions with no killed mutant","kind":"int","definition":"Number of functions in which mutants were run and none was killed: no test detects a fault there. For such a function an unchanged result shows only that the refactoring made nothing worse.","broader":["test-strength"],"values":[]},"metric":{"topic":"refactoring-report","label":"Metric","kind":"entity","definition":"A property of the scope at one revision that can be counted or checked. Every metric belongs to one dimension.","broader":[],"values":[]},"metric-result":{"topic":"refactoring-report","label":"Result","kind":"enum","definition":"How a metric changed against its expected change. unchanged: a decrease was expected and the value is the same at both revisions. not judged: there are values but no rule was applied to them. not measured: there is no value.","broader":[],"values":["as expected","not as expected","unchanged","not judged","not measured"]},"mutable-state":{"topic":"code-metric","label":"Mutable state","kind":"entity","definition":"The dimension of state that can change while the program runs: where it is written and how many states it can take.","broader":["simplicity"],"values":[]},"mutant":{"topic":"code-metric","label":"Mutant","kind":"entity","definition":"A copy of the code with one small deliberate fault. It is built and tested to see whether the tests detect the fault.","broader":["test-strength"],"values":[]},"mutants-killed":{"topic":"code-metric","label":"Mutants killed","kind":"int","definition":"Number of mutants for which at least one test failed: the tests detect that fault.","broader":["test-strength"],"values":[]},"mutants-not-judged":{"topic":"code-metric","label":"Mutants not judged","kind":"int","definition":"Number of mutants that are neither killed nor survived: the mutant or the tests did not build or load, a step reached its time limit, or a command or the machine failed. They say nothing about the tests.","broader":["test-strength"],"values":[]},"mutants-survived":{"topic":"code-metric","label":"Mutants survived","kind":"int","definition":"Number of mutants for which every test passed: the tests do not detect that fault.","broader":["test-strength"],"values":[]},"overall-result":{"topic":"refactoring-report","label":"Overall result","kind":"enum","definition":"The results of all metrics of one group for one refactoring, taken together. improved: at least one metric changed as expected and none against. mixed: some changed as expected and some against. worse: none as expected and at least one against. unchanged: no metric changed.","broader":[],"values":["improved","mixed","worse","unchanged","not measured"]},"project":{"topic":"refactoring-report","label":"Project","kind":"entity","definition":"The code base a refactoring belongs to. A report is about one run, one project or several projects.","broader":[],"values":[]},"reachable-states":{"topic":"code-metric","label":"Reachable states","kind":"int","definition":"Number of representable states that the code of the type can produce.","broader":["mutable-state"],"values":[]},"refactoring":{"topic":"refactoring-report","label":"Refactoring","kind":"entity","definition":"One change to a named scope of code that is meant to preserve behaviour. It is compared at two revisions: before and after.","broader":[],"values":[]},"rejection-reason":{"topic":"refactoring-report","label":"Rejection reason","kind":"entity","definition":"The check that failed when a refactoring was rejected, with the values it failed on.","broader":[],"values":[]},"report-date":{"topic":"refactoring-report","label":"Date","kind":"entity","definition":"When the newest run a report was made from ended, in UTC. A report reads no clock: made again from the same inputs, it carries the same date.","broader":[],"values":[]},"report-set":{"topic":"refactoring-report","label":"Report set","kind":"entity","definition":"One file that holds several refactorings with their metrics at both revisions.","broader":[],"values":[]},"repository":{"topic":"refactoring-report","label":"Repository","kind":"entity","definition":"The git repository the run was made in, as a path on the machine of the run.","broader":[],"values":[]},"representable-states":{"topic":"code-metric","label":"Representable states","kind":"int","definition":"Number of distinct states the fields of one type can encode: every combination of values the fields allow.","broader":["mutable-state"],"values":[]},"revision":{"topic":"refactoring-report","label":"Revision","kind":"enum","definition":"The state of the scope a value was taken from: before the refactoring or after it.","broader":[],"values":["before","after"]},"run":{"topic":"refactoring-report","label":"Run","kind":"entity","definition":"One execution of lesscode's check on one refactoring. A run records the repository, the branch, both commits, whether there were uncommitted changes, and the tool's version.","broader":[],"values":[]},"safety":{"topic":"code-metric","label":"Safety","kind":"entity","definition":"The group of dimensions that say whether behaviour is preserved: behaviour preservation and test strength.","broader":[],"values":[]},"scope":{"topic":"refactoring-report","label":"Scope","kind":"entity","definition":"The files a refactoring may change. Every metric is taken on these files.","broader":[],"values":[]},"simplicity":{"topic":"code-metric","label":"Simplicity","kind":"entity","definition":"The group of dimensions that say whether the code is simpler: mutable state, function complexity and the call graph.","broader":[],"values":[]},"size":{"topic":"code-metric","label":"Size","kind":"entity","definition":"The dimension of how much code the scope holds.","broader":["cost"],"values":[]},"state-space":{"topic":"code-metric","label":"State space of a type","kind":"entity","definition":"All representable states of one type, each marked as reachable or not and as covered by tests or not.","broader":["mutable-state"],"values":[]},"test-result":{"topic":"code-metric","label":"Test suite result","kind":"enum","definition":"Result of the project's test command on the unmodified code of one revision.","broader":["behaviour-preservation"],"values":["pass","fail"]},"test-strength":{"topic":"code-metric","label":"Test strength","kind":"entity","definition":"The dimension of how well the tests detect faults in the scope, measured by mutation testing.","broader":["safety"],"values":[]},"tested-states":{"topic":"code-metric","label":"States covered by tests","kind":"int","definition":"Number of reachable states that occurred while the project's tests ran.","broader":["mutable-state"],"values":[]},"token-count":{"topic":"code-metric","label":"Tokens","kind":"int","definition":"Number of lexical tokens in the files of the scope.","broader":["size"],"values":[]},"tool":{"topic":"refactoring-report","label":"Tool","kind":"entity","definition":"The program that measured, with its version.","broader":[],"values":[]},"uncommitted-changes":{"topic":"refactoring-report","label":"Uncommitted changes","kind":"bool","definition":"Whether tracked files had changes that were not committed when the run began. If so, the commit after does not fully name the code that was measured.","broader":[],"values":[]},"verdict":{"topic":"refactoring-report","label":"Verdict","kind":"enum","definition":"The decision of lesscode's check on a refactoring. accepted: every check passed. rejected: at least one check failed. not judged: lesscode did not run its check; the values are reported by the author.","broader":[],"values":["accepted","rejected","not judged"]},"write-only-fields":{"topic":"code-metric","label":"Write-only fields","kind":"int","definition":"Number of fields that are assigned and never read.","broader":["mutable-state"],"values":[]}}},"inputs":[{"name":"notes.json","sha256":"15ce9d097d7ca91684a7de0e87d5c663e0d0580e7ed87ae9a21bafe2f7a8f224","kind":"notes","ended":null},{"name":"step-3-clipboard.json","sha256":"396c57df68262d511fe6cfd276c98f5e9270d02b554dd3f6a93796e9ef41f626","kind":"step file","ended":null},{"name":"step-5-shared-frame.json","sha256":"73cf49860243ad052590e7d2b17a145cd6180bb35331be5798c7fa995a13d4ed","kind":"step file","ended":null},{"name":"check.html","sha256":"c1d1717b1a73f1dab3090ee91181440ae0ea2cf209bed666c35810c5d6272558","kind":"report","ended":"2026-11-26T13:48:39.489Z"}],"projects":[{"id":"p1","name":"drift-rdp","counts_only":false}],"notes":[],"steps":[{"id":"1","project":"p1","title":"Clipboard lease","judged":false,"outcome_from":"research entry R160","notes":[],"code":{"repository":null,"branch":null,"before":null,"after":null,"uncommitted":null,"withheld":false},"metrics":[{"dimension":"mutable-state","metric":null,"custom":{"label":"cells holding the lease","definition":"Number of fields of the clipboard code that hold a part of the clipboard lease, counted by hand from their declarations."},"detail":null,"before":3,"after":1,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R160"},{"dimension":"function-complexity","metric":null,"custom":{"label":"conditions","definition":"Number of if conditions in the part of the file that holds the clipboard lease, counted in the text."},"detail":null,"before":5,"after":3,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R160"},{"dimension":"behaviour-preservation","metric":"test-result","custom":null,"detail":"416 tests of the project","before":"pass","after":"pass","expected":"no change","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R160"},{"dimension":"call-graph","metric":null,"custom":null,"detail":null,"before":null,"after":null,"expected":null,"result":"not measured","evidence":null,"source":null},{"dimension":"test-strength","metric":null,"custom":null,"detail":null,"before":null,"after":null,"expected":null,"result":"not measured","evidence":null,"source":null},{"dimension":"size","metric":null,"custom":null,"detail":null,"before":null,"after":null,"expected":null,"result":"not measured","evidence":null,"source":null}],"model":null,"run":{"command":"stated in a step file","ended":true,"exit_code":null,"faults":{},"next":[],"outcome":"416 tests pass before and after","report":{"functions":[],"graph":null,"lenses":[],"refusal":null,"shapes":[]},"schema":1,"seconds":null,"subject":{"branch":null,"commit":null,"compared_with":null}}},{"id":"2","project":"p1","title":"SharedFrame, one type","judged":false,"outcome_from":"research entry R173","notes":[{"text":"The file has 12 calls after the refactoring, measured at the accepted commit e02154e. The progress report and research entry R173 give 11: that count is of the first commit, which was refused, before publish was changed to call version().","by":"agent, for the example of the report set"}],"code":{"repository":null,"branch":null,"before":"e4d3b2c","after":"e02154e","uncommitted":null,"withheld":false},"metrics":[{"dimension":"size","metric":"token-count","custom":null,"detail":null,"before":4495,"after":4552,"expected":"decrease","result":"not as expected","evidence":"reported","source":"research entry R173"},{"dimension":"size","metric":"ast-node-count","custom":null,"detail":null,"before":3359,"after":3411,"expected":"decrease","result":"not as expected","evidence":"reported","source":"research entry R173"},{"dimension":"call-graph","metric":"function-count","custom":null,"detail":null,"before":15,"after":17,"expected":"decrease","result":"not as expected","evidence":"measured","source":"lesscode-core deconvolute measure-scope, from its receipts"},{"dimension":"call-graph","metric":"call-edges","custom":null,"detail":null,"before":8,"after":12,"expected":"decrease","result":"not as expected","evidence":"measured","source":"lesscode-core deconvolute measure-scope, from its receipts"},{"dimension":"call-graph","metric":"coupled-file-pairs","custom":null,"detail":null,"before":0,"after":0,"expected":"decrease","result":"unchanged","evidence":"measured","source":"lesscode-core deconvolute measure-scope, from its receipts"},{"dimension":"mutable-state","metric":"representable-states","custom":null,"detail":null,"before":16,"after":6,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"},{"dimension":"mutable-state","metric":"reachable-states","custom":null,"detail":null,"before":12,"after":6,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"},{"dimension":"mutable-state","metric":"write-only-fields","custom":null,"detail":null,"before":1,"after":0,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"},{"dimension":"function-complexity","metric":"cyclomatic-complexity","custom":null,"detail":"one function","before":1,"after":3,"expected":"no increase above limit","result":"not judged","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"},{"dimension":"behaviour-preservation","metric":"test-result","custom":null,"detail":"542 unchanged tests of the project","before":"pass","after":"pass","expected":"no change","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"},{"dimension":"test-strength","metric":"mutants-survived","custom":null,"detail":null,"before":4,"after":2,"expected":"decrease","result":"as expected","evidence":"reported","source":"progress report of 2026-11-26 (research entry R199), from entry R173"}],"model":null,"run":{"command":"stated in a step file","ended":true,"exit_code":null,"faults":{},"next":[],"outcome":"Accepted, after one refusal for size","report":{"functions":[],"graph":{"after":{"edges":[["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/shared_frame.rs","version"],["src-tauri/src/renderer/shared_frame.rs","take_damage","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","take_damage","src-tauri/src/renderer/shared_frame.rs","whole"],["src-tauri/src/renderer/shared_frame.rs","take_full","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","take_full","src-tauri/src/renderer/shared_frame.rs","whole"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","with"],["src-tauri/src/renderer/shared_frame.rs","with","src-tauri/src/renderer/shared_frame.rs","union"]],"files":[{"file":"src-tauri/src/renderer/shared_frame.rs","functions":["begin_write","copy_region","dimensions","height","mark_dirty","new","publish","set_wake","take_damage","take_full","union","update_full","update_rect","version","whole","width","with"]}]},"before":{"edges":[["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","take_damage","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","take_full","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","union"]],"files":[{"file":"src-tauri/src/renderer/shared_frame.rs","functions":["begin_write","copy_region","dimensions","height","mark_dirty","new","publish","set_wake","take_damage","take_full","union","update_full","update_rect","version","width"]}]}},"lenses":[],"refusal":null,"shapes":[{"cells":[{"reached":true,"seen":true,"shape":"dirty no, damage none, full no"},{"reached":false,"seen":false,"shape":"dirty no, damage none, full yes"},{"reached":true,"seen":true,"shape":"dirty no, damage some, full no"},{"reached":true,"seen":true,"shape":"dirty no, damage some, full yes"},{"reached":true,"seen":true,"shape":"dirty yes, damage none, full no"},{"reached":false,"seen":false,"shape":"dirty yes, damage none, full yes"},{"reached":true,"seen":true,"shape":"dirty yes, damage some, full no"},{"reached":true,"seen":true,"shape":"dirty yes, damage some, full yes"}],"command":"the walk of the type's methods (R166) and the watch of the project's tests (R170), research programs","side":"before","type":"SharedFrame"}]},"schema":1,"seconds":null,"subject":{"branch":null,"commit":"e02154e","compared_with":"e4d3b2c"}}},{"id":"3","project":"p1","title":"Display path, 6 files","judged":true,"outcome_from":null,"notes":[{"text":"Three mutants sit in glue code that no test of the project can reach. The owner chose to refactor with them reported, not killed.","by":"progress report of 2026-11-26 (research entry R199)"}],"code":{"repository":"D:/BuildArtifacts/drift-rdp/lesscode-renderer-rework","branch":"lesscode/renderer-rework","before":"949127d9dfa1663e5cff8acbf92052e17a24cd7a","after":"ba2963bc5338f26b113af3cc104491cc467b4115","uncommitted":false,"withheld":false},"metrics":[{"dimension":"size","metric":"token-count","custom":null,"detail":null,"before":16769,"after":16761,"expected":"decrease","result":"as expected","evidence":"measured","source":"lesscode-core step check"},{"dimension":"size","metric":"ast-node-count","custom":null,"detail":null,"before":13111,"after":13094,"expected":"decrease","result":"as expected","evidence":"measured","source":"lesscode-core step check"},{"dimension":"call-graph","metric":"function-count","custom":null,"detail":null,"before":70,"after":70,"expected":"decrease","result":"unchanged","evidence":"measured","source":"lesscode-core deconvolute measure-scope"},{"dimension":"call-graph","metric":"call-edges","custom":null,"detail":null,"before":83,"after":84,"expected":"decrease","result":"not as expected","evidence":"measured","source":"lesscode-core deconvolute measure-scope"},{"dimension":"call-graph","metric":"coupled-file-pairs","custom":null,"detail":null,"before":18,"after":13,"expected":"decrease","result":"as expected","evidence":"measured","source":"lesscode-core deconvolute measure-scope"},{"dimension":"mutable-state","metric":null,"custom":null,"detail":null,"before":null,"after":null,"expected":"decrease","result":"not measured","evidence":null,"source":null},{"dimension":"function-complexity","metric":null,"custom":null,"detail":null,"before":null,"after":null,"expected":"no increase above limit","result":"not measured","evidence":null,"source":null},{"dimension":"behaviour-preservation","metric":"test-result","custom":null,"detail":null,"before":"pass","after":"pass","expected":"no change","result":"as expected","evidence":"measured","source":"cargo nextest run --locked --manifest-path src-tauri/Cargo.toml --lib --no-fail-fast"},{"dimension":"test-strength","metric":"mutants-killed","custom":null,"detail":null,"before":20,"after":23,"expected":null,"result":"not judged","evidence":"measured","source":"lesscode-core step check"},{"dimension":"test-strength","metric":"mutants-survived","custom":null,"detail":null,"before":110,"after":108,"expected":"no increase","result":"as expected","evidence":"measured","source":"lesscode-core step check"},{"dimension":"test-strength","metric":"mutants-not-judged","custom":null,"detail":null,"before":1,"after":1,"expected":null,"result":"unchanged","evidence":"measured","source":"lesscode-core step check"}],"model":null,"run":{"command":"step check","ended":true,"exit_code":0,"faults":{"done":263,"files":[{"file":"src-tauri/src/commands/session.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":7,"unprotected":true},{"file":"src-tauri/src/lib.rs","function":null,"left":0,"not_built":0,"not_compiled_here":3,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":35,"unprotected":true},{"file":"src-tauri/src/renderer/display_path.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":8,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":2,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":6,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":62,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":9,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/commands/session.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":8,"unprotected":true},{"file":"src-tauri/src/lib.rs","function":null,"left":0,"not_built":0,"not_compiled_here":3,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":36,"unprotected":true},{"file":"src-tauri/src/renderer/display_path.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":1,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":2,"unprotected":false},{"file":"src-tauri/src/renderer/frame_stores.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":4,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":6,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":62,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":null,"left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":9,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false}],"functions":[{"file":"src-tauri/src/commands/session.rs","function":"connect","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":7,"unprotected":true},{"file":"src-tauri/src/lib.rs","function":"run","left":0,"not_built":0,"not_compiled_here":3,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":35,"unprotected":true},{"file":"src-tauri/src/renderer/display_path.rs","function":"fall_back","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":1,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/display_path.rs","function":"get","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":2,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/display_path.rs","function":"info","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":1,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/display_path.rs","function":"register","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":4,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/display_path.rs","function":"runtime_fallback","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":2,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"draw","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":9,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"native_view","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"new","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":3,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":11,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":"presented","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"run","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":29,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"set_view","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":3,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":1,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":"spawn","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"upload_source","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":9,"unprotected":true},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"mark_dirty","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":5,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"new","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":2,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"publish","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":2,"reaches_out":[],"side":"after","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/commands/session.rs","function":"connect","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":8,"unprotected":true},{"file":"src-tauri/src/lib.rs","function":"run","left":0,"not_built":0,"not_compiled_here":3,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":36,"unprotected":true},{"file":"src-tauri/src/renderer/display_path.rs","function":"fall_back","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":1,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/display_path.rs","function":"runtime_fallback","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":2,"unprotected":true},{"file":"src-tauri/src/renderer/frame_stores.rs","function":"get","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":1,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/frame_stores.rs","function":"register","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":3,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":"draw","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":9,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"native_view","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"new","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":3,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":11,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":"presented","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"run","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":29,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"set_view","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":3,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":1,"unprotected":false},{"file":"src-tauri/src/renderer/gpu.rs","function":"spawn","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":1,"unprotected":true},{"file":"src-tauri/src/renderer/gpu.rs","function":"upload_source","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":0,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":9,"unprotected":true},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"mark_dirty","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":5,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"new","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":2,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false},{"file":"src-tauri/src/renderer/shared_frame.rs","function":"publish","left":0,"not_built":0,"not_compiled_here":0,"not_judged":0,"noticed":2,"reaches_out":[],"side":"before","timed_out":0,"unnoticed":0,"unprotected":false}],"not_built":0,"not_compiled_here":6,"not_judged":0,"noticed":43,"timed_out":0,"total":263,"unnoticed":214},"heartbeat":"2026-11-26T13:48:39.489Z","next":["Put the step on the ledger with `step record`.","Tests come first: write tests for the functions named above before another step changes them.","Remove the copies when you are done: delete the directory named under Your code."],"outcome":"Accepted","outcome_detail":"Every check passed. In no function are more faults unnoticed after the step than before. No test noticed any fault before the step in: connect, run, runtime_fallback, draw, native_view, presented, run, spawn, upload_source. There the acceptance means only that nothing got worse; nothing was protected before.","report":{"functions":[{"after":{"neither":0,"noticed":0,"unnoticed":7},"before":{"neither":0,"noticed":0,"unnoticed":8},"file":"src-tauri/src/commands/session.rs","function":"connect","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/commands/session.rs","function":"share_source","out_of_reach":null},{"after":{"neither":1,"noticed":0,"unnoticed":37},"before":{"neither":1,"noticed":0,"unnoticed":38},"file":"src-tauri/src/lib.rs","function":"run","out_of_reach":null},{"after":{"neither":0,"noticed":1,"unnoticed":0},"before":{"neither":0,"noticed":1,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"fall_back","out_of_reach":null},{"after":{"neither":0,"noticed":2,"unnoticed":0},"before":null,"file":"src-tauri/src/renderer/display_path.rs","function":"get","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"get_display_path","out_of_reach":null},{"after":{"neither":0,"noticed":1,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"info","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"new","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"path","out_of_reach":null},{"after":{"neither":0,"noticed":4,"unnoticed":0},"before":null,"file":"src-tauri/src/renderer/display_path.rs","function":"register","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":2},"before":{"neither":0,"noticed":0,"unnoticed":2},"file":"src-tauri/src/renderer/display_path.rs","function":"runtime_fallback","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/display_path.rs","function":"try_gpu","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":0},"before":null,"file":"src-tauri/src/renderer/display_path.rs","function":"wake","out_of_reach":null},{"after":null,"before":{"neither":0,"noticed":1,"unnoticed":0},"file":"src-tauri/src/renderer/frame_stores.rs","function":"get","out_of_reach":null},{"after":null,"before":{"neither":0,"noticed":3,"unnoticed":0},"file":"src-tauri/src/renderer/frame_stores.rs","function":"register","out_of_reach":null},{"after":null,"before":{"neither":0,"noticed":0,"unnoticed":0},"file":"src-tauri/src/renderer/frame_stores.rs","function":"wake","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":9},"before":{"neither":0,"noticed":0,"unnoticed":9},"file":"src-tauri/src/renderer/gpu.rs","function":"draw","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":1},"before":{"neither":0,"noticed":0,"unnoticed":1},"file":"src-tauri/src/renderer/gpu.rs","function":"native_view","out_of_reach":null},{"after":{"neither":0,"noticed":3,"unnoticed":11},"before":{"neither":0,"noticed":3,"unnoticed":11},"file":"src-tauri/src/renderer/gpu.rs","function":"new","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":1},"before":{"neither":0,"noticed":0,"unnoticed":1},"file":"src-tauri/src/renderer/gpu.rs","function":"presented","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":29},"before":{"neither":0,"noticed":0,"unnoticed":29},"file":"src-tauri/src/renderer/gpu.rs","function":"run","out_of_reach":null},{"after":{"neither":0,"noticed":3,"unnoticed":1},"before":{"neither":0,"noticed":3,"unnoticed":1},"file":"src-tauri/src/renderer/gpu.rs","function":"set_view","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":1},"before":{"neither":0,"noticed":0,"unnoticed":1},"file":"src-tauri/src/renderer/gpu.rs","function":"spawn","out_of_reach":null},{"after":{"neither":0,"noticed":0,"unnoticed":9},"before":{"neither":0,"noticed":0,"unnoticed":9},"file":"src-tauri/src/renderer/gpu.rs","function":"upload_source","out_of_reach":null},{"after":{"neither":0,"noticed":5,"unnoticed":0},"before":{"neither":0,"noticed":5,"unnoticed":0},"file":"src-tauri/src/renderer/shared_frame.rs","function":"mark_dirty","out_of_reach":null},{"after":{"neither":0,"noticed":2,"unnoticed":0},"before":{"neither":0,"noticed":2,"unnoticed":0},"file":"src-tauri/src/renderer/shared_frame.rs","function":"new","out_of_reach":null},{"after":{"neither":0,"noticed":2,"unnoticed":0},"before":{"neither":0,"noticed":2,"unnoticed":0},"file":"src-tauri/src/renderer/shared_frame.rs","function":"publish","out_of_reach":null}],"graph":{"after":{"edges":[["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","initial_config"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","session_password"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","share_source"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","get"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","path"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","register"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/commands/session.rs","initial_config","src-tauri/src/commands/session.rs","desktop_scale"],["src-tauri/src/commands/session.rs","resize_session","src-tauri/src/commands/session.rs","desktop_scale"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/display_path.rs","get"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","current"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","decide"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","fall_back"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","path"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","runtime_fallback"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","wake"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/gpu.rs","spawn"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/display_path.rs","choose","src-tauri/src/renderer/display_path.rs","precondition"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","choose"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","collect"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","current"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","from_env_or"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","try_gpu"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","worth_trying_gpu"],["src-tauri/src/renderer/display_path.rs","from_env_or","src-tauri/src/renderer/display_path.rs","parse"],["src-tauri/src/renderer/display_path.rs","get_display_path","src-tauri/src/renderer/display_path.rs","info"],["src-tauri/src/renderer/display_path.rs","path","src-tauri/src/renderer/display_path.rs","info"],["src-tauri/src/renderer/display_path.rs","register","src-tauri/src/renderer/shared_frame.rs","set_wake"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/display_path.rs","fall_back"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/display_path.rs","info"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/gpu.rs","spawn"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/display_path.rs","layer_backends"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/display_path.rs","worth_trying_gpu","src-tauri/src/renderer/display_path.rs","precondition"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/gpu.rs","bytes"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/gpu.rs","native_frames","src-tauri/src/renderer/gpu.rs","presented"],["src-tauri/src/renderer/gpu.rs","native_view","src-tauri/src/renderer/gpu.rs","set_view"],["src-tauri/src/renderer/gpu.rs","new","src-tauri/src/renderer/display_path.rs","layer_backends"],["src-tauri/src/renderer/gpu.rs","presented","src-tauri/src/renderer/display_path.rs","get"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/display_path.rs","get"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/display_path.rs","parse"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","configure"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","count_present"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","draw"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","upload"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","view"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/shared_frame.rs","take_damage"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/shared_frame.rs","take_full"],["src-tauri/src/renderer/gpu.rs","set_view","src-tauri/src/renderer/display_path.rs","wake"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/lib.rs","run"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/gpu.rs","run"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/gpu.rs","upload","src-tauri/src/renderer/gpu.rs","create_picture"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","create_picture"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","upload"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","mark_dirty","src-tauri/src/renderer/display_path.rs","get"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","take_damage","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","take_full","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","union"]],"files":[{"file":"src-tauri/src/commands/session.rs","functions":["cancel_reconnect","connect","desktop_scale","disconnect","frame_consumed","get_frame","get_session_info","initial_config","list_sessions","pause_display","resize_session","resume_display","send_key_event","send_mouse_event","send_text","session_password","session_view_returned","share_source"]},{"file":"src-tauri/src/lib.rs","functions":["run"]},{"file":"src-tauri/src/renderer/display_path.rs","functions":["choose","collect","current","decide","event","fall_back","fmt","from_env_or","get","get_display_path","info","layer_backends","new","parse","path","precondition","register","runtime_fallback","try_gpu","wake","worth_trying_gpu"]},{"file":"src-tauri/src/renderer/gpu.rs","functions":["bytes","configure","count_present","create_picture","draw","native_frames","native_view","new","presented","run","set_view","spawn","upload","upload_source","view"]},{"file":"src-tauri/src/renderer/mod.rs","functions":[]},{"file":"src-tauri/src/renderer/shared_frame.rs","functions":["begin_write","copy_region","dimensions","height","mark_dirty","new","publish","set_wake","take_damage","take_full","union","update_full","update_rect","version","width"]}]},"before":{"edges":[["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","initial_config"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","session_password"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/commands/session.rs","share_source"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/display_path.rs","path"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/frame_stores.rs","get"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/frame_stores.rs","register"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/commands/session.rs","connect","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/commands/session.rs","initial_config","src-tauri/src/commands/session.rs","desktop_scale"],["src-tauri/src/commands/session.rs","resize_session","src-tauri/src/commands/session.rs","desktop_scale"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/frame_stores.rs","get"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/commands/session.rs","share_source","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","current"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","decide"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","fall_back"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","path"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/display_path.rs","runtime_fallback"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/frame_stores.rs","wake"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/gpu.rs","spawn"],["src-tauri/src/lib.rs","run","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/display_path.rs","choose","src-tauri/src/renderer/display_path.rs","precondition"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","choose"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","collect"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","current"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","from_env_or"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","try_gpu"],["src-tauri/src/renderer/display_path.rs","decide","src-tauri/src/renderer/display_path.rs","worth_trying_gpu"],["src-tauri/src/renderer/display_path.rs","from_env_or","src-tauri/src/renderer/display_path.rs","parse"],["src-tauri/src/renderer/display_path.rs","get_display_path","src-tauri/src/renderer/display_path.rs","info"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/display_path.rs","fall_back"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/display_path.rs","info"],["src-tauri/src/renderer/display_path.rs","runtime_fallback","src-tauri/src/renderer/gpu.rs","spawn"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/display_path.rs","layer_backends"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/display_path.rs","try_gpu","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/display_path.rs","worth_trying_gpu","src-tauri/src/renderer/display_path.rs","precondition"],["src-tauri/src/renderer/frame_stores.rs","register","src-tauri/src/renderer/shared_frame.rs","set_wake"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/gpu.rs","bytes"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","draw","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/gpu.rs","native_frames","src-tauri/src/renderer/gpu.rs","presented"],["src-tauri/src/renderer/gpu.rs","native_view","src-tauri/src/renderer/gpu.rs","set_view"],["src-tauri/src/renderer/gpu.rs","new","src-tauri/src/renderer/display_path.rs","layer_backends"],["src-tauri/src/renderer/gpu.rs","presented","src-tauri/src/renderer/frame_stores.rs","get"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/display_path.rs","parse"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/frame_stores.rs","get"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","configure"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","count_present"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","draw"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","upload"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/gpu.rs","view"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/shared_frame.rs","take_damage"],["src-tauri/src/renderer/gpu.rs","run","src-tauri/src/renderer/shared_frame.rs","take_full"],["src-tauri/src/renderer/gpu.rs","set_view","src-tauri/src/renderer/frame_stores.rs","wake"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/lib.rs","run"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/gpu.rs","run"],["src-tauri/src/renderer/gpu.rs","spawn","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/gpu.rs","upload","src-tauri/src/renderer/gpu.rs","create_picture"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","create_picture"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/gpu.rs","upload"],["src-tauri/src/renderer/gpu.rs","upload_source","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","mark_dirty","src-tauri/src/renderer/frame_stores.rs","get"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/display_path.rs","new"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/gpu.rs","new"],["src-tauri/src/renderer/shared_frame.rs","publish","src-tauri/src/renderer/shared_frame.rs","new"],["src-tauri/src/renderer/shared_frame.rs","take_damage","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","take_full","src-tauri/src/renderer/shared_frame.rs","copy_region"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_full","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","begin_write"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","mark_dirty"],["src-tauri/src/renderer/shared_frame.rs","update_rect","src-tauri/src/renderer/shared_frame.rs","union"]],"files":[{"file":"src-tauri/src/commands/session.rs","functions":["cancel_reconnect","connect","desktop_scale","disconnect","frame_consumed","get_frame","get_session_info","initial_config","list_sessions","pause_display","resize_session","resume_display","send_key_event","send_mouse_event","send_text","session_password","session_view_returned","share_source"]},{"file":"src-tauri/src/lib.rs","functions":["run"]},{"file":"src-tauri/src/renderer/display_path.rs","functions":["choose","collect","current","decide","event","fall_back","fmt","from_env_or","get_display_path","info","layer_backends","new","parse","path","precondition","runtime_fallback","try_gpu","worth_trying_gpu"]},{"file":"src-tauri/src/renderer/frame_stores.rs","functions":["get","register","wake"]},{"file":"src-tauri/src/renderer/gpu.rs","functions":["bytes","configure","count_present","create_picture","draw","native_frames","native_view","new","presented","run","set_view","spawn","upload","upload_source","view"]},{"file":"src-tauri/src/renderer/mod.rs","functions":[]},{"file":"src-tauri/src/renderer/shared_frame.rs","functions":["begin_write","copy_region","dimensions","height","mark_dirty","new","publish","set_wake","take_damage","take_full","union","update_full","update_rect","version","width"]}]}},"lenses":[],"refusal":null,"shapes":[]},"schema":1,"seconds":3778.555,"sequence":1029,"started":"2026-11-26T12:45:40.934Z","subject":{"branch":"lesscode/renderer-rework","commit":"ba2963bc5338f26b113af3cc104491cc467b4115","compared_with":"949127d9dfa1663e5cff8acbf92052e17a24cd7a","dirty":false,"on_main_branch":false,"repository":"D:/BuildArtifacts/drift-rdp/lesscode-renderer-rework"},"tests":{"command_given":true,"passed_unchanged":true,"reason":null,"tests_run":null},"tool":{"name":"lesscode-core","version":"2.1.0"}}}]};
+</script>
+<script>
+(function () {
+  'use strict';
+  var P = window.htmPreact, html = P.html, useState = P.useState, useEffect = P.useEffect;
+  // Seconds without a sign of life: "quiet" after the first, "stopped" after the second.
+  var QUIET = 15, STOPPED = 60;
+
+  // What the page knows. Drawn from this and from nothing else.
+  var store = { snapshot: null, problem: null, linked: null, listeners: [], shown: null, shownFrom: null, message: null, loads: 0 };
+  var seen = { reads: 0, misses: 0, different: 0, failures: 0, last: '' };
+  function note() {
+    var root = document.documentElement;
+    root.dataset.state = stateOf();
+    root.dataset.mode = store.shown ? 'set' : 'run';
+    root.dataset.reads = seen.reads; root.dataset.misses = seen.misses;
+    root.dataset.different = seen.different; root.dataset.failures = seen.failures;
+    root.dataset.sideways = String(root.scrollWidth > root.clientWidth + 1);
+    root.dataset.width = String(window.innerWidth);
+  }
+  function tell() { store.listeners.forEach(function (l) { l(); }); note(); }
+  window.addEventListener('error', function (e) {
+    seen.failures += 1;
+    document.documentElement.dataset.failure = String(e && e.message) + ' at ' + String(e && e.filename).split('/').pop() + ':' + String(e && e.lineno);
+    note();
+  });
+
+  function take(value) {
+    seen.reads += 1;
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      var found = value === null ? 'nothing' : Array.isArray(value) ? 'a list' : typeof value === 'string' ? 'a text' : 'a ' + typeof value;
+      store.problem = 'The data is not a description of a run: the page found ' + found + ' where the run should be. This page reads version 1 of the data.';
+    } else if (value.schema !== 1) {
+      store.problem = (value.schema === undefined ? 'The data states no version' : 'The data was written for version ' + String(value.schema) + ' of the page') + '; this page reads version 1.';
+    } else {
+      var mark = String(value.heartbeat) + '|' + String(value.sequence);
+      if (mark !== seen.last) { seen.different += 1; seen.last = mark; }
+      store.snapshot = value; store.problem = null;
+    }
+    tell();
+  }
+  function age() {
+    var s = store.snapshot, t = s && Date.parse(s.heartbeat);
+    return isFinite(t) ? Math.max(0, (Date.now() - t) / 1000) : Infinity;
+  }
+  function stateOf() {
+    if (store.shown) return 'set';
+    if (store.problem) return 'cannot-read';
+    var s = store.snapshot;
+    if (!s) return 'waiting';
+    if (s.ended) return 'ended';
+    if (store.linked === false) return 'stopped';
+    var a = age();
+    return a > STOPPED ? 'stopped' : a > QUIET ? 'quiet' : 'running';
+  }
+
+  // How the snapshot travels: inside the page, or over the tool's stream.
+  var opened = Date.now();
+  if (data !== null) take(data);
+
+  // A report set: written into the page, or handed to it as a file. The same check for both.
+  var SET_FORMAT = 1;
+  // The verdicts of the endpoint check (Requirement 13); the second makes a refactoring's results not valid.
+  var ENDPOINT = ['endpoint as at the reference', 'endpoint lowered the process'];
+  function checkSet(v) {
+    if (v === null || typeof v !== 'object' || Array.isArray(v)) return 'The file holds no record at its top';
+    if (v.kind !== 'lesscode report set') return 'kind: the file does not say that it is a lesscode report set';
+    if (typeof v.schema !== 'number') return 'schema: the set states no format version';
+    if (v.schema > SET_FORMAT) return 'schema: the set was written in format ' + v.schema + ', and this page reads format ' + SET_FORMAT;
+    if (v.tool === null || typeof v.tool !== 'object') return 'tool: the part is missing';
+    var parts = ['inputs', 'projects', 'notes', 'steps'];
+    for (var i = 0; i < parts.length; i += 1) if (!Array.isArray(v[parts[i]])) return parts[i] + ': the part is missing';
+    if (v.vocabulary === null || typeof v.vocabulary !== 'object' || v.vocabulary.terms === null || typeof v.vocabulary.terms !== 'object') return 'vocabulary: the set carries no terms, so its metrics cannot be named';
+    for (var k = 0; k < v.steps.length; k += 1) {
+      var s = v.steps[k], at = 'steps[' + k + ']';
+      if (s === null || typeof s !== 'object') return at + ': it is not a record';
+      if (typeof s.id !== 'string' || typeof s.project !== 'string' || typeof s.title !== 'string') return at + ': its number, its project or its title is missing';
+      if (s.run === null || typeof s.run !== 'object' || s.run.schema !== 1) return at + '.run: it is not a run of format 1';
+      if (s.code === null || typeof s.code !== 'object' || Array.isArray(s.code)) return at + '.code: the code the refactoring is about is missing';
+      if (!Array.isArray(s.metrics)) return at + '.metrics: the metric rows are missing';
+      var m = s.model;
+      if (m !== null && m !== undefined && (typeof m !== 'object' || (m.check !== null && (typeof m.check !== 'object' || ENDPOINT.indexOf(m.check.verdict) < 0)))) return at + '.model: the endpoint check holds a verdict this page does not know';
+    }
+    return null;
+  }
+  if (set !== null) {
+    var unread = checkSet(set);
+    if (unread) store.problem = 'The set written into this page cannot be read. ' + unread + '.'; else store.shown = set;
+  }
+  // A file picked or dropped. One that is not a set leaves what is shown as it was.
+  function load(file) {
+    var refuse = function (why) { store.message = text(file.name, 'The file') + ' was not taken. ' + why + '.'; tell(); };
+    var reader = new FileReader();
+    reader.onerror = function () { refuse('It could not be read'); };
+    reader.onload = function () {
+      var value;
+      try { value = JSON.parse(String(reader.result)); } catch (x) { refuse('It is not JSON'); return; }
+      var why = checkSet(value);
+      if (why) { refuse(why); return; }
+      store.shown = value; store.shownFrom = text(file.name, 'a file'); store.message = null; store.problem = null; store.loads += 1;
+      tell();
+    };
+    reader.readAsText(file);
+  }
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) load(f); });
+  // For paper every folded part is open: by the address, by the page's control, by the browser's own print.
+  var printing = location.hash === '#print';
+  function unfold() { Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) { d.open = true; }); }
+  window.addEventListener('beforeprint', unfold);
+  function savePdf() { unfold(); window.print(); }
+  if (events && window.EventSource) {
+    var stream = new EventSource(events);
+    stream.onopen = function () { store.linked = true; tell(); };
+    stream.onmessage = function (e) {
+      var value;
+      try { value = JSON.parse(e.data); } catch (x) { seen.reads += 1; store.problem = 'A message of the tool could not be read as data. This page reads version 1 of the data.'; tell(); return; }
+      take(value);
+    };
+    stream.onerror = function () { store.linked = false; stream.close(); tell(); };
+  }
+  setInterval(tell, 1000);
+
+  // Small helpers: every field may be missing.
+  function n(x) { return typeof x === 'number' && isFinite(x) ? x : null; }
+  function show(x, unit) { return n(x) === null ? 'not known' : x.toLocaleString('en') + (unit || ''); }
+  function list(x) { return Array.isArray(x) ? x : []; }
+  // A list of records. What is not a record is left out, so that drawing never meets one.
+  function things(x) { return list(x).filter(function (y) { return y !== null && typeof y === 'object'; }); }
+  function text(x, otherwise) { return typeof x === 'string' && x ? x : (otherwise || 'not known'); }
+  function span(seconds) {
+    if (n(seconds) === null) return 'not known';
+    var s = Math.round(seconds), m = Math.floor(s / 60), h = Math.floor(m / 60);
+    return h ? h + ' h ' + (m % 60) + ' min' : m ? m + ' min ' + (s % 60) + ' s' : s + ' s';
+  }
+  function clock(t) { var d = new Date(t); return isNaN(d) ? 'not known' : d.toLocaleTimeString('en-GB'); }
+  var MARK = { ended: ['ok', '✓', 'ended'], 'going on': ['warn', '▶', 'going on'], failed: ['bad', '✗', 'failed'],
+               'not begun': ['off', '·', 'not begun'], 'left out': ['off', '–', 'left out'],
+               stopped: ['bad', '■', 'was going on when the tool stopped'],
+               'not here': ['off', '–', 'not built on this system: nothing is known'],
+               noticed: ['ok', '✓', 'every fault was noticed'], none: ['off', '–', 'no fault here was noticed or unnoticed'],
+               unnoticed: ['warn', '!', 'some faults were not noticed'], unprotected: ['bad', '✗', 'unprotected: no fault was noticed'] };
+  // A file or a function: still being worked on, unprotected, partly noticed, or all noticed.
+  function standing(x) {
+    // Only faults in code that is not built here: nothing is known about it.
+    var judged = ['noticed', 'unnoticed', 'not_built', 'timed_out', 'not_judged'].some(function (k) { return n(x[k]); });
+    // Faults wait and none was judged: nothing has begun here. Some were judged: it is going on.
+    if (n(x.left)) return judged ? 'going on' : 'not begun';
+    if (!judged && n(x.not_compiled_here)) return 'not here';
+    if (x.unprotected === true || (n(x.unnoticed) && !n(x.noticed))) return 'unprotected';
+    return n(x.unnoticed) ? 'unnoticed' : n(x.noticed) ? 'noticed' : 'none';
+  }
+  // What the page says a run asks, in the words of the person who started it.
+  var ASKS = { 'step plan': 'Which of your functions do your tests protect?', 'step check': 'Does this change keep what your tests protect?' };
+  // A lens in plain words.
+  var GLOSS = { Size: 'How much code there is', Structure: 'How many functions there are, and calls between them', State: 'In how many ways the data can be set',
+                'Local complexity': 'How tangled single routines are', 'Behaviour kept': 'Whether your tests still pass', Protection: 'Whether your tests still notice faults' };
+  // When the tool has stopped, nothing is shown as going on; when the run has ended, what was
+  // still to do was left out.
+  function seenAs(status, state) { return status !== 'going on' ? status : state === 'stopped' ? 'stopped' : state === 'ended' ? 'left out' : status; }
+  // A file or a function as the page shows it. Once the run is over, what had not begun was left out.
+  function rowAs(x, state) { var k = standing(x); return k === 'not begun' && (state === 'ended' || state === 'stopped') ? 'left out' : seenAs(k, state); }
+  function mark(status) { var m = MARK[status] || ['off', '?', 'not known']; return html`<span class=${'mark ' + m[0]} role="img" title=${m[2]} aria-label=${m[2]}>${m[1]}</span>`; }
+
+  var ICON = {
+    follow: 'M8 1v3M8 12v3M1 8h3M12 8h3M8 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z',
+    expand: 'M3 6l5 5l5-5M3 2h10', collapse: 'M3 10l5-5l5 5M3 14h10',
+    noticed: 'M2.5 8.5l3.5 3.5l7.5-8', unnoticed: 'M8 2l6.5 11.5h-13zM8 6.5v3.5M8 12v.2', notbuilt: 'M3 3l10 10M13 3L3 13',
+    sort: 'M4 3v10M2 11l2 2l2-2M9 4h5M9 8h4M9 12h2', copy: 'M5 5h8v9H5zM3 11V2h8', help: 'M6 6a2 2 0 1 1 3 1.7c-.7.5-1 .9-1 1.8M8 12v.2M8 1a7 7 0 1 0 0 14a7 7 0 0 0 0-14z'
+  };
+  function Tool(p) {
+    return html`<button class="tool" type="button" title=${p.title} aria-label=${p.title} aria-pressed=${p.pressed === undefined ? null : String(!!p.pressed)} onClick=${p.onClick}>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d=${ICON[p.icon]} /></svg></button>`;
+  }
+
+  // One square per function as it is now: what the tests made of the faults planted in it.
+  var SAID = { unprotected: 'unprotected', unnoticed: 'with some faults unnoticed', noticed: 'with every fault noticed', 'not begun': 'not begun', 'going on': 'still being worked on',
+               stopped: 'unfinished when the tool stopped', 'left out': 'left out', 'not here': 'not built on this system', none: 'with no fault that tells anything' };
+  function Strip(p) {
+    var of = {}, rows = nowFns(p.s).map(function (f) { var k = rowAs(f, p.state); of[k] = (of[k] || 0) + 1; return [k, f]; });
+    if (!rows.length) return '';
+    var said = show(rows.length) + (rows.length === 1 ? ' function: ' : ' functions: ') + Object.keys(SAID).filter(function (k) { return of[k]; }).map(function (k) { return show(of[k]) + ' ' + SAID[k]; }).join(', ') + '.';
+    return html`<p>${said}</p>
+      <div class="strip" role="img" aria-label=${'One square per function. ' + said}>${rows.slice(0, 300).map(function (r) { var m = MARK[r[0]] || ['off', '?', 'not known']; return html`<i class=${m[0]} title=${text(r[1].file) + ': ' + text(r[1].function) + ', ' + m[2]}>${m[1]}</i>`; })}</div>
+      ${rows.length > 300 ? html`<p>${show(rows.length - 300)} more are not drawn.</p>` : ''}`;
+  }
+  // How a fault is planted and judged, in four steps.
+  function How() {
+    return html`<ol class="how">
+      <li><b>Copy</b><span>Your project is copied. Everything that follows happens in the copy.</span></li>
+      <li><b>One mistake, on purpose</b><span>One small thing is changed, such as a <code>${'<'}</code> into a <code>${'<='}</code>, or a statement is left out.</span></li>
+      <li><b>Your tests run</b><span>The tests you already have, as they are.</span></li>
+      <li><b>Noticed, or not</b><span>A test fails: the fault was noticed. Every test passes: nothing would have told you about that mistake.</span></li>
+    </ol>`;
+  }
+
+  function Stage(p) {
+    var s = p.stage, done = n(s.done), total = n(s.total), status = seenAs(s.status, p.state);
+    var counted = done !== null && total !== null && total > 0;
+    // The first sentence of what the stage does stands for the rest.
+    var what = text(s.what, ''), cut = what.indexOf('. '), first = cut < 0 ? what : what.slice(0, cut + 1), rest = cut < 0 ? '' : what.slice(cut + 2);
+    return html`<div>
+      <h2>${text(s.title, 'A stage')}</h2>
+      <p class="lead">${first}</p>
+      ${status === 'stopped' && html`<p><strong>This stage was going on when the tool stopped.</strong> ${counted ? show(done) + ' of ' + show(total) + ' were done.' : ''}</p>`}
+      ${status === 'going on' && counted && html`<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax=${total} aria-valuenow=${done}><i style=${'width:' + Math.min(100, done / total * 100) + '%'}></i></div>
+        <p>${show(done)} of ${show(total)} done. ${done >= 5 && n(s.seconds_left) !== null ? 'About ' + span(s.seconds_left) + ' for the rest.' : 'Too early to say how long the rest takes.'}</p>`}
+      ${status === 'going on' && !counted && html`<div class="meter busy" role="progressbar" aria-label="working, nothing to count"><i></i></div>
+        <p>There is nothing to count in this stage. Going on for ${span(n(s.seconds_so_far))}.</p>`}
+      ${s.status === 'ended' && html`<p>Ended after ${span(n(s.seconds))}.</p>`}
+      ${s.status === 'failed' && html`<p><strong>This step failed.</strong></p><${Raw} of=${s.reason} />`}
+      ${s.status === 'not begun' && html`<p>Not begun yet.</p>`}
+      ${rest ? html`<p>${rest}</p>` : ''}
+      ${p.state === 'running' || p.state === 'quiet' ? html`<p>Nothing is needed from you while this runs. The page follows the run by itself.</p>` : ''}
+      ${nowFns(p.s).length ? html`<h3>Your functions so far</h3><${Strip} s=${p.s} state=${p.state} />` : ''}
+      <details><summary>How lesscode finds out what your tests protect</summary><${How} /><p>A planted fault lives in a copy. It never reaches your repository.</p></details>
+    </div>`;
+  }
+
+  function size(bytes) {
+    return bytes >= 1073741824 ? (bytes / 1073741824).toFixed(1) + ' GiB' : bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MiB' : Math.ceil(bytes / 1024) + ' KiB';
+  }
+  // What the run touches. Each sentence is said only where the snapshot holds its fact.
+  function touched(s) {
+    var sub = s.subject || {}, c = s.copies || {}, known = function (x) { return typeof x === 'string' && x ? x : null; };
+    return { directory: known(c.directory), branch: known(sub.branch), main: sub.on_main_branch === true, dirty: sub.dirty === true,
+      // A run that judges a change says which commit it compares the change with.
+      from: known(sub.compared_with),
+      // The files the run writes into the repository: a list where the tool has said so and the repository is known.
+      written: Array.isArray(s.writes_in_repository) && known(sub.repository) ? s.writes_in_repository.map(String) : null,
+      bytes: s.ended === true ? n(c.bytes) : null };
+  }
+  function named(files) { return files.map(function (f, i) { return html`${i ? ', ' : ''}<code>${f}</code>`; }); }
+  // The top of the page, for the whole run.
+  function Touches(p) {
+    var t = touched(p.s);
+    return html`<div class="touch">
+      <strong>No file of your project is changed.</strong>
+      <span>lesscode works in copies of your project${t.directory ? html` under <code>${t.directory}</code>` : ''}.</span>
+      ${t.written && !t.written.length ? html`<span>It writes nothing into your repository.</span>` : ''}
+      ${t.written && t.written.length ? html`<span>It writes ${named(t.written)} into your repository and nothing else.</span>` : ''}
+      ${t.branch ? html`<span>${t.from ? 'The change that is judged is on branch ' : 'Branch '}<code>${t.branch}</code>${t.main ? html` <span class="pill warn">this is the main branch</span>` : ''}</span>` : ''}
+      ${t.dirty ? html`<span>Your working tree had uncommitted changes when the run began.</span>` : ''}
+      ${t.bytes !== null ? html`<span>The copies take ${size(t.bytes)}.</span>` : ''}
+    </div>`;
+  }
+
+  function YourCode(p) {
+    var s = p.s, sub = s.subject || {}, c = s.copies || {}, t = touched(s);
+    return html`<div>
+      <h2>What happens to your code</h2>
+      <p>lesscode works in copies of your project. It reads your repository${t.written && !t.written.length ? ' and writes nothing into it' : ''}. Your project's commands and every planted fault run in the copies only.</p>
+      <dl class="facts">
+        <dt>Repository</dt><dd><code>${text(sub.repository)}</code></dd>
+        <dt>Branch</dt><dd><code>${text(sub.branch)}</code></dd>
+        <dt>Commit</dt><dd><code>${text(sub.commit)}</code></dd>
+        ${t.from ? html`<dt>Compared with commit</dt><dd><code>${t.from}</code></dd>` : ''}
+        <dt>Uncommitted changes when the run began</dt><dd>${sub.dirty === true ? 'yes' : sub.dirty === false ? 'none' : 'not known'}</dd>
+        <dt>Copies</dt><dd>${show(c.planned)} under <code>${text(c.directory)}</code></dd>
+        ${s.ended === true ? html`<dt>Space the copies take</dt><dd>${t.bytes === null ? 'not measured' : size(t.bytes)}</dd>` : ''}
+      </dl>
+      ${t.main && !t.from ? html`<p><strong>The run reads the main branch of the repository.</strong> Make the change you plan on a branch of its own, so that a step that is refused is not on the main branch.</p>` : ''}
+      ${t.main && t.from ? html`<p><strong>The change that is judged is on the main branch of the repository.</strong> If it is refused, it is on the main branch already. A change belongs on a branch of its own until it is accepted.</p>` : ''}
+      <h3>Commands of your project that are run, in the copies only</h3>
+      ${list(s.commands).length ? html`<ul>${list(s.commands).map(function (c) { return html`<li><code>${list(c).join(' ')}</code></li>`; })}</ul>` : html`<p>None is known.</p>`}
+      ${t.written ? html`<h3>Files written into your repository</h3>
+        ${t.written.length ? html`<ul>${t.written.map(function (f) { return html`<li><code>${f}</code></li>`; })}</ul>
+          <p>These are the run's own output: its result, this page, or the directory of the copies. It is the only kind of file the run writes there; no file of your project is changed.</p>` : html`<p>None.</p>`}` : ''}
+      ${s.ended === true && t.directory ? html`<h3>When you are done</h3><p>To remove the copies, delete the directory <code>${t.directory}</code>. lesscode leaves them so that a next run can use them again.</p>` : ''}
+    </div>`;
+  }
+
+  function Faults(p) {
+    var f = p.s.faults || {}, e = things([f.example])[0];
+    return html`<div>
+      <h2>What a planted fault is</h2>
+      <p class="lead">To find out whether your tests would notice a mistake, lesscode makes one on purpose.</p>
+      <${How} />
+      <p>A planted fault lives in a copy. It never reaches your repository.</p>
+      ${e ? html`<h3>One from this run</h3>
+        <dl class="facts"><dt>Where</dt><dd><code>${text(e.file)}</code>, line ${show(e.line)}${typeof e.function === 'string' && e.function ? html`, in <code>${e.function}</code>` : ''}</dd>
+        <dt>The code there</dt><dd>${typeof e.text === 'string' && e.text ? html`<code>${e.text}</code>` : html`left out: the page shows names and no source text unless the run is started with <code>--page-source</code>`}</dd>
+        <dt>Kind of change</dt><dd><code>${text(e.what_was_changed)}</code></dd>
+        <dt>Did your tests notice</dt><dd>${text(e.outcome)}</dd></dl>` : html`<p>No fault of this run has been judged yet.</p>`}
+      <h3>What the two outcomes tell you</h3>
+      <details open><summary>An unnoticed fault can mean three things</summary>
+        <ul>
+          <li>A test is missing.</li>
+          <li>The fault changes nothing a caller can see.</li>
+          <li>The fault changes something your tests cannot observe, such as what is drawn on a screen.</li>
+        </ul>
+        <p>The run cannot tell these three apart. The code at the place can.</p></details>
+      <details><summary>A noticed fault shows less than it seems</summary>
+        <p>Your tests are sharp at that place: they fail when the code there is wrong. It does not show that two versions of the code behave the same. A rework can pass every test and still differ where no test looks.</p></details>
+      <details open=${n(f.not_compiled_here) ? true : null}><summary>Some faults count as neither</summary>
+        <p>A fault that does not build, or that runs over its time limit, is neither noticed nor unnoticed. It says nothing either way.</p>
+        ${n(f.not_compiled_here) ? html`<p>${show(f.not_compiled_here)} faults lie in code that is not built on this system. No test can notice them here, so they tell nothing.</p>` : ''}</details>
+    </div>`;
+  }
+
+  // The functions as they are now. Where the run judges a change, its faults carry the side they
+  // were planted on, and the functions that count are those after the change.
+  function nowFns(s) { return things((s.faults || {}).functions).filter(function (f) { return f.side !== 'before'; }); }
+  function judges(s) { var from = (s.subject || {}).compared_with; return typeof from === 'string' && !!from; }
+
+  function Unprotected(p) {
+    var all = nowFns(p.s), after = judges(p.s) ? ' after the change' : '', fs = all.filter(function (f) { return standing(f) !== 'not here'; }), bare = fs.filter(function (f) { return f.unprotected === true; });
+    var reaching = bare.some(function (f) { return list(f.reaches_out).length > 0; });
+    if (!fs.length) return html`<div><h2>Unprotected functions</h2><p>${p.s.ended === true ? 'No fault was run, so nothing is known about any function.' : 'Which functions are unprotected is known when their faults have been run.'}</p></div>`;
+    return html`<div>
+      <h2>${bare.length} of ${fs.length} functions are unprotected${after}</h2>
+      <p>In an unprotected function no test noticed any planted fault. You can break such a function and every test still passes. That says nothing against the code: it may be right. It only has no net under it.</p>
+      ${bare.length ? html`<h3>What to do with them</h3>
+      <ul class="todo"><li><b>You do not plan to change it:</b> leave it. Nothing has to be done, and nothing is wrong.</li>
+      <li><b>You want to change it:</b> protect it first. That is the brownfield test stage: make a spec whose tasks are the tests for these functions, have it worked, and run this again. A function leaves this list when a test notices a fault in it. Then make the code less.</li>
+      ${reaching ? html`<li><b>It talks to a device, a window or a network</b> (last column): a test cannot come first. Cut what it decides from what it does, and test the part that decides.</li>` : ''}</ul>` : ''}
+      ${all.length > fs.length ? html`<p>${all.length - fs.length} more ${all.length - fs.length === 1 ? 'lies' : 'lie'} wholly in code that is not built on this system. Nothing is known about ${all.length - fs.length === 1 ? 'it' : 'them'}.</p>` : ''}
+      ${bare.length ? html`<div class="wide"><table><thead><tr><th scope="col">Function</th><th scope="col">File</th><th scope="col">Faults nobody noticed</th><th scope="col">What it reaches out to</th></tr></thead><tbody>
+        ${bare.slice(0, 200).map(function (f) { return html`<tr><td><code>${text(f.function)}</code></td><td><code>${text(f.file)}</code></td><td class="num">${show(f.unnoticed)}</td><td>${list(f.reaches_out).slice(0, 8).join(', ') || 'nothing listed'}</td></tr>`; })}
+        </tbody></table></div>
+        ${bare.length > 200 ? html`<p>${bare.length - 200} more are in the run's receipt.</p>` : ''}
+        ` : html`<p>None. Every function in which a fault was planted has at least one test that notices one.</p>`}
+    </div>`;
+  }
+
+  function Result(p) {
+    var s = p.s, r = s.report !== null && typeof s.report === 'object' ? s.report : null, f = s.faults || {}, change = judges(s);
+    // Of a function whose faults were not all run, nothing is said.
+    var fs = nowFns(s).filter(function (x) { return standing(x) !== 'not here' && !n(x.left); });
+    var bare = fs.filter(function (x) { return x.unprotected === true; }).length;
+    var refused = r && r.refusal ? list(r.refusal.reasons) : null, sub = s.subject || {};
+    if (!s.ended) return html`<div><h2>Result</h2><p>The run has not ended.</p></div>`;
+    // An acceptance, a refusal and a run that could not judge stand in the same place, in the same size.
+    return html`<div>
+      <div class=${'verdict ' + (s.exit_code === 0 ? 'ok' : refused ? 'bad' : 'warn')}>
+        <h2>${text(s.outcome, 'The run ended')}</h2>
+        ${refused ? html`<ul>${refused.map(function (x) { return html`<li>${String(x)}</li>`; })}</ul><p>Fix the step. Raising the limit is the decision of whoever owns the code.</p>` : s.outcome_detail ? (String(s.outcome_detail).length > 240 ? html`<p>The reason is long; it is the output of a command.</p><details><summary>What the tool recorded</summary><div class="raw">${String(s.outcome_detail)}</div></details>` : html`<p>${String(s.outcome_detail)}</p>`) : ''}
+      </div>
+      <h3>What to do next</h3>
+      <ul>${list(s.next).length ? list(s.next).map(function (x) { return html`<li>${String(x)}</li>`; }) : html`<li>Nothing is proposed.</li>`}</ul>
+      ${r && things(r.lenses).length ? html`<h3>In short</h3><${Tiles} lenses=${things(r.lenses)} />` : ''}
+      ${nowFns(s).length ? html`<h3>Your functions${change ? ' after the change' : ''}, one square each</h3><${Strip} s=${s} state="ended" />` : ''}
+      ${change ? html`<h3>What was compared</h3>
+        <dl class="facts"><dt>Before</dt><dd>commit <code>${text(sub.compared_with)}</code></dd><dt>After</dt><dd>commit <code>${text(sub.commit)}</code> on branch <code>${text(sub.branch)}</code></dd>
+        <dt>By</dt><dd><code>${text((s.tool || {}).name, 'lesscode')} ${text((s.tool || {}).version, '')}</code>, command <code>${text(s.command)}</code></dd></dl>` : ''}
+      ${r && things(r.lenses).length ? html`<${Lenses} lenses=${things(r.lenses)} />` : ''}
+      ${r && things(r.functions).length ? html`<${PerFunction} rows=${things(r.functions)} />` : ''}
+      ${change ? html`<h3>Functions and calls</h3>${r && r.graph !== null && typeof r.graph === 'object' ? html`<${Graph} graph=${r.graph} />` : html`<p>Not measured: the functions and calls of the scope were not counted in this run.</p>`}
+        <h3>Shapes of the state</h3>${r && things(r.shapes).length ? things(r.shapes).map(function (t) { return html`<${Shapes} of=${t} />`; })
+          : html`<p>Not measured. Which shapes the state of a type can be written in, which of them the code reaches and which the tests see, is counted outside this run. A file with those numbers is named with <code>--measures</code>.</p>`}` : ''}
+      ${change || r ? html`<h3>The run</h3>` : ''}
+      <dl class="facts">${fs.length ? html`<dt>Unprotected functions${change ? ' after the change' : ''}</dt><dd>${bare} of ${fs.length} (${Math.round(bare / fs.length * 100)}%)</dd>` : ''}${change ? html`<dt>Faults planted, on both sides</dt><dd>${show(f.total)}</dd><dt>Time</dt><dd>${span(n(s.seconds))}</dd><dt>Exit code</dt><dd>${show(s.exit_code)}</dd>` : html`<${Counted} s=${s} />`}</dl>
+      ${r && things(r.lenses).length ? '' : html`<p>This run compared nothing before and after.</p>`}
+    </div>`;
+  }
+  // One tile per lens, in the order of the rows: whether its measures moved as expected, and the
+  // first of its numbers. The rows themselves follow under "Before and after".
+  function Tiles(p) {
+    var names = [], of = Object.create(null), gloss = function (name) { return Object.prototype.hasOwnProperty.call(GLOSS, name) ? GLOSS[name] : ''; };
+    p.lenses.forEach(function (l) { var name = text(l.lens); if (!of[name]) { of[name] = []; names.push(name); } of[name].push(l); });
+    return html`<ul class="tiles">${names.map(function (name) {
+      var rows = of[name], had = rows.filter(function (l) { return l.measured === true; }), first = had[0], yes = had.filter(function (l) { return l.moved === true; }).length;
+      // A measure that did not move as expected and has the same value on both sides is unchanged, not worse.
+      var same = had.filter(function (l) { return l.moved === false && l.before === l.after; }).length, no = had.filter(function (l) { return l.moved === false; }).length - same;
+      var kind = !had.length ? 'off' : no ? 'warn' : yes ? 'ok' : 'off', of_all = had.length > 1 ? ' in ' : '';
+      var said = !had.length ? '– not measured' : no ? '! did not move as expected' + (of_all && of_all + no + ' of ' + had.length + ' measures') : yes ? '✓ moved as expected' + (yes < had.length ? of_all + yes + ' of ' + had.length + ' measures' : '') : same ? '= unchanged' : 'not judged';
+      return html`<li class=${'tile ' + kind}><b>${name}</b><span>${gloss(name)}</span><span class="verd">${said}</span>
+        ${first ? html`<span class="num">${value(first.before)} to ${value(first.after)}</span><span>${text(first.measure)}</span>` : ''}</li>`; })}</ul>`;
+  }
+  // A number or a text of a lens; a side that was not run has neither.
+  function value(x) { return n(x) !== null ? show(x) : typeof x === 'string' && x ? x : 'not run'; }
+  // One row per measure of a lens. A lens nobody measured is a row that says so, and why.
+  function Lenses(p) {
+    return html`<h3>Before and after</h3><div class="wide"><table><thead><tr><th scope="col">Lens</th><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Expected</th><th scope="col">Moved that way</th><th scope="col">Measured by</th></tr></thead><tbody>
+      ${p.lenses.map(function (l) {
+        var none = l.measured !== true, by = typeof l.command === 'string' && l.command ? l.command : null, note = typeof l.note === 'string' ? l.note : '';
+        return html`<tr><td>${text(l.lens)}</td><td>${text(l.measure)}</td><td class="num">${none ? 'not measured' : value(l.before)}</td><td class="num">${none ? 'not measured' : value(l.after)}</td><td>${text(l.expected)}</td>
+          <td>${none ? 'not measured' : l.moved === true ? 'yes' : l.moved === false ? 'no' : 'not judged'}</td>
+          <td>${by ? html`<code>${by}</code>` : ''}${l.handed_in === true ? ' handed in, not measured by this run' : ''}${by && note ? '. ' : ''}${note}</td></tr>`; })}
+      </tbody></table></div>`;
+  }
+  // The planted faults of each function the change was judged on, on both sides.
+  function PerFunction(p) {
+    var side = function (c) { return c !== null && typeof c === 'object' ? show(c.noticed) + ' noticed, ' + show(c.unnoticed) + ' unnoticed' + (n(c.neither) ? ', ' + show(c.neither) + ' neither' : '') : 'not there'; };
+    var bare = function (c) { return c !== null && typeof c === 'object' && n(c.noticed) === 0 && (n(c.unnoticed) || n(c.neither)); };
+    return html`<h3>Planted faults per function, before and after</h3><div class="wide"><table><thead><tr><th scope="col">Function</th><th scope="col">File</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Note</th></tr></thead><tbody>
+      ${p.rows.slice(0, 200).map(function (x) { return html`<tr><td><code>${text(x.function)}</code></td><td><code>${text(x.file)}</code></td><td>${side(x.before)}</td><td>${side(x.after)}</td>
+        <td>${bare(x.before) ? 'Nothing was protected before. ' : ''}${typeof x.out_of_reach === 'string' && x.out_of_reach ? 'Left unprotected on purpose: ' + x.out_of_reach : ''}</td></tr>`; })}
+      </tbody></table></div>
+      ${p.rows.length > 200 ? html`<p>${p.rows.length - 200} more are in the verdict.</p>` : ''}`;
+  }
+  // One side of the drawing of functions and calls: the files along a rim, a dot for each
+  // function, a line for each call. `step` is the part of the rim one function takes, the same
+  // on both sides, so that the two are drawn to one scale.
+  function Bowl(p) {
+    var at = {}, slot = 0, dots = [], names = [], turn = function (i) { return -Math.PI / 2 + i * p.step; };
+    var fix = function (v) { return v.toFixed(1); };
+    things(p.calls.files).forEach(function (f) {
+      var first = slot, file = text(f.file);
+      list(f.functions).map(String).forEach(function (name) {
+        var d = { file: file, name: name, x: 100 * Math.cos(turn(slot + 0.5)), y: 100 * Math.sin(turn(slot + 0.5)) };
+        at[file + '\n' + name] = d; dots.push(d); slot += 1;
+      });
+      var mid = turn((first + slot) / 2);
+      names.push({ said: file.split('/').pop().slice(0, 22), x: 110 * Math.cos(mid), y: 110 * Math.sin(mid) + 2 });
+      slot += 1;
+    });
+    var edges = list(p.calls.edges).filter(Array.isArray).map(function (e) { return { from: at[e[0] + '\n' + e[1]], to: at[e[2] + '\n' + e[3]], out: e[0] !== e[2] }; })
+      .filter(function (e) { return e.from && e.to; });
+    // A set names the counts by the terms of its vocabulary; the report of a run keeps its own words.
+    var across = edges.filter(function (e) { return e.out; }).length;
+    var said = store.shown ? p.label + ': ' + show(dots.length) + ' ' + lower('function-count') + ', ' + show(edges.length) + ' ' + lower('call-edges') + ', ' + show(across) + ' ' + lower('cross-file-call-edges')
+      : p.label + ': ' + show(dots.length) + ' functions, ' + show(edges.length) + ' calls, ' + show(across) + ' of them across files';
+    return html`<figure class="bowl"><svg viewBox="-190 -128 380 256" role="img" aria-label=${said}>
+      <circle class="rim" r="100" />
+      ${edges.map(function (e) { return html`<path class=${e.out ? 'call out' : 'call'} d=${'M' + fix(e.from.x) + ' ' + fix(e.from.y) + 'Q0 0 ' + fix(e.to.x) + ' ' + fix(e.to.y)} />`; })}
+      ${dots.map(function (d) { return html`<circle class="fn" cx=${fix(d.x)} cy=${fix(d.y)} r="2.6"><title>${d.file + ': ' + d.name}</title></circle>`; })}
+      ${names.map(function (l) { return html`<text x=${fix(l.x)} y=${fix(l.y)} text-anchor=${l.x > 12 ? 'start' : l.x < -12 ? 'end' : 'middle'}>${l.said}</text>`; })}
+    </svg><figcaption>${said}</figcaption></figure>`;
+  }
+  function Graph(p) {
+    var side = function (x) { return x !== null && typeof x === 'object' ? x : {}; }, b = side(p.graph.before), a = side(p.graph.after);
+    var count = function (c) { return things(c.files).reduce(function (sum, f) { return sum + list(f.functions).length; }, 0); };
+    var most = Math.max(count(b), count(a)), files = Math.max(things(b.files).length, things(a.files).length), calls = Math.max(list(b.edges).length, list(a.edges).length);
+    if (!most) return html`<p>No function was found in the files of the scope.</p>`;
+    if (most > 400 || calls > 2500) return html`<p>The scope is too large to draw here: up to ${show(most)} functions and ${show(calls)} calls on a side. The numbers are in the rows of the lens Structure.</p>`;
+    var step = 2 * Math.PI / (most + files);
+    return html`<div class="bowls"><${Bowl} label="Before" calls=${b} step=${step} /><${Bowl} label="After" calls=${a} step=${step} /></div>
+      ${store.shown ? html`<p class="q">Each dot is a function, each line a call-graph edge; a dashed line is a cross-file call edge. Both revisions are drawn to one scale. The graph is static: an edge is a call written in the source, found by name.</p>`
+        : html`<p>Every dot is a function and every line a call from one function to another; a dashed line is a call across files. Both sides are drawn to one scale. A call is found by name in the source: it need not happen when the code runs.</p>`}`;
+  }
+  // The shapes the state of one type can be written in: which the code reaches, which the tests see.
+  function Shapes(p) {
+    var t = p.of, cells = things(t.cells), side = t.side === 'before' || t.side === 'after' ? ', ' + t.side + ' the change' : '';
+    var count = function (key) {
+      var known = cells.filter(function (c) { return typeof c[key] === 'boolean'; });
+      return known.length ? show(known.filter(function (c) { return c[key]; }).length) + (known.length < cells.length ? ' of the ' + show(known.length) + ' that were looked at' : '') : 'not measured';
+    };
+    var word = function (v, yes, no, none) { return v === true ? yes : v === false ? no : none; };
+    return html`<h4><code>${text(t.type)}</code>${side}</h4>
+      <p>Can be written: ${show(cells.length)}. Reached by the code: ${count('reached')}. Seen by the tests: ${count('seen')}.</p>
+      <ul class="cells">${cells.slice(0, 256).map(function (c) { return html`<li class=${'cell' + (c.reached === true ? (c.seen === true ? ' on' : ' part') : '')}><b>${text(c.shape)}</b>
+        <span>${word(c.reached, 'reached by the code', 'never reached', 'reached: not measured')}</span><span>${word(c.seen, 'seen by the tests', 'seen by no test', 'seen: not measured')}</span></li>`; })}</ul>
+      ${cells.length > 256 ? html`<p>${cells.length - 256} more shapes are not shown.</p>` : ''}
+      <p>Counted by <code>${text(t.command)}</code>, handed in, not measured by this run.</p>`;
+  }
+  // The faults of a run on one state of the code, counted by what the tests made of them.
+  function Counted(p) {
+    var s = p.s, f = s.faults || {};
+    return html`<dt>Faults planted</dt><dd>${show(f.total)}</dd><dt>Noticed</dt><dd>${show(f.noticed)}</dd><dt>Unnoticed</dt><dd>${show(f.unnoticed)}</dd><dt>Did not build</dt><dd>${show(f.not_built)}</dd>${n(f.not_compiled_here) ? html`<dt>In code not built on this system</dt><dd>${show(f.not_compiled_here)}, counted in no line above; they tell nothing</dd>` : ''}<dt>Time</dt><dd>${span(n(s.seconds))}</dd><dt>Exit code</dt><dd>${show(s.exit_code)}</dd>`;
+  }
+
+  // Why the tool says a copy or a stage stopped: its sentence, and what a command printed last behind a line that opens.
+  function Raw(p) {
+    if (!(typeof p.of === 'string' && p.of)) return html` The tool gave no reason.`;
+    // The tool's sentence is its first line; the end of what the command printed follows it.
+    var cut = p.of.indexOf('\n'), first = cut < 0 ? p.of : p.of.slice(0, cut), rest = cut < 0 ? '' : p.of.slice(cut + 1);
+    if (!rest && first.length > 240) { rest = first; first = ''; }
+    return html`${first ? html` <span>The tool says: ${first}.</span>` : ''}${rest ? html`<details><summary>What the tool recorded</summary><div class="raw">${rest}</div></details>` : ''}`;
+  }
+
+  function Run(p) {
+    var s = p.s, state = p.state, f = s.faults || {}, stages = things(s.stages);
+    var going = stages.filter(function (x) { return x.status === 'going on'; })[0];
+    // A file's functions are hidden when all are shut and it was not opened, or when it was shut alone.
+    var st = useState({ tab: 'now', follow: true, picked: null, shut: false, flipped: {}, groups: {}, noticed: true, unnoticed: true, notbuilt: true, byUnnoticed: true, copied: false });
+    var ui = st[0], set = function (change) { st[1](Object.assign({}, ui, change)); };
+    var current = ui.follow || !ui.picked ? (going || stages[stages.length - 1]) : stages.filter(function (x) { return x.id === ui.picked; })[0];
+    // Once the run has ended the page stands at its result, unless a step was picked.
+    var atResult = state === 'ended' && !(ui.picked && !ui.follow);
+    var folded = function (key) { return ui.shut !== (ui.flipped[key] === true); };
+    var flip = function (key) { var next = Object.assign({}, ui.flipped); next[key] = !next[key]; set({ flipped: next }); };
+    var over = state === 'ended' || state === 'stopped';
+    var total = n(f.total) || 0, part = function (x) { return total ? Math.max(0, (n(x) || 0) / total * 100) + '%' : '0%'; };
+    var files = things(f.files), fns = things(f.functions);
+    if (ui.byUnnoticed) { files.sort(function (a, b) { return (n(b.unnoticed) || 0) - (n(a.unnoticed) || 0); }); fns.sort(function (a, b) { return (n(b.unnoticed) || 0) - (n(a.unnoticed) || 0); }); }
+    var counts = function (x) { if (standing(x) === 'not begun') return show(x.left) + (over ? ' not run' : ' to run'); return [ui.noticed && show(x.noticed) + ' noticed', ui.unnoticed && show(x.unnoticed) + ' unnoticed', ui.notbuilt && n(x.not_built) ? show(x.not_built) + ' not built' : null, n(x.not_compiled_here) ? show(x.not_compiled_here) + ' not built here' : null].filter(Boolean).join(' · '); };
+    // At its end the run is named by its outcome, in the colour the result has.
+    var refusedRun = s.report !== null && typeof s.report === 'object' && s.report.refusal;
+    var pill = { running: ['warn', 'Running'], quiet: ['warn', 'Quiet'], stopped: ['bad', 'The tool stopped'], ended: [s.exit_code === 0 ? 'ok' : refusedRun ? 'bad' : 'warn', text(s.outcome, 'Ended')] }[state] || ['off', state];
+    // A step of the lane in a few words: how far it is.
+    var step = function (x) {
+      var k = seenAs(x.status, state);
+      return k === 'ended' ? 'done' + (n(x.seconds) !== null ? ' in ' + span(x.seconds) : '') : k === 'going on' ? (n(x.total) ? show(x.done) + ' of ' + show(x.total) + ' done' : 'going on for ' + span(n(x.seconds_so_far))) : k === 'stopped' ? 'the tool stopped here' : k === 'left out' ? 'left out: not run' : k === 'not begun' ? 'not begun yet' : k;
+    };
+    var ask = typeof s.command === 'string' && Object.prototype.hasOwnProperty.call(ASKS, s.command) ? ASKS[s.command] : '';
+    var left = n(f.total) !== null && n(f.done) !== null && !over ? Math.max(0, f.total - f.done) : 0;
+    // The bar is the split of the faults, not a measure of progress: at the end its line says that nothing is left to do.
+    var unrun = n(f.total) !== null && n(f.done) !== null ? Math.max(0, f.total - f.done) : 0, unjudged = (n(f.timed_out) || 0) + (n(f.not_judged) || 0);
+    var lead = !over ? 'Of ' + show(f.total) + ' faults planted in the copies:' : unrun ? show(unrun) + ' of ' + show(f.total) + ' planted faults were not run. Of the others:' : 'Done. All ' + show(f.total) + ' planted faults were run:';
+    // The marks the tree shows now, and no other, are explained under it.
+    var shown = {};
+    stages.forEach(function (x) { shown[seenAs(x.status, state)] = true; });
+    files.concat(fns).forEach(function (x) { shown[rowAs(x, state)] = true; });
+    var dropped = things((s.copies || {}).dropped), tests = s.tests || {};
+    var bare = fns.filter(function (x) { return x.unprotected === true && x.side !== 'before'; }).length;
+    var copy = function () {
+      var d = text((s.copies || {}).directory, ''), no = function () { set({ copied: 'no' }); };
+      if (navigator.clipboard && d) navigator.clipboard.writeText(d).then(function () { set({ copied: 'yes' }); }, no); else no();
+    };
+    // The tabs as one stop for the keyboard: the arrows move between them.
+    var pick = function (e) {
+      var at = tabs.map(function (t) { return t[0]; }).indexOf(ui.tab), to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      var next = tabs[(to + tabs.length) % tabs.length][0], el = document.getElementById('tab-' + next);
+      set({ tab: next });
+      if (el) el.focus();
+    };
+    var tabs = [['now', 'Now'], ['code', 'Your code'], ['faults', 'Planted faults'], ['bare', 'Unprotected' + (bare ? ' (' + bare + ')' : '')], ['result', 'Result']];
+    return html`
+      <header class="head"><h1>lesscode</h1>${ask ? html`<span class="ask">${ask}</span>` : ''}<span class="what"><code>${text(s.command)}</code> on <code>${text((s.subject || {}).repository)}</code> at <code>${text((s.subject || {}).commit).slice(0, 12)}</code></span><span class=${'pill ' + pill[0]} role="status">${pill[1]}</span></header>
+      <${Touches} s=${s} />
+      <ol class="lane" aria-label="The steps of this run, in order">
+        ${stages.map(function (x, i) { return html`<li><button class="stop" type="button" aria-current=${String(current === x && !atResult)} onClick=${function () { set({ picked: x.id, follow: false, tab: 'now' }); }}>${mark(seenAs(x.status, state))}<span class="t"><b>${i + 1}. ${text(x.title)}</b><span>${step(x)}</span></span></button></li>`; })}
+        ${stages.length ? html`<li><button class="stop" type="button" aria-current=${String(ui.tab === 'result' || (ui.tab === 'now' && atResult))} onClick=${function () { set({ tab: 'result' }); }}><span class=${'sign ' + (!s.ended ? 'off' : s.exit_code === 0 ? 'ok' : refusedRun ? 'bad' : 'warn')} aria-hidden="true">${!s.ended ? '·' : s.exit_code === 0 ? '✓' : '!'}</span><span class="t"><b>${stages.length + 1}. Result</b><span>${s.ended ? text(s.outcome, 'the run ended') : 'when the run has ended'}</span></span></button></li>` : ''}
+      </ol>
+      <div class="tools" role="toolbar" aria-label="View">
+        <${Tool} icon="follow" title="Follow the stage that is going on" pressed=${ui.follow} onClick=${function () { set({ follow: !ui.follow, picked: null, tab: 'now' }); }} />
+        <span class="sep"></span>
+        <${Tool} icon="expand" title="Show the functions of every file" onClick=${function () { var all = {}; stages.forEach(function (x) { all['stage ' + x.id] = true; }); set({ shut: false, flipped: {}, groups: all }); }} />
+        <${Tool} icon="collapse" title="Hide the functions of every file" onClick=${function () { set({ shut: true, flipped: {} }); }} />
+        <span class="sep"></span>
+        <${Tool} icon="noticed" title="Show noticed faults" pressed=${ui.noticed} onClick=${function () { set({ noticed: !ui.noticed }); }} />
+        <${Tool} icon="unnoticed" title="Show unnoticed faults" pressed=${ui.unnoticed} onClick=${function () { set({ unnoticed: !ui.unnoticed }); }} />
+        <${Tool} icon="notbuilt" title="Show faults that did not build" pressed=${ui.notbuilt} onClick=${function () { set({ notbuilt: !ui.notbuilt }); }} />
+        <${Tool} icon="sort" title="Sort by unnoticed faults" pressed=${ui.byUnnoticed} onClick=${function () { set({ byUnnoticed: !ui.byUnnoticed }); }} />
+        <span class="sep"></span>
+        <${Tool} icon="copy" title="Copy the place of the copies" onClick=${copy} />
+        <${Tool} icon="help" title="What a planted fault is" onClick=${function () { set({ tab: 'faults' }); }} />
+        <span class="said" role="status">${ui.copied === 'yes' ? 'Copied' : ui.copied === 'no' ? 'Could not copy. The place is in the tab Your code.' : ''}</span>
+      </div>
+      <div class="bar" role="img" aria-label=${show(f.noticed) + ' noticed, ' + show(f.unnoticed) + ' unnoticed, ' + show(f.not_built) + ' not built, ' + (n(f.not_compiled_here) ? show(f.not_compiled_here) + ' in code not built on this system, ' : '') + 'of ' + show(f.total)}><i class="n" style=${'width:' + part(f.noticed)}></i><i class="u" style=${'width:' + part(f.unnoticed)}></i><i class="x" style=${'width:' + part(f.not_built)}></i><i class="h" style=${'width:' + part(f.not_compiled_here)}></i></div>
+      ${total ? html`<div class="legend"><span>${lead}</span><span><i class="sw n"></i>${show(f.noticed)} noticed, a test failed</span><span><i class="sw u"></i>${show(f.unnoticed)} unnoticed, every test passed</span>${n(f.not_built) ? html`<span><i class="sw x"></i>${show(f.not_built)} not built</span>` : ''}${n(f.not_compiled_here) ? html`<span><i class="sw h"></i>${show(f.not_compiled_here)} in code not built on this system: they tell nothing</span>` : ''}${unjudged ? html`<span><i class="sw"></i>${show(unjudged)} not judged</span>` : ''}${left ? html`<span><i class="sw"></i>${show(left)} still to run</span>` : ''}</div>` : html`<div class="legend"><span>${over ? 'No fault was planted in this run.' : 'No fault has been planted yet.'}</span></div>`}
+      ${state === 'stopped' && html`<div class="notice bad" role="alert"><strong>The tool stopped without finishing.</strong> Last heard at ${clock(s.heartbeat)}. What is shown is the run as it was then; nothing is going on.</div>`}
+      ${state === 'quiet' && html`<div class="notice"><span role="status">No word from the tool since ${clock(s.heartbeat)}.</span> That is ${span(age())} ago. It should report every few seconds, also during a build.</div>`}
+      ${tests.command_given === false && html`<div class="notice bad" role="alert"><strong>No test command was given.</strong> No fault can be noticed, and every result of this run is empty.</div>`}
+      ${tests.command_given !== false && tests.tests_run === 0 && html`<div class="notice bad" role="alert"><strong>Your test command ran no test.</strong> No fault can be noticed, and every result of this run is empty.</div>`}
+      ${tests.passed_unchanged === false && html`<div class="notice bad" role="alert"><strong>The build and the tests did not get through on your unchanged code, in any copy.</strong> So no planted fault could be judged, and this run says nothing about your tests. It can be a test that fails, a build that fails, or a machine short of memory while several copies build at once.<${Raw} of=${tests.reason} /></div>`}
+      ${dropped.map(function (d) { var w = n((s.copies || {}).working); return html`<div class="notice" role="status"><strong>Working copy ${show(d.copy)} of your project stopped</strong> at ${clock(d.at)}: its build or its tests did not get through there. ${w ? (over ? 'The run went on' : 'The run goes on') + ' with ' + show(w) + ' of ' + show((s.copies || {}).planned) + ' copies, and takes longer.' : 'No copy is left to work with.'} Your repository is not affected.<${Raw} of=${d.reason} /></div>`; })}
+      <div class="main">
+        <nav class="tree" aria-label="Stages and files">
+          ${stages.map(function (x) {
+            var mine = files.filter(function (file) { return x.id === 'faults' + (typeof file.side === 'string' ? '-' + file.side : ''); });
+            if (!mine.length) return '';
+            // The files of a stage that has not begun, or was left out, are shut until someone opens them.
+            var key = 'stage ' + x.id, closed = Object.prototype.hasOwnProperty.call(ui.groups, key) ? !ui.groups[key] : ['not begun', 'left out'].indexOf(seenAs(x.status, state)) >= 0;
+            return html`<button class="row grp" type="button" aria-expanded=${String(!closed)} onClick=${function () { var next = Object.assign({}, ui.groups); next[key] = closed; set({ groups: next }); }}><span class="fold" aria-hidden="true">${closed ? '▸' : '▾'}</span><span class="name">${text(x.title)}: ${mine.length === 1 ? '1 file' : mine.length + ' files'}</span><span class="count">${n(x.total) ? show(x.done) + ' / ' + show(x.total) : ''}</span></button>
+            ${!closed && mine.map(function (file) { var name = text(file.file), key = (typeof file.side === 'string' ? file.side + ' ' : '') + name, shut = folded(key); return html`<button class="row d1" type="button" aria-expanded=${String(!shut)} onClick=${function () { flip(key); }}><span class="fold" aria-hidden="true">${shut ? '▸' : '▾'}</span>${mark(rowAs(file, state))}<span class="name mono" title=${name}>${name.split('/').pop()}</span><span class="count">${counts(file)}</span></button>
+              ${!shut && fns.filter(function (fn) { return fn.file === file.file && fn.side === file.side; }).slice(0, 400).map(function (fn) { return html`<div class="row d2">${mark(rowAs(fn, state))}<span class="name mono" title=${text(fn.function)}>${text(fn.function)}</span><span class="count">${counts(fn)}</span></div>`; })}`; })}`; })}
+          ${!stages.length && html`<div class="row"><span class="name">No stage is known yet.</span></div>`}
+          ${stages.length && !files.length ? html`<div class="row"><span class="name">${over ? 'No file was looked at.' : 'Your files are listed here once the faults are chosen.'}</span></div>` : ''}
+          ${stages.length ? html`<div class="key">${Object.keys(MARK).filter(function (k) { return shown[k] === true; }).map(function (k) { return html`<div><span class=${'sign ' + MARK[k][0]} aria-hidden="true">${MARK[k][1]}</span><span>${{ ended: 'done', 'going on': 'going on now', 'not begun': 'not begun yet', 'left out': 'left out: not run' }[k] || MARK[k][2]}</span></div>`; })}</div>` : ''}
+        </nav>
+        <section class="pane" aria-label="The run in detail">
+          <div class="tabs" role="tablist" aria-label="What to show" onKeyDown=${pick}>${tabs.map(function (t) { return html`<button class="tab" type="button" role="tab" id=${'tab-' + t[0]} aria-controls="panel" aria-selected=${String(ui.tab === t[0])} tabindex=${ui.tab === t[0] ? 0 : -1} onClick=${function () { set({ tab: t[0] }); }}>${t[1]}</button>`; })}</div>
+          <div class="body" role="tabpanel" id="panel" tabindex="0" aria-labelledby=${'tab-' + ui.tab}>
+            ${ui.tab === 'now' && (atResult ? html`<${Result} s=${s} />` : current ? html`<${Stage} stage=${current} state=${state} s=${s} />` : html`<p>Nothing has begun yet.</p>`)}
+            ${ui.tab === 'code' && html`<${YourCode} s=${s} />`}
+            ${ui.tab === 'faults' && html`<${Faults} s=${s} />`}
+            ${ui.tab === 'bare' && html`<${Unprotected} s=${s} />`}
+            ${ui.tab === 'result' && html`<${Result} s=${s} />`}
+          </div>
+        </section>
+      </div>
+      <footer class="foot"><span>Last heard from the tool: ${clock(s.heartbeat)}</span><span>${over ? 'Copies that worked' : 'Copies working'}: ${show((s.copies || {}).working)} of ${show((s.copies || {}).planned)}</span><span>${state === 'ended' ? 'Took ' : state === 'stopped' ? 'Stopped after ' : 'Running for '}${span(n(s.seconds))}</span><span>${text((s.tool || {}).name, 'lesscode')} ${text((s.tool || {}).version, '')}</span></footer>`;
+  }
+
+  function Waiting() {
+    return html`<div class="big"><h2>Waiting for lesscode to send its first data</h2><p>This page shows a run of lesscode. It has heard nothing from it for ${span((Date.now() - opened) / 1000)}. ${events ? 'It listens to the tool on this machine.' : 'It was written without a run inside and without a tool to listen to.'}</p>${store.linked === false && html`<p><strong>The tool does not answer.</strong> It may have ended before it sent anything. The report of a run is at the place the tool printed.</p>`}<p>If no run is going on, start one with the option that opens this page. Your code is not touched by opening this page.</p></div>`;
+  }
+  function CannotRead(p) {
+    return html`<div class="big" role="alert"><h2>This page cannot read the run's data</h2><p>${p.why}</p><p>Write the page again with the version of lesscode that made the data. The run itself is not affected: its result is its exit code and its receipt.</p></div>`;
+  }
+
+  // The notes of a set or of a step: plain text, and who wrote it.
+  function Notes(p) {
+    var notes = things(p.notes);
+    if (!notes.length) return '';
+    return html`<ul>${notes.map(function (x) { return html`<li>${text(x.text)}${typeof x.by === 'string' && x.by ? html` <span class="q">(${x.by})</span>` : ''}</li>`; })}</ul>`;
+  }
+  // ---- The set page. Every word it prints for a dimension, a metric, a verdict or a kind of
+  // evidence is the label of a term in the vocabulary the set carries; the glossary is that vocabulary.
+  var GROUPS = ['simplicity', 'safety', 'cost'];
+  var DIMENSIONS = ['mutable-state', 'function-complexity', 'call-graph', 'behaviour-preservation', 'test-strength', 'size'];
+  function terms() { var v = store.shown && store.shown.vocabulary; return v !== null && typeof v === 'object' && v.terms !== null && typeof v.terms === 'object' ? v.terms : {}; }
+  function term(id) { var t = typeof id === 'string' && Object.prototype.hasOwnProperty.call(terms(), id) ? terms()[id] : null; return t !== null && typeof t === 'object' ? t : null; }
+  function label(id) { var t = term(id); return t ? text(t.label) : text(id); }
+  function lower(id) { return label(id).toLowerCase(); }
+  // A label printed from the vocabulary, marked with its term so that a check can find it (10.1, 10.7).
+  function T(p) { return html`<span data-term=${p.id}>${p.lower ? lower(p.id) : label(p.id)}</span>`; }
+  function parent(id) { var t = term(id); return t && list(t.broader).length ? String(t.broader[0]) : null; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function reportOf(st) { var r = ((st || {}).run || {}).report; return r !== null && typeof r === 'object' ? r : {}; }
+  function place(dimension) { var i = DIMENSIONS.indexOf(dimension); return i < 0 ? DIMENSIONS.length : i; }
+  // The metric rows of a refactoring, in the order of the dimensions; the set holds them beside the run.
+  function metricsOf(st) {
+    return things((st || {}).metrics).map(function (r, i) { return [r, i]; }).sort(function (a, b) { return place(a[0].dimension) - place(b[0].dimension) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  }
+  function inGroup(rows, group) { return rows.filter(function (r) { return parent(r.dimension) === group; }); }
+  function had(rows) { return rows.filter(function (r) { return r.result !== 'not measured'; }); }
+  function customOf(r) { return r.custom !== null && typeof r.custom === 'object' ? r.custom : null; }
+  function nameOf(r) { return typeof r.metric === 'string' ? label(r.metric) : text((customOf(r) || {}).label, 'not named'); }
+  // A refactoring whose endpoint check found that the endpoint lowered the process: its results are not valid (13.3).
+  function lowered(st) { var m = (st || {}).model; return m !== null && typeof m === 'object' && m.check !== null && typeof m.check === 'object' && m.check.verdict === ENDPOINT[1]; }
+  function valid(steps) { return steps.filter(function (st) { return !lowered(st); }); }
+  // The overall result of a group of metrics, as the term `overall-result` defines it.
+  function overall(rows) {
+    var m = had(rows), better = m.filter(function (r) { return r.result === 'as expected' && r.before !== r.after; }), against = m.filter(function (r) { return r.result === 'not as expected'; });
+    return { rows: m, better: better, against: against, is: !m.length ? 'not measured' : better.length && against.length ? 'mixed' : against.length ? 'worse' : better.length ? 'improved' : 'unchanged' };
+  }
+  // How the metrics of a group came out, in the values of the term `metric-result`.
+  function tally(o) {
+    var rest = o.rows.length - o.better.length - o.against.length;
+    return [o.better.length ? o.better.length + ' as expected' : '', o.against.length ? o.against.length + ' not as expected' : '', rest ? rest + ' unchanged or not judged' : ''].filter(Boolean).join(', ');
+  }
+  function testsOf(rows) { return had(rows).filter(function (r) { return r.metric === 'test-result'; })[0] || null; }
+  function verdictOf(st) { var s = st.run || {}; return st.judged !== true ? 'not judged' : reportOf(st).refusal || s.exit_code !== 0 ? 'rejected' : 'accepted'; }
+  // The two values of a metric; they stay on one line.
+  function pair(r) { return value(r.before) + '\u00a0→\u00a0' + value(r.after); }
+  // The change from before to after, with its share of the value before.
+  function delta(b, a) {
+    var d = a - b, sign = d > 0 ? '+' : d < 0 ? '−' : '±', share = b > 0 ? Math.abs(d) / b * 100 : 0;
+    return sign + show(Math.abs(d)) + (share ? ' (' + (share < 0.1 ? 'under 0.1%' : sign + share.toFixed(share < 10 ? 1 : 0) + '%') + ')' : '');
+  }
+  function evidenceOf(rows) { var m = had(rows), measured = m.filter(function (r) { return r.evidence === 'measured'; }).length; return { measured: measured, reported: m.length - measured }; }
+  function unmeasured(rows) { return DIMENSIONS.filter(function (d) { return term(d) && !had(rows).some(function (r) { return r.dimension === d; }); }); }
+  // A function in which mutants were run and none was killed.
+  function bare(c) { return c !== null && typeof c === 'object' && n(c.noticed) === 0 && ((n(c.unnoticed) || 0) + (n(c.neither) || 0)) > 0; }
+  function fnsOf(st) { return things(reportOf(st).functions); }
+  function count(k, one) { return show(k) + ' ' + (k === 1 ? one : one + 's'); }
+  function when(t) { return typeof t === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t) ? t.slice(0, 10) + ' ' + t.slice(11, 16) + ' UTC' : text(t); }
+  function totals(steps) {
+    var c = { improved: 0, mixed: 0, worse: 0, unchanged: 0, 'not measured': 0, pass: 0, fail: 0, untested: 0, accepted: 0, rejected: 0, 'not judged': 0, measured: 0, reported: 0, fns: 0, bare: 0 };
+    steps.forEach(function (st) {
+      var rows = metricsOf(st), t = testsOf(rows), e = evidenceOf(rows), fns = fnsOf(st);
+      c[overall(inGroup(rows, 'simplicity')).is] += 1;
+      if (!t) c.untested += 1; else if (t.before === 'pass' && t.after === 'pass') c.pass += 1; else c.fail += 1;
+      c[verdictOf(st)] += 1; c.measured += e.measured; c.reported += e.reported;
+      c.fns += fns.length; c.bare += fns.filter(function (f) { return bare(f.before); }).length;
+    });
+    return c;
+  }
+  // The metrics of the vocabulary, summed over the refactorings that have both values. A custom
+  // metric has no shared definition and is in no sum.
+  function sums(steps) {
+    var by = {}, order = [];
+    steps.forEach(function (st) { metricsOf(st).forEach(function (r) {
+      if (typeof r.metric !== 'string' || n(r.before) === null || n(r.after) === null) return;
+      if (!by[r.metric]) { by[r.metric] = { metric: r.metric, dimension: r.dimension, before: 0, after: 0, k: 0 }; order.push(r.metric); }
+      by[r.metric].before += r.before; by[r.metric].after += r.after; by[r.metric].k += 1;
+    }); });
+    return order.map(function (id, i) { return [by[id], i]; }).sort(function (a, b) { return place(a[0].dimension) - place(b[0].dimension) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  }
+  // A result, a verdict or an overall result: a mark carries the colour, the words keep the colour of text.
+  // `of` names the term whose value it is. "mixed" and "unchanged" share a neutral mark: a refactoring
+  // that does not simplify is a finding, not a failure (4.14). A value without a judgement has a hollow mark.
+  function Mark(p) {
+    var r = p.is, good = ['as expected', 'accepted', 'improved'], poor = ['not as expected', 'rejected', 'worse'], neutral = ['mixed', 'unchanged'];
+    var kind = good.indexOf(r) >= 0 ? 'ok' : poor.indexOf(r) >= 0 ? 'bad' : neutral.indexOf(r) >= 0 ? 'neutral' : 'none';
+    return typeof r === 'string' && r ? html`<span class="rm" data-value-of=${p.of || null}><i class=${kind} aria-hidden="true"></i>${r}</span>` : '';
+  }
+  // What a refactoring records of its code (11.3). What is not recorded is said, and so is what an
+  // anonymized project withholds (3.7).
+  function codeOf(st) { var c = (st || {}).code; return c !== null && typeof c === 'object' ? c : {}; }
+  function Stated(p) { return typeof p.of === 'string' && p.of ? (p.code ? html`<code>${p.of}</code>` : p.of) : html`<span class="q">${p.withheld ? 'withheld' : 'not stated'}</span>`; }
+  function Commit(p) { return typeof p.of === 'string' && p.of ? html`<code title=${p.of}>${p.full ? p.of : p.of.slice(0, 12)}</code>` : html`<span class="q">not stated</span>`; }
+  function changes(code) { return typeof code.uncommitted === 'boolean' ? (code.uncommitted ? 'yes, when the run began' : 'none') : html`<span class="q">not stated</span>`; }
+  // What a refactoring says of a model's part in it (Requirement 13). Nothing when no model took part.
+  function Endpoint(p) {
+    var m = (p.step || {}).model;
+    if (m === null || typeof m !== 'object') return '';
+    var c = m.check !== null && typeof m.check === 'object' ? m.check : null;
+    if (!c) return html`<dt>Model</dt><dd data-endpoint="not checked">a model's output went in; <b>endpoint not checked</b></dd>`;
+    return html`<dt>Model</dt><dd data-endpoint=${c.verdict}>a model's output went in; <b>${c.verdict}</b>${lowered(p.step) ? html`<span class="q"> The results of this refactoring are not valid and are counted apart.</span>` : ''}
+      <ul>${things(c.compared).map(function (x) { return html`<li>${text(x.measure)}: reference ${show(x.reference)}, now ${show(x.now)}, tolerance ${show(x.tolerance)}</li>`; })}</ul></dd>`;
+  }
+  // One headline number: what it counts, the number, and what it is a share of.
+  function Kpi(p) {
+    return html`<li class="kpi"><span class="klabel">${p.label}</span><b class="kvalue">${typeof p.value === 'string' ? p.value : show(p.value)}${n(p.of) !== null ? html`<small> of ${show(p.of)}</small>` : ''}</b><span class="q">${p.sub}</span></li>`;
+  }
+  // Horizontal bars, before and after, one row per metric. Each row has its own scale: the metrics
+  // have different units, so a length compares the two revisions of one metric and nothing else.
+  function Bars(p) {
+    if (!p.rows.length) return '';
+    return html`<figure class="bars" role="group" aria-label=${p.title}>
+      <div class="legend2"><span><i class="sw2 b" aria-hidden="true"></i>before</span><span><i class="sw2 a" aria-hidden="true"></i>after</span><span>each metric to its own scale</span></div>
+      ${p.rows.map(function (r) {
+        var b = n(r.before), a = n(r.after), both = b !== null && a !== null, top = Math.max(b || 0, a || 0), f = function (v) { return top ? (v / top).toFixed(4) : '0'; };
+        var says = r.name + ': before ' + value(r.before) + ', after ' + value(r.after) + (both ? ', change ' + delta(b, a) : '') + (r.result ? ', ' + r.result : '') + (r.note ? ', ' + r.note : '');
+        return html`<div class="brow" title=${says} data-row=${r.row || null}>
+          <div class="bname"><span data-term=${r.term || null}>${r.name}</span>${r.sub ? html`<span class="q">${r.sub}</span>` : ''}</div>
+          <div class="btrack">${both ? html`<div class="bl"><i class="b" style=${'--f:' + f(b)}></i><span>${show(b)}</span></div><div class="bl"><i class="a" style=${'--f:' + f(a)}></i><span>${show(a)}</span></div>` : html`<span class="btext">${pair(r)}</span>`}</div>
+          <div class="bres">${both ? html`<span class="num">${delta(b, a)}</span>` : ''}<${Mark} is=${r.result} of="metric-result" />${r.note ? html`<span class="q">${r.note}</span>` : ''}</div>
+        </div>`; })}
+    </figure>`;
+  }
+  // A row of a refactoring's metrics as a row of bars. `row` names the row, so that a check can see
+  // that each value stands once in the body (4.18).
+  function barOf(st) {
+    return function (r) {
+      var sub = [customOf(r) ? lower('custom-metric') : '', typeof r.detail === 'string' ? r.detail : ''].filter(Boolean).join(', ');
+      var note = [typeof r.expected === 'string' ? lower('expected-change') + ': ' + r.expected : '', typeof r.evidence === 'string' ? r.evidence : ''].filter(Boolean).join(', ');
+      return { name: nameOf(r), term: typeof r.metric === 'string' ? r.metric : null, sub: sub, before: r.before, after: r.after, result: r.result, note: note, row: text(st.id) + ':' + things(st.metrics).indexOf(r) };
+    };
+  }
+  // Mutation results of single functions at both revisions.
+  function MutantRows(p) {
+    var side = function (c) { return c !== null && typeof c === 'object' ? show(c.noticed) + ' killed, ' + show(c.unnoticed) + ' survived' + (n(c.neither) ? ', ' + show(c.neither) + ' not judged' : '') : 'not present'; };
+    return html`<div class="wide"><table><thead><tr><th scope="col">Function</th><th scope="col">File</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Note</th></tr></thead><tbody>
+      ${p.rows.slice(0, 400).map(function (x) { return html`<tr><td class="res"><code>${text(x.function)}</code></td><td><code>${text(x.file)}</code></td><td>${side(x.before)}</td><td>${side(x.after)}</td>
+        <td>${bare(x.before) ? 'No mutant killed before. ' : ''}${typeof x.out_of_reach === 'string' && x.out_of_reach ? 'Excluded by the author: ' + x.out_of_reach : ''}</td></tr>`; })}
+    </tbody></table></div>
+    ${p.rows.length > 400 ? html`<p>${p.rows.length - 400} more functions are not shown.</p>` : ''}`;
+  }
+  // The state space of one type: which representable states are reachable, which are covered by tests.
+  function StateSpace(p) {
+    var t = p.of, cells = things(t.cells), rev = t.side === 'before' || t.side === 'after' ? ', ' + t.side : '';
+    var of = function (key) { var known = cells.filter(function (c) { return typeof c[key] === 'boolean'; }); return known.length ? show(known.filter(function (c) { return c[key]; }).length) : 'not measured'; };
+    return html`<h4><code>${text(t.type)}</code>${rev}</h4>
+      <p><${T} id="representable-states" />: ${show(cells.length)}. <${T} id="reachable-states" />: ${of('reached')}. <${T} id="tested-states" />: ${of('seen')}.</p>
+      <ul class="cells">${cells.slice(0, 256).map(function (c) { return html`<li class=${'cell' + (c.reached === true ? (c.seen === true ? ' on' : ' part') : '')}><b>${text(c.shape)}</b>
+        <span>${c.reached === true ? 'reachable' : c.reached === false ? 'not reachable' : 'reachability not measured'}</span><span>${c.seen === true ? 'covered by tests' : c.seen === false ? 'not covered by tests' : 'coverage not measured'}</span></li>`; })}</ul>
+      ${cells.length > 256 ? html`<p>${cells.length - 256} more states are not shown.</p>` : ''}
+      <p class="q"><${T} id="evidence-source" />: reported. Source: ${text(t.command)}.</p>`;
+  }
+  // One refactoring: who and what, its verdict, then simplicity, safety and cost as bars, then the drawings.
+  function SetStep(p) {
+    var st = p.step, s = st.run || {}, r = reportOf(st), code = codeOf(st), rows = metricsOf(st), verdict = verdictOf(st);
+    var simple = overall(inGroup(rows, 'simplicity')), safe = overall(inGroup(rows, 'safety')), cost = overall(inGroup(rows, 'cost')), e = evidenceOf(rows);
+    var fns = fnsOf(st), none = fns.filter(function (f) { return bare(f.before); }), differ = fns.filter(function (f) { return JSON.stringify(f.before) !== JSON.stringify(f.after); });
+    var missing = unmeasured(rows), bar = barOf(st);
+    var group = function (g, o) { return html`<h3><${T} id=${g} />: <${Mark} is=${o.is} of="overall-result" />${o.rows.length ? html`<span class="q"> of ${count(o.rows.length, 'metric')}, ${tally(o)}</span>` : ''}</h3>`; };
+    return html`<section class="setstep" id=${'step-' + text(st.id)} data-valid=${lowered(st) ? 'false' : 'true'}>
+      <h2>${p.alone ? '' : text(st.id) + '. '}${text(st.title)}${p.alone ? '' : html`<span class="q"> · ${p.project} · </span>`}${p.alone ? '' : html`<${Mark} is=${verdict} of="verdict" />`}</h2>
+      <dl class="meta">
+        ${p.alone ? '' : html`<dt><${T} id="branch" /></dt><dd><${Stated} of=${code.branch} withheld=${code.withheld === true} /></dd>
+        <dt><${T} id="commit" />s</dt><dd><span class="q">before </span><${Commit} of=${code.before} full=${true} /><span class="q"> after </span><${Commit} of=${code.after} full=${true} /></dd>
+        <dt><${T} id="uncommitted-changes" /></dt><dd>${changes(code)}</dd>`}
+        <dt><${T} id="verdict" /></dt><dd><${Mark} is=${verdict} of="verdict" />${verdict === 'not judged' ? html`<span class="q"> lesscode did not run its check; the author reports: "${text(s.outcome, 'nothing')}"</span>` : html`<span class="q"> by ${text((s.tool || {}).name, 'lesscode')} ${text((s.tool || {}).version, '')}, command <code>${text(s.command)}</code></span>`}</dd>
+        <dt><${T} id="evidence-source" /></dt><dd>${e.measured} measured, ${e.reported} reported${typeof st.outcome_from === 'string' && st.outcome_from ? html`<span class="q"> source named by the author: ${st.outcome_from}</span>` : ''}</dd>
+        <${Endpoint} step=${st} />
+      </dl>
+      ${things(st.notes).length ? html`<p class="q">Notes written by hand; lesscode did not check them.</p><${Notes} notes=${st.notes} />` : ''}
+      ${group('simplicity', simple)}
+      ${simple.rows.length ? html`<${Bars} title=${label('simplicity')} rows=${simple.rows.map(bar)} />` : html`<p class="q">No metric of this group was measured.</p>`}
+      ${group('safety', safe)}
+      ${safe.rows.length ? html`<${Bars} title=${label('safety')} rows=${safe.rows.map(bar)} />` : html`<p class="q">No metric of this group was measured.</p>`}
+      ${none.length ? html`<p><b>${none.length} of ${count(fns.length, 'function')} had no killed mutant before the refactoring:</b> ${none.map(function (f) { return html`<code>${text(f.function)}</code> `; })}. For these the verdict shows only that nothing got worse.</p>` : ''}
+      ${differ.length ? html`<h4><${T} id="mutant" />s per function, where the result changed</h4><${MutantRows} rows=${differ} /><p class="q">All ${count(fns.length, 'function')}: appendix B.</p>` : ''}
+      ${cost.rows.length ? html`${group('cost', cost)}<${Bars} title=${label('cost')} rows=${cost.rows.map(bar)} />` : ''}
+      ${r.graph !== null && typeof r.graph === 'object' ? html`<h3><${T} id="call-graph" /></h3><${Graph} graph=${r.graph} />` : ''}
+      ${things(r.shapes).length ? html`<h3><${T} id="state-space" /></h3>${things(r.shapes).map(function (x) { return html`<${StateSpace} of=${x} />`; })}` : ''}
+      ${missing.length ? html`<p class="q" data-missing=${missing.join(' ')}>Not measured: ${missing.map(function (d, i) { return html`${i ? ', ' : ''}<${T} id=${d} />`; })}.</p>` : ''}
+    </section>`;
+  }
+  function Glossary(p) {
+    var all = Object.keys(terms()), by = function (a, b) { return label(a).localeCompare(label(b)); };
+    var entry = function (id, level) { var t = term(id); return t ? html`<dt class=${'l' + level} data-glossary=${id}><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; };
+    var report = all.filter(function (id) { return term(id).topic === 'refactoring-report'; }).sort(by);
+    var placed = report.concat(GROUPS, DIMENSIONS, all.filter(function (id) { return DIMENSIONS.indexOf(parent(id)) >= 0; }));
+    var rest = all.filter(function (id) { return placed.indexOf(id) < 0; }).sort(by);
+    // Counts without a term, with the definition their author gave (10.4).
+    var custom = [], seen = {};
+    things(p.steps).forEach(function (st) { things(st.metrics).forEach(function (r) { var c = customOf(r); if (c && !seen[c.label]) { seen[c.label] = true; custom.push(c); } }); });
+    return html`<dl class="gloss">${report.map(function (id) { return entry(id, 0); })}</dl>
+      <dl class="gloss">${GROUPS.map(function (g) { return html`${entry(g, 0)}${DIMENSIONS.filter(function (d) { return parent(d) === g; }).map(function (d) {
+        return html`${entry(d, 1)}${all.filter(function (id) { return parent(id) === d; }).sort(by).map(function (id) { return entry(id, 2); })}`; })}`; })}
+        ${rest.map(function (id) { return entry(id, 0); })}</dl>
+      ${custom.length ? html`<h3><${T} id="custom-metric" />s of this report</h3><dl class="gloss">${custom.map(function (c) { return html`<dt>${text(c.label)}</dt><dd>${text(c.definition)}</dd>`; })}</dl>` : ''}`;
+  }
+  // One format at three widths: the report of one run, of one project, or across projects (12.2).
+  // A refactoring whose results are not valid (13.3) is counted apart and in no other headline number.
+  function SetPage(p) {
+    var shown = p.shown, steps = things(shown.steps), projects = things(shown.projects), inputs = things(shown.inputs), voc = shown.vocabulary || {};
+    var good = valid(steps), c = totals(good), notValid = steps.length - good.length, all = sums(good);
+    var named = function (x, i) { return typeof x.name === 'string' && x.name ? x.name : 'project ' + (i + 1) + ' (anonymized)'; };
+    var project = function (id) { for (var i = 0; i < projects.length; i += 1) if (projects[i].id === id) return named(projects[i], i); return 'not known'; };
+    useEffect(function () {
+      var root = document.documentElement;
+      root.dataset.steps = String(document.querySelectorAll('.setstep').length);
+      root.dataset.bowls = String(document.querySelectorAll('.bowl svg').length);
+      // For paper by the address: every folded part open before the page says it is drawn.
+      if (printing) unfold();
+      root.dataset.drawn = 'true';
+    });
+    var width = steps.length === 1 ? 'run' : projects.length === 1 ? 'project' : 'projects';
+    var first = steps[0] || {}, one = width === 'run' ? { rows: metricsOf(first), code: codeOf(first), verdict: verdictOf(first), run: first.run || {} } : null;
+    var simpler = [c.improved ? 'improved in ' + c.improved : '', c.mixed ? 'mixed in ' + c.mixed : '', c.worse ? 'worse in ' + c.worse : '', c.unchanged ? 'unchanged in ' + c.unchanged : '', c['not measured'] ? 'not measured in ' + c['not measured'] : ''].filter(Boolean).join(', ');
+    var other = [c.mixed ? c.mixed + ' mixed' : '', c.worse ? c.worse + ' worse' : '', c.unchanged ? c.unchanged + ' unchanged' : '', c['not measured'] ? c['not measured'] + ' not measured' : ''].filter(Boolean).join(', ');
+    // The tools that measured, each once, and the tool that wrote the set.
+    var writer = text((shown.tool || {}).name) + ' ' + text((shown.tool || {}).version, ''), tools = [];
+    steps.forEach(function (st) {
+      var t = (st.run || {}).tool;
+      if (st.judged === true && t !== null && typeof t === 'object') { var said = text(t.name) + ' ' + text(t.version, ''); if (tools.indexOf(said) < 0) tools.push(said); }
+    });
+    var read = ['refactoring', 'metric', 'expected-change', 'metric-result', 'overall-result', 'evidence-source', 'verdict'];
+    var simple = one ? overall(inGroup(one.rows, 'simplicity')) : null, tests = one ? testsOf(one.rows) : null;
+    var killed = one ? had(one.rows).filter(function (r) { return r.metric === 'mutants-killed'; })[0] : null;
+    var judged = c.accepted + c.rejected, apart = notValid ? '; ' + notValid + ' not valid, the endpoint lowered the process' : '';
+    // The result of the set in one sentence, made from its data (4.11).
+    var title = one
+      ? text(first.title) + ': ' + lower('simplicity') + ' ' + simple.is + '; ' + lower('test-result') + ' ' + (tests ? pair(tests) : 'not measured') + '; ' + one.verdict + apart
+      : count(steps.length, lower('refactoring')) + ' in ' + (width === 'project' ? named(projects[0], 0) : count(projects.length, 'project')) + ': ' + lower('simplicity') + ' ' + simpler
+        + '; tests pass before and after in ' + c.pass + ' of ' + good.length + '; ' + judged + ' judged by lesscode, ' + c['not judged'] + ' reported by their authors' + apart;
+    var measured = html`<${Kpi} label="Values measured by lesscode" value=${c.measured} of=${c.measured + c.reported} sub=${c.reported ? c.reported + ' reported by the ' + (one ? 'author' : 'authors') + ', not checked' : 'none is only reported'} />`;
+    var untested = c.fns ? html`<${Kpi} label=${html`<${T} id="functions-without-killed-mutant" />`} value=${c.bare} of=${c.fns} sub="before the refactoring; a verdict there shows only that nothing got worse" />` : '';
+    var invalid = notValid ? html`<${Kpi} label="Not valid" value=${notValid} of=${steps.length} sub="the endpoint lowered the process; counted in no other number" />` : '';
+    // The limit of the evidence, in words (4.12).
+    var limit = html`<p class="limit">${c.reported ? html`${show(c.reported)} of ${show(c.measured + c.reported)} values are reported by the ${one ? 'author' : 'authors'} and were not checked by lesscode. ` : 'Every value was measured by lesscode. '}${c.bare ? html`In ${show(c.bare)} of ${count(c.fns, 'function')} no mutant was killed before the refactoring; an acceptance there shows only that nothing got worse.` : ''}</p>`;
+    var kpis = one
+      ? html`<ul class="kpis">
+          <${Kpi} label=${html`<${T} id="verdict" />`} value=${one.verdict} sub=${one.verdict === 'not judged' ? 'lesscode did not run its check' : 'by ' + text((one.run.tool || {}).name, 'lesscode') + ' ' + text((one.run.tool || {}).version, '')} />
+          <${Kpi} label=${html`<${T} id="simplicity" />`} value=${simple.is} sub=${simple.rows.length ? 'of ' + count(simple.rows.length, 'metric') + ': ' + tally(simple) : 'no metric of the group measured'} />
+          <${Kpi} label=${html`<${T} id="test-result" />`} value=${tests ? pair(tests) : 'not measured'} sub="before and after" />
+          ${killed ? html`<${Kpi} label=${html`<${T} id="mutants-killed" />`} value=${killed.after} sub=${'before: ' + value(killed.before)} />` : ''}
+          ${measured}${untested}${invalid}
+        </ul>${limit}`
+      : html`<ul class="kpis">
+          <${Kpi} label=${html`<${T} id="refactoring" />s`} value=${steps.length} sub=${width === 'project' ? 'in ' + named(projects[0], 0) : 'in ' + count(projects.length, 'project')} />
+          <${Kpi} label=${html`<${T} id="simplicity" /> improved`} value=${c.improved} of=${good.length} sub=${other || 'none mixed or worse'} />
+          <${Kpi} label="Tests pass before and after" value=${c.pass} of=${good.length} sub=${[c.fail ? c.fail + ' fail' : '', c.untested ? c.untested + ' not measured' : ''].filter(Boolean).join(', ') || 'none fail'} />
+          <${Kpi} label="Accepted by lesscode" value=${c.accepted} of=${good.length} sub=${[c.rejected ? c.rejected + ' rejected' : '', c['not judged'] ? c['not judged'] + ' not judged' : ''].filter(Boolean).join(', ') || 'none rejected'} />
+          ${measured}${untested}${invalid}
+        </ul>${limit}
+        ${all.length ? html`<h3>Metrics before and after, summed over the refactorings that have them</h3>
+          ${GROUPS.map(function (g) { var mine = all.filter(function (x) { return parent(x.dimension) === g; }); return mine.length ? html`<p class="bgroup"><${T} id=${g} /></p><${Bars} title=${label(g)} rows=${mine.map(function (x) { return { name: label(x.metric), term: x.metric, sub: x.k === 1 ? '1 ' + lower('refactoring') : 'sum of ' + x.k + ' ' + lower('refactoring') + 's', before: x.before, after: x.after }; })} />` : ''; })}` : ''}`;
+    // Which code each refactoring is about: the first thing after the head (11.4).
+    var revisions = one ? '' : html`<div class="wide"><table class="revs"><thead><tr><th scope="col"><${T} id="refactoring" /></th>${width === 'projects' ? html`<th scope="col"><${T} id="project" /></th>` : ''}<th scope="col"><${T} id="branch" /></th><th scope="col"><${T} id="commit" /> before</th><th scope="col"><${T} id="commit" /> after</th><th scope="col"><${T} id="uncommitted-changes" /></th></tr></thead><tbody>
+        ${steps.map(function (st) { var code = codeOf(st); return html`<tr><th scope="row"><a href=${'#step-' + text(st.id)}>${text(st.id)}. ${text(st.title)}</a></th>${width === 'projects' ? html`<td>${project(st.project)}</td>` : ''}<td><${Stated} of=${code.branch} withheld=${code.withheld === true} /></td><td><${Commit} of=${code.before} /></td><td><${Commit} of=${code.after} /></td><td>${changes(code)}</td></tr>`; })}
+      </tbody></table></div>`;
+    // One row per refactoring with the overall result of each group, without the metrics' values (4.13).
+    var results = one ? '' : html`<h2>Results</h2>
+      <div class="wide"><table class="results"><thead><tr><th scope="col"><${T} id="refactoring" /></th>${width === 'projects' ? html`<th scope="col"><${T} id="project" /></th>` : ''}<th scope="col"><${T} id="verdict" /></th>${GROUPS.map(function (g) { return html`<th scope="col"><${T} id=${g} /></th>`; })}<th scope="col"><${T} id="evidence-source" /></th></tr></thead><tbody>
+        ${steps.map(function (st) {
+          var rows = metricsOf(st), e = evidenceOf(rows), missing = unmeasured(rows);
+          return html`<tr data-valid=${lowered(st) ? 'false' : 'true'}><th scope="row"><a href=${'#step-' + text(st.id)}>${text(st.id)}. ${text(st.title)}</a>${lowered(st) ? html`<span class="q">not valid: the endpoint lowered the process</span>` : ''}</th>
+            ${width === 'projects' ? html`<td>${project(st.project)}</td>` : ''}
+            <td><${Mark} is=${verdictOf(st)} of="verdict" /></td>
+            ${GROUPS.map(function (g) { var o = overall(inGroup(rows, g)); return html`<td><${Mark} is=${o.is} of="overall-result" />${o.rows.length ? html`<span class="q">${count(o.rows.length, 'metric')}</span>` : ''}</td>`; })}
+            <td>${e.measured} measured, ${e.reported} reported${missing.length ? html`<span class="q">${count(missing.length, 'dimension')} not measured</span>` : ''}</td></tr>`; })}
+      </tbody></table></div>`;
+    var plural = width === 'projects' ? 's' : '';
+    return html`<main class="body set" data-width=${width}>
+      <p key="kicker" class="kicker"><${T} id="refactoring" /> report, ${width === 'run' ? 'one ' + lower('run') : width === 'project' ? 'one ' + lower('project') : count(projects.length, lower('project'))}</p>
+      <h1 key="title">${title}</h1>
+      <dl key="head" class="meta head">
+        <dt><${T} id="project" />${plural}</dt><dd>${projects.map(named).join(', ')}</dd>
+        ${one ? html`<dt><${T} id="repository" /></dt><dd><${Stated} of=${one.code.repository} code=${true} withheld=${one.code.withheld === true} /></dd>
+          <dt><${T} id="branch" /></dt><dd><${Stated} of=${one.code.branch} withheld=${one.code.withheld === true} /></dd>
+          <dt><${T} id="commit" /> before</dt><dd><${Commit} of=${one.code.before} full=${true} /></dd>
+          <dt><${T} id="commit" /> after</dt><dd><${Commit} of=${one.code.after} full=${true} /></dd>
+          <dt><${T} id="uncommitted-changes" /></dt><dd>${changes(one.code)}</dd>` : ''}
+        <dt><${T} id="author" /></dt><dd>${text(shown.author, 'not stated')}</dd>
+        <dt><${T} id="tool" /></dt><dd>${tools.length ? tools.join(', ') : writer}${tools.length && tools.indexOf(writer) < 0 ? html`<span class="q"> measured; the report was written by ${writer}</span>` : ''}</dd>
+        <dt><${T} id="report-date" /></dt><dd>${when(shown.as_of)}<span class="q"> ${store.shownFrom ? 'report loaded from ' + store.shownFrom : 'report written into this page'}</span></dd>
+      </dl>
+      <div key="bar" class="setbar noprint">
+        <label class="pick">Load another set<input type="file" accept=".json,application/json" onChange=${function (e) { var f = e.target.files && e.target.files[0]; if (f) load(f); e.target.value = ''; }} /></label>
+        <button type="button" onClick=${savePdf}>Save as PDF</button>
+        <span>A set file can also be dropped on this page.</span>
+      </div>
+      ${store.message ? html`<div key="notice" class="notice bad noprint" role="alert">${store.message} What was shown before is still shown.</div>` : ''}
+      <div key="code" class="part">${revisions}</div>
+      <section key="summary" class="part summary"><h2>Summary</h2>${kpis}</section>
+      <section key="results" class="part">${results}</section>
+      <section key="read" class="part"><h2>How to read this report</h2>
+        <dl class="gloss">${read.concat(GROUPS).map(function (id) { var t = term(id); return t ? html`<dt><${T} id=${id} /></dt><dd>${text(t.definition)}</dd>` : ''; })}</dl>
+        <p class="q">Every term is defined in the glossary, appendix C.</p></section>
+      <section key="notes" class="part">${things(shown.notes).length ? html`<h2>Author's notes</h2><p class="q">Written by hand; lesscode did not check them.</p><${Notes} notes=${shown.notes} />` : ''}</section>
+      <div key="steps" class="part">${steps.map(function (st) { return html`<${SetStep} key=${text(st.id)} step=${st} project=${project(st.project)} alone=${one !== null} />`; })}</div>
+      <section key="appendix-a" class="appendix">
+        <h2>Appendix A: all metrics</h2>
+        ${steps.map(function (st) { var rows = metricsOf(st); return html`<div key=${text(st.id)}>${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}
+          <div class="wide"><table><thead><tr><th scope="col"><${T} id="dimension" /></th><th scope="col"><${T} id="metric" /></th><th scope="col">Before</th><th scope="col">After</th><th scope="col"><${T} id="expected-change" /></th><th scope="col"><${T} id="metric-result" /></th><th scope="col"><${T} id="evidence-source" /></th><th scope="col">Source</th></tr></thead><tbody>
+            ${rows.map(function (r) { var none = r.result === 'not measured'; return html`<tr><td><${T} id=${r.dimension} /></td>${none ? html`<td class="none">none</td>` : html`<td>${typeof r.metric === 'string' ? html`<${T} id=${r.metric} />` : nameOf(r)}${customOf(r) ? html`<span class="q"> ${lower('custom-metric')}</span>` : ''}${typeof r.detail === 'string' && r.detail ? html`<span class="q"> ${r.detail}</span>` : ''}</td>`}<td class="num">${none ? '' : value(r.before)}</td><td class="num">${none ? '' : value(r.after)}</td><td>${typeof r.expected === 'string' && !none ? r.expected : ''}</td><td class="res"><${Mark} is=${r.result} of="metric-result" /></td><td>${none ? '' : text(r.evidence)}</td><td>${none || typeof r.source !== 'string' ? '' : r.evidence === 'measured' ? html`<code>${r.source}</code>` : r.source}</td></tr>`; })}
+          </tbody></table></div></div>`; })}
+      </section>
+      ${steps.some(function (st) { return fnsOf(st).length; }) ? html`<section key="appendix-b" class="appendix">
+        <h2>Appendix B: mutation results per function</h2>
+        ${steps.filter(function (st) { return fnsOf(st).length; }).map(function (st) { return html`<div key=${text(st.id)}>${one ? '' : html`<h3>${text(st.id)}. ${text(st.title)}</h3>`}<${MutantRows} rows=${fnsOf(st)} /></div>`; })}
+      </section>` : ''}
+      <section key="appendix-c" class="appendix">
+        <h2>Appendix C: glossary</h2>
+        <${Glossary} steps=${steps} />
+      </section>
+      <section key="appendix-d" class="appendix">
+        <h2>Appendix D: provenance</h2>
+        <dl class="facts">
+          <dt>Report</dt><dd>${store.shownFrom ? 'loaded from ' + store.shownFrom : 'written into this page'}</dd>
+          <dt><${T} id="author" /></dt><dd>${text(shown.author, 'not stated')}</dd>
+          <dt><${T} id="report-date" /></dt><dd>${when(shown.as_of)}</dd>
+          <dt>Written by</dt><dd><code>${writer}</code></dd>
+          <dt>Vocabulary</dt><dd><code>${text(voc.file)}</code>, ${count(Object.keys(terms()).length, 'term')} carried in this report, SHA-256 <code>${text(voc.sha256).slice(0, 16)}</code></dd>
+        </dl>
+        <div class="wide"><table><thead><tr><th scope="col">Input</th><th scope="col">Kind</th><th scope="col">SHA-256</th></tr></thead><tbody>
+          ${inputs.map(function (x) { return html`<tr><td><code>${text(x.name)}</code></td><td>${text(x.kind)}</td><td><code>${text(x.sha256).slice(0, 16)}</code></td></tr>`; })}
+        </tbody></table></div>
+      </section>
+    </main>`;
+  }
+
+  function App() {
+    var tick = useState(0);
+    useEffect(function () { var l = function () { tick[1](function (x) { return x + 1; }); }; store.listeners.push(l); return function () { store.listeners = store.listeners.filter(function (x) { return x !== l; }); }; }, []);
+    // Each set is drawn afresh, not changed into from the one before: the parts of two sets differ.
+    if (store.shown) return html`<${SetPage} key=${store.loads} shown=${store.shown} />`;
+    var state = stateOf();
+    if (state === 'cannot-read') return html`<${CannotRead} why=${store.problem} />`;
+    if (state === 'waiting') return html`<${Waiting} />`;
+    return html`<${Run} s=${store.snapshot} state=${state} />`;
+  }
+  // Drawing must not leave a blank page: a failure becomes the state "cannot read".
+  function Guard() {}
+  Guard.prototype = Object.create(P.Component.prototype);
+  Guard.prototype.componentDidCatch = function (error) { seen.failures += 1; store.problem = 'Drawing the page failed: ' + String(error && error.message || error); this.setState({}); note(); };
+  Guard.prototype.render = function () { return store.problem && stateOf() === 'cannot-read' ? html`<${CannotRead} why=${store.problem} />` : html`<${App} />`; };
+  P.render(html`<${Guard} />`, document.getElementById('app'));
+  note();
+})();
+</script>
+</body>
+</html>
