@@ -418,15 +418,15 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Depends: 3.2, 6.2_
   - _Requirements: 12.1, 12.5, 12.6, 8.1, 8.5_
 
-- [ ] 7. The PDF by command
-- [ ] 7.1 (P) Finding a browser that is already there
+- [x] 7. The PDF by command
+- [x] 7.1 (P) Finding a browser that is already there
   - The order: the path the person gave; the environment variable; the names of Chrome, Chromium
     and Edge on the search path; on Windows their usual places. Nothing is downloaded or installed.
   - When none is found, the answer lists what was looked for and where.
   - Done when tests show the order with stand-in files and the list when nothing is there.
   - _Boundary: dashboard::pdf_
   - _Requirements: 7.4, 7.5_
-- [ ] 7.2 Driving the browser under a time limit (can fail)
+- [x] 7.2 Driving the browser under a time limit (can fail)
   - The browser is started without a window, with a profile directory of its own, on the address
     of the page with the print mark, and asked to print to a file beside the place of the PDF.
   - At the time limit the browser and whatever it started are stopped. The profile directory is
@@ -440,7 +440,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     directory is left in any case.
   - _Boundary: dashboard::pdf_
   - _Requirements: 7.3, 7.6_
-- [ ] 7.3 `step set-pdf`
+- [x] 7.3 `step set-pdf`
   - The command takes a set, the place for the PDF, and optionally a browser, a time limit and the
     wish to overwrite. It reads and checks the set, writes the page into a directory of its own,
     prints it, and removes the directory.
@@ -451,7 +451,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: step set-pdf_
   - _Depends: 6.1, 7.2_
   - _Requirements: 7.1, 7.5, 7.6, 7.7, 8.1, 8.2, 8.5_
-- [ ] 7.4 A real browser, on Windows and on Linux
+- [x] 7.4 A real browser, on Windows and on Linux
   - With a browser that is found, the PDF of a set is made and its text holds the count of
     functions of every drawing and the names along the rims, no control's text, and the folded
     table. Where no browser is found the check is skipped and says why.

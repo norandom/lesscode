@@ -1,0 +1,40 @@
+# report-set task 7.4: `step set-pdf` on Linux, once, with the Chromium of Debian 12 and without a
+# network. `build` makes lesscode-core and the PDF tests in a volume of the Linux side; `print`
+# runs them with no network. The source is mounted read-only. run.ps1 beside this file drives it;
+# by hand:
+#
+#   $env:OUT_DIR = 'D:\BuildArtifacts\lesscode\report-set-group7\7.4'   # a new, empty directory
+#   docker compose -f docs/experiments/report-set/pdf/compose.yaml run --rm build
+#   docker compose -f docs/experiments/report-set/pdf/compose.yaml run --rm print
+#   docker compose -f docs/experiments/report-set/pdf/compose.yaml down --volumes --rmi local
+name: lesscode-report-set-pdf
+
+services:
+  build:
+    image: rust:1.98.1-bookworm
+    working_dir: /src/native
+    volumes:
+      - ../../../../native:/src/native:ro
+      # The report's vocabulary, which the core takes in as text (decision D10).
+      - ../../../../.kiro/vocabulary.toml:/src/.kiro/vocabulary.toml:ro
+      - ./build.sh:/build.sh:ro
+      - ${OUT_DIR:?set OUT_DIR to a new directory under D:\BuildArtifacts\lesscode}:/out
+      - target:/target
+      - cargo-registry:/usr/local/cargo/registry
+    environment:
+      CARGO_TARGET_DIR: /target
+    command: ["sh", "/build.sh"]
+  print:
+    build: .
+    image: lesscode-report-set-pdf/print:7.4
+    network_mode: none
+    volumes:
+      - ../../../../native:/src/native:ro
+      - ./print.sh:/print.sh:ro
+      - ${OUT_DIR:?set OUT_DIR}:/out
+      - target:/target:ro
+    command: ["bash", "/print.sh"]
+
+volumes:
+  target:
+  cargo-registry:

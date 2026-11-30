@@ -183,6 +183,14 @@ fn remove(work: &Path) -> Result<(), String> {
     Err(format!("{} could not be removed: {last}", work.display()))
 }
 
+/// The browser's last line of output, as the reason it gives, cut to a line's length.
+fn last_said(output: &str) -> String {
+    match output.lines().map(str::trim).rfind(|line| !line.is_empty()) {
+        Some(line) => format!("; it said: {}", line.chars().take(300).collect::<String>()),
+        None => String::new(),
+    }
+}
+
 /// The browser's command: no window, its own profile, the print into `part`, the page's address.
 fn command(program: &str, profile: &Path, part: &Path, page: &Path) -> Vec<String> {
     let mut command = vec![program.to_owned()];
@@ -216,8 +224,9 @@ pub fn print(browser: &Path, page: &Path, pdf: &Path, seconds: u64) -> Result<()
             "{shown} was stopped at the time limit of {seconds} s"
         )),
         (None, false) if !fs::read(&part).is_ok_and(|b| whole(&b)) => Err(format!(
-            "{shown} ended after {:.1} s without a whole PDF",
-            done.seconds
+            "{shown} ended after {:.1} s without a whole PDF{}",
+            done.seconds,
+            last_said(&done.output)
         )),
         (None, false) => fs::rename(&part, pdf).map_err(|e| format!("{}: {e}", pdf.display())),
     };

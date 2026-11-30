@@ -181,6 +181,11 @@ fn a_browser_that_writes_nothing_or_half_a_pdf_leaves_no_file() {
         let browser = scratch.browser(what);
         let why = not_printed(print(&browser, &scratch.page(), &scratch.pdf(), 30));
         assert!(why.contains("without a whole PDF"), "{what}: {why}");
+        let said = format!("; it said: stand_in_browser: no whole page printed (browser-{what})");
+        assert!(
+            why.ends_with(&said),
+            "the browser's reason is passed on: {why}"
+        );
         assert!(
             scratch.left_in_out().is_empty(),
             "{what}: {:?}",
@@ -405,4 +410,113 @@ fn a_refused_set_or_a_place_in_the_way_ends_with_3_and_writes_nothing() {
     // A time limit of no seconds is not taken.
     let (code, _, _) = scratch.set_pdf(&[&args[..], &[&"--seconds", &"0"]].concat(), &[]);
     assert_eq!(code, Some(3));
+}
+
+// --- A real browser (task 7.4) -----------------------------------------------------------------
+
+/// The fixed set of six refactorings with eight drawings, beside the page.
+const SET_SIX: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/page/set-six.json");
+
+#[test]
+fn a_real_browser_prints_the_set_of_six_where_one_is_found() {
+    let browser = match lesscode_core::dashboard::pdf::find(None) {
+        Ok(browser) => browser,
+        Err(none) => {
+            eprintln!("skipped: no real browser to print with ({none})");
+            return;
+        }
+    };
+    let scratch = Scratch::new("real");
+    let began = Instant::now();
+    let args: [&dyn AsRef<OsStr>; 7] = [
+        &SET_SIX,
+        &"--out",
+        &scratch.pdf(),
+        &"--browser",
+        &browser,
+        &"--seconds",
+        &"120",
+    ];
+    let (code, stdout, stderr) = scratch.set_pdf(&args, &[]);
+    assert_eq!(code, Some(0), "{}: {stderr}", browser.display());
+    assert!(stdout.contains("The PDF is at"), "{stdout}");
+    let pdf = fs::read(scratch.pdf()).unwrap();
+    let tail = &pdf[pdf.len().saturating_sub(1024)..];
+    assert!(pdf.starts_with(b"%PDF") && tail.windows(5).any(|w| w == b"%%EOF"));
+    assert_eq!(
+        scratch.left_in_out(),
+        ["report.pdf"],
+        "nothing else is left"
+    );
+    eprintln!(
+        "{} printed the set of six in {:.1} s: {} bytes",
+        browser.display(),
+        began.elapsed().as_secs_f64(),
+        pdf.len()
+    );
+}
+
+/// How many processes other than the one asking have `text` in their command line.
+fn processes_naming(text: &str) -> usize {
+    if cfg!(windows) {
+        let query = format!(
+            "@(Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.Contains('{}') }}).Count",
+            text.replace('\'', "''")
+        );
+        let out = Command::new("powershell")
+            .args(["-NoProfile", "-NonInteractive", "-Command", &query])
+            .output()
+            .unwrap();
+        String::from_utf8_lossy(&out.stdout).trim().parse().unwrap()
+    } else {
+        let all = fs::read_dir("/proc").unwrap().filter_map(|e| e.ok());
+        let pids = all.filter_map(|e| e.file_name().to_str()?.parse::<u32>().ok());
+        let naming = |pid: &u32| {
+            let line = fs::read(format!("/proc/{pid}/cmdline")).unwrap_or_default();
+            String::from_utf8_lossy(&line).contains(text) && running(*pid)
+        };
+        pids.filter(naming).count()
+    }
+}
+
+#[test]
+fn a_real_browser_on_a_page_that_never_finishes_is_stopped_and_nothing_of_it_is_left() {
+    let browser = match lesscode_core::dashboard::pdf::find(None) {
+        Ok(browser) => browser,
+        Err(none) => {
+            eprintln!("skipped: no real browser to stop ({none})");
+            return;
+        }
+    };
+    let scratch = Scratch::new("real-hang");
+    let page = scratch.root.join("in/hang.html");
+    let script = "<!doctype html><title>never done</title><script>while (true) {}</script>";
+    fs::write(&page, script).unwrap();
+    let out = scratch.root.join("out").display().to_string();
+    let pdf = scratch.pdf();
+    let printing = std::thread::spawn(move || print(&browser, &page, &pdf, 6));
+    std::thread::sleep(Duration::from_secs(3));
+    let while_running = processes_naming(&out);
+    let why = not_printed(printing.join().unwrap());
+    assert!(why.contains("stopped at the time limit of 6 s"), "{why}");
+    assert!(
+        while_running > 0,
+        "the look at processes sees the browser while it runs"
+    );
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let mut left = processes_naming(&out);
+    while left > 0 && Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(250));
+        left = processes_naming(&out);
+    }
+    assert_eq!(
+        left, 0,
+        "{while_running} processes while it ran; {left} left"
+    );
+    assert!(
+        scratch.left_in_out().is_empty(),
+        "{:?}",
+        scratch.left_in_out()
+    );
+    eprintln!("{while_running} processes of the browser while it ran, none left");
 }

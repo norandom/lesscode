@@ -9,6 +9,8 @@
 //! - `nothing`: writes nothing and ends with 0;
 //! - `hangs`: starts a child of its own, and both wait for ever.
 //!
+//! Except for `writes`, it first says on standard error that it printed no whole page.
+//!
 //! Beside itself it writes `seen.json` (its arguments, its working directory, and whether the
 //! directory `--user-data-dir=` names was there) and, for `hangs`, `pids.txt` with both process
 //! numbers.
@@ -48,6 +50,9 @@ fn main() -> ExitCode {
     if std::fs::write(beside.join("seen.json"), seen.to_string()).is_err() {
         eprintln!("stand_in_browser: what was seen cannot be written");
         return ExitCode::from(2);
+    }
+    if !stem.contains("writes") {
+        eprintln!("stand_in_browser: no whole page printed ({stem})");
     }
     let out = value(&args, "--print-to-pdf=").map(PathBuf::from);
     let written = match (stem.as_str(), &out) {
