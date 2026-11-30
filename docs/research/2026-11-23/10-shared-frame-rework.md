@@ -161,3 +161,13 @@ first before-and-after example with all six lenses filled, on one type. A subsys
 
 The design of the change and what it does not close are written before the code; the allowance in
 tokens is set beforehand; no gain in size or decisions is claimed.
+
+## Amendment, 2026-11-30, about 13:45 Europe/Berlin: 12 calls at the accepted commit
+
+Found in task 8.1 of the report set ([R210](../2026-11-30/05-example-and-docs.md)). Row 6 and the table of
+the six lenses give 8 to 11 call edges. `scope-after.json` in the output directory was measured before the
+second commit: its totals (17 functions, 100 calls, 11 edges) are those of the refused commit `18c9043`. The
+second commit made `publish` call `self.version()`, and the accepted commit `e02154e` has 17 functions and
+12 call edges, measured again on 2026-11-30 with `deconvolute measure-scope` on the copies in
+`D:\BuildArtifacts\lesscode\run-dashboard\shared-frame\mid` and `after`. The text above is left as it was
+written.

@@ -1,6 +1,20 @@
 # Research log
 
-## Latest · R209 `step set-pdf` prints a set with a browser that is already there, on Windows with Edge and on Linux with Chromium; as root in a container Chromium needs a switch the tool does not give (2026-11-30)
+## Latest · R210 The example of six refactorings is made again by the checks at three widths; the documentation says how to make a set and what its files hold; one stop of a real browser took longer than the test waits (2026-11-30)
+
+Task group 8 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
+
+- **The example.** [docs/examples/report-set](../examples/report-set/README.md) holds the six refactorings of the progress report of 26 November: five step files with their receipts, one report page and the notes, and the set and page across three projects, for drift-rdp and for one refactoring. The Python project is shown by counts only, and none of its 13 file names or 216 function names is in a committed file.
+- **Kept true.** A test makes all three sets and pages again from the committed inputs and compares them byte for byte, the tool's version aside; one changed number of one input makes it fail. The real-browser test prints the example.
+- **Open points settled.** 7.5% fewer tokens are the lifecycle monitors', 9.8% the report envelope's (R87). `SharedFrame` has 12 calls after the rework; the 11 of R173 and R199 counts the commit the tool refused. Both entries carry amendments.
+- **Documentation.** A section of [docs/steps.md](../steps.md) gives one command for each use of a set, the browsers the PDF command looks for and the switch Chromium needs as root in a container; [docs/report-set.md](../report-set.md) describes the step file, the notes file and the set for other programs. Every command was run as written on the example.
+- **Found on the way.** In one full run the test that stops Edge on a page that never finishes saw one process 10 s after the stop. Twenty runs under CPU load showed every child ending within 5 s of the main process; no escaped process is shown. Left for the owner, with three ways to go.
+- **Checks.** Windows: 663 tests in the second full run, 78 browser checks. Linux through Dagger: every check passes, 662 tests and 1 skipped.
+- **Deviations for the owner.** Nine. Chiefly: two custom metrics in the example, not three, because R173 gives `SharedFrame`'s token totals; the check is a test file of its own; the tool's version is not compared.
+
+[Entry](2026-11-30/05-example-and-docs.md).
+
+## R209 `step set-pdf` prints a set with a browser that is already there, on Windows with Edge and on Linux with Chromium; as root in a container Chromium needs a switch the tool does not give (2026-11-30)
 
 Task group 7 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 

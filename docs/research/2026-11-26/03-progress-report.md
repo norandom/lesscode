@@ -99,3 +99,11 @@ owner's private page has the same label and is not changed.
 
 The same run showed that the fixture `native/page/shared-frame.json` has 12 calls after the
 `SharedFrame` rework where the table says 11. Which is right was not looked into.
+
+## Amendment, 2026-11-30, about 13:45 Europe/Berlin: which subsystem, and 11 or 12 calls
+
+Both points the amendment above left open are settled in task 8.1 of the report set
+([R210](../2026-11-30/05-example-and-docs.md)). The 7.5% fewer tokens are the lifecycle monitors' (11,241 to
+10,400), the 9.8% the report envelope's (11,132 to 10,036), by R87 and its receipts. `SharedFrame` has 12
+calls after the rework: the table's 11, taken from R173, counts the first commit, which the tool refused.
+R173 carries an amendment. The report and the owner's private page are not changed.
