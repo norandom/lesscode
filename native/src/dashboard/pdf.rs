@@ -2,10 +2,19 @@
 //! tasks 7.1 and 7.2; design, "`dashboard::pdf`").
 //!
 //! `find` looks for a Chromium-based browser in a fixed order; nothing is downloaded or installed.
+//! `print` starts it without a window, with a profile directory of its own, on the page's address
+//! with the print mark, under a time limit. At the limit the command runner of core stops the
+//! browser and whatever it started. What the browser writes stays in one directory beside the PDF's
+//! place, which is removed in every case; the PDF is moved into place only when it is whole.
 
+use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fmt;
+use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
+
+use crate::adapters::driver::process;
 
 /// The variable that names a browser when `--browser` is not given.
 pub const VARIABLE: &str = "LESSCODE_BROWSER";
@@ -26,6 +35,19 @@ const TAILS: [&str; 3] = [
     r"Google\Chrome\Application\chrome.exe",
     r"Chromium\Application\chrome.exe",
     r"Microsoft\Edge\Application\msedge.exe",
+];
+
+/// What the browser is told besides where to print: no window, no first-run questions, no
+/// extensions, no fetching in the background, no header or footer on the sheets.
+const SWITCHES: [&str; 8] = [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--no-pdf-header-footer",
 ];
 
 /// Why no PDF was made.
@@ -98,10 +120,141 @@ fn find_in(
     Err(NotMade::NoBrowser { looked_for })
 }
 
+fn not_printed(why: String) -> NotMade {
+    NotMade::NotPrinted { why }
+}
+
+/// The address of a page file, with the mark that makes the page lay itself out for print.
+fn address(page: &Path) -> String {
+    let mut path = page.as_os_str().as_encoded_bytes().to_vec();
+    if cfg!(windows) {
+        path.iter_mut()
+            .filter(|b| **b == b'\\')
+            .for_each(|b| *b = b'/');
+    }
+    // A verbatim path of Windows: `//?/UNC/host/share/...` or `//?/D:/...`.
+    let (head, path) = match path.strip_prefix(b"//?/UNC/") {
+        Some(rest) => ("file://", rest.to_vec()),
+        None => match path.strip_prefix(b"//?/") {
+            Some(rest) => ("file:///", rest.to_vec()),
+            None if path.starts_with(b"/") => ("file://", path),
+            None => ("file:///", path),
+        },
+    };
+    let mut text = head.to_owned();
+    for byte in path {
+        match byte.is_ascii_alphanumeric() || b"-._~/:".contains(&byte) {
+            true => text.push(byte as char),
+            false => text.push_str(&format!("%{byte:02X}")),
+        }
+    }
+    text + "#print"
+}
+
+/// A PDF that begins as one and has its end mark near its end.
+fn whole(bytes: &[u8]) -> bool {
+    let tail = &bytes[bytes.len().saturating_sub(1024)..];
+    bytes.starts_with(b"%PDF") && tail.windows(5).any(|w| w == b"%%EOF")
+}
+
+/// The directory beside the PDF's place where the browser keeps its profile and its print.
+fn work_of(pdf: &Path) -> Result<PathBuf, NotMade> {
+    let shown = pdf.display();
+    let name = pdf
+        .file_name()
+        .ok_or_else(|| not_printed(format!("{shown} names no file")))?;
+    let place = std::path::absolute(pdf).map_err(|e| not_printed(format!("{shown}: {e}")))?;
+    let dir = place.parent().unwrap_or(Path::new("."));
+    let name = format!(".{}.print-{}", name.to_string_lossy(), std::process::id());
+    Ok(dir.join(name))
+}
+
+/// Removes the directory; a browser that just ended may hold its profile for a moment.
+fn remove(work: &Path) -> Result<(), String> {
+    let mut last = String::new();
+    for _ in 0..100 {
+        match fs::remove_dir_all(work) {
+            Ok(()) => return Ok(()),
+            Err(_) if !work.exists() => return Ok(()),
+            Err(e) => last = e.to_string(),
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    Err(format!("{} could not be removed: {last}", work.display()))
+}
+
+/// The browser's command: no window, its own profile, the print into `part`, the page's address.
+fn command(program: &str, profile: &Path, part: &Path, page: &Path) -> Vec<String> {
+    let mut command = vec![program.to_owned()];
+    command.extend(SWITCHES.map(str::to_owned));
+    command.push(format!("--user-data-dir={}", profile.display()));
+    command.push(format!("--print-to-pdf={}", part.display()));
+    command.push(address(page));
+    command
+}
+
+/// Prints `page` to `pdf` with `browser`, waiting at most `seconds`. A file at `pdf` is written
+/// over; the caller decides whether one may be. In every case the browser's directory is removed,
+/// and nothing is at `pdf` unless the PDF was whole.
+pub fn print(browser: &Path, page: &Path, pdf: &Path, seconds: u64) -> Result<(), NotMade> {
+    let shown = browser.display();
+    let program = browser
+        .to_str()
+        .ok_or_else(|| not_printed(format!("{shown} is not a path in Unicode")))?;
+    let page =
+        fs::canonicalize(page).map_err(|e| not_printed(format!("{}: {e}", page.display())))?;
+    let work = work_of(pdf)?;
+    let (profile, part) = (work.join("profile"), work.join("print.pdf"));
+    let _ = fs::remove_dir_all(&work);
+    fs::create_dir_all(&profile).map_err(|e| not_printed(format!("{}: {e}", profile.display())))?;
+    let command = command(program, &profile, &part, &page);
+    let limit = Duration::from_secs(seconds);
+    let done = process::run(&command, &work, &BTreeMap::new(), limit);
+    let printed = match (&done.launch_error, done.timed_out) {
+        (Some(why), _) => Err(format!("{shown} did not start: {why}")),
+        (None, true) => Err(format!(
+            "{shown} was stopped at the time limit of {seconds} s"
+        )),
+        (None, false) if !fs::read(&part).is_ok_and(|b| whole(&b)) => Err(format!(
+            "{shown} ended after {:.1} s without a whole PDF",
+            done.seconds
+        )),
+        (None, false) => fs::rename(&part, pdf).map_err(|e| format!("{}: {e}", pdf.display())),
+    };
+    match (printed, remove(&work)) {
+        (Ok(()), Ok(())) => Ok(()),
+        (Ok(()), Err(left)) => {
+            let _ = fs::remove_file(pdf);
+            Err(not_printed(left))
+        }
+        (Err(why), _) => Err(not_printed(why)),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs;
+
+    #[test]
+    fn the_address_is_a_file_address_with_the_print_mark() {
+        if cfg!(windows) {
+            let page = Path::new(r"\\?\D:\a b\set#1.html");
+            assert_eq!(address(page), "file:///D:/a%20b/set%231.html#print");
+            let page = Path::new(r"\\?\UNC\host\share\p.html");
+            assert_eq!(address(page), "file://host/share/p.html#print");
+        } else {
+            let page = Path::new("/tmp/a b/set#1.html");
+            assert_eq!(address(page), "file:///tmp/a%20b/set%231.html#print");
+        }
+    }
+
+    #[test]
+    fn a_pdf_is_whole_with_its_head_and_its_end_mark() {
+        assert!(whole(b"%PDF-1.4\n...\n%%EOF\n"));
+        assert!(!whole(b"%PDF-1.4\n... cut"));
+        assert!(!whole(b"<html>%%EOF"));
+        assert!(!whole(b""));
+    }
 
     /// A directory of its own for one test, with empty files as the browsers.
     fn scratch(name: &str) -> PathBuf {

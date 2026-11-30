@@ -455,7 +455,7 @@
    "path": "dashboard/pdf.rs",
    "max_logical_units": 300,
    "owner": "report-set",
-   "allocation": "The PDF of a page: finding a browser that is already there, in a fixed order (task 7.1; requirements 7.4, 7.5)",
+   "allocation": "The PDF of a page: finding a browser that is already there, in a fixed order; driving it without a window, with a profile directory of its own beside the PDF's place, under a time limit through the command runner of core; the PDF moved into place only when whole (tasks 7.1, 7.2; requirements 7.3 to 7.6)",
    "disposition": null
   },
   {
