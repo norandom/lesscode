@@ -813,6 +813,13 @@
    "disposition": null
   },
   {
+   "path": "step/set_pdf.rs",
+   "max_logical_units": 300,
+   "owner": "report-set",
+   "allocation": "The command step set-pdf: the set read and checked, its page written into a directory of its own beside the PDF's place and printed there; exit 3 for a refused set or a file in the way, 2 for no browser or no PDF in time, with no file written (task 7.3; requirements 7.1, 7.5 to 7.7, 8.1, 8.2, 8.5)",
+   "disposition": null
+  },
+  {
    "path": "step/set_inputs.rs",
    "max_logical_units": 300,
    "owner": "report-set",

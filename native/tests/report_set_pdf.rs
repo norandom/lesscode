@@ -1,10 +1,15 @@
 //! The PDF by command (`.kiro/specs/report-set`, group 7): a browser driven under a time limit,
 //! with a stand-in program as the browser (example `stand_in_browser`).
 
-use lesscode_core::dashboard::pdf::{print, NotMade};
+mod set_support;
+
+use lesscode_core::dashboard::pdf::{print, NotMade, NAMES};
 use serde_json::Value;
+use set_support::{Scratch as Inputs, STEP_FILES};
+use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::time::{Duration, Instant};
 
 /// The stand-in, built beside this test binary.
@@ -61,6 +66,40 @@ impl Scratch {
 
     fn seen(&self) -> Value {
         serde_json::from_slice(&fs::read(self.root.join("browser/seen.json")).unwrap()).unwrap()
+    }
+
+    /// A set of one, written by `step set` from the step file of the fixtures into `in`.
+    fn set(&self) -> PathBuf {
+        let inputs = Inputs::new(&format!(
+            "pdf-{}",
+            self.root.file_name().unwrap().to_string_lossy()
+        ));
+        let set = self.root.join("in/set.json");
+        let (code, _, stderr) = inputs.set(&[&inputs.input(STEP_FILES[0]), &"--out", &set]);
+        assert_eq!(code, Some(0), "{stderr}");
+        set
+    }
+
+    /// `step set-pdf` with `args` from the scratch directory, with `env` added to its
+    /// environment: exit code, standard output and error.
+    fn set_pdf(
+        &self,
+        args: &[&dyn AsRef<OsStr>],
+        env: &[(&str, &OsStr)],
+    ) -> (Option<i32>, String, String) {
+        let output = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+            .args(["step", "set-pdf"])
+            .args(args.iter().map(|a| a.as_ref()))
+            .envs(env.iter().copied())
+            .current_dir(&self.root)
+            .output()
+            .unwrap();
+        let text = |bytes: Vec<u8>| String::from_utf8(bytes).unwrap();
+        (
+            output.status.code(),
+            text(output.stdout),
+            text(output.stderr),
+        )
     }
 }
 
@@ -194,4 +233,176 @@ fn a_browser_that_does_not_start_leaves_no_file() {
         "{:?}",
         scratch.left_in_out()
     );
+}
+
+// --- `step set-pdf` through the binary (task 7.3) ---------------------------------------------
+
+#[test]
+fn the_pdf_of_a_set_is_written_at_the_place_named_and_its_place_is_printed() {
+    let scratch = Scratch::new("cmd-writes");
+    let (set, browser) = (scratch.set(), scratch.browser("writes"));
+    let before = fs::read(&set).unwrap();
+    let (code, stdout, stderr) = scratch.set_pdf(
+        &[&set, &"--out", &scratch.pdf(), &"--browser", &browser],
+        &[],
+    );
+    assert_eq!(code, Some(0), "{stderr}");
+    assert_eq!(
+        stdout.trim(),
+        format!("The PDF is at {}", scratch.pdf().display())
+    );
+    assert!(fs::read(scratch.pdf()).unwrap().starts_with(b"%PDF"));
+    assert_eq!(
+        scratch.left_in_out(),
+        ["report.pdf"],
+        "nothing else is written"
+    );
+    assert_eq!(fs::read(&set).unwrap(), before, "the set is as it was");
+    let in_dir: Vec<_> = fs::read_dir(scratch.root.join("in")).unwrap().collect();
+    assert_eq!(
+        in_dir.len(),
+        2,
+        "the page and the set of the scratch, nothing more"
+    );
+    let seen = scratch.seen();
+    let address = seen["args"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .as_str()
+        .unwrap();
+    assert!(
+        address.ends_with("/set.html#print"),
+        "the set's page was printed: {address}"
+    );
+}
+
+#[test]
+fn a_browser_that_makes_no_pdf_in_time_ends_with_2_and_writes_nothing() {
+    for (what, seconds, says) in [
+        ("nothing", "30", "without a whole PDF"),
+        ("hangs", "2", "stopped at the time limit of 2 s"),
+    ] {
+        let scratch = Scratch::new(&format!("cmd-{what}"));
+        let (set, browser) = (scratch.set(), scratch.browser(what));
+        let args: [&dyn AsRef<OsStr>; 7] = [
+            &set,
+            &"--out",
+            &scratch.pdf(),
+            &"--browser",
+            &browser,
+            &"--seconds",
+            &seconds,
+        ];
+        let (code, stdout, stderr) = scratch.set_pdf(&args, &[]);
+        assert_eq!(code, Some(2), "{what}: {stderr}");
+        assert!(
+            stderr.contains("no PDF was made") && stderr.contains(says),
+            "{what}: {stderr}"
+        );
+        assert!(stdout.is_empty(), "{what}: {stdout}");
+        assert!(
+            scratch.left_in_out().is_empty(),
+            "{what}: {:?}",
+            scratch.left_in_out()
+        );
+    }
+}
+
+#[test]
+fn no_browser_ends_with_2_and_says_what_was_looked_for_and_where() {
+    let scratch = Scratch::new("cmd-none");
+    let set = scratch.set();
+    let empty = scratch.root.join("browser");
+    let missing = empty.join("chrome-not-there");
+    let (code, _, stderr) = scratch.set_pdf(
+        &[&set, &"--out", &scratch.pdf(), &"--browser", &missing],
+        &[],
+    );
+    assert_eq!(code, Some(2), "{stderr}");
+    assert!(
+        stderr.contains(&format!("{} (given with --browser)", missing.display())),
+        "{stderr}"
+    );
+    let nowhere = empty.as_os_str();
+    let env = [
+        ("LESSCODE_BROWSER", OsStr::new("")),
+        ("PATH", nowhere),
+        ("ProgramFiles", nowhere),
+        ("ProgramFiles(x86)", nowhere),
+        ("LOCALAPPDATA", nowhere),
+    ];
+    let (code, _, stderr) = scratch.set_pdf(&[&set, &"--out", &scratch.pdf()], &env);
+    assert_eq!(code, Some(2), "{stderr}");
+    for name in NAMES {
+        assert!(
+            stderr.contains(&format!(
+                "{name}{} on the search path",
+                std::env::consts::EXE_SUFFIX
+            )),
+            "{stderr}"
+        );
+    }
+    assert!(
+        stderr.contains("--browser") && stderr.contains("LESSCODE_BROWSER"),
+        "{stderr}"
+    );
+    assert!(
+        scratch.left_in_out().is_empty(),
+        "{:?}",
+        scratch.left_in_out()
+    );
+}
+
+#[test]
+fn a_refused_set_or_a_place_in_the_way_ends_with_3_and_writes_nothing() {
+    let scratch = Scratch::new("cmd-refused");
+    let (set, browser) = (scratch.set(), scratch.browser("writes"));
+    let newer = scratch.root.join("in/newer.json");
+    let text = fs::read_to_string(&set)
+        .unwrap()
+        .replacen("\"schema\": 1", "\"schema\": 99", 1);
+    fs::write(&newer, text).unwrap();
+    let (code, _, stderr) = scratch.set_pdf(
+        &[&newer, &"--out", &scratch.pdf(), &"--browser", &browser],
+        &[],
+    );
+    assert_eq!(code, Some(3), "{stderr}");
+    assert!(
+        stderr.contains("newer.json") && stderr.contains("schema"),
+        "{stderr}"
+    );
+    assert!(
+        scratch.left_in_out().is_empty(),
+        "{:?}",
+        scratch.left_in_out()
+    );
+    // A file in the way stays without --force and is written over with it.
+    fs::write(scratch.pdf(), "kept").unwrap();
+    let args: [&dyn AsRef<OsStr>; 5] = [&set, &"--out", &scratch.pdf(), &"--browser", &browser];
+    let (code, _, stderr) = scratch.set_pdf(&args, &[]);
+    assert_eq!(code, Some(3), "{stderr}");
+    assert!(
+        stderr.contains("report.pdf") && stderr.contains("--force"),
+        "{stderr}"
+    );
+    assert_eq!(fs::read_to_string(scratch.pdf()).unwrap(), "kept");
+    let (code, _, stderr) = scratch.set_pdf(&[&args[..], &[&"--force"]].concat(), &[]);
+    assert_eq!(code, Some(0), "{stderr}");
+    assert!(fs::read(scratch.pdf()).unwrap().starts_with(b"%PDF"));
+    // The set is never the place of the PDF, even with --force.
+    let (code, _, stderr) = scratch.set_pdf(
+        &[&set, &"--out", &set, &"--browser", &browser, &"--force"],
+        &[],
+    );
+    assert_eq!(code, Some(3), "{stderr}");
+    assert!(stderr.contains("is the set"), "{stderr}");
+    assert!(
+        fs::read_to_string(&set).unwrap().contains("\"steps\""),
+        "the set is as it was"
+    );
+    // A time limit of no seconds is not taken.
+    let (code, _, _) = scratch.set_pdf(&[&args[..], &[&"--seconds", &"0"]].concat(), &[]);
+    assert_eq!(code, Some(3));
 }

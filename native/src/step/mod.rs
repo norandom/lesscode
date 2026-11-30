@@ -37,6 +37,7 @@ pub mod reports;
 pub mod revisions;
 pub mod set;
 pub mod set_inputs;
+pub mod set_pdf;
 mod set_stated;
 pub mod signers;
 pub mod sshsig;
@@ -65,6 +66,8 @@ pub enum StepCommand {
     Reports(reports::ReportsArgs),
     /// Write one file that holds several refactorings, and the page that shows them.
     Set(set::SetArgs),
+    /// Write the PDF of a set with a browser that is already on the machine.
+    SetPdf(set_pdf::SetPdfArgs),
     /// Install a pre-push hook that runs the budgets and the step guard.
     InstallHook(hook::InstallHookArgs),
     /// What the installed hook runs: budgets, step guard, spec audit.
@@ -81,6 +84,7 @@ pub fn run(command: StepCommand) -> Result<u8, String> {
         StepCommand::Record(args) => record::run_record(args),
         StepCommand::Reports(args) => reports::run_reports(args),
         StepCommand::Set(args) => set::run_set(args),
+        StepCommand::SetPdf(args) => set_pdf::run_set_pdf(args),
         StepCommand::InstallHook(args) => hook::run_install_hook(args),
         StepCommand::PrePush(args) => hook::run_pre_push_hook(args),
     }
