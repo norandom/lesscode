@@ -463,7 +463,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Depends: 7.3_
   - _Requirements: 7.2, 7.3, 7.8_
 
-- [ ] 8. The example and the documentation
+- [x] 8. The example and the documentation
 - [x] 8.1 The example: the six reworks of the progress report, kept true by the checks
   - The repository holds the inputs, the set and the page made from them: one report page of the
     tool, five step files, a notes file with the labels. The Python project is shown by counts
@@ -484,7 +484,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     committed file.
   - _Depends, amended: 6.3, 6.4, 7.4_
   - _Requirements, amended: 9.3, 9.4, 9.6_
-- [ ] 8.2 How to make a set, and the three formats
+- [x] 8.2 How to make a set, and the three formats
   - The documentation of the step commands gets a section with one command each for: making a set,
     leaving a project's names out, writing notes and labels, loading a set in the page, and getting
     the PDF. It names the browsers the PDF command can use and how to point it at one.

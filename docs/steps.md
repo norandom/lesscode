@@ -456,6 +456,120 @@ groups the changed files of a diff into ranked flows, from syntax trees and call
 large change is read in an order that makes sense. It has a command line, a desktop app and a VS Code
 extension.
 
+## Several refactorings in one report: `step set` and `step set-pdf`
+
+A report set is one JSON file that holds several refactorings, from one project or from several, with
+their metrics before and after. `step set` makes it, and with `--page` also the page that shows it.
+`step set-pdf` prints a set to a PDF. The formats of the set and of its inputs are in
+[Report sets](report-set.md). The [example](examples/report-set/README.md) holds six refactorings
+from three projects. The commands below run as they stand in `docs/examples/report-set`, in a shell
+or in PowerShell, and write new files beside the example's.
+
+### Make a set
+
+```sh
+lesscode-core step set inputs/step-1-monitors.json inputs/step-2-envelope.json inputs/step-3-clipboard.json inputs/step-4-batch.json inputs/step-5-shared-frame.json inputs/check.html --notes inputs/notes.json --out my-set.json --page
+```
+
+The inputs are report pages that `step check --page` wrote and step files. A step file states a
+refactoring the tool did not judge, with the numbers someone else measured. The order of the inputs
+numbers the refactorings 1, 2 and so on. Every input is read and checked before anything is written.
+A refusal ends with 3 and names the file and the part. `--page` writes the page beside the set, here
+`my-set.html`, or at the place it is given. The same inputs give the same bytes: the date of a set is
+the end of its newest run, not the time of the command. Use `--force` to write over a set or a page.
+
+### Leave a project's names out
+
+```sh
+lesscode-core step set inputs/step-1-monitors.json inputs/step-2-envelope.json inputs/step-3-clipboard.json inputs/step-4-batch.json inputs/step-5-shared-frame.json inputs/check.html --notes inputs/notes.json --out my-set.json --page --force --without-names-of python-finance
+```
+
+The files, functions and types of that project are numbered, the same name with the same number in
+every refactoring. Its repository, its branch and the commands it ran are left out. Counts, calls and
+faults per function stay. The project's name goes too, and the page calls it "project 1
+(anonymized)". The text a
+person wrote is searched, not rewritten: a distinctive name of the project left in a title, a note,
+a detail or a custom metric refuses the set with exit 3 and names the word. A name that is also an
+ordinary word of the page, such as `path` or `run`, is a warning on standard error, and the set is
+written. Only names that appear in the project's runs are searched for: a name the tool never saw,
+such as a subsystem's name in a title, is not found. Repeat the option for several projects.
+
+### Write notes and labels
+
+The notes file gives the author, notes about the set or about one refactoring, and a label for each
+report page. A report page names neither its project nor its refactoring, so its label does:
+
+```json
+{
+  "schema": 1,
+  "kind": "lesscode notes",
+  "author": "Your Name",
+  "notes": [
+    { "about": "set", "text": "Why these refactorings were taken together." },
+    { "about": "3", "text": "About the third input.", "by": "who wrote this note" }
+  ],
+  "labels": [
+    { "about": "check.html", "project": "drift-rdp", "title": "Display path, 6 files" }
+  ]
+}
+```
+
+A note is plain text; the page shows it as written and runs no markup in it.
+
+### One report at three widths
+
+The same inputs give a set across the projects, a set for one project, and a set for one refactoring:
+
+```sh
+lesscode-core step set inputs/step-1-monitors.json inputs/step-2-envelope.json inputs/step-3-clipboard.json inputs/step-4-batch.json inputs/step-5-shared-frame.json inputs/check.html --notes inputs/notes.json --out my-set.json --page --force --without-names-of python-finance
+lesscode-core step set inputs/step-1-monitors.json inputs/step-2-envelope.json inputs/step-3-clipboard.json inputs/step-4-batch.json inputs/step-5-shared-frame.json inputs/check.html --notes inputs/notes.json --out my-drift-rdp.json --page --without-names-of python-finance --only-project drift-rdp
+lesscode-core step set inputs/step-1-monitors.json inputs/step-2-envelope.json inputs/step-3-clipboard.json inputs/step-4-batch.json inputs/step-5-shared-frame.json inputs/check.html --notes inputs/notes.json --out my-display-path.json --page --without-names-of python-finance --only-step 6
+```
+
+The first has all six refactorings, the second the three of drift-rdp, the third the display-path
+refactoring alone. `--only-step` takes the place among the inputs, counted as notes count it. A narrowed set numbers its
+refactorings from 1 again, keeps their notes and leaves out the notes about the whole set. A project
+or a place that names nothing ends with 3, and nothing is written.
+
+### Load a set in the page
+
+Open a set's page, such as `my-set.html`, in a browser. Pick another set, such as `my-drift-rdp.json`,
+with **Load another set**, or drop the file on the page. The page shows it and names the file under
+the date ("report loaded from my-drift-rdp.json"). A file that is not a set leaves the
+shown set in place and says which part is wrong. The page sends nothing to another machine; reloading
+it shows the set that was written into it.
+
+### Get the PDF
+
+```sh
+lesscode-core step set-pdf my-set.json --out my-set.pdf
+```
+
+The PDF is printed by a Chrome, Chromium or Edge that is already installed; nothing is downloaded,
+and Firefox is not used. The browser is taken from:
+
+1. `--browser <path>`;
+2. the environment variable `LESSCODE_BROWSER`;
+3. `chrome`, `google-chrome`, `chromium`, `chromium-browser`, `msedge` and `microsoft-edge` on the
+   search path;
+4. on Windows, `Google\Chrome\Application\chrome.exe`, `Chromium\Application\chrome.exe` and
+   `Microsoft\Edge\Application\msedge.exe` below Program Files, Program Files (x86) and the user's
+   local application data.
+
+A browser named by `--browser` or `LESSCODE_BROWSER` is the only one tried. Exit codes: 0 the PDF is
+written and its place printed; 2 no browser was found, with the list of what was looked for, or the
+browser made no PDF within `--seconds` (60 by default); 3 the set is refused, or a file is in the way
+without `--force`. At the time limit the browser and every process it started are stopped. Only a
+whole PDF is moved into place, and the browser's profile directory is removed in every case.
+
+Chromium running as root, as it does in many containers, does not start without `--no-sandbox`, and
+`step set-pdf` does not pass that switch. Give it from the container, or run as another user. With
+Debian's `chromium` package, one line in the image does it:
+
+```dockerfile
+RUN echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox"' > /etc/chromium.d/no-sandbox
+```
+
 ## Examples
 
 Three steps taken on 2026-11-11, all accepted, recorded and passed by the guard
