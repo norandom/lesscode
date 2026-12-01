@@ -519,5 +519,8 @@ mod tests {
         assert!(page.contains(&format!("var DIMENSIONS = [{}];", quoted(&DIMENSIONS))));
         assert!(page.contains(&format!("var ENDPOINT = [{}];", quoted(&ENDPOINT))));
         assert!(page.contains(&format!("var SET_FORMAT = {FORMAT};")));
+        // The page refuses the parts the reader does not know, with the same lists (task 2.5).
+        assert!(page.contains(&format!("var HEAD = [{}];", quoted(&HEAD))));
+        assert!(page.contains(&format!("var STEP = [{}];", quoted(&STEP))));
     }
 }

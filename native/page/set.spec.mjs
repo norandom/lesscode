@@ -183,6 +183,9 @@ test('a set handed to the page replaces the first; what is not a set leaves it a
     'newer.json': [JSON.stringify({ ...project, schema: 2 }), 'schema'],
     'no-steps.json': [JSON.stringify({ ...project, steps: undefined }), 'steps'],
     'no-vocabulary.json': [JSON.stringify({ ...project, vocabulary: undefined }), 'vocabulary'],
+    // Task 2.5: a part the format does not know, in the head and in a step, as the command refuses it.
+    'unknown-in-head.json': [JSON.stringify({ ...project, overall: 'improved' }), 'overall: the format does not know this part'],
+    'unknown-in-step.json': [JSON.stringify({ ...project, steps: project.steps.map((s, i) => (i ? s : { ...s, lens: [] })) }), 'steps[0].lens: the format does not know this part'],
   };
   const seen = await open(page, testInfo, 'set-load', six);
   const from = page.locator('dl.meta.head dd').last();
@@ -216,6 +219,27 @@ test('a set handed to the page replaces the first; what is not a set leaves it a
   writeFileSync(join(out, 'written-in.txt'), again);
   expect(again).toBe(loaded);
   clean(seen);
+});
+
+// Task 2.5: a set written into the page is checked as a loaded one; with an unknown part it is not shown.
+test('a set written into the page with a part the format does not know is not shown, and the part is named', async ({ page }, testInfo) => {
+  const project = fixed('set-project');
+  const cases = {
+    'set-unknown-in-head': [{ ...project, overall: 'improved' }, 'overall: the format does not know this part'],
+    'set-unknown-in-step': [{ ...project, steps: project.steps.map((s, i) => (i ? s : { ...s, lens: [] })) }, 'steps[0].lens: the format does not know this part'],
+  };
+  for (const [name, [set, part]] of Object.entries(cases)) {
+    const failures = [];
+    const listen = (error) => failures.push(String(error));
+    page.on('pageerror', listen);
+    await page.goto(written(testInfo.config.metadata.out, name, set));
+    await expect(page.locator('html')).toHaveAttribute('data-state', 'cannot-read');
+    await expect(page.locator('body')).toContainText('The set written into this page cannot be read.');
+    await expect(page.locator('body')).toContainText(part);
+    await expect(page.locator('main.set')).toHaveCount(0);
+    page.off('pageerror', listen);
+    expect(failures).toEqual([]);
+  }
 });
 
 // Task 2.3: the layout for paper. The set page has no folded part of its own; a folded part is added

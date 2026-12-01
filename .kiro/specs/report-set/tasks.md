@@ -220,7 +220,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     sideways; every control is reached and used by keyboard alone.
   - Done when those browser checks pass and one picture per scheme and width is in the record.
   - _Requirements: 4.9_
-- [ ] 2.5 The page refuses a part the format does not know (added 2026-12-01, owner's decision b of
+- [x] 2.5 The page refuses a part the format does not know (added 2026-12-01, owner's decision b of
   [R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md))
   - `checkSet` in `run.html` refuses an unknown part of the head and of a step, with the reader's lists
     of known parts and its words, naming the part (design, State Management, as amended 2026-12-01).
@@ -234,6 +234,11 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: set mode of run.html_
   - _Requirements: 5.3_
   - _Depends: 2.2, 8.1_
+  - *Evidence, 2026-12-01:* `D:\BuildArtifacts\lesscode\report-set-2.5\`. Browser checks 79 passed (78
+    before, and the new check of a set written in); against the page of `89c08d5` the two checks with
+    unknown parts fail and the other ten pass. Nextest 663 passed, 1 skipped, with the example built
+    again equal to its committed files; a unit test keeps the page's lists equal to the reader's. The
+    three sets of the example are unchanged; their pages differ only by the page's new lines.
 
 - [x] 3. The set as a file
 - [x] 3.1 (P) What a set is, and the one reader that checks it

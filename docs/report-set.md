@@ -11,7 +11,9 @@ notes file and the set itself. A program that adds a refactoring should write a 
 let `step set` check it and build the set. Writing a set directly is possible within the rules below.
 
 All three are JSON in UTF-8. Every object is read strictly: a field the format does not know is
-refused, and the refusal names the file and the field.
+refused, and the refusal names the file and the field. The page checks less when it opens a set: it
+refuses an unknown field at the top of the set and in a refactoring, but not inside their parts, such
+as `code` or a metric row. Let `step set` read a set you wrote before you hand it to the page.
 
 ## The vocabulary
 

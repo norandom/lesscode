@@ -271,18 +271,30 @@ const set = {"schema":1,"kind":"lesscode report set","tool":{"name":"lesscode-co
   var SET_FORMAT = 1;
   // The verdicts of the endpoint check (Requirement 13); the second makes a refactoring's results not valid.
   var ENDPOINT = ['endpoint as at the reference', 'endpoint lowered the process'];
+  // The parts the format knows, as the tool's reader lists them (dashboard::set_read, HEAD and STEP).
+  var HEAD = ['schema', 'kind', 'tool', 'as_of', 'author', 'vocabulary', 'inputs', 'projects', 'notes', 'steps'];
+  var STEP = ['id', 'project', 'title', 'judged', 'outcome_from', 'notes', 'code', 'metrics', 'model', 'run'];
+  function unknownIn(record, known, at) {
+    var keys = Object.keys(record);
+    for (var i = 0; i < keys.length; i += 1) if (known.indexOf(keys[i]) < 0) return (at ? at + '.' : '') + keys[i] + ': the format does not know this part';
+    return null;
+  }
   function checkSet(v) {
     if (v === null || typeof v !== 'object' || Array.isArray(v)) return 'The file holds no record at its top';
     if (v.kind !== 'lesscode report set') return 'kind: the file does not say that it is a lesscode report set';
     if (typeof v.schema !== 'number') return 'schema: the set states no format version';
     if (v.schema > SET_FORMAT) return 'schema: the set was written in format ' + v.schema + ', and this page reads format ' + SET_FORMAT;
+    var unknown = unknownIn(v, HEAD, '');
+    if (unknown) return unknown;
     if (v.tool === null || typeof v.tool !== 'object') return 'tool: the part is missing';
     var parts = ['inputs', 'projects', 'notes', 'steps'];
     for (var i = 0; i < parts.length; i += 1) if (!Array.isArray(v[parts[i]])) return parts[i] + ': the part is missing';
     if (v.vocabulary === null || typeof v.vocabulary !== 'object' || v.vocabulary.terms === null || typeof v.vocabulary.terms !== 'object') return 'vocabulary: the set carries no terms, so its metrics cannot be named';
     for (var k = 0; k < v.steps.length; k += 1) {
       var s = v.steps[k], at = 'steps[' + k + ']';
-      if (s === null || typeof s !== 'object') return at + ': it is not a record';
+      if (s === null || typeof s !== 'object' || Array.isArray(s)) return at + ': it is not a record';
+      unknown = unknownIn(s, STEP, at);
+      if (unknown) return unknown;
       if (typeof s.id !== 'string' || typeof s.project !== 'string' || typeof s.title !== 'string') return at + ': its number, its project or its title is missing';
       if (s.run === null || typeof s.run !== 'object' || s.run.schema !== 1) return at + '.run: it is not a run of format 1';
       if (s.code === null || typeof s.code !== 'object' || Array.isArray(s.code)) return at + '.code: the code the refactoring is about is missing';
