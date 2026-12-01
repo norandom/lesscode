@@ -234,7 +234,8 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Boundary: set mode of run.html_
   - _Requirements: 5.3_
   - _Depends: 2.2, 8.1_
-  - *Evidence, 2026-12-01:* `D:\BuildArtifacts\lesscode\report-set-2.5\`. Browser checks 79 passed (78
+  - *Evidence, 2026-12-01:* [R212](../../../docs/research/2026-12-01/01-page-refuses-unknown-parts.md),
+    `D:\BuildArtifacts\lesscode\report-set-2.5\`; Dagger on `2bd6e40` passes. Browser checks 79 passed (78
     before, and the new check of a set written in); against the page of `89c08d5` the two checks with
     unknown parts fail and the other ten pass. Nextest 663 passed, 1 skipped, with the example built
     again equal to its committed files; a unit test keeps the page's lists equal to the reader's. The

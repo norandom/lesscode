@@ -1,6 +1,17 @@
 # Research log
 
-## Latest · R211 The prototype gate's expectations hold for the tool itself on the example; the page takes a set with a field it does not know, which the command refuses (2026-11-30)
+## Latest · R212 The page refuses a set with a part the format does not know, in its head or in a refactoring, as the command does (2026-12-01)
+
+Task 2.5 of the spec [report-set](../../.kiro/specs/report-set/tasks.md), added on the owner's decision of 2026-12-01 to R211's finding.
+
+- **The change.** The page's check of a set takes the reader's lists of known parts for the head and for each refactoring, and refuses an unknown one with the reader's words, naming the part. A set handed to the page and one written into it are checked alike. A test keeps the two lists equal.
+- **What stays different.** Inside a refactoring's parts (code, metric rows, model) and the head's parts, only `step set` refuses an unknown field. The design and [docs/report-set.md](../report-set.md) say so.
+- **Checks.** Windows: 663 tests, 79 browser checks; the two new checks fail on the page before the change. Linux through Dagger: every check passes, 662 tests and 1 skipped. The example's sets are unchanged and its pages differ only by the page's new lines.
+- **Also recorded (amendment to R211).** Linux through Dagger passes on R211's commit. No report list written with names left out holds a leaked name; nothing was deleted.
+
+[Entry](2026-12-01/01-page-refuses-unknown-parts.md).
+
+## R211 The prototype gate's expectations hold for the tool itself on the example; the page takes a set with a field it does not know, which the command refuses (2026-11-30)
 
 Task group 9 of the spec [report-set](../../.kiro/specs/report-set/tasks.md): the start script of the gate of R200 run again with `step set` and `step set-pdf` in place of the research program.
 

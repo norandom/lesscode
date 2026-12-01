@@ -179,6 +179,8 @@ Written and run 2026-12-01, about 17:37 to 17:52 Europe/Berlin.
   them holds the sentence "No test noticed any fault before the step in:", the only place the names
   leaked. The one report there with that sentence, `lc-step-page-bare-pins.html` (function `helper`), was
   never an input of a list. No list holds a leaked name; nothing was deleted.
+- **The finding above, choice b:** done as task 2.5, recorded in
+  [R212](../2026-12-01/01-page-refuses-unknown-parts.md).
 
 ## COBESY check
 
