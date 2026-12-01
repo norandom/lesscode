@@ -163,6 +163,23 @@ Asked after the run, before the context was cleared:
 - The report lists that `step reports --without-names-of` wrote before `0089a41` are to be found and
   listed for the owner; nothing is deleted without the owner's word.
 
+### Amendment, 2026-12-01: Linux through Dagger, and the report lists
+
+Written and run 2026-12-01, about 17:37 to 17:52 Europe/Berlin.
+
+- **Suites, Linux through Dagger** on `df15556` (this entry's commit; the code is that of `8e652fc`):
+  overall 0 in 859 s, every check 0; 662 run, 662 passed, 1 skipped; model workspace 85 passed. Evidence:
+  `D:\BuildArtifacts\lesscode\report-set-group9\dagger-group9\` and `dagger-group9-run2.log`. The stopped
+  run above stays in `dagger-group9.log`. Windows runs one test more, as in the groups before.
+- **Report lists written before `0089a41`.** `step reports` wrote 20 list directories, all under
+  `D:\BuildArtifacts\lesscode\`; none is in the repository or under `D:\BuildArtifacts\Temp`. Ten were
+  written with `--without-names-of`, six of them before `0089a41`: `run-dashboard\reports-g7` (2026-11-23),
+  `run-dashboard\reports-g9` (2026-11-24), `report-set-group2` and `group3` (2026-11-27), `group4` and
+  `group5` (2026-11-30, before 11:35). All ten list only the fixture project `repo`, and no copy in any of
+  them holds the sentence "No test noticed any fault before the step in:", the only place the names
+  leaked. The one report there with that sentence, `lc-step-page-bare-pins.html` (function `helper`), was
+  never an input of a list. No list holds a leaked name; nothing was deleted.
+
 ## COBESY check
 
 The result comes first, each expectation beside what the tool showed and what differs from R200. The
