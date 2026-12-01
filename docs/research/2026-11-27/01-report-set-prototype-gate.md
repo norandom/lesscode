@@ -154,3 +154,10 @@ Bowls, the list of names, four receipts), so `gate.ps1` needs them made again be
   during the run, and the entry says how and why.
 - Negative results: the three points and the smaller findings.
 - Facts and interpretation: "proceed" is my assessment; the table is what was seen.
+
+## Amendment, 2026-11-30
+
+The start script was run again on the tool itself, with `step set` and `step set-pdf` in place of the
+research program, on the committed example: [R211](../2026-11-30/06-gate-on-the-tool.md). G1 to G7 hold
+for the tool; G3 also on the Python project's real names, read again from Two Bowls and removed after the
+run. The earlier text above is unchanged.

@@ -18,6 +18,12 @@ at the fourth look ([R202](../../../docs/research/2026-11-27/03-report-structure
 [proposal](report-structure-amendment.md)). G3, G4 and G5 are shown for R200's page; they were not
 run again on the rebuilt one. Requirements, design and tasks are to be amended before task group 2.
 
+Amendment, 2026-11-30 about 14:30 Europe/Berlin: the start script was run again on the tool itself,
+with `step set` and `step set-pdf` in place of the research program, on the committed example (task 9,
+[R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md)). G1 to G7 hold for the tool, G3 also
+on the Python project's real names. One difference found: the page shows a set with an unknown field,
+which the command refuses. G8 waits for the owner's look at the tool's PDFs beside R202's.
+
 This feature adds no compression mechanism, so the steering's reduction targets do not apply. The
 gate is kept because three assumptions of the design can fail on real inputs, and each would change
 the design.

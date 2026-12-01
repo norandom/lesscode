@@ -525,3 +525,5 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
       reverse.
   - _Depends: 8.1_
   - _Requirements: 1.1, 3.6, 4.2, 5.4, 6.3, 6.7, 7.2, 7.8, 8.3, 8.4, 9.4_
+  - *Evidence, 2026-11-30:* [R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md). Open until the
+    owner has looked at the PDFs and read the printed example; the checkbox stays empty until then.

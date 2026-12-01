@@ -1,6 +1,20 @@
 # Research log
 
-## Latest · R210 The example of six refactorings is made again by the checks at three widths; the documentation says how to make a set and what its files hold; one stop of a real browser took longer than the test waits (2026-11-30)
+## Latest · R211 The prototype gate's expectations hold for the tool itself on the example; the page takes a set with a field it does not know, which the command refuses (2026-11-30)
+
+Task group 9 of the spec [report-set](../../.kiro/specs/report-set/tasks.md): the start script of the gate of R200 run again with `step set` and `step set-pdf` in place of the research program.
+
+- **G1 to G7 hold for the tool.** The sets at three widths equal the committed example and come out the same twice. The command refuses eight changed copies, each naming the part. The page shows a set from inside and one handed to it. Edge on Windows and Chromium on Linux print every drawing in 1.4 to 3.0 s and leave no process, also when stopped at 1 s. The page is 215 KiB and drawn in about 140 ms.
+- **Names.** No name of the Python project is in a set, a page or a PDF. Tried also on its real names, read again from the owner's private page and removed after the run; the tool took them all out, and the control with names left in is caught. The words `run` and `fail` are both names of that project and words of the page; every place they stand was read.
+- **Beside the prototype.** 21, 15 and 10 sheets on Windows against R202's 19, 15 and 10. The tool adds who judged and who reported, the token sizes settled in R210 and the vocabulary's corrections of R204.
+- **Found.** The page shows a set with a field the format does not know; `step set-pdf` refuses it, and the format description says every object is read strictly. For the owner, with a recommendation.
+- **Checks.** Windows: 663 tests, 78 browser checks. Linux through Dagger: not shown; the run was stopped before a result and runs again before a push.
+- **Owner's decisions (2026-12-01).** The page is to refuse unknown fields too; the slow Edge stop is left; the deviations of groups 2 to 8 are accepted; no push yet; the old report lists with leaked names are to be found and listed.
+- **Open.** The owner's look at the nine PDFs (G8) and the reading of the printed example for cut drawings or rows.
+
+[Entry](2026-11-30/06-gate-on-the-tool.md).
+
+## R210 The example of six refactorings is made again by the checks at three widths; the documentation says how to make a set and what its files hold; one stop of a real browser took longer than the test waits (2026-11-30)
 
 Task group 8 of the spec [report-set](../../.kiro/specs/report-set/tasks.md).
 
