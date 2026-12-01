@@ -19,6 +19,11 @@ the page, the data model, errors and tests. Five decisions are proposed for the 
 and the contradictions C13 to C19 are added. Text that the amendment replaces is marked and stays
 readable.
 
+**Amended 2026-12-01 on the owner's decision of that day (choice b of
+[R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md)).** The page's `checkSet` refuses a
+part of the head or of a step that the format does not know, as `dashboard::set::read` does. Changed:
+State Management of the set mode of the page. Task 2.5 is added.
+
 ## Overview
 
 **Purpose**: a person who wants to show what several reworks did gets one file that holds them, one
@@ -780,6 +785,13 @@ not changed (Requirement 8.4).
 - **Loading**: a file input and a drop on the page give a file to `load`. `checkSet` applies the
   same rules as `dashboard::set::read` for the head: `kind`, `schema` not above the page's, the required
   parts. A file that fails leaves `shown` as it was and sets `message` with the part's name.
+  - *Amended 2026-12-01.* `checkSet` also refuses a part it does not know in the head or in a step,
+    with the reader's lists of known parts (`HEAD` and `STEP` in `dashboard::set_read`) and its words,
+    "the format does not know this part", naming the part as `steps[k].key` inside a step. The parts
+    inside a step's records (`code`, a metric row, `model`) and the head's `tool`, `vocabulary`,
+    `inputs`, `projects` and `notes` are not checked for unknown parts by the page; the command refuses
+    them, and a set the command wrote never holds one. A set written into the page and a loaded set
+    are checked alike.
 - **Print**: rules under `@media print` take the light scheme's values, hide the controls, and keep
   figures and table rows whole. The control `savePdf`, the browser's own print, and the address
   ending in `#print` all put the page in the same state first: every folded part open, and the mark

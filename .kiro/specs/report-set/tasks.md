@@ -25,6 +25,10 @@ inline, verdict PASS, with two notes:
   unchecked (10.8).
 - 6.4 needs 3.2, where narrowing is built, and 6.2.
 
+**Amended 2026-12-01 on the owner's decision of that day** (choice b of R211): task 2.5 is added, for
+the design as amended the same day. It needs 2.2 (the page's check) and 8.1 (the example it makes
+again); nothing else changes.
+
 Rules for every task group (owner rules of 2026-11-07, 2026-11-10, 2026-11-17 and 2026-11-23):
 
 - Foreground execution; one commit per completed task on main; Rust tests with cargo-nextest; format
@@ -216,6 +220,20 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     sideways; every control is reached and used by keyboard alone.
   - Done when those browser checks pass and one picture per scheme and width is in the record.
   - _Requirements: 4.9_
+- [ ] 2.5 The page refuses a part the format does not know (added 2026-12-01, owner's decision b of
+  [R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md))
+  - `checkSet` in `run.html` refuses an unknown part of the head and of a step, with the reader's lists
+    of known parts and its words, naming the part (design, State Management, as amended 2026-12-01).
+  - The pages that hold a set are made again: the example at its three widths
+    (`docs/examples/report-set/`), and every committed page or fixture with a set inside it, where the
+    page text is part of the file.
+  - Done when the browser checks show: a loaded set with an unknown part in the head and one with an
+    unknown part in a step each leave the shown set and name the part; a set with such a part written
+    into the page is not shown and the problem names the part; every existing browser check and the
+    check that builds the example again pass unchanged.
+  - _Boundary: set mode of run.html_
+  - _Requirements: 5.3_
+  - _Depends: 2.2, 8.1_
 
 - [x] 3. The set as a file
 - [x] 3.1 (P) What a set is, and the one reader that checks it
