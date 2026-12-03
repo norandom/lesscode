@@ -1,6 +1,6 @@
 # Prototype gate: the endpoint guard (proposal of R203)
 
-Written 2026-12-03, about 21:00 Europe/Berlin, **before any run**. Status: preregistered. Basis:
+Written 2026-12-03, committed 20:36 Europe/Berlin (`6724b54`), **before any run** (the run started 20:40:53). Status: preregistered. Basis:
 [R203](../../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md) and the owner's choices in
 its amendment of 2026-11-27 (the guard is an amendment to this spec; tolerances from measured spread; a
 short check of five trials before and after a run, the full twenty only when the short check moves; on a
@@ -46,6 +46,11 @@ before the gate is assessed and the owner approves.
   measurements and 20 short checks. For each measure and size, the tolerance is the largest distance of a
   measurement from the reference, plus one trial's worth (1/5 or 1/20) for shares, plus a tenth for calls
   and seconds per accepted answer (relative to the reference).
+- *Added 2026-12-03 at 20:37, still before any run:* the tolerances are one-sided, towards worse
+  (the owner's words: the endpoint must not affect the process *negatively*). A share that passes, falls
+  below its reference by more than its tolerance; a share of failures or cut-offs, calls or seconds per
+  accepted answer, rises above it. An endpoint that got better is not a breach. With no accepted answer,
+  calls and seconds per accepted answer count as infinitely high.
 - Each of D1 to D5, X1 and the unchanged stand-in (U) gets 20 guard runs with fresh seeds.
 
 ## Expectations (each is a pass or fail)
