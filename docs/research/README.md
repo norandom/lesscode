@@ -7,7 +7,8 @@ The prototype gate of the endpoint guard (R203), proposed as Requirement 11 of [
 - **First design rejected.** A check of five trials before a run, with a full measurement of twenty only when it moves, caught 7 of 20 endpoints that refused 30 % of requests and 16 of 20 weaker models (targets: 19). It caught every cut-off, slow and renamed endpoint and raised no false alarm.
 - **Revision passes.** Counting the run's own calls as well, and deciding on them pooled with the full measurement, caught 20 of 20 for each of the five changes, stayed quiet in 20 of 20 runs on the unchanged endpoint, and named what moved every time. A slightly weaker model was caught 2 times in 20.
 - **Found.** The seam cannot see a renamed model: it records the name it sent, not the one the endpoint reports, which the client library has.
-- **Not shown.** A real endpoint. Its spread will be wider than a stand-in's, and the tolerances need a floor for rare failures. Measuring GLM 5.3's spread needs the owner's go for about 850 paid calls.
+- **On a noisier stand-in** (per-task differences, 1 % background refusals and cut-offs, jitter) the same revision still holds every expectation, refusals at exactly 19 of 20; the unchanged endpoint started 3 full measurements in 20 runs and no breach.
+- **Not shown.** A real endpoint. Its spread will be wider than a stand-in's, and the tolerances need a floor for failures rarer than the spread shows. Measuring GLM 5.3's spread needs the owner's go for about 850 paid calls.
 
 [Entry](2026-12-03/01-endpoint-guard-gate.md).
 

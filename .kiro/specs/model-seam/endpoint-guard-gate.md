@@ -139,3 +139,7 @@ behaviour changes, and every condition is the same change applied to that noisy 
 
 Run N rejects revision 1's robustness to this noise if any of G1 to G7 fails. Whatever it shows, the
 tolerance rule's floor for rare events stays an open point for the real endpoint.
+
+**Result of run N** (21:07:29 to 21:24:59, `run3-n\`, prototype `31dc53a`): G1 to G7 hold. D2 was caught
+in 19 of 20, exactly at the threshold; the others 20 of 20; U 0 of 20 with 3 full measurements started;
+99 of 99 breaches named what moved. The assessment stands. Recorded as an amendment to R213.

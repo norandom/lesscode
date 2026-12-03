@@ -146,6 +146,41 @@ The tolerances that came out of the spread (revision 1):
 - Next gate after approval: the same prototype against the real endpoint, with a reference of one
   integration point's own work, before production tasks.
 
+## Amendment, 2026-12-03 about 21:30: robustness run N
+
+Preregistered in the gate at 21:06 (`75db937`), run 21:07:29 to 21:24:59 (prototype `31dc53a`, mode `n`;
+`D:\BuildArtifacts\lesscode\endpoint-guard\run3-n\`). Revision 1 was run unchanged on a noisier stand-in
+base. That base had first-reply chances of 0.95, 0.95, 0.85 and 0.65 by task, 1 % of requests refused,
+1 % of answers cut at half, and up to 60 ms of jitter. The same five changes were applied to that base.
+
+| Condition | Expectation | Run N |
+|---|---|---|
+| D5 renamed | 20 | 20 |
+| D1 cut off | 20 | 20 |
+| D2 30 % refused | at least 19 | 19 |
+| D4 slow | at least 19 | 20 |
+| D3 weaker (0.55, 0.55, 0.45, 0.25; repairs 0.50) | at least 19 | 20 |
+| U unchanged | at most 1 | 0 |
+| breaches naming what moved | all | 99 of 99 |
+| full measurements started on U | reported | 3 |
+
+G1 to G7 hold. What the noise changed:
+
+- **Wider tolerances.** For 20 trials the share not run went from 0.05 to 0.10 and the share cut off to
+  0.09. For 5 trials seconds per accepted answer went from 0.29 to 0.65, from the jitter.
+- **Refusals are caught at the threshold, not with room.** 19 of 20; the short check moved in 13, the
+  run's counts in 19.
+- **More full measurements on the unchanged endpoint:** 3 of 20 against 1. Two came from calls per
+  accepted answer (1.6 against a limit of 1.54), one from the first-reply share (0.74 against 0.75). None
+  became a breach.
+- **Rare failures.** The background failures of 1 % showed in the spread (one measurement of 20 had a
+  share not run of 0.05, one a share cut off of 0.04), so the tolerances took them in. The limit named
+  above stays for failures rarer than the spread can show.
+
+This changes no decision above. It narrows the stand-in's limit: per-task differences, background
+failures and jitter of this size do not break revision 1. It says nothing about a real endpoint's size of
+noise.
+
 ## COBESY check
 
 The rejected design comes first with why it failed, then the revision that passed and what it permits.
