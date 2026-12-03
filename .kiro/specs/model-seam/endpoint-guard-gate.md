@@ -120,3 +120,22 @@ moved. One full measurement was started on U, as in design 0. X1: 2 of 20.
 tasks: the spread of a real endpoint (needs the owner's go for paid calls), a reference made of an
 integration point's own work, a floor for tolerances of rare events, the optimiser (11.8). Recorded in
 [R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md).
+
+## Robustness run N, preregistered 2026-12-03 about 21:10, before its run
+
+Question: does revision 1 keep G1 to G7 when the unchanged endpoint is noisy in the ways a real one is?
+R213 expected false breaches from rare failures. Revision 1 is unchanged; only the stand-in's base
+behaviour changes, and every condition is the same change applied to that noisy base.
+
+- Noisy base: the first reply passes with 0.95, 0.95, 0.85 and 0.65 for the four tasks (0.85 on
+  average); a repair passes with 0.80; 1 % of requests refused with status 500; 1 % of answers cut off at
+  half their length (reply ends with "length"); 40 ms plus up to 60 ms of jitter per answer; name
+  `standin-1`.
+- Changes on that base: D1 output limit 30 tokens; D2 30 % refused; D3 first replies 0.55, 0.55, 0.45 and
+  0.25 with repairs 0.50; D4 400 ms plus the jitter; D5 name `standin-2`. X1 is not run.
+- Reference, spread and tolerances from the noisy base, by the rules of revision 1. Seeds offset by
+  2,000,000.
+- Expectations: G1 to G7 with their thresholds.
+
+Run N rejects revision 1's robustness to this noise if any of G1 to G7 fails. Whatever it shows, the
+tolerance rule's floor for rare events stays an open point for the real endpoint.
