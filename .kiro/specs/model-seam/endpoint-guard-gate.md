@@ -83,6 +83,29 @@ failures during a run that is not a measurement. A real endpoint: no paid run is
 Local only. At most 90 minutes of running; at most 140 guard runs. Stop and record if the stand-in or the
 seam fails in a way that makes a measurement not a measurement of the stand-in (for example a crash).
 
-## Result
+## Result of the first run (design 0)
 
-Not run yet. The dated entry will be R213 under `docs/research/2026-12-03/`.
+Run 2026-12-03 20:40:53 to 20:48:10 (`D:\BuildArtifacts\lesscode\endpoint-guard\run1\`). G1, G2, G4, G6
+and G7 hold; **G3 fails (7 of 20) and G5 fails (16 of 20)**. H203 is rejected for design 0. In every run
+that missed, the short check of five trials did not move; every full measurement that was made found the
+breach. Recorded in R213.
+
+## Revision 1, preregistered 2026-12-03 before its run
+
+What changes, and why: design 0 left out the counts of the run's own calls (proposed 11.5), which cost no
+extra call. A run that uses a model makes calls of the integration point's own kind, each judged by its
+check; their counts are a measurement the guard gets for free.
+
+- The run's own work is modelled as one measurement of 20 trials on the task set, made between the short
+  check before and the comparison.
+- **Escalation:** a full measurement follows when the short check moves (tolerances for 5 trials) **or**
+  the run's counts move (tolerances for 20 trials). A changed name is still a breach at once.
+- **Breach:** the full measurement pooled with the run's counts (40 trials, counts added) lies outside a
+  tolerance for 40 trials. Those tolerances come by the same rule from 10 further measurements of 40
+  trials on the unchanged stand-in, made before any changed run.
+- Unchanged: the stand-in and its settings, the conditions, the reference (one measurement of 20), the
+  rules for tolerances, G1 to G7 and their thresholds, X1 as exploratory. Fresh seeds.
+
+Revision 1 is rejected if any of G1 to G7 fails. It costs the integration point no call beyond design 0
+on an unchanged endpoint, except where the run's counts start a full measurement; that number is
+reported.
