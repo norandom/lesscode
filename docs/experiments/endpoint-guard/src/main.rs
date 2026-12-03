@@ -43,6 +43,8 @@ struct Bench {
     core: CoreCheck,
     records: PathBuf,
     count: u64,
+    /// Added to every seed; revision 1 runs on seeds design 0 did not use.
+    seed_offset: u64,
 }
 
 impl Bench {
@@ -74,7 +76,7 @@ impl Bench {
 
     /// One measurement of `trials` trials under `settings`, with a record of its own.
     fn observe(&mut self, settings: &Settings, seed: u64, trials: u32) -> Observed {
-        self.standin.set(settings.clone(), seed);
+        self.standin.set(settings.clone(), seed + self.seed_offset);
         self.count += 1;
         let record = self.records.join(format!("{:05}.jsonl", self.count));
         let limits = Limits::default();
@@ -140,7 +142,9 @@ fn main() {
     for (index, task) in set.tasks.iter().enumerate() {
         assert_eq!(answers::task_of(&task.request.user), Some(index), "task {}", task.id);
     }
-    let mut bench = Bench { standin, endpoint, set, core, records, count: 0 };
+    let revision = std::env::args().nth(2).as_deref() == Some("r1");
+    let seed_offset = if revision { 1_000_000 } else { 0 };
+    let mut bench = Bench { standin, endpoint, set, core, records, count: 0, seed_offset };
     let mut runs = std::fs::File::create(out.join("runs.jsonl")).unwrap();
     let started = Instant::now();
 
@@ -161,6 +165,16 @@ fn main() {
     }
     let tol_full = tolerances(&reference, &spread_full, FULL);
     let tol_short = tolerances(&reference, &spread_short, SHORT);
+    // Revision 1: the run's own counts, and the decision on 40 trials pooled.
+    let mut spread_pooled = Vec::new();
+    if revision {
+        for i in 0..10 {
+            let o = bench.observe(&Settings::reference(), 300 + i, 2 * FULL);
+            write_line(&mut runs, &json!({"phase": "spread", "trials": 2 * FULL, "seed": 300 + i, "observed": o.json()}));
+            spread_pooled.push(o);
+        }
+    }
+    let tol_pooled = tolerances(&reference, &spread_pooled, 2 * FULL);
     let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": guard::MEASURES.iter().zip(t.of).map(|((n, _), v)| json!({"measure": n, "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
     write_line(&mut runs, &json!({"phase": "tolerances", "full": shown(&tol_full), "short": shown(&tol_short)}));
     eprintln!("reference and spread measured in {:.0} s", started.elapsed().as_secs_f64());
@@ -173,10 +187,16 @@ fn main() {
             let short = bench.observe(&settings, seed, SHORT);
             let short_moved = moved(&reference, &short, &tol_short);
             let renamed = short.name.is_some() && short.name != reference.name;
-            let (full, full_moved) = if !short_moved.is_empty() && !renamed {
+            // Revision 1: the run's own work, counted from its calls.
+            let work = revision.then(|| bench.observe(&settings, seed + 2_500, FULL));
+            let work_moved = work.as_ref().map(|w| moved(&reference, w, &tol_full)).unwrap_or_default();
+            let (full, full_moved) = if (!short_moved.is_empty() || !work_moved.is_empty()) && !renamed {
                 escalations += 1;
                 let full = bench.observe(&settings, seed + 5_000, FULL);
-                let m = moved(&reference, &full, &tol_full);
+                let m = match &work {
+                    Some(w) => moved(&reference, &w.plus(&full), &tol_pooled),
+                    None => moved(&reference, &full, &tol_full),
+                };
                 (Some(full), m)
             } else {
                 (None, Vec::new())
@@ -188,6 +208,7 @@ fn main() {
             write_line(&mut runs, &json!({
                 "phase": "guard", "condition": label, "run": run, "seed": seed,
                 "short": short.json(), "short_moved": short_moved,
+                "work": work.as_ref().map(Observed::json), "work_moved": work_moved,
                 "full": full.as_ref().map(Observed::json), "full_moved": full_moved,
                 "verdict": if breach { "endpoint lowered the process" } else { "endpoint as at the reference" },
                 "moved": what,
@@ -197,7 +218,8 @@ fn main() {
         summary.push(json!({"condition": label, "runs": GUARD_RUNS, "breaches": breaches,
                             "breaches_naming_what_moved": named, "full_measurements": escalations}));
     }
-    let summary = json!({"reference": reference.json(), "tolerances": {"full": shown(&tol_full), "short": shown(&tol_short)},
+    let summary = json!({"design": if revision { "revision 1" } else { "design 0" }, "reference": reference.json(),
+                         "tolerances": {"full": shown(&tol_full), "short": shown(&tol_short), "pooled": revision.then(|| shown(&tol_pooled))},
                          "conditions": summary, "measurements": bench.count, "seconds": started.elapsed().as_secs_f64().round()});
     std::fs::write(out.join("summary.json"), format!("{summary:#}\n")).unwrap();
     println!("{summary:#}");

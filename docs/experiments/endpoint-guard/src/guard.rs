@@ -30,6 +30,22 @@ pub const MEASURES: [(&str, bool); 6] = [
 ];
 
 impl Observed {
+    /// Two measurements under the same endpoint, counted as one (revision 1: the run's counts and the
+    /// full measurement). The name is the later one's.
+    pub fn plus(&self, other: &Observed) -> Observed {
+        Observed {
+            trials: self.trials + other.trials,
+            not_run: self.not_run + other.not_run,
+            first_passed: self.first_passed + other.first_passed,
+            passed: self.passed + other.passed,
+            calls: self.calls + other.calls,
+            seconds: self.seconds + other.seconds,
+            answered: self.answered + other.answered,
+            cut_off: self.cut_off + other.cut_off,
+            name: other.name.clone(),
+        }
+    }
+
     pub fn values(&self) -> [f64; 6] {
         let ran = f64::from(self.trials - self.not_run);
         let share = |part: u32, whole: f64| if whole > 0.0 { f64::from(part) / whole } else { 0.0 };
