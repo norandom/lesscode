@@ -1,6 +1,17 @@
 # Research log
 
-## Latest · R212 The page refuses a set with a part the format does not know, in its head or in a refactoring, as the command does (2026-12-01)
+## Latest · R213 A five-trial check alone misses refusals and a weaker model; with the run's own calls counted, the endpoint guard catches all five changes on a stand-in and stays quiet when nothing changed (2026-12-03)
+
+The prototype gate of the endpoint guard (R203), proposed as Requirement 11 of [model-seam](../../.kiro/specs/model-seam/endpoint-guard-requirements.md), on a local stand-in endpoint that can be made worse on purpose. No paid call.
+
+- **First design rejected.** A check of five trials before a run, with a full measurement of twenty only when it moves, caught 7 of 20 endpoints that refused 30 % of requests and 16 of 20 weaker models (targets: 19). It caught every cut-off, slow and renamed endpoint and raised no false alarm.
+- **Revision passes.** Counting the run's own calls as well, and deciding on them pooled with the full measurement, caught 20 of 20 for each of the five changes, stayed quiet in 20 of 20 runs on the unchanged endpoint, and named what moved every time. A slightly weaker model was caught 2 times in 20.
+- **Found.** The seam cannot see a renamed model: it records the name it sent, not the one the endpoint reports, which the client library has.
+- **Not shown.** A real endpoint. Its spread will be wider than a stand-in's, and the tolerances need a floor for rare failures. Measuring GLM 5.3's spread needs the owner's go for about 850 paid calls.
+
+[Entry](2026-12-03/01-endpoint-guard-gate.md).
+
+## R212 The page refuses a set with a part the format does not know, in its head or in a refactoring, as the command does (2026-12-01)
 
 Task 2.5 of the spec [report-set](../../.kiro/specs/report-set/tasks.md), added on the owner's decision of 2026-12-01 to R211's finding.
 

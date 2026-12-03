@@ -135,6 +135,14 @@ Chosen by the owner from a menu of three options for each point:
    requirement now: a report of model-driven work shows the guard's verdict. The guard follows with its
    requirements and a prototype gate on a stand-in endpoint.
 
+### Amendment, 2026-12-03: the gate on a stand-in
+
+Requirement 11 is proposed beside the approved requirements of `model-seam`, and its prototype gate ran
+on a stand-in endpoint: [R213](../2026-12-03/01-endpoint-guard-gate.md). H203 as concepted here (a
+short check, a full measurement only when it moves) is rejected: it missed refusals and a weaker model.
+With the run's own calls counted and pooled, every change was caught and the unchanged endpoint stayed
+quiet. The real endpoint's spread is not measured.
+
 ## COBESY check
 
 The correction comes first and says plainly what was wrong. The concept is labelled as a proposal and as the

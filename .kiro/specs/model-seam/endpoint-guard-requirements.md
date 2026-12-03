@@ -31,7 +31,10 @@ reported as valid.
 6. When the reported model name differs from the reference, the model seam shall report a breach without
    a further measurement.
 7. When the short check or the counts of the run lie outside a tolerance, the model seam shall make a full
-   measurement and compare it within the tolerances for twenty trials.
+   measurement and compare it, pooled with the counts of the run, within the tolerances for that pooled
+   size. *(Changed 2026-12-03 after the gate: [R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md)
+   showed that the short check alone missed 13 of 20 refusing endpoints and 4 of 20 weaker models. The
+   earlier text compared the full measurement alone, within the tolerances for twenty trials.)*
 8. When a full measurement lies outside a tolerance, the model seam shall run the repair loop and the
    optimiser of the integration point within their bounds and measure again.
 9. While a measure still lies outside its tolerance, the model seam shall report the verdict "endpoint
@@ -47,6 +50,13 @@ reported as valid.
     within their tolerances.
 
 ### Open points for the owner
+
+- 11.5 assumes the run's calls are of the integration point's own kind and judged by its check, and the
+  reference is made of the same kind of work. A reference of the built-in task set does not fit a run of
+  another kind (R213).
+- 11.3: a tolerance taken from a spread in which the unchanged endpoint never failed is one trial's worth,
+  which a real endpoint with rare failures will cross. A floor taken from the real spread is proposed;
+  its size needs the measurement of a real endpoint (R213).
 
 - 11.8 names the optimiser of an integration point; none exists yet, and the prototype gate does not
   exercise it.

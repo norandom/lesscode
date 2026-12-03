@@ -109,3 +109,14 @@ check; their counts are a measurement the guard gets for free.
 Revision 1 is rejected if any of G1 to G7 fails. It costs the integration point no call beyond design 0
 on an unchanged endpoint, except where the run's counts start a full measurement; that number is
 reported.
+
+## Result of revision 1, and the assessment
+
+Run 2026-12-03 20:50:09 to 21:04:20 (`D:\BuildArtifacts\lesscode\endpoint-guard\run2-r1\`, prototype
+`5a78923`). G1 to G7 hold: 20 of 20 for each of D1 to D5, 0 of 20 on U, 120 of 120 breaches name what
+moved. One full measurement was started on U, as in design 0. X1: 2 of 20.
+
+**Assessment: proceed for the stand-in subset of revision 1.** Excluded and still blocking production
+tasks: the spread of a real endpoint (needs the owner's go for paid calls), a reference made of an
+integration point's own work, a floor for tolerances of rare events, the optimiser (11.8). Recorded in
+[R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md).
