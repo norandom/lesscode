@@ -19,6 +19,12 @@ pub struct Settings {
     /// The share of requests refused with status 500.
     pub refused: f64,
     pub name: String,
+    /// Run N: the first reply's chance per task, in place of `first_passes`.
+    pub per_task: Option<[f64; 4]>,
+    /// Run N: the share of answers cut off at half their length.
+    pub cut_share: f64,
+    /// Run N: up to this much more hold per answer, drawn evenly.
+    pub jitter_ms: u64,
 }
 
 impl Settings {
@@ -30,6 +36,20 @@ impl Settings {
             cap_tokens: None,
             refused: 0.0,
             name: "standin-1".to_owned(),
+            per_task: None,
+            cut_share: 0.0,
+            jitter_ms: 0,
+        }
+    }
+
+    /// The noisy base of run N.
+    pub fn noisy() -> Settings {
+        Settings {
+            per_task: Some([0.95, 0.95, 0.85, 0.65]),
+            refused: 0.01,
+            cut_share: 0.01,
+            jitter_ms: 60,
+            ..Settings::reference()
         }
     }
 }
@@ -99,19 +119,22 @@ fn respond(body: &str, state: &Mutex<State>) -> (u16, String, Duration) {
         .join("\n");
     let mut state = state.lock().unwrap();
     let settings = state.settings.clone();
-    let hold = Duration::from_millis(settings.hold_ms);
+    let jitter = (draw(&mut state) * settings.jitter_ms as f64) as u64;
+    let hold = Duration::from_millis(settings.hold_ms + jitter);
     if draw(&mut state) < settings.refused {
         let said = json!({"error": {"message": "the stand-in refused this request", "type": "server_error"}});
         return (500, said.to_string(), hold);
     }
-    let passes = if user.contains(REPAIR_MARK) {
-        settings.repair_passes
-    } else {
-        settings.first_passes
+    let task = crate::answers::task_of(&user);
+    let passes = match (user.contains(REPAIR_MARK), settings.per_task, task) {
+        (true, _, _) => settings.repair_passes,
+        (false, Some(per_task), Some(index)) => per_task[index],
+        (false, _, _) => settings.first_passes,
     };
     let good = draw(&mut state) < passes;
+    let cut_by_chance = draw(&mut state) < settings.cut_share;
     drop(state);
-    let text = match (crate::answers::task_of(&user), good) {
+    let text = match (task, good) {
         (Some(task), true) => crate::answers::good(task),
         (Some(_), false) => NOT_AN_ANSWER.to_owned(),
         (None, _) => "pong".to_owned(),
@@ -121,6 +144,11 @@ fn respond(body: &str, state: &Mutex<State>) -> (u16, String, Duration) {
         Some(cap) if tokens > cap => {
             let cut: String = text.chars().take((cap * 4) as usize).collect();
             (cut, cap, "length")
+        }
+        _ if cut_by_chance => {
+            let half: String = text.chars().take(text.chars().count() / 2).collect();
+            let tokens = (half.len() as u64).div_ceil(4);
+            (half, tokens, "length")
         }
         _ => (text, tokens, "stop"),
     };

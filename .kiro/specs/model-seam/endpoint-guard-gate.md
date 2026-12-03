@@ -121,7 +121,7 @@ tasks: the spread of a real endpoint (needs the owner's go for paid calls), a re
 integration point's own work, a floor for tolerances of rare events, the optimiser (11.8). Recorded in
 [R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md).
 
-## Robustness run N, preregistered 2026-12-03 about 21:10, before its run
+## Robustness run N, preregistered 2026-12-03 21:06 (`75db937`), before its run
 
 Question: does revision 1 keep G1 to G7 when the unchanged endpoint is noisy in the ways a real one is?
 R213 expected false breaches from rare failures. Revision 1 is unchanged; only the stand-in's base

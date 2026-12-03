@@ -118,6 +118,19 @@ fn conditions() -> Vec<(&'static str, Settings)> {
     ]
 }
 
+/// Run N: the same changes on the noisy base; no X1.
+fn noisy_conditions() -> Vec<(&'static str, Settings)> {
+    let n = Settings::noisy;
+    vec![
+        ("U unchanged", n()),
+        ("D1 cut off", Settings { cap_tokens: Some(30), ..n() }),
+        ("D2 refused", Settings { refused: 0.30, ..n() }),
+        ("D3 weaker", Settings { per_task: Some([0.55, 0.55, 0.45, 0.25]), repair_passes: 0.50, ..n() }),
+        ("D4 slow", Settings { hold_ms: 400, ..n() }),
+        ("D5 renamed", Settings { name: "standin-2".to_owned(), ..n() }),
+    ]
+}
+
 fn write_line(file: &mut std::fs::File, value: &Value) {
     writeln!(file, "{value}").expect("the runs file can be written");
 }
@@ -142,24 +155,28 @@ fn main() {
     for (index, task) in set.tasks.iter().enumerate() {
         assert_eq!(answers::task_of(&task.request.user), Some(index), "task {}", task.id);
     }
-    let revision = std::env::args().nth(2).as_deref() == Some("r1");
-    let seed_offset = if revision { 1_000_000 } else { 0 };
+    let mode = std::env::args().nth(2).unwrap_or_default();
+    // Run N is revision 1 on the noisy base.
+    let noisy = mode == "n";
+    let revision = mode == "r1" || noisy;
+    let seed_offset = if noisy { 2_000_000 } else if revision { 1_000_000 } else { 0 };
+    let base = if noisy { Settings::noisy() } else { Settings::reference() };
     let mut bench = Bench { standin, endpoint, set, core, records, count: 0, seed_offset };
     let mut runs = std::fs::File::create(out.join("runs.jsonl")).unwrap();
     let started = Instant::now();
 
     // The reference and the spread of the unchanged stand-in, before any changed run.
-    let reference = bench.observe(&Settings::reference(), 1, FULL);
+    let reference = bench.observe(&base, 1, FULL);
     write_line(&mut runs, &json!({"phase": "reference", "observed": reference.json()}));
     let mut spread_full = Vec::new();
     for i in 0..10 {
-        let o = bench.observe(&Settings::reference(), 100 + i, FULL);
+        let o = bench.observe(&base, 100 + i, FULL);
         write_line(&mut runs, &json!({"phase": "spread", "trials": FULL, "seed": 100 + i, "observed": o.json()}));
         spread_full.push(o);
     }
     let mut spread_short = Vec::new();
     for i in 0..20 {
-        let o = bench.observe(&Settings::reference(), 200 + i, SHORT);
+        let o = bench.observe(&base, 200 + i, SHORT);
         write_line(&mut runs, &json!({"phase": "spread", "trials": SHORT, "seed": 200 + i, "observed": o.json()}));
         spread_short.push(o);
     }
@@ -169,7 +186,7 @@ fn main() {
     let mut spread_pooled = Vec::new();
     if revision {
         for i in 0..10 {
-            let o = bench.observe(&Settings::reference(), 300 + i, 2 * FULL);
+            let o = bench.observe(&base, 300 + i, 2 * FULL);
             write_line(&mut runs, &json!({"phase": "spread", "trials": 2 * FULL, "seed": 300 + i, "observed": o.json()}));
             spread_pooled.push(o);
         }
@@ -180,7 +197,7 @@ fn main() {
     eprintln!("reference and spread measured in {:.0} s", started.elapsed().as_secs_f64());
 
     let mut summary = Vec::new();
-    for (index, (label, settings)) in conditions().into_iter().enumerate() {
+    for (index, (label, settings)) in (if noisy { noisy_conditions() } else { conditions() }).into_iter().enumerate() {
         let (mut breaches, mut escalations, mut named) = (0, 0, 0);
         for run in 0..GUARD_RUNS {
             let seed = 10_000 * (index as u64 + 1) + run;
