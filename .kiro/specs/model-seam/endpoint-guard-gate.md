@@ -169,6 +169,12 @@ Expectations:
 
 If R1 fails the gate is `not-run` on this endpoint. If R3 or R4 fails, revision 1 is `revise` for real
 endpoints. If both hold, the gate passes for this endpoint and task set; production design may start,
-with the integration point's own work still open. D2 was caught
+with the integration point's own work still open.
+
+**Result** (2026-12-04 17:27:26 to 18:01:47, prototype `5b5614f`, `run4-glm\`, 796 calls): R1 holds (no
+trial not run), R2 holds (`zai-glm-5-3` in all 41 reads), R3 holds at its limit (1 of 10; the measurement
+with one call cut off after 7,999 reasoning tokens), R4 holds (0.075, 0.025 and 0.94 at 40 trials).
+**Pass for GLM 5.3 and the built-in task set.** Recorded in
+[R214](../../../docs/research/2026-12-04/01-endpoint-guard-real-spread.md). D2 was caught
 in 19 of 20, exactly at the threshold; the others 20 of 20; U 0 of 20 with 3 full measurements started;
 99 of 99 breaches named what moved. The assessment stands. Recorded as an amendment to R213.

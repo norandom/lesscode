@@ -1,6 +1,17 @@
 # Research log
 
-## Latest · R213 A five-trial check alone misses refusals and a weaker model; with the run's own calls counted, the endpoint guard catches all five changes on a stand-in and stays quiet when nothing changed (2026-12-03)
+## Latest · R214 On GLM 5.3 the guard's tolerances are narrow enough for every change shown on the stand-in except a doubled response time; one reasoning runaway is the only false alarm (2026-12-04)
+
+The endpoint guard's gate on the real endpoint (Requirement 11 of [model-seam](../../.kiro/specs/model-seam/requirements.md), approved 2026-12-04): GLM 5.3 at reasoning "high" behind the owner's proxy, 41 measurements on the built-in task set, 796 paid calls (go: about 850).
+
+- **Passes.** No call failed or waited; one model name throughout; one of ten leave-one-out checks at 40 trials was flagged, the most allowed; the tolerances at 40 trials (first-reply share 0.075, share not run 0.025, seconds 0.94 relative) are well below the stand-in's changes.
+- **Time is the weak measure.** Seconds per accepted answer ranged from 2.2 to 5.8, so a doubled response time would not be a breach; ten times would.
+- **Found.** One reply spent 7,999 of its 8,000 output tokens on reasoning and was cut off after 39 s: the only failed trial, the only cut-off and the one false alarm.
+- **Limits.** The built-in set is too easy for this model (0.925 to 1.0 first replies), which narrows the first-reply tolerance; an integration point's own, harder work will widen it.
+
+[Entry](2026-12-04/01-endpoint-guard-real-spread.md).
+
+## R213 A five-trial check alone misses refusals and a weaker model; with the run's own calls counted, the endpoint guard catches all five changes on a stand-in and stays quiet when nothing changed (2026-12-03)
 
 The prototype gate of the endpoint guard (R203), proposed as Requirement 11 of [model-seam](../../.kiro/specs/model-seam/endpoint-guard-requirements.md), on a local stand-in endpoint that can be made worse on purpose. No paid call.
 

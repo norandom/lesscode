@@ -181,6 +181,11 @@ This changes no decision above. It narrows the stand-in's limit: per-task differ
 failures and jitter of this size do not break revision 1. It says nothing about a real endpoint's size of
 noise.
 
+## Amendment, 2026-12-04: the owner's decisions and the real endpoint
+
+The owner approved Requirement 11 as proposed, the paid spread of GLM 5.3, and the recording of the
+reported model name (menu, 2026-12-04). The gate on GLM 5.3 passed: [R214](../2026-12-04/01-endpoint-guard-real-spread.md).
+
 ## COBESY check
 
 The rejected design comes first with why it failed, then the revision that passed and what it permits.
