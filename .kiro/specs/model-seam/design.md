@@ -822,3 +822,32 @@ roadmap), `native/src/regenerator.rs`, the specs `deconvolution-loop` and `refin
 | 5 | Requirement 2.7 names a model on Anthropic's service as a first case; the only Anthropic endpoint file is the owner's, under a spend stop of 40 USD with about 32.9 recorded | owner | at most three small calls for this case, inside the stop | the record of calls | resolved: owner agreed 2026-11-12 (requirements Amendment 1) |
 | 6 | `README.md` lists `regenerate` among the core's commands; after migration it needs a second binary | this design | the command stays in the core and says what is missing when the seam is not installed; docs updated | test for the message | resolved by design |
 | 7 | The check command's "same fence" (5.2): `regenerate`'s runtime checks need a project's tests, which a check on an adopter's machine does not have | requirement 5.7 (changes no file of the project) | the check uses the parsing and static checks only, on an embedded task | `check_command.rs` | resolved by design; stated in the docs as "the model can produce an answer the tool accepts in form", not "the model's changes are correct" |
+
+## The endpoint guard (Requirement 11): the owner's design decisions, 2026-12-04
+
+Taken by menu on 2026-12-04, after the gates on the stand-in
+([R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md)) and on GLM 5.3
+([R214](../../../docs/research/2026-12-04/01-endpoint-guard-real-spread.md)). The design sections for
+Requirement 11 follow from these decisions. They still need the owner's approval before any tasks are written.
+
+1. **Time:** the median seconds per call takes the place of seconds per accepted answer. Calls per accepted
+   answer stays.
+2. **Floor:** the tolerances for the share of trials not run and the share of answered calls cut off are at
+   least two trials' worth at each size (2 of 40 = 0.05 for the pooled decision).
+3. **Scope:** the guard is a library in the seam, with the commands `lesscode-model guard adopt` and
+   `guard check`, tested on the built-in task set. Integration points plug in later. 11.2 (the reported
+   name in `Reply` and in every record line) is part of this design. The optimiser (11.8) is deferred until
+   an integration point has one.
+4. **Spread at adoption:** the full spread, as gated: 10 measurements of 20 trials, 20 of 5 and 10 of 40,
+   about 800 calls on GLM 5.3.
+5. **Task-set change:** the reference stores a fingerprint (hash) of the task set, check, model and endpoint
+   settings. On a mismatch the verdict is "no valid reference", the run goes on with its results marked not
+   valid, and the command ends with the guard's exit code until `guard adopt` runs again.
+6. **Where the reference lives:** one JSON file per integration point in the project, committed with the
+   code. It holds the reference, the tolerances and the measurements they came from (11.3). The call
+   records stay under `D:\BuildArtifacts`.
+7. **Exit code:** 5, for "endpoint lowered the process" and for "no valid reference" alike.
+
+Decisions 1 and 2 change revision 1 as it was gated: the gates measured seconds per accepted answer and
+used no floor. Before tasks, both are checked again on the gates' recorded runs (stand-in runs 2 and 3,
+GLM run 4), with no new calls. The check passes if G1 to G7 and R3 still hold.
