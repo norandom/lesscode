@@ -37,6 +37,16 @@ accepted within two repairs 20 of 20 and 19 to 20 of 20; a model that ended at 1
 not improved by an optimiser (R74, R78, R99). "Which model is better or cheaper" stays out of scope: the
 indicator judges one configured model against a task set, it does not rank models.
 
+**Amendment 3, 2026-12-04, about 10:25 (owner decision, by menu: "Approve as proposed").**
+
+Requirement 11, the endpoint guard, is added as proposed on 2026-12-03 from
+[R203](../../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md), with criterion 11.7
+as changed after its prototype gate ([R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md)).
+Its open points stay open (listed under it). Decided in the same menu: the spread of GLM 5.3 is measured
+with paid calls for the next gate (about 850 calls), and the seam records the model name the endpoint
+reports, in `Reply` and in every record line (11.2, extending 9.1). The gate on the stand-in is assessed
+"proceed" for its subset only; production tasks wait for the gate on the real endpoint.
+
 ## Introduction
 
 An adopter who wants a model to do work behind lesscode can today use only the model the tool was built
@@ -255,3 +265,49 @@ on it.
     enough with the repair loop" or "good enough so far", and with an exit code that is not zero
     otherwise.
 15. The measuring command shall change no file of the project it is run in.
+
+### Requirement 11: A guard against the endpoint (added 2026-12-04, Amendment 3)
+**Objective:** As a person who relies on results made with a model, I want each run to show whether the
+endpoint behaved as when its use was adopted, so that a result resting on a changed endpoint is never
+reported as valid.
+
+Terms: an *integration point* is a place where lesscode uses a model (for example the planned
+simplification step). Its *task set and check* are its own, in the form `measure` takes (10.11). The
+*reference* is the measurement recorded when the point was adopted.
+
+#### Acceptance Criteria
+1. When an integration point is adopted, the model seam shall record a reference: one full measurement of
+   its task set (10.2, 10.3), the share of trials the endpoint failed, the share of answered calls cut off,
+   and the model name the endpoint reported.
+2. The model seam shall record, for every call, the model name the endpoint reported beside the name it
+   sent (extends 9.1).
+3. The model seam shall set each tolerance from the measured spread of the unchanged endpoint, at the size
+   of measurement it is used for, and shall state each tolerance and the measurements it came from.
+4. Before and after a run that uses a model, the model seam shall make a short check of five trials and
+   compare it with the reference within the tolerances for five trials.
+5. During a run, the model seam shall count the endpoint's failures, the replies cut off, the calls and the
+   time from the record of the run's own calls, and compare them with the reference.
+6. When the reported model name differs from the reference, the model seam shall report a breach without
+   a further measurement.
+7. When the short check or the counts of the run lie outside a tolerance, the model seam shall make a full
+   measurement and compare it, pooled with the counts of the run, within the tolerances for that pooled
+   size.
+8. When a full measurement lies outside a tolerance, the model seam shall run the repair loop and the
+   optimiser of the integration point within their bounds and measure again.
+9. While a measure still lies outside its tolerance, the model seam shall report the verdict "endpoint
+   lowered the process", naming each measure that moved, its value, its reference and its tolerance, and
+   the results made under it.
+10. When no measure lies outside its tolerance, the model seam shall report the verdict "endpoint as at the
+    reference" with the measured values.
+11. The model seam shall let the run go on after a breach, mark its results as not valid and not stable,
+    and end the command with an exit code of its own that no other outcome uses.
+12. The model seam shall include the guard's verdict in every report that rests on model output, whether
+    the guard passed or not.
+13. The model seam shall make no full measurement while the short check and the counts of the run lie
+    within their tolerances.
+
+Open with the approval (from the proposal, [endpoint-guard-requirements.md](endpoint-guard-requirements.md)):
+the run's work and the reference must be of the integration point's own kind (11.5); a floor for
+tolerances of rare failures, sized from the real spread (11.3); the optimiser of 11.8, which no
+integration point has yet; the exit code of 11.11 (5 proposed); the verdict words are those of
+`report-set`, Requirement 13.

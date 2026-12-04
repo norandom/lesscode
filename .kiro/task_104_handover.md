@@ -20,7 +20,8 @@ Spec: [tasks](specs/report-set/tasks.md), [design](specs/report-set/design.md). 
     `dashboard::set_read`, and refuses an unknown part with the reader's words; a unit test keeps the
     lists equal; `set.spec.mjs` has two more wrong files and a test of a set written in. The example's
     three pages were made again (sets unchanged). `docs/report-set.md` says what the page checks and
-    what only `step set` checks.
+    what only `step set` checks. *(Corrected 2026-12-04: the command that reads a set is
+    `step set-pdf`; the docs now say so, see R212's amendment.)*
   - Records commit: R212, the index, the R211 forward note, the evidence link under task 2.5, this file.
 
 ## Evidence

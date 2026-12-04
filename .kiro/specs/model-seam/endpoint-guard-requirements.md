@@ -1,9 +1,10 @@
 # Proposed amendment: Requirement 11, the endpoint guard
 
 Written 2026-12-03 by the agent from [R203](../../../docs/research/2026-11-27/04-llm-iteration-and-endpoint-guard.md)
-and the owner's four choices of 2026-11-27. **Proposed, not approved.** It joins
-[requirements.md](requirements.md) only on the owner's approval; until then the approved requirements stand
-unchanged. Its riskiest assumptions are tested first by the [prototype gate](endpoint-guard-gate.md).
+and the owner's four choices of 2026-11-27. ~~Proposed, not approved.~~ **Approved by the owner on
+2026-12-04 ("Approve as proposed") and added to [requirements.md](requirements.md) as Requirement 11
+(Amendment 3).** This file stays as the proposal's record. Its riskiest assumptions were tested first by
+the [prototype gate](endpoint-guard-gate.md).
 
 Terms: an *integration point* is a place where lesscode uses a model (for example the planned
 simplification step). Its *task set and check* are its own, in the form `measure` takes (10.11). The

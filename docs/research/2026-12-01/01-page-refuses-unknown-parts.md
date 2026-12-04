@@ -70,6 +70,14 @@ the one in the table.
   example; the PDFs of R211 were printed from pages without this change, which changes no printed part.
 - R211's finding is closed by choice b.
 
+## Amendment, 2026-12-04: the command that reads a set
+
+The sentence added to `docs/report-set.md` with task 2.5 told the reader to let `step set` read a set
+written by hand. `step set` builds a set from reports and step files and reads no set; the one command
+that reads a set is `step set-pdf` (`native/src/step/set_pdf.rs:82`). Found in the plain-wording pass
+before the push; the docs and the research index now name `step set-pdf`. "The command" in this entry
+means the tool's reader, as before.
+
 ## COBESY check
 
 The result is stated first, with what stays different between the two readers. The new checks were shown

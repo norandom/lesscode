@@ -17,7 +17,7 @@ The prototype gate of the endpoint guard (R203), proposed as Requirement 11 of [
 Task 2.5 of the spec [report-set](../../.kiro/specs/report-set/tasks.md), added on the owner's decision of 2026-12-01 to R211's finding.
 
 - **The change.** The page's check of a set takes the reader's lists of known parts for the head and for each refactoring, and refuses an unknown one with the reader's words, naming the part. A set handed to the page and one written into it are checked alike. A test keeps the two lists equal.
-- **What stays different.** Inside a refactoring's parts (code, metric rows, model) and the head's parts, only `step set` refuses an unknown field. The design and [docs/report-set.md](../report-set.md) say so.
+- **What stays different.** Inside a refactoring's parts (code, metric rows, model) and the head's parts, only the tool's reader refuses an unknown field; `step set-pdf` is the command that reads a set (corrected 2026-12-04: this line and the docs named `step set`, which builds sets and does not read one). The design and [docs/report-set.md](../report-set.md) say so.
 - **Checks.** Windows: 663 tests, 79 browser checks; the two new checks fail on the page before the change. Linux through Dagger: every check passes, 662 tests and 1 skipped. The example's sets are unchanged and its pages differ only by the page's new lines.
 - **Also recorded (amendment to R211).** Linux through Dagger passes on R211's commit. No report list written with names left out holds a leaked name; nothing was deleted.
 

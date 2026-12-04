@@ -10,10 +10,11 @@ This page describes the three files a person or another program writes: the step
 notes file and the set itself. A program that adds a refactoring should write a step file and
 let `step set` check it and build the set. Writing a set directly is possible within the rules below.
 
-All three are JSON in UTF-8. Every object is read strictly: a field the format does not know is
-refused, and the refusal names the file and the field. The page checks less when it opens a set: it
-refuses an unknown field at the top of the set and in a refactoring, but not inside their parts, such
-as `code` or a metric row. Let `step set` read a set you wrote before you hand it to the page.
+All three are JSON in UTF-8. The tool reads every object strictly: it refuses a field the format does
+not know and names the file and the field. The page is less strict when it opens a set. It refuses an
+unknown field at the top of the set or in a refactoring, but it does not look inside their parts, such
+as `code` or a metric row. If you write a set yourself, run `step set-pdf` on it first; that command
+reads it with the full check.
 
 ## The vocabulary
 
