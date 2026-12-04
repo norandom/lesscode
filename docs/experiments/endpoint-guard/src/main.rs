@@ -37,7 +37,8 @@ impl Notice for Quiet {
 }
 
 struct Bench {
-    standin: StandIn,
+    /// None against a real endpoint.
+    standin: Option<StandIn>,
     endpoint: Endpoint,
     set: TaskSet,
     core: CoreCheck,
@@ -45,12 +46,14 @@ struct Bench {
     count: u64,
     /// Added to every seed; revision 1 runs on seeds design 0 did not use.
     seed_offset: u64,
+    /// Calls sent so far: lines of the records and name reads.
+    calls_made: u64,
 }
 
 impl Bench {
     /// The model name the endpoint reports, read from the client library's response by a call of the
     /// prototype's own; the seam does not keep it. A refused probe is tried again, five times at most.
-    fn reported_name(&self) -> Option<String> {
+    fn reported_name(&mut self) -> Option<String> {
         let (address, key) = (format!("{}/", self.endpoint.base_url.trim_end_matches('/')), self.endpoint.api_key().to_owned());
         let resolver = ServiceTargetResolver::from_resolver_fn(
             move |target: ServiceTarget| -> Result<ServiceTarget, genai::resolver::Error> {
@@ -64,6 +67,7 @@ impl Bench {
         let client = Client::builder().with_service_target_resolver(resolver).build().ok()?;
         let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().ok()?;
         for _ in 0..5 {
+            self.calls_made += 1;
             let chat = ChatRequest::default().append_message(ChatMessage::user("ping"));
             let options = ChatOptions::default().with_max_tokens(16);
             let answer = runtime.block_on(client.exec_chat(&self.endpoint.model, chat, Some(&options)));
@@ -76,7 +80,9 @@ impl Bench {
 
     /// One measurement of `trials` trials under `settings`, with a record of its own.
     fn observe(&mut self, settings: &Settings, seed: u64, trials: u32) -> Observed {
-        self.standin.set(settings.clone(), seed + self.seed_offset);
+        if let Some(standin) = &self.standin {
+            standin.set(settings.clone(), seed + self.seed_offset);
+        }
         self.count += 1;
         let record = self.records.join(format!("{:05}.jsonl", self.count));
         let limits = Limits::default();
@@ -91,6 +97,7 @@ impl Bench {
             .collect();
         let answered = lines.iter().filter(|l| l["ok"] == true).count() as u32;
         let cut_off = lines.iter().filter(|l| l["stop"] == "cut_off").count() as u32;
+        self.calls_made += lines.len() as u64;
         Observed {
             trials: counts.trials,
             not_run: counts.not_run,
@@ -135,8 +142,74 @@ fn write_line(file: &mut std::fs::File, value: &Value) {
     writeln!(file, "{value}").expect("the runs file can be written");
 }
 
+const CALL_CAP: u64 = 1_000;
+
+/// Each measurement in turn against the reference, within tolerances set from the others of its size.
+fn leave_one_out(reference: &Observed, all: &[Observed], trials: u32) -> Value {
+    let flagged: Vec<Value> = (0..all.len())
+        .filter_map(|i| {
+            let others: Vec<Observed> = all.iter().enumerate().filter(|(j, _)| *j != i).map(|(_, o)| o.clone()).collect();
+            let m = moved(reference, &all[i], &tolerances(reference, &others, trials));
+            (!m.is_empty()).then(|| json!({"measurement": i, "moved": m}))
+        })
+        .collect();
+    json!({"trials": trials, "measurements": all.len(), "flagged": flagged.len(), "which": flagged})
+}
+
+/// The gate on a real endpoint (R1 to R4): the spread only, no changed endpoint, at most CALL_CAP calls.
+fn real(out: &Path, env: &Path) {
+    let records = out.join("records");
+    std::fs::create_dir_all(&records).expect("the output directory");
+    let endpoint = endpoint_from(Some(env)).expect("the endpoint file");
+    let (set, core) = built_in().expect("the built-in task set");
+    let mut bench = Bench { standin: None, endpoint, set, core, records, count: 0, seed_offset: 0, calls_made: 0 };
+    let mut runs = std::fs::File::create(out.join("runs.jsonl")).unwrap();
+    let started = Instant::now();
+    let base = Settings::reference();
+    let plan: Vec<(&str, u32, u32)> = vec![("reference", FULL, 1), ("spread", FULL, 10), ("spread", SHORT, 20), ("spread", 2 * FULL, 10)];
+    let mut taken: Vec<(u32, Observed)> = Vec::new();
+    let mut stopped = None;
+    'plan: for (phase, trials, times) in plan {
+        for i in 0..times {
+            if bench.calls_made >= CALL_CAP {
+                stopped = Some(format!("stopped at {} calls before a measurement of {trials}", bench.calls_made));
+                break 'plan;
+            }
+            let o = bench.observe(&base, 0, trials);
+            write_line(&mut runs, &json!({"phase": phase, "trials": trials, "index": i, "observed": o.json(),
+                                          "calls_so_far": bench.calls_made, "seconds_so_far": started.elapsed().as_secs()}));
+            eprintln!("{phase} {trials} #{i}: first {}/{} passed {}/{} not run {}; {} calls, {:.0} s", o.first_passed, o.trials - o.not_run, o.passed, o.trials - o.not_run, o.not_run, bench.calls_made, started.elapsed().as_secs_f64());
+            taken.push((if phase == "reference" { 0 } else { trials }, o));
+        }
+    }
+    let reference = taken.iter().find(|(t, _)| *t == 0).map(|(_, o)| o.clone()).expect("a reference");
+    let of = |n: u32| taken.iter().filter(|(t, _)| *t == n).map(|(_, o)| o.clone()).collect::<Vec<_>>();
+    let (full, short, pooled) = (of(FULL), of(SHORT), of(2 * FULL));
+    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": guard::MEASURES.iter().zip(t.of).map(|((n, _), v)| json!({"measure": n, "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
+    let tol_pooled = tolerances(&reference, &pooled, 2 * FULL);
+    let names: std::collections::BTreeSet<String> = taken.iter().map(|(_, o)| o.name.clone().unwrap_or_else(|| "not read".to_owned())).collect();
+    let most_not_run = taken.iter().map(|(_, o)| f64::from(o.not_run) / f64::from(o.trials)).fold(0.0, f64::max);
+    let summary = json!({
+        "design": "revision 1 on a real endpoint", "model_sent": bench.endpoint.model, "stopped": stopped,
+        "reference": reference.json(),
+        "tolerances": {"full": shown(&tolerances(&reference, &full, FULL)), "short": shown(&tolerances(&reference, &short, SHORT)), "pooled": shown(&tol_pooled)},
+        "R1_most_not_run_share": most_not_run, "R2_names": names,
+        "R3_leave_one_out": {"pooled": leave_one_out(&reference, &pooled, 2 * FULL), "full": leave_one_out(&reference, &full, FULL), "short": leave_one_out(&reference, &short, SHORT)},
+        "R4_pooled": {"first_reply_share": tol_pooled.of[0], "share_not_run": tol_pooled.of[2], "seconds_per_accepted_relative": tol_pooled.of[5]},
+        "measurements": bench.count, "calls": bench.calls_made, "seconds": started.elapsed().as_secs_f64().round(),
+    });
+    std::fs::write(out.join("summary.json"), format!("{summary:#}\n")).unwrap();
+    println!("{summary:#}");
+}
+
 fn main() {
     let out = PathBuf::from(std::env::args().nth(1).expect("an output directory"));
+    // `<out> real <env file>`: the gate on a real endpoint.
+    if std::env::args().nth(2).as_deref() == Some("real") {
+        let env = PathBuf::from(std::env::args().nth(3).expect("an endpoint file"));
+        real(&out, &env);
+        return;
+    }
     let records = out.join("records");
     std::fs::create_dir_all(&records).expect("the output directory");
     let standin = standin::start();
@@ -161,7 +234,7 @@ fn main() {
     let revision = mode == "r1" || noisy;
     let seed_offset = if noisy { 2_000_000 } else if revision { 1_000_000 } else { 0 };
     let base = if noisy { Settings::noisy() } else { Settings::reference() };
-    let mut bench = Bench { standin, endpoint, set, core, records, count: 0, seed_offset };
+    let mut bench = Bench { standin: Some(standin), endpoint, set, core, records, count: 0, seed_offset, calls_made: 0 };
     let mut runs = std::fs::File::create(out.join("runs.jsonl")).unwrap();
     let started = Instant::now();
 
