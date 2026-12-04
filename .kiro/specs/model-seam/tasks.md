@@ -221,3 +221,85 @@ Rules for every task group (owner rules of 2026-11-07, 2026-11-10 and 2026-11-12
     Anthropic case; the gate branches and the dry-run branch deleted. Foreground, no subagent.
   - _Depends: 5.1, 7.3, 8.2_
   - _Requirements: 2.7, 8.1, 8.2_
+
+## Group 9: the endpoint guard (Requirement 11)
+
+Generated 2026-12-04, about 21:15. **Not approved.** Basis: requirements Amendments 3 and 4, design
+Amendment 13 (approved 2026-12-04), the gate's revision 3
+([R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md),
+[R214](../../../docs/research/2026-12-04/01-endpoint-guard-real-spread.md),
+[R215](../../../docs/research/2026-12-04/02-endpoint-guard-design-revisions.md)). The rules at the top of
+this file apply. No task of this group makes a paid call except 9.7, which needs the owner's word.
+Task-graph sanity review: inline (no subagent, by the owner's rule), verdict PASS: every criterion of
+Requirement 11 except the deferred 11.8 has a task, and no task depends on a later one.
+
+- [ ] 9. The endpoint guard
+- [ ] 9.1 The reported model name in a reply and in the record; seconds to the millisecond
+  - `request.rs`, `client.rs`, `record.rs`, `protocol.rs`: `Reply.reported_model` from the client
+    library's response; the record line gains `reported_model` and writes `seconds` with three decimals;
+    the stub endpoint can report a name of its own.
+  - Done when tests show the reported name in `Reply`, in the record and in the reply of `call`, a name
+    that differs from the one sent, a reply with no name, and that earlier receipts still verify.
+  - _Boundary: CallData, Call, Record, ProcessProtocol_
+  - _Requirements: 11.2_
+- [ ] 9.2 The measures, the tolerances and what moved
+  - `guard.rs`: `Observed` from trial counts and a record, pooling, the six measures, the pooled
+    reference, the tolerance rule with its floor, the size rule, `moved`, the three verdicts. No call and
+    no file written.
+  - Done when unit tests show: the rule on fixed spreads, the floor at 5, 20 and 40 trials, that a better
+    endpoint is no breach, the median for odd, even and no calls, a run of 33 trials held against the
+    tolerances for 20, counts below five trials not compared, a reported name outside the reference, and
+    a record line without a reported name read as "not reported".
+  - _Depends: 9.1_
+  - _Boundary: Guard_
+  - _Requirements: 11.3, 11.5, 11.6, 11.9, 11.10_
+- [ ] 9.3 The reference file and its fingerprint
+  - `reference.rs`: the form `lesscode-endpoint-reference-1`, writing and reading, the fingerprint over
+    task set, check, repairs, model sent, request style, reasoning level and host; tolerances recomputed
+    from the stored spread on reading.
+  - Done when tests show: a written file reads back equal; each part of the fingerprint changes the hash;
+    a file with altered tolerances is refused; neither the host nor the key appears in the file.
+  - _Depends: 9.2_
+  - _Boundary: Guard_
+  - _Requirements: 11.1, 11.3_
+- [ ] 9.4 Adoption and the guarded run
+  - `guard_run.rs`: `adopt` (11 measurements of 20 trials, 20 of 5, 10 of 40, one call at a time, a stop
+    at the call limit, no reference when a measurement had more than a fifth of its trials not run or two
+    names were reported); `begin` and `end` in the order of the design; `GuardReport` with its lines, JSON
+    and exit code. The stub endpoint gains a share of refusals, a hold and an output limit, scripted.
+  - Done when `tests/guard.rs` shows on the stub: each of the five changes of the gate gives "endpoint
+    lowered the process" naming the expected measure; the unchanged stub gives "endpoint as at the
+    reference" and the stub saw no request of a full measurement; an endpoint that changes during the run
+    is caught by the check after it; one failed trial in 40 is no breach; a changed task set and a missing
+    file give "no valid reference"; in every case the run's results are returned and marked.
+  - _Depends: 9.3_
+  - _Boundary: Guard_
+  - _Requirements: 11.1, 11.4, 11.5, 11.6, 11.7, 11.9, 11.10, 11.11, 11.13_
+- [ ] 9.5 The commands `guard adopt` and `guard check`
+  - `main.rs`: both commands with the options of the design; the verdict and every measure printed; `--out`
+    as JSON for reports.
+  - Done when `tests/guard_command.rs` shows through the binary: `adopt` writes a file that `check`
+    accepts; exit codes 0, 5, 3 and 2 each from its own cause; `check` with and without the counts of a
+    run; `check` leaves the working directory as it was; `adopt` writes the reference file and nothing
+    else.
+  - _Depends: 9.4_
+  - _Boundary: Guard, command line_
+  - _Requirements: 11.9, 11.10, 11.11, 11.12_
+- [ ] 9.6 Pipeline, budgets and documentation
+  - The new tests run in the pipeline's seam job; the budgets check passes for every new file;
+    `docs/model-endpoint.md` gains a section on the guard: what it tells, adopting a reference, the three
+    verdicts, exit code 5, what the guard does not catch. Humanizer pass before the push.
+  - Done when the Dagger run is green on the commit and a reader can adopt and check from the page alone,
+    tried against the stub.
+  - _Depends: 9.5_
+  - _Requirements: 11.12_
+- [ ] 9.7 Live: adopt and check on GLM 5.3 (needs the owner's word: about 800 paid calls)
+  - `guard adopt` against the owner's proxy with the built-in task set, then `guard check` twice.
+  - Done when the reference file is written, its tolerances are set beside those of R215, both checks give
+    their verdict, and a research entry and the handover are committed. A check that reports a breach on
+    the unchanged endpoint is a finding and goes back to the design before the group is closed.
+  - _Depends: 9.5_
+  - _Requirements: 11.1, 11.3, 11.4, 11.13_
+
+Not in this group: 11.8 (the optimiser, deferred by the owner's design decision 3), and the guard inside
+an integration point, which comes with the first spec that has one.

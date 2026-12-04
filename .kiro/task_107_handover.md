@@ -1,6 +1,6 @@
 # Handover: the design of the endpoint guard (Requirement 11), written and waiting for approval
 
-Written 2026-12-04, about 21:15 Europe/Berlin (work from about 20:10). Start the next session from here.
+Written 2026-12-04, about 21:08 Europe/Berlin (work from about 20:10). Start the next session from here.
 Before: [task_106](task_106_handover.md).
 
 ## The owner's decisions (menu, 2026-12-04 evening)
@@ -47,3 +47,10 @@ code 5. Then: "ok, amend the design".
 
 D: 81.3 GiB free before the runs. The six new run directories are small (records of local calls).
 Within limits.
+
+## Added about 21:20: the owner approved the design
+
+The owner answered "approved". The design is marked approved (design Amendment 13), criterion 11.1 is
+reworded (requirements Amendment 4), and the tasks of Requirement 11 are generated as group 9 of
+[tasks.md](specs/model-seam/tasks.md): 9.1 to 9.7, **not approved**. Open point 1 is now the approval of
+those tasks; point 2 is settled. Task 9.7 makes about 800 paid calls and needs the owner's word of its own.

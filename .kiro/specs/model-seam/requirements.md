@@ -47,7 +47,18 @@ with paid calls for the next gate (about 850 calls), and the seam records the mo
 reports, in `Reply` and in every record line (11.2, extending 9.1). The gate on the stand-in is assessed
 "proceed" for its subset only; production tasks wait for the gate on the real endpoint.
 
+**Amendment 4, 2026-12-04, about 21:10 (owner decision: the design of Requirement 11 "approved").**
+
+The owner approved the design of Requirement 11 as written (design Amendment 13). It rests on the gate's
+revision 3 ([R215](../../../docs/research/2026-12-04/02-endpoint-guard-design-revisions.md)), in which the
+reference is pooled over the adoption's eleven measurements of 20 trials. Criterion 11.1 is reworded to
+say so. Settled by the owner's design decisions of the same day and noted under the requirement: the time
+is the median seconds per call; the tolerances of failures have a floor; the exit code is 5; a reference
+that does not fit the task set, check, model or endpoint settings gives "no valid reference"; the
+optimiser of 11.8 waits for the first integration point that has one.
+
 ## Introduction
+
 
 An adopter who wants a model to do work behind lesscode can today use only the model the tool was built
 against. On 2026-11-12 six live turns against three vendors failed for four different reasons before any
@@ -276,9 +287,11 @@ simplification step). Its *task set and check* are its own, in the form `measure
 *reference* is the measurement recorded when the point was adopted.
 
 #### Acceptance Criteria
-1. When an integration point is adopted, the model seam shall record a reference: one full measurement of
-   its task set (10.2, 10.3), the share of trials the endpoint failed, the share of answered calls cut off,
-   and the model name the endpoint reported.
+1. When an integration point is adopted, the model seam shall record a reference: the full measurements
+   of its task set made at adoption, counted as one (10.2, 10.3), the share of trials the endpoint failed,
+   the share of answered calls cut off, and the model name the endpoint reported.
+   *Reworded 2026-12-04 (Amendment 4); before: "one full measurement of its task set". A single
+   measurement of 20 trials hid a weaker model in the gate (R215).*
 2. The model seam shall record, for every call, the model name the endpoint reported beside the name it
    sent (extends 9.1).
 3. The model seam shall set each tolerance from the measured spread of the unchanged endpoint, at the size
@@ -311,3 +324,10 @@ the run's work and the reference must be of the integration point's own kind (11
 tolerances of rare failures, sized from the real spread (11.3); the optimiser of 11.8, which no
 integration point has yet; the exit code of 11.11 (5 proposed); the verdict words are those of
 `report-set`, Requirement 13.
+
+Settled 2026-12-04 (the owner's design decisions and Amendment 4): the floor is two trials' worth for the
+shares of trials not run and of calls cut off; the exit code is 5; "the time" of 11.5 is the median
+seconds per answered call; a third verdict, "no valid reference", is reported when no reference fits the
+task set, check, model and endpoint settings, with the results marked as for a breach. Still open: the
+run's work and the reference of an integration point's own kind, and the optimiser of 11.8, both until
+the first integration point exists.

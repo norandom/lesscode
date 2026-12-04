@@ -210,11 +210,11 @@ differ from it:
   `measure` and the guide tool. The client library reports a content filter as a refusal, so such a
   reply also ends the loop.
 
-**Amendment 13, 2026-12-04 (requirements Amendment 3; not approved).** The endpoint guard of Requirement 11
+**Amendment 13, 2026-12-04 (requirements Amendments 3 and 4; approved by the owner on 2026-12-04, about 21:10).** The endpoint guard of Requirement 11
 is designed in two sections at the end of this file: the owner's seven design decisions, and the design
 that follows from them. It adds the component Guard, a reference file in the project, the commands
-`guard adopt` and `guard check`, and the reported model name in `Reply` and the record. No task exists for
-it until the owner approves it.
+`guard adopt` and `guard check`, and the reported model name in `Reply` and the record. Its tasks are group 9 of the
+implementation plan.
 
 ## Overview
 
@@ -865,7 +865,7 @@ again from its records. Preregistered as revision 2 in the [gate](endpoint-guard
 ## The endpoint guard (Requirement 11): design
 
 Written 2026-12-04 from the approved Requirement 11 (requirements Amendment 3) and the seven decisions
-above. **Not approved.** No task is written and no production code changes before the owner approves this
+above. **Approved by the owner on 2026-12-04, about 21:10** ("approved"), with criterion 11.1 reworded in requirements Amendment 4. Until then no task was written and no production code changed for this
 section. Evidence: the gate's revision 1 on the stand-in (R213) and on GLM 5.3 (R214), and its revisions
 2 and 3 ([R215](../../../docs/research/2026-12-04/02-endpoint-guard-design-revisions.md)).
 
@@ -875,9 +875,9 @@ was the reference, one measurement of 20 trials that had come out low, and not t
 floor. Revision 3 pools the reference with the spread's ten measurements of 20 trials and passed every
 expectation. This design is revision 3.
 
-**For the owner to settle with the approval:** criterion 11.1 says the reference is "one full
-measurement". Here it is eleven of them counted as one (220 trials), at no extra call. Either 11.1 is
-reworded to say so, or the design returns to one measurement and accepts the miss shown in R215.
+**Settled with the approval:** criterion 11.1 said the reference is "one full measurement". Here it is
+eleven of them counted as one (220 trials), at no extra call. The owner approved the design as written,
+and 11.1 is reworded in requirements Amendment 4.
 
 ### What it adds, in one paragraph
 
@@ -1126,7 +1126,7 @@ flowchart TD
 
 | Requirement | Met by |
 | --- | --- |
-| 11.1 | `guard_run.rs adopt`, `reference.rs`: the reference with its failure and cut-off shares and the reported name; pooled over eleven measurements, which the words "one full measurement" do not cover (open with the owner) |
+| 11.1 | `guard_run.rs adopt`, `reference.rs`: the reference with its failure and cut-off shares and the reported name; pooled over eleven measurements (11.1 as reworded in Amendment 4) |
 | 11.2 | `request.rs`, `client.rs`, `record.rs`: `reported_model` beside the name sent |
 | 11.3 | `guard.rs tolerances` per size; the file holds the spread and the rule; decision 2's floor |
 | 11.4 | `begin` and `end`: a short check of five trials before and after |
