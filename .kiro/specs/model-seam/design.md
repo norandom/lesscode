@@ -210,6 +210,12 @@ differ from it:
   `measure` and the guide tool. The client library reports a content filter as a refusal, so such a
   reply also ends the loop.
 
+**Amendment 13, 2026-12-04 (requirements Amendment 3; not approved).** The endpoint guard of Requirement 11
+is designed in two sections at the end of this file: the owner's seven design decisions, and the design
+that follows from them. It adds the component Guard, a reference file in the project, the commands
+`guard adopt` and `guard check`, and the reported model name in `Reply` and the record. No task exists for
+it until the owner approves it.
+
 ## Overview
 
 The model seam is a second binary, `lesscode-model`, with its library. It is the only place in the
@@ -851,3 +857,325 @@ Requirement 11 follow from these decisions. They still need the owner's approval
 Decisions 1 and 2 change revision 1 as it was gated: the gates measured seconds per accepted answer and
 used no floor. Before tasks, both are checked again on the gates' recorded runs (stand-in runs 2 and 3,
 GLM run 4), with no new calls. The check passes if G1 to G7 and R3 still hold.
+
+*Corrected the same day:* the record holds a call's seconds rounded to a tenth, too coarse for the
+stand-in's 40 ms. The stand-in was therefore run again (free, local) and only GLM's run 4 was computed
+again from its records. Preregistered as revision 2 in the [gate](endpoint-guard-gate.md).
+
+## The endpoint guard (Requirement 11): design
+
+Written 2026-12-04 from the approved Requirement 11 (requirements Amendment 3) and the seven decisions
+above. **Not approved.** No task is written and no production code changes before the owner approves this
+section. Evidence: the gate's revision 1 on the stand-in (R213) and on GLM 5.3 (R214), and its revisions
+2 and 3 ([R215](../../../docs/research/2026-12-04/02-endpoint-guard-design-revisions.md)).
+
+**What the gate changed in this design.** Decisions 1 and 2 were tested as revision 2. It failed one
+expectation: on the plain stand-in the weaker model was reported in 17 of 20 runs (19 needed). The cause
+was the reference, one measurement of 20 trials that had come out low, and not the time measure or the
+floor. Revision 3 pools the reference with the spread's ten measurements of 20 trials and passed every
+expectation. This design is revision 3.
+
+**For the owner to settle with the approval:** criterion 11.1 says the reference is "one full
+measurement". Here it is eleven of them counted as one (220 trials), at no extra call. Either 11.1 is
+reworded to say so, or the design returns to one measurement and accepts the miss shown in R215.
+
+### What it adds, in one paragraph
+
+Every call records the model name the endpoint reported. A new component, Guard, compares measurements
+with a reference kept in the project. `guard adopt` measures the reference and the spread of an unchanged
+endpoint and writes them, with the tolerances that follow, to one file. `guard check`, and any integration
+point through the library, makes a short check before and after a run, counts the run's own calls, makes a
+full measurement only when something moved, and reports one of three verdicts. Nothing else in the seam
+changes its behaviour.
+
+### Boundary
+
+- **Owned here:** the reported name in `Reply` and the record; the reference file and its fingerprint; the
+  six measures, the tolerance rule and the decision; the two commands; the guard's verdict as data for
+  reports (11.12).
+- **Not owned here:** an integration point's task set and check (its own spec supplies them, as for
+  `measure`); showing the verdict on a page (`report-set`, Requirement 13, reads it); an optimiser (11.8,
+  deferred by decision 3).
+- **The core stays free of models** (Requirement 7): all of this lives in `model/`.
+- **Revalidation triggers:** a change of the tolerance rule, of a measure, or of the sizes 5, 20 and 40
+  needs the gate again. A change of the record's fields needs the guard's reading of old records checked.
+
+### Files
+
+```
+model/src/
+  request.rs     Reply gains `reported_model`
+  client.rs      reads the name the client library holds for the response
+  record.rs      writes `reported_model`; seconds to the millisecond
+  guard.rs       (new) Observed, the six measures, tolerances, what moved, the verdict; no call, no file
+  reference.rs   (new) the reference file: its form, reading, writing, the fingerprint
+  guard_run.rs   (new) adopt and the guarded run: the order of measurements around a run
+  main.rs        commands `guard adopt` and `guard check`
+model/tests/
+  guard.rs            the decision on scripted endpoints, through the library
+  guard_command.rs    the two commands through the binary, exit codes
+  stub_endpoint       gains: a reported name, a share of refusals, a hold, an output limit
+```
+
+`docs/model-endpoint.md` gains a section on the guard. `.dagger/` and the workflow already build and test
+`model/`; the new tests use the stub only and make no paid call.
+
+### Call data and record (11.2)
+
+```rust
+pub struct Reply {
+    // ... as today ...
+    pub reported_model: Option<String>,   // the name the endpoint put in its response; None when it gave none
+}
+```
+
+- `client.rs` takes it from the response of the client library (`provider_model_iden` in genai 0.7.4). The
+  gate read it this way on the stand-in and on GLM 5.3.
+- The record line gains `"reported_model"` when the endpoint gave one. `"model"` stays the name that was
+  sent. A line without the field reads as "not reported". Receipts are built from `Sent` and do not
+  change, so earlier receipts verify as before (8.6).
+- The record writes `seconds` with three decimals in place of one. The guard takes the time of the run's
+  calls from the record (11.5), and a tenth of a second cannot tell a 40 ms answer from a 90 ms one.
+- The process protocol's reply carries the new field. It is an added optional field; the protocol number
+  stays 1.
+
+### The measures and the decision (11.3, 11.5 to 11.7, 11.9, 11.10)
+
+File `guard.rs`. Pure: it reads counts and returns values, tolerances and a verdict.
+
+```rust
+pub struct Observed {
+    pub trials: u32,
+    pub not_run: u32,            // the endpoint failed the trial
+    pub first_passed: u32,
+    pub passed: u32,             // within the repairs allowed
+    pub calls: u32,
+    pub answered: u32,
+    pub cut_off: u32,
+    pub call_seconds: Vec<f64>,  // of each answered call, waits included
+    pub reported: Vec<String>,   // the distinct names reported; empty when none was
+}
+impl Observed {
+    pub fn from_record(counts: &TrialCounts, record: &Path) -> io::Result<Observed>;
+    pub fn plus(&self, other: &Observed) -> Observed;      // two measurements counted as one
+}
+
+pub enum Measure { FirstReply, PassedWithinRepairs, NotRun, CutOff, CallsPerAccepted, MedianCallSeconds }
+
+pub struct Tolerances { pub trials: u32, pub of: [f64; 6], pub from: usize }
+pub fn tolerances(reference: &Observed, spread: &[Observed], trials: u32) -> Tolerances;
+
+pub struct Moved { pub measure: String, pub now: String, pub reference: String,
+                   pub tolerance: Option<f64>, pub limit: Option<f64> }
+pub fn moved(reference: &Observed, now: &Observed, tolerance: &Tolerances) -> Vec<Moved>;
+
+pub enum GuardVerdict {
+    AsAtReference,                    // "endpoint as at the reference"
+    Lowered,                          // "endpoint lowered the process"
+    NoValidReference { why: String }, // "no valid reference"
+}
+```
+
+| Measure | Value | Worse is | Tolerance |
+| --- | --- | --- | --- |
+| first-reply share | first replies passed / trials run | lower | absolute |
+| share passed within repairs | passed / trials run | lower | absolute |
+| share of trials not run | not run / trials | higher | absolute, at least two trials' worth |
+| share of answered calls cut off | cut off / answered calls | higher | absolute, at least two trials' worth |
+| calls per accepted answer | calls / passed | higher | relative |
+| median seconds per answered call | the median over the answered calls | higher | relative |
+
+- **The reference** is the adoption's first measurement of 20 trials and its ten spread measurements of
+  20 trials, counted as one (220 trials). A single measurement of 20 can lie far from the endpoint's
+  usual values, and every tolerance is measured from it.
+- **Tolerance rule** (as gated, with decisions 1 and 2): for each measure and size, the largest distance
+  of an unchanged measurement from the reference, plus one trial's worth (1 / trials) for a share or a
+  tenth for a relative measure. The two failure shares are then raised to 2 / trials where they lie below
+  it. Tolerances are one-sided: an endpoint that got better is not a breach.
+- **No accepted answer** makes calls per accepted answer infinitely high; **no answered call** makes the
+  median infinitely high. Both are then outside their tolerance.
+- **The reported name** is not a measure with a tolerance. A name in `reported` that the reference does
+  not hold is a breach at once (11.6). A reference that holds no name is matched only by no name.
+- **Sizes.** Tolerances exist for 5, 20 and 40 trials. A measurement of another size uses the tolerances
+  of the largest of those sizes that is not above its own: a run of 33 trials is held against the
+  tolerances for 20. That is the wider tolerance, so it errs towards fewer false breaches. Counts of fewer
+  than five trials are reported and not compared. The gate exercised only 5, 20 and 40.
+- `moved` returns each measure outside its tolerance with its value, reference, tolerance and limit
+  (11.9). In the gate every breach named what moved (120 of 120, 99 of 99).
+
+### The reference file (11.1, 11.3; decisions 5 and 6)
+
+File `reference.rs`. One JSON file per integration point, by default `.lesscode/endpoint/<point>.json` in
+the project (`.lesscode/` already holds the signer list), committed with the code.
+
+```json
+{
+  "schema": "lesscode-endpoint-reference-1",
+  "point": "built-in",
+  "adopted_utc": "2026-12-04T17:01:47Z",
+  "tool": "lesscode-model 0.x.y",
+  "fingerprint": {
+    "hash": "sha256:...",
+    "task_set": "built-in", "check": "core", "tasks": 4, "repairs": 2,
+    "model_sent": "zai-glm-5-3", "request_style": "openai", "reasoning_level": "high"
+  },
+  "reference": { "trials": 220, "not_run": 0, "first_passed": 212, "passed": 220, "calls": 230,
+                 "answered": 230, "cut_off": 0, "median_call_seconds": 2.1, "reported": ["zai-glm-5-3"] },
+  "spread": { "5": [ ... 20 measurements ... ], "20": [ ... 11, the first one included ... ], "40": [ ... 10 ... ] },
+  "tolerances": { "5": { "of": [0.36, 0.2, 0.4, 0.4, 0.44, 0.67], "from": 20 }, "20": { }, "40": { } },
+  "rule": "largest distance from the reference in the spread, plus 1/trials (shares) or 0.1 (relative); failure shares at least 2/trials; towards worse only"
+}
+```
+
+- **Fingerprint:** SHA-256 over the task set (each task's id and request, in order), the check's name, the
+  number of repairs, the model name sent, the request style, the reasoning level and the endpoint's host.
+  The host goes into the hash and is not written in clear, since the file is committed. The key is never
+  read for it.
+- The spread's measurements are kept in the file, so every tolerance can be recomputed from it (11.3).
+  `reference.rs` recomputes them on reading and refuses a file whose stated tolerances differ.
+- **Mismatch or no file:** the verdict is "no valid reference" with the part that differs (for example
+  "the task set changed"). The run goes on; its results are marked as for a breach (11.11).
+- The raw records of the adoption are not committed. `guard adopt` writes them where `--records` says.
+- A person with another endpoint or model gets "no valid reference" from a committed file. That is
+  intended: the reference says what this project's results were adopted on.
+
+### The order of a guarded run (11.4 to 11.8, 11.13)
+
+File `guard_run.rs`.
+
+```rust
+pub struct Point<'a> {                   // what an integration point supplies; the same form `measure` takes
+    pub name: &'a str,
+    pub set: &'a TaskSet,
+    pub check: &'a mut dyn FnMut(&Task, &str) -> crate::repair::Verdict,
+    pub repairs: usize,
+}
+
+pub fn adopt(call: &mut Caller, point: &mut Point, records: &Path, max_calls: u32) -> Result<Reference, AdoptError>;
+
+pub struct Guard { /* the reference or why there is none, and the short check before */ }
+pub fn begin(reference: &Path, endpoint: &Endpoint, call: &mut Caller, point: &mut Point) -> Guard;
+impl Guard {
+    /// `run`: the counts of the run's own trials and the record of its calls; None when the run made none.
+    pub fn end(self, call: &mut Caller, point: &mut Point, run: Option<(&TrialCounts, &Path)>) -> GuardReport;
+}
+
+pub struct GuardReport {
+    pub verdict: GuardVerdict,
+    pub moved: Vec<Moved>,
+    pub before: Option<Observed>, pub run: Option<Observed>, pub after: Option<Observed>,
+    pub full: Option<Observed>,
+    pub marks_results: bool,             // true for Lowered and NoValidReference
+}
+impl GuardReport { pub fn lines(&self) -> Vec<String>; pub fn json(&self) -> Value; pub fn exit(&self) -> u8; }
+```
+
+```mermaid
+flowchart TD
+    A[begin: read the reference, compare the fingerprint] -->|differs or missing| N[no valid reference]
+    A --> B[short check, 5 trials]
+    B --> R[the run's own work, counted from its record]
+    R --> C[short check, 5 trials]
+    C --> D{a reported name not in the reference?}
+    D -->|yes| L[endpoint lowered the process]
+    D -->|no| E{before, after or the run's counts outside a tolerance?}
+    E -->|no| OK[endpoint as at the reference]
+    E -->|yes| F[full measurement, 20 trials]
+    F --> G{full pooled with the run's counts outside a tolerance?}
+    G -->|no| OK
+    G -->|yes| L
+```
+
+- **`adopt`:** 11 measurements of 20 trials (together the reference), 20 of 5 and 10 of 40, one call at a
+  time (calls side by side would change the waits and failures being measured). It stops at `max_calls`
+  (default 1,000). It writes no reference when any measurement had more than a fifth of its trials not
+  run, or when more than one name was reported; it says which. On GLM 5.3 the built-in set took 796 calls
+  and 34 minutes.
+- **The run's own work** must be in the form of trials: each piece of work is one `with_repairs` on a task
+  of the point's set, judged by its check. The integration point counts them in `TrialCounts`
+  (`trials`, `not_run`, `first_passed`, `passed`; a small collector `TrialCounts::add(&Outcome)`) and
+  names the record its calls went to. Calls, cut-offs, seconds and names come from that record.
+- **At most one full measurement per run** (11.13: none while everything lies within tolerance). On the
+  unchanged stand-in the gate started one in 20 runs, three in 20 on the noisy one.
+- **11.8, deferred:** `Point` has no optimiser. The repair loop already runs inside every trial, so with
+  no optimiser there is nothing to change between a full measurement and a second one, and none is made.
+  The spec that brings the first optimiser adds the hook and the second measurement.
+- **Not gated:** the short check after the run was not part of the gate; it is compared exactly as the one
+  before. A task covers it with an endpoint that changes during the run.
+
+### Commands
+
+`lesscode-model guard adopt --endpoint-env FILE --point NAME [--task-set DIR] [--reference FILE] [--records DIR] [--max-calls N]`
+
+- Prints the number of trials it will run before the first call, then one line per measurement.
+- Writes the reference file and nothing else in the project. Exit codes: 0 written; 3 the endpoint could
+  not be measured (no file written); 2 usage or endpoint file.
+
+`lesscode-model guard check --endpoint-env FILE --point NAME [--task-set DIR] [--reference FILE] [--run-counts FILE --run-record FILE] [--out FILE]`
+
+- Without `--run-counts`: one short check, and a full measurement if it moved. With them: the full order
+  above for a run that has already been made, with one short check after it.
+- Prints the verdict, each measure with its value, reference and tolerance, and what moved. `--out` writes
+  the same as JSON; this is what a report that rests on model output includes (11.12).
+- Exit codes: 0 "endpoint as at the reference"; **5** "endpoint lowered the process" and "no valid
+  reference"; 2 usage or endpoint file. An endpoint that cannot be reached shows as trials not run, which
+  is a breach, so it also ends with 5.
+- Runs unattended and writes nothing in the project except `--out`.
+
+### Requirements traceability (Requirement 11)
+
+| Requirement | Met by |
+| --- | --- |
+| 11.1 | `guard_run.rs adopt`, `reference.rs`: the reference with its failure and cut-off shares and the reported name; pooled over eleven measurements, which the words "one full measurement" do not cover (open with the owner) |
+| 11.2 | `request.rs`, `client.rs`, `record.rs`: `reported_model` beside the name sent |
+| 11.3 | `guard.rs tolerances` per size; the file holds the spread and the rule; decision 2's floor |
+| 11.4 | `begin` and `end`: a short check of five trials before and after |
+| 11.5 | `Observed::from_record` over the run's record and its `TrialCounts` |
+| 11.6 | `end`: a name outside the reference is a breach with no further measurement |
+| 11.7 | `end`: the full measurement, pooled with the run's counts, against the tolerances of the pooled size |
+| 11.8 | deferred (decision 3): no optimiser exists; the hook comes with the first one |
+| 11.9, 11.10 | `GuardVerdict` and `Moved`; `GuardReport::lines` and `json` |
+| 11.11 | `GuardReport::marks_results`; the run is never stopped by the guard; exit code 5 |
+| 11.12 | `GuardReport::json`, written by `--out` and returned to the integration point for its report |
+| 11.13 | `end` makes a full measurement only on a moved check or count; test counts the calls |
+
+### Error handling (added rows)
+
+| Situation | What the user sees | Exit |
+| --- | --- | --- |
+| a measure outside its tolerance after the full measurement | "endpoint lowered the process", each measure that moved with value, reference and tolerance | 5 |
+| a reported model name the reference does not hold | the same verdict, with both names | 5 |
+| no reference file, or its fingerprint differs | "no valid reference" and what differs; how to adopt | 5 |
+| a reference file that cannot be read or whose tolerances do not follow from its spread | the file and the reason | 2 |
+| `guard adopt`: a measurement with more than a fifth of its trials not run, or two names | which measurement; no file written | 3 |
+
+### Testing
+
+- **Unit, `guard.rs`:** the pooled reference; the tolerance rule on fixed spreads, the floor at each size, one-sidedness, the
+  median for odd, even and no calls, pooling, the size rule (33 trials use the tolerances for 20), a name
+  outside the reference.
+- **Unit, `reference.rs`:** write and read give the same reference; each part of the fingerprint changes
+  the hash; a file with altered tolerances is refused; the host and the key do not appear in the file.
+- **`tests/guard.rs`, on the stub:** the five changes of the gate, each scripted and not drawn, give
+  "endpoint lowered the process" naming the expected measure; the unchanged stub gives "endpoint as at
+  the reference" with no full measurement (the stub counts the requests, 11.13); an endpoint that changes
+  during the run is caught by the check after it; one failed trial in 40 is not a breach (the floor).
+- **`tests/guard_command.rs`:** `adopt` writes a file that `check` accepts; exit codes 0, 5, 3 and 2; a
+  changed task set gives "no valid reference"; `check` leaves the working directory as it was.
+- **`tests/record.rs`, `tests/call.rs`:** the reported name in `Reply` and the record; a record line
+  without it still reads; seconds with three decimals.
+- **Live, on the owner's word only:** `guard adopt` once against GLM 5.3 (about 800 calls) and
+  `guard check` after it. Nothing in CI makes a paid call.
+
+### Limits carried into the design
+
+- The reference rests on the built-in task set until an integration point brings its own. GLM 5.3 passes
+  that set almost always, so its tolerances are narrow; a harder set will widen them (R214).
+- The spread is one afternoon of one endpoint. A day with rate limits may lie outside it; the floor covers
+  one or two failed trials and no more.
+- A slightly weaker model is not caught: 2 to 4 of 20 on the stand-in for a first-reply chance of 0.70
+  against 0.85 (R213, R215).
+- The pooled reference was run once on each stand-in base. How often a single measurement would have
+  misled is known from one case in three runs, no more.
+- No changed endpoint was measured on GLM 5.3; that its changes would be caught is read from the
+  tolerances.

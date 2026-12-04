@@ -109,3 +109,10 @@ Leave one out: 1 of 10 at 40 trials, 1 of 10 at 20, 1 of 20 at 5. The flag at 40
 The result is stated first, with the one expectation that held only at its limit. The cost is counted
 against the go. The finding about the 8,000-token cut-off is reported as a property of the model. What
 the run cannot show is said: changed endpoints and harder task sets.
+
+## Amendment, 2026-12-04 about 21:10: the proposals were tested
+
+The owner took proposals 1 and 2 as design decisions. Their check is
+[R215](02-endpoint-guard-design-revisions.md): both hold, and the reference had to become a pooled one.
+With the median the time tolerance at 40 trials is 0.24, so point 3 of the decision above no longer holds
+for the design as written.

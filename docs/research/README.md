@@ -1,6 +1,19 @@
 # Research log
 
-## Latest · R214 On GLM 5.3 the guard's tolerances are narrow enough for every change shown on the stand-in except a doubled response time; one reasoning runaway is the only false alarm (2026-12-04)
+## Latest · R215 The median call time makes a doubled response time visible on GLM 5.3; a reference of one measurement hid a weaker model, and a reference pooled over the spread catches it (2026-12-04)
+
+The check of the owner's two design decisions for the endpoint guard (Requirement 11 of [model-seam](../../.kiro/specs/model-seam/design.md)): the median seconds per call as the time measure, and a floor of two trials for the tolerances of failures. Stand-in runs and GLM 5.3's recorded run; no paid call.
+
+- **First attempt rejected.** With both decisions the weaker model was reported in 17 of 20 runs on the plain stand-in (19 needed). Everything else held, also on the noisy stand-in and on GLM 5.3.
+- **The cause was the reference.** It is one measurement of 20 trials and had come out low (14 of 20 first replies where the chance is 0.85), which widened the tolerances. The old time measure would have missed the same runs.
+- **Revision passes.** With the reference pooled over the eleven measurements of 20 trials (220 trials, no extra call), every change was reported in 20 of 20 runs on both stand-in bases and the unchanged endpoint in 0 of 40.
+- **The two decisions hold.** On GLM 5.3 the time tolerance at 40 trials falls from 0.94 to 0.24, so a doubled response time would be a breach; no measurement of 40 trials is flagged (1 of 10 before).
+- **Open with the owner.** Criterion 11.1 says the reference is "one full measurement"; the design pools eleven. The record of a call needs its seconds to the millisecond.
+
+[Entry](2026-12-04/02-endpoint-guard-design-revisions.md).
+
+## R214 On GLM 5.3
+ the guard's tolerances are narrow enough for every change shown on the stand-in except a doubled response time; one reasoning runaway is the only false alarm (2026-12-04)
 
 The endpoint guard's gate on the real endpoint (Requirement 11 of [model-seam](../../.kiro/specs/model-seam/requirements.md), approved 2026-12-04): GLM 5.3 at reasoning "high" behind the owner's proxy, 41 measurements on the built-in task set, 796 paid calls (go: about 850).
 

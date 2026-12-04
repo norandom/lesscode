@@ -222,7 +222,7 @@ owner with the numbers; the design keeps revision 1 for that part until the owne
 have 14 of 20 first replies pass (0.70) where the stand-in's chance is 0.85. The spread reached 1.0, so the
 tolerances for 20 trials became 0.35 (first reply) and 0.36 (calls). The three missed runs had 10, 12 and
 10 of 20 first replies pass and stayed inside them, so no full measurement was made. Seconds per accepted
-answer, computed on the same data, would also have stayed inside its tolerance (0.35; the three lay 33, 18
+answer, computed on the same data, would also have stayed inside its tolerance (0.36; the three lay 33, 18
 and 31 % above), so revision 1 would have missed them too with this reference. The cause is that the
 reference is one measurement of 20 trials, the limit R213 named. It is not the time measure or the floor.
 This reading was made after the result and is not a test.
@@ -240,3 +240,14 @@ Everything else is revision 2.
 
 Expectations: G1 to G7 in R3 and in N3; R3 and R4 on run 4 as for revision 2. Revision 3 is rejected if
 any fails; the design is then not offered for approval and the numbers go to the owner.
+
+**Result of revision 3** (2026-12-04, 20:42:41 to 21:00:10, prototype `bc90745`; `run8-glm-recheck3\`,
+`run9-r3\`, `run10-n3\`): every expectation holds. R3: 20 of 20 for each of D1 to D5, U 0 of 20 with no
+full measurement, 104 of 104 breaches name what moved, X1 4 of 20. N3: 20 of 20 for each change, U 0 of
+20 with one full measurement, 100 of 100. GLM again: 0 of 10 flagged at 40 trials; tolerances at 40 trials
+0.064 (first reply), 0.05 (not run), 0.24 (median seconds per call).
+
+**Assessment: proceed with revision 3** for the stand-in and for GLM 5.3 with the built-in task set. The
+design of Requirement 11 is written on it. Criterion 11.1 names "one full measurement" as the reference;
+the pooled reference needs the owner's word. Recorded in
+[R215](../../../docs/research/2026-12-04/02-endpoint-guard-design-revisions.md).
