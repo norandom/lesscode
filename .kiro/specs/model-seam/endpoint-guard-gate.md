@@ -207,3 +207,36 @@ number of full measurements started on the unchanged endpoint.
 
 Revision 2 is rejected if any of these fails. The failing decision (time or floor) then goes back to the
 owner with the numbers; the design keeps revision 1 for that part until the owner decides.
+
+**Result of revision 2** (2026-12-04, 20:24:07 to 20:41:29, prototype `ce6f9d8`; `run5-glm-recheck\`,
+`run6-r2\`, `run7-n2\`):
+
+- **Run R2 fails G5:** D3 weaker was reported in 17 of 20 runs (at least 19 needed). The rest holds: D1,
+  D2, D4 and D5 20 of 20, U 0 of 20 with one full measurement, X1 0 of 20.
+- **Run N2 holds G1 to G7:** 20 of 20 for each change, U 0 of 20 with no full measurement.
+- **GLM again holds R3 and R4:** 0 of 10 flagged at 40 trials (1 of 10 before); tolerances at 40 trials
+  0.075 (first reply), 0.05 (not run, the floor), 0.28 (median seconds per call; 0.94 before for seconds
+  per accepted answer). A doubled response time would now be a breach.
+
+**Revision 2 is rejected as run**, by the rule above. Looked at afterwards: in R2 the reference happened to
+have 14 of 20 first replies pass (0.70) where the stand-in's chance is 0.85. The spread reached 1.0, so the
+tolerances for 20 trials became 0.35 (first reply) and 0.36 (calls). The three missed runs had 10, 12 and
+10 of 20 first replies pass and stayed inside them, so no full measurement was made. Seconds per accepted
+answer, computed on the same data, would also have stayed inside its tolerance (0.35; the three lay 33, 18
+and 31 % above), so revision 1 would have missed them too with this reference. The cause is that the
+reference is one measurement of 20 trials, the limit R213 named. It is not the time measure or the floor.
+This reading was made after the result and is not a test.
+
+## Revision 3, preregistered 2026-12-04 before its runs
+
+One change to revision 2: **the reference is the reference measurement pooled with the ten spread
+measurements of 20 trials** (220 trials, counts added, calls pooled). The tolerances are the distances of
+the spread measurements from that pooled reference, by the same rule. It costs no call beyond the spread.
+Everything else is revision 2.
+
+1. **Run R3:** the reference base, all conditions, seeds offset by 5,000,000.
+2. **Run N3:** the noisy base, seeds offset by 6,000,000.
+3. **GLM again:** run 4 from its records with the pooled reference.
+
+Expectations: G1 to G7 in R3 and in N3; R3 and R4 on run 4 as for revision 2. Revision 3 is rejected if
+any fails; the design is then not offered for approval and the numbers go to the owner.
