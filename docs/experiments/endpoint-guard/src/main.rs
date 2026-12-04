@@ -246,6 +246,8 @@ fn recheck(out: &Path, from: &Path) {
     let reference = taken.iter().find(|(t, _)| *t == 0).map(|(_, o)| o.clone()).expect("a reference");
     let of = |n: u32| taken.iter().filter(|(t, _)| *t == n).map(|(_, o)| o.clone()).collect::<Vec<_>>();
     let (full, short, pooled) = (of(FULL), of(SHORT), of(2 * FULL));
+    // A fourth argument `pooled`: revision 3's reference.
+    let reference = if std::env::args().nth(4).as_deref() == Some("pooled") { full.iter().fold(reference, |all, o| all.plus(o)) } else { reference };
     let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": t.of.iter().enumerate().map(|(i, v)| json!({"measure": guard::measure_name(i), "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
     let tol_pooled = tolerances(&reference, &pooled, 2 * FULL);
     let medians = |all: &[Observed]| all.iter().map(|o| o.values()[5]).collect::<Vec<_>>();
@@ -296,12 +298,16 @@ fn main() {
     let mode = std::env::args().nth(2).unwrap_or_default();
     // Run N is revision 1 on the noisy base.
     // `r2` and `n2`: revision 2 on the reference base and on the noisy base.
-    let second = mode == "r2" || mode == "n2";
+    // `r3` and `n3`: revision 3, the reference pooled with the spread of 20 trials.
+    let third = mode == "r3" || mode == "n3";
+    let second = mode == "r2" || mode == "n2" || third;
     guard::REVISION_2.store(second, std::sync::atomic::Ordering::Relaxed);
-    let noisy = mode == "n" || mode == "n2";
+    let noisy = mode == "n" || mode == "n2" || mode == "n3";
     let revision = mode == "r1" || noisy || second;
     let seed_offset = match mode.as_str() {
         "r2" => 3_000_000,
+        "r3" => 5_000_000,
+        "n3" => 6_000_000,
         "n2" => 4_000_000,
         "n" => 2_000_000,
         "r1" => 1_000_000,
@@ -327,6 +333,7 @@ fn main() {
         write_line(&mut runs, &json!({"phase": "spread", "trials": SHORT, "seed": 200 + i, "observed": o.json()}));
         spread_short.push(o);
     }
+    let reference = if third { spread_full.iter().fold(reference, |all, o| all.plus(o)) } else { reference };
     let tol_full = tolerances(&reference, &spread_full, FULL);
     let tol_short = tolerances(&reference, &spread_short, SHORT);
     // Revision 1: the run's own counts, and the decision on 40 trials pooled.
@@ -382,7 +389,7 @@ fn main() {
         summary.push(json!({"condition": label, "runs": GUARD_RUNS, "breaches": breaches,
                             "breaches_naming_what_moved": named, "full_measurements": escalations}));
     }
-    let summary = json!({"design": if second { "revision 2" } else if revision { "revision 1" } else { "design 0" }, "reference": reference.json(),
+    let summary = json!({"design": if third { "revision 3" } else if second { "revision 2" } else if revision { "revision 1" } else { "design 0" }, "reference": reference.json(),
                          "tolerances": {"full": shown(&tol_full), "short": shown(&tol_short), "pooled": revision.then(|| shown(&tol_pooled))},
                          "conditions": summary, "measurements": bench.count, "seconds": started.elapsed().as_secs_f64().round()});
     std::fs::write(out.join("summary.json"), format!("{summary:#}\n")).unwrap();
