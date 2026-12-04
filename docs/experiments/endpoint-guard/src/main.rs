@@ -87,7 +87,15 @@ impl Bench {
         let record = self.records.join(format!("{:05}.jsonl", self.count));
         let limits = Limits::default();
         let endpoint = &self.endpoint;
-        let mut through = |request: &CallRequest| call(endpoint, request, &limits, &Quiet, Some(&record));
+        let mut call_seconds = Vec::new();
+        let mut through = |request: &CallRequest| {
+            let began = Instant::now();
+            let reply = call(endpoint, request, &limits, &Quiet, Some(&record));
+            if reply.is_ok() {
+                call_seconds.push(began.elapsed().as_secs_f64());
+            }
+            reply
+        };
         let core = &mut self.core;
         let counts = measure(&mut through, &self.set, &mut |task, text| core.judge(task, text), trials, REPAIRS);
         let lines: Vec<Value> = std::fs::read_to_string(&record)
@@ -108,6 +116,7 @@ impl Bench {
             answered,
             cut_off,
             name: self.reported_name(),
+            call_seconds,
         }
     }
 }
@@ -185,7 +194,7 @@ fn real(out: &Path, env: &Path) {
     let reference = taken.iter().find(|(t, _)| *t == 0).map(|(_, o)| o.clone()).expect("a reference");
     let of = |n: u32| taken.iter().filter(|(t, _)| *t == n).map(|(_, o)| o.clone()).collect::<Vec<_>>();
     let (full, short, pooled) = (of(FULL), of(SHORT), of(2 * FULL));
-    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": guard::MEASURES.iter().zip(t.of).map(|((n, _), v)| json!({"measure": n, "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
+    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": t.of.iter().enumerate().map(|(i, v)| json!({"measure": guard::measure_name(i), "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
     let tol_pooled = tolerances(&reference, &pooled, 2 * FULL);
     let names: std::collections::BTreeSet<String> = taken.iter().map(|(_, o)| o.name.clone().unwrap_or_else(|| "not read".to_owned())).collect();
     let most_not_run = taken.iter().map(|(_, o)| f64::from(o.not_run) / f64::from(o.trials)).fold(0.0, f64::max);
@@ -202,12 +211,68 @@ fn real(out: &Path, env: &Path) {
     println!("{summary:#}");
 }
 
+/// Revision 2 on the measurements of a recorded run: each line of its `runs.jsonl` with the seconds of
+/// its answered calls from its record (measurement k has the record k, counted from 1).
+fn recheck(out: &Path, from: &Path) {
+    guard::REVISION_2.store(true, std::sync::atomic::Ordering::Relaxed);
+    std::fs::create_dir_all(out).expect("the output directory");
+    let number = |v: &Value| v.as_u64().expect("a count") as u32;
+    let taken: Vec<(u32, Observed)> = std::fs::read_to_string(from.join("runs.jsonl"))
+        .expect("the runs file")
+        .lines()
+        .enumerate()
+        .map(|(k, l)| {
+            let line: Value = serde_json::from_str(l).expect("a line of the runs file");
+            let o = &line["observed"];
+            let record = std::fs::read_to_string(from.join("records").join(format!("{:05}.jsonl", k + 1))).expect("the record");
+            let calls: Vec<Value> = record.lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+            assert_eq!(calls.len() as u32, number(&o["calls"]), "record {} has the calls of its measurement", k + 1);
+            let call_seconds = calls.iter().filter(|c| c["ok"] == true).filter_map(|c| c["seconds"].as_f64()).collect();
+            let observed = Observed {
+                trials: number(&o["trials"]),
+                not_run: number(&o["not_run"]),
+                first_passed: number(&o["first_passed"]),
+                passed: number(&o["passed"]),
+                calls: number(&o["calls"]),
+                seconds: o["seconds"].as_f64().unwrap(),
+                answered: number(&o["answered"]),
+                cut_off: number(&o["cut_off"]),
+                name: o["name"].as_str().map(str::to_owned),
+                call_seconds,
+            };
+            (if line["phase"] == "reference" { 0 } else { observed.trials }, observed)
+        })
+        .collect();
+    let reference = taken.iter().find(|(t, _)| *t == 0).map(|(_, o)| o.clone()).expect("a reference");
+    let of = |n: u32| taken.iter().filter(|(t, _)| *t == n).map(|(_, o)| o.clone()).collect::<Vec<_>>();
+    let (full, short, pooled) = (of(FULL), of(SHORT), of(2 * FULL));
+    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": t.of.iter().enumerate().map(|(i, v)| json!({"measure": guard::measure_name(i), "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
+    let tol_pooled = tolerances(&reference, &pooled, 2 * FULL);
+    let medians = |all: &[Observed]| all.iter().map(|o| o.values()[5]).collect::<Vec<_>>();
+    let summary = json!({
+        "design": "revision 2 on a recorded real run", "from": from, "measurements": taken.len(),
+        "reference_values": reference.values().to_vec(),
+        "medians": {"full": medians(&full), "short": medians(&short), "pooled": medians(&pooled)},
+        "tolerances": {"full": shown(&tolerances(&reference, &full, FULL)), "short": shown(&tolerances(&reference, &short, SHORT)), "pooled": shown(&tol_pooled)},
+        "R3_leave_one_out": {"pooled": leave_one_out(&reference, &pooled, 2 * FULL), "full": leave_one_out(&reference, &full, FULL), "short": leave_one_out(&reference, &short, SHORT)},
+        "R4_pooled": {"first_reply_share": tol_pooled.of[0], "share_not_run": tol_pooled.of[2], "median_seconds_per_call_relative": tol_pooled.of[5]},
+    });
+    std::fs::write(out.join("summary.json"), format!("{summary:#}\n")).unwrap();
+    println!("{summary:#}");
+}
+
 fn main() {
     let out = PathBuf::from(std::env::args().nth(1).expect("an output directory"));
     // `<out> real <env file>`: the gate on a real endpoint.
     if std::env::args().nth(2).as_deref() == Some("real") {
         let env = PathBuf::from(std::env::args().nth(3).expect("an endpoint file"));
         real(&out, &env);
+        return;
+    }
+    // `<out> recheck <run directory>`: revision 2 computed again on a recorded real run, no call.
+    if std::env::args().nth(2).as_deref() == Some("recheck") {
+        let from = PathBuf::from(std::env::args().nth(3).expect("a run directory"));
+        recheck(&out, &from);
         return;
     }
     let records = out.join("records");
@@ -230,9 +295,18 @@ fn main() {
     }
     let mode = std::env::args().nth(2).unwrap_or_default();
     // Run N is revision 1 on the noisy base.
-    let noisy = mode == "n";
-    let revision = mode == "r1" || noisy;
-    let seed_offset = if noisy { 2_000_000 } else if revision { 1_000_000 } else { 0 };
+    // `r2` and `n2`: revision 2 on the reference base and on the noisy base.
+    let second = mode == "r2" || mode == "n2";
+    guard::REVISION_2.store(second, std::sync::atomic::Ordering::Relaxed);
+    let noisy = mode == "n" || mode == "n2";
+    let revision = mode == "r1" || noisy || second;
+    let seed_offset = match mode.as_str() {
+        "r2" => 3_000_000,
+        "n2" => 4_000_000,
+        "n" => 2_000_000,
+        "r1" => 1_000_000,
+        _ => 0,
+    };
     let base = if noisy { Settings::noisy() } else { Settings::reference() };
     let mut bench = Bench { standin: Some(standin), endpoint, set, core, records, count: 0, seed_offset, calls_made: 0 };
     let mut runs = std::fs::File::create(out.join("runs.jsonl")).unwrap();
@@ -265,7 +339,7 @@ fn main() {
         }
     }
     let tol_pooled = tolerances(&reference, &spread_pooled, 2 * FULL);
-    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": guard::MEASURES.iter().zip(t.of).map(|((n, _), v)| json!({"measure": n, "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
+    let shown = |t: &Tolerances| json!({"trials": t.trials, "from": t.from, "of": t.of.iter().enumerate().map(|(i, v)| json!({"measure": guard::measure_name(i), "tolerance": (v * 10000.0).round() / 10000.0})).collect::<Vec<_>>()});
     write_line(&mut runs, &json!({"phase": "tolerances", "full": shown(&tol_full), "short": shown(&tol_short)}));
     eprintln!("reference and spread measured in {:.0} s", started.elapsed().as_secs_f64());
 
@@ -308,7 +382,7 @@ fn main() {
         summary.push(json!({"condition": label, "runs": GUARD_RUNS, "breaches": breaches,
                             "breaches_naming_what_moved": named, "full_measurements": escalations}));
     }
-    let summary = json!({"design": if revision { "revision 1" } else { "design 0" }, "reference": reference.json(),
+    let summary = json!({"design": if second { "revision 2" } else if revision { "revision 1" } else { "design 0" }, "reference": reference.json(),
                          "tolerances": {"full": shown(&tol_full), "short": shown(&tol_short), "pooled": revision.then(|| shown(&tol_pooled))},
                          "conditions": summary, "measurements": bench.count, "seconds": started.elapsed().as_secs_f64().round()});
     std::fs::write(out.join("summary.json"), format!("{summary:#}\n")).unwrap();

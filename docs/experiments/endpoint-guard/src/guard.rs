@@ -3,6 +3,29 @@
 //! within one-sided tolerances set from the spread of the unchanged endpoint.
 
 use serde_json::{Value, json};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+/// Revision 2 (the owner's design decisions 1 and 2): the sixth measure is the median seconds per
+/// answered call, and the tolerances of the two failure shares have a floor of two trials' worth.
+pub static REVISION_2: AtomicBool = AtomicBool::new(false);
+
+fn revision_2() -> bool {
+    REVISION_2.load(Ordering::Relaxed)
+}
+
+pub fn measure_name(i: usize) -> &'static str {
+    if i == 5 && revision_2() { "median seconds per answered call" } else { MEASURES[i].0 }
+}
+
+fn median(of: &[f64]) -> f64 {
+    if of.is_empty() {
+        return f64::INFINITY;
+    }
+    let mut sorted = of.to_vec();
+    sorted.sort_by(f64::total_cmp);
+    let mid = sorted.len() / 2;
+    if sorted.len() % 2 == 1 { sorted[mid] } else { (sorted[mid - 1] + sorted[mid]) / 2.0 }
+}
 
 /// One measurement: the seam's counts, what the record of its calls says, and the reported name.
 #[derive(Clone, Debug)]
@@ -17,6 +40,8 @@ pub struct Observed {
     pub answered: u32,
     pub cut_off: u32,
     pub name: Option<String>,
+    /// Seconds of each answered call (revision 2).
+    pub call_seconds: Vec<f64>,
 }
 
 /// The six measures; `worse_up` says in which direction a change is worse.
@@ -43,6 +68,7 @@ impl Observed {
             answered: self.answered + other.answered,
             cut_off: self.cut_off + other.cut_off,
             name: other.name.clone(),
+            call_seconds: self.call_seconds.iter().chain(&other.call_seconds).copied().collect(),
         }
     }
 
@@ -62,7 +88,7 @@ impl Observed {
             share(self.not_run, f64::from(self.trials)),
             share(self.cut_off, f64::from(self.answered)),
             per(f64::from(self.calls)),
-            per(self.seconds),
+            if revision_2() { median(&self.call_seconds) } else { per(self.seconds) },
         ]
     }
 
@@ -71,6 +97,7 @@ impl Observed {
             "trials": self.trials, "not_run": self.not_run, "first_passed": self.first_passed,
             "passed": self.passed, "calls": self.calls, "seconds": (self.seconds * 1000.0).round() / 1000.0,
             "answered": self.answered, "cut_off": self.cut_off, "name": self.name,
+            "call_seconds": self.call_seconds.iter().map(|s| (s * 1000.0).round() / 1000.0).collect::<Vec<_>>(),
             "values": self.values().iter().map(|v| if v.is_finite() { json!((v * 10000.0).round() / 10000.0) } else { json!("infinite") }).collect::<Vec<_>>(),
         })
     }
@@ -103,6 +130,9 @@ pub fn tolerances(reference: &Observed, spread: &[Observed], trials: u32) -> Tol
         } else {
             largest + 0.1
         };
+        if revision_2() && (i == 2 || i == 3) {
+            of[i] = of[i].max(2.0 / f64::from(trials));
+        }
     }
     Tolerances {
         trials,
@@ -119,7 +149,8 @@ pub fn moved(reference: &Observed, now: &Observed, tol: &Tolerances) -> Vec<Valu
         out.push(json!({"measure": "reported model name", "now": now.name, "reference": reference.name}));
     }
     let (at, value) = (reference.values(), now.values());
-    for (i, (name, worse_up)) in MEASURES.iter().enumerate() {
+    for (i, (_, worse_up)) in MEASURES.iter().enumerate() {
+        let name = measure_name(i);
         let limit = if i < 4 {
             if *worse_up { at[i] + tol.of[i] } else { at[i] - tol.of[i] }
         } else {
