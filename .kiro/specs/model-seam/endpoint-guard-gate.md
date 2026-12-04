@@ -140,6 +140,35 @@ behaviour changes, and every condition is the same change applied to that noisy 
 Run N rejects revision 1's robustness to this noise if any of G1 to G7 fails. Whatever it shows, the
 tolerance rule's floor for rare events stays an open point for the real endpoint.
 
-**Result of run N** (21:07:29 to 21:24:59, `run3-n\`, prototype `31dc53a`): G1 to G7 hold. D2 was caught
+**Result of run N** (21:07:29 to 21:24:59, `run3-n\`, prototype `31dc53a`): G1 to G7 hold.
+
+## The real endpoint: spread of GLM 5.3, preregistered 2026-12-04 before any call
+
+Owner's go of 2026-12-04 (menu): measure the spread of GLM 5.3 with paid calls, about 850. The endpoint
+comes from the env file `.env` of the repository (the owner's proxy on localhost, model `zai-glm-5-3`,
+reasoning `high`); nothing in the prototype names it. The task set and check are the built-in ones, as on
+the stand-in; no integration point exists yet whose own work could be used (Requirement 11, open point).
+
+- Measurements, in this order, sequential (parallel calls would change the waits and failures being
+  measured): the reference (20 trials), 10 of 20, 20 of 5, 10 of 40. That is 720 trials, plus one call per
+  measurement to read the reported name (41). The run stops when the record holds 1,000 calls.
+- Tolerances by revision 1's rules, from these measurements.
+- No changed endpoint: the stand-in's changes cannot be made to a real endpoint without a degrading
+  proxy, which would cost calls outside this go. In their place the false alarms are estimated without
+  new calls: each spread measurement in turn is compared with the reference within tolerances set from
+  the others of its size (leave one out).
+
+Expectations:
+
+| | Expectation | Fails when |
+|---|---|---|
+| R1 | the endpoint can be measured | a measurement has more than a fifth of its trials not run |
+| R2 | the reported name stays one name | two names in the 41 reads |
+| R3 | few false alarms at the pooled size | more than 1 of the 10 measurements of 40 lies outside the tolerances set from the other 9 |
+| R4 | the real tolerances leave room for the stand-in's changes | at 40 trials, the first-reply tolerance is 0.40 or more, the tolerance of the share not run is 0.30 or more, or the relative tolerance of seconds per accepted answer is 9 or more (D3, D2 and D4 would then be invisible) |
+
+If R1 fails the gate is `not-run` on this endpoint. If R3 or R4 fails, revision 1 is `revise` for real
+endpoints. If both hold, the gate passes for this endpoint and task set; production design may start,
+with the integration point's own work still open. D2 was caught
 in 19 of 20, exactly at the threshold; the others 20 of 20; U 0 of 20 with 3 full measurements started;
 99 of 99 breaches named what moved. The assessment stands. Recorded as an amendment to R213.
