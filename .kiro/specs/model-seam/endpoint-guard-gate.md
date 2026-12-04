@@ -178,3 +178,32 @@ with one call cut off after 7,999 reasoning tokens), R4 holds (0.075, 0.025 and 
 [R214](../../../docs/research/2026-12-04/01-endpoint-guard-real-spread.md). D2 was caught
 in 19 of 20, exactly at the threshold; the others 20 of 20; U 0 of 20 with 3 full measurements started;
 99 of 99 breaches named what moved. The assessment stands. Recorded as an amendment to R213.
+
+## Revision 2: the owner's design decisions 1 and 2, preregistered 2026-12-04 before its runs
+
+The owner's design decisions of 2026-12-04 (recorded in [design.md](design.md)) change two things in
+revision 1. Both are checked here before the design is offered for approval. No paid call is made.
+
+- **Time:** the sixth measure is the median seconds per answered call, in place of seconds per accepted
+  answer. Its tolerance is relative, by the same rule (largest distance in the spread plus a tenth).
+  Pooled measurements pool their calls. With no answered call the median counts as infinitely high.
+- **Floor:** the tolerances of the share of trials not run and of the share of answered calls cut off are
+  at least two trials' worth at their size (0.40 at 5 trials, 0.10 at 20, 0.05 at 40).
+- Everything else is revision 1.
+
+The record of a call holds its seconds rounded to a tenth, which is too coarse for the stand-in's 40 ms.
+So the stand-in is run again, with the prototype timing each call itself; GLM 5.3 answers in seconds, and
+its run 4 is computed again from its records.
+
+1. **Run R2:** the stand-in's reference base with all conditions of revision 1, seeds offset by 3,000,000.
+2. **Run N2:** the noisy base with the conditions of run N, seeds offset by 4,000,000.
+3. **GLM again:** the 41 measurements of run 4 with their records, no new call. Reference, tolerances and
+   leave-one-out as in the real-endpoint section.
+
+Expectations: G1 to G7 with their thresholds in R2 and in N2; R3 and R4 on run 4, where R4's third limit
+now reads: the relative tolerance of the median seconds per call at 40 trials is 9 or more. Exploratory,
+no target: whether that tolerance is below 1.0 (a doubled response time would then be a breach), and the
+number of full measurements started on the unchanged endpoint.
+
+Revision 2 is rejected if any of these fails. The failing decision (time or floor) then goes back to the
+owner with the numbers; the design keeps revision 1 for that part until the owner decides.
