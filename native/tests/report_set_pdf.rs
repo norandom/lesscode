@@ -117,11 +117,19 @@ fn running(pid: u32) -> bool {
             .output()
             .unwrap();
         String::from_utf8_lossy(&out.stdout).contains(&format!("\"{pid}\""))
-    } else {
+    } else if cfg!(target_os = "linux") {
         let stat = fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default();
         // The state follows the name in parentheses.
         let state = stat.rsplit(") ").next().and_then(|s| s.chars().next());
         state.is_some_and(|s| s != 'Z' && s != 'X')
+    } else {
+        // No /proc, as on macOS: `ps` prints the state, and nothing for a process that is gone.
+        let out = std::process::Command::new("ps")
+            .args(["-o", "stat=", "-p", &pid.to_string()])
+            .output()
+            .unwrap();
+        let state = String::from_utf8_lossy(&out.stdout).trim().chars().next();
+        state.is_some_and(|s| s != 'Z')
     }
 }
 
@@ -335,6 +343,8 @@ fn no_browser_ends_with_2_and_says_what_was_looked_for_and_where() {
         ("LESSCODE_BROWSER", OsStr::new("")),
         ("PATH", nowhere),
         ("ProgramFiles", nowhere),
+        // Windows sets ProgramFiles of a new process from this one, whatever the parent gave.
+        ("ProgramW6432", nowhere),
         ("ProgramFiles(x86)", nowhere),
         ("LOCALAPPDATA", nowhere),
     ];
@@ -471,6 +481,19 @@ fn processes_naming(text: &str) -> usize {
             .output()
             .unwrap();
         String::from_utf8_lossy(&out.stdout).trim().parse().unwrap()
+    } else if !cfg!(target_os = "linux") {
+        // No /proc, as on macOS: one line per process, its number and its command line.
+        let out = Command::new("ps")
+            .args(["-axo", "pid=,command="])
+            .output()
+            .unwrap();
+        let own = std::process::id().to_string();
+        let lines = String::from_utf8_lossy(&out.stdout).into_owned();
+        let naming = |line: &&str| {
+            let (pid, command) = line.trim_start().split_once(' ').unwrap_or((*line, ""));
+            pid != own && command.contains(text) && pid.parse().is_ok_and(running)
+        };
+        lines.lines().filter(naming).count()
     } else {
         let all = fs::read_dir("/proc").unwrap().filter_map(|e| e.ok());
         let pids = all.filter_map(|e| e.file_name().to_str()?.parse::<u32>().ok());
@@ -497,11 +520,13 @@ fn a_real_browser_on_a_page_that_never_finishes_is_stopped_and_nothing_of_it_is_
     fs::write(&page, script).unwrap();
     let out = scratch.root.join("out").display().to_string();
     let pdf = scratch.pdf();
-    let printing = std::thread::spawn(move || print(&browser, &page, &pdf, 6));
+    // The limit leaves room for the look at processes, which on a slow Windows machine takes
+    // several seconds by itself: with a limit of 6 s the browser was stopped before it was seen.
+    let printing = std::thread::spawn(move || print(&browser, &page, &pdf, 20));
     std::thread::sleep(Duration::from_secs(3));
     let while_running = processes_naming(&out);
     let why = not_printed(printing.join().unwrap());
-    assert!(why.contains("stopped at the time limit of 6 s"), "{why}");
+    assert!(why.contains("stopped at the time limit of 20 s"), "{why}");
     assert!(
         while_running > 0,
         "the look at processes sees the browser while it runs"

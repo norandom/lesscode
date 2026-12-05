@@ -14,7 +14,9 @@ use std::sync::Arc;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-const EVERY: Duration = Duration::from_millis(100);
+/// Long enough beside the naps of a slow machine: on a macOS Intel runner a nap of 100 ms took
+/// up to 250 ms, and an interval of 100 ms gave four signs in a second where five were asked for.
+const EVERY: Duration = Duration::from_millis(200);
 
 fn watch(name: &str) -> Arc<PlanWatch> {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("run_page_heart_{name}"));
@@ -44,7 +46,7 @@ fn signs_of_life_come_while_nothing_else_happens_and_never_far_apart() {
     // Look often, and keep the moment of each sign of life that is new.
     let (mut seen, mut last) = (Vec::new(), watch.snapshot().sequence);
     let began = Instant::now();
-    while began.elapsed() < Duration::from_millis(1_000) {
+    while began.elapsed() < EVERY * 15 {
         sleep(Duration::from_millis(10));
         let now = watch.snapshot().sequence;
         if now != last {
@@ -54,8 +56,8 @@ fn signs_of_life_come_while_nothing_else_happens_and_never_far_apart() {
     }
     drop(heart);
     assert!(
-        seen.len() >= 5,
-        "about ten in a second, at least five: {seen:?}"
+        seen.len() >= 7,
+        "about fifteen in fifteen intervals, at least seven: {seen:?}"
     );
     let widest = seen.windows(2).map(|pair| pair[1] - pair[0]).max().unwrap();
     assert!(

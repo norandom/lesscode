@@ -412,7 +412,9 @@ fn begin_gives_the_base_run_and_the_check_their_own_figures() {
         .filter(|m| m["site"]["start_line"].as_u64() >= Some(8))
         .map(|m| m["seconds"].as_f64().unwrap())
         .collect();
-    let (seconds, faults) = (of_helper.iter().sum::<f64>(), of_helper.len() as f64);
+    // The stage keeps the seconds of its faults to one decimal place, and the figure is made of that.
+    let seconds = (of_helper.iter().sum::<f64>() * 10.0).round() / 10.0;
+    let faults = of_helper.len() as f64;
     let tests = run["workers"]
         .as_array()
         .unwrap()
