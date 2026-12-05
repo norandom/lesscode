@@ -19,31 +19,35 @@ any difference in behaviour.
 
 ## How it works
 
-![Three things you do: see where your tests guard the code, pin and then simplify one function, and let one check decide on the branch before you push](docs/figures/how-it-works.svg)
+[![One real step in a TypeScript project. A rewrite of one function passes every test and is refused, because planted faults that go unnoticed rise from 1 to 7. Nine tests are pinned first. The same rewrite is then accepted, with 11 faults noticed where 3 were before.](docs/figures/checked-step-example.svg)](https://norandom.github.io/lesscode/#example)
 
-*What you type and what you see. The function in the picture is from this repository and happens to be Rust; the same commands work on Python, TypeScript and Java. They are described in [docs/steps.md](docs/steps.md), the reasoning in [docs/testability.md](docs/testability.md).*
+*A real step, as recorded in [R93](docs/research/2026-11-11/19-refused-pinned-accepted.md). More examples, with bars before and after and the call graphs: [norandom.github.io/lesscode](https://norandom.github.io/lesscode/).*
 
-1. Take one tangled piece and write it simpler. Start with a function or module
-   whose job you can name, and leave the rest of the codebase alone. The
-   picture shows a real one from this repository, drawn simplified: the same
-   checks and the same results, with the set-up done once and one way out.
-2. A model can do the rewriting, inside limits it cannot move. The public
-   surface stays and the places that may write state are declared up front.
-   "Smaller" is counted in tokens, so squeezing more onto a line does not
-   count. Prompts are tuned by search (GEPA, MIPROv2) against mechanical
-   checks, and what a model writes is used only after those checks let it
-   through.
-3. The change lands on a Git branch and your tests decide. Your test suite runs
-   on the branch. Then `lesscode-core` plants small faults in the new code, one
-   at a time, in copies of your tree, and reports which ones your tests notice.
-   Where they notice nothing, a cut is not protected yet. You merge, or you
+A function checked six rules in two long conditions. The rewrite has one rule
+per statement and passes every test. `lesscode-core` refused it: it plants small
+faults in the changed code, one at a time, in copies of your tree, and after the
+rewrite seven of them went unnoticed where one had before. The tests had never
+given the function a file with the wrong shape. Nine short tests later, the same
+rewrite is accepted.
+
+That is the whole idea, in three moves:
+
+1. **See what your tests protect.** `step plan` lists every function by the
+   planted faults your tests let through.
+2. **Pin before you cut.** Where a function is not protected, add tests first.
+   `step pin` admits a test only when it fails on the fault.
+3. **Make it less, and let the check decide.** One small change on one branch.
+   `step check` answers accepted or refused, by exit code. You merge, or you
    don't.
 
-Step 3 is in the binary today: `deconvolute run` plants the faults, and from
-release 1.2.0 `step check` judges a change on its branch by exit code (both
-below). Step 2 exists as a
-research pipeline in this repository, not as a one-command workflow, and what
-it has delivered so far is modest: candidates that pass their tests and are 6%
+A person or a model can write the change; the tool judges it and writes nothing
+itself. The same commands work on Python, TypeScript, Java and Rust. They are
+described in [docs/steps.md](docs/steps.md), the reasoning in
+[docs/testability.md](docs/testability.md).
+
+All three moves are in the binary from release 1.2.0 (commands below). Letting
+a model do the rewriting exists as a research pipeline in this repository, not
+as a one-command workflow, and what it has delivered so far is modest: candidates that pass their tests and are 6%
 to 19% smaller in tokens ([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
 
 [openidea-kiro](https://github.com/norandom/openidea-kiro) has your back while
