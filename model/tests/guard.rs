@@ -1,25 +1,22 @@
 //! Requirement 11 (task 9.4): the endpoint guard on a scripted stub, through
 //! the library. The five changes of the gate are scripted, not drawn. The
-//! reference the decisions are held against is scripted too: measurements of
-//! the unchanged stub whose spread of the time is wide enough for a busy test
-//! machine, written with the stub's own fingerprint. `adopt` is measured on
-//! the stub in the tests at the end.
+//! reference the decisions are held against is scripted too (the stub's
+//! `write_reference`). `adopt` is measured on the stub in the tests at the end.
 
 mod stub_endpoint;
 
 use lesscode_core::regenerator::Endpoint;
-use lesscode_model::guard::{GuardVerdict, Observed, TrialCounts};
+use lesscode_model::guard::{GuardVerdict, TrialCounts};
 use lesscode_model::guard_report::GuardReport;
 use lesscode_model::guard_run::{AdoptError, Caller, MAX_CALLS, Point, adopt, begin, check};
-use lesscode_model::reference::{self, Reference, fingerprint};
+use lesscode_model::reference::{self, Reference};
 use lesscode_model::repair::{REPAIRS, with_repairs};
 use lesscode_model::taskset::{CoreCheck, Task, TaskSet, built_in};
 use lesscode_model::{CallRequest, Limits, Notice, Reply, call};
 use std::cell::RefCell;
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
-use stub_endpoint::{Behaviour, Scripted, start_scripted};
+use stub_endpoint::{Behaviour, Scripted, start_scripted, write_reference};
 
 struct Quiet;
 
@@ -50,40 +47,6 @@ impl Drop for Folder {
     }
 }
 
-/// The unchanged stub as measured: every first reply passes and each call
-/// takes `seconds`.
-fn unchanged(trials: u32, seconds: f64) -> Observed {
-    Observed {
-        trials,
-        not_run: 0,
-        first_passed: trials,
-        passed: trials,
-        calls: trials,
-        answered: trials,
-        cut_off: 0,
-        call_seconds: vec![seconds; trials as usize],
-        reported: vec!["stub-model-1".to_owned()],
-    }
-}
-
-/// At each size one measurement's calls took five times as long as the
-/// others': the time tolerance is 4.1, so a call of up to a quarter of a
-/// second is as at the reference and one of 0.4 s is not.
-fn scripted_reference(set: &TaskSet, endpoint: &Endpoint, path: &Path) {
-    let with_one_slow = |trials: u32, count: usize| {
-        let mut all = vec![unchanged(trials, 0.05); count - 1];
-        all.push(unchanged(trials, 0.25));
-        all
-    };
-    let spread = BTreeMap::from([
-        (5, with_one_slow(5, 20)),
-        (20, with_one_slow(20, 11)),
-        (40, with_one_slow(40, 10)),
-    ]);
-    let reference = Reference::new("built-in", fingerprint(set, REPAIRS, endpoint), spread);
-    reference::write(path, &reference).unwrap();
-}
-
 struct Setup {
     stub: Scripted,
     endpoint: Endpoint,
@@ -104,7 +67,7 @@ fn setup(name: &str) -> Setup {
     let (set, core) = built_in().unwrap();
     let folder = Folder::new(name);
     let reference = folder.0.join("built-in.json");
-    scripted_reference(&set, &endpoint, &reference);
+    write_reference(&stub.stub.address, &reference);
     Setup {
         stub,
         endpoint,

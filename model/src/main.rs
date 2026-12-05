@@ -1,5 +1,7 @@
 //! The command line of `lesscode-model`.
 
+mod guard_cli;
+
 use lesscode_model::check::check;
 use lesscode_model::measure::{Measured, QUICK_TRIALS, TRIALS, measure};
 use lesscode_model::protocol::{EXIT_USAGE, answer, exit_code, read_request, unusable};
@@ -19,7 +21,15 @@ const USAGE: &str = "usage: lesscode-model call [--endpoint-env FILE] [--record 
                      usage: lesscode-model measure [--endpoint-env FILE] [--trials N] [--quick] \
                      [--task-set DIR] [--out FILE]\n\
                      \x20 takes a task set through its check and says whether the model is good \
-                     enough, direct or with the repair loop";
+                     enough, direct or with the repair loop\n\
+                     usage: lesscode-model guard adopt [--endpoint-env FILE] --point NAME \
+                     [--task-set DIR] [--reference FILE] [--records DIR] [--max-calls N]\n\
+                     \x20 measures the reference and the spread of an unchanged endpoint and \
+                     writes them, with their tolerances, to the reference file\n\
+                     usage: lesscode-model guard check [--endpoint-env FILE] --point NAME \
+                     [--task-set DIR] [--reference FILE] [--run-counts FILE --run-record FILE] \
+                     [--out FILE]\n\
+                     \x20 says whether the endpoint is as at the reference or lowered the process";
 
 /// The value after each `--name` of `names`, in their order. Anything else
 /// on the command line is an error that names it.
@@ -218,6 +228,11 @@ fn main() -> ExitCode {
         Some("call") => call_command(&args[1..]),
         Some("check") => check_command(&args[1..]),
         Some("measure") => measure_command(&args[1..]),
+        Some("guard") => match args.get(1).map(String::as_str) {
+            Some("adopt") => guard_cli::adopt_command(&args[2..]),
+            Some("check") => guard_cli::check_command(&args[2..]),
+            _ => usage("guard needs adopt or check"),
+        },
         Some("--version") => {
             println!("lesscode-model {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS

@@ -36,6 +36,13 @@
    "disposition": null
   },
   {
+   "path": "guard_cli.rs",
+   "max_logical_units": 300,
+   "owner": "model-seam",
+   "allocation": "The commands guard adopt and guard check of the binary: their options, the reference file written and nothing else, the run's counts and record read, the verdict printed and written as JSON, the exit codes (task 9.5; requirements 11.9 to 11.12)",
+   "disposition": null
+  },
+  {
    "path": "guard_report.rs",
    "max_logical_units": 300,
    "owner": "model-seam",

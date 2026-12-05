@@ -277,7 +277,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
   - _Depends: 9.3_
   - _Boundary: Guard_
   - _Requirements: 11.1, 11.4, 11.5, 11.6, 11.7, 11.9, 11.10, 11.11, 11.13_
-- [ ] 9.5 The commands `guard adopt` and `guard check`
+- [x] 9.5 The commands `guard adopt` and `guard check`
   - `main.rs`: both commands with the options of the design; the verdict and every measure printed; `--out`
     as JSON for reports.
   - Done when `tests/guard_command.rs` shows through the binary: `adopt` writes a file that `check`

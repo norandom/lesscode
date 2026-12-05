@@ -318,3 +318,49 @@ pub fn start_scripted() -> Scripted {
     }));
     Scripted { stub, script }
 }
+
+/// The unchanged scripted stub as measured: every first reply passes and
+/// each call takes `seconds`.
+pub fn unchanged(trials: u32, seconds: f64) -> lesscode_model::guard::Observed {
+    lesscode_model::guard::Observed {
+        trials,
+        not_run: 0,
+        first_passed: trials,
+        passed: trials,
+        calls: trials,
+        answered: trials,
+        cut_off: 0,
+        call_seconds: vec![seconds; trials as usize],
+        reported: vec!["stub-model-1".to_owned()],
+    }
+}
+
+/// Writes to `path` a reference of the built-in set on the scripted stub at
+/// `address`, for the endpoint file of `binary::EndpointFile`. It is
+/// scripted, not measured: at each size one measurement's calls took 0.25 s
+/// and the others' 0.05 s, so the time tolerance is 4.1. A call of up to a
+/// quarter of a second is as at the reference, on a busy test machine too,
+/// and one of 0.4 s is not.
+pub fn write_reference(address: &str, path: &std::path::Path) {
+    use lesscode_model::reference::{Reference, fingerprint, write};
+    let endpoint = lesscode_core::regenerator::Endpoint::new(
+        "openai",
+        &format!("{address}/v1"),
+        "stub-model",
+        "a key that is not part of the fingerprint",
+    );
+    let (set, _) = lesscode_model::taskset::built_in().expect("the built-in set");
+    let with_one_slow = |trials: u32, count: usize| {
+        let mut all = vec![unchanged(trials, 0.05); count - 1];
+        all.push(unchanged(trials, 0.25));
+        all
+    };
+    let spread = std::collections::BTreeMap::from([
+        (5, with_one_slow(5, 20)),
+        (20, with_one_slow(20, 11)),
+        (40, with_one_slow(40, 10)),
+    ]);
+    let repairs = lesscode_model::repair::REPAIRS;
+    let reference = Reference::new("built-in", fingerprint(&set, repairs, &endpoint), spread);
+    write(path, &reference).expect("the reference is written");
+}
