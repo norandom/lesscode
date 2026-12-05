@@ -82,14 +82,15 @@
   <div class="hero-text">
     <p class="kicker">Simplify and shrink a codebase that AI wrote</p>
     <h1 id="claim">Make the code simpler one step at a time, and know each step kept the behaviour.</h1>
-    <p class="lead">You or your coding agent rewrite one function. <code>lesscode-core</code> runs your tests before and after. Then it plants small faults in the changed code to see whether your tests still notice them. You get <em>accepted</em> or <em>refused</em>, and an exit code.</p>
+    <p class="lead">You or your coding agent rewrite one function. <code>lesscode-core</code> runs your tests before and after. Then it checks whether your tests still watch that code. It copies the changed files, puts one small mistake into each copy, and sees whether a test fails. You get <em>accepted</em> or <em>refused</em>, and an exit code.</p>
+    <p class="quiet">Your own files are never changed. Every planted fault lives in a copy in a separate work folder.</p>
     <p class="actions">
       <a class="button primary" href="#results">See three real refactorings</a>
       <a class="button" href="#install">Install the binary</a>
     </p>
     <ul class="facts" aria-label="At a glance">
       <li><b>4</b> languages: Python, TypeScript, Java, Rust</li>
-      <li><b>0</b> edits to your code: the faults go into copies</li>
+      <li><b>0</b> edits to your code: faults go into copies only</li>
       <li><b>1</b> binary that runs your own test command</li>
     </ul>
   </div>
@@ -117,15 +118,17 @@ step shape-checks: <b class="ok">accepted</b></pre>
 <section class="band alt" aria-labelledby="why-h">
   <div class="wrap">
     <h2 id="why-h" class="statement">A diff shows what changed. Lesscode shows what got simpler, and what your tests can no longer see.</h2>
+    <p class="intro">Passing tests tell you that the code still runs. They do not tell you whether the tests still look at the part you changed, and a shorter diff does not tell you whether the code got simpler.</p>
     <table class="readout versus">
       <caption class="sr">Reading a diff compared with a checked step</caption>
       <thead><tr><th scope="col">Question</th><th scope="col">Reading the diff</th><th scope="col">A checked step</th></tr></thead>
       <tbody>
         <tr><th scope="row">Did the behaviour stay?</th><td>The tests pass, so you assume it did.</td><td>The tests pass, and they still notice faults planted in the changed functions.</td></tr>
-        <tr><th scope="row">Is it simpler?</th><td>It looks shorter.</td><td>Lesscode counts states, calls and the files that depend on each other, before and after.</td></tr>
-        <tr><th scope="row">Who decides?</th><td>The reviewer's impression.</td><td>An exit code. You and your pipeline get the same one for the same commit.</td></tr>
+        <tr><th scope="row">Is it simpler?</th><td>The diff looks shorter, so you assume it is.</td><td>Lesscode counts states, calls and the files that depend on each other, before and after.</td></tr>
+        <tr><th scope="row">Who decides?</th><td>The reviewer decides by impression.</td><td>An exit code. You and your pipeline get the same one for the same commit.</td></tr>
       </tbody>
     </table>
+    <p class="intro">The three refactorings below show what that looks like in numbers.</p>
   </div>
 </section>
 
@@ -135,7 +138,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
     <h2 id="results-h">Three real refactorings, before and after</h2>
     <p class="intro">Each one reworks several functions or files in a real project. The numbers come from the example report in the repository. Where a number got worse the bar is amber, because a simpler type can cost a few tokens. Hover over a bar or tap it to see what it counts.</p>
     <!--CASES-->
-    <p class="result"><a href="example-report.html">Open the full report: six refactorings in three projects, with every metric and its source</a></p>
+    <p class="result">These three come from a larger report. <a href="example-report.html">Open the full report</a> to see all six refactorings in three projects, with every metric and its source.</p>
   </div>
 </section>
 
@@ -168,7 +171,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
         </div>
       </li>
     </ol>
-    <p class="result">Result: 3 noticed and 1 unnoticed before, 11 and 1 after. The file grew by 25 tokens, inside the 30 the step had declared. <a href="https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-11/19-refused-pinned-accepted.md">The record of this step</a></p>
+    <p class="result">In the end the tests noticed 11 planted faults in this function, up from 3, and still missed 1. The file grew by 25 tokens, which is inside the 30 the step had declared. You can <a href="https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-11/19-refused-pinned-accepted.md">read the record of this step</a>.</p>
   </div>
 </section>
 
@@ -177,8 +180,8 @@ step shape-checks: <b class="ok">accepted</b></pre>
     <div>
       <p class="kicker">The check at work, 2</p>
       <h2 id="example2-h">An acceptance that would have been wrong</h2>
-      <p>In a Python project, <code>_escape_html</code> replaced five characters with five chained calls. The step calls <code>html.escape</code> instead. It was accepted.</p>
-      <p>The export had changed: <code>html.escape</code> writes <code>&amp;#x27;</code> for an apostrophe, the old code wrote <code>&amp;#39;</code>. Nothing noticed, because no test called the function with any of the five characters. The plan had said so: <em>no fault noticed</em>.</p>
+      <p>In a Python project, <code>_escape_html</code> replaced five characters with five chained calls. The step calls <code>html.escape</code> instead, and lesscode accepted it.</p>
+      <p>The export had changed: <code>html.escape</code> writes <code>&amp;#x27;</code> for an apostrophe, the old code wrote <code>&amp;#39;</code>. No test noticed, because no test called the function with any of the five characters. The plan had said so in advance, with the words <em>no fault noticed</em>.</p>
       <p>With two tests committed first and admitted by <code>step pin</code>, the same change was refused. The change that keeps <code>&amp;#39;</code> was accepted, with seven lines removed and two added.</p>
       <p class="note">Where the plan says "no fault noticed", an acceptance tells you nothing until the function is pinned. The plan shows these functions before you start.</p>
     </div>
@@ -195,7 +198,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
         </tbody>
       </table>
       </div>
-      <figcaption id="ex2-cap">From the step <code>escape-html</code>. <a href="https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-12/01-first-python-step.md">The record of this step</a></figcaption>
+      <figcaption id="ex2-cap">These numbers are from the step <code>escape-html</code>. You can <a href="https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-12/01-first-python-step.md">read the record of this step</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -204,6 +207,12 @@ step shape-checks: <b class="ok">accepted</b></pre>
   <div class="wrap">
     <p class="kicker">The path</p>
     <h2 id="path-h">Three things you do</h2>
+    <p class="intro">You work in three moves, and each one is a single command. None of them edits your code. You or your agent write every change.</p>
+    <div class="explain">
+      <h3>How it plants faults without touching your code</h3>
+      <p>A planted fault is one small mistake made on purpose, such as a <code>false</code> turned into <code>true</code>. Lesscode never writes it into your repository. It copies your files into a work folder, the one you name with <code>--work</code>, puts the mistake into the copy and runs your tests there.</p>
+      <p>If a test fails, your tests notice that kind of mistake. If every test passes, a real mistake in the same place would get through as well. Lesscode does this once for each fault and reports the count. The method is known as mutation testing.</p>
+    </div>
     <div class="steps">
       <article>
         <p class="n" aria-hidden="true">1</p>
@@ -246,6 +255,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
       </figure>
       <div>
         <h3>An answer a pipeline can read</h3>
+        <p>Every step command ends with one of four exit codes, so a script can act on the answer without reading any text.</p>
         <table class="readout codes">
           <caption class="sr">Exit codes of every step command</caption>
           <thead><tr><th scope="col" class="num">Exit</th><th scope="col">Meaning</th></tr></thead>
@@ -272,6 +282,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
   <div class="wrap">
     <p class="kicker">Around the step</p>
     <h2 id="more-h">What else is in the binary</h2>
+    <p class="intro">The checked step is the main thing. The same binary also does three jobs around it.</p>
     <div class="grid3">
       <article>
         <h3>A report of several refactorings</h3>
@@ -313,6 +324,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
   <div class="wrap">
     <p class="kicker">Questions</p>
     <h2 id="questions-h">Simplifying code created with AI</h2>
+    <p class="intro">These are the questions people ask first, with short answers.</p>
     <div class="grid3">
       <article>
         <h3>How do I shrink an AI-generated codebase without breaking it?</h3>
@@ -334,16 +346,17 @@ step shape-checks: <b class="ok">accepted</b></pre>
   <div class="wrap">
     <p class="kicker">Install</p>
     <h2 id="install-h">One binary, signed releases</h2>
+    <p class="intro">Lesscode is a single binary. One line installs it, and one file of your project is enough to try it.</p>
     <div class="split">
       <div>
         <h3>Linux and macOS</h3>
 <pre class="cmd" tabindex="0"><span class="p">$</span> curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | sh</pre>
         <h3>Windows, PowerShell</h3>
 <pre class="cmd" tabindex="0"><span class="p">&gt;</span> irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex</pre>
-        <p class="note">Archives for Linux and macOS on x86-64 and arm64, and for Windows on x86-64, with checksums and a signature. <a href="https://github.com/norandom/lesscode/releases">All releases</a></p>
+        <p class="note">Each release has archives for Linux and macOS on x86-64 and arm64 and for Windows on x86-64, with checksums and a signature. You can <a href="https://github.com/norandom/lesscode/releases">see all releases</a> on GitHub.</p>
       </div>
       <div>
-        <h3>Then</h3>
+        <h3>Then try it on one file</h3>
         <ol class="next">
           <li>Write a <code>run.json</code>: your files, your test paths, your test command. <a href="https://github.com/norandom/lesscode/blob/main/docs/driver.md">The run configuration</a></li>
           <li>Run <code>step plan</code> on one file you want to change.</li>

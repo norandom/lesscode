@@ -22,15 +22,15 @@ const LABEL = {
 const MORE_IS_BETTER = new Set(['mutants-killed']);
 // What each measure counts, as the vocabulary of the repository defines it.
 const MEANS = {
-  'representable-states': 'Distinct states the fields of the type can encode: every combination of values the fields allow.',
-  'reachable-states': 'Representable states that the code of the type can produce.',
-  'write-only-fields': 'Fields that are assigned and never read.',
-  'function-count': 'Functions defined in the files of the refactoring.',
-  'call-edges': 'Pairs of functions where one calls the other.',
-  'coupled-file-pairs': 'Pairs of files with at least one call between them.',
-  'token-count': 'Lexical tokens in the files of the refactoring. This is its size.',
-  'mutants-killed': 'Planted faults for which at least one test failed: the tests notice that fault.',
-  'mutants-survived': 'Planted faults for which every test passed: the tests do not notice that fault.',
+  'representable-states': 'This counts the distinct states the fields of the type can encode, which is every combination of values the fields allow.',
+  'reachable-states': 'This counts the representable states that the code of the type can actually produce.',
+  'write-only-fields': 'This counts the fields that are assigned and never read.',
+  'function-count': 'This counts the functions defined in the files of the refactoring.',
+  'call-edges': 'This counts the pairs of functions where one calls the other.',
+  'coupled-file-pairs': 'This counts the pairs of files with at least one call between them.',
+  'token-count': 'This counts the lexical tokens in the files of the refactoring, which is its size.',
+  'mutants-killed': 'This counts the planted faults for which at least one test failed, so the tests notice them.',
+  'mutants-survived': 'This counts the planted faults for which every test passed, so the tests do not notice them.',
 };
 
 // What the page shows of each refactoring; everything else comes from the set.
@@ -38,7 +38,7 @@ const CASES = [
   {
     title: 'SharedFrame, one type',
     kicker: 'Rust · one file · fewer states',
-    what: 'A frame that threads share in a renderer. Two fields become one value with three cases, and a flag that nothing ever read is gone.',
+    what: 'In a renderer, several threads share one frame. The step turns two fields of its type into one value with three cases, and it removes a flag that nothing ever read.',
     why: 'The type had 16 possible states and now has 6, and the unchanged tests reach all 6. Half as many planted faults go unnoticed. The price was 57 tokens. Lesscode refused the first attempt as too big and accepted the trimmed one.',
     metrics: ['representable-states', 'reachable-states', 'write-only-fields', 'mutants-survived', 'token-count'],
     drawings: null,
@@ -46,8 +46,8 @@ const CASES = [
   {
     title: 'Lifecycle monitors, 7 files',
     kicker: 'Python · seven files · fewer functions and calls',
-    what: 'Seven files of a finance application, reworked together. This project shows counts only, so its files and functions carry numbers instead of names.',
-    why: '19 fewer functions and 28 fewer calls do the same work. The tests pass before and after and notice the same planted faults.',
+    what: 'This step reworks seven files of a finance application together. The project shows counts only, so its files and functions carry numbers instead of names.',
+    why: 'The same work now takes 19 fewer functions and 28 fewer calls. The tests pass before and after, and they notice the same planted faults.',
     metrics: ['function-count', 'call-edges', 'coupled-file-pairs', 'token-count', 'mutants-killed'],
     drawings: ['bowl-0.svg', 'bowl-1.svg'],
   },
@@ -76,7 +76,7 @@ function row(m) {
   const said = `${LABEL[m.metric]}: ${count(before)} before, ${count(after)} after, ${delta}`;
   const aim = MORE_IS_BETTER.has(m.metric) ? 'More is better.' : 'Fewer is better.';
   const tip = `${MEANS[m.metric]} ${aim}`;
-  return `<div class="brow ${state}" role="img" tabindex="0" aria-label="${esc(`${said}. ${tip}`)}" data-name="${esc(LABEL[m.metric])}" data-values="${esc(`${count(before)} before, ${count(after)} after: ${delta}${state === 'worse' ? ', worse' : ''}`)}" data-tip="${esc(tip)}">
+  return `<div class="brow ${state}" role="img" tabindex="0" aria-label="${esc(`${said}. ${tip}`)}" data-name="${esc(LABEL[m.metric])}" data-values="${esc(diff === 0 ? `It stayed at ${count(before)}.` : `It went from ${count(before)} to ${count(after)}: ${delta}${state === 'worse' ? ', which is worse' : ''}.`)}" data-tip="${esc(tip)}">
           <span class="bname">${LABEL[m.metric]}</span>
           <span class="btrack"><span class="bl"><i class="b" style="--f:${(before / top).toFixed(4)}"></i><b>${count(before)}</b></span><span class="bl"><i class="a" style="--f:${(after / top).toFixed(4)}"></i><b>${count(after)}</b></span></span>
           <span class="bdelta">${delta}</span>
@@ -88,7 +88,7 @@ function drawing(file) {
   const label = /aria-label="([^"]*)"/.exec(svg)[1];
   // The project is shown without names: a dot says its file and function by number only.
   const drawn = svg
-    .replace(/<circle class="fn"([^>]*)><title>([^<]*)<\/title>/g, (_, at, name) => `<circle class="fn"${at} data-n="${esc(name.replace(': ', ', '))}">`)
+    .replace(/<circle class="fn"([^>]*)><title>([^<]*)<\/title>/g, (_, at, name) => `<circle class="fn"${at} data-n="${esc(name.replace(/^file (\S+): function (\S+)$/, 'Function $2 in file $1'))}">`)
     .replace(/viewBox="[^"]*"/, 'viewBox="-150 -125 300 250"')
     .replace('<svg ', '<svg tabindex="0" ')
     .replace('</svg>', '<circle class="at" r="5.5"></circle></svg>');
@@ -118,7 +118,7 @@ function article(c) {
       </header>
       <div class="case-body">
         <div class="bars">
-          <p class="legend2"><span><i class="sw b"></i>before</span><span><i class="sw a"></i>after</span><span>each metric on its own scale</span></p>
+          <p class="legend2"><span><i class="sw b"></i>before</span><span><i class="sw a"></i>after</span><span>Each measure has its own scale.</span></p>
           ${rows.join('\n        ')}
         </div>
         ${drawings}
