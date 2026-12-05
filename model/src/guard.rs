@@ -341,7 +341,8 @@ pub fn shown(value: f64) -> String {
     }
 }
 
-fn names(reported: &[String]) -> String {
+/// The names reported, as reports show them.
+pub fn names(reported: &[String]) -> String {
     match reported.is_empty() {
         true => "none reported".to_owned(),
         false => reported.join(", "),

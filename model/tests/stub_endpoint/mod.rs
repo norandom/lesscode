@@ -3,6 +3,8 @@
 //! the wire. No test of this crate calls a real endpoint.
 #![allow(dead_code)]
 
+pub mod built_in;
+
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -100,6 +102,10 @@ pub fn ok(body: String) -> Answer {
     (200, "", body)
 }
 
+/// What the stub answers to the request it was sent, the `index`-th one,
+/// and how long it holds the answer.
+type Respond = dyn Fn(&Seen, usize) -> (Answer, Duration) + Send + Sync;
+
 /// Serves the script on a local port until the test process ends.
 pub fn start(script: Vec<Answer>) -> Stub {
     start_holding(script, Duration::ZERO)
@@ -109,20 +115,26 @@ pub fn start(script: Vec<Answer>) -> Stub {
 /// request is served on its own thread, so that a second request sent while
 /// the first is held would be seen as open beside it.
 pub fn start_holding(script: Vec<Answer>, hold: Duration) -> Stub {
+    serve_with(Arc::new(move |_: &Seen, index: usize| {
+        (script[index.min(script.len() - 1)].clone(), hold)
+    }))
+}
+
+fn serve_with(respond: Arc<Respond>) -> Stub {
     let listener = TcpListener::bind("127.0.0.1:0").expect("a local port");
     let address = format!("http://{}", listener.local_addr().expect("an address"));
     let seen = Arc::new(Mutex::new(Vec::new()));
     let most_open = Arc::new(AtomicUsize::new(0));
-    let (list, most, script) = (seen.clone(), most_open.clone(), Arc::new(script));
+    let (list, most) = (seen.clone(), most_open.clone());
     let open = Arc::new(AtomicUsize::new(0));
     std::thread::spawn(move || {
         for stream in listener.incoming() {
             let Ok(stream) = stream else { continue };
-            let (list, most, script, open) =
-                (list.clone(), most.clone(), script.clone(), open.clone());
+            let (list, most, respond, open) =
+                (list.clone(), most.clone(), respond.clone(), open.clone());
             std::thread::spawn(move || {
                 most.fetch_max(open.fetch_add(1, Ordering::SeqCst) + 1, Ordering::SeqCst);
-                serve(stream, &list, &script, hold);
+                serve(stream, &list, &*respond);
                 open.fetch_sub(1, Ordering::SeqCst);
             });
         }
@@ -134,8 +146,8 @@ pub fn start_holding(script: Vec<Answer>, hold: Duration) -> Stub {
     }
 }
 
-/// Reads one request, keeps it, and answers it from the script.
-fn serve(mut stream: TcpStream, list: &Mutex<Vec<Seen>>, script: &[Answer], hold: Duration) {
+/// Reads one request, keeps it, and answers it.
+fn serve(mut stream: TcpStream, list: &Mutex<Vec<Seen>>, respond: &Respond) {
     let mut buffer = Vec::new();
     let mut chunk = [0_u8; 4096];
     let body_start = loop {
@@ -169,20 +181,140 @@ fn serve(mut stream: TcpStream, list: &Mutex<Vec<Seen>>, script: &[Answer], hold
         }
         buffer.extend_from_slice(&chunk[..n]);
     }
+    let seen = Seen {
+        line: head.lines().next().unwrap_or_default().to_owned(),
+        head: head.clone(),
+        body: String::from_utf8_lossy(&buffer[body_start..]).into_owned(),
+    };
     let index = {
         let mut list = list.lock().expect("the list of requests");
-        list.push(Seen {
-            line: head.lines().next().unwrap_or_default().to_owned(),
-            head: head.clone(),
-            body: String::from_utf8_lossy(&buffer[body_start..]).into_owned(),
-        });
-        (list.len() - 1).min(script.len() - 1)
+        list.push(seen.clone());
+        list.len() - 1
     };
-    let (status, headers, body) = &script[index];
+    let ((status, headers, body), hold) = respond(&seen, index);
     let reply = format!(
         "HTTP/1.1 {status} X\r\ncontent-type: application/json\r\n{headers}content-length: {}\r\nconnection: close\r\n\r\n{body}",
         body.len()
     );
     std::thread::sleep(hold);
     let _ = stream.write_all(reply.as_bytes());
+}
+
+/// How the scripted endpoint answers the built-in task set. Nothing is
+/// drawn: each setting is a fixed pattern over the requests.
+#[derive(Clone, Debug)]
+pub struct Behaviour {
+    /// The model names it reports, one request after another in turn; none
+    /// named when empty.
+    pub names: Vec<String>,
+    /// Of every `.1` requests, the first `.0` are refused with status 500.
+    pub refused: (usize, usize),
+    /// Of every `.1` first requests of a trial, the first `.0` get a reply
+    /// that is not an answer. A repair is always answered well.
+    pub first_wrong: (usize, usize),
+    /// How long each request is held before it is answered.
+    pub hold: Duration,
+    /// The endpoint's own output limit in tokens of four characters: a
+    /// longer reply is cut there and ends with "length".
+    pub output_limit: Option<usize>,
+}
+
+impl Default for Behaviour {
+    /// The unchanged endpoint: every first reply is an answer.
+    fn default() -> Self {
+        Behaviour {
+            names: vec!["stub-model-1".to_owned()],
+            refused: (0, 1),
+            first_wrong: (0, 1),
+            hold: Duration::ZERO,
+            output_limit: None,
+        }
+    }
+}
+
+struct Script {
+    behaviour: Behaviour,
+    requests: usize,
+    firsts: usize,
+}
+
+/// A stub that answers the built-in set as its behaviour says; the
+/// behaviour can be changed between and during measurements.
+pub struct Scripted {
+    pub stub: Stub,
+    script: Arc<Mutex<Script>>,
+}
+
+impl Scripted {
+    /// A new behaviour, its patterns counted from the next request.
+    pub fn set(&self, behaviour: Behaviour) {
+        *self.script.lock().expect("the script") = Script {
+            behaviour,
+            requests: 0,
+            firsts: 0,
+        };
+    }
+
+    /// The requests it has received.
+    pub fn requests(&self) -> usize {
+        self.stub.seen().len()
+    }
+}
+
+const REPAIR_MARK: &str = "A previous answer to this request was rejected.";
+const NOT_AN_ANSWER: &str = "I could not work out the rewritten module for this request.";
+
+/// The user's text of a request in the first style.
+fn user_text(seen: &Seen) -> String {
+    let request: serde_json::Value = serde_json::from_str(&seen.body).unwrap_or_default();
+    request["messages"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|message| message["role"] == "user")
+        .filter_map(|message| message["content"].as_str())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn respond(script: &mut Script, user: &str) -> (Answer, Duration) {
+    let b = &script.behaviour;
+    let (request, hold) = (script.requests, b.hold);
+    script.requests += 1;
+    if request % b.refused.1 < b.refused.0 {
+        let said = r#"{"error": {"message": "the stub refused this request"}}"#;
+        return ((500, "", said.to_owned()), hold);
+    }
+    let wrong = !user.contains(REPAIR_MARK) && {
+        script.firsts += 1;
+        (script.firsts - 1) % b.first_wrong.1 < b.first_wrong.0
+    };
+    let b = &script.behaviour;
+    let text = match built_in::good_for(user) {
+        Some(good) if !wrong => good,
+        _ => NOT_AN_ANSWER.to_owned(),
+    };
+    let (text, finish) = match b.output_limit {
+        Some(limit) if text.len().div_ceil(4) > limit => {
+            (text.chars().take(limit * 4).collect(), "length")
+        }
+        _ => (text, "stop"),
+    };
+    let name = (!b.names.is_empty()).then(|| b.names[request % b.names.len()].as_str());
+    (ok(chat_reply_named(&text, finish, name)), hold)
+}
+
+/// Serves the built-in set as the behaviour says, the unchanged endpoint
+/// first.
+pub fn start_scripted() -> Scripted {
+    let script = Arc::new(Mutex::new(Script {
+        behaviour: Behaviour::default(),
+        requests: 0,
+        firsts: 0,
+    }));
+    let shared = script.clone();
+    let stub = serve_with(Arc::new(move |seen: &Seen, _: usize| {
+        respond(&mut shared.lock().expect("the script"), &user_text(seen))
+    }));
+    Scripted { stub, script }
 }

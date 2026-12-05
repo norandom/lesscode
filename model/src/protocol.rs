@@ -19,6 +19,9 @@ pub const EXIT_USAGE: u8 = 2;
 pub const EXIT_FAILED: u8 = 3;
 /// The endpoint answered and the check rejected the answer.
 pub const EXIT_REJECTED: u8 = 4;
+/// The endpoint guard: "endpoint lowered the process" or "no valid
+/// reference" (requirement 11.11). No other outcome ends with it.
+pub const EXIT_GUARD: u8 = 5;
 
 /// The request on standard input: a `CallRequest` with the protocol number.
 /// The error says what is wrong with the text.

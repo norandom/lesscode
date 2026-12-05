@@ -6,6 +6,8 @@ pub mod client;
 pub mod endpoint;
 pub mod error;
 pub mod guard;
+pub mod guard_report;
+pub mod guard_run;
 pub mod measure;
 pub mod notice;
 pub mod protocol;

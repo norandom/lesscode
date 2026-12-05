@@ -29,6 +29,20 @@
    "disposition": null
   },
   {
+   "path": "guard_run.rs",
+   "max_logical_units": 300,
+   "owner": "model-seam",
+   "allocation": "The endpoint guard around a run: adopting a reference (11 measurements of 20 trials, 20 of 5, 10 of 40, one call at a time, a stop at the call limit, no reference on failures or two names), begin and end in the order of the design, one short check for a run already made (task 9.4; requirements 11.1, 11.4 to 11.7, 11.11, 11.13)",
+   "disposition": null
+  },
+  {
+   "path": "guard_report.rs",
+   "max_logical_units": 300,
+   "owner": "model-seam",
+   "allocation": "The endpoint guard's report: the verdict, what moved, each measurement beside the reference and its tolerances, as lines, as JSON for reports and as an exit code (task 9.4; requirements 11.9 to 11.12)",
+   "disposition": null
+  },
+  {
    "path": "measure.rs",
    "max_logical_units": 300,
    "owner": "model-seam",

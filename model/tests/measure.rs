@@ -11,9 +11,10 @@ use lesscode_model::measure::{Counts, Measured, Verdict, measure, verdict};
 use lesscode_model::repair::{self, REPAIRS};
 use lesscode_model::taskset::{BUILT_IN, Task, TaskSet, built_in};
 use lesscode_model::{CallError, CallRequest, Reply, Sent, Stop};
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
+use stub_endpoint::built_in::{ORDERS, ORDERS_SHELL, answer, good_answers};
 use stub_endpoint::{Answer, chat_reply, ok, start};
 
 // --- the verdict rule ---------------------------------------------------------
@@ -298,54 +299,11 @@ fn the_report_names_task_set_check_model_and_trials_beside_the_verdict() {
 
 // --- the built-in set against the core's checks -------------------------------
 
-fn answer(path: &str, content: &str, pure: &[&str], shell: &[&str]) -> String {
-    json!({
-        "files": [{"path": path, "content": content}],
-        "structure": {"pure": pure, "shell": shell},
-        "change_log": "rewritten",
-    })
-    .to_string()
-}
-
-const PRICES: &str = "def total_price(items):\n    return sum(item[\"price\"] * item[\"count\"] for item in items)\n";
-
-const SHIPPING: &str = "FREE_FROM = 50\n\n\ndef _rate_for(weight):\n    return 4 if weight <= 1 else 7 if weight <= 5 else 12\n\n\ndef shipping_fee(order):\n    return 0 if order[\"total\"] >= FREE_FROM else _rate_for(order[\"weight\"])\n";
-
 const SHIPPING_INLINED: &str = "FREE_FROM = 50\n\n\ndef shipping_fee(order):\n    weight = order[\"weight\"]\n    return 0 if order[\"total\"] >= FREE_FROM else 4 if weight <= 1 else 7 if weight <= 5 else 12\n";
-
-const DISCOUNT: &str = "RATES = {\"gold\": (0.1, 0.2), \"silver\": (0.05, 0.1)}\n\n\ndef discount(customer, amount):\n    return amount * RATES.get(customer[\"tier\"], (0, 0))[amount > 100]\n";
 
 const DISCOUNT_TIDIED: &str = "def discount(customer, amount):\n    if customer[\"tier\"] == \"gold\":\n        rate = 0.2 if amount > 100 else 0.1\n    elif customer[\"tier\"] == \"silver\":\n        rate = 0.1 if amount > 100 else 0.05\n    else:\n        rate = 0\n    return amount * rate\n";
 
-const ORDERS: &str = "def order_total(lines):\n    return sum(line[\"price\"] * line[\"count\"] for line in lines)\n\n\ndef _save(session, order):\n    session.add(order)\n    session.commit()\n\n\ndef record_order(session, order):\n    order[\"total\"] = order_total(order[\"lines\"])\n    _save(session, order)\n\n\ndef record_refund(session, order, amount):\n    order[\"total\"] = order[\"total\"] - amount\n    order[\"refunded\"] = True\n    _save(session, order)\n";
-
 const ORDERS_AS_THEY_WERE: &str = "def record_order(session, order):\n    order[\"total\"] = sum(line[\"price\"] * line[\"count\"] for line in order[\"lines\"])\n    session.add(order)\n    session.commit()\n\n\ndef record_refund(session, order, amount):\n    order[\"total\"] = order[\"total\"] - amount\n    order[\"refunded\"] = True\n    session.add(order)\n    session.commit()\n";
-
-const ORDERS_SHELL: [&str; 3] = [
-    "orders.py::_save",
-    "orders.py::record_order",
-    "orders.py::record_refund",
-];
-
-/// An answer that passes, for each task of the built-in set in its order.
-fn good_answers() -> [String; 4] {
-    [
-        answer("src/prices.py", PRICES, &["prices.py::total_price"], &[]),
-        answer(
-            "src/shipping.py",
-            SHIPPING,
-            &["shipping.py::_rate_for", "shipping.py::shipping_fee"],
-            &[],
-        ),
-        answer("src/discount.py", DISCOUNT, &["discount.py::discount"], &[]),
-        answer(
-            "src/orders.py",
-            ORDERS,
-            &["orders.py::order_total"],
-            &ORDERS_SHELL,
-        ),
-    ]
-}
 
 #[test]
 fn the_built_in_set_has_four_tasks_and_a_good_answer_to_each_passes_the_cores_checks() {

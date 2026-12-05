@@ -264,7 +264,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
   - _Depends: 9.2_
   - _Boundary: Guard_
   - _Requirements: 11.1, 11.3_
-- [ ] 9.4 Adoption and the guarded run
+- [x] 9.4 Adoption and the guarded run
   - `guard_run.rs`: `adopt` (11 measurements of 20 trials, 20 of 5, 10 of 40, one call at a time, a stop
     at the call limit, no reference when a measurement had more than a fifth of its trials not run or two
     names were reported); `begin` and `end` in the order of the design; `GuardReport` with its lines, JSON
