@@ -224,7 +224,9 @@ Rules for every task group (owner rules of 2026-11-07, 2026-11-10 and 2026-11-12
 
 ## Group 9: the endpoint guard (Requirement 11)
 
-Generated 2026-12-04, about 21:15. **Not approved.** Basis: requirements Amendments 3 and 4, design
+Generated 2026-12-04, about 21:15. **Approved by the owner on 2026-12-05** ("approved, use opus sub
+agents for group 9 as a whole until 9.7"): tasks 9.1 to 9.6 are carried out by Opus subagents, one commit
+per task; 9.7 stays with the owner's word. Basis: requirements Amendments 3 and 4, design
 Amendment 13 (approved 2026-12-04), the gate's revision 3
 ([R213](../../../docs/research/2026-12-03/01-endpoint-guard-gate.md),
 [R214](../../../docs/research/2026-12-04/01-endpoint-guard-real-spread.md),
