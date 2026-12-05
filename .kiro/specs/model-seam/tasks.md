@@ -255,7 +255,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
   - _Depends: 9.1_
   - _Boundary: Guard_
   - _Requirements: 11.3, 11.5, 11.6, 11.9, 11.10_
-- [ ] 9.3 The reference file and its fingerprint
+- [x] 9.3 The reference file and its fingerprint
   - `reference.rs`: the form `lesscode-endpoint-reference-1`, writing and reading, the fingerprint over
     task set, check, repairs, model sent, request style, reasoning level and host; tolerances recomputed
     from the stored spread on reading.

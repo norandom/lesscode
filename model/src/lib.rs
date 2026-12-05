@@ -10,6 +10,7 @@ pub mod measure;
 pub mod notice;
 pub mod protocol;
 pub mod record;
+pub mod reference;
 pub mod repair;
 pub mod request;
 pub mod structure;

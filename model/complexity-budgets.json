@@ -85,6 +85,13 @@
    "disposition": null
   },
   {
+   "path": "reference.rs",
+   "max_logical_units": 300,
+   "owner": "model-seam",
+   "allocation": "The endpoint guard's reference file: its form, writing and reading, the fingerprint over task set, check, repairs, model sent, request style, reasoning level and host, the pooled reference and tolerances computed again from the stored spread (task 9.3; requirements 11.1, 11.3)",
+   "disposition": null
+  },
+  {
    "path": "repair.rs",
    "max_logical_units": 300,
    "owner": "model-seam",
