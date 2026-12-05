@@ -94,6 +94,12 @@ Also made with the tagged tool, from the committed inputs of the example: one re
   model seam.
 - **Proposed, for the owner:** a task group counts as pushed only when the hosted run of its last
   commit is green, or its handover names the red jobs. Today that check is not in the task rules.
+  *Amendment, 2026-12-05 later:* the owner approved the proposal ("approved"); the rule is in
+  `AGENTS.md`.
+- *Amendment, 2026-12-05 later, found while looking at the release run:* release 2.2.0 was never
+  published. Its release run (45847414249, of 2026-11-26) still waits for the approval of the
+  `release` environment, and the run of `v2.3.0` waits behind it in the same concurrency group.
+  The latest published release is 2.1.0. The docs and `.zenodo.json` speak of 2.2.0 as released.
 - Next: the owner's approval of the `release` environment; afterwards the signatures and the
   digest of the published archives are verified, as for 2.2.0.
 - Open from R216, unchanged: no changed real endpoint was measured by the guard.
