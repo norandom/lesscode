@@ -49,7 +49,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "How do I shrink an AI-generated codebase without breaking it?", "acceptedAnswer": { "@type": "Answer", "text": "In small steps, each on its own branch. For every step lesscode runs your tests on both sides and plants faults in the changed functions and their callers. A step that makes the tests blind to a behaviour is refused, however clean it reads." } },
     { "@type": "Question", "name": "Does lesscode rewrite the code for me?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no model inside the tool. You or your coding agent write the smaller version; lesscode measures and judges it. A skill file tells an agent how to work in checked steps." } },
-    { "@type": "Question", "name": "What does simpler mean here?", "acceptedAnswer": { "@type": "Answer", "text": "Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens are reported as the size of a step, not as its goal." } }
+    { "@type": "Question", "name": "What does simpler mean here?", "acceptedAnswer": { "@type": "Answer", "text": "Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens only tell you how big a step was." } }
   ]
 }
 </script>
@@ -82,15 +82,15 @@
   <div class="hero-text">
     <p class="kicker">Simplify and shrink a codebase that AI wrote</p>
     <h1 id="claim">Make the code simpler one step at a time, and know each step kept the behaviour.</h1>
-    <p class="lead">You or a model rewrite one function. <code>lesscode-core</code> runs your own tests before and after, plants small faults in the changed code and checks that the tests still notice them. It answers with <em>accepted</em> or <em>refused</em>, and an exit code.</p>
+    <p class="lead">You or your coding agent rewrite one function. <code>lesscode-core</code> runs your tests before and after. Then it plants small faults in the changed code to see whether your tests still notice them. You get <em>accepted</em> or <em>refused</em>, and an exit code.</p>
     <p class="actions">
       <a class="button primary" href="#results">See three real refactorings</a>
       <a class="button" href="#install">Install the binary</a>
     </p>
     <ul class="facts" aria-label="At a glance">
       <li><b>4</b> languages: Python, TypeScript, Java, Rust</li>
-      <li><b>0</b> changes to your sources by any command</li>
-      <li><b>1</b> native binary, your own test command</li>
+      <li><b>0</b> edits to your code: the faults go into copies</li>
+      <li><b>1</b> binary that runs your own test command</li>
     </ul>
   </div>
 
@@ -110,7 +110,7 @@ step shape-checks: <b class="bad">refused</b>
 <span class="p">$</span> lesscode-core step check \
     --declaration step.json --work ../work
 step shape-checks: <b class="ok">accepted</b></pre>
-    <figcaption id="hero-cap">Output as recorded for the step <code>shape-checks</code>; paths shortened.</figcaption>
+    <figcaption id="hero-cap">Example from the real tool, shortened paths.</figcaption>
   </figure>
 </section>
 
@@ -122,8 +122,8 @@ step shape-checks: <b class="ok">accepted</b></pre>
       <thead><tr><th scope="col">Question</th><th scope="col">Reading the diff</th><th scope="col">A checked step</th></tr></thead>
       <tbody>
         <tr><th scope="row">Did the behaviour stay?</th><td>The tests pass, so you assume it did.</td><td>The tests pass, and they still notice faults planted in the changed functions.</td></tr>
-        <tr><th scope="row">Is it simpler?</th><td>It looks shorter.</td><td>States, calls and couplings between files are counted before and after.</td></tr>
-        <tr><th scope="row">Who decides?</th><td>The reviewer's impression.</td><td>An exit code, the same for a person and a pipeline on the same commit.</td></tr>
+        <tr><th scope="row">Is it simpler?</th><td>It looks shorter.</td><td>Lesscode counts states, calls and the files that depend on each other, before and after.</td></tr>
+        <tr><th scope="row">Who decides?</th><td>The reviewer's impression.</td><td>An exit code. You and your pipeline get the same one for the same commit.</td></tr>
       </tbody>
     </table>
   </div>
@@ -133,12 +133,12 @@ step shape-checks: <b class="ok">accepted</b></pre>
   <div class="wrap">
     <p class="kicker">Results</p>
     <h2 id="results-h">Three real refactorings, before and after</h2>
-    <p class="intro">Each is a rework of several functions or files in a real project. The numbers come from the example report in the repository. A bar that got worse is marked, because simpler in one measure can cost in another.</p>
+    <p class="intro">Each one reworks several functions or files in a real project. The numbers come from the example report in the repository. Where a number got worse the bar is amber, because a simpler type can cost a few tokens. Hover over a bar or tap it to see what it counts.</p>
     <article class="case">
       <header>
         <p class="kicker">Rust · one file · fewer states</p>
         <h3>SharedFrame, one type</h3>
-        <p>A frame shared between threads in a renderer. Two fields become one value with three cases, and a flag the program never read goes.</p>
+        <p>A frame that threads share in a renderer. Two fields become one value with three cases, and a flag that nothing ever read is gone.</p>
       </header>
       <div class="case-body">
         <div class="bars">
@@ -171,14 +171,14 @@ step shape-checks: <b class="ok">accepted</b></pre>
         </div>
         
       </div>
-      <p class="why"><b>Why this is better.</b> The type can be written in 6 ways where it could be written in 16, and the unchanged tests reach all 6. Half as many planted faults go unnoticed. It cost 57 tokens: the first attempt was refused for size, then cut down and accepted.</p>
-      <p class="quiet">Tests: pass before and after. Evidence: numbers reported by its author from recorded runs, not judged by lesscode.</p>
+      <p class="why"><b>Why this is better.</b> The type had 16 possible states and now has 6, and the unchanged tests reach all 6. Half as many planted faults go unnoticed. The price was 57 tokens. Lesscode refused the first attempt as too big and accepted the trimmed one.</p>
+      <p class="quiet">The tests pass before and after. The author reported these numbers from recorded runs. Lesscode did not judge this one.</p>
     </article>
     <article class="case">
       <header>
         <p class="kicker">Python · seven files · fewer functions and calls</p>
         <h3>Lifecycle monitors, 7 files</h3>
-        <p>Seven files of a finance application, reworked as one subsystem. The project is shown by counts only; its names are replaced by numbers.</p>
+        <p>Seven files of a finance application, reworked together. This project shows counts only, so its files and functions carry numbers instead of names.</p>
       </header>
       <div class="case-body">
         <div class="bars">
@@ -210,16 +210,16 @@ step shape-checks: <b class="ok">accepted</b></pre>
         </div>
         </div>
         <div class="drawn"><div class="bowls"><figure class="bowl"><svg tabindex="0" viewBox="-150 -125 300 250" role="img" aria-label="Before: 69 functions, 89 call-graph edges, 34 cross-file call edges"><circle class="rim" r="100"></circle><path class="call" d="M-43.9 89.8Q0 0 -51.2 85.9"></path><path class="call" d="M-58.1 81.4Q0 0 -70.7 70.7"></path><path class="call" d="M-81.4 58.1Q0 0 -58.1 81.4"></path><path class="call" d="M-81.4 58.1Q0 0 -64.6 76.3"></path><path class="call out" d="M-81.4 58.1Q0 0 70.7 70.7"></path><path class="call" d="M-85.9 51.2Q0 0 -81.4 58.1"></path><path class="call" d="M-85.9 51.2Q0 0 -89.8 43.9"></path><path class="call out" d="M-85.9 51.2Q0 0 -58.1 -81.4"></path><path class="call" d="M-89.8 43.9Q0 0 -43.9 89.8"></path><path class="call out" d="M4.1 99.9Q0 0 93.2 36.4"></path><path class="call out" d="M-4.1 99.9Q0 0 93.2 36.4"></path><path class="call out" d="M-12.4 99.2Q0 0 -76.3 64.6"></path><path class="call out" d="M-12.4 99.2Q0 0 -85.9 51.2"></path><path class="call" d="M-12.4 99.2Q0 0 36.4 93.2"></path><path class="call" d="M-12.4 99.2Q0 0 28.5 95.8"></path><path class="call" d="M-12.4 99.2Q0 0 20.5 97.9"></path><path class="call" d="M-12.4 99.2Q0 0 12.4 99.2"></path><path class="call out" d="M-12.4 99.2Q0 0 81.4 -58.1"></path><path class="call out" d="M-12.4 99.2Q0 0 70.7 70.7"></path><path class="call out" d="M-20.5 97.9Q0 0 93.2 36.4"></path><path class="call out" d="M-28.5 95.8Q0 0 -28.5 -95.8"></path><path class="call out" d="M-28.5 95.8Q0 0 89.8 43.9"></path><path class="call out" d="M-28.5 95.8Q0 0 81.4 58.1"></path><path class="call out" d="M-28.5 95.8Q0 0 76.3 64.6"></path><path class="call out" d="M-28.5 95.8Q0 0 64.6 76.3"></path><path class="call" d="M4.1 -99.9Q0 0 81.4 -58.1"></path><path class="call" d="M12.4 -99.2Q0 0 76.3 -64.6"></path><path class="call" d="M20.5 -97.9Q0 0 12.4 -99.2"></path><path class="call" d="M20.5 -97.9Q0 0 36.4 -93.2"></path><path class="call" d="M36.4 -93.2Q0 0 51.2 -85.9"></path><path class="call" d="M51.2 -85.9Q0 0 43.9 -89.8"></path><path class="call" d="M51.2 -85.9Q0 0 64.6 -76.3"></path><path class="call" d="M58.1 -81.4Q0 0 70.7 -70.7"></path><path class="call" d="M76.3 -64.6Q0 0 64.6 -76.3"></path><path class="call" d="M89.8 -43.9Q0 0 20.5 -97.9"></path><path class="call" d="M89.8 -43.9Q0 0 28.5 -95.8"></path><path class="call" d="M89.8 -43.9Q0 0 58.1 -81.4"></path><path class="call" d="M89.8 -43.9Q0 0 85.9 -51.2"></path><path class="call" d="M-99.9 4.1Q0 0 -93.2 -36.4"></path><path class="call" d="M-97.9 -20.5Q0 0 -89.8 -43.9"></path><path class="call" d="M-93.2 -36.4Q0 0 -89.8 -43.9"></path><path class="call" d="M-85.9 -51.2Q0 0 -99.2 12.4"></path><path class="call" d="M-85.9 -51.2Q0 0 -99.9 4.1"></path><path class="call" d="M-85.9 -51.2Q0 0 -99.9 -4.1"></path><path class="call" d="M-85.9 -51.2Q0 0 -99.2 -12.4"></path><path class="call" d="M-85.9 -51.2Q0 0 -97.9 -20.5"></path><path class="call" d="M-85.9 -51.2Q0 0 -95.8 -28.5"></path><path class="call out" d="M-36.4 -93.2Q0 0 81.4 -58.1"></path><path class="call out" d="M-36.4 -93.2Q0 0 -85.9 -51.2"></path><path class="call" d="M-36.4 -93.2Q0 0 -28.5 -95.8"></path><path class="call" d="M-36.4 -93.2Q0 0 -20.5 -97.9"></path><path class="call out" d="M-36.4 -93.2Q0 0 81.4 58.1"></path><path class="call out" d="M-36.4 -93.2Q0 0 70.7 70.7"></path><path class="call out" d="M-36.4 -93.2Q0 0 64.6 76.3"></path><path class="call out" d="M-28.5 -95.8Q0 0 -85.9 -51.2"></path><path class="call" d="M-28.5 -95.8Q0 0 -20.5 -97.9"></path><path class="call out" d="M-28.5 -95.8Q0 0 70.7 70.7"></path><path class="call out" d="M-20.5 -97.9Q0 0 89.8 43.9"></path><path class="call" d="M-76.3 -64.6Q0 0 -70.7 -70.7"></path><path class="call out" d="M-76.3 -64.6Q0 0 81.4 58.1"></path><path class="call out" d="M-70.7 -70.7Q0 0 -76.3 64.6"></path><path class="call out" d="M-70.7 -70.7Q0 0 -81.4 58.1"></path><path class="call out" d="M-70.7 -70.7Q0 0 -89.8 43.9"></path><path class="call" d="M-70.7 -70.7Q0 0 -58.1 -81.4"></path><path class="call out" d="M-70.7 -70.7Q0 0 95.8 28.5"></path><path class="call out" d="M-70.7 -70.7Q0 0 93.2 36.4"></path><path class="call out" d="M-64.6 -76.3Q0 0 -81.4 58.1"></path><path class="call out" d="M-64.6 -76.3Q0 0 -89.8 43.9"></path><path class="call" d="M-64.6 -76.3Q0 0 -58.1 -81.4"></path><path class="call out" d="M-51.2 -85.9Q0 0 -76.3 64.6"></path><path class="call out" d="M-51.2 -85.9Q0 0 95.8 28.5"></path><path class="call" d="M95.8 -28.5Q0 0 85.9 51.2"></path><path class="call" d="M97.9 -20.5Q0 0 58.1 81.4"></path><path class="call" d="M99.9 -4.1Q0 0 95.8 -28.5"></path><path class="call" d="M99.9 4.1Q0 0 99.2 12.4"></path><path class="call" d="M99.2 12.4Q0 0 99.2 -12.4"></path><path class="call" d="M97.9 20.5Q0 0 58.1 81.4"></path><path class="call out" d="M95.8 28.5Q0 0 -28.5 -95.8"></path><path class="call" d="M95.8 28.5Q0 0 64.6 76.3"></path><path class="call" d="M93.2 36.4Q0 0 97.9 -20.5"></path><path class="call" d="M89.8 43.9Q0 0 95.8 -28.5"></path><path class="call" d="M81.4 58.1Q0 0 95.8 -28.5"></path><path class="call" d="M76.3 64.6Q0 0 81.4 58.1"></path><path class="call" d="M64.6 76.3Q0 0 95.8 -28.5"></path><path class="call out" d="M58.1 81.4Q0 0 -28.5 -95.8"></path><path class="call" d="M58.1 81.4Q0 0 99.9 -4.1"></path><path class="call" d="M58.1 81.4Q0 0 99.9 4.1"></path><path class="call" d="M58.1 81.4Q0 0 99.2 12.4"></path><path class="call" d="M58.1 81.4Q0 0 64.6 76.3"></path><circle class="fn" cx="4.1" cy="-99.9" r="2.6" data-n="file 1, function 1"></circle><circle class="fn" cx="12.4" cy="-99.2" r="2.6" data-n="file 1, function 87"></circle><circle class="fn" cx="20.5" cy="-97.9" r="2.6" data-n="file 1, function 98"></circle><circle class="fn" cx="28.5" cy="-95.8" r="2.6" data-n="file 1, function 109"></circle><circle class="fn" cx="36.4" cy="-93.2" r="2.6" data-n="file 1, function 120"></circle><circle class="fn" cx="43.9" cy="-89.8" r="2.6" data-n="file 1, function 131"></circle><circle class="fn" cx="51.2" cy="-85.9" r="2.6" data-n="file 1, function 142"></circle><circle class="fn" cx="58.1" cy="-81.4" r="2.6" data-n="file 1, function 153"></circle><circle class="fn" cx="64.6" cy="-76.3" r="2.6" data-n="file 1, function 164"></circle><circle class="fn" cx="70.7" cy="-70.7" r="2.6" data-n="file 1, function 2"></circle><circle class="fn" cx="76.3" cy="-64.6" r="2.6" data-n="file 1, function 13"></circle><circle class="fn" cx="81.4" cy="-58.1" r="2.6" data-n="file 1, function 24"></circle><circle class="fn" cx="85.9" cy="-51.2" r="2.6" data-n="file 1, function 35"></circle><circle class="fn" cx="89.8" cy="-43.9" r="2.6" data-n="file 1, function 46"></circle><circle class="fn" cx="95.8" cy="-28.5" r="2.6" data-n="file 6, function 57"></circle><circle class="fn" cx="97.9" cy="-20.5" r="2.6" data-n="file 6, function 68"></circle><circle class="fn" cx="99.2" cy="-12.4" r="2.6" data-n="file 6, function 79"></circle><circle class="fn" cx="99.9" cy="-4.1" r="2.6" data-n="file 6, function 85"></circle><circle class="fn" cx="99.9" cy="4.1" r="2.6" data-n="file 6, function 86"></circle><circle class="fn" cx="99.2" cy="12.4" r="2.6" data-n="file 6, function 88"></circle><circle class="fn" cx="97.9" cy="20.5" r="2.6" data-n="file 6, function 89"></circle><circle class="fn" cx="95.8" cy="28.5" r="2.6" data-n="file 6, function 90"></circle><circle class="fn" cx="93.2" cy="36.4" r="2.6" data-n="file 6, function 91"></circle><circle class="fn" cx="89.8" cy="43.9" r="2.6" data-n="file 6, function 92"></circle><circle class="fn" cx="85.9" cy="51.2" r="2.6" data-n="file 6, function 93"></circle><circle class="fn" cx="81.4" cy="58.1" r="2.6" data-n="file 6, function 94"></circle><circle class="fn" cx="76.3" cy="64.6" r="2.6" data-n="file 6, function 95"></circle><circle class="fn" cx="70.7" cy="70.7" r="2.6" data-n="file 6, function 96"></circle><circle class="fn" cx="64.6" cy="76.3" r="2.6" data-n="file 6, function 97"></circle><circle class="fn" cx="58.1" cy="81.4" r="2.6" data-n="file 6, function 99"></circle><circle class="fn" cx="51.2" cy="85.9" r="2.6" data-n="file 6, function 100"></circle><circle class="fn" cx="36.4" cy="93.2" r="2.6" data-n="file 7, function 101"></circle><circle class="fn" cx="28.5" cy="95.8" r="2.6" data-n="file 7, function 102"></circle><circle class="fn" cx="20.5" cy="97.9" r="2.6" data-n="file 7, function 103"></circle><circle class="fn" cx="12.4" cy="99.2" r="2.6" data-n="file 7, function 104"></circle><circle class="fn" cx="4.1" cy="99.9" r="2.6" data-n="file 7, function 105"></circle><circle class="fn" cx="-4.1" cy="99.9" r="2.6" data-n="file 7, function 106"></circle><circle class="fn" cx="-12.4" cy="99.2" r="2.6" data-n="file 7, function 107"></circle><circle class="fn" cx="-20.5" cy="97.9" r="2.6" data-n="file 7, function 108"></circle><circle class="fn" cx="-28.5" cy="95.8" r="2.6" data-n="file 7, function 110"></circle><circle class="fn" cx="-43.9" cy="89.8" r="2.6" data-n="file 8, function 111"></circle><circle class="fn" cx="-51.2" cy="85.9" r="2.6" data-n="file 8, function 112"></circle><circle class="fn" cx="-58.1" cy="81.4" r="2.6" data-n="file 8, function 113"></circle><circle class="fn" cx="-64.6" cy="76.3" r="2.6" data-n="file 8, function 114"></circle><circle class="fn" cx="-70.7" cy="70.7" r="2.6" data-n="file 8, function 115"></circle><circle class="fn" cx="-76.3" cy="64.6" r="2.6" data-n="file 8, function 116"></circle><circle class="fn" cx="-81.4" cy="58.1" r="2.6" data-n="file 8, function 117"></circle><circle class="fn" cx="-85.9" cy="51.2" r="2.6" data-n="file 8, function 118"></circle><circle class="fn" cx="-89.8" cy="43.9" r="2.6" data-n="file 8, function 119"></circle><circle class="fn" cx="-93.2" cy="36.4" r="2.6" data-n="file 8, function 121"></circle><circle class="fn" cx="-95.8" cy="28.5" r="2.6" data-n="file 8, function 122"></circle><circle class="fn" cx="-99.2" cy="12.4" r="2.6" data-n="file 9, function 123"></circle><circle class="fn" cx="-99.9" cy="4.1" r="2.6" data-n="file 9, function 124"></circle><circle class="fn" cx="-99.9" cy="-4.1" r="2.6" data-n="file 9, function 125"></circle><circle class="fn" cx="-99.2" cy="-12.4" r="2.6" data-n="file 9, function 126"></circle><circle class="fn" cx="-97.9" cy="-20.5" r="2.6" data-n="file 9, function 127"></circle><circle class="fn" cx="-95.8" cy="-28.5" r="2.6" data-n="file 9, function 128"></circle><circle class="fn" cx="-93.2" cy="-36.4" r="2.6" data-n="file 9, function 129"></circle><circle class="fn" cx="-89.8" cy="-43.9" r="2.6" data-n="file 9, function 130"></circle><circle class="fn" cx="-85.9" cy="-51.2" r="2.6" data-n="file 9, function 132"></circle><circle class="fn" cx="-76.3" cy="-64.6" r="2.6" data-n="file 10, function 133"></circle><circle class="fn" cx="-70.7" cy="-70.7" r="2.6" data-n="file 10, function 134"></circle><circle class="fn" cx="-64.6" cy="-76.3" r="2.6" data-n="file 10, function 135"></circle><circle class="fn" cx="-58.1" cy="-81.4" r="2.6" data-n="file 10, function 117"></circle><circle class="fn" cx="-51.2" cy="-85.9" r="2.6" data-n="file 10, function 136"></circle><circle class="fn" cx="-36.4" cy="-93.2" r="2.6" data-n="file 11, function 137"></circle><circle class="fn" cx="-28.5" cy="-95.8" r="2.6" data-n="file 11, function 97"></circle><circle class="fn" cx="-20.5" cy="-97.9" r="2.6" data-n="file 11, function 138"></circle><circle class="fn" cx="-12.4" cy="-99.2" r="2.6" data-n="file 11, function 139"></circle><text x="60.2" y="-90.1" text-anchor="start">file 1</text><text x="102.5" y="42.0" text-anchor="start">file 6</text><text x="4.5" y="111.9" text-anchor="middle">file 7</text><text x="-83.9" y="73.1" text-anchor="end">file 8</text><text x="-107.7" y="-20.6" text-anchor="end">file 9</text><text x="-71.1" y="-81.9" text-anchor="end">file 10</text><text x="-27.0" y="-104.6" text-anchor="end">file 11</text><circle class="at" r="5.5"></circle></svg><figcaption>Before: 69 functions, 89 call-graph edges, 34 cross-file call edges</figcaption><p class="probe" aria-live="polite" data-rest="Point at a dot or tap one to see its calls.">Point at a dot or tap one to see its calls.</p></figure><figure class="bowl"><svg tabindex="0" viewBox="-150 -125 300 250" role="img" aria-label="After: 50 functions, 61 call-graph edges, 28 cross-file call edges"><circle class="rim" r="100"></circle><path class="call" d="M36.4 93.2Q0 0 28.5 95.8"></path><path class="call" d="M20.5 97.9Q0 0 12.4 99.2"></path><path class="call" d="M-4.1 99.9Q0 0 20.5 97.9"></path><path class="call out" d="M-4.1 99.9Q0 0 99.9 4.1"></path><path class="call" d="M-12.4 99.2Q0 0 -4.1 99.9"></path><path class="call" d="M-12.4 99.2Q0 0 -20.5 97.9"></path><path class="call" d="M-20.5 97.9Q0 0 36.4 93.2"></path><path class="call out" d="M76.3 64.6Q0 0 93.2 -36.4"></path><path class="call out" d="M70.7 70.7Q0 0 93.2 -36.4"></path><path class="call out" d="M64.6 76.3Q0 0 4.1 99.9"></path><path class="call out" d="M64.6 76.3Q0 0 -12.4 99.2"></path><path class="call" d="M64.6 76.3Q0 0 89.8 43.9"></path><path class="call" d="M64.6 76.3Q0 0 85.9 51.2"></path><path class="call" d="M64.6 76.3Q0 0 81.4 58.1"></path><path class="call out" d="M64.6 76.3Q0 0 58.1 -81.4"></path><path class="call out" d="M64.6 76.3Q0 0 99.9 4.1"></path><path class="call out" d="M58.1 81.4Q0 0 93.2 -36.4"></path><path class="call out" d="M51.2 85.9Q0 0 95.8 -28.5"></path><path class="call out" d="M51.2 85.9Q0 0 99.2 -12.4"></path><path class="call out" d="M51.2 85.9Q0 0 99.9 -4.1"></path><path class="call out" d="M51.2 85.9Q0 0 99.2 12.4"></path><path class="call" d="M4.1 -99.9Q0 0 58.1 -81.4"></path><path class="call" d="M12.4 -99.2Q0 0 51.2 -85.9"></path><path class="call" d="M20.5 -97.9Q0 0 12.4 -99.2"></path><path class="call" d="M20.5 -97.9Q0 0 36.4 -93.2"></path><path class="call" d="M20.5 -97.9Q0 0 51.2 -85.9"></path><path class="call" d="M70.7 -70.7Q0 0 20.5 -97.9"></path><path class="call" d="M70.7 -70.7Q0 0 28.5 -95.8"></path><path class="call" d="M70.7 -70.7Q0 0 43.9 -89.8"></path><path class="call" d="M70.7 -70.7Q0 0 64.6 -76.3"></path><path class="call" d="M-51.2 85.9Q0 0 -58.1 81.4"></path><path class="call" d="M-64.6 76.3Q0 0 -51.2 85.9"></path><path class="call" d="M-64.6 76.3Q0 0 -58.1 81.4"></path><path class="call out" d="M-95.8 28.5Q0 0 58.1 -81.4"></path><path class="call out" d="M-95.8 28.5Q0 0 -64.6 76.3"></path><path class="call" d="M-95.8 28.5Q0 0 -97.9 20.5"></path><path class="call out" d="M-95.8 28.5Q0 0 99.2 -12.4"></path><path class="call out" d="M-95.8 28.5Q0 0 99.9 4.1"></path><path class="call out" d="M-95.8 28.5Q0 0 99.2 12.4"></path><path class="call out" d="M-97.9 20.5Q0 0 95.8 -28.5"></path><path class="call" d="M-76.3 64.6Q0 0 -81.4 58.1"></path><path class="call out" d="M-76.3 64.6Q0 0 99.2 -12.4"></path><path class="call out" d="M-81.4 58.1Q0 0 4.1 99.9"></path><path class="call out" d="M-81.4 58.1Q0 0 -4.1 99.9"></path><path class="call out" d="M-81.4 58.1Q0 0 -20.5 97.9"></path><path class="call out" d="M-81.4 58.1Q0 0 89.8 -43.9"></path><path class="call out" d="M-81.4 58.1Q0 0 93.2 -36.4"></path><path class="call out" d="M-85.9 51.2Q0 0 -4.1 99.9"></path><path class="call out" d="M-85.9 51.2Q0 0 -20.5 97.9"></path><path class="call out" d="M-89.8 43.9Q0 0 4.1 99.9"></path><path class="call out" d="M-89.8 43.9Q0 0 89.8 -43.9"></path><path class="call" d="M85.9 -51.2Q0 0 81.4 -58.1"></path><path class="call" d="M89.8 -43.9Q0 0 99.2 12.4"></path><path class="call" d="M93.2 -36.4Q0 0 97.9 20.5"></path><path class="call" d="M95.8 -28.5Q0 0 97.9 -20.5"></path><path class="call" d="M99.2 -12.4Q0 0 97.9 -20.5"></path><path class="call" d="M99.9 -4.1Q0 0 99.2 -12.4"></path><path class="call" d="M99.2 12.4Q0 0 97.9 -20.5"></path><path class="call" d="M97.9 20.5Q0 0 85.9 -51.2"></path><path class="call" d="M97.9 20.5Q0 0 97.9 -20.5"></path><path class="call" d="M97.9 20.5Q0 0 99.2 12.4"></path><circle class="fn" cx="4.1" cy="-99.9" r="2.6" data-n="file 1, function 1"></circle><circle class="fn" cx="12.4" cy="-99.2" r="2.6" data-n="file 1, function 87"></circle><circle class="fn" cx="20.5" cy="-97.9" r="2.6" data-n="file 1, function 98"></circle><circle class="fn" cx="28.5" cy="-95.8" r="2.6" data-n="file 1, function 109"></circle><circle class="fn" cx="36.4" cy="-93.2" r="2.6" data-n="file 1, function 131"></circle><circle class="fn" cx="43.9" cy="-89.8" r="2.6" data-n="file 1, function 153"></circle><circle class="fn" cx="51.2" cy="-85.9" r="2.6" data-n="file 1, function 164"></circle><circle class="fn" cx="58.1" cy="-81.4" r="2.6" data-n="file 1, function 24"></circle><circle class="fn" cx="64.6" cy="-76.3" r="2.6" data-n="file 1, function 35"></circle><circle class="fn" cx="70.7" cy="-70.7" r="2.6" data-n="file 1, function 46"></circle><circle class="fn" cx="81.4" cy="-58.1" r="2.6" data-n="file 6, function 79"></circle><circle class="fn" cx="85.9" cy="-51.2" r="2.6" data-n="file 6, function 88"></circle><circle class="fn" cx="89.8" cy="-43.9" r="2.6" data-n="file 6, function 90"></circle><circle class="fn" cx="93.2" cy="-36.4" r="2.6" data-n="file 6, function 91"></circle><circle class="fn" cx="95.8" cy="-28.5" r="2.6" data-n="file 6, function 92"></circle><circle class="fn" cx="97.9" cy="-20.5" r="2.6" data-n="file 6, function 93"></circle><circle class="fn" cx="99.2" cy="-12.4" r="2.6" data-n="file 6, function 94"></circle><circle class="fn" cx="99.9" cy="-4.1" r="2.6" data-n="file 6, function 95"></circle><circle class="fn" cx="99.9" cy="4.1" r="2.6" data-n="file 6, function 96"></circle><circle class="fn" cx="99.2" cy="12.4" r="2.6" data-n="file 6, function 97"></circle><circle class="fn" cx="97.9" cy="20.5" r="2.6" data-n="file 6, function 99"></circle><circle class="fn" cx="95.8" cy="28.5" r="2.6" data-n="file 6, function 140"></circle><circle class="fn" cx="89.8" cy="43.9" r="2.6" data-n="file 7, function 101"></circle><circle class="fn" cx="85.9" cy="51.2" r="2.6" data-n="file 7, function 102"></circle><circle class="fn" cx="81.4" cy="58.1" r="2.6" data-n="file 7, function 103"></circle><circle class="fn" cx="76.3" cy="64.6" r="2.6" data-n="file 7, function 105"></circle><circle class="fn" cx="70.7" cy="70.7" r="2.6" data-n="file 7, function 106"></circle><circle class="fn" cx="64.6" cy="76.3" r="2.6" data-n="file 7, function 107"></circle><circle class="fn" cx="58.1" cy="81.4" r="2.6" data-n="file 7, function 108"></circle><circle class="fn" cx="51.2" cy="85.9" r="2.6" data-n="file 7, function 110"></circle><circle class="fn" cx="36.4" cy="93.2" r="2.6" data-n="file 8, function 111"></circle><circle class="fn" cx="28.5" cy="95.8" r="2.6" data-n="file 8, function 112"></circle><circle class="fn" cx="20.5" cy="97.9" r="2.6" data-n="file 8, function 113"></circle><circle class="fn" cx="12.4" cy="99.2" r="2.6" data-n="file 8, function 115"></circle><circle class="fn" cx="4.1" cy="99.9" r="2.6" data-n="file 8, function 116"></circle><circle class="fn" cx="-4.1" cy="99.9" r="2.6" data-n="file 8, function 117"></circle><circle class="fn" cx="-12.4" cy="99.2" r="2.6" data-n="file 8, function 118"></circle><circle class="fn" cx="-20.5" cy="97.9" r="2.6" data-n="file 8, function 119"></circle><circle class="fn" cx="-28.5" cy="95.8" r="2.6" data-n="file 8, function 141"></circle><circle class="fn" cx="-36.4" cy="93.2" r="2.6" data-n="file 8, function 121"></circle><circle class="fn" cx="-51.2" cy="85.9" r="2.6" data-n="file 9, function 129"></circle><circle class="fn" cx="-58.1" cy="81.4" r="2.6" data-n="file 9, function 130"></circle><circle class="fn" cx="-64.6" cy="76.3" r="2.6" data-n="file 9, function 132"></circle><circle class="fn" cx="-76.3" cy="64.6" r="2.6" data-n="file 10, function 133"></circle><circle class="fn" cx="-81.4" cy="58.1" r="2.6" data-n="file 10, function 134"></circle><circle class="fn" cx="-85.9" cy="51.2" r="2.6" data-n="file 10, function 135"></circle><circle class="fn" cx="-89.8" cy="43.9" r="2.6" data-n="file 10, function 136"></circle><circle class="fn" cx="-95.8" cy="28.5" r="2.6" data-n="file 11, function 137"></circle><circle class="fn" cx="-97.9" cy="20.5" r="2.6" data-n="file 11, function 138"></circle><circle class="fn" cx="-99.2" cy="12.4" r="2.6" data-n="file 11, function 143"></circle><text x="44.2" y="-98.7" text-anchor="start">file 1</text><text x="108.5" y="-16.1" text-anchor="start">file 6</text><text x="80.9" y="76.5" text-anchor="start">file 7</text><text x="0.0" y="112.0" text-anchor="middle">file 8</text><text x="-63.9" y="91.5" text-anchor="end">file 9</text><text x="-92.1" y="62.2" text-anchor="end">file 10</text><text x="-107.7" y="24.6" text-anchor="end">file 11</text><circle class="at" r="5.5"></circle></svg><figcaption>After: 50 functions, 61 call-graph edges, 28 cross-file call edges</figcaption><p class="probe" aria-live="polite" data-rest="Point at a dot or tap one to see its calls.">Point at a dot or tap one to see its calls.</p></figure></div>
-        <p class="quiet">Each dot is a function, each line a call; an amber dashed line crosses a file border. With the keyboard, the arrow keys walk the dots.</p></div>
+        <p class="quiet">Each dot is a function and each line a call. Amber dashed lines are calls between files. The arrow keys move from dot to dot.</p></div>
       </div>
       <p class="why"><b>Why this is better.</b> 19 fewer functions and 28 fewer calls do the same work. The tests pass before and after and notice the same planted faults.</p>
-      <p class="quiet">Tests: pass before and after. Evidence: numbers reported by its author from recorded runs, not judged by lesscode.</p>
+      <p class="quiet">The tests pass before and after. The author reported these numbers from recorded runs. Lesscode did not judge this one.</p>
     </article>
     <article class="case">
       <header>
         <p class="kicker">Rust · six files · judged by lesscode</p>
         <h3>Display path, 6 files</h3>
-        <p>Which path draws the remote picture, GPU layer or web canvas, was held in five places, and two of them could disagree. Now it is one value.</p>
+        <p>Five places held the answer to one question: does the GPU layer or the web canvas draw the remote picture? Two of them could disagree. Now one value holds it.</p>
       </header>
       <div class="case-body">
         <div class="bars">
@@ -247,8 +247,8 @@ step shape-checks: <b class="ok">accepted</b></pre>
         </div>
         
       </div>
-      <p class="why"><b>Why this is better.</b> A fallback and a new session can no longer cross. Five pairs of files no longer depend on each other, and the tests notice three more planted faults. The step was allowed no growth; three attempts were refused for size before this one was accepted.</p>
-      <p class="quiet">Tests: pass before and after. Evidence: <b class="ok">accepted by lesscode</b>, numbers measured by <code>step check</code>.</p>
+      <p class="why"><b>Why this is better.</b> A fallback and a new session can no longer cross. Five pairs of files no longer depend on each other, and the tests notice three more planted faults. The step was not allowed to grow. Lesscode refused three attempts for size before it accepted this one.</p>
+      <p class="quiet">The tests pass before and after. <b class="ok">Lesscode accepted this step</b> and measured the numbers with <code>step check</code>.</p>
     </article>
     <p class="result"><a href="example-report.html">Open the full report: six refactorings in three projects, with every metric and its source</a></p>
   </div>
@@ -263,7 +263,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
     <ol class="story">
       <li>
         <h3>The rewrite</h3>
-        <p>Six rules, one statement each. Before the step, a planted fault in this function went unnoticed once. After it, seven times: each single rule could now be broken without a test failing.</p>
+        <p>Before the step, one planted fault in this function went unnoticed. After it, seven did. You could now break any single rule and no test would fail.</p>
         <div class="meter" role="img" aria-label="Unnoticed faults: 1 before the step, 7 after it">
           <div class="mrow"><span>before</span><i style="--n:1"></i><b>1 unnoticed</b></div>
           <div class="mrow warn"><span>after</span><i style="--n:7"></i><b>7 unnoticed</b></div>
@@ -276,7 +276,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
       </li>
       <li>
         <h3>The pin, then the step</h3>
-        <p>Nine short tests, one misshapen file each, in a commit of their own. <code>step pin</code> admits a test when it passes on the unchanged code and fails on the fault. The same rewrite is then accepted.</p>
+        <p>Nine short tests go in first, in a commit of their own. Each gives the function one misshapen file. <code>step pin</code> admits a test when it passes on the unchanged code and fails on the fault. After that, the same rewrite is accepted.</p>
         <div class="meter" role="img" aria-label="Noticed faults: 3 before, 11 after the pins and the step">
           <div class="mrow"><span>before</span><i class="good" style="--n:3"></i><b>3 noticed</b></div>
           <div class="mrow"><span>after</span><i class="good" style="--n:11"></i><b>11 noticed</b></div>
@@ -323,7 +323,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
       <article>
         <p class="n" aria-hidden="true">1</p>
         <h3>See what your tests protect</h3>
-        <p><code>step plan</code> plants faults in copies of your files and lists every function by the faults your tests let through.</p>
+        <p><code>step plan</code> plants faults in copies of your files and lists each function with the faults your tests let through.</p>
 <pre class="cmd" tabindex="0"><span class="p">$</span> lesscode-core step plan \
     --config run.json \
     --work ../work --out plan.json</pre>
@@ -331,15 +331,15 @@ step shape-checks: <b class="ok">accepted</b></pre>
       <article>
         <p class="n" aria-hidden="true">2</p>
         <h3>Protect what you will change</h3>
-        <p>Where a function has unnoticed faults, add tests first. <code>step pin</code> admits a test only if it fails on the fault. For many faults, <code>step protect</code> walks a whole stage.</p>
+        <p>Where a function has unnoticed faults, add tests first. <code>step pin</code> admits a test only if it fails on the fault. For many faults, <code>step protect</code> works through a whole batch.</p>
 <pre class="cmd" tabindex="0"><span class="p">$</span> lesscode-core step pin \
     --declaration step.json \
     --fault 4 --work ../work</pre>
       </article>
       <article>
         <p class="n" aria-hidden="true">3</p>
-        <h3>Make it less, and let the check decide</h3>
-        <p>One small change on one branch. <code>step check</code> runs the tests on both sides and the faults in the changed functions and their callers.</p>
+        <h3>Simplify, and let the check decide</h3>
+        <p>Make one small change on its own branch. <code>step check</code> runs your tests before and after, and plants faults in the changed functions and their callers.</p>
 <pre class="cmd" tabindex="0"><span class="p">$</span> lesscode-core step check \
     --declaration step.json \
     --work ../work</pre>
@@ -371,13 +371,13 @@ step shape-checks: <b class="ok">accepted</b></pre>
             <tr><td class="num">3</td><td>bad input, or work on disk that is not committed</td></tr>
           </tbody>
         </table>
-        <p class="note">The verdict is a JSON file with the commits and file hashes it was made on. A person and a pipeline get the same answer for the same commit.</p>
+        <p class="note">The verdict is a JSON file that records the commits and file hashes it judged. You and your pipeline get the same answer for the same commit.</p>
         <h3 id="gate">Made for the gate before a release</h3>
-        <p>Every command runs unattended: no page, no prompt, an exit code. That suits the two places where a release is held back: a Git pre-push hook on your machine, and a required check in GitHub Actions or any other CI before the merge and the tag.</p>
+        <p>Every command runs unattended and answers with an exit code. It opens no page and asks no question. That fits the two places where you hold a release back: a Git pre-push hook on your machine, and a required check in GitHub Actions or another CI before you merge and tag.</p>
 <pre class="cmd" tabindex="0"><span class="p">$</span> lesscode-core step install-hook
 <span class="p">$</span> lesscode-core step guard \
     --branch "$BRANCH" --revision "$COMMIT"</pre>
-        <p class="quiet">The hook stops a push of a step branch that has no accepted verdict for exactly its files. It can be skipped with <code>--no-verify</code>; the same guard as a required check in the pipeline cannot. <a href="https://github.com/norandom/lesscode/blob/main/docs/steps.md#6-the-boundary-step-guard-and-the-hook">The boundary</a></p>
+        <p class="quiet">The hook stops the push of a step branch unless an accepted verdict covers exactly the files in it. Anyone can skip a local hook with <code>--no-verify</code>. Nobody can skip the same guard once the pipeline requires it. <a href="https://github.com/norandom/lesscode/blob/main/docs/steps.md#6-the-boundary-step-guard-and-the-hook">The boundary</a></p>
       </div>
     </div>
   </div>
@@ -390,17 +390,17 @@ step shape-checks: <b class="ok">accepted</b></pre>
     <div class="grid3">
       <article>
         <h3>A report of several refactorings</h3>
-        <p><code>step set</code> puts refactorings from one project or several into one report: state, branches, call edges, test strength and size, before and after. <code>step set-pdf</code> prints it. Every number says whether lesscode measured it or its author reported it.</p>
+        <p><code>step set</code> puts refactorings from one project or several into one report: state, branches, call edges, test strength and size, before and after. <code>step set-pdf</code> makes the PDF. Every number says whether lesscode measured it or its author reported it.</p>
         <p><a href="example-report.html">Open an example report: six refactorings, three projects</a></p>
       </article>
       <article>
         <h3>A page that follows a run</h3>
-        <p>With <code>--open</code> a page in your browser shows a run while it goes on and is its report at the end. It is served from your machine only and loads nothing from the network.</p>
+        <p>With <code>--open</code>, a page in your browser follows the run and becomes its report when the run ends. Your own machine serves it, and it loads nothing from the network.</p>
         <p><a href="https://github.com/norandom/lesscode/blob/main/docs/steps.md#watch-the-run-in-a-browser---page-and---open">How the page works</a></p>
       </article>
       <article>
         <h3>A model, outside the tool</h3>
-        <p>The commands above call no model. If a model writes the change, it does so in your agent. A second binary, <code>lesscode-model</code>, measures whether an endpoint is good enough for a task set and tells you when it got worse.</p>
+        <p>The commands above call no model. If a model writes the change, it does that inside your agent. A second binary, <code>lesscode-model</code>, measures whether an endpoint is good enough for a task set and tells you when it got worse.</p>
         <p><a href="https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md">The model endpoint guide</a></p>
       </article>
     </div>
@@ -412,13 +412,13 @@ step shape-checks: <b class="ok">accepted</b></pre>
     <div>
       <p class="kicker">Limits</p>
       <h2 id="limits-h">What an accepted step does not show</h2>
-      <p>Lesscode is a research project with a public log of what worked and what did not. The check is mechanical, and some things stay with you.</p>
+      <p>Lesscode is a research project with a public log of what worked and what did not. The check is mechanical. These things stay with you.</p>
     </div>
     <ul class="limits">
-      <li><b>Accepted is not proven equal.</b> The step passed your tests and lost no fault sensitivity in the functions that were run. Nothing more is claimed.</li>
+      <li><b>Accepted does not mean proven equal.</b> The step passed your tests, and in the functions that ran, the tests notice as many planted faults as before. That is all it says.</li>
       <li><b>It writes no test and no refactoring.</b> It judges what a person or a model wrote.</li>
       <li><b>A pin fixes a behaviour.</b> Whether it is the behaviour you want is your call.</li>
-      <li><b>Nothing checks that a step is worth taking</b>, small enough, or easier to read afterwards.</li>
+      <li><b>Nothing checks whether a step was worth taking</b>, or whether the code reads better afterwards.</li>
       <li><b>A compiled language takes time.</b> One Rust file with 191 faults took 13.8 minutes with three copies. A second plan on unchanged code is immediate.</li>
     </ul>
   </div>
@@ -439,7 +439,7 @@ step shape-checks: <b class="ok">accepted</b></pre>
       </article>
       <article>
         <h3>What does simpler mean here?</h3>
-        <p>Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens are reported as the size of a step, not as its goal. See the <a href="#results">three refactorings</a>.</p>
+        <p>Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens only tell you how big a step was. See the <a href="#results">three refactorings</a>.</p>
       </article>
     </div>
   </div>

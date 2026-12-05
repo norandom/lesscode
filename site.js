@@ -90,7 +90,7 @@
       ring.setAttribute('cy', dots[i].getAttribute('cy'));
       svg.classList.add('on');
       var said = dots[i].dataset.n + ': calls ' + plural(made, 'function', 'functions') + ', called by ' + got;
-      probe.textContent = said + (made + got === 0 ? '.' : ', ' + (across === 0 ? 'none' : across) + ' of these across a file border.');
+      probe.textContent = said + '.' + (made + got === 0 ? '' : ' ' + (across === 0 ? 'None' : across) + ' of these calls ' + (across === 1 ? 'is' : 'are') + ' between files.');
     }
     function nearest(e, reach) {
       var m = svg.getScreenCTM();

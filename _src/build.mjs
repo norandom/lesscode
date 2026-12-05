@@ -38,15 +38,15 @@ const CASES = [
   {
     title: 'SharedFrame, one type',
     kicker: 'Rust · one file · fewer states',
-    what: 'A frame shared between threads in a renderer. Two fields become one value with three cases, and a flag the program never read goes.',
-    why: 'The type can be written in 6 ways where it could be written in 16, and the unchanged tests reach all 6. Half as many planted faults go unnoticed. It cost 57 tokens: the first attempt was refused for size, then cut down and accepted.',
+    what: 'A frame that threads share in a renderer. Two fields become one value with three cases, and a flag that nothing ever read is gone.',
+    why: 'The type had 16 possible states and now has 6, and the unchanged tests reach all 6. Half as many planted faults go unnoticed. The price was 57 tokens. Lesscode refused the first attempt as too big and accepted the trimmed one.',
     metrics: ['representable-states', 'reachable-states', 'write-only-fields', 'mutants-survived', 'token-count'],
     drawings: null,
   },
   {
     title: 'Lifecycle monitors, 7 files',
     kicker: 'Python · seven files · fewer functions and calls',
-    what: 'Seven files of a finance application, reworked as one subsystem. The project is shown by counts only; its names are replaced by numbers.',
+    what: 'Seven files of a finance application, reworked together. This project shows counts only, so its files and functions carry numbers instead of names.',
     why: '19 fewer functions and 28 fewer calls do the same work. The tests pass before and after and notice the same planted faults.',
     metrics: ['function-count', 'call-edges', 'coupled-file-pairs', 'token-count', 'mutants-killed'],
     drawings: ['bowl-0.svg', 'bowl-1.svg'],
@@ -54,8 +54,8 @@ const CASES = [
   {
     title: 'Display path, 6 files',
     kicker: 'Rust · six files · judged by lesscode',
-    what: 'Which path draws the remote picture, GPU layer or web canvas, was held in five places, and two of them could disagree. Now it is one value.',
-    why: 'A fallback and a new session can no longer cross. Five pairs of files no longer depend on each other, and the tests notice three more planted faults. The step was allowed no growth; three attempts were refused for size before this one was accepted.',
+    what: 'Five places held the answer to one question: does the GPU layer or the web canvas draw the remote picture? Two of them could disagree. Now one value holds it.',
+    why: 'A fallback and a new session can no longer cross. Five pairs of files no longer depend on each other, and the tests notice three more planted faults. The step was not allowed to grow. Lesscode refused three attempts for size before it accepted this one.',
     metrics: ['coupled-file-pairs', 'mutants-killed', 'mutants-survived', 'token-count'],
     drawings: null,
   },
@@ -104,11 +104,11 @@ function article(c) {
     return row(m);
   });
   const judged = step.judged
-    ? '<b class="ok">accepted by lesscode</b>, numbers measured by <code>step check</code>'
-    : 'numbers reported by its author from recorded runs, not judged by lesscode';
+    ? '<b class="ok">Lesscode accepted this step</b> and measured the numbers with <code>step check</code>.'
+    : 'The author reported these numbers from recorded runs. Lesscode did not judge this one.';
   const drawings = c.drawings
     ? `<div class="drawn"><div class="bowls">${c.drawings.map(drawing).join('')}</div>
-        <p class="quiet">Each dot is a function, each line a call; an amber dashed line crosses a file border. With the keyboard, the arrow keys walk the dots.</p></div>`
+        <p class="quiet">Each dot is a function and each line a call. Amber dashed lines are calls between files. The arrow keys move from dot to dot.</p></div>`
     : '';
   return `<article class="case">
       <header>
@@ -124,7 +124,7 @@ function article(c) {
         ${drawings}
       </div>
       <p class="why"><b>Why this is better.</b> ${esc(c.why)}</p>
-      <p class="quiet">Tests: pass before and after. Evidence: ${judged}.</p>
+      <p class="quiet">The tests pass before and after. ${judged}</p>
     </article>`;
 }
 
