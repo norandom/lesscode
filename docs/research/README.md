@@ -1,6 +1,15 @@
 # Research log
 
-## Latest · R216 The endpoint guard adopts a reference on GLM 5.3 with 764 calls, and two checks of the unchanged endpoint report no breach (2026-12-05)
+## Latest · R217 Main was red on macOS and Windows for eight days because of five tests, not the tool; with the tests corrected the pipeline is green on all six jobs and 2.3.0 is tagged (2026-12-05)
+
+[R217](2026-12-05/02-red-runners-and-release-2-3-0.md), a retrospective: what stood between the finished specs and release 2.3.0.
+
+- **Five tests, no fault of the tool.** Each assumed something about the machine: `/proc` on macOS, that `ProgramFiles` can be hidden from a child on Windows, a fast listing of processes, unrounded seconds, naps that last as long as asked.
+- **Green on `97e78c2`,** the first green run on main since 2026-11-27; `v2.3.0` is on that commit. The release waits for the owner's approval and is not published.
+- **Work was pushed on the Linux result alone.** The Dagger run does not cover the hosted macOS and Windows runners. A rule for that is proposed, not made.
+- **Report-set is closed.** The owner's look at the printed report passed after a change of the page's line breaks.
+
+## R216 The endpoint guard adopts a reference on GLM 5.3 with 764 calls, and two checks of the unchanged endpoint report no breach (2026-12-05)
 
 [R216](2026-12-05/01-endpoint-guard-live-adoption.md): the live run of the finished guard (task 9.7 of [model-seam](../../.kiro/specs/model-seam/tasks.md)) against GLM 5.3 behind the owner's proxy, with the built-in task set. 775 paid calls.
 
