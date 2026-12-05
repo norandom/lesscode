@@ -127,6 +127,24 @@ built-in set, then `guard check` twice; on GLM 5.3 an adoption took 796 calls an
 research entry and the group's handover. A check that reports a breach on the unchanged endpoint is a
 finding and goes back to the design.
 
+## Addendum, 2026-12-05 about 11:00: task 9.7 done
+
+The owner said "go for 9.7 when 9.6 is done". Run in the foreground of the main session, binary from
+`7f5eccd`:
+
+- `guard adopt` on GLM 5.3 (built-in task set): 41 measurements, 764 calls, 10:16 to 10:48, exit 0. The
+  reference is `.lesscode/endpoint/built-in.json`, committed.
+- `guard check` twice: "endpoint as at the reference", exit 0, 6 and 5 calls. 775 paid calls in all.
+- Tolerances at 40 trials: first-reply share 0.064, share not run 0.05, median time 0.21 (R215: 0.064,
+  0.05, 0.24).
+- Evidence: `D:\BuildArtifacts\lesscode\endpoint-guard\run11-adopt\` and `run12-check\`. Entry:
+  [R216](../docs/research/2026-12-05/01-endpoint-guard-live-adoption.md).
+- Not shown: a changed real endpoint; the full measurement after a suspicious short check on the real
+  endpoint; `guard check` with a run's counts on the real endpoint.
+
+Group 9 is done. Open in the seam: 11.8 (deferred) and the guard inside an integration point. Commits
+since `871a778` are not pushed. Before the next heavy build: the cargo directory was at 38.1 GiB of 40.
+
 ## Storage
 
 Measured at the start: D: 81.4 GiB free, `D:\BuildArtifacts\lesscode-cargo-test` 31.9 GiB. At the end: D:

@@ -1,6 +1,15 @@
 # Research log
 
-## Latest · R215 The median call time makes a doubled response time visible on GLM 5.3; a reference of one measurement hid a weaker model, and a reference pooled over the spread catches it (2026-12-04)
+## Latest · R216 The endpoint guard adopts a reference on GLM 5.3 with 764 calls, and two checks of the unchanged endpoint report no breach (2026-12-05)
+
+[R216](2026-12-05/01-endpoint-guard-live-adoption.md): the live run of the finished guard (task 9.7 of [model-seam](../../.kiro/specs/model-seam/tasks.md)) against GLM 5.3 behind the owner's proxy, with the built-in task set. 775 paid calls.
+
+- **Adoption works.** `guard adopt` made its 41 measurements in 31.5 minutes and wrote `.lesscode/endpoint/built-in.json`.
+- **No false alarm in two checks.** Both gave "endpoint as at the reference", with 6 and 5 calls.
+- **Tolerances as gated.** At 40 trials: first-reply share 0.064, share not run 0.05, median time 0.21 (R215: 0.064, 0.05, 0.24).
+- **Not shown:** a changed real endpoint, and the full measurement after a suspicious short check on the real endpoint.
+
+## R215 The median call time makes a doubled response time visible on GLM 5.3; a reference of one measurement hid a weaker model, and a reference pooled over the spread catches it (2026-12-04)
 
 The check of the owner's two design decisions for the endpoint guard (Requirement 11 of [model-seam](../../.kiro/specs/model-seam/design.md)): the median seconds per call as the time measure, and a floor of two trials for the tolerances of failures. Stand-in runs and GLM 5.3's recorded run; no paid call.
 

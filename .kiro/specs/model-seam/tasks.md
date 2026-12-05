@@ -235,7 +235,7 @@ this file apply. No task of this group makes a paid call except 9.7, which needs
 Task-graph sanity review: inline (no subagent, by the owner's rule), verdict PASS: every criterion of
 Requirement 11 except the deferred 11.8 has a task, and no task depends on a later one.
 
-- [ ] 9. The endpoint guard
+- [x] 9. The endpoint guard
 - [x] 9.1 The reported model name in a reply and in the record; seconds to the millisecond
   - `request.rs`, `client.rs`, `record.rs`, `protocol.rs`: `Reply.reported_model` from the client
     library's response; the record line gains `reported_model` and writes `seconds` with three decimals;
@@ -295,7 +295,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
     tried against the stub.
   - _Depends: 9.5_
   - _Requirements: 11.12_
-- [ ] 9.7 Live: adopt and check on GLM 5.3 (needs the owner's word: about 800 paid calls)
+- [x] 9.7 Live: adopt and check on GLM 5.3 (owner's word 2026-12-05: "go for 9.7 when 9.6 is done"; 775 paid calls, [R216](../../../docs/research/2026-12-05/01-endpoint-guard-live-adoption.md))
   - `guard adopt` against the owner's proxy with the built-in task set, then `guard check` twice.
   - Done when the reference file is written, its tolerances are set beside those of R215, both checks give
     their verdict, and a research entry and the handover are committed. A check that reports a breach on
