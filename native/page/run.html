@@ -179,6 +179,9 @@ th { color: var(--quiet); font-weight: 500; } td.num { font-variant-numeric: tab
 .setstep { border-top: 2px solid var(--line); margin-top: 22px; padding-top: 10px; }
 .set .verdict h3 { margin-top: 0; } .set.body details { max-width: none; }
 .set p.limit { margin: 0 0 12px; }
+/* Line breaks: headings, table cells and captions in lines of even length; running text without a last line of one word. */
+.set h1, .set h2, .set h3, .set h4, .set th, .set td, .set figcaption, .kpi .q, .bname, .bres { text-wrap: balance; }
+.set p, .set li, .set dd { text-wrap: pretty; }
 @media print {
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
     --bg: #ffffff; --panel: #ffffff; --line: #d3d5db; --ink: #1f2329; --quiet: #5c6370; --hover: #e9ebf0;
