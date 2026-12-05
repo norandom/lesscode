@@ -244,7 +244,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
     that differs from the one sent, a reply with no name, and that earlier receipts still verify.
   - _Boundary: CallData, Call, Record, ProcessProtocol_
   - _Requirements: 11.2_
-- [ ] 9.2 The measures, the tolerances and what moved
+- [x] 9.2 The measures, the tolerances and what moved
   - `guard.rs`: `Observed` from trial counts and a record, pooling, the six measures, the pooled
     reference, the tolerance rule with its floor, the size rule, `moved`, the three verdicts. No call and
     no file written.

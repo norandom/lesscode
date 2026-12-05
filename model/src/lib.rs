@@ -5,6 +5,7 @@ pub mod check;
 pub mod client;
 pub mod endpoint;
 pub mod error;
+pub mod guard;
 pub mod measure;
 pub mod notice;
 pub mod protocol;
