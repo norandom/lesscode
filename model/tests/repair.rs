@@ -33,6 +33,7 @@ fn reply(text: &str, stop: Stop, output_tokens: u64) -> Reply {
             temperature: Some(0.2),
             reasoning_level: None,
         },
+        reported_model: None,
     }
 }
 

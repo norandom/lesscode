@@ -152,6 +152,7 @@ fn reply(text: &str) -> Result<Reply, CallError> {
             temperature: None,
             reasoning_level: None,
         },
+        reported_model: None,
     })
 }
 

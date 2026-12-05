@@ -5,7 +5,7 @@ mod stub_endpoint;
 
 use lesscode_core::regenerator::Endpoint;
 use lesscode_model::{CallRequest, Stop, send};
-use stub_endpoint::{chat_reply, chat_reply_in_parts, message_reply, ok, start};
+use stub_endpoint::{chat_reply, chat_reply_in_parts, chat_reply_named, message_reply, ok, start};
 
 const KEY: &str = "test-key-0123456789";
 
@@ -38,6 +38,7 @@ fn a_local_address_is_called_like_any_other_and_the_reply_is_reported() {
     assert_eq!(reply.reasoning_tokens, Some(5));
     assert_eq!(reply.cached_input_tokens, Some(4));
     assert_eq!(reply.sent.model, "stub-model");
+    assert_eq!(reply.reported_model.as_deref(), Some("stub-model"));
     assert!(reply.sent.host.starts_with("127.0.0.1:"));
     let seen = stub.seen();
     assert_eq!(seen.len(), 1);
@@ -47,6 +48,42 @@ fn a_local_address_is_called_like_any_other_and_the_reply_is_reported() {
         seen[0].line
     );
     assert_eq!(seen[0].json()["model"], "stub-model");
+}
+
+/// Requirement 11.2 (task 9.1): the name the endpoint answered with, beside
+/// the one that was sent.
+#[test]
+fn the_name_the_endpoint_reports_is_in_the_reply_beside_the_name_sent() {
+    let stub = start(vec![ok(chat_reply_named(
+        "ok",
+        "stop",
+        Some("stub-model-2026-12"),
+    ))]);
+    let reply = send(
+        &endpoint("openai", &format!("{}/v1", stub.address)),
+        &request(),
+    )
+    .unwrap();
+    assert_eq!(reply.sent.model, "stub-model");
+    assert_eq!(reply.reported_model.as_deref(), Some("stub-model-2026-12"));
+    assert_eq!(stub.seen()[0].json()["model"], "stub-model");
+
+    let stub = start(vec![ok(message_reply("ok"))]);
+    let reply = send(&endpoint("anthropic", &stub.address), &request()).unwrap();
+    assert_eq!(reply.reported_model.as_deref(), Some("stub-model"));
+}
+
+#[test]
+fn a_reply_that_names_no_model_has_no_reported_name() {
+    let stub = start(vec![ok(chat_reply_named("ok", "stop", None))]);
+    let reply = send(
+        &endpoint("openai", &format!("{}/v1", stub.address)),
+        &request(),
+    )
+    .unwrap();
+    assert_eq!(reply.text, "ok");
+    assert_eq!(reply.reported_model, None, "not the name that was sent");
+    assert_eq!(reply.sent.model, "stub-model");
 }
 
 #[test]

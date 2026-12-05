@@ -6,7 +6,7 @@ mod stub_endpoint;
 
 use binary::{EndpointFile, KEY, run};
 use serde_json::{Value, json};
-use stub_endpoint::{chat_reply, ok, start};
+use stub_endpoint::{chat_reply, chat_reply_named, ok, start};
 
 fn request() -> String {
     json!({
@@ -47,6 +47,30 @@ fn an_answered_call_is_one_reply_on_standard_output_and_exit_code_0() {
     assert_eq!(seen.len(), 1);
     assert_eq!(seen[0].json()["messages"][1]["content"], "Say ok.");
     assert!(seen[0].json().get("temperature").is_none());
+}
+
+/// Requirement 11.2 (task 9.1): the reply of `call` carries the name the
+/// endpoint answered with, and no such field when it named none.
+#[test]
+fn the_reply_of_call_carries_the_reported_name_when_the_endpoint_gave_one() {
+    let stub = start(vec![
+        ok(chat_reply_named("ok", "stop", Some("stub-model-2026-12"))),
+        ok(chat_reply_named("ok", "stop", None)),
+    ]);
+    let file = EndpointFile::new("reported-name", &stub.address);
+    let args = ["call", "--endpoint-env", file.0.to_str().unwrap()];
+
+    let named = run(&args, &request());
+    assert_eq!(named.code, Some(0), "{}", named.err);
+    let reply = &named.answer()["reply"];
+    assert_eq!(reply["sent"]["model"], "stub-model");
+    assert_eq!(reply["reported_model"], "stub-model-2026-12");
+
+    let unnamed = run(&args, &request());
+    assert_eq!(unnamed.code, Some(0), "{}", unnamed.err);
+    let answer = unnamed.answer();
+    assert_eq!(answer["protocol"], 1, "an added field, the same protocol");
+    assert!(answer["reply"].get("reported_model").is_none(), "{answer}");
 }
 
 #[test]

@@ -438,6 +438,7 @@ mod trials {
                     temperature: None,
                     reasoning_level: None,
                 },
+                reported_model: None,
             })
         }
     }

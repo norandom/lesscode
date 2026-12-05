@@ -87,6 +87,7 @@ impl Model for Scripted {
                 temperature: request.temperature,
                 reasoning_level: None,
             },
+            reported_model: None,
         })
     }
 }

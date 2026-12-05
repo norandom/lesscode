@@ -236,7 +236,7 @@ Task-graph sanity review: inline (no subagent, by the owner's rule), verdict PAS
 Requirement 11 except the deferred 11.8 has a task, and no task depends on a later one.
 
 - [ ] 9. The endpoint guard
-- [ ] 9.1 The reported model name in a reply and in the record; seconds to the millisecond
+- [x] 9.1 The reported model name in a reply and in the record; seconds to the millisecond
   - `request.rs`, `client.rs`, `record.rs`, `protocol.rs`: `Reply.reported_model` from the client
     library's response; the record line gains `reported_model` and writes `seconds` with three decimals;
     the stub endpoint can report a name of its own.

@@ -222,8 +222,11 @@ echo '{"protocol": 1, "purpose": "example", "system": "Answer in one word.", "us
 ```
 
 The answer is `{"protocol": 1, "ok": true, "reply": {...}}` with the text, the
-stop reason, the token counts, the seconds, the waits and the settings that
-were sent, or `{"protocol": 1, "ok": false, "error": {"kind": ..., "reason": ...}}`.
+stop reason, the token counts, the seconds, the waits, the settings that were
+sent and, when the endpoint named one, the model it answered with
+(`reported_model`), or `{"protocol": 1, "ok": false, "error": {"kind": ..., "reason": ...}}`.
 Exit codes: 0 answered, 3 the call failed, 2 the request or the command line
 could not be used. `--record PATH` appends one line per call to a file; the
-line holds no key and no prompt text.
+line holds no key and no prompt text. It names the model that was sent and,
+when the endpoint named one, the model it reported, and it gives the seconds
+to the millisecond.

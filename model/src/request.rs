@@ -64,4 +64,8 @@ pub struct Reply {
     pub seconds: f64,
     pub waits: Vec<Wait>,
     pub sent: Sent,
+    /// The model name the endpoint put in its response, beside the name sent
+    /// (`sent.model`); `None` when the response named none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reported_model: Option<String>,
 }

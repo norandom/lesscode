@@ -59,7 +59,9 @@ pub fn unusable(reason: &str) -> Value {
     json!({"protocol": PROTOCOL, "ok": false, "error": {"kind": "request", "reason": reason}})
 }
 
-/// The answer on standard output for the outcome of a call.
+/// The answer on standard output for the outcome of a call. The reply holds
+/// `reported_model` only when the endpoint named a model; it is an added
+/// optional field, so the protocol number stays the same.
 pub fn answer(outcome: &Result<Reply, CallError>) -> Value {
     match outcome {
         Ok(reply) => json!({"protocol": PROTOCOL, "ok": true, "reply": reply}),

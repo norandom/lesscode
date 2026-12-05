@@ -46,16 +46,25 @@ impl Stub {
     }
 }
 
-/// A reply in the first request style, with the text as one string.
+/// A reply in the first request style, with the text as one string, naming
+/// the model `stub-model`.
 pub fn chat_reply(text: &str, finish: &str) -> String {
-    serde_json::json!({
-        "id": "stub", "object": "chat.completion", "created": 0, "model": "stub-model",
+    chat_reply_named(text, finish, Some("stub-model"))
+}
+
+/// The same with a model name of the stub's own, or with no name at all.
+pub fn chat_reply_named(text: &str, finish: &str, name: Option<&str>) -> String {
+    let mut reply = serde_json::json!({
+        "id": "stub", "object": "chat.completion", "created": 0,
         "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": finish}],
         "usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18,
                   "prompt_tokens_details": {"cached_tokens": 4},
                   "completion_tokens_details": {"reasoning_tokens": 5}},
-    })
-    .to_string()
+    });
+    if let Some(name) = name {
+        reply["model"] = name.into();
+    }
+    reply.to_string()
 }
 
 /// The same with the text delivered in parts, the model's reasoning first.

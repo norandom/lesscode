@@ -36,7 +36,9 @@ pub fn utc(seconds: u64) -> String {
     )
 }
 
-/// The line for one call, successful or not.
+/// The line for one call, successful or not. `model` is the name that was
+/// sent; `reported_model`, present when the endpoint gave one, is the name it
+/// answered with. `seconds` is rounded to the millisecond.
 pub fn line(
     endpoint: &Endpoint,
     request: &CallRequest,
@@ -57,10 +59,13 @@ pub fn line(
             "temperature": request.temperature,
             "reasoning_level": endpoint.reasoning,
         },
-        "seconds": (seconds * 10.0).round() / 10.0,
+        "seconds": (seconds * 1000.0).round() / 1000.0,
     });
     match outcome {
         Ok(reply) => {
+            if let Some(name) = &reply.reported_model {
+                line["reported_model"] = json!(name);
+            }
             line["stop"] = json!(reply.stop);
             line["input_tokens"] = json!(reply.input_tokens);
             line["output_tokens"] = json!(reply.output_tokens);

@@ -66,7 +66,11 @@ fn client_for(endpoint: &Endpoint) -> Result<Client, CallError> {
 /// The settings that go on the wire: the output limit always, the rest only
 /// when the request or the endpoint states it.
 fn options_for(endpoint: &Endpoint, request: &CallRequest) -> Result<ChatOptions, CallError> {
-    let mut options = ChatOptions::default().with_max_tokens(request.max_output_tokens);
+    // The response as it came is kept, to see whether it named a model
+    // (`read`); it is not sent.
+    let mut options = ChatOptions::default()
+        .with_max_tokens(request.max_output_tokens)
+        .with_capture_raw_body(true);
     if let Some(temperature) = request.temperature {
         options = options.with_temperature(temperature);
     }
@@ -201,6 +205,15 @@ fn read(reply: ChatResponse, sent: Sent) -> Reply {
     };
     let usage = &reply.usage;
     let text = reply.texts().concat();
+    // The library holds the name sent where the response names none, so
+    // whether the endpoint gave a name is read from the response as it came.
+    let named = reply
+        .captured_raw_body
+        .as_ref()
+        .and_then(|body| body.get("model"))
+        .and_then(serde_json::Value::as_str)
+        .is_some_and(|name| !name.is_empty());
+    let reported_model = named.then(|| reply.provider_model_iden.model_name.to_string());
     Reply {
         structured: None,
         text,
@@ -220,5 +233,6 @@ fn read(reply: ChatResponse, sent: Sent) -> Reply {
         seconds: 0.0,
         waits: Vec::new(),
         sent,
+        reported_model,
     }
 }
