@@ -527,7 +527,7 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
     The format description names the set's vocabulary, code and model parts.
   - _Requirements, amended: 7.4, 9.1, 9.2, 9.5_
 
-- [ ] 9. The gate's expectations, on the tool itself
+- [x] 9. The gate's expectations, on the tool itself
   - The start script of the gate is run again with the tool's commands in place of the research
     program, on the example: one file that the reader checks; the changed copies refused; no name
     of the Python project in the set, the page or either PDF, searched with the names read afresh
@@ -551,3 +551,8 @@ Every task from group 2 on writes its dashboard code in that directory and nowhe
   - _Requirements: 1.1, 3.6, 4.2, 5.4, 6.3, 6.7, 7.2, 7.8, 8.3, 8.4, 9.4_
   - *Evidence, 2026-11-30:* [R211](../../../docs/research/2026-11-30/06-gate-on-the-tool.md). Open until the
     owner has looked at the PDFs and read the printed example; the checkbox stays empty until then.
+  - *The owner's look, 2026-12-05:* "the look passes, tick task 9". The owner was shown the report
+    across projects as printed by the tool on Windows, asked for better line breaks, and was shown it
+    again printed with that change (`f399be1`,
+    `D:\BuildArtifacts\lesscode\report-set-linebreaks\set.pdf`). Which of the other eight PDFs of the
+    look folder the owner opened is not recorded.
