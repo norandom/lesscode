@@ -210,6 +210,154 @@ p1 failed: the model commands need lesscode-model, which was not found: LESSCODE
 
 Every other command of `lesscode-core` works without it.
 
+## 7. Has the endpoint changed?
+
+A provider can swap the model behind a name, cut replies short, refuse more
+requests or slow down, and your results change with it. `lesscode-model guard`
+tells whether the endpoint got worse than it was when you adopted it. It
+compares six measures with a reference kept in your project, within
+tolerances measured on the unchanged endpoint.
+
+### Adopt a reference
+
+Run this once, on an endpoint you trust:
+
+```sh
+lesscode-model guard adopt --endpoint-env ~/.lesscode/model.env --point built-in
+```
+
+`--point` names the place in your project that uses the model. With the
+built-in task set, call it `built-in`. The command makes 41 measurements, one
+call at a time: 11 of 20 trials, 20 of 5 and 10 of 40, 720 trials in all.
+Each trial is one task of the set, judged by the core's checks, with at most
+two repairs. On one hosted model this took 796 calls and 34 minutes, so
+weigh the cost before you start. It stops at 1,000 calls unless you set
+`--max-calls`.
+
+It prints its plan before the first call, then one line per measurement, then
+the tolerances. Against the stub endpoint of the test suite it starts and ends
+like this:
+
+```text
+adopting a reference for built-in: 41 measurements, 720 trials (11 of 20, 20 of 5, 10 of 40), one call at a time, at most 1000 calls
+measurement 1 of 41 (20 trials): first reply passed 20 of 20, passed 20 of 20, 0 not run, 0 of 20 answered calls cut off, median 0.0030 s per call; 20 calls so far
+...
+tolerances for 40 trials, from 10 measurements: first-reply share 0.0250, share passed within repairs 0.0250, share of trials not run 0.0500, share of answered calls cut off 0.0500, calls per accepted answer 0.1000, median seconds per answered call 0.1000
+reference written to .lesscode/endpoint/built-in.json
+```
+
+The reference file is `.lesscode/endpoint/<point>.json` in the directory you
+run the command in. Commit it with your code. It holds:
+
+- a fingerprint: a hash over the task set, the check, the number of repairs,
+  the model name sent, the request style, the reasoning level and the
+  endpoint's host. The host goes into the hash only, and the key is never
+  read;
+- the reference: the eleven measurements of 20 trials counted as one (220
+  trials), with the model name the endpoint reported;
+- every measurement, and the tolerances with the rule they follow.
+
+Each time a command reads the file, it computes the tolerances again from the
+measurements and refuses a file whose stated tolerances differ.
+
+`adopt` writes nothing else in the project. It keeps the records of its calls
+in `--records DIR` if you give one, and otherwise in a temporary directory it
+removes at the end. It writes no reference, and ends with exit code 3, when a
+measurement had more than a fifth of its trials not run, when the endpoint
+reported more than one model name, or when it reached the call limit.
+
+### Check the endpoint
+
+```sh
+lesscode-model guard check --endpoint-env ~/.lesscode/model.env --point built-in
+```
+
+The command makes a short check of 5 trials. If a measure lies outside its
+tolerance, it makes one full measurement of 20 trials and decides on that. It
+prints the verdict, what moved, and each measure with its value, the
+reference and the tolerance. Here the stub endpoint held every answer for
+0.4 s:
+
+```text
+verdict: endpoint lowered the process
+moved: median seconds per answered call: 0.4045, reference 0.0030, tolerance 0.2667, limit 0.0038
+results made under this verdict are marked not valid and not stable
+reference: point built-in, 220 trials, adopted 2026-12-05T08:48:37Z by lesscode-model 0.1.0
+short check (5 trials, held against the tolerances for 5):
+  first-reply share: 1.0000 (reference 1.0000, tolerance 0.2000)
+  ...
+```
+
+To check a run you have already made, add `--run-counts FILE --run-record
+FILE`. The counts are a JSON object with `trials`, `not_run`, `first_passed`
+and `passed`; the file that `measure --out` writes will do. The record is the
+file your run's calls wrote through `call --record PATH`. The guard takes the
+calls, the replies cut off, the time and the model names from it, compares
+the run as well, and makes its short check after the run. A run of fewer than
+five trials is shown and not compared. A run of another size is held against
+the tolerances of the largest of 5, 20 and 40 that is not above it.
+
+`--out FILE` writes the same report as JSON. Put it into every report whose
+results rest on model output. `check` writes nothing else in the project.
+
+| Option | Meaning |
+| --- | --- |
+| `--point NAME` | the place in the project that uses the model; names the reference file |
+| `--task-set DIR` | your own tasks in place of the built-in set, as for `measure` |
+| `--reference FILE` | the reference file, in place of `.lesscode/endpoint/NAME.json` |
+| `--records DIR` | `adopt`: keep the records of its calls here |
+| `--max-calls N` | `adopt`: stop at N calls and write no reference (default 1,000) |
+| `--run-counts FILE` and `--run-record FILE` | `check`: the counts and the record of a run already made |
+| `--out FILE` | `check`: also write the report as JSON |
+
+### The six measures
+
+| Measure | Worse when | Tolerance |
+| --- | --- | --- |
+| first-reply share: first replies that passed, of the trials run | lower | a distance |
+| share passed within repairs | lower | a distance |
+| share of trials not run, because the endpoint failed | higher | a distance, at least two trials' worth |
+| share of answered calls cut off at the output limit | higher | a distance, at least two trials' worth |
+| calls per accepted answer | higher | a fraction of the reference value |
+| median seconds per answered call, waits included | higher | a fraction of the reference value |
+
+Each tolerance is the largest distance of an unchanged measurement of that
+size from the reference, plus one trial's worth for a share (1/5, 1/20, 1/40)
+or 0.1 for the last two measures. A tolerance of 0.2667 on the time means
+26.67 % above the reference. Only a change for the worse counts: an endpoint
+that got better passes. A model name that the reference does not hold is a
+breach at once, with no further measurement.
+
+### The three verdicts
+
+| Verdict | When | Exit code | What to do |
+| --- | --- | --- | --- |
+| endpoint as at the reference | no measure lies outside its tolerance | 0 | nothing |
+| endpoint lowered the process | a measure moved, in the full measurement too, or another model name was reported | 5 | treat the results as not valid; find out what changed; adopt again only if you accept the endpoint as it is now |
+| no valid reference | there is no reference file, or it was made on another task set, check, model, request style, reasoning level or host | 5 | adopt a reference with `guard adopt` |
+
+The guard never stops a run; it marks the results. No other outcome of
+`lesscode-model` ends with exit code 5. An endpoint that cannot be reached
+shows as trials not run, so it ends with 5 as well. Exit code 2 means that the
+command line, the endpoint file or the reference file is unusable, for
+example a file whose tolerances do not follow from its measurements. A check
+costs 5 trials, and 20 more when something moved.
+
+### What the guard does not catch
+
+- A slightly weaker model. In tests with a simulated endpoint, a model whose
+  first reply passed 70 % of the time instead of 85 % was caught in 4 of 20
+  checks.
+- A change smaller than the spread measured at adoption. The tolerances come
+  from one adoption, and a day with more refusals may lie outside them; the
+  floor of two trials covers one or two failed trials, no more.
+- Anything the task set does not ask for. With the built-in set the reference
+  describes four small rewrites. A model that passes that set almost every
+  time gets narrow tolerances, and a harder set of your own widens them.
+- A change that comes and goes between two checks, when you give no counts of
+  the run.
+- Why the endpoint changed. The verdict names what moved, not the cause.
+
 ## For callers: one request, one answer
 
 `lesscode-model call` is the form programs use. It reads one JSON request on

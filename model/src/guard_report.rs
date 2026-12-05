@@ -121,7 +121,7 @@ impl GuardReport {
         match name {
             "before" => "short check before the run",
             "run" => "the run's own calls",
-            "after" if self.before.is_some() => "short check after the run",
+            "after" if self.before.is_some() || self.run.is_some() => "short check after the run",
             "after" => "short check",
             "full" => "full measurement",
             _ => "full measurement with the run's counts",
@@ -137,7 +137,9 @@ impl GuardReport {
         }
         lines.extend(self.moved.iter().map(moved_line));
         if self.marks_results {
-            lines.push("the results of this run are marked not valid and not stable".to_owned());
+            lines.push(
+                "results made under this verdict are marked not valid and not stable".to_owned(),
+            );
         }
         if let Some(reference) = &self.reference {
             lines.push(format!(

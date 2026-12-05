@@ -287,7 +287,7 @@ Requirement 11 except the deferred 11.8 has a task, and no task depends on a lat
   - _Depends: 9.4_
   - _Boundary: Guard, command line_
   - _Requirements: 11.9, 11.10, 11.11, 11.12_
-- [ ] 9.6 Pipeline, budgets and documentation
+- [x] 9.6 Pipeline, budgets and documentation
   - The new tests run in the pipeline's seam job; the budgets check passes for every new file;
     `docs/model-endpoint.md` gains a section on the guard: what it tells, adopting a reference, the three
     verdicts, exit code 5, what the guard does not catch. Humanizer pass before the push.

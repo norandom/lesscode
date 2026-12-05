@@ -233,7 +233,7 @@ fn check_takes_the_counts_and_the_record_of_a_run_already_made() {
         with_run.out
     );
     assert!(
-        with_run.out.contains("short check (5 trials"),
+        with_run.out.contains("short check after the run (5 trials"),
         "{}",
         with_run.out
     );
