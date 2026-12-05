@@ -20,6 +20,18 @@ const LABEL = {
   'mutants-survived': 'Planted faults unnoticed',
 };
 const MORE_IS_BETTER = new Set(['mutants-killed']);
+// What each measure counts, as the vocabulary of the repository defines it.
+const MEANS = {
+  'representable-states': 'Distinct states the fields of the type can encode: every combination of values the fields allow.',
+  'reachable-states': 'Representable states that the code of the type can produce.',
+  'write-only-fields': 'Fields that are assigned and never read.',
+  'function-count': 'Functions defined in the files of the refactoring.',
+  'call-edges': 'Pairs of functions where one calls the other.',
+  'coupled-file-pairs': 'Pairs of files with at least one call between them.',
+  'token-count': 'Lexical tokens in the files of the refactoring. This is its size.',
+  'mutants-killed': 'Planted faults for which at least one test failed: the tests notice that fault.',
+  'mutants-survived': 'Planted faults for which every test passed: the tests do not notice that fault.',
+};
 
 // What the page shows of each refactoring; everything else comes from the set.
 const CASES = [
@@ -62,7 +74,9 @@ function row(m) {
   const pct = before === 0 ? '' : share === 0 ? ' (under 0.1%)' : ` (${diff > 0 ? '+' : '−'}${share}%)`;
   const delta = diff === 0 ? 'unchanged' : `${diff > 0 ? '+' : '−'}${count(Math.abs(diff))}${pct}`;
   const said = `${LABEL[m.metric]}: ${count(before)} before, ${count(after)} after, ${delta}`;
-  return `<div class="brow ${state}" role="img" aria-label="${esc(said)}">
+  const aim = MORE_IS_BETTER.has(m.metric) ? 'More is better.' : 'Fewer is better.';
+  const tip = `${MEANS[m.metric]} ${aim}`;
+  return `<div class="brow ${state}" role="img" tabindex="0" aria-label="${esc(`${said}. ${tip}`)}" data-name="${esc(LABEL[m.metric])}" data-values="${esc(`${count(before)} before, ${count(after)} after: ${delta}${state === 'worse' ? ', worse' : ''}`)}" data-tip="${esc(tip)}">
           <span class="bname">${LABEL[m.metric]}</span>
           <span class="btrack"><span class="bl"><i class="b" style="--f:${(before / top).toFixed(4)}"></i><b>${count(before)}</b></span><span class="bl"><i class="a" style="--f:${(after / top).toFixed(4)}"></i><b>${count(after)}</b></span></span>
           <span class="bdelta">${delta}</span>
@@ -72,9 +86,13 @@ function row(m) {
 function drawing(file) {
   const svg = readFileSync(join(here, 'drawings', file), 'utf8');
   const label = /aria-label="([^"]*)"/.exec(svg)[1];
-  // Names of functions stay out of the page; the drawing is read as a shape.
-  const drawn = svg.replace(/<title>[^<]*<\/title>/g, '').replace(/viewBox="[^"]*"/, 'viewBox="-150 -125 300 250"');
-  return `<figure class="bowl">${drawn}<figcaption>${esc(label)}</figcaption></figure>`;
+  // The project is shown without names: a dot says its file and function by number only.
+  const drawn = svg
+    .replace(/<circle class="fn"([^>]*)><title>([^<]*)<\/title>/g, (_, at, name) => `<circle class="fn"${at} data-n="${esc(name.replace(': ', ', '))}">`)
+    .replace(/viewBox="[^"]*"/, 'viewBox="-150 -125 300 250"')
+    .replace('<svg ', '<svg tabindex="0" ')
+    .replace('</svg>', '<circle class="at" r="5.5"></circle></svg>');
+  return `<figure class="bowl">${drawn}<figcaption>${esc(label)}</figcaption><p class="probe" aria-live="polite" data-rest="Point at a dot or tap one to see its calls.">Point at a dot or tap one to see its calls.</p></figure>`;
 }
 
 function article(c) {
@@ -90,7 +108,7 @@ function article(c) {
     : 'numbers reported by its author from recorded runs, not judged by lesscode';
   const drawings = c.drawings
     ? `<div class="drawn"><div class="bowls">${c.drawings.map(drawing).join('')}</div>
-        <p class="quiet">Each dot is a function, each line a call; an amber dashed line crosses a file border.</p></div>`
+        <p class="quiet">Each dot is a function, each line a call; an amber dashed line crosses a file border. With the keyboard, the arrow keys walk the dots.</p></div>`
     : '';
   return `<article class="case">
       <header>

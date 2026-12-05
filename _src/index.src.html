@@ -3,11 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesscode: refactor in checked steps</title>
-<meta name="description" content="Lesscode judges one small refactoring at a time: your tests before and after, and whether they still notice planted faults in the changed code. One binary for Python, TypeScript, Java and Rust.">
+<title>Lesscode: simplify and shrink AI-written code in checked steps</title>
+<meta name="description" content="Simplify code created with AI and shrink an AI-generated codebase one checked step at a time. Your tests before and after, planted faults, an exit code for CI.">
+<meta name="author" content="Marius Ciepluch">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://norandom.github.io/lesscode/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#101012">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lesscode">
+<meta property="og:title" content="Lesscode: simplify and shrink AI-written code in checked steps">
+<meta property="og:description" content="Make the code simpler one step at a time, and know each step kept the behaviour. Your tests before and after, planted faults, an exit code for your pipeline.">
+<meta property="og:url" content="https://norandom.github.io/lesscode/">
+<meta property="og:image" content="https://norandom.github.io/lesscode/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lesscode: a rewrite that passed every test is refused, the behaviour is pinned, and the same rewrite is accepted.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Lesscode",
+  "alternateName": "lesscode-core",
+  "description": "A command-line tool that judges one small refactoring at a time: it runs your tests before and after and checks that they still notice planted faults in the changed code. It answers with an exit code, for a Git pre-push hook or a CI check.",
+  "url": "https://norandom.github.io/lesscode/",
+  "image": "https://norandom.github.io/lesscode/og.png",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/norandom/lesscode/releases",
+  "codeRepository": "https://github.com/norandom/lesscode",
+  "keywords": "simplify code created with AI, shrink AI codebase, reduce AI-generated code, refactoring, mutation testing, AI-written code, code simplification, pre-push hook, GitHub Actions, CI, Python, TypeScript, Java, Rust",
+  "sameAs": ["https://github.com/norandom/lesscode", "https://doi.org/10.5281/zenodo.23958363"],
+  "author": { "@type": "Person", "name": "Marius Ciepluch", "url": "https://because-security.com" }
+}
+</script>
 <meta name="color-scheme" content="dark">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I shrink an AI-generated codebase without breaking it?", "acceptedAnswer": { "@type": "Answer", "text": "In small steps, each on its own branch. For every step lesscode runs your tests on both sides and plants faults in the changed functions and their callers. A step that makes the tests blind to a behaviour is refused, however clean it reads." } },
+    { "@type": "Question", "name": "Does lesscode rewrite the code for me?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no model inside the tool. You or your coding agent write the smaller version; lesscode measures and judges it. A skill file tells an agent how to work in checked steps." } },
+    { "@type": "Question", "name": "What does simpler mean here?", "acceptedAnswer": { "@type": "Answer", "text": "Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens are reported as the size of a step, not as its goal." } }
+  ]
+}
+</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -32,7 +80,7 @@
 
 <section class="hero wrap" aria-labelledby="claim">
   <div class="hero-text">
-    <p class="kicker">For codebases that grew through coding agents</p>
+    <p class="kicker">Simplify and shrink a codebase that AI wrote</p>
     <h1 id="claim">Make the code simpler one step at a time, and know each step kept the behaviour.</h1>
     <p class="lead">You or a model rewrite one function. <code>lesscode-core</code> runs your own tests before and after, plants small faults in the changed code and checks that the tests still notice them. It answers with <em>accepted</em> or <em>refused</em>, and an exit code.</p>
     <p class="actions">
@@ -209,6 +257,12 @@ step shape-checks: <b class="ok">accepted</b></pre>
           </tbody>
         </table>
         <p class="note">The verdict is a JSON file with the commits and file hashes it was made on. A person and a pipeline get the same answer for the same commit.</p>
+        <h3 id="gate">Made for the gate before a release</h3>
+        <p>Every command runs unattended: no page, no prompt, an exit code. That suits the two places where a release is held back: a Git pre-push hook on your machine, and a required check in GitHub Actions or any other CI before the merge and the tag.</p>
+<pre class="cmd" tabindex="0"><span class="p">$</span> lesscode-core step install-hook
+<span class="p">$</span> lesscode-core step guard \
+    --branch "$BRANCH" --revision "$COMMIT"</pre>
+        <p class="quiet">The hook stops a push of a step branch that has no accepted verdict for exactly its files. It can be skipped with <code>--no-verify</code>; the same guard as a required check in the pipeline cannot. <a href="https://github.com/norandom/lesscode/blob/main/docs/steps.md#6-the-boundary-step-guard-and-the-hook">The boundary</a></p>
       </div>
     </div>
   </div>
@@ -255,7 +309,28 @@ step shape-checks: <b class="ok">accepted</b></pre>
   </div>
 </section>
 
-<section id="install" class="band" aria-labelledby="install-h">
+<section id="questions" class="band" aria-labelledby="questions-h">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2 id="questions-h">Simplifying code created with AI</h2>
+    <div class="grid3">
+      <article>
+        <h3>How do I shrink an AI-generated codebase without breaking it?</h3>
+        <p>In small steps, each on its own branch. For every step lesscode runs your tests on both sides and plants faults in the changed functions and their callers. A step that makes the tests blind to a behaviour is refused, however clean it reads.</p>
+      </article>
+      <article>
+        <h3>Does lesscode rewrite the code for me?</h3>
+        <p>No. There is no model inside the tool. You or your coding agent write the smaller version; lesscode measures and judges it. A <a href="https://github.com/norandom/lesscode/blob/main/.agents/skills/refactor-in-steps/SKILL.md">skill file</a> tells an agent how to work in checked steps.</p>
+      </article>
+      <article>
+        <h3>What does simpler mean here?</h3>
+        <p>Fewer states a type can be in, fewer functions and calls, fewer files that depend on each other. Lines and tokens are reported as the size of a step, not as its goal. See the <a href="#results">three refactorings</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="band alt" aria-labelledby="install-h">
   <div class="wrap">
     <p class="kicker">Install</p>
     <h2 id="install-h">One binary, signed releases</h2>
