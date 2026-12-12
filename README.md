@@ -100,11 +100,11 @@ this project's experiment specimens; their limits are in
 
 ## Install
 
-**Using a coding agent? Install both the CLI and the [five agent skills](docs/agents.md).**
-The scripts below install the binaries only. Afterward, extract `lesscode-skills.zip`
-from the release or use this checkout. From that directory, for example, run
-`python3 scripts/install-skills.py /path/to/project vibe claude-code antigravity`.
-The [setup guide](docs/agents.md) also covers Codex, OpenCode, ZCode and Claude Desktop.
+**Using a coding agent?** See the [skill and command index](docs/commands.md)
+and [global or project setup](docs/agents.md). The published v2.4.0 installers
+require a separate `lesscode-skills.zip` download. The updated installers in this
+checkout install skills for your user automatically when the core archive contains
+them and Python 3.9+ is available. Set `LESSCODE_WITH_SKILLS=0` to skip this step.
 
 Start with `lesscode-discovery` and trace one responsibility through its callers,
 helpers and tests. Running the tool once per file loses cross-file calls and can

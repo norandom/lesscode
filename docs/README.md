@@ -4,6 +4,8 @@
 
 | You want to | Read |
 | --- | --- |
+| Choose a skill or command and see how the phases fit together | [Skill and command index](commands.md) |
+| Install the five skills for all your projects or one repository | [Agent setup](agents.md#install-globally-for-your-user) |
 | Install the binary and run it on one change | [README](../README.md#install) |
 | Know what the released commands check and what they do not | [README: what is not checked](../README.md#what-is-not-checked) and [R55](research/2026-11-10/01-released-binary-adopter-dogfood.md) |
 | Try it with one reviewer before making it a gate | [Adoption guide](adoption.md) |

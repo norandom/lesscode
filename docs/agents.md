@@ -4,6 +4,58 @@ Install [lesscode-core](https://github.com/norandom/lesscode#install) on the mac
 Check `lesscode-core --version` in the agent's terminal. The binary measures code and runs
 checks. The five skills tell the agent how to choose the work and interpret those checks.
 
+See the [skill and command index](https://github.com/norandom/lesscode/blob/main/docs/commands.md)
+for the phases, command outputs and next steps.
+
+## Install globally for your user
+
+Global here means available across projects for one OS account. Start a fresh agent session
+after installation. No administrator access, shell profile changes or Git hooks are needed.
+
+**Released v2.4.0** ships the skills separately. Extract the entire
+[skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip)
+including hidden directories. From the extracted directory use Python 3.9+ with your
+home directory as the destination. Omit clients you do not use.
+
+```sh
+python3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
+```
+
+```powershell
+py -3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
+```
+
+For Antigravity with v2.4.0, copy the five complete folders from the extracted
+`.agents/skills/` into `~/.gemini/config/skills/`. Its project and personal paths differ.
+
+| Client | Personal location | How the installer selects it |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | Shared default |
+| [Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills) | `~/.agents/skills/` | Shares the Codex copy |
+| [OpenCode](https://opencode.ai/docs/skills) | `~/.agents/skills/` | Reads the shared copy through compatibility discovery |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | Existing `~/.claude/` profile or explicit `claude-code` |
+| [ZCode](https://zcode.z.ai/en/docs/skill) | `~/.zcode/skills/` | Existing `~/.zcode/` profile or explicit `zcode` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | Existing `~/.gemini/config/` profile or explicit `antigravity` |
+| [Claude Desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Account uploads | [Prepare and upload five ZIPs](#copy-the-skills-into-your-project) manually |
+
+**From this checkout or a core archive with bundled skills**, the updated shell and
+PowerShell installers run the bundled Python installer automatically after checking the
+archive digest. Set `LESSCODE_WITH_SKILLS=0` for binaries only. Without a Python launcher
+the CLI still installs and the installer reports the skipped skills. An existing modified
+skill stops the skill copy. Review and move conflicting directories aside before retrying.
+The binary may already have been copied.
+
+Run either of these from the checkout or extracted core directory to install skills alone.
+On Windows use `py -3` in place of `python3`.
+
+```sh
+# Shared default plus detected personal profiles
+python3 scripts/install-skills.py --global
+
+# Only the selected destinations, even before first launch
+python3 scripts/install-skills.py --global vibe claude-code antigravity
+```
+
 ## Copy the skills into your project
 
 Download `lesscode-skills.zip` from the [release](https://github.com/norandom/lesscode/releases)
