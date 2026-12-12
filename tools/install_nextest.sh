@@ -41,7 +41,7 @@ bin_dir="${CARGO_HOME:-$HOME/.cargo}/bin"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-curl -fsSL --retry 3 -o "$work/$archive" "$url"
+curl -fsSL --connect-timeout 20 --retry 3 --retry-all-errors -o "$work/$archive" "$url"
 if command -v sha256sum > /dev/null 2>&1; then
   actual="$(sha256sum "$work/$archive" | awk '{print $1}')"
 else

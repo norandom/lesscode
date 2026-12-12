@@ -1,6 +1,6 @@
 # Responsibility discovery
 
-Current status · The owner approved the [design](design.md) for v2.4.0. The [implementation plan](tasks.md) was approved on 2026-12-12.
+Current status · The [approved plan](tasks.md) is in release verification. See [validation](validation.md).
 
 **Initial RD1 decision · revise the discovery hypothesis.** A seed and its immediate
 callers can focus inspection. A maintainer still has to reconstruct which
