@@ -12,11 +12,9 @@ Sections 1 to 3 are enough to configure an endpoint and check it.
 
 ## Guided setup
 
-From v2.5.0, the installer offers setup in an interactive terminal with
-Python 3.9+ and installs `lesscode-setup.py` alongside the CLI. The
-v2.4.0 installer predates the menu. For that release, install the model binary
-as shown below and run `python3 -I scripts/lesscode-setup.py` from this checkout.
-On Windows use `py -3 -I` in place of `python3 -I`.
+From v2.5.0, Windows uses the built-in PowerShell for the entire installation,
+including the menu. Linux and macOS use Python 3.9+ for the menu. The installer
+places the setup script beside the CLI. Older installers support manual setup below.
 
 1. Choose the provider with **↑** or **↓** and **Enter**. You can also press
    the number shown. Skip to keep working offline.
@@ -39,9 +37,16 @@ The preset uses `https://api.z.ai/api/paas/v4` and sends `glm-5.3` through the
 OpenAI-compatible client. GLM-5.3 keeps thinking enabled and supports low, high
 or max effort. See [Z.ai Chat Completion](https://docs.z.ai/api-reference/llm/chat-completion).
 
-After installation, run these from your terminal. On Windows, use
-`py -3 "$env:LOCALAPPDATA\Programs\lesscode-core\bin\lesscode-setup.py"`
-with the same options if you used the default installation directory.
+On Windows, use PowerShell. Substitute your installation directory if you changed it.
+
+```powershell
+$setup = "$env:LOCALAPPDATA\Programs\lesscode-core\bin\lesscode-setup.ps1"
+& $setup -Status       # Offline check
+& $setup               # Configure or replace a profile
+& $setup -Reasoning    # Retest a new level using your saved key
+```
+
+On Linux and macOS, use your terminal.
 
 ```sh
 lesscode-setup.py --status     # Offline, no model request

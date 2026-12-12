@@ -39,7 +39,8 @@ See [installation options and supported platforms](#install).
 
 ### Add the five agent skills
 
-With Python 3.9+ available, the installer adds all five skills for your user.
+**Windows needs only the built-in PowerShell** to install all five skills and
+configure a model. On Linux and macOS these setup steps use Python 3.9+.
 Codex, Mistral Vibe and OpenCode share one copy. Existing Claude Code, ZCode
 and Antigravity profiles get their own copies. See [agent setup](docs/agents.md)
 for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.5.0/lesscode-skills.zip)
@@ -61,8 +62,8 @@ Discovery, tests and checked refactors work offline. For `regenerate run` or
 live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
 before starting. The updated installer offers an arrow-key menu and a hidden
 key prompt. For Z.ai, select **GLM-5.3** and press **Enter** to keep **max**.
-You can skip setup and run `lesscode-setup.py` later. Use
-`lesscode-setup.py --status` for an offline check.
+You can skip setup and run it later. For an offline check use
+`lesscode-setup.ps1 -Status` in PowerShell or `lesscode-setup.py --status` on Linux and macOS.
 
 ### What should run before every push?
 
@@ -172,8 +173,8 @@ latest release, verifies the archive's SHA-256 digest and copies the binary
 into a directory you own without administrator privileges.
 
 From [v2.5.0](docs/releases/2.5.0.md), core archives include the
-[agent skills](#add-the-five-agent-skills) and guided model setup. Both
-use Python 3.9+. The CLI works without Python.
+[agent skills](#add-the-five-agent-skills) and guided model setup. The CLI works
+without Python on every platform.
 
 | Platform | Release archive | Default install directory |
 | --- | --- | --- |
@@ -192,7 +193,7 @@ Options, set as environment variables before running the script:
   On Linux and macOS the script never edits shell profiles.
 - `LESSCODE_WITH_SKILLS=0` skips the per-user skill installation.
 - `LESSCODE_WITH_MODEL=1` installs the model helper without prompts. Set it
-  to `0` to skip the helper. By default an interactive installation with Python
+  to `0` to skip the helper. By default an interactive installation with setup support
   installs the helper and offers [model setup](docs/model-endpoint.md#guided-setup).
   CI and noninteractive installs skip the menu.
 

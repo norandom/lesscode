@@ -13,7 +13,7 @@ Global here means available across projects for one OS account. Start a fresh ag
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
 **From v2.5.0**, the standard installer includes the skills and sets them up
-automatically with Python 3.9+. See the personal paths below. If you already
+automatically using PowerShell on Windows or Python 3.9+ on Linux and macOS. If you already
 installed v2.4.0 skills, review and move the older folders aside before upgrading.
 
 **For v2.4.0 only**, the skills ship separately. Extract the entire
@@ -42,15 +42,15 @@ For Antigravity with v2.4.0, copy the five complete folders from the extracted
 | [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/` | Existing `~/.gemini/config/` profile or explicit `antigravity` |
 | [Claude Desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Account uploads | [Prepare and upload five ZIPs](#copy-the-skills-into-your-project) manually |
 
-**From this checkout or a core archive with bundled skills**, the updated shell and
-PowerShell installers run the bundled Python installer automatically after checking the
-archive digest. Set `LESSCODE_WITH_SKILLS=0` for binaries only. Without a Python launcher
-the CLI still installs and the installer reports the skipped skills. An existing modified
+The installers check the archive digest before copying the skills. Windows needs
+no Python. On Linux and macOS without Python, the CLI still installs and reports
+the skipped skills. Set `LESSCODE_WITH_SKILLS=0` to skip copying the skills. An existing modified
 skill stops the skill copy. Review and move conflicting directories aside before retrying.
 The binary may already have been copied.
 
 Run either of these from the checkout or extracted core directory to install skills alone.
-On Windows use `py -3` in place of `python3`.
+Windows users without Python can copy the five complete folders from
+`.agents/skills/` into the chosen personal location in the table above.
 
 ```sh
 # Shared default plus detected personal profiles

@@ -92,6 +92,10 @@ jobs:
       - name: Check native correctness with locked dependencies
         id: checks
         run: bash tools/check_native.sh "$RUNNER_TEMP/native-core-evidence"
+      - name: Check Windows installation without Python
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/windows-install.ps1
       - name: Record platform outcome
         if: always()
         env:

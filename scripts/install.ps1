@@ -38,15 +38,47 @@ $base = if ($version -eq 'latest') {
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$python = Get-Command py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-$pythonArgs = @('-3', '-I')
-if (-not $python) {
-    $python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue |
-        Where-Object { $_.Source -notmatch 'WindowsApps' } | Select-Object -First 1
-    $pythonArgs = @('-I')
-}
-$setup = Join-Path $installDir 'lesscode-setup.py'
+$setup = Join-Path $installDir 'lesscode-setup.ps1'
 $hasSetup = $false
+
+function Install-LesscodeSkills([string]$Source) {
+    $roots = @('.agents')
+    foreach ($profileDir in '.claude', '.zcode', '.gemini/config') {
+        if (Test-Path -LiteralPath (Join-Path $env:USERPROFILE $profileDir) -PathType Container) {
+            $roots += $profileDir
+        }
+    }
+    $pending = @{}
+    foreach ($root in $roots) {
+        $target = Join-Path $env:USERPROFILE "$root/skills"
+        for ($parent = $target; $parent -and $parent -ne $env:USERPROFILE; $parent = Split-Path -Parent $parent) {
+            if ((Test-Path -LiteralPath $parent) -and ((Get-Item -LiteralPath $parent -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw "Refusing redirected destination $parent"
+            }
+        }
+        foreach ($name in 'lesscode-discovery','deconvolute','protect-before-reduce','refactor-in-steps','untangle-state') {
+            $from = Join-Path $Source $name
+            $dest = Join-Path $target $name
+            if (-not [IO.File]::Exists((Join-Path $from 'SKILL.md'))) { throw "Missing skill $name" }
+            if (-not (Test-Path -LiteralPath $dest)) { $pending[$dest] = $from; continue }
+            if ((Get-Item -LiteralPath $dest -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Refusing redirected destination $dest"
+            }
+            foreach ($doc in Get-ChildItem -LiteralPath $from -File -Recurse -Force) {
+                $existing = Join-Path $dest $doc.FullName.Substring($from.Length + 1)
+                if (-not [IO.File]::Exists($existing) -or
+                    (Get-FileHash -LiteralPath $existing).Hash -ne (Get-FileHash -LiteralPath $doc.FullName).Hash) {
+                    throw "Move $dest aside first. No skills were written."
+                }
+            }
+        }
+    }
+    foreach ($dest in $pending.Keys) {
+        [IO.Directory]::CreateDirectory((Split-Path -Parent $dest)) | Out-Null
+        Copy-Item -LiteralPath $pending[$dest] -Destination $dest -Recurse -Force
+    }
+    Write-Host 'Five Lesscode skills installed. Start a fresh session with lesscode-discovery.'
+}
 
 # One binary: its archive, the digest check, the copy. The notices of
 # lesscode-core lie beside it; those of another binary in a folder of its own.
@@ -73,20 +105,17 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
         foreach ($file in 'LICENSE', 'LICENSES.md', 'THIRD_PARTY_NOTICES.txt') {
             Copy-Item -Force -Path (Join-Path $work "$name\$file") -Destination $noticeDir
         }
-        $bundled = Join-Path $work "$name/scripts/lesscode-setup.py"
+        $bundled = Join-Path $work "$name/scripts/lesscode-setup.ps1"
         if ($binary -eq 'lesscode-core' -and (Test-Path -LiteralPath $bundled)) {
             Copy-Item -Force -LiteralPath $bundled -Destination $setup
             $script:hasSetup = $true
         }
         if ($binary -eq 'lesscode-core' -and $env:LESSCODE_WITH_SKILLS -ne '0') {
-            $skills = Join-Path $work "$name/scripts/install-skills.py"
-            if (-not (Test-Path -LiteralPath $skills)) {
-                Write-Host 'This archive predates bundled skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
-            } elseif ($python) {
-                & $python.Source @pythonArgs $skills --global
-                if ($LASTEXITCODE -ne 0) { throw 'install.ps1: skill installation failed.' }
+            $skills = Join-Path $work "$name/.agents/skills"
+            if (Test-Path -LiteralPath $skills -PathType Container) {
+                Install-LesscodeSkills $skills
             } else {
-                Write-Warning 'Skipped skills. Install Python 3.9+ and rerun the installer.'
+                Write-Host 'This archive predates bundled skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
             }
         }
     } finally {
@@ -102,19 +131,15 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
 }
 
 Install-Binary 'lesscode-core' $installDir
-$interactiveSetup = $hasSetup -and $python -and -not $env:LESSCODE_WITH_MODEL -and
+$interactiveSetup = $hasSetup -and -not $env:LESSCODE_WITH_MODEL -and
     -not $env:CI -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected
 if ($env:LESSCODE_WITH_MODEL -eq '1' -or $interactiveSetup) {
     Install-Binary 'lesscode-model' (Join-Path $installDir 'lesscode-model-notices')
 }
 
-if ($hasSetup -and $python) {
-    if ($interactiveSetup) {
-        & $python.Source @pythonArgs $setup --install
-        if ($LASTEXITCODE -ne 0) { Write-Warning 'Model setup incomplete. Run lesscode-setup.py again.' }
-    } else {
-        & $python.Source @pythonArgs $setup --install --status
-    }
+if ($hasSetup) {
+    Write-Host "To run model setup later, use & '$setup'"
+    & $setup -Install -Status:(-not $interactiveSetup)
 } else {
     Write-Warning 'Model setup unavailable. Missing lesscode-model or endpoint settings block regenerate run. Discovery and checked steps still work. See https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md'
 }
