@@ -40,3 +40,19 @@ separate Python prototype. One explicit re-export recovered Click's test.
 A stored field match is only a possible reader. Reviewers also need the
 unresolved alternatives and outgoing contract owners. Native fidelity,
 shadowing, alias ambiguity and evidence of useful removal remain open.
+
+## Native boundary
+
+[R220](../../../docs/research/2026-12-12/03-native-locations.md) demonstrates
+that the existing parser and ranges can supply the locations. Keep the
+physical path for inventory and review. Use a distinct declared import
+root for lookup and reject ambiguous mappings. Preserve the existing
+conservative metric and the scope-calls-v2 receipt.
+
+The smallest extension worth testing is a reviewable link from a qualified
+call to an explicitly imported module, optionally through one explicit
+package re-export. Show the import, export and target locations. Leave
+shadowed, rebound, wildcard and competing names unresolved. The six open
+sites and adverse controls in the [gate](rd4-gate.md) provide a starting
+point. This remains a research hypothesis. No generic attribute dispatch,
+new parser or automatic ownership is justified.

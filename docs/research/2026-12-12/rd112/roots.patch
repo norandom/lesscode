@@ -1,0 +1,15 @@
+--- rd112.rs
++++ roots.rs
+@@ -11,4 +11,12 @@
+ fn inspect(repo: &str, seed: &str, files: BTreeMap<String, String>) {
++    let count = files.len();
++    let files: BTreeMap<_, _> = files
++        .into_iter()
++        .map(|(path, text)| {
++            (path.strip_prefix("src/").unwrap_or(&path).to_owned(), text)
++        })
++        .collect();
++    assert_eq!(files.len(), count);
+     assert!(files.len() <= 100);
+     let pack = embedded("python").unwrap();
+     let sources: Vec<_> = files

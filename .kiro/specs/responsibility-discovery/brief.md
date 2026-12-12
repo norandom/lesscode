@@ -15,3 +15,7 @@ existing workflow. No design, implementation tasks or approvals are implied.
 adds Werkzeug and tests declaration identity, aliases, package exports and
 inventory controls. The prototype uses a separate Python syntax pass.
 Native reproduction of those results remains open.
+
+[R220](../../../docs/research/2026-12-12/03-native-locations.md) reproduced
+the caller locations in Rust. Six target bindings remain open. See the
+[native boundary](research.md#native-boundary).

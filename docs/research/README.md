@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R219 Locations separate callers, and one export explains five test calls (2026-12-12)
+## Latest · R220 Rust locates 22 calls and resolves 16 with a declared source root (2026-12-12)
+
+[R220](2026-12-12/03-native-locations.md) identifies six remaining calls through a package export or module alias. [RD4 and RD5](../../.kiro/specs/responsibility-discovery/rd4-gate.md) keep discovery provisional.
+
+## R219 Locations separate callers, and one export explains five test calls (2026-12-12)
 
 [R219](2026-12-12/02-located-discovery.md) compares native calls with a Python syntax probe on three repositories. [RD2 and RD3](../../.kiro/specs/responsibility-discovery/rd2-gate.md) leave native fidelity open.
 
