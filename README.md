@@ -1,7 +1,7 @@
 # Lesscode
 
 [![DOI](https://zenodo.org/badge/1440672292.svg)](https://doi.org/10.5281/zenodo.23958363)
-[![Release](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/norandom/lesscode/releases/tag/v2.5.0)
+[![Release](https://img.shields.io/badge/version-2.5.1-blue.svg)](https://github.com/norandom/lesscode/releases/tag/v2.5.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
@@ -43,7 +43,7 @@ See [installation options and supported platforms](#install).
 configure a model. On Linux and macOS these setup steps use Python 3.9+.
 Codex, Mistral Vibe and OpenCode share one copy. Existing Claude Code, ZCode
 and Antigravity profiles get their own copies. See [agent setup](docs/agents.md)
-for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.5.0/lesscode-skills.zip)
+for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.5.1/lesscode-skills.zip)
 and Claude Desktop uploads.
 
 Open a fresh agent session in your project and try this prompt.
@@ -71,9 +71,10 @@ You can skip setup and run it later. For an offline check use
 
 Ask `lesscode-discovery` to survey the project and record its current metrics
 before edits. The [OpenIDEA kiro-cli option](docs/agents.md#brownfield-onboarding)
-in the checkout installer adds the separate metrics CLI. Use
-`LESSCODE_WITH_KIRO=only` to add it to an existing installation. The v2.5.0
-download predates this option.
+is available from [v2.5.1](docs/releases/2.5.1.md). Accept the interactive
+offer or set `LESSCODE_WITH_KIRO=1` before installing. Use
+`LESSCODE_WITH_KIRO=only` to add it to an existing installation or
+`LESSCODE_WITH_KIRO=0` to skip the offer.
 
 ### What should run before every push?
 

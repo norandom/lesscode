@@ -100,10 +100,9 @@ run the checks locally and supply the receipts. Never infer a pass from the inst
 
 ## Brownfield onboarding
 
-For an existing repository, the installer in this checkout offers
+For an existing repository, the Lesscode installer (v2.5.1 or later) offers
 [OpenIDEA kiro-cli 1.1.0](https://github.com/norandom/openidea-kiro/releases/tag/v1.1.0)
-as an optional, separate executable. The published Lesscode v2.5.0 installer
-predates this option. Use the scripts from the updated checkout.
+as an optional, separate executable.
 
 | `LESSCODE_WITH_KIRO` | Action |
 | --- | --- |
@@ -112,17 +111,17 @@ predates this option. Use the scripts from the updated checkout.
 | `only` | Add just the CLI without reinstalling Lesscode or changing skills or model settings. |
 | `0` | Skip the offer. |
 
-On Linux x64 and macOS Intel or Apple Silicon, run this from the checkout.
+On Linux x64 and macOS Intel or Apple Silicon, add just the CLI with this command.
 
 ```sh
-LESSCODE_WITH_KIRO=only sh scripts/install.sh
+curl -fsSL https://github.com/norandom/lesscode/releases/download/v2.5.1/install.sh | LESSCODE_WITH_KIRO=only sh
 ```
 
 On Windows x64, use PowerShell.
 
 ```powershell
 $env:LESSCODE_WITH_KIRO = 'only'
-try { & ./scripts/install.ps1 } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
+try { Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v2.5.1/install.ps1 | Invoke-Expression } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
 ```
 
 The installer verifies the archive against the pinned SHA-256 digest and
