@@ -28,3 +28,32 @@ failed on curl error 35 downloading nextest. The installer now retries
 connection failures and limits connection setup to 20 seconds. The version
 and SHA-256 verification remain pinned. Use Native core correctness on the
 exact commit and the release workflow for authoritative hosted evidence.
+
+## Release candidate qualification · 2026-12-12
+
+The initial [hosted run](https://github.com/norandom/lesscode/actions/runs/49003803907)
+failed on Linux Dagger. The model and guide optimizer lockfiles still named
+core 2.3.0. Updating those two path dependency entries preserved all third
+party versions and the independent model version. The six jobs of the
+[corrected run](https://github.com/norandom/lesscode/actions/runs/49004198803)
+passed at 93645107bdba7b35f6ae883b4c4d22df8282d4e2.
+
+Local Dagger evidence and check both passed on that SHA. The core ran
+671 active tests and skipped the pre-existing run-page case requiring
+an unavailable run record. All 124 model tests passed. Both optimizer
+dry runs passed. Rust formatting, Clippy, doctest commands and budgets
+were green. The CLI reproduced the five stored projections byte for byte.
+The unsigned skills ZIP from the release tree passed eight installer cases.
+
+The annotated [v2.4.0 tag](https://github.com/norandom/lesscode/tree/v2.4.0)
+points to the tested commit. Track signing and publication separately
+in [Release binaries](https://github.com/norandom/lesscode/actions/runs/49005174171).
+
+## Release decision · GO · 9 of 9 tasks complete
+
+The [published release](https://github.com/norandom/lesscode/releases/tag/v2.4.0)
+passed verification of the signed checksum manifest, sidecars, archive signatures
+and GitHub attestations on all 11 archives. The signed Linux x86-64 download
+reproduced the five discovery projections and both packaged examples. The
+downloaded skills passed all eight installer tests. Other platform binaries
+were verified as artifacts only.

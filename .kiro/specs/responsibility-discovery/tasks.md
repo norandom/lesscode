@@ -86,7 +86,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
 
 ## 4 · Release verification and publication
 
-- [ ] **4.1 Prepare and qualify one release commit** (1–5, release direction).
+- [x] **4.1 Prepare and qualify one release commit** (1–5, release direction).
   Update the native crate version and its lock entry to 2.4.0, README
   badge and docs/releases/2.4.0.md. Preserve the independent model crate
   version. Include Python-only scope, limits and migration guidance.
@@ -97,7 +97,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
   the exact release commit on every hosted job. Record any red job and
   failing test, correct and rerun before tagging. A Linux-only pass
   cannot establish macOS or Windows readiness.
-- [ ] **4.2 Publish and verify the combined release** (release direction).
+- [x] **4.2 Publish and verify the combined release** (release direction).
   Confirm publication authorization, a green exact SHA and an unused
   v2.4.0 tag matching native/Cargo.toml. Use .github/workflows/release.yml
   and the protected release environment. Never bypass signing approval.
