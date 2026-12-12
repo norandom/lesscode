@@ -5,6 +5,16 @@ description: Deconvolute coupled imperative and stateful code into isolated pure
 
 # State-Boundary Deconvolution Skill
 
+## Check scope before starting
+
+There is no default language. Reuse the repository survey from
+[lesscode-discovery](../lesscode-discovery/SKILL.md) or inspect the full project
+layout, manifests, build targets and entry points yourself. Do not stop at the
+first supported files. Trace the requested behavior across components and
+languages, including their interfaces and tests. Check support for this phase
+per component. Report partial coverage explicitly. Decline an unsupported
+assessment when an essential check is missing. Never substitute an easier target.
+
 ## Guide the split between decisions and effects
 
 Use the scope from [lesscode-discovery](../lesscode-discovery/SKILL.md) or trace
@@ -20,15 +30,9 @@ next action. If behavior diverges, show the smallest failing case and revisit
 the split. Finish with whole-scope cost, test gaps and the verdict. Push only
 when authorized.
 
-## Trace the responsibility
-
-For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
-described in `lesscode-discovery`. Review imports, helpers and external calls before separating effects.
-Trace manually when unavailable or incomplete.
-
 Start with one responsibility from `lesscode-discovery`. Trace callers, helpers,
-state writes and tests. Run `lesscode-core deconvolute measure-scope --lang python --root . --file checkout.py --file pricing.py`
-with the actual language and related files together. Separate runs lose cross-file
+state writes and tests. Run `lesscode-core deconvolute measure-scope` for each supported
+language with its related files together. Check cross-language calls separately. Separate runs lose cross-file
 calls. Check name matches against the source. Use single-file commands below for
 diagnosis only. Compare the entire replacement, including code moved to helpers.
 

@@ -1,9 +1,65 @@
 ---
 name: lesscode-discovery
-description: Find and test behavior-preserving code compression by identifying complete responsibilities, comparing existing capabilities and shared implementations, and measuring whole replacements. Use for grown-code simplification and empirical less-code trials.
+description: Survey repository components and language boundaries, assess support, then find and test behavior-preserving code compression by identifying complete responsibilities, comparing existing capabilities and shared implementations, and measuring whole replacements. Use for grown-code simplification and empirical less-code trials.
 ---
 
 # Less code, same behavior
+
+## Establish coverage before choosing a target
+
+There is no default language. Start with the user's goal and scope. **Survey the
+repository before selecting any candidate.** Never stop at the first matching
+file, familiar extension, passing test or supported language.
+
+1. Survey paths across the repository, grouped by component and language.
+   In Git, start with the full `git ls-files` inventory before filtering by
+   extension. Otherwise enumerate the available project tree. If access or
+   size limits make the survey incomplete, state the omissions.
+   Inspect workspace members, nested manifests, build and CI commands, entry
+   points and relevant untracked sources. Check for missing submodules or sparse
+   checkouts. File counts help navigation but cannot establish ownership.
+2. Identify the roles of the components. Distinguish shipping code from tooling,
+   tests, fixtures, experiments, generated and vendored files using builds and
+   callers. A script can be product code when it implements the requested behavior.
+   For an open-ended review, compare plausible responsibilities across the product
+   areas before choosing one. Explain the choice and any areas left out.
+3. Trace the behavior from its entry points through callers, helpers, writes and
+   tests. Follow boundaries such as subprocesses, bindings, APIs and shared data
+   into every relevant language. Record the contract and how it can be checked.
+4. Check support for each required operation and language. Distinguish the agent's
+   discovery work from the optional `deconvolute discover` command. Its language
+   restriction applies only to that command. Never switch targets, chase a newer
+   build or conclude the whole project is unsupported from one command's limits.
+
+Before proposing a target, show a compact coverage summary. For each relevant
+component give its path, role and evidence, languages, available checks and gaps. Carry
+this assessment into each following skill and refresh it when the scope changes.
+
+- **Supported** — proceed with the scoped work the user authorized.
+- **Partial** — label exactly which parts can be assessed. Keep unmeasured
+  components visible. Never present a subset as a verdict on the whole.
+- **Unsupported** — decline the requested assessment if an essential component
+  or boundary cannot be checked well enough for the requested claim. Explain
+  what is missing and what would make it possible. Do not silently substitute
+  a convenient script or shrink the task to get a result.
+
+For example, finding two Python utilities in a repository with a web client,
+a compiled service and a worker is only a starting point. Inspect how the
+components run and communicate before choosing any of them.
+
+## Trace and measure the reviewed scope
+
+Use source navigation, references and tests in every relevant language.
+The current packs cover Rust, Java, TypeScript and Python. For each supported
+language, pass related files together to `deconvolute measure-scope` with that
+language's `--lang` value. Keep the matching production paths in its plan and
+identify tests separately. Check cross-language contracts with integration
+evidence. Separate receipts cannot establish cross-language edges or a combined
+verdict. Count moved helpers and changed callers across the whole replacement.
+
+Only for a Python component already in scope, `deconvolute discover` can suggest
+direct relationships from a function. Review its one-hop, 100-file limit, imports,
+indirect tests and ambiguous names. Continue tracing beyond the scan as needed.
 
 ## Guide the user from discovery to one next step
 
@@ -27,22 +83,6 @@ Otherwise read the selected instructions and resume at the first unfinished phas
 Stay within authorization. A reference back to discovery just reuses this scope. Ask only for a missing decision
 or required approval. If the skill is unavailable, name it and give the next concrete
 action. Never claim that a suggested command ran.
-
-## Trace the responsibility
-
-For Python with Lesscode 2.4.0+, start from one observable function and try
-`lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount`.
-Adapt the paths to disjoint source and test roots. Use `--line` to resolve
-duplicate names. Review import evidence and alternatives, indirect tests,
-assignments and field mentions. The scan covers one direct hop and up to
-100 Python files. Verify missing callers and receiver identity yourself.
-Use the reviewed production files together for measurement and planning,
-with separate tests. On older versions, unsupported languages or incomplete
-scans, trace the responsibility manually.
-
-Never run a file-by-file sweep to decide what shrank. Pass related files together
-to `deconvolute measure-scope` so cross-file calls are visible. A helper moved out
-of one file still counts toward the replacement.
 
 Drive the experiment from a plausible code reduction, then choose the tool. This is an experimental agent procedure, not an automatic analyzer or a claim of proven compression effectiveness.
 

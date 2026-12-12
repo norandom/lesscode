@@ -54,6 +54,13 @@ Derive reusable agent practices and tools from demonstrated behavior-preserving 
 
 Establish framework/library knowledge once per repository snapshot through a global capability discovery pass before distributing local simplification work. Distinguish runtime, build, test, analyzer and research dependencies; local agents reuse the shared inventory and cannot independently introduce competing frameworks. New dependencies or upgrades require a repository-level decision within the user's authorized scope. Refresh affected inventory entries when manifests, runtime constraints or cited source contracts change. The initial controlled experiment freezes dependencies; this workflow is a design direction, not a claim of implemented orchestration or MCP features. See `docs/repository-capability-driver.md` and `docs/experiments/capability-guided/plan.md`.
 
+Before selecting a compression target, survey all product areas in the authorized
+scope. There is no default language. Reconcile tracked paths and nested manifests
+with release builds, entry points and actual callers. The first supported files
+or a root manifest can describe only tooling. Trace the behavior across language
+boundaries and state coverage per component. Decline an unsupported assessment
+when the missing evidence is essential to the requested conclusion.
+
 Compression discovery starts with a complete responsibility and a concrete deletion/replacement hypothesis. Select repeated behavior families or substantial custom operations with a plausible existing or simpler replacement; only then choose verification tools. A small isolated classifier forced into a table is a rejection control, not evidence for or against family compression. Solver-interface coverage is not compression potential. The experimental repo-local `lesscode-discovery` skill records this procedure without changing formal Kiro specification status.
 
 Current empirical pass (owner clarification, 2026-11-01): select and measure appropriate Facdrone examples read-only; do not change Facdrone. Apply candidate simplifications to Lesscode only when useful, with the existing tests preserving the functionality boundary. Retain required features and useful structure rather than minimizing the project indiscriminately. Record rejected replacements and test impact alongside successful reductions.

@@ -104,7 +104,8 @@ Open the target project and ask the agent to list the five workflows and read th
 record under `lesscode-discovery/references/`. If it cannot, check the project root, skill
 settings and directory nesting. Try this read-only prompt first.
 
-> Use lesscode-discovery. Trace one responsibility from a caller through its helpers and
+> Use lesscode-discovery. Survey all project areas before picking a target.
+> Identify the components and languages, then trace one responsibility through its helpers and
 > state changes to the tests. Show what could disappear, what would replace it, and which
 > files need to be measured together. Stop before editing.
 
@@ -112,13 +113,32 @@ settings and directory nesting. Try this read-only prompt first.
 
 Copy this guidance into your project's agent instructions if you want it active before skill selection.
 
-> Start with `lesscode-discovery`. Pick one observable responsibility. Never loop over files
+> Start with `lesscode-discovery`. There is no default language. Survey the repository
+> layout, workspace members, build targets and entry points before choosing a target.
+> Never stop at the first supported files. Explain what each relevant component does
+> and follow one behavior across all involved languages. Check tool support per operation.
+> State partial coverage and decline an assessment if essential checks are unavailable.
+> Never substitute an easier target. Never loop over files
 > and treat independent scores as a verdict. Trace callers, helpers, writes and tests across
 > files. Check for an existing implementation or library before adding another abstraction.
 > Use `deconvolute` to separate decisions from effects or `untangle-state` for scattered state.
 > Use `refactor-in-steps` for a small checked change and `protect-before-reduce` when tests
 > miss faults. Compare the whole replacement, including new helpers, wrappers and changed
 > callers. Report what the tests missed and any limits on the scope.
+
+### Check a mixed project
+
+Suppose a TypeScript client sends an order to a Java service that invokes
+a native library. Two Python scripts prepare test fixtures. For an order
+validation review, inspect the client request, service handler, library binding
+and integration tests. The scripts matter if they affect the evidence. Their
+presence alone says nothing about where the validation lives.
+
+Measure related files together within each supported language. Verify the
+interfaces separately. If the library is missing and its behavior cannot
+be checked, describe the portion you can trace and decline an end-to-end
+verdict. The following example applies only after identifying a relevant
+Python component.
 
 ### Find a Python responsibility
 

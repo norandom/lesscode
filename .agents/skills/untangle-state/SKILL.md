@@ -5,6 +5,19 @@ description: Take one type or one subsystem of grown code through the loop of st
 
 # Untangling state: measure, test, rework, judge
 
+## Check scope before starting
+
+There is no default language. Reuse the repository survey from
+[lesscode-discovery](../lesscode-discovery/SKILL.md) or inspect the full project
+layout, manifests, build targets and entry points yourself. Do not stop at the
+first supported files. Trace the requested behavior across components and
+languages, including their interfaces and tests. Check support for this phase
+per component. Report partial coverage explicitly. Decline an unsupported
+assessment when an essential check is missing. Never substitute an easier target.
+
+The Rust-only research tools below require a matching Rust target. If they
+cannot measure the requested states, report that limitation before rework.
+
 ## Guide the state change
 
 Carry in the reviewed scope from [lesscode-discovery](../lesscode-discovery/SKILL.md)
@@ -20,12 +33,6 @@ phase 5. Use [refactor-in-steps](../refactor-in-steps/SKILL.md) for the declarat
 and verdict without repeating the plan unnecessarily. Return here for the phase 7
 table and the owner's decision. If tests cannot reach the code, use the separate
 approval procedure under “When no test can come first”.
-
-## Trace the responsibility
-
-For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
-described in `lesscode-discovery`. Verify receiver identity before associating writers and readers.
-Trace manually when unavailable or incomplete.
 
 Trace the state owner, all writers, consumers and tests across files before
 planning. Measure related files together. Independent file totals can hide a

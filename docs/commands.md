@@ -1,6 +1,11 @@
 # Lesscode skills and command index
 
-Start with **one behavior**. For example, ask the agent to trace how checkout applies a discount.
+First survey the repository, including nested projects, build targets and entry
+points. Identify the languages that implement **one behavior**. Keep following
+calls across boundaries even after finding files a tool can analyze. Disclose
+partial coverage and decline a verdict that requires unavailable evidence.
+
+For example, ask the agent to trace how checkout applies a discount.
 A skill guides the agent through a decision. A terminal command produces evidence you can inspect.
 [Install the skills globally or in one project](agents.md) and open a fresh session.
 
@@ -51,7 +56,7 @@ The links open the full instructions.
 
 | ID | Skill | When to use it | Phases and handoff |
 | --- | --- | --- | --- |
-| S1 | [lesscode-discovery](../.agents/skills/lesscode-discovery/SKILL.md) | Find the smallest complete behavior worth changing. | Trace the behavior, separate common rules from differences, check existing APIs, propose a replacement and agree on how to test and measure it. Pass reviewed files to D2 and T1. |
+| S1 | [lesscode-discovery](../.agents/skills/lesscode-discovery/SKILL.md) | Find the smallest complete behavior worth changing. | Survey the repository, check support, trace the behavior, separate common rules from differences, check existing APIs, propose a replacement and agree on how to test and measure it. Pass reviewed files to D2 and T1. |
 | S2 | [deconvolute](../.agents/skills/deconvolute/SKILL.md) | Decisions are mixed with I/O or state changes. | Map the scope, separate decisions from effects, inspect writes and gaps, compare bounded cases, test faults and measure size. Use S3 to check the change. |
 | S3 | [refactor-in-steps](../.agents/skills/refactor-in-steps/SKILL.md) | Make one small, reviewable edit. | Plan, declare the step, pin faults, edit, judge, then record and guard. Use S4 first when several functions lack protection. |
 | S4 | [protect-before-reduce](../.agents/skills/protect-before-reduce/SKILL.md) | Tests miss faults in the functions you want to change. | Select functions from T1, begin a tests-only stage, add and pin tests, check and read the protection result. Return to S3 after reviewing remaining gaps. |

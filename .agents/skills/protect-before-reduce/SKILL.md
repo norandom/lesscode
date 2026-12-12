@@ -5,6 +5,16 @@ description: Protect the code a person is about to make smaller, before any of i
 
 # Protect before you reduce
 
+## Check scope before starting
+
+There is no default language. Reuse the repository survey from
+[lesscode-discovery](../lesscode-discovery/SKILL.md) or inspect the full project
+layout, manifests, build targets and entry points yourself. Do not stop at the
+first supported files. Trace the requested behavior across components and
+languages, including their interfaces and tests. Check support for this phase
+per component. Report partial coverage explicitly. Decline an unsupported
+assessment when an essential check is missing. Never substitute an easier target.
+
 ## Guide a tests-only stage
 
 Tell the user which functions need protection, what the tests missed and which
@@ -19,12 +29,6 @@ evidence and stay in this stage. Only after exit 0 and the owner's merge may
 the caller resume on the merged base with the result path and remaining limits.
 For a tests-only request, finish with the result and merge guidance. Never start
 a production edit just because protection passed.
-
-## Trace the responsibility
-
-For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
-described in `lesscode-discovery`. Verify indirect test leads with actual behavioral checks.
-Trace manually when unavailable or incomplete.
 
 Check that the plan covers the responsibility across files. Trace callers and
 helpers together before selecting functions. Separate file runs miss cross-file

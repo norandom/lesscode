@@ -48,9 +48,11 @@ and Claude Desktop uploads.
 
 Open a fresh agent session in your project and try this prompt.
 
-> Use lesscode-discovery to find one behavior we could simplify. Trace its
+> Use lesscode-discovery. Survey the project and identify its components and
+> languages before choosing one behavior we could simplify. Trace its
 > callers, helpers, state changes and tests. Show what could disappear,
-> what would replace it and what the tests might miss. Stop before editing.
+> what would replace it and what the tests might miss. If you cannot assess
+> it reliably, explain the gap. Stop before editing.
 
 The agent should explain what it found and recommend one next step. To continue,
 say “Add the missing tests only” or “Proceed with the proposed refactor and

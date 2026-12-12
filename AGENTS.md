@@ -4,11 +4,17 @@ Kiro-style Spec-Driven Development on an agentic SDLC
 
 ## Lesscode analysis scope
 
-Start with `lesscode-discovery` and one observable responsibility. Trace its callers,
+Start with `lesscode-discovery`. There is no default language. Before selecting a
+target, survey the repository layout, nested manifests, build targets and entry
+points. Do not stop at the first supported files. Distinguish product, tooling
+and test roles from their callers and build evidence. Identify every component
+and language involved in the requested behavior. Report support and gaps per
+component. Decline an assessment if essential coverage is unavailable. Never
+substitute a convenient target. Trace one observable responsibility through its callers,
 helpers, state changes and tests before choosing files. Never batch independent
-per-file scores into a reduction verdict. Supply related files together to
+per-file scores into a reduction verdict. Supply related files of each language together to
 `deconvolute measure-scope` and include them in the plan configuration. A file-only
-run cannot see cross-file edges. Count moved code, new helpers and changed callers
+run cannot see cross-file edges. Verify cross-language boundaries separately. Count moved code, new helpers and changed callers
 in the comparison. Keep edits within authorization and disclose missing coverage.
 See [agent setup and example](docs/agents.md).
 

@@ -5,6 +5,16 @@ description: Walk one small refactoring through lesscode's checked steps (plan, 
 
 # Refactoring in checked steps
 
+## Check scope before starting
+
+There is no default language. Reuse the repository survey from
+[lesscode-discovery](../lesscode-discovery/SKILL.md) or inspect the full project
+layout, manifests, build targets and entry points yourself. Do not stop at the
+first supported files. Trace the requested behavior across components and
+languages, including their interfaces and tests. Check support for this phase
+per component. Report partial coverage explicitly. Decline an unsupported
+assessment when an essential check is missing. Never substitute an easier target.
+
 ## Guide one change
 
 Tell the user which behavior you are preserving and which change you will check.
@@ -19,12 +29,6 @@ Resume at declaration after a successful result and the owner's merge, refreshin
 stale evidence first. On refusal, name the failed check and the phase to revisit.
 After the guard, report remaining risks and return to the originating skill for
 its final comparison. Leave the merge decision to the owner.
-
-## Trace the responsibility
-
-For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
-described in `lesscode-discovery`. Check the suggested callers before declaring the plan.
-Trace manually when unavailable or incomplete.
 
 Before planning, trace one responsibility through its callers, helpers and tests.
 Configure related production files together and list test paths separately. Separate
