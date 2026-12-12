@@ -1,7 +1,7 @@
 # Lesscode
 
 [![DOI](https://zenodo.org/badge/1440672292.svg)](https://doi.org/10.5281/zenodo.23958363)
-[![Release](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/norandom/lesscode/releases/tag/v2.4.0)
+[![Release](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/norandom/lesscode/releases/tag/v2.5.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
@@ -39,17 +39,11 @@ See [installation options and supported platforms](#install).
 
 ### Add the five agent skills
 
-For **v2.4.0**, download and extract [lesscode-skills.zip](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip),
-including the hidden `.agents` folder. From that directory, run the following
-with Python 3.9+ to install the skills across your projects. On Windows,
-use `py -3` in place of `python3`.
-
-```sh
-python3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
-```
-
-Keep only the clients you use. Codex, Mistral Vibe and OpenCode share one copy.
-See [agent setup](docs/agents.md) for Antigravity, Claude Desktop and project-only installs.
+With Python 3.9+ available, the installer adds all five skills for your user.
+Codex, Mistral Vibe and OpenCode share one copy. Existing Claude Code, ZCode
+and Antigravity profiles get their own copies. See [agent setup](docs/agents.md)
+for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.5.0/lesscode-skills.zip)
+and Claude Desktop uploads.
 
 Open a fresh agent session in your project and try this prompt.
 
@@ -67,8 +61,8 @@ Discovery, tests and checked refactors work offline. For `regenerate run` or
 live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
 before starting. The updated installer offers an arrow-key menu and a hidden
 key prompt. For Z.ai, select **GLM-5.3** and press **Enter** to keep **max**.
-With the published v2.4.0 installer, follow the linked setup instructions
-to add the helper separately.
+You can skip setup and run `lesscode-setup.py` later. Use
+`lesscode-setup.py --status` for an offline check.
 
 ### What should run before every push?
 
@@ -177,10 +171,9 @@ Use the [Quickstart installer](#quickstart) for your platform. It downloads the
 latest release, verifies the archive's SHA-256 digest and copies the binary
 into a directory you own without administrator privileges.
 
-The v2.4.0 release ships [the agent skills separately](#add-the-five-agent-skills).
-The updated installers in this checkout also install skills for your user when
-the core archive bundles them and Python 3.9+ is available. Set
-`LESSCODE_WITH_SKILLS=0` to skip this step.
+From [v2.5.0](docs/releases/2.5.0.md), core archives include the
+[agent skills](#add-the-five-agent-skills) and guided model setup. Both
+use Python 3.9+. The CLI works without Python.
 
 | Platform | Release archive | Default install directory |
 | --- | --- | --- |
@@ -197,11 +190,11 @@ Options, set as environment variables before running the script:
 - `LESSCODE_ADD_TO_PATH=1` (Windows only) appends the directory to your user
   `PATH`. Without it the script prints the directory and leaves `PATH` alone.
   On Linux and macOS the script never edits shell profiles.
-- `LESSCODE_WITH_MODEL=1` also installs `lesscode-model`, the second binary
-  that makes the model calls, beside `lesscode-core`. You need it only for
-  `regenerate run`; no other command starts it. Releases from 2.0.0 carry it
-  as `lesscode-model-<target>`.
-  [Model endpoint](docs/model-endpoint.md) shows how to configure and check one.
+- `LESSCODE_WITH_SKILLS=0` skips the per-user skill installation.
+- `LESSCODE_WITH_MODEL=1` installs the model helper without prompts. Set it
+  to `0` to skip the helper. By default an interactive installation with Python
+  installs the helper and offers [model setup](docs/model-endpoint.md#guided-setup).
+  CI and noninteractive installs skip the menu.
 
 The Linux binaries are built on Ubuntu 24.04 and need glibc 2.39 or newer. On
 an older distribution, or on any other platform, build from source. You can

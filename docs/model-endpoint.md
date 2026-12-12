@@ -12,8 +12,8 @@ Sections 1 to 3 are enough to configure an endpoint and check it.
 
 ## Guided setup
 
-The installer in this checkout offers setup on an interactive terminal with
-Python 3.9+ and a core archive containing `lesscode-setup.py`. The published
+From v2.5.0, the installer offers setup in an interactive terminal with
+Python 3.9+ and installs `lesscode-setup.py` alongside the CLI. The
 v2.4.0 installer predates the menu. For that release, install the model binary
 as shown below and run `python3 -I scripts/lesscode-setup.py` from this checkout.
 On Windows use `py -3 -I` in place of `python3 -I`.

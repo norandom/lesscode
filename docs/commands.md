@@ -64,7 +64,7 @@ Build those separately if needed. The released CLI does not include them.
 
 ## Discovery and measurement
 
-The following tables cover the **v2.4.0** release. Prefix each core command with `lesscode-core`.
+The following tables cover the **v2.5.0** release. Prefix each core command with `lesscode-core`.
 Use `lesscode-core --version` to check the binary and append `--help` to any core command or group
 for arguments. For example, `lesscode-core help step protect` lists the two protection commands.
 

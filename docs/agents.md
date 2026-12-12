@@ -12,7 +12,11 @@ for the phases, command outputs and next steps.
 Global here means available across projects for one OS account. Start a fresh agent session
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
-**Released v2.4.0** ships the skills separately. Extract the entire
+**From v2.5.0**, the standard installer includes the skills and sets them up
+automatically with Python 3.9+. See the personal paths below. If you already
+installed v2.4.0 skills, review and move the older folders aside before upgrading.
+
+**For v2.4.0 only**, the skills ship separately. Extract the entire
 [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip)
 including hidden directories. From the extracted directory use Python 3.9+ with your
 home directory as the destination. Omit clients you do not use.
