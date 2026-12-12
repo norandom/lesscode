@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R220 Rust locates 22 calls and resolves 16 with a declared source root (2026-12-12)
+## Latest · R221 Explicit imports explain six open calls (2026-12-12)
+
+[R221](2026-12-12/04-import-witnesses.md) preserves three false links and tests a conservative correction. [RD6 and RD7](../../.kiro/specs/responsibility-discovery/rd6-gate.md) use supplied call locations.
+
+## R220 Rust locates 22 calls and resolves 16 with a declared source root (2026-12-12)
 
 [R220](2026-12-12/03-native-locations.md) identifies six remaining calls through a package export or module alias. [RD4 and RD5](../../.kiro/specs/responsibility-discovery/rd4-gate.md) keep discovery provisional.
 

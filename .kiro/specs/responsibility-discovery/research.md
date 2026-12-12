@@ -56,3 +56,17 @@ shadowed, rebound, wildcard and competing names unresolved. The six open
 sites and adverse controls in the [gate](rd4-gate.md) provide a starting
 point. This remains a research hypothesis. No generic attribute dispatch,
 new parser or automatic ownership is justified.
+
+## Import evidence
+
+[R221](../../../docs/research/2026-12-12/04-import-witnesses.md) recovered
+all six missing links from supplied call locations. The provisional
+boundary is a reviewable suggestion with import and definition lines,
+plus the export when present. Keep the existing resolver verdict intact.
+Withhold contested names. Three initial false links show why matching an
+import alone is insufficient. The conservative guard may miss valid calls.
+
+The next falsifiable question is whether starting from a fresh seed alone
+recovers a separately recorded caller set, including indirect tests and
+state readers. Count misses and extraneous suggestions separately. Keep
+the source-root mapping, rejected paths and unresolved calls visible.

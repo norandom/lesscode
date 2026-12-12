@@ -19,3 +19,7 @@ Native reproduction of those results remains open.
 [R220](../../../docs/research/2026-12-12/03-native-locations.md) reproduced
 the caller locations in Rust. Six target bindings remain open. See the
 [native boundary](research.md#native-boundary).
+
+[R221](../../../docs/research/2026-12-12/04-import-witnesses.md) traces
+the six remaining calls from supplied locations. Automatic scope selection
+remains unverified. See the [review boundary](research.md#import-evidence).
