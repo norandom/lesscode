@@ -41,4 +41,4 @@ and [proposed design](design.md).
 
 The owner approved the combined feature scope and subsequently the
 Python-first design on 2026-12-12. [Task planning](tasks.md) is authorized.
-Implementation awaits plan review.
+Implementation was approved on 2026-12-12.

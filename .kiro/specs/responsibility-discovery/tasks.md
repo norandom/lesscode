@@ -1,9 +1,9 @@
-# v2.4.0 implementation plan · pending owner review
+# v2.4.0 implementation plan · approved 2026-12-12
 
 2026-12-12. The owner approved the combined release scope and
 [Python-first design](design.md) and directed task planning.
 [Requirements](requirements.md) and the [RD10 assessment](rd8-gate.md)
-bound this plan. No production work has started. R222's Flask edits are
+bound this plan. The owner approved all nine tasks on 2026-12-12. R222's Flask edits are
 research only. Do not copy the disposable example into the production tree.
 
 Run in the foreground on main in numerical order. Each numbered task
