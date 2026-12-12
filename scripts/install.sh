@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install the lesscode-core binary from a GitHub release (Linux and macOS),
-# and lesscode-model beside it when asked.
+# and offer optional model setup in an interactive terminal.
 #
 #   curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | sh
 #
@@ -8,8 +8,8 @@
 #   LESSCODE_VERSION      release to install, for example 1.0.1 (default: latest)
 #   LESSCODE_INSTALL_DIR  directory for the binaries (default: $HOME/.local/bin)
 #   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
-#   LESSCODE_WITH_MODEL   set to 1 to install lesscode-model as well; the commands
-#                         that call a model (regenerate run) start it
+#   LESSCODE_WITH_MODEL   1 installs the helper without prompts, 0 skips it
+#                         (default: offer setup in an interactive terminal)
 #
 # For each binary the script downloads one archive and its SHA-256 file, verifies
 # the digest, and copies the binary. It does not use sudo and does not edit shell
@@ -99,8 +99,28 @@ if [ "${LESSCODE_WITH_SKILLS:-1}" != 0 ]; then
         printf '%s\n' 'Skipped skills. Install Python 3.9+ and rerun the installer.' >&2
     fi
 fi
-if [ "${LESSCODE_WITH_MODEL:-}" = 1 ]; then
+setup="$work/lesscode-core-$arch-$os/scripts/lesscode-setup.py"
+mode="${LESSCODE_WITH_MODEL:-}"
+if [ -f "$setup" ]; then
+    cp "$setup" "$install_dir/lesscode-setup.py"
+    chmod 755 "$install_dir/lesscode-setup.py"
+    if [ -z "$mode" ] && [ -z "${CI:-}" ] && [ -t 1 ] &&
+        command -v python3 >/dev/null 2>&1 && ( : </dev/tty ) 2>/dev/null; then
+        mode=interactive
+    fi
+fi
+if [ "$mode" = 1 ] || [ "$mode" = interactive ]; then
     install_binary lesscode-model
+fi
+if [ -f "$setup" ] && command -v python3 >/dev/null 2>&1; then
+    if [ "$mode" = interactive ]; then
+        # The install script itself may be arriving on stdin from curl.
+        python3 -I "$install_dir/lesscode-setup.py" --install </dev/tty
+    else
+        python3 -I "$install_dir/lesscode-setup.py" --install --status
+    fi
+else
+    printf '%s\n' 'Model setup unavailable. Missing lesscode-model or endpoint settings block regenerate run. Discovery and checked steps still work. See https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md'
 fi
 
 case ":$PATH:" in

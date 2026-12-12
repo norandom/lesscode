@@ -61,6 +61,15 @@ The agent should explain what it found and recommend one next step. To continue,
 say “Add the missing tests only” or “Proceed with the proposed refactor and
 check it.” [See how the skills work together](docs/commands.md#how-one-skill-leads-to-the-next).
 
+### Do I need a model API?
+
+Discovery, tests and checked refactors work offline. For `regenerate run` or
+live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
+before starting. The updated installer offers an arrow-key menu and a hidden
+key prompt. For Z.ai, select **GLM-5.3** and press **Enter** to keep **max**.
+With the published v2.4.0 installer, follow the linked setup instructions
+to add the helper separately.
+
 ### What should run before every push?
 
 **Keep push checks fast. Run fault tests when the change needs them.** Start

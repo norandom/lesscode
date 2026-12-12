@@ -2119,3 +2119,28 @@ fn loop_receipts_verify_under_admission() {
         .expect("admission run");
     assert_eq!(code, 0, "receipt must verify under lesscode-core admission");
 }
+
+#[test]
+fn offline_prompt_warns_before_generation_without_sending_or_exposing_secrets() {
+    let work = scratch("offline-prompt");
+    let request = request_path(&frozen_tree(&work));
+    for (binary, config, reason) in [
+        (work.join("absent"), endpoint_file(&work), "lesscode-model"),
+        (scripted(), work.join("absent"), "model configuration"),
+    ] {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+            .args(["regenerate", "prompt", "--request"])
+            .arg(&request)
+            .arg("--out")
+            .arg(work.join(reason))
+            .env("LESSCODE_MODEL_BIN", binary)
+            .env("LESSCODE_MODEL_ENV", config)
+            .output()
+            .unwrap();
+        let err = String::from_utf8_lossy(&output.stderr);
+        assert!(output.status.success(), "{err}");
+        assert!(err.contains("regenerate run is blocked") && err.contains(reason));
+        assert!(!err.contains(KEY));
+        assert!(work.join(reason).join("prompt-hashes.json").exists());
+    }
+}

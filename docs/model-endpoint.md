@@ -10,6 +10,55 @@ To follow this page you need an API key for an OpenAI-compatible endpoint or
 for Anthropic's Messages API, or a local endpoint that speaks one of the two.
 Sections 1 to 3 are enough to configure an endpoint and check it.
 
+## Guided setup
+
+The installer in this checkout offers setup on an interactive terminal with
+Python 3.9+ and a core archive containing `lesscode-setup.py`. The published
+v2.4.0 installer predates the menu. For that release, install the model binary
+as shown below and run `python3 -I scripts/lesscode-setup.py` from this checkout.
+On Windows use `py -3 -I` in place of `python3 -I`.
+
+1. Choose the provider with **↑** or **↓** and **Enter**. You can also press
+   the number shown. Skip to keep working offline.
+2. Enter the provider's model ID when prompted. Custom endpoints take a base URL,
+   without the chat completions or messages suffix. Use HTTPS or loopback HTTP.
+3. Choose the reasoning level or leave it to the provider. The client maps
+   effort to the chosen API. Some models ignore or reject particular levels.
+   For Anthropic-compatible models you can also request a thinking token budget.
+4. Paste the key alone at the hidden prompt. Enter it in your terminal, never
+   in chat or on the command line. Check the displayed endpoint, model, effort
+   and destination file before agreeing to send the test.
+5. The helper sends a built-in task, with up to two repair attempts. Calls can
+   incur charges. The response has to pass Lesscode's task checks. A timeout,
+   malformed reply that cannot be repaired, or failed connection leaves the
+   previous profile intact. A pass saves the settings and key as plain text in
+   `~/.lesscode/model.env` (mode `0600` on Unix). Keep that file private.
+
+For **Z.ai GLM-5.3**, select the first provider and press Enter to keep **max**.
+The preset uses `https://api.z.ai/api/paas/v4` and sends `glm-5.3` through the
+OpenAI-compatible client. GLM-5.3 keeps thinking enabled and supports low, high
+or max effort. See [Z.ai Chat Completion](https://docs.z.ai/api-reference/llm/chat-completion).
+
+After installation, run these from your terminal. On Windows, use
+`py -3 "$env:LOCALAPPDATA\Programs\lesscode-core\bin\lesscode-setup.py"`
+with the same options if you used the default installation directory.
+
+```sh
+lesscode-setup.py --status     # Offline, no model request
+lesscode-setup.py              # Configure or replace a profile
+lesscode-setup.py --reasoning  # Retest a new level using your saved key
+lesscode-model check           # Live response check with the current settings
+```
+
+The installer keeps a valid existing profile. Unset `LESSCODE_MODEL_ENV`,
+`LESSCODE_MODEL_NAME` and `LESSCODE_MODEL_REASONING_EFFORT` before using the
+wizard to write the default profile. For custom paths use the manual instructions below.
+CI and noninteractive installs skip the menu. Set `LESSCODE_WITH_MODEL=1` to install
+the binary without prompting, or `0` to skip installing it. A missing helper or
+endpoint blocks `regenerate run`. The updated `regenerate prompt` warns early
+and still prepares the prompt offline. Discovery, fault testing and step checks
+do not need model access.
+
 ## 1. Install `lesscode-model`
 
 From release 2.0.0 there is a second archive per platform,

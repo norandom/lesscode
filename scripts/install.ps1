@@ -1,5 +1,5 @@
 # Install the lesscode-core binary from a GitHub release (Windows x64),
-# and lesscode-model beside it when asked.
+# and offer optional model setup in an interactive terminal.
 #
 #   irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex
 #
@@ -9,8 +9,8 @@
 #                         (default: %LOCALAPPDATA%\Programs\lesscode-core\bin)
 #   LESSCODE_ADD_TO_PATH  set to 1 to append the directory to the user PATH
 #   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
-#   LESSCODE_WITH_MODEL   set to 1 to install lesscode-model as well; the commands
-#                         that call a model (regenerate run) start it
+#   LESSCODE_WITH_MODEL   1 installs the helper without prompts, 0 skips it
+#                         (default: offer setup in an interactive terminal)
 #
 # For each binary the script downloads one archive and its SHA-256 file, verifies
 # the digest, and copies the binary and its license notices. It needs no
@@ -38,6 +38,16 @@ $base = if ($version -eq 'latest') {
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
+$python = Get-Command py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$pythonArgs = @('-3', '-I')
+if (-not $python) {
+    $python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue |
+        Where-Object { $_.Source -notmatch 'WindowsApps' } | Select-Object -First 1
+    $pythonArgs = @('-I')
+}
+$setup = Join-Path $installDir 'lesscode-setup.py'
+$hasSetup = $false
+
 # One binary: its archive, the digest check, the copy. The notices of
 # lesscode-core lie beside it; those of another binary in a folder of its own.
 function Install-Binary([string]$binary, [string]$noticeDir) {
@@ -63,16 +73,17 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
         foreach ($file in 'LICENSE', 'LICENSES.md', 'THIRD_PARTY_NOTICES.txt') {
             Copy-Item -Force -Path (Join-Path $work "$name\$file") -Destination $noticeDir
         }
+        $bundled = Join-Path $work "$name/scripts/lesscode-setup.py"
+        if ($binary -eq 'lesscode-core' -and (Test-Path -LiteralPath $bundled)) {
+            Copy-Item -Force -LiteralPath $bundled -Destination $setup
+            $script:hasSetup = $true
+        }
         if ($binary -eq 'lesscode-core' -and $env:LESSCODE_WITH_SKILLS -ne '0') {
             $skills = Join-Path $work "$name/scripts/install-skills.py"
             if (-not (Test-Path -LiteralPath $skills)) {
                 Write-Host 'This archive predates bundled skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
-            } elseif (Get-Command py -CommandType Application -ErrorAction SilentlyContinue) {
-                & py -3 -I $skills --global
-                if ($LASTEXITCODE -ne 0) { throw 'install.ps1: skill installation failed.' }
-            } elseif (Get-Command python -CommandType Application -ErrorAction SilentlyContinue |
-                      Where-Object { $_.Source -notmatch 'WindowsApps' }) {
-                & python -I $skills --global
+            } elseif ($python) {
+                & $python.Source @pythonArgs $skills --global
                 if ($LASTEXITCODE -ne 0) { throw 'install.ps1: skill installation failed.' }
             } else {
                 Write-Warning 'Skipped skills. Install Python 3.9+ and rerun the installer.'
@@ -91,8 +102,21 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
 }
 
 Install-Binary 'lesscode-core' $installDir
-if ($env:LESSCODE_WITH_MODEL -eq '1') {
+$interactiveSetup = $hasSetup -and $python -and -not $env:LESSCODE_WITH_MODEL -and
+    -not $env:CI -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected
+if ($env:LESSCODE_WITH_MODEL -eq '1' -or $interactiveSetup) {
     Install-Binary 'lesscode-model' (Join-Path $installDir 'lesscode-model-notices')
+}
+
+if ($hasSetup -and $python) {
+    if ($interactiveSetup) {
+        & $python.Source @pythonArgs $setup --install
+        if ($LASTEXITCODE -ne 0) { Write-Warning 'Model setup incomplete. Run lesscode-setup.py again.' }
+    } else {
+        & $python.Source @pythonArgs $setup --install --status
+    }
+} else {
+    Write-Warning 'Model setup unavailable. Missing lesscode-model or endpoint settings block regenerate run. Discovery and checked steps still work. See https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md'
 }
 
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')

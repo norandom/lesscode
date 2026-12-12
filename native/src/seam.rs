@@ -144,6 +144,25 @@ fn find() -> Result<PathBuf, String> {
     })
 }
 
+/// Check the default inputs without contacting an endpoint or printing credentials.
+pub(crate) fn warn_before_generation() {
+    if find().is_err() {
+        eprintln!(
+            "Warning: lesscode-model missing. regenerate run is blocked. Install with LESSCODE_WITH_MODEL=1."
+        );
+    } else if let Err(message) = generation_endpoint(None) {
+        eprintln!("Warning: {message}");
+    }
+}
+
+pub(crate) fn generation_endpoint(
+    file: Option<&Path>,
+) -> Result<crate::regenerator::Endpoint, String> {
+    crate::regenerator::load_endpoint(file).map_err(|_| {
+        "regenerate run is blocked. Missing or invalid model configuration. Check --model-env, LESSCODE_MODEL_ENV or ~/.lesscode/model.env with lesscode-model check.".into()
+    })
+}
+
 /// The call fact of a receipt: the mode, the reply's fields in the receipt's
 /// words, and the digests of what went to the executable and came back. Of
 /// the settings it holds only those the executable reported as sent; a

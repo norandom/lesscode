@@ -2363,8 +2363,8 @@ fn rel_under(turn_dir: &Path, receipt: &Path, name: &str) -> String {
 }
 
 fn cmd_prompt(request: &Path, out: &Path) -> Result<u8, RegenError> {
-    let req = TurnRequest::load(request)?;
-    let (system, user) = build_prompt(&req)?;
+    seam::warn_before_generation();
+    let (system, user) = build_prompt(&TurnRequest::load(request)?)?;
     fs::create_dir_all(out)
         .map_err(|e| RegenError::FailedTurn(format!("{}: {e}", out.display())))?;
     let hashes = J::obj(vec![
@@ -2400,6 +2400,7 @@ fn cmd_run(a: &RegenerateCommand) -> Result<u8, RegenError> {
             "run requires the run subcommand arguments".into(),
         ));
     };
+    let ep = seam::generation_endpoint(model_env.as_deref()).map_err(RegenError::FailedTurn)?;
     let mut writer = ReceiptWriter::new(receipt_path)?;
     let req = TurnRequest::load(request)?;
     let turn_dir = turns.join(label);
@@ -2411,7 +2412,6 @@ fn cmd_run(a: &RegenerateCommand) -> Result<u8, RegenError> {
         ),
         ("user.txt", J::str(save(&turn_dir, "user.txt", &user)?)),
     ]);
-    let ep = load_endpoint(model_env.as_deref()).map_err(RegenError::FailedTurn)?;
     writer.add_fact(
         J::obj(vec![
             ("key", J::str(format!("{label}-inputs"))),
@@ -2615,11 +2615,8 @@ pub fn cli_run(cmd: RegenerateCommand) -> Result<u8, String> {
             return Ok(EXIT_USAGE);
         }
     };
-    match result {
-        Ok(code) => Ok(code),
-        Err(e) => {
-            eprintln!("{}", e.message());
-            Ok(e.exit_code())
-        }
-    }
+    Ok(result.unwrap_or_else(|e| {
+        eprintln!("{}", e.message());
+        e.exit_code()
+    }))
 }

@@ -70,7 +70,7 @@ jobs:
             "$bin" --version
             cp "$bin" LICENSE "$crate/LICENSES.md" "$crate/THIRD_PARTY_NOTICES.txt" "$stage/"
             if [ "$binary" = lesscode-core ]; then
-              git -c core.autocrlf=false archive HEAD .agents/skills scripts/install-skills.py docs/agents.md LICENSE | (cd "$stage" && tar -xf -)
+              git -c core.autocrlf=false archive HEAD .agents/skills scripts/install-skills.py scripts/lesscode-setup.py docs/agents.md LICENSE | (cd "$stage" && tar -xf -)
             fi
             (
               cd "$RUNNER_TEMP"
@@ -127,7 +127,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/download" release-assets
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/download"
           find "$RUNNER_TEMP/download" -type f \( -name 'lesscode-*.tar.gz' -o -name 'lesscode-*.zip' \) -exec cp {} release-assets/ \;
-          git archive --format=zip --output=release-assets/lesscode-skills.zip HEAD .agents/skills scripts/install-skills.py docs/agents.md LICENSE
+          git archive --format=zip --output=release-assets/lesscode-skills.zip HEAD .agents/skills scripts/install-skills.py scripts/lesscode-setup.py docs/agents.md LICENSE
           cp scripts/install.sh scripts/install.ps1 release-assets/
           ls -l release-assets
       # Only this step sees the key (secret of the `release` environment).

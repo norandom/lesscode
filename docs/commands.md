@@ -136,7 +136,10 @@ Choose one hook for a repository. The install commands write a Git hook. Install
 
 ## Generation and models
 
-These are optional. [Configure the endpoint](model-endpoint.md) before sending requests.
+These are optional. Before preparing a model-assisted change, run
+`lesscode-setup.py --status` with the updated installer to check local settings
+without sending data. If blocked, [configure the endpoint](model-endpoint.md#guided-setup)
+and verify its response with M1 before relying on R2.
 Check what code and data the endpoint will receive. Use `lesscode-model --version` to check the separate binary.
 
 | ID | Core command | Phase | What it does and what follows |
