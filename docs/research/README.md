@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R221 Explicit imports explain six open calls (2026-12-12)
+## Latest · R222 Two Flask seeds find eight direct calls (2026-12-12)
+
+[R222](2026-12-12/05-flask-seeds.md) records two failed probes, the revised result and a separate manual reduction with 283 passing cases per arm. [Design](../../.kiro/specs/responsibility-discovery/design.md) awaits review.
+
+## R221 Explicit imports explain six open calls (2026-12-12)
 
 [R221](2026-12-12/04-import-witnesses.md) preserves three false links and tests a conservative correction. [RD6 and RD7](../../.kiro/specs/responsibility-discovery/rd6-gate.md) use supplied call locations.
 

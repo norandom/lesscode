@@ -1,0 +1,2 @@
+{"whole_files": false, "original": {"lines": 171, "string_lines": 88, "statements": 44, "decisions": 9}, "candidate": {"lines": 118, "string_lines": 55, "statements": 32, "decisions": 6}}
+{"whole_files": true, "original": {"lines": 2305, "string_lines": 1103, "statements": 561, "decisions": 143}, "candidate": {"lines": 2250, "string_lines": 1070, "statements": 549, "decisions": 140}}

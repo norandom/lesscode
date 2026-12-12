@@ -1,6 +1,6 @@
 # Responsibility discovery
 
-**Decision · revise the discovery hypothesis.** A seed and its immediate
+**Initial RD1 decision · revise the discovery hypothesis.** A seed and its immediate
 callers can focus inspection. A maintainer still has to reconstruct which
 definitions, contracts and effects belong together. Review the
 [draft requirements](requirements.md), [native gap analysis](research.md)
@@ -23,3 +23,7 @@ the caller locations in Rust. Six target bindings remain open. See the
 [R221](../../../docs/research/2026-12-12/04-import-witnesses.md) traces
 the six remaining calls from supplied locations. Automatic scope selection
 remains unverified. See the [review boundary](research.md#import-evidence).
+
+[Flask trial](../../../docs/research/2026-12-12/05-flask-seeds.md) and
+[proposed v2.4.0 design](design.md) supersede the initial revise decision
+for the bounded Python slice only. See [RD8–RD10](rd8-gate.md).

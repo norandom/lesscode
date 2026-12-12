@@ -38,3 +38,10 @@ phase approvals remain independent.
 contract evidence failed. Omitting signer.py produced an ordinary receipt.
 The separate diagnostic commands in R218 leave the original result intact.
 See the [revised question](research.md#revised-question). No production gate passed.
+
+## 2026-12-12 amendment after RD10
+
+The original RD1 rejection stands. The revised [Flask gate](rd8-gate.md)
+supports proceeding to review of the limited [design](design.md).
+[R222](../../../docs/research/2026-12-12/05-flask-seeds.md) separates
+the Rust probe from the manually authored replacement.

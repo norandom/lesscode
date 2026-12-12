@@ -1,0 +1,30 @@
+{
+  "root": "/work/replacement",
+  "pack_sha256": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+  "total": {
+    "functions": 81,
+    "call_occurrences": 71,
+    "edges": 62,
+    "module_hops": 3
+  },
+  "edges": [
+    [
+      "flask/app.py",
+      "__init__",
+      "flask/helpers.py",
+      "send_static_file"
+    ],
+    [
+      "flask/helpers.py",
+      "send_static_file",
+      "flask/helpers.py",
+      "get_send_file_max_age"
+    ],
+    [
+      "flask/helpers.py",
+      "send_static_file",
+      "flask/helpers.py",
+      "send_from_directory"
+    ]
+  ]
+}

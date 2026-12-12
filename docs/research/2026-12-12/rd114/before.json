@@ -1,0 +1,60 @@
+{
+  "root": "/lab/flask/src",
+  "pack_sha256": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+  "total": {
+    "functions": 83,
+    "call_occurrences": 72,
+    "edges": 67,
+    "module_hops": 6
+  },
+  "edges": [
+    [
+      "flask/app.py",
+      "__init__",
+      "flask/app.py",
+      "send_static_file"
+    ],
+    [
+      "flask/app.py",
+      "__init__",
+      "flask/blueprints.py",
+      "send_static_file"
+    ],
+    [
+      "flask/app.py",
+      "send_static_file",
+      "flask/app.py",
+      "get_send_file_max_age"
+    ],
+    [
+      "flask/app.py",
+      "send_static_file",
+      "flask/blueprints.py",
+      "get_send_file_max_age"
+    ],
+    [
+      "flask/app.py",
+      "send_static_file",
+      "flask/helpers.py",
+      "send_from_directory"
+    ],
+    [
+      "flask/blueprints.py",
+      "send_static_file",
+      "flask/app.py",
+      "get_send_file_max_age"
+    ],
+    [
+      "flask/blueprints.py",
+      "send_static_file",
+      "flask/blueprints.py",
+      "get_send_file_max_age"
+    ],
+    [
+      "flask/blueprints.py",
+      "send_static_file",
+      "flask/helpers.py",
+      "send_from_directory"
+    ]
+  ]
+}

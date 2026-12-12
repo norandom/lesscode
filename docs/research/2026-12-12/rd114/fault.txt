@@ -1,0 +1,10 @@
+                rv = blueprint.send_static_file("index.html")
+                cc = parse_cache_control_header(rv.headers["Cache-Control"])
+>               assert cc.max_age == 100
+E               AssertionError: assert 3600 == 100
+E                +  where 3600 = <RequestCacheControl max-age='3600' public=None>.max_age
+
+tests/test_blueprints.py:241: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_blueprints.py::test_default_static_max_age - AssertionError...
+1 failed in 2.73s

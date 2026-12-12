@@ -1,4 +1,4 @@
-# Responsibility discovery · draft for owner review
+# Responsibility discovery · Python-first release requirements
 
 An agent knows an observable operation but must currently choose files before
 Lesscode can show cross-file calls. Starting from a source location and a
@@ -28,3 +28,13 @@ Finding promising operations without a seed remains an open question.
    by file scores or authorize a rewrite from discovery.
 
 Acceptance examples and controls are in the [prototype gate](prototype-gate.md).
+
+## Release direction · 2026-12-12
+
+The owner approved targeting v2.4.0 with the discovery command and the
+agent skills together. When an agent uses the shipped workflow, the guide
+and skills must explain how to choose the starting function, read uncertain
+relationships, align reviewed files with the plan and fall back to manual
+tracing on older binaries or unsupported languages. Verify the packaged
+workflow and platform builds before publication. See the [Flask trial](rd8-gate.md)
+and [proposed design](design.md).

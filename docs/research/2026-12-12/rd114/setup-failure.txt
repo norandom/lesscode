@@ -1,0 +1,7 @@
+>           raise PackageNotFoundError(name)
+E           importlib.metadata.PackageNotFoundError: No package metadata was found for flask
+
+/usr/local/lib/python3.12/importlib/metadata/__init__.py:399: PackageNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_get_version - importlib.metadata.PackageNotFou...
+1 failed, 282 passed in 3.50s
