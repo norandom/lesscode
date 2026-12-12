@@ -1,4 +1,5 @@
 //! Read-only source inventories under explicit, frozen path rules.
+pub mod discovery;
 
 use crate::model::{
     Exclusion, ExclusionKind, FileRecord, InventoryReference, Manifest, Records, SchemaVersion,

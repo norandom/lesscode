@@ -15,7 +15,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
 
 ## 1 · Snapshot and starting function
 
-- [ ] **1.1 Freeze the discovery contract and inventory** (requirements 1, 4, 5).
+- [x] **1.1 Freeze the discovery contract and inventory** (requirements 1, 4, 5).
   Define the separate responsibility-discovery-v1 receipt with physical
   paths, roles, pack and input digests, visited and excluded counts,
   diagnostics, limit status and required review. Reuse native/src/scope.rs

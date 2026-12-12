@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/discovery.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "Bounded Python discovery inventory and reviewed scope receipt",
+   "disposition": null
+  },
+  {
    "path": "adapter_traits.rs",
    "max_logical_units": 300,
    "owner": "native-deconvolution-closure",
