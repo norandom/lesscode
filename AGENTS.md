@@ -2,6 +2,16 @@
 
 Kiro-style Spec-Driven Development on an agentic SDLC
 
+## Lesscode analysis scope
+
+Start with `lesscode-discovery` and one observable responsibility. Trace its callers,
+helpers, state changes and tests before choosing files. Never batch independent
+per-file scores into a reduction verdict. Supply related files together to
+`deconvolute measure-scope` and include them in the plan configuration. A file-only
+run cannot see cross-file edges. Count moved code, new helpers and changed callers
+in the comparison. Keep edits within authorization and disclose missing coverage.
+See [agent setup and example](docs/agents.md).
+
 ## Project Memory
 Project memory keeps persistent guidance (steering, specs notes, component docs) so Codex honors your standards each run. Treat it as the long-lived source of truth for patterns, conventions, and decisions.
 

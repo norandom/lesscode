@@ -99,6 +99,18 @@ this project's experiment specimens; their limits are in
 
 ## Install
 
+**Using a coding agent? Install both the CLI and the [five agent skills](docs/agents.md).**
+The scripts below install the binaries only. Afterward, extract `lesscode-skills.zip`
+from the release or use this checkout. From that directory, for example, run
+`python3 scripts/install-skills.py /path/to/project vibe claude-code antigravity`.
+The [setup guide](docs/agents.md) also covers Codex, OpenCode, ZCode and Claude Desktop.
+
+Start with `lesscode-discovery` and trace one responsibility through its callers,
+helpers and tests. Running the tool once per file loses cross-file calls and can
+reward moving code into another file. [See a two-file example](docs/agents.md#why-the-files-belong-together).
+
+### Install the CLI
+
 Releases carry prebuilt binaries for five targets. The scripts below download
 the archive for your machine from the latest release, verify its SHA-256
 digest and copy the binary into a directory you own. They do not use

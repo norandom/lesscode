@@ -88,3 +88,5 @@ if (-not $onPath -and $env:LESSCODE_ADD_TO_PATH -eq '1') {
 } elseif (-not $onPath) {
     Write-Host "Add $installDir to PATH to run lesscode-core by name; the Git hook needs that."
 }
+
+Write-Host 'Coding agents also need the five skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'

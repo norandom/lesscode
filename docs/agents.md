@@ -1,0 +1,119 @@
+# Install the Lesscode skills
+
+Install [lesscode-core](https://github.com/norandom/lesscode#install) on the machine that runs the project tests.
+Check `lesscode-core --version` in the agent's terminal. The binary measures code and runs
+checks. The five skills tell the agent how to choose the work and interpret those checks.
+
+## Copy the skills into your project
+
+Download `lesscode-skills.zip` from the [release](https://github.com/norandom/lesscode/releases)
+that matches the binary and extract the entire archive, including the hidden `.agents` folder.
+If the release predates the bundle, use a checkout of Lesscode containing `scripts/install-skills.py`.
+From the extracted folder or checkout, use Python 3.9+ and name one or more agents.
+Replace the example path with the root of the project you want to simplify.
+
+```sh
+python3 scripts/install-skills.py "/path/to/project" vibe claude-code antigravity
+```
+
+```powershell
+py -3 scripts/install-skills.py "D:\Source\my-project" codex opencode zcode
+```
+
+| Client | Installer argument | Destination relative to project |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/` |
+| [Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills) | `vibe` | `.agents/skills/` in a trusted project |
+| [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | `.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills) | `opencode` | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-code` | `.claude/skills/` |
+| [ZCode](https://zcode.z.ai/en/docs/skill) | `zcode` | `.zcode/skills/` |
+| [Claude Desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | `claude-desktop` | `lesscode-uploads/` with five ZIPs |
+
+For a manual install, copy the five complete subdirectories of `.agents/skills/` into the
+destination above. For example, Claude Code should see `.claude/skills/deconvolute/SKILL.md`
+and `.claude/skills/protect-before-reduce/templates/tasks.md`. Keep the references and templates.
+Clients sharing a destination need only one copy. The installer skips matching skill directories
+and stops on conflicts. To update, review and move the old five directories or ZIPs aside first.
+It leaves global settings, hooks and project instructions alone.
+
+For Claude Desktop run `python3 scripts/install-skills.py . claude-desktop` in the extracted
+folder. Upload each ZIP separately in Claude's Skills settings and enable all five.
+An uploaded skill gives instructions only. If the session lacks a terminal with project access,
+run the checks locally and supply the receipts. Never infer a pass from the instructions.
+
+## Verify in a new session
+
+Open the target project and ask the agent to list the five workflows and read the experiment
+record under `lesscode-discovery/references/`. If it cannot, check the project root, skill
+settings and directory nesting. Try this read-only prompt first.
+
+> Use lesscode-discovery. Trace one responsibility from a caller through its helpers and
+> state changes to the tests. Show what could disappear, what would replace it, and which
+> files need to be measured together. Stop before editing.
+
+## Steering for the project
+
+Copy this guidance into your project's agent instructions if you want it active before skill selection.
+
+> Start with `lesscode-discovery`. Pick one observable responsibility. Never loop over files
+> and treat independent scores as a verdict. Trace callers, helpers, writes and tests across
+> files. Check for an existing implementation or library before adding another abstraction.
+> Use `deconvolute` to separate decisions from effects or `untangle-state` for scattered state.
+> Use `refactor-in-steps` for a small checked change and `protect-before-reduce` when tests
+> miss faults. Compare the whole replacement, including new helpers, wrappers and changed
+> callers. Report what the tests missed and any limits on the scope.
+
+### Why the files belong together
+
+Suppose `checkout.py` calls `apply_discount` in `pricing.py`. Give the
+[driver](https://github.com/norandom/lesscode/blob/main/docs/driver.md) both files in one invocation from the project root.
+
+```sh
+lesscode-core deconvolute measure-scope --lang python --root . --file checkout.py --file pricing.py
+```
+
+Separate runs cannot count the edge between them. The match is by name, so verify it in the
+source. Moving 40 lines out of checkout into a 45-line helper makes checkout look smaller
+while the implementation grows by five lines. Test the discount through checkout as well.
+
+Use the relevant production files together in the [step plan](https://github.com/norandom/lesscode/blob/main/docs/steps.md) run configuration
+and declare the test paths separately. Keep the edit small and within the approved scope.
+Single-file write analysis, fault generation and size budgets remain useful diagnostics.
+A single file can cover a whole responsibility when the trace supports that conclusion.
+If a required file is out of bounds, report the gap and limit the claim.
+
+## Choose the goal before running tests
+
+Ask for a short proposal first. What can disappear? Which behavior must survive?
+What would make us keep the original? Pick a case with a concrete answer and a
+repeatable test command. Keep the existing design if a replacement would only
+move complexity or change an important rule.
+
+| Goal | First move | Evidence worth reviewing |
+| --- | --- | --- |
+| Remove duplicate work | Compare the variants and inventory installed APIs once per revision. Separate policy from repeated mechanics. | Total production tokens and statements across the replacement, plus test and support costs. In the [proxy trial](https://github.com/norandom/lesscode/blob/main/docs/experiments/proxy-routing-trial/README.md), sharing parsing retained policy that a library substitution lost. |
+| Simplify state | Trace which combinations can be written, reached and observed. Look for independent flags that describe a single choice. | Count possible states, writes and tested transitions. [SharedFrame](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-23/10-shared-frame-rework.md) went from 16 writable combinations to 6 while growing by 57 tokens. Report that tradeoff explicitly. |
+| Protect a risky change | Run `step plan` on the selected responsibility. Inspect each missed fault for an observable consequence. | A test that passes on the original and fails on a specific fault. In [one TypeScript step](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-11/19-refused-pinned-accepted.md) all tests passed while missed faults rose from 1 to 7. Nine pins brought the count back to 1. |
+
+### Spend the test budget where it changes a decision
+
+1. **Map first.** Trace one entry point and verify name matches in the source.
+   Run the unchanged tests. Resolve unstable results before relying on mutation counts.
+2. **Plan once for that scope.** Each planted fault can cost a build and test run.
+   Include relevant callers in the step declaration's `scope`. The check exercises
+   changed functions, their in-scope callers and explicit `focus` functions.
+   A plan with no faults planted gives no evidence about protection.
+3. **Read survivors before writing tests.** Pin an observable failure. Use a separate
+   protection stage for many gaps. In [one renderer trial](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-24/09-protect-stage-yuv.md),
+   11 of 12 misses affected debug labels. Submit justified write-offs for owner review.
+4. **Change one thing.** Commit pins separately. Run `step check`, record the verdict
+   with `step record`, commit it and run `step guard`. Report any refusal or incomplete
+   run. Review the diff, the goal metric and untested behavior even after a pass.
+
+Keep work copies outside the project and isolate their build outputs. Declare
+`test_paths`. The [driver cache](https://github.com/norandom/lesscode/blob/main/docs/driver.md#run-configuration)
+can miss changes to another source file. If a helper changes while the caller under
+test stays identical, use a fresh external work directory for the affected step run
+or `--no-reuse` for `deconvolute run`. A cached caller result could otherwise
+describe the old helper.

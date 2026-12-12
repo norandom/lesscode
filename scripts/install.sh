@@ -96,3 +96,5 @@ case ":$PATH:" in
     *":$install_dir:"*) ;;
     *) printf 'Add %s to PATH to run lesscode-core by name; the Git hook needs that.\n' "$install_dir" ;;
 esac
+
+printf '%s\n' 'Coding agents also need the five skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'

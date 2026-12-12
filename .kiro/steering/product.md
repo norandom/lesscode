@@ -60,6 +60,8 @@ Current empirical pass (owner clarification, 2026-11-01): select and measure app
 
 ## Capability-scoped compression
 
+Use the [agent workflow](../../docs/agents.md#steering-for-the-project) before selecting files. Run `measure-scope` on related files together. Independent file results omit cross-file edges and cannot establish a reduction.
+
 Self-application is a maturity gate after the first working implementation:
 exercise Lesscode on a complete capability of its own code, with an isolated
 candidate, frozen evaluator/checks and independent expected outcomes when changing

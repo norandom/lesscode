@@ -5,9 +5,19 @@ description: Find and test behavior-preserving code compression by identifying c
 
 # Less code, same behavior
 
+Never run a file-by-file sweep to decide what shrank. Pass related files together
+to `deconvolute measure-scope` so cross-file calls are visible. A helper moved out
+of one file still counts toward the replacement.
+
 Drive the experiment from a plausible code reduction, then choose the tool. This is an experimental agent procedure, not an automatic analyzer or a claim of proven compression effectiveness.
 
 Respect the user's editing scope. A specimen may be read-only. Discovery does not authorize editing it. When simplification is authorized, carry the selected trial through validation without inventing another approval step. Preserve existing user work.
+
+Choose the goal before paying for fault runs. For compression, name what code
+will disappear and measure total cost. For tangled state, use `untangle-state`
+and compare writable combinations, transitions and size separately. For a risky
+edit, use `refactor-in-steps` to identify observable gaps and pin them first.
+A smaller state space can justify more tokens. Report that tradeoff explicitly.
 
 ## Find the unit worth replacing
 

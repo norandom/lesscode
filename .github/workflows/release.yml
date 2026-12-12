@@ -124,6 +124,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/download" release-assets
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/download"
           find "$RUNNER_TEMP/download" -type f \( -name 'lesscode-*.tar.gz' -o -name 'lesscode-*.zip' \) -exec cp {} release-assets/ \;
+          git archive --format=zip --output=release-assets/lesscode-skills.zip HEAD .agents/skills scripts/install-skills.py docs/agents.md LICENSE
           cp scripts/install.sh scripts/install.ps1 release-assets/
           ls -l release-assets
       # Only this step sees the key (secret of the `release` environment).

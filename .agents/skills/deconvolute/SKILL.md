@@ -5,6 +5,12 @@ description: Deconvolute coupled imperative and stateful code into isolated pure
 
 # State-Boundary Deconvolution Skill
 
+Start with one responsibility from `lesscode-discovery`. Trace callers, helpers,
+state writes and tests. Run `lesscode-core deconvolute measure-scope --lang python --root . --file checkout.py --file pricing.py`
+with the actual language and related files together. Separate runs lose cross-file
+calls. Check name matches against the source. Use single-file commands below for
+diagnosis only. Compare the entire replacement, including code moved to helpers.
+
 Deconvolute bloated, coupled, or highly stateful implementations by cleanly separating pure data transformations from mutable state and I/O shells. Driven natively by `lesscode-core` across **Python** (`pytest-v1`), **TypeScript** (`ts-node-v1`), **Java** (`java-junit-v1`), and **Rust** (`rust-nextest-v1`).
 
 ---
@@ -82,7 +88,7 @@ Still true in 1.1.0:
 - The pre-push hook enforces complexity budgets only and treats every branch the same.
 
 ### From release 1.1.0: the agnostic driver
-`analyze` and `mutate` are served by one engine driven by language packs for Rust, Python, TypeScript and Java, and two commands are new. Full description: `docs/driver.md`.
+`analyze` and `mutate` are served by one engine driven by language packs for Rust, Python, TypeScript and Java, and two commands are new. See the [driver guide](https://github.com/norandom/lesscode/blob/main/docs/driver.md).
 ```powershell
 # Run the project's own tests against every planted fault, in copies of the source tree:
 lesscode-core deconvolute run --config <run-config.json> --work <work-dir> [--workers N] [--no-reuse] --out <receipt.json>
@@ -94,7 +100,7 @@ lesscode-core deconvolute admit-pack --pack <pack.json> --lang <language> [--con
 - `analyze` exits 1 on a declared gap or a write outside the frame specification; `mutate` exits 1 when a file has no mutant. A source that does not parse is refused with exit 3.
 
 ### Binary Discovery
-Prefer an installed release binary on `PATH` (`lesscode-core --version`; install with `scripts/install.sh` or `scripts/install.ps1`). Otherwise locate the compiled binary in standard build locations:
+Prefer an installed release binary on `PATH` (`lesscode-core --version`; install with `scripts/install.sh` or `scripts/install.ps1`). These script and build paths are relative to the Lesscode checkout. If needed, look there for a compiled binary.
 - `$env:CARGO_TARGET_DIR/debug/lesscode-core.exe` (when custom target dir is configured)
 - `native/target/debug/lesscode-core.exe` (or `target/debug/lesscode-core.exe`)
 - Alternatively, invoke via Cargo: `cargo run --manifest-path native/Cargo.toml -- deconvolute <subcommand>`

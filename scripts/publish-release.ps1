@@ -23,6 +23,7 @@ LESSCODE_RELEASE_SIGNING_KEY and is never printed.
 param(
     [Parameter(Mandatory = $true)][string]$Directory,
     [string[]]$ExpectedArchives = @(
+        'lesscode-skills.zip',
         'lesscode-core-aarch64-apple-darwin.tar.gz',
         'lesscode-core-aarch64-unknown-linux-gnu.tar.gz',
         'lesscode-core-x86_64-apple-darwin.tar.gz',

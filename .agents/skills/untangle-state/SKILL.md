@@ -5,11 +5,15 @@ description: Take one type or one subsystem of grown code through the loop of st
 
 # Untangling state: measure, test, rework, judge
 
+Trace the state owner, all writers, consumers and tests across files before
+planning. Measure related files together. Independent file totals can hide a
+transition split across modules or state moved into a helper.
+
 One turn of this loop takes a type whose state is spread over several fields. It ends with a branch
 that holds new tests, a rework, and a verdict from `lesscode-core step check`. The loop was first run
 on a type of a remote desktop client on 23 November 2026; the records are R164 to R173 under
-[docs/research/2026-11-23/](../../../docs/research/2026-11-23/). The step commands are described in
-[refactor-in-steps](../refactor-in-steps/SKILL.md) and [docs/steps.md](../../../docs/steps.md). This
+[docs/research/2026-11-23/](https://github.com/norandom/lesscode/tree/main/docs/research/2026-11-23/). The step commands are described in
+[refactor-in-steps](../refactor-in-steps/SKILL.md) and [docs/steps.md](https://github.com/norandom/lesscode/blob/main/docs/steps.md). This
 skill says what to measure before them and in what order.
 
 ## Who does what

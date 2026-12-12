@@ -5,10 +5,21 @@ description: Walk one small refactoring through lesscode's checked steps (plan, 
 
 # Refactoring in checked steps
 
+Before planning, trace one responsibility through its callers, helpers and tests.
+Configure related production files together and list test paths separately. Separate
+plans per file miss cross-file callers. Include relevant callers within the
+authorized declaration scope. The check covers changed functions, their in-scope
+callers and explicit focus functions. Report any gaps and count the whole replacement.
+
+Run stable baseline tests first. Declare `test_paths` and isolate each work copy's
+build output. A cached fault result can miss changes to another source file.
+When a helper has changed since a previous run on the same caller, use a fresh
+external work directory for the affected step command. See the [driver cache](https://github.com/norandom/lesscode/blob/main/docs/driver.md#run-configuration).
+
 A step is one small change, on one branch, with one small spec. `lesscode-core step` judges it: do the
 project's tests still pass, and do they still notice planted faults in the changed code at least as often as
-before. The reference is [docs/steps.md](../../../docs/steps.md); the reasons are in
-[docs/testability.md](../../../docs/testability.md).
+before. The reference is [docs/steps.md](https://github.com/norandom/lesscode/blob/main/docs/steps.md); the reasons are in
+[docs/testability.md](https://github.com/norandom/lesscode/blob/main/docs/testability.md).
 
 **What this skill is and is not.** It is a walk through the phases with the commands to call. It is not the
 boundary. A step is accepted when `step check` exits 0 and `step guard` exits 0, and by nothing else. Do not

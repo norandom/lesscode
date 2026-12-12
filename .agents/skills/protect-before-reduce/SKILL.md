@@ -5,6 +5,10 @@ description: Protect the code a person is about to make smaller, before any of i
 
 # Protect before you reduce
 
+Check that the plan covers the responsibility across files. Trace callers and
+helpers together before selecting functions. Separate file runs miss cross-file
+calls. Pin observable behavior at the boundary, even when the fault is in a helper.
+
 A reduction is as safe as the tests that would notice a mistake in it. This walk comes between the
 plan and the reduction: see what is protected, **protect what you will change**, make it less. It
 ends with a branch that holds new tests, a small spec that says what they are for, and a result
@@ -16,7 +20,7 @@ line of the code changed. With its two commands it was walked on `yuv.rs` of the
 (R188): one test, eleven debug labels written off, "protected enough". Since then the stage takes
 the whole scope of the plan unless the person names functions, and the Rust pack no longer empties
 a string written in a `label` field. A label passed through a helper is still planted; propose it
-for writing off as `nothing_a_caller_sees`. The step commands are described in [docs/steps.md](../../../docs/steps.md)
+for writing off as `nothing_a_caller_sees`. The step commands are described in [docs/steps.md](https://github.com/norandom/lesscode/blob/main/docs/steps.md)
 and in [refactor-in-steps](../refactor-in-steps/SKILL.md).
 
 ## Who does what
@@ -328,7 +332,7 @@ Stop here and hand the owner of the code one thing to read, in this order:
 
 The owner approves by setting `"approved": true` on the entries they accept and committing
 `write-offs.json` **in one commit signed with their own SSH key**, after reading the change. Point
-them to [Approving write-offs](../../../docs/approvals.md), which sets up the key and gives the one
+them to [Approving write-offs](https://github.com/norandom/lesscode/blob/main/docs/approvals.md), which sets up the key and gives the one
 command. Where the owner asks, you may set the marks in the working tree and leave them
 uncommitted; the owner reads the diff and makes the signed commit. You do not:
 
