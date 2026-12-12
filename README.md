@@ -17,6 +17,66 @@ hiding it behind a wrapper or dropping a feature does not count. What a
 replacement brings with it counts too: its dependencies, its configuration and
 any difference in behaviour.
 
+## Quickstart
+
+### Install the CLI
+
+**Linux or macOS**
+
+```sh
+curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | sh
+```
+
+**Windows PowerShell**
+
+```powershell
+irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex
+```
+
+Run `lesscode-core --version` in your project terminal. If the command is missing,
+add the directory printed by the installer to your `PATH` and open a new terminal.
+See [installation options and supported platforms](#install).
+
+### Add the five agent skills
+
+For **v2.4.0**, download and extract [lesscode-skills.zip](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip),
+including the hidden `.agents` folder. From that directory, run the following
+with Python 3.9+ to install the skills across your projects. On Windows,
+use `py -3` in place of `python3`.
+
+```sh
+python3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
+```
+
+Keep only the clients you use. Codex, Mistral Vibe and OpenCode share one copy.
+See [agent setup](docs/agents.md) for Antigravity, Claude Desktop and project-only installs.
+
+Open a fresh agent session in your project and try this prompt.
+
+> Use lesscode-discovery to find one behavior we could simplify. Trace its
+> callers, helpers, state changes and tests. Show what could disappear,
+> what would replace it and what the tests might miss. Stop before editing.
+
+### What should run before every push?
+
+**Keep push checks fast. Run fault tests when the change needs them.** Start
+with [one change and one reviewer](docs/adoption.md) before adding a hook.
+
+| When | What to do |
+| --- | --- |
+| Before a refactor | Trace one behavior with `lesscode-discovery`. Measure its files together and include them in `step plan` to see which planted faults the tests miss. |
+| Before editing risky code | Add tests for missed behavior. Use `step pin` to show each test passes on the original code and fails on the fault. |
+| After a declared step | Run `step check`, review the verdict and commit it. Recheck if the covered code, tests or declaration change. |
+| Before every push | Run your usual fast tests. For declared steps, use `step guard` to verify the committed verdict still matches. It reuses the result without rerunning fault tests. |
+| In CI | Run the project suite. If the team requires checked steps, enforce the guard on the pushed revision so a skipped local hook cannot bypass it. |
+
+For local automation, choose [`step install-hook`](docs/steps.md#6-the-boundary-step-guard-and-the-hook)
+for the guard and configured budgets, or [`deconvolute install-hook`](#5-stop-a-push-that-breaks-the-ceilings)
+for budgets alone. Both write the same Git hook. Neither runs your regular test suite.
+The guard passes branches with no declared step.
+
+[Browse all five skills and commands by phase](docs/commands.md) · [Try a change without an agent](#try-it-on-one-change)
+
 ## How it works
 
 [![One real step in a TypeScript project. A rewrite of one function passes every test and is refused, because planted faults that go unnoticed rise from 1 to 7. Nine tests are pinned first. The same rewrite is then accepted, with 11 faults noticed where 3 were before.](docs/figures/checked-step-example.svg)](https://norandom.github.io/lesscode/#example)
@@ -100,40 +160,14 @@ this project's experiment specimens; their limits are in
 
 ## Install
 
-**Using a coding agent?** See the [skill and command index](docs/commands.md)
-and [global or project setup](docs/agents.md). The published v2.4.0 installers
-require a separate `lesscode-skills.zip` download. The updated installers in this
-checkout install skills for your user automatically when the core archive contains
-them and Python 3.9+ is available. Set `LESSCODE_WITH_SKILLS=0` to skip this step.
+Use the [Quickstart installer](#quickstart) for your platform. It downloads the
+latest release, verifies the archive's SHA-256 digest and copies the binary
+into a directory you own without administrator privileges.
 
-Start with `lesscode-discovery` and trace one responsibility through its callers,
-helpers and tests. Running the tool once per file loses cross-file calls and can
-reward moving code into another file. [See a two-file example](docs/agents.md#why-the-files-belong-together).
-
-### Install the CLI
-
-Releases carry prebuilt binaries for five targets. The scripts below download
-the archive for your machine from the latest release, verify its SHA-256
-digest and copy the binary into a directory you own. They do not use
-administrator rights.
-
-Linux and macOS:
-
-```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | sh
-```
-
-Windows (PowerShell):
-
-```powershell
-irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex
-```
-
-Then check the installation:
-
-```sh
-lesscode-core --version
-```
+The v2.4.0 release ships [the agent skills separately](#add-the-five-agent-skills).
+The updated installers in this checkout also install skills for your user when
+the core archive bundles them and Python 3.9+ is available. Set
+`LESSCODE_WITH_SKILLS=0` to skip this step.
 
 | Platform | Release archive | Default install directory |
 | --- | --- | --- |
