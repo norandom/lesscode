@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R217 Main was red on macOS and Windows for eight days because of five tests, not the tool; with the tests corrected the pipeline is green on all six jobs and 2.3.0 is tagged (2026-12-05)
+## Latest · R218 Immediate calls miss caller identity and public exports (2026-12-12)
+
+[R218](2026-12-12/01-responsibility-discovery.md) records two Python repositories, a missing-file control and root-sensitive import evidence. [Responsibility discovery](../../.kiro/specs/responsibility-discovery/brief.md) remains provisional.
+
+## R217 Main was red on macOS and Windows for eight days because of five tests, not the tool; with the tests corrected the pipeline is green on all six jobs and 2.3.0 is tagged (2026-12-05)
 
 [R217](2026-12-05/02-red-runners-and-release-2-3-0.md), a retrospective: what stood between the finished specs and release 2.3.0.
 

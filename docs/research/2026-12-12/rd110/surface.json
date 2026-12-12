@@ -1,0 +1,92 @@
+[
+  {
+    "root": "/lab/click/src",
+    "files_scanned": 16,
+    "modules": {
+      "click.utils": {
+        "file": "click/utils.py",
+        "names": {},
+        "importers": []
+      }
+    }
+  },
+  {
+    "root": "/lab/click/src/click",
+    "files_scanned": 16,
+    "modules": {
+      "utils": {
+        "file": "utils.py",
+        "names": {
+          "format_filename": {
+            "kind": "function",
+            "tags": [
+              "prod"
+            ],
+            "via": [
+              "import"
+            ],
+            "importers": [
+              "__init__.py",
+              "exceptions.py",
+              "types.py"
+            ]
+          }
+        },
+        "importers": [
+          "__init__.py",
+          "_termui_impl.py",
+          "core.py",
+          "decorators.py",
+          "exceptions.py",
+          "shell_completion.py",
+          "termui.py",
+          "types.py"
+        ]
+      }
+    }
+  },
+  {
+    "root": "/lab/itsdangerous/src",
+    "files_scanned": 8,
+    "modules": {
+      "itsdangerous.encoding": {
+        "file": "itsdangerous/encoding.py",
+        "names": {},
+        "importers": []
+      }
+    }
+  },
+  {
+    "root": "/lab/itsdangerous/src/itsdangerous",
+    "files_scanned": 8,
+    "modules": {
+      "encoding": {
+        "file": "encoding.py",
+        "names": {
+          "base64_decode": {
+            "kind": "function",
+            "tags": [
+              "prod"
+            ],
+            "via": [
+              "import"
+            ],
+            "importers": [
+              "__init__.py",
+              "signer.py",
+              "timed.py",
+              "url_safe.py"
+            ]
+          }
+        },
+        "importers": [
+          "__init__.py",
+          "serializer.py",
+          "signer.py",
+          "timed.py",
+          "url_safe.py"
+        ]
+      }
+    }
+  }
+]

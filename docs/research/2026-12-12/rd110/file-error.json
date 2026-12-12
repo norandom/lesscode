@@ -1,0 +1,20 @@
+{
+  "receipt": "deconvolution-analysis-v2",
+  "lang": "python",
+  "source": "/lab/click/src/click/exceptions.py",
+  "pack_sha256": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+  "write_sites": [
+    "/lab/click/src/click/exceptions.py:270",
+    "/lab/click/src/click/exceptions.py:272",
+    "/lab/click/src/click/exceptions.py:273",
+    "/lab/click/src/click/exceptions.py:274"
+  ],
+  "function_boundaries": [
+    "/lab/click/src/click/exceptions.py:268-274",
+    "/lab/click/src/click/exceptions.py:276-279"
+  ],
+  "call_occurrences": 11,
+  "gaps": 0,
+  "violations": [],
+  "passed": true
+}

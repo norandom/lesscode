@@ -1,0 +1,12 @@
+# Responsibility discovery
+
+**Decision · revise the discovery hypothesis.** A seed and its immediate
+callers can focus inspection. A maintainer still has to reconstruct which
+definitions, contracts and effects belong together. Review the
+[draft requirements](requirements.md), [native gap analysis](research.md)
+and [RD1 gate](prototype-gate.md). [R218](../../../docs/research/2026-12-12/01-responsibility-discovery.md)
+records the two real repositories and replay.
+
+The intended output is a proposed scope with reasons and unknowns for
+lesscode-discovery. Selecting a replacement and measuring it stay with the
+existing workflow. No design, implementation tasks or approvals are implied.

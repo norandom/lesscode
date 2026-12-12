@@ -1,0 +1,274 @@
+[
+  {
+    "repo": "click",
+    "omitted": null,
+    "seed": [
+      "src/click/utils.py",
+      "format_filename"
+    ],
+    "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+    "receipt_sha256": "cd5ead99bd751f209f7b484e0bb648c9debd2421459713d628219f3d116bdfcb",
+    "fields": [
+      "edges",
+      "files",
+      "lang",
+      "pack_sha256",
+      "receipt",
+      "root",
+      "total"
+    ],
+    "total": {
+      "functions": 834,
+      "call_occurrences": 628,
+      "edges": 2845,
+      "module_hops": 260
+    },
+    "source": 16,
+    "files": 45,
+    "selected": [
+      "src/click/exceptions.py",
+      "src/click/types.py",
+      "src/click/utils.py",
+      "tests/test_utils.py"
+    ],
+    "edges": [
+      [
+        "src/click/exceptions.py",
+        "__init__",
+        "src/click/utils.py",
+        "format_filename"
+      ],
+      [
+        "src/click/types.py",
+        "convert",
+        "src/click/utils.py",
+        "format_filename"
+      ],
+      [
+        "src/click/utils.py",
+        "__repr__",
+        "src/click/utils.py",
+        "format_filename"
+      ],
+      [
+        "tests/test_utils.py",
+        "test_filename_formatting",
+        "src/click/utils.py",
+        "format_filename"
+      ]
+    ],
+    "mentions": {
+      "src/click/__init__.py": [
+        69
+      ],
+      "src/click/exceptions.py": [
+        8,
+        273
+      ],
+      "src/click/types.py": [
+        12,
+        745,
+        882,
+        891,
+        899,
+        908,
+        917,
+        926
+      ],
+      "src/click/utils.py": [
+        146,
+        404
+      ],
+      "tests/test_utils.py": [
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
+    }
+  },
+  {
+    "repo": "itsdangerous",
+    "omitted": null,
+    "seed": [
+      "src/itsdangerous/encoding.py",
+      "base64_decode"
+    ],
+    "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+    "receipt_sha256": "fdef153b6066e19eb78aa603eb2e0f25c9cd0009da4d2065fb558a0f7477dd70",
+    "fields": [
+      "edges",
+      "files",
+      "lang",
+      "pack_sha256",
+      "receipt",
+      "root",
+      "total"
+    ],
+    "total": {
+      "functions": 94,
+      "call_occurrences": 69,
+      "edges": 293,
+      "module_hops": 36
+    },
+    "source": 8,
+    "files": 14,
+    "selected": [
+      "src/itsdangerous/encoding.py",
+      "src/itsdangerous/signer.py",
+      "src/itsdangerous/timed.py",
+      "src/itsdangerous/url_safe.py",
+      "tests/test_itsdangerous/test_encoding.py"
+    ],
+    "edges": [
+      [
+        "src/itsdangerous/encoding.py",
+        "base64_decode",
+        "src/itsdangerous/encoding.py",
+        "want_bytes"
+      ],
+      [
+        "src/itsdangerous/signer.py",
+        "verify_signature",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "src/itsdangerous/timed.py",
+        "unsign",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "src/itsdangerous/url_safe.py",
+        "load_payload",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "tests/test_itsdangerous/test_encoding.py",
+        "test_base64",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "tests/test_itsdangerous/test_encoding.py",
+        "test_base64_bad",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ]
+    ],
+    "mentions": {
+      "src/itsdangerous/__init__.py": [
+        5
+      ],
+      "src/itsdangerous/encoding.py": [
+        28
+      ],
+      "src/itsdangerous/signer.py": [
+        9,
+        230
+      ],
+      "src/itsdangerous/timed.py": [
+        9,
+        113
+      ],
+      "src/itsdangerous/url_safe.py": [
+        7,
+        37
+      ],
+      "tests/test_itsdangerous/test_encoding.py": [
+        3,
+        21,
+        27
+      ]
+    }
+  },
+  {
+    "repo": "itsdangerous",
+    "omitted": "src/itsdangerous/signer.py",
+    "seed": [
+      "src/itsdangerous/encoding.py",
+      "base64_decode"
+    ],
+    "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+    "receipt_sha256": "01ac9a534e4fc76140005567724a71af586497c71b2fe06179ff75abac05dba0",
+    "fields": [
+      "edges",
+      "files",
+      "lang",
+      "pack_sha256",
+      "receipt",
+      "root",
+      "total"
+    ],
+    "total": {
+      "functions": 84,
+      "call_occurrences": 60,
+      "edges": 228,
+      "module_hops": 27
+    },
+    "source": 7,
+    "files": 13,
+    "selected": [
+      "src/itsdangerous/encoding.py",
+      "src/itsdangerous/timed.py",
+      "src/itsdangerous/url_safe.py",
+      "tests/test_itsdangerous/test_encoding.py"
+    ],
+    "edges": [
+      [
+        "src/itsdangerous/encoding.py",
+        "base64_decode",
+        "src/itsdangerous/encoding.py",
+        "want_bytes"
+      ],
+      [
+        "src/itsdangerous/timed.py",
+        "unsign",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "src/itsdangerous/url_safe.py",
+        "load_payload",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "tests/test_itsdangerous/test_encoding.py",
+        "test_base64",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ],
+      [
+        "tests/test_itsdangerous/test_encoding.py",
+        "test_base64_bad",
+        "src/itsdangerous/encoding.py",
+        "base64_decode"
+      ]
+    ],
+    "mentions": {
+      "src/itsdangerous/__init__.py": [
+        5
+      ],
+      "src/itsdangerous/encoding.py": [
+        28
+      ],
+      "src/itsdangerous/timed.py": [
+        9,
+        113
+      ],
+      "src/itsdangerous/url_safe.py": [
+        7,
+        37
+      ],
+      "tests/test_itsdangerous/test_encoding.py": [
+        3,
+        21,
+        27
+      ]
+    }
+  }
+]
