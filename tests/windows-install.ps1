@@ -5,6 +5,7 @@ $root = Join-Path ([IO.Path]::GetTempPath()) ("lesscode test " + [Guid]::NewGuid
 $env:USERPROFILE = Join-Path $root 'profile'
 $env:LESSCODE_INSTALL_DIR = Join-Path $root 'bin'
 $env:LESSCODE_WITH_MODEL = '0'
+$env:LESSCODE_WITH_KIRO = '0'
 $env:LESSCODE_ADD_TO_PATH = '0'
 $env:CI = 'true'
 $env:PATH = $PSHOME
@@ -55,6 +56,18 @@ try {
         if ($_.Exception.Message -notlike '*No skills were written*') { throw }
     }
     if ((Get-Content -LiteralPath $custom) -ne 'custom') { throw 'Local edits lost' }
+    $env:LESSCODE_WITH_KIRO = 'only'
+    $asset = Join-Path $root 'kiro-cli-v1.1.0-x86_64-pc-windows-msvc.zip'
+    Set-Content -LiteralPath $asset -Value 'invalid download'
+    try {
+        & ./scripts/install.ps1
+        throw 'Expected Kiro checksum failure'
+    } catch {
+        if ($_.Exception.Message -notlike '*Checksum mismatch for kiro-cli*') { throw }
+    }
+    if (Test-Path -LiteralPath (Join-Path $env:LESSCODE_INSTALL_DIR 'kiro-cli.exe')) {
+        throw 'An unverified Kiro binary was installed'
+    }
     Write-Host 'Windows installation without Python passed.'
 } finally {
     if (Test-Path -LiteralPath $root) { Remove-Item -LiteralPath $root -Recurse -Force }

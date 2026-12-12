@@ -15,6 +15,11 @@ languages, including their interfaces and tests. Check support for this phase
 per component. Report partial coverage explicitly. Decline an unsupported
 assessment when an essential check is missing. Never substitute an easier target.
 
+For brownfield onboarding, reuse the OpenIDEA Kiro measurements and base revision
+from `lesscode-discovery` or establish them there before edits. After changes,
+use the same CLI and rules for `kiro-cli code check --changed <base-sha>`.
+Report regressions, improvements and coverage gaps alongside the step verdict.
+
 ## Guide a tests-only stage
 
 Tell the user which functions need protection, what the tests missed and which

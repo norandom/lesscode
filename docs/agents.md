@@ -98,6 +98,68 @@ folder. Upload each ZIP separately in Claude's Skills settings and enable all fi
 An uploaded skill gives instructions only. If the session lacks a terminal with project access,
 run the checks locally and supply the receipts. Never infer a pass from the instructions.
 
+## Brownfield onboarding
+
+For an existing repository, the installer in this checkout offers
+[OpenIDEA kiro-cli 1.1.0](https://github.com/norandom/openidea-kiro/releases/tag/v1.1.0)
+as an optional, separate executable. The published Lesscode v2.5.0 installer
+predates this option. Use the scripts from the updated checkout.
+
+| `LESSCODE_WITH_KIRO` | Action |
+| --- | --- |
+| Unset | Offer it in a supported interactive terminal. Skip in CI. |
+| `1` | Include the CLI when installing Lesscode. |
+| `only` | Add just the CLI without reinstalling Lesscode or changing skills or model settings. |
+| `0` | Skip the offer. |
+
+On Linux x64 and macOS Intel or Apple Silicon, run this from the checkout.
+
+```sh
+LESSCODE_WITH_KIRO=only sh scripts/install.sh
+```
+
+On Windows x64, use PowerShell.
+
+```powershell
+$env:LESSCODE_WITH_KIRO = 'only'
+try { & ./scripts/install.ps1 } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
+```
+
+The installer verifies the archive against the pinned SHA-256 digest and
+puts the executable in the Lesscode binary directory. If another product
+occupies the command name, use the printed `openidea-kiro-cli` path instead.
+OpenIDEA publishes no Linux ARM64 binary for this version. No editor plugin,
+hook, baseline or project files are installed by this option.
+
+Start with `lesscode-discovery` and ask it to onboard the existing project.
+The [brownfield checklist](https://github.com/norandom/lesscode/blob/main/.agents/skills/lesscode-discovery/references/brownfield.md)
+covers the initial inventory, missing `.kiro/specs/`, untracked files and
+baseline decisions. Use the actual path printed by the installer. Compare
+against the commit recorded before editing.
+
+```sh
+kiro-cli code config
+kiro-cli code check --all --show-highest
+# After the change, substitute the recorded commit for BASE_SHA.
+kiro-cli code check --changed BASE_SHA
+```
+
+OpenIDEA's [code rules](https://github.com/norandom/openidea-kiro/blob/v1.1.0/docs/code-rules.md)
+cover Rust, Python, TypeScript and JavaScript. Review the coverage line and
+cross-check the repository inventory. Java has no measurement profile here.
+
+| Scope | Measurements |
+| --- | --- |
+| Routine | Cyclomatic complexity, maximum nesting, parameters, code lines, statements and lines per statement |
+| Type | Methods and fields where supported. Python has no field count. |
+| File | Code lines, function and type counts and maximum cyclomatic complexity |
+| Across files | Duplicate blocks, similar routines, scattered definitions and state, and positional data access |
+| Revision comparison | New, pre-existing, improved and worsened findings, net statement and code-line changes |
+
+The Lesscode step hook separately looks for `tools/bin/kiro-cli` or
+`tools/bin/kiro-cli.exe` to audit specs. That hook does not run code metrics.
+Keep the metrics comparison separate from the behavior and fault checks.
+
 ## Verify in a new session
 
 Open the target project and ask the agent to list the five workflows and read the experiment

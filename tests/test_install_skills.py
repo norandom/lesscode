@@ -57,6 +57,7 @@ def test_shared_directory_and_uploads(tmp_path):
             assert all(p.startswith(name + "/") for p in archive.namelist())
             if name == "lesscode-discovery":
                 assert archive.read(f"{name}/references/experiment-record.md")
+                assert archive.read(f"{name}/references/brownfield.md")
             if name == "protect-before-reduce":
                 assert archive.read(f"{name}/templates/tasks.md")
 

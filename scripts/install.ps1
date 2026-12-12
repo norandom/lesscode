@@ -9,6 +9,7 @@
 #                         (default: %LOCALAPPDATA%\Programs\lesscode-core\bin)
 #   LESSCODE_ADD_TO_PATH  set to 1 to append the directory to the user PATH
 #   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
+#   LESSCODE_WITH_KIRO    1 adds OpenIDEA kiro-cli, only installs just it, 0 skips
 #   LESSCODE_WITH_MODEL   1 installs the helper without prompts, 0 skips it
 #                         (default: offer setup in an interactive terminal)
 #
@@ -130,6 +131,44 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
     Write-Host "Installed $installed to $exe"
 }
 
+function Install-OpenIdeaKiro {
+    $asset = 'kiro-cli-v1.1.0-x86_64-pc-windows-msvc.zip'
+    $expected = '7edf626dae1990a00db014279922b6f1d514b94b6c56f7dda7470b713771d2bc'
+    $work = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
+    New-Item -ItemType Directory -Path $work | Out-Null
+    try {
+        $zip = Join-Path $work $asset
+        $url = "https://github.com/norandom/openidea-kiro/releases/download/v1.1.0/$asset"
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+        if ((Get-FileHash -LiteralPath $zip).Hash -ne $expected) {
+            throw "Checksum mismatch for $asset"
+        }
+        Expand-Archive -LiteralPath $zip -DestinationPath $work
+        $source = Join-Path $work 'kiro-cli.exe'
+        $hash = (Get-FileHash -LiteralPath $source).Hash
+        $dest = Join-Path $installDir 'kiro-cli.exe'
+        if ((Test-Path -LiteralPath $dest) -or (Get-Command kiro-cli -ErrorAction SilentlyContinue)) {
+            if (-not [IO.File]::Exists($dest) -or (Get-FileHash -LiteralPath $dest).Hash -ne $hash) {
+                $dest = Join-Path $installDir 'openidea-kiro-cli.exe'
+            }
+        }
+        if ([IO.File]::Exists($dest)) {
+            if ((Get-FileHash -LiteralPath $dest).Hash -ne $hash) { throw "Refusing to overwrite $dest" }
+        } else {
+            [IO.File]::Copy($source, $dest, $false)
+        }
+        Write-Host "OpenIDEA kiro-cli 1.1.0 installed at $dest. Try & '$dest' code config in your project."
+    } finally {
+        Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+if ($env:LESSCODE_WITH_KIRO -eq 'only') {
+    [IO.Directory]::CreateDirectory($installDir) | Out-Null
+    Install-OpenIdeaKiro
+    return
+}
+
 Install-Binary 'lesscode-core' $installDir
 $interactiveSetup = $hasSetup -and -not $env:LESSCODE_WITH_MODEL -and
     -not $env:CI -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected
@@ -143,6 +182,13 @@ if ($hasSetup) {
 } else {
     Write-Warning 'Model setup unavailable. Missing lesscode-model or endpoint settings block regenerate run. Discovery and checked steps still work. See https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md'
 }
+
+$installKiro = $env:LESSCODE_WITH_KIRO -eq '1'
+if (-not $env:LESSCODE_WITH_KIRO -and -not $env:CI -and
+    -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
+    $installKiro = (Read-Host 'Install OpenIDEA kiro-cli 1.1.0 for before/after code metrics? [y/N]') -in 'y','yes'
+}
+if ($installKiro) { Install-OpenIdeaKiro }
 
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
 $onPath = @($userPath -split ';') -contains $installDir

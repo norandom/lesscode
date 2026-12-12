@@ -67,6 +67,14 @@ key prompt. For Z.ai, select **GLM-5.3** and press **Enter** to keep **max**.
 You can skip setup and run it later. For an offline check use
 `lesscode-setup.ps1 -Status` in PowerShell or `lesscode-setup.py --status` on Linux and macOS.
 
+### Onboarding an existing codebase
+
+Ask `lesscode-discovery` to survey the project and record its current metrics
+before edits. The [OpenIDEA kiro-cli option](docs/agents.md#brownfield-onboarding)
+in the checkout installer adds the separate metrics CLI. Use
+`LESSCODE_WITH_KIRO=only` to add it to an existing installation. The v2.5.0
+download predates this option.
+
 ### What should run before every push?
 
 **Keep push checks fast. Run fault tests when the change needs them.** Start

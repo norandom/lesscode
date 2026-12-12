@@ -8,6 +8,7 @@
 #   LESSCODE_VERSION      release to install, for example 1.0.1 (default: latest)
 #   LESSCODE_INSTALL_DIR  directory for the binaries (default: $HOME/.local/bin)
 #   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
+#   LESSCODE_WITH_KIRO    1 adds OpenIDEA kiro-cli, only installs just it, 0 skips
 #   LESSCODE_WITH_MODEL   1 installs the helper without prompts, 0 skips it
 #                         (default: offer setup in an interactive terminal)
 #
@@ -55,6 +56,46 @@ fetch() {
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT INT TERM
 
+verify_archive() {
+    archive="$1"
+    expected="$2"
+    if command -v sha256sum > /dev/null 2>&1; then
+        actual="$(sha256sum "$work/$archive" | awk '{print $1}')"
+    elif command -v shasum > /dev/null 2>&1; then
+        actual="$(shasum -a 256 "$work/$archive" | awk '{print $1}')"
+    else
+        fail "sha256sum or shasum is required to verify the download"
+    fi
+    [ -n "$expected" ] && [ "$expected" = "$actual" ] ||
+        fail "checksum mismatch for $archive: expected $expected, got $actual"
+}
+
+# OpenIDEA publishes its CLI separately. Pin the v1.1.0 release digests.
+install_kiro() {
+    case "$arch-$os" in
+        x86_64-unknown-linux-gnu) digest=1391e3658823fb18a1269f62c85e905e3033dbaf92d59501110124731776669d ;;
+        x86_64-apple-darwin) digest=c98d06c307900fa0e1f738160fe359128451d90e57bf3a315413873042708134 ;;
+        aarch64-apple-darwin) digest=62eebacb6ae3252e6260a17e86451261e467c09d31a2d757af3f700c4f35081a ;;
+        *) fail "OpenIDEA Kiro v1.1.0 has no binary for $arch-$os. Lesscode remains installed." ;;
+    esac
+    asset="kiro-cli-v1.1.0-$arch-$os.tar.gz"
+    fetch "https://github.com/norandom/openidea-kiro/releases/download/v1.1.0/$asset" "$work/$asset" ||
+        fail "could not download $asset"
+    verify_archive "$asset" "$digest"
+    tar -xzf "$work/$asset" -C "$work" kiro-cli
+    dest="$install_dir/kiro-cli"
+    if [ -L "$dest" ] || { [ -e "$dest" ] && ! cmp -s "$work/kiro-cli" "$dest"; } ||
+        { [ ! -e "$dest" ] && command -v kiro-cli >/dev/null 2>&1; }; then
+        dest="$install_dir/openidea-kiro-cli"
+    fi
+    if [ -L "$dest" ] || [ -e "$dest" ]; then
+        [ ! -L "$dest" ] && cmp -s "$work/kiro-cli" "$dest" || fail "refusing to overwrite $dest"
+    else
+        install -m 755 "$work/kiro-cli" "$dest"
+    fi
+    printf 'OpenIDEA kiro-cli 1.1.0 installed at %s. Try "%s" code config in your project.\n' "$dest" "$dest"
+}
+
 # One binary: its archive, the digest check, the copy, and its license notices.
 install_binary() {
     binary="$1"
@@ -66,15 +107,7 @@ install_binary() {
     fetch "$base/$archive.sha256" "$work/$archive.sha256" || fail "download failed: $base/$archive.sha256"
 
     expected="$(awk '{print $1; exit}' "$work/$archive.sha256")"
-    if command -v sha256sum > /dev/null 2>&1; then
-        actual="$(sha256sum "$work/$archive" | awk '{print $1}')"
-    elif command -v shasum > /dev/null 2>&1; then
-        actual="$(shasum -a 256 "$work/$archive" | awk '{print $1}')"
-    else
-        fail "sha256sum or shasum is required to verify the download"
-    fi
-    [ -n "$expected" ] && [ "$expected" = "$actual" ] ||
-        fail "checksum mismatch for $archive: expected $expected, got $actual"
+    verify_archive "$archive" "$expected"
 
     tar -xzf "$work/$archive" -C "$work"
     mkdir -p "$install_dir" "$notice_dir"
@@ -87,6 +120,12 @@ install_binary() {
     printf 'Installed %s to %s\n' "$installed" "$install_dir/$binary"
     printf 'License notices: %s\n' "$notice_dir"
 }
+
+if [ "${LESSCODE_WITH_KIRO:-}" = only ]; then
+    mkdir -p "$install_dir"
+    install_kiro
+    exit 0
+fi
 
 install_binary lesscode-core
 skills="$work/lesscode-core-$arch-$os/scripts/install-skills.py"
@@ -121,6 +160,17 @@ if [ -f "$setup" ] && command -v python3 >/dev/null 2>&1; then
     fi
 else
     printf '%s\n' 'Model setup unavailable. Missing lesscode-model or endpoint settings block regenerate run. Discovery and checked steps still work. See https://github.com/norandom/lesscode/blob/main/docs/model-endpoint.md'
+fi
+
+kiro="${LESSCODE_WITH_KIRO:-}"
+if [ -z "$kiro" ] && [ -z "${CI:-}" ] && [ -t 1 ] &&
+    [ "$arch-$os" != aarch64-unknown-linux-gnu ] && ( : </dev/tty ) 2>/dev/null; then
+    printf 'Install OpenIDEA kiro-cli 1.1.0 for before/after code metrics? [y/N] '
+    IFS= read -r answer </dev/tty || answer=
+    case "$answer" in y|Y|yes|YES|Yes) kiro=1 ;; esac
+fi
+if [ "$kiro" = 1 ]; then
+    install_kiro
 fi
 
 case ":$PATH:" in

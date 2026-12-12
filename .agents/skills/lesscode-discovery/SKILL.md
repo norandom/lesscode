@@ -1,6 +1,6 @@
 ---
 name: lesscode-discovery
-description: Survey repository components and language boundaries, assess support, then find and test behavior-preserving code compression by identifying complete responsibilities, comparing existing capabilities and shared implementations, and measuring whole replacements. Use for grown-code simplification and empirical less-code trials.
+description: Onboard brownfield projects with before-and-after code metrics. Survey repository components and language boundaries, assess support, then find and test behavior-preserving code compression by identifying complete responsibilities, comparing existing capabilities and shared implementations, and measuring whole replacements. Use for grown-code simplification and empirical less-code trials.
 ---
 
 # Less code, same behavior
@@ -46,6 +46,16 @@ this assessment into each following skill and refresh it when the scope changes.
 For example, finding two Python utilities in a repository with a web client,
 a compiled service and a worker is only a starting point. Inspect how the
 components run and communicate before choosing any of them.
+
+## Brownfield onboarding
+
+When onboarding existing code, follow the [OpenIDEA Kiro checklist](references/brownfield.md).
+Before edits, verify the actual CLI, run `kiro-cli code config` and
+`kiro-cli code check --all --show-highest`, then carry the revision, coverage
+and existing findings into the chosen skill. If the CLI or project setup is
+missing, use the checklist's setup path. After a change compare with
+`kiro-cli code check --changed <base-sha>`. Report gaps separately from
+Lesscode's own results. Never reset a baseline to get a pass.
 
 ## Trace and measure the reviewed scope
 

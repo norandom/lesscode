@@ -128,6 +128,18 @@ These checks support a separate baseline and candidate comparison. Use fresh out
 | A6 | `surface check-syntax` | 4 | Performs a line-based syntax check of candidate files. Follow with A7 and project tests. |
 | A7 | `surface verify` | 4 | Checks the candidate against the public surface captured by A5. Test behavior separately. |
 
+## Optional OpenIDEA Kiro commands
+
+For [brownfield onboarding](agents.md#brownfield-onboarding), use the separate
+OpenIDEA executable. These commands do not call a model.
+
+| ID | Command | Phase | What it does and what follows |
+| --- | --- | --- | --- |
+| K1 | `kiro-cli code config` | 1 | Record limits, ignores and configuration digest before comparing. |
+| K2 | `kiro-cli code check` | 1, 4 | Start with `--all --show-highest`, then use `--changed BASE_SHA` to review tracked changes. Compare coverage with S1. |
+| K3 | `kiro-cli code baseline` | 1 | Writes a persistent reference. Use only after owner agreement when a revision is unsuitable. |
+| K4 | `kiro-cli check` | 5 | Audits specs. H4 can call it with `--feature` if installed in the project's `tools/bin`. |
+
 ## Git hooks
 
 Choose one hook for a repository. The install commands write a Git hook. Installing skills leaves hooks alone.
