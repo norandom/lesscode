@@ -17,6 +17,32 @@ The IDs are lookup keys. Most changes use only a few rows. Stop after phase 1 fo
 For a normal edit, review the scope, plan, add missing tests, declare one step, change the code,
 check it and record the result. A failed check sends you back to the change or the tests.
 
+## How one skill leads to the next
+
+Start with the behavior and say how far you want to go. You can also start
+directly with any skill below. The agent should use the evidence you already
+have and explain the next action. You do not need to memorize a sequence.
+
+> Trace checkout discounts. Tell me what you found and which step you recommend.
+> Stop before editing.
+
+For example, the agent might find two discount calculations and no test for
+an expired coupon. It should recommend testing expiry first and stop. To continue,
+say “Add the missing test only” or “Check the expiry case, then simplify the
+duplicate calculation within the agreed scope.”
+
+- **One missed case** can often be pinned inside a checked refactor.
+- **Several under-tested functions** may need a tests-only branch. After a successful
+  protection result and the owner's merge, resume the original change on the merged base.
+- **Conflicting state** calls for a before-and-after table of writable and tested states.
+  **Mixed decisions and I/O** call for checking the decision separately from the effects.
+- **A failed or incomplete check** should lead to an explanation and a specific repair.
+  The agent must leave required approvals and merges to the owner.
+
+These are agent instructions. The CLI runs individual commands. If your client cannot
+load the next skill automatically, invoke the recommended skill by name and pass along
+the behavior, revision, files, tests, results and unresolved question.
+
 ## Skills
 
 Use the name in a prompt, for example `$lesscode-discovery Trace checkout discounts. Stop before editing.`

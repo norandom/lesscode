@@ -5,6 +5,23 @@ description: Protect the code a person is about to make smaller, before any of i
 
 # Protect before you reduce
 
+## Guide a tests-only stage
+
+Tell the user which functions need protection, what the tests missed and which
+change is waiting. Keep the originating skill and its next phase with the plan,
+revision and selected functions. For a direct request, establish that scope
+with [lesscode-discovery](../lesscode-discovery/SKILL.md) and make the plan.
+Reuse a matching plan when available. Group updates around scope, test evidence,
+owner review and result. Keep the exact phase 10 output separate from advice.
+
+On a waiting or incomplete result, identify the unresolved task or missing
+evidence and stay in this stage. Only after exit 0 and the owner's merge may
+the caller resume on the merged base with the result path and remaining limits.
+For a tests-only request, finish with the result and merge guidance. Never start
+a production edit just because protection passed.
+
+## Trace the responsibility
+
 For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
 described in `lesscode-discovery`. Verify indirect test leads with actual behavioral checks.
 Trace manually when unavailable or incomplete.
@@ -381,9 +398,9 @@ On exit 0 and 1 the command writes `protection.json` beside the declaration. Fil
 section of `tasks.md` from the output, and commit both. `protection.json` is what a later reader
 finds without the run.
 
-On exit 0 the next step is the reduction of a chosen function, declared as a step of its own
-([refactor-in-steps](../refactor-in-steps/SKILL.md)). It is not part of this walk and not on this
-branch.
+After exit 0, propose a separate reduction on a new branch after the merge.
+Return to the originating skill, or use [refactor-in-steps](../refactor-in-steps/SKILL.md)
+for a standalone reduction.
 
 ### Phase 11: the merge
 

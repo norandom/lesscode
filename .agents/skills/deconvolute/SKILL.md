@@ -5,6 +5,23 @@ description: Deconvolute coupled imperative and stateful code into isolated pure
 
 # State-Boundary Deconvolution Skill
 
+## Guide the split between decisions and effects
+
+Use the scope from [lesscode-discovery](../lesscode-discovery/SKILL.md) or trace
+it once in phase 1. Show the user which decision can move, which effects must
+stay in order and which test would catch a mistake. For analysis only, stop
+with that proposal. If the real issue is conflicting state combinations, pass
+the writers and consumers to [untangle-state](../untangle-state/SKILL.md).
+
+For an authorized checked change, use [refactor-in-steps](../refactor-in-steps/SKILL.md)
+to plan, declare and protect the change before phase 2. Make the split as its
+edit, then complete phases 3–6 and the step check. Report each finding and the
+next action. If behavior diverges, show the smallest failing case and revisit
+the split. Finish with whole-scope cost, test gaps and the verdict. Push only
+when authorized.
+
+## Trace the responsibility
+
 For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
 described in `lesscode-discovery`. Review imports, helpers and external calls before separating effects.
 Trace manually when unavailable or incomplete.

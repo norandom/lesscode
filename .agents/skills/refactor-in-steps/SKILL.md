@@ -5,6 +5,23 @@ description: Walk one small refactoring through lesscode's checked steps (plan, 
 
 # Refactoring in checked steps
 
+## Guide one change
+
+Tell the user which behavior you are preserving and which change you will check.
+Reuse the reviewed scope from [lesscode-discovery](../lesscode-discovery/SKILL.md)
+or fill in missing evidence before phase 1. Carry forward the current plan only
+if the source, tests and configuration still match. At each transition, report
+the finding and the next action in plain language. Respect a review-only request.
+
+For one or two gaps, pin them in phase 3. For a separate protection stage, pass
+the plan, functions and proposed edit to [protect-before-reduce](../protect-before-reduce/SKILL.md).
+Resume at declaration after a successful result and the owner's merge, refreshing
+stale evidence first. On refusal, name the failed check and the phase to revisit.
+After the guard, report remaining risks and return to the originating skill for
+its final comparison. Leave the merge decision to the owner.
+
+## Trace the responsibility
+
 For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
 described in `lesscode-discovery`. Check the suggested callers before declaring the plan.
 Trace manually when unavailable or incomplete.

@@ -5,6 +5,24 @@ description: Take one type or one subsystem of grown code through the loop of st
 
 # Untangling state: measure, test, rework, judge
 
+## Guide the state change
+
+Carry in the reviewed scope from [lesscode-discovery](../lesscode-discovery/SKILL.md)
+or identify the owner, writers and readers once. Tell the user which combinations
+can be written, which you observed and which tests exercise them. At each phase
+explain the gap and the next action. For analysis only, stop with the proposed
+transition and its risks.
+
+If phase 4 needs a separate protection stage, pass the plan, functions and intended
+transition to [protect-before-reduce](../protect-before-reduce/SKILL.md). Wait for
+exit 0 and the owner's merge, then refresh affected measurements and resume at
+phase 5. Use [refactor-in-steps](../refactor-in-steps/SKILL.md) for the declaration
+and verdict without repeating the plan unnecessarily. Return here for the phase 7
+table and the owner's decision. If tests cannot reach the code, use the separate
+approval procedure under “When no test can come first”.
+
+## Trace the responsibility
+
 For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
 described in `lesscode-discovery`. Verify receiver identity before associating writers and readers.
 Trace manually when unavailable or incomplete.

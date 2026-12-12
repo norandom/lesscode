@@ -57,6 +57,10 @@ Open a fresh agent session in your project and try this prompt.
 > callers, helpers, state changes and tests. Show what could disappear,
 > what would replace it and what the tests might miss. Stop before editing.
 
+The agent should explain what it found and recommend one next step. To continue,
+say “Add the missing tests only” or “Proceed with the proposed refactor and
+check it.” [See how the skills work together](docs/commands.md#how-one-skill-leads-to-the-next).
+
 ### What should run before every push?
 
 **Keep push checks fast. Run fault tests when the change needs them.** Start

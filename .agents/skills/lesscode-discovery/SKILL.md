@@ -5,6 +5,31 @@ description: Find and test behavior-preserving code compression by identifying c
 
 # Less code, same behavior
 
+## Guide the user from discovery to one next step
+
+Start by naming the behavior and the requested stopping point. At each change of phase,
+briefly say what you found, why it matters and what you recommend next. For example,
+"Checkout calls the discount helper twice. The tests cover valid coupons but miss expired
+ones. I recommend testing expiry before removing the duplicate call."
+
+Choose one route from the evidence. Do not send the user through every skill.
+
+- For one clear replacement with adequate coverage, use [refactor-in-steps](../refactor-in-steps/SKILL.md).
+- For decisions tangled with I/O, use [deconvolute](../deconvolute/SKILL.md).
+- For conflicting flags or scattered writes, use [untangle-state](../untangle-state/SKILL.md).
+- If protection is the goal or a current plan shows several relevant missed faults,
+  use [protect-before-reduce](../protect-before-reduce/SKILL.md) before the proposed change.
+- If the goal is reduction and nothing can safely disappear, explain why and stop.
+
+Carry forward the goal, revision, related files, tests, unknowns, evidence paths and
+the next unfinished action. For discovery only, give the recommendation and stop.
+Otherwise read the selected instructions and resume at the first unfinished phase.
+Stay within authorization. A reference back to discovery just reuses this scope. Ask only for a missing decision
+or required approval. If the skill is unavailable, name it and give the next concrete
+action. Never claim that a suggested command ran.
+
+## Trace the responsibility
+
 For Python with Lesscode 2.4.0+, start from one observable function and try
 `lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount`.
 Adapt the paths to disjoint source and test roots. Use `--line` to resolve
