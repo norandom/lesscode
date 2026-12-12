@@ -73,3 +73,28 @@ fn discovery_refuses_truncation() {
     a.write("src/extra.py", "pass");
     assert!(a.read().err().unwrap().0.contains("truncated"));
 }
+
+use lesscode_core::scope::discovery::index::Index;
+#[test]
+fn discovery_qualifies_owners_and_requires_a_unique_seed() {
+    let a = Fixture::new("index");
+    let path = "src/pkg/api.py";
+    a.write(path,"class A:\n def load(self):\n  def nested():\n   work()\n  return nested()\nclass B:\n def load(self): return work()\nboot()\n");
+    let idx = Index::build(&a.read().unwrap()).unwrap();
+    assert!(idx
+        .seed(path, "load", None)
+        .unwrap_err()
+        .0
+        .contains("--line"));
+    assert_eq!(idx.seed(path, "load", Some(7)).unwrap().owner, "B");
+    assert!(idx.seed(path, "missing", None).is_err());
+    assert_eq!(
+        idx.calls
+            .iter()
+            .map(|c| c.owner.as_str())
+            .collect::<Vec<_>>(),
+        ["A.load.nested", "A.load", "B.load", "<module>"]
+    );
+    a.write("tests/check.py", "def bad(");
+    assert!(Index::build(&a.read().unwrap()).is_err());
+}

@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/discovery/index.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "Qualified Python source locations and enclosing declarations",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

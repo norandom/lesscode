@@ -26,7 +26,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
   bytes and paths, 100 vs 101 files, non-Python exclusions and missing roots.
   Never import a specimen. A fixture with top-level side effects must leave
   no marker.
-- [ ] **1.2 Locate a unique declaration and index calls** (2, 4).
+- [x] **1.2 Locate a unique declaration and index calls** (2, 4).
   Reuse the Python pack, driver tree and function ranges. Record class
   and function owners, physical path and span for each direct call,
   distinguishing a module caller. Support file, name and optional line.

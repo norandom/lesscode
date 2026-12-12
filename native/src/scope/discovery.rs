@@ -154,3 +154,4 @@ impl Inventory {
         Ok(id)
     }
 }
+pub mod index;
