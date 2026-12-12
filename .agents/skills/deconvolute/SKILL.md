@@ -5,6 +5,10 @@ description: Deconvolute coupled imperative and stateful code into isolated pure
 
 # State-Boundary Deconvolution Skill
 
+For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
+described in `lesscode-discovery`. Review imports, helpers and external calls before separating effects.
+Trace manually when unavailable or incomplete.
+
 Start with one responsibility from `lesscode-discovery`. Trace callers, helpers,
 state writes and tests. Run `lesscode-core deconvolute measure-scope --lang python --root . --file checkout.py --file pricing.py`
 with the actual language and related files together. Separate runs lose cross-file

@@ -5,6 +5,10 @@ description: Walk one small refactoring through lesscode's checked steps (plan, 
 
 # Refactoring in checked steps
 
+For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
+described in `lesscode-discovery`. Check the suggested callers before declaring the plan.
+Trace manually when unavailable or incomplete.
+
 Before planning, trace one responsibility through its callers, helpers and tests.
 Configure related production files together and list test paths separately. Separate
 plans per file miss cross-file callers. Include relevant callers within the

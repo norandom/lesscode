@@ -64,6 +64,42 @@ Copy this guidance into your project's agent instructions if you want it active 
 > miss faults. Compare the whole replacement, including new helpers, wrappers and changed
 > callers. Report what the tests missed and any limits on the scope.
 
+### Find a Python responsibility
+
+With Lesscode 2.4.0 or later, start from a function whose behavior you can
+describe. For example, suppose checkout calls apply_discount in src/pricing.py.
+Run this at the project root with separate src and tests directories.
+
+```sh
+lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount
+```
+
+The command reads up to 100 Python files without executing them. Repeat
+`--source-root` and `--test-root` for disjoint trees. Use repository-relative
+paths with forward slashes. Add `--line` with the declaration line for
+duplicate names. Include manifest or lock files with repeated `--reference`.
+Pass the returned `snapshot` back as `--expect-snapshot` to detect stale inputs.
+
+1. Inspect `calls.incoming`, `calls.outgoing` and `exports`. A target with
+   an unresolved resolver status and import evidence is a suggestion.
+   Check its import lines and any competing `calls.alternatives`.
+2. Read `calls.direct_tests` separately from `leads.indirect_tests`.
+   Inspect assignment sites and field mentions, especially different
+   receivers. Neither a name match nor a test call proves protection.
+3. Review exclusions, missing runtime contracts and calls beyond the
+   first hop. Record additions and omissions. The JSON always requires
+   review. A failed or truncated scan is insufficient for scope selection.
+
+After confirming checkout and pricing belong together, measure both.
+
+```sh
+lesscode-core deconvolute measure-scope --lang python --root . --file src/checkout.py --file src/pricing.py
+```
+
+Use the same reviewed production paths in the plan and list tests separately.
+For larger trees, other languages or binaries without discover, trace the
+relationships manually. Do not silently drop files to meet the limit.
+
 ### Why the files belong together
 
 Suppose `checkout.py` calls `apply_discount` in `pricing.py`. Give the

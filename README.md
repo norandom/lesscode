@@ -72,6 +72,7 @@ to a model endpoint you configure.)
 | --- | --- | --- |
 | Is this rewrite a substantial reduction or a cosmetic one? | `deconvolute density` | Python, TypeScript, Java, Rust |
 | Where does this file decide behaviour and write state? | `deconvolute analyze` | Python, TypeScript, Java, Rust |
+| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/agents.md#find-a-python-responsibility) | Python, up to 100 files |
 | Which functions of these files call which, by name? | `deconvolute measure-scope` | Python, TypeScript, Java, Rust |
 | Do two versions of a piece of behaviour differ inside stated ranges? | `deconvolute bound-check` | any language; you supply the expressions, the commands and an SMT solver |
 | Which small faults can be planted in this file? | `deconvolute mutate` | Python, TypeScript, Java, Rust |

@@ -5,6 +5,16 @@ description: Find and test behavior-preserving code compression by identifying c
 
 # Less code, same behavior
 
+For Python with Lesscode 2.4.0+, start from one observable function and try
+`lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount`.
+Adapt the paths to disjoint source and test roots. Use `--line` to resolve
+duplicate names. Review import evidence and alternatives, indirect tests,
+assignments and field mentions. The scan covers one direct hop and up to
+100 Python files. Verify missing callers and receiver identity yourself.
+Use the reviewed production files together for measurement and planning,
+with separate tests. On older versions, unsupported languages or incomplete
+scans, trace the responsibility manually.
+
 Never run a file-by-file sweep to decide what shrank. Pass related files together
 to `deconvolute measure-scope` so cross-file calls are visible. A helper moved out
 of one file still counts toward the replacement.

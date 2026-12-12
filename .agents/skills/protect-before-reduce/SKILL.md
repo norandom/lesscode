@@ -5,6 +5,10 @@ description: Protect the code a person is about to make smaller, before any of i
 
 # Protect before you reduce
 
+For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
+described in `lesscode-discovery`. Verify indirect test leads with actual behavioral checks.
+Trace manually when unavailable or incomplete.
+
 Check that the plan covers the responsibility across files. Trace callers and
 helpers together before selecting functions. Separate file runs miss cross-file
 calls. Pin observable behavior at the boundary, even when the fault is in a helper.

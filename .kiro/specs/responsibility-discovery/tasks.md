@@ -74,7 +74,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
   site, both static callers, the kwargs helper, test and export, all debug
   locations and no false direct targets. Check all exclusions and controls.
   Record observed misses separately. Block release on a regression.
-- [ ] **3.2 Package the reviewed workflow** (5, release direction).
+- [x] **3.2 Package the reviewed workflow** (5, release direction).
   Update the five existing skills where relevant, docs/agents.md and the
   README. Demonstrate seed selection, uncertainty review, separate test
   paths and matching production paths in joint measure-scope and the plan.

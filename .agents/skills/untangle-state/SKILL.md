@@ -5,6 +5,10 @@ description: Take one type or one subsystem of grown code through the loop of st
 
 # Untangling state: measure, test, rework, judge
 
+For Python, use `lesscode-core deconvolute discover` from version 2.4.0 as
+described in `lesscode-discovery`. Verify receiver identity before associating writers and readers.
+Trace manually when unavailable or incomplete.
+
 Trace the state owner, all writers, consumers and tests across files before
 planning. Measure related files together. Independent file totals can hide a
 transition split across modules or state moved into a helper.
