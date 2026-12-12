@@ -70,7 +70,7 @@ jobs:
             "$bin" --version
             cp "$bin" LICENSE "$crate/LICENSES.md" "$crate/THIRD_PARTY_NOTICES.txt" "$stage/"
             if [ "$binary" = lesscode-core ]; then
-              git archive HEAD .agents/skills scripts/install-skills.py docs/agents.md LICENSE | tar -xf - -C "$stage"
+              git -c core.autocrlf=false archive HEAD .agents/skills scripts/install-skills.py docs/agents.md LICENSE | (cd "$stage" && tar -xf -)
             fi
             (
               cd "$RUNNER_TEMP"

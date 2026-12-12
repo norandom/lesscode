@@ -27,3 +27,13 @@ No D: mount. Workspace had 279 GiB free and Docker storage 242 GiB.
 The disposable containers lesscode-v24 and lesscode-skills24 can be
 removed after testing. Retain the 47 MiB of local release material
 at /tmp/lc24-package for verification and the evidence listed in 116.
+
+## Packaging follow-up
+
+The [first manual build](https://github.com/norandom/lesscode/actions/runs/49007696158)
+failed during Windows packaging after the binaries compiled. Git Bash tar
+could not enter the drive-qualified staging path with -C. The workflow now
+changes directory in the shell before extracting on standard input and
+disables automatic CRLF conversion for that archive. The staged skill trees
+and installer matched the checkout in a local replay. Verify the replacement
+manual build before tagging.
