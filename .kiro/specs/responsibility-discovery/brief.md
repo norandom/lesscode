@@ -1,5 +1,7 @@
 # Responsibility discovery
 
+Current status · The owner approved the [design](design.md) for v2.4.0. The [implementation plan](tasks.md) awaits review.
+
 **Initial RD1 decision · revise the discovery hypothesis.** A seed and its immediate
 callers can focus inspection. A maintainer still has to reconstruct which
 definitions, contracts and effects belong together. Review the

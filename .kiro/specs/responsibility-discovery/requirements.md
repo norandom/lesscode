@@ -38,3 +38,7 @@ relationships, align reviewed files with the plan and fall back to manual
 tracing on older binaries or unsupported languages. Verify the packaged
 workflow and platform builds before publication. See the [Flask trial](rd8-gate.md)
 and [proposed design](design.md).
+
+The owner approved the combined feature scope and subsequently the
+Python-first design on 2026-12-12. [Task planning](tasks.md) is authorized.
+Implementation awaits plan review.

@@ -1,6 +1,6 @@
-# Responsibility discovery for v2.4.0 · proposed design
+# Responsibility discovery for v2.4.0 · approved design
 
-**Pending owner review.** The owner approved targeting a combined release
+**Approved by the owner on 2026-12-12** with the direction to proceed to task planning. The owner approved targeting a combined release
 with discovery and agent integration. [R222](../../../docs/research/2026-12-12/05-flask-seeds.md)
 supports a Python-first, read-only command. No specimen installation,
 network use, code execution or new parsing dependency during discovery.
@@ -85,5 +85,4 @@ the release environment is separate. No upstream Flask code ships.
 | Existing [native core](../deconvolution-native-core/spec.json) has a distinct approved unlock. | No changes to its verifier, policies or approvals. | Native maintainers |
 
 The 100-file default follows the experimental budget. Large repositories,
-indirect dispatch and additional languages remain open. No task generation
-until the design has been reviewed.
+indirect dispatch and additional languages remain open. See the [task plan](tasks.md).

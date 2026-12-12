@@ -2,7 +2,7 @@
 
 ## Latest · R222 Two Flask seeds find eight direct calls (2026-12-12)
 
-[R222](2026-12-12/05-flask-seeds.md) records two failed probes, the revised result and a separate manual reduction with 283 passing cases per arm. [Design](../../.kiro/specs/responsibility-discovery/design.md) awaits review.
+[R222](2026-12-12/05-flask-seeds.md) records two failed probes, the revised result and a separate manual reduction with 283 passing cases per arm. The [design](../../.kiro/specs/responsibility-discovery/design.md) was approved for task planning.
 
 ## R221 Explicit imports explain six open calls (2026-12-12)
 
