@@ -70,8 +70,29 @@ impl Inventory {
                 result.roots.insert(path.clone(), role.into());
             }
         }
+        result.scan(root, &mut names)?;
+        for path in references {
+            checked(root, path)?;
+            check_spelling(&mut names, path)?;
+            if !root.join(path).is_file() {
+                return Err(error(format!("invalid reference: {path}")));
+            }
+            result.references.insert(
+                path.clone(),
+                digest(&fs::read(root.join(path)).map_err(error)?),
+            );
+        }
+        result.excluded.sort();
+        Ok(result)
+    }
+
+    fn scan(
+        &mut self,
+        root: &Path,
+        names: &mut BTreeMap<String, String>,
+    ) -> Result<(), ScopeError> {
         let mut modules = BTreeMap::new();
-        for (base, role) in result.roots.clone() {
+        for (base, role) in self.roots.clone() {
             let mut dirs = vec![base.clone()];
             while let Some(dir) = dirs.pop() {
                 let mut entries = fs::read_dir(root.join(&dir))
@@ -88,7 +109,7 @@ impl Inventory {
                         format!("{dir}/{name}")
                     };
                     validate_path(&path, false)?;
-                    check_spelling(&mut names, &path)?;
+                    check_spelling(names, &path)?;
                     let full = root.join(&path);
                     let meta = reject_link(&full)?;
                     if meta.is_dir() {
@@ -99,10 +120,10 @@ impl Inventory {
                         return Err(error(format!("not a regular file: {path}")));
                     }
                     if !path.ends_with(".py") {
-                        result.excluded.push(path);
+                        self.excluded.push(path);
                         continue;
                     }
-                    if result.files.len() == LIMIT {
+                    if self.files.len() == LIMIT {
                         return Err(error(format!(
                             "discovery truncated after {LIMIT} Python files at {path}"
                         )));
@@ -119,7 +140,7 @@ impl Inventory {
                     }
                     let text =
                         fs::read_to_string(full).map_err(|e| error(format!("{path}: {e}")))?;
-                    result.files.insert(
+                    self.files.insert(
                         path,
                         File {
                             role: role.clone(),
@@ -131,21 +152,8 @@ impl Inventory {
                 }
             }
         }
-        for path in references {
-            checked(root, path)?;
-            check_spelling(&mut names, path)?;
-            if !root.join(path).is_file() {
-                return Err(error(format!("invalid reference: {path}")));
-            }
-            result.references.insert(
-                path.clone(),
-                digest(&fs::read(root.join(path)).map_err(error)?),
-            );
-        }
-        result.excluded.sort();
-        Ok(result)
+        Ok(())
     }
-
     pub fn identity(&self, expected: Option<&str>) -> Result<String, ScopeError> {
         let id = digest(&serde_json::to_vec(&(SCHEMA, self)).map_err(error)?);
         if expected.is_some_and(|s| s != id) {

@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/paths.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "Shared normalized inventory paths and link checks",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/review.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

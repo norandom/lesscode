@@ -64,7 +64,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
 
 ## 3 · Command and agent workflow
 
-- [ ] **3.1 Expose the command and validate it from real seeds** (1–5).
+- [x] **3.1 Expose the command and validate it from real seeds** (1–5).
   Add discover to native/src/cli_deconvolute.rs alongside MeasureScope.
   Implement the approved invocation, help, JSON stdout and nonzero error
   and truncation behavior. Reject unsupported languages. Verify repeated

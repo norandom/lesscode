@@ -210,3 +210,54 @@ fn discovery_distinguishes_field_mentions_and_indirect_tests() {
     assert_eq!(view.leads.indirect_tests.len(), 1);
     assert!(view.review_required && !view.complete && view.calls.direct_tests.is_empty());
 }
+
+#[test]
+fn discovery_command_is_read_only_stable_and_rejects_stale_scans() {
+    let a = Fixture::new("cli");
+    a.write(
+        "src/pkg/api.py",
+        "raise Exception('not executed')\ndef read(): return 1\n",
+    );
+    let invoke = |lang: &str, extra: &[&str]| {
+        std::process::Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+            .args(["deconvolute", "discover", "--root"])
+            .arg(&a.0)
+            .args([
+                "--lang",
+                lang,
+                "--source-root",
+                "src",
+                "--test-root",
+                "tests",
+                "--reference",
+                "pyproject.toml",
+                "--file",
+                "src/pkg/api.py",
+                "--function",
+                "read",
+            ])
+            .args(extra)
+            .output()
+            .unwrap()
+    };
+    let first = invoke("python", &[]);
+    assert!(
+        first.status.success() && first.stderr.is_empty(),
+        "{:?}",
+        first
+    );
+    assert_eq!(first.stdout, invoke("python", &[]).stdout);
+    let report: serde_json::Value = serde_json::from_slice(&first.stdout).unwrap();
+    assert_eq!(report["receipt"], "responsibility-discovery-v1");
+    assert_eq!(report["complete"], false);
+    assert_eq!(report["visited"], 2);
+    assert!(!String::from_utf8_lossy(&first.stdout).contains("not executed"));
+    assert!(!invoke("rust", &[]).status.success());
+    a.write("tests/check.py", "pass # changed");
+    let stale = invoke(
+        "python",
+        &["--expect-snapshot", report["snapshot"].as_str().unwrap()],
+    );
+    assert!(!stale.status.success() && stale.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&stale.stderr).contains("stale"));
+}

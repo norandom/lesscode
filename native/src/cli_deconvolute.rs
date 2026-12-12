@@ -19,6 +19,33 @@ pub mod cli_hook;
 
 #[derive(Subcommand, Debug, Clone)]
 pub enum DeconvoluteCommand {
+    /// Suggest a reviewable Python scope from one function. Reads up to 100 Python files.
+    Discover {
+        #[arg(long, value_parser = ["python"])]
+        lang: String,
+        /// Repository root. Other paths are relative to it.
+        #[arg(long)]
+        root: PathBuf,
+        /// Python import root. Repeat for disjoint trees.
+        #[arg(long, required = true)]
+        source_root: Vec<String>,
+        /// Separate test directory. Repeat for disjoint trees.
+        #[arg(long)]
+        test_root: Vec<String>,
+        /// Include a manifest or lock file in the snapshot. Repeat as needed.
+        #[arg(long)]
+        reference: Vec<String>,
+        #[arg(long)]
+        file: String,
+        #[arg(long)]
+        function: String,
+        /// One-based declaration line when the name alone is ambiguous.
+        #[arg(long)]
+        line: Option<usize>,
+        /// Refuse a changed inventory before producing suggestions.
+        #[arg(long)]
+        expect_snapshot: Option<String>,
+    },
     /// List the sites, state writes, function boundaries and declared gaps of a file.
     Analyze {
         #[arg(long)]
@@ -151,6 +178,30 @@ fn normalize_lang(lang: &str) -> Result<&'static str, String> {
 
 pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
     match cmd {
+        DeconvoluteCommand::Discover {
+            root,
+            source_root,
+            test_root,
+            reference,
+            file,
+            function,
+            line,
+            expect_snapshot,
+            ..
+        } => {
+            let inventory = crate::scope::discovery::Inventory::read(
+                &root,
+                &source_root,
+                &test_root,
+                &reference,
+            )
+            .map_err(|e| e.to_string())?;
+            let report = inventory
+                .discover(&file, &function, line, expect_snapshot.as_deref())
+                .map_err(|e| e.to_string())?;
+            emit_json(&report, None)?;
+            Ok(0)
+        }
         DeconvoluteCommand::Analyze {
             lang,
             source,

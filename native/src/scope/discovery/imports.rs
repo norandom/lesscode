@@ -127,6 +127,15 @@ impl Names {
 }
 
 impl Inventory {
+    fn definition(&self, index: &Index, module: &str, name: &str) -> Option<Site> {
+        let path = format!("{module}.py");
+        let mut targets = index.definitions.iter().filter(|d| {
+            d.owner == "<module>" && d.spelling == name && self.files[&d.file].module_path == path
+        });
+        let first = targets.next()?;
+        targets.next().is_none().then(|| first.clone())
+    }
+
     /// Keep a link only if the import chain ends at this exact top-level declaration.
     pub fn explain(&self, index: &Index, seed: &Site, view: &mut Neighborhood) -> Vec<Site> {
         let mut exports = Vec::new();
@@ -148,7 +157,7 @@ impl Inventory {
                 }
                 packages.insert(pkg, path);
             }
-            names.insert(path, file);
+            names.insert(path.clone(), file);
         }
         if index
             .definitions
@@ -162,49 +171,15 @@ impl Inventory {
         for edge in std::mem::take(&mut view.alternatives) {
             let mut edge = edge;
             let call = &edge.call;
-            let evidence = || {
-                let file = &names[&call.file];
-                let (local, attr) = match call.spelling.split_once('.') {
-                    Some((receiver, attr)) if attr == seed.spelling => (receiver, Some(attr)),
-                    Some(_) => return None,
-                    None => (call.spelling.as_str(), None),
-                };
-                let (origin, sites) = file.unique(local)?;
-                if sites.iter().any(|s| s.line >= call.line)
-                    || file.blocked.contains(&call.spelling)
-                {
-                    return None;
-                }
-                let mut links = sites.to_vec();
-                if let Some(member) = attr {
-                    if let Some(path) = packages.get(origin) {
-                        let (export, at) = names[*path].unique(member)?;
-                        if export != wanted {
-                            return None;
-                        }
-                        links.extend_from_slice(at);
-                    } else {
-                        if origin != module {
-                            return None;
-                        }
-                        if let Some((parent, child)) = origin.rsplit_once('/') {
-                            let package = &names[*packages.get(parent)?];
-                            if package.wildcard
-                                || package.blocked.contains(child)
-                                || package.imports.contains_key(child)
-                            {
-                                return None;
-                            }
-                        }
-                    }
-                } else if origin != wanted {
-                    return None;
-                }
-                Some(links)
-            };
-            if let Some(links) = evidence().filter(|_| edge.target.is_none()) {
-                edge.target = Some(seed.clone());
+            let evidence = witness(call, &names, &packages);
+            if let Some((destination, links)) = evidence.filter(|_| edge.target.is_none()) {
                 edge.evidence = links;
+                if destination != module {
+                    edge.target = self.definition(index, &destination, &seed.spelling);
+                    view.alternatives.push(edge);
+                    continue;
+                }
+                edge.target = Some(seed.clone());
                 if self.files[&call.file].role == "test" {
                     view.direct_tests.push(edge);
                 } else {
@@ -218,4 +193,52 @@ impl Inventory {
         view.direct_tests.sort_by(|a, b| a.call.cmp(&b.call));
         exports
     }
+}
+
+fn witness(
+    call: &Site,
+    names: &BTreeMap<String, Names>,
+    packages: &BTreeMap<&str, &String>,
+) -> Option<(String, Vec<Site>)> {
+    let file = &names[&call.file];
+    let (local, attr) = match call.spelling.split_once('.') {
+        Some((receiver, attr)) if !attr.contains('.') => (receiver, Some(attr)),
+        Some(_) => return None,
+        None => (call.spelling.as_str(), None),
+    };
+    let (origin, sites) = file.unique(local)?;
+    if sites.iter().any(|s| s.line >= call.line) || file.blocked.contains(&call.spelling) {
+        return None;
+    }
+    let mut links = sites.to_vec();
+    let destination;
+    if let Some(member) = attr {
+        if let Some(path) = packages.get(origin) {
+            let (export, at) = names[*path].unique(member)?;
+            let (base, symbol) = export.rsplit_once('/')?;
+            if symbol != member {
+                return None;
+            }
+            destination = base;
+            links.extend_from_slice(at);
+        } else {
+            destination = origin;
+            if let Some((parent, child)) = origin.rsplit_once('/') {
+                let package = &names[*packages.get(parent)?];
+                if package.wildcard
+                    || package.blocked.contains(child)
+                    || package.imports.contains_key(child)
+                {
+                    return None;
+                }
+            }
+        }
+    } else {
+        let (base, symbol) = origin.rsplit_once('/')?;
+        if symbol != local {
+            return None;
+        }
+        destination = base;
+    }
+    Some((destination.into(), links))
 }
