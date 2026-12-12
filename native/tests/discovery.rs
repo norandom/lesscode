@@ -184,3 +184,29 @@ fn discovery_import_witnesses_are_conservative() {
     assert!(links(simple, "").is_empty());
     assert!(links("from pkg import api as p\np.f()", "import other as api").is_empty());
 }
+
+#[test]
+fn discovery_distinguishes_field_mentions_and_indirect_tests() {
+    let a = Fixture::new("state");
+    a.write("src/pkg/api.py","def fmt(): return 1\nclass Error:\n def load(self):\n  self.value: int = fmt()\n def display(self): return self.value\n");
+    a.write(
+        "tests/check.py",
+        "def test_display():\n obj.load()\n assert obj.value\n",
+    );
+    let view = a
+        .read()
+        .unwrap()
+        .discover("src/pkg/api.py", "fmt", None, None)
+        .unwrap();
+    assert_eq!(view.leads.assignments.first().unwrap().line, 4);
+    assert_eq!(
+        view.leads.field_mentions.first().unwrap().owner,
+        "Error.display"
+    );
+    assert_eq!(
+        view.leads.other_receivers.first().unwrap().spelling,
+        "obj.value"
+    );
+    assert_eq!(view.leads.indirect_tests.len(), 1);
+    assert!(view.review_required && !view.complete && view.calls.direct_tests.is_empty());
+}

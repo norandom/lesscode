@@ -157,3 +157,4 @@ impl Inventory {
 pub mod edges;
 pub mod imports;
 pub mod index;
+pub mod review;

@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/discovery/review.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "Assignments, test leads and review-only discovery receipt",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/imports.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

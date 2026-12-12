@@ -53,7 +53,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
   roots and unrelated inner imports. Recover all six missing positive
   links without redirecting the six Werkzeug wrapper calls. Require a
   reviewable unknown for contested targets. No runtime dispatch claims.
-- [ ] **2.3 Separate state and test leads** (3, 4, 5).
+- [x] **2.3 Separate state and test leads** (3, 4, 5).
   Connect direct assignments to the originating call. Distinguish field
   mentions from proven writes and flag uncertain receiver identity. Separate
   direct test calls from possible tests of a caller. Check Flask debug
