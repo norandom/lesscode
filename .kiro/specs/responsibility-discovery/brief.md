@@ -10,3 +10,8 @@ records the two real repositories and replay.
 The intended output is a proposed scope with reasons and unknowns for
 lesscode-discovery. Selecting a replacement and measuring it stay with the
 existing workflow. No design, implementation tasks or approvals are implied.
+
+[Follow-up R219](../../../docs/research/2026-12-12/02-located-discovery.md)
+adds Werkzeug and tests declaration identity, aliases, package exports and
+inventory controls. The prototype uses a separate Python syntax pass.
+Native reproduction of those results remains open.

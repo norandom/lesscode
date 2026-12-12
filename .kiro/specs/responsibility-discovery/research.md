@@ -29,3 +29,14 @@ Freeze an independent file inventory and hand-labeled source spans before
 another bounded experiment. Include an unrelated same-name method and a
 nested package with relative imports. Reject silent misses and unsupported
 certainty. This question precedes any production design.
+
+## Follow-up evidence
+
+[R219](../../../docs/research/2026-12-12/02-located-discovery.md) tested
+the [RD2 and RD3 checks](rd2-gate.md). The same-name wrapper in Werkzeug
+demonstrates why filtering native edges alone loses genuine calls. Starting
+from package bindings and declaration ranges recovered the wrapper in a
+separate Python prototype. One explicit re-export recovered Click's test.
+A stored field match is only a possible reader. Reviewers also need the
+unresolved alternatives and outgoing contract owners. Native fidelity,
+shadowing, alias ambiguity and evidence of useful removal remain open.

@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R218 Immediate calls miss caller identity and public exports (2026-12-12)
+## Latest · R219 Locations separate callers, and one export explains five test calls (2026-12-12)
+
+[R219](2026-12-12/02-located-discovery.md) compares native calls with a Python syntax probe on three repositories. [RD2 and RD3](../../.kiro/specs/responsibility-discovery/rd2-gate.md) leave native fidelity open.
+
+## R218 Immediate calls miss caller identity and public exports (2026-12-12)
 
 [R218](2026-12-12/01-responsibility-discovery.md) records two Python repositories, a missing-file control and root-sensitive import evidence. [Responsibility discovery](../../.kiro/specs/responsibility-discovery/brief.md) remains provisional.
 
