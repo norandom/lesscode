@@ -98,3 +98,34 @@ fn discovery_qualifies_owners_and_requires_a_unique_seed() {
     a.write("tests/check.py", "def bad(");
     assert!(Index::build(&a.read().unwrap()).is_err());
 }
+
+#[test]
+fn discovery_joins_call_layers_without_assuming_method_dispatch() {
+    let a = Fixture::new("edges");
+    a.write(
+        "src/pkg/api.py",
+        "def helper(): pass\ndef read():\n helper()\n remote()\n",
+    );
+    a.write(
+        "src/pkg/use.py",
+        "from .api import read as load\ndef entry(): load()\n",
+    );
+    a.write(
+        "tests/check.py",
+        "from pkg.api import read\ndef test_read(): read()\nobj.read()\n",
+    );
+    a.write(
+        "tests/direct.py",
+        "from pkg.api import read\ndef test_direct(): read()\n",
+    );
+    let inv = a.read().unwrap();
+    let idx = Index::build(&inv).unwrap();
+    let view = inv.neighborhood(&idx, idx.seed("src/pkg/api.py", "read", None).unwrap());
+    assert_eq!(view.incoming[0].call.spelling, "load");
+    assert_eq!(view.outgoing[0].target.as_ref().unwrap().spelling, "helper");
+    assert_eq!(view.outgoing[1].resolver, "unresolved");
+    assert_eq!(view.direct_tests.len(), 1);
+    assert_eq!(view.alternatives[0].call.spelling, "read");
+    assert_eq!(view.alternatives[0].resolver, "unresolved");
+    assert_eq!(view.alternatives[1].call.spelling, "obj.read");
+}

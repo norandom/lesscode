@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/discovery/edges.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "One-hop call evidence with original metric findings",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/index.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

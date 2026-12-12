@@ -154,4 +154,5 @@ impl Inventory {
         Ok(id)
     }
 }
+pub mod edges;
 pub mod index;

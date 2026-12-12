@@ -37,7 +37,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
 
 ## 2 · Responsibility evidence
 
-- [ ] **2.1 Find direct callers and helpers** (2, 4).
+- [x] **2.1 Find direct callers and helpers** (2, 4).
   Feed one joint source set into metrics::measure_call_layers. Retain
   resolved byte identities and unresolved findings separately. Restrict
   the reported neighborhood to the seed's incoming and outgoing calls.
