@@ -8,6 +8,7 @@
 #   LESSCODE_INSTALL_DIR  directory for the binaries
 #                         (default: %LOCALAPPDATA%\Programs\lesscode-core\bin)
 #   LESSCODE_ADD_TO_PATH  set to 1 to append the directory to the user PATH
+#   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
 #   LESSCODE_WITH_MODEL   set to 1 to install lesscode-model as well; the commands
 #                         that call a model (regenerate run) start it
 #
@@ -62,6 +63,21 @@ function Install-Binary([string]$binary, [string]$noticeDir) {
         foreach ($file in 'LICENSE', 'LICENSES.md', 'THIRD_PARTY_NOTICES.txt') {
             Copy-Item -Force -Path (Join-Path $work "$name\$file") -Destination $noticeDir
         }
+        if ($binary -eq 'lesscode-core' -and $env:LESSCODE_WITH_SKILLS -ne '0') {
+            $skills = Join-Path $work "$name/scripts/install-skills.py"
+            if (-not (Test-Path -LiteralPath $skills)) {
+                Write-Host 'This archive predates bundled skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
+            } elseif (Get-Command py -CommandType Application -ErrorAction SilentlyContinue) {
+                & py -3 -I $skills --global
+                if ($LASTEXITCODE -ne 0) { throw 'install.ps1: skill installation failed.' }
+            } elseif (Get-Command python -CommandType Application -ErrorAction SilentlyContinue |
+                      Where-Object { $_.Source -notmatch 'WindowsApps' }) {
+                & python -I $skills --global
+                if ($LASTEXITCODE -ne 0) { throw 'install.ps1: skill installation failed.' }
+            } else {
+                Write-Warning 'Skipped skills. Install Python 3.9+ and rerun the installer.'
+            }
+        }
     } finally {
         Remove-Item -Recurse -Force -Path $work -ErrorAction SilentlyContinue
     }
@@ -88,5 +104,3 @@ if (-not $onPath -and $env:LESSCODE_ADD_TO_PATH -eq '1') {
 } elseif (-not $onPath) {
     Write-Host "Add $installDir to PATH to run lesscode-core by name; the Git hook needs that."
 }
-
-Write-Host 'Coding agents also need the five skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'

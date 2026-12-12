@@ -59,3 +59,36 @@ def test_shared_directory_and_uploads(tmp_path):
                 assert archive.read(f"{name}/references/experiment-record.md")
             if name == "protect-before-reduce":
                 assert archive.read(f"{name}/templates/tasks.md")
+
+
+def personal(home, *clients):
+    import os
+    env = dict(os.environ, HOME=str(home), USERPROFILE=str(home))
+    return subprocess.run([sys.executable, "-I", SCRIPT, "--global", *clients],
+                          env=env, text=True, capture_output=True)
+
+
+def test_global_detects_profiles_and_preserves_local_changes(tmp_path):
+    profiles = [".claude", ".zcode", ".gemini/config"]
+    for profile in profiles:
+        (tmp_path / profile).mkdir(parents=True)
+    for _ in range(2):
+        result = personal(tmp_path)
+        assert result.returncode == 0, result.stderr
+    for profile in profiles + [".agents"]:
+        root = tmp_path / profile / "skills"
+        assert {p.parent.name for p in root.glob("*/SKILL.md")} == NAMES
+        assert (root / "protect-before-reduce/templates/tasks.md").is_file()
+    local = tmp_path / ".zcode/skills/deconvolute/SKILL.md"
+    local.write_text("custom")
+    assert personal(tmp_path).returncode != 0
+    assert local.read_text() == "custom"
+
+
+def test_global_limits_destinations(tmp_path):
+    assert personal(tmp_path, "claude-desktop").returncode != 0
+    assert personal(tmp_path, "unknown").returncode != 0
+    assert personal(tmp_path, "vibe", "opencode", "codex").returncode == 0
+    assert list(tmp_path.iterdir()) == [tmp_path / ".agents"]
+    assert personal(tmp_path, "antigravity").returncode == 0
+    assert (tmp_path / ".gemini/config/skills/deconvolute/SKILL.md").is_file()

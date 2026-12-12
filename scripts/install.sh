@@ -7,6 +7,7 @@
 # Environment:
 #   LESSCODE_VERSION      release to install, for example 1.0.1 (default: latest)
 #   LESSCODE_INSTALL_DIR  directory for the binaries (default: $HOME/.local/bin)
+#   LESSCODE_WITH_SKILLS  set to 0 to skip per-user agent skills
 #   LESSCODE_WITH_MODEL   set to 1 to install lesscode-model as well; the commands
 #                         that call a model (regenerate run) start it
 #
@@ -88,6 +89,16 @@ install_binary() {
 }
 
 install_binary lesscode-core
+skills="$work/lesscode-core-$arch-$os/scripts/install-skills.py"
+if [ "${LESSCODE_WITH_SKILLS:-1}" != 0 ]; then
+    if [ ! -f "$skills" ]; then
+        printf '%s\n' 'This archive predates bundled skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
+    elif command -v python3 >/dev/null 2>&1; then
+        python3 -I "$skills" --global
+    else
+        printf '%s\n' 'Skipped skills. Install Python 3.9+ and rerun the installer.' >&2
+    fi
+fi
 if [ "${LESSCODE_WITH_MODEL:-}" = 1 ]; then
     install_binary lesscode-model
 fi
@@ -96,5 +107,3 @@ case ":$PATH:" in
     *":$install_dir:"*) ;;
     *) printf 'Add %s to PATH to run lesscode-core by name; the Git hook needs that.\n' "$install_dir" ;;
 esac
-
-printf '%s\n' 'Coding agents also need the five skills. See https://github.com/norandom/lesscode/blob/main/docs/agents.md'
