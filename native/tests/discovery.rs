@@ -129,3 +129,58 @@ fn discovery_joins_call_layers_without_assuming_method_dispatch() {
     assert_eq!(view.alternatives[0].resolver, "unresolved");
     assert_eq!(view.alternatives[1].call.spelling, "obj.read");
 }
+
+fn links(caller: &str, init: &str) -> Vec<lesscode_core::scope::discovery::edges::Edge> {
+    let a = Fixture::new("links");
+    a.write("src/pkg/api.py", "def f(): pass\n");
+    a.write("src/pkg/__init__.py", init);
+    a.write("tests/check.py", caller);
+    let inv = a.read().unwrap();
+    let idx = Index::build(&inv).unwrap();
+    let seed = idx.seed("src/pkg/api.py", "f", None).unwrap();
+    let mut view = inv.neighborhood(&idx, seed);
+    inv.explain(&idx, seed, &mut view);
+    view.direct_tests
+}
+
+#[test]
+fn discovery_import_witnesses_are_conservative() {
+    let export = "from .api import f as f\n";
+    let simple = "import pkg as p\ndef test(): p.f()\n";
+    let cases = links(simple, export);
+    assert_eq!(cases[0].resolver, "unresolved");
+    assert_eq!(cases[0].evidence.len(), 2);
+    assert_eq!(
+        links("from pkg import api as p\ndef test(): p.f()\n", "").len(),
+        1
+    );
+    assert_eq!(
+        links(
+            "import pkg as p\ndef test():\n from pkg.mod import Other\n p.session[0]=0\n p.f()\n",
+            export
+        )
+        .len(),
+        1
+    );
+    for bad in [
+        "def test(p): p.f()",
+        "p = other\np.f()",
+        "import other as p\np.f()",
+        "from other import *\np.f()",
+        "p.f = other\np.f()",
+        "def test():\n import other as p\n p.f()",
+    ] {
+        assert!(
+            links(&format!("import pkg as p\n{bad}\n"), export).is_empty(),
+            "{bad}"
+        );
+    }
+    for bad in ["f = other", "def f(): pass", "class f: pass"] {
+        assert!(
+            links(simple, &format!("{export}{bad}\n")).is_empty(),
+            "{bad}"
+        );
+    }
+    assert!(links(simple, "").is_empty());
+    assert!(links("from pkg import api as p\np.f()", "import other as api").is_empty());
+}

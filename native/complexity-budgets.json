@@ -1,6 +1,13 @@
 {
  "files": [
   {
+   "path": "scope/discovery/imports.rs",
+   "max_logical_units": 300,
+   "owner": "responsibility-discovery",
+   "allocation": "Python import and re-export witnesses and competing bindings",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/edges.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

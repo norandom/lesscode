@@ -44,7 +44,7 @@ weakening existing ceilings. Preserve unrelated work and existing receipts.
   Match R220's 16 initial bindings under declared roots. Keep same-name
   alternatives, external calls and unsupported syntax visible. Confirm
   that scope-calls-v2, internal call metrics and their tests remain unchanged.
-- [ ] **2.2 Explain explicit import links** (2, 3).
+- [x] **2.2 Explain explicit import links** (2, 3).
   Add Python-specific suggestions outside the generic driver for bare
   imports, module aliases and one witnessed re-export. Keep source,
   import, export and target locations and the resolver's original status.
