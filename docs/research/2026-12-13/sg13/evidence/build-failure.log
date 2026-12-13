@@ -1,0 +1,12 @@
+   Compiling lesscode-core v2.5.1 (/trial/engine/native)
+error[E0308]: mismatched types
+   --> src/step/portable.rs:108:34
+    |
+108 |                     == inventory[format!(".kiro/specs/trial/proof/n{n}.json")]["sha256"],
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&_`, found `String`
+    |
+    = note: expected reference `&_`
+                  found struct `std::string::String`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `lesscode-core` (lib) due to 1 previous error

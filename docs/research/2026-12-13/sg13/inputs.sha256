@@ -1,0 +1,12 @@
+e9c1409f134e0a0cda709079d2ba847b8a67a126e618561bed96bf75e4d22c22  docs/research/2026-12-13/sg13/produce.sh
+7f512be77b363e0849558fb62466e792e56f584dd80f44dd380b9fa098bc36df  docs/research/2026-12-13/sg13/../sg12/native.patch
+73ec4c9b9a22bcaf8f752224d0bcc5588bd29736031f5e11b40ff0028954267d  docs/research/2026-12-13/sg13/../sg12/config.json
+f8964aad2f80aa0af55ba4e03c1258ad6e9b0703f49a2d9ea7ea866d3fe640a3  docs/research/2026-12-13/sg13/../sg12/plan.sh
+acf440834f4c5c5722af558ef2fdbd4811834848eb5bd1d69867a602f5fbda1a  docs/research/2026-12-13/sg13/../sg12/replan.sh
+f7d8abba045c711f278ff3c28149aeef24a92ee3c4353f353b7b94efebd1beae  docs/research/2026-12-13/sg13/../sg12/controls.sh
+2dd4767b3e8c7ec9f13bfa62506d247cd8b21d4fc679acaaffb0133cf58bc30e  docs/research/2026-12-13/sg13/../sg12/prepare.sh
+15e8659a33e34309dbbd6b1374004901765463ef790c71cf70b08698bfa5180c  docs/research/2026-12-13/sg13/../sg11/setup.sh
+a67e80d2b97c1482bd7355256271470771aaf1e1d1f39501186b4f7d82f26070  docs/research/2026-12-13/sg13/../sg11/criterion.sh
+436e3c59245b3089fef8bc52853f45b643ac3b15258c4e7dd7aaf66098a5b729  docs/research/2026-12-13/sg13/../sg11/check.rs
+875a5ee95a8b43ba63beb1e6509f255dbcf3302d076b400abf87b8e26b6b717f  docs/research/2026-12-13/sg13/../sg11/step.json
+466fdeb4447c9b74d6fa99630bebd8d62a9575ec4a698c15de5de000af8dc8a0  docs/research/2026-12-13/sg13/policy.py

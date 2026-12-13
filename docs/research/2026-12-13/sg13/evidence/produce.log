@@ -1,0 +1,56 @@
+libc.deb: OK
+z3.deb: OK
+bin/cargo-nextest: OK
+bin/lesscode-core: OK
+patching file main.rs
+patching file runner.rs
+patching file verify.rs
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling quote v1.0.47
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.154
+   Compiling sg6-lower v0.1.0 (/trial/lower)
+    Finished `dev` profile [unoptimized] target(s) in 4.23s
+error: Cannot read /trial/z3/usr/bin/z3: No such file or directory (os error 2)
+    "required": true,
+patching file model/src/measure.rs
+Sun Dec 13 19:05:24 UTC 2026
+step trial: refused
+  SMT check did not pass: witness "30" attempts 1 -> 2, witness "300" attempts 1 -> 3, witness "0030" attempts 3 -> 4, full differences 180 (see /trial/proofs/0646f174d980eac8a9e155471c8aa7998e3b2d64/criterion.log)
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+witness "30" attempts 1 -> 2
+length 2 cases 16 differences 4
+witness "300" attempts 1 -> 3
+length 3 cases 64 differences 28
+witness "0030" attempts 3 -> 4
+length 4 cases 256 differences 148
+length 5 cases 1024 differences 0
+full differences 180
+full differences 180
+Sun Dec 13 19:08:01 UTC 2026
+step trial: accepted
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+length 2 cases 16 differences 0
+length 3 cases 64 differences 0
+length 4 cases 256 differences 0
+length 5 cases 1024 differences 0
+full differences 0
+full differences 0
+Sun Dec 13 19:09:41 UTC 2026
+step trial: accepted
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+length 2 cases 16 differences 0
+length 3 cases 64 differences 0
+length 4 cases 256 differences 0
+length 5 cases 1024 differences 0
+full differences 0
+full differences 0
+length 2 witness repaired
+length 3 witness repaired
+length 4 witness repaired
+error: model mismatch base row 0: Some(1) vs 0
+Sun Dec 13 19:10:57 UTC 2026

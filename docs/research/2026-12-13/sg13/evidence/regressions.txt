@@ -1,0 +1,14 @@
+        PASS [   0.007s] ( 1/13) lesscode-core::step_guard only_the_revisions_module_starts_git
+        PASS [   0.018s] ( 2/13) lesscode-core::step_declaration a_declaration_gives_the_drivers_run_configuration
+        PASS [   0.019s] ( 3/13) lesscode-core::step_declaration wrong_declarations_say_what_is_wrong
+        PASS [   0.053s] ( 4/13) lesscode-core::step_declaration the_base_must_be_an_ancestor_of_the_branch
+        PASS [   0.330s] ( 5/13) lesscode-core::step_plan a_plan_ranks_functions_and_shows_what_unprotected_ones_reach
+        PASS [   0.471s] ( 6/13) lesscode-core::step_check a_step_that_deletes_a_scope_file_is_judged
+        PASS [   0.490s] ( 7/13) lesscode-core::step_check a_step_with_pins_first_and_a_smaller_change_is_accepted
+        PASS [   0.590s] ( 8/13) lesscode-core::step_check a_step_is_refused_before_any_run_for_what_its_commits_show
+        PASS [   0.798s] ( 9/13) lesscode-core::step_guard the_installed_hook_stops_a_push_without_a_matching_verdict
+        PASS [   0.987s] (10/13) lesscode-core::step_guard a_branch_stands_only_with_a_verdict_for_exactly_its_content
+        PASS [   1.088s] (11/13) lesscode-core::step_guard the_ledger_holds_the_best_number_and_cannot_be_rewritten
+        PASS [   1.212s] (12/13) lesscode-core::step_guard record_judges_the_verdict_on_disk_and_the_guard_the_committed_one
+        PASS [   2.139s] (13/13) lesscode-core::step_check a_step_is_refused_for_what_it_leaves_unprotected_or_breaks
+     Summary [   2.139s] 13 tests run: 13 passed, 0 skipped

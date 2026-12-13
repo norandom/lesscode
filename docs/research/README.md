@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R239 SMT checkout controls (2026-12-13)
+## Latest · R240 SMT repair in a second checkout (2026-12-13)
+
+[Trial and replay](2026-12-13/18-smt-checkout.md) exercise [SG13](../../.kiro/specs/solver-guided-reduction/sg13.md) with a fixture supplied by the producer.
+
+## R239 SMT checkout controls (2026-12-13)
 
 [Preregistration](2026-12-13/17-smt-controls.md) freezes [SG13](../../.kiro/specs/solver-guided-reduction/sg13.md) before execution.
 
