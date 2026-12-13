@@ -1,6 +1,6 @@
 # Prototype gate · not-run
 
-Proposed protocol for [requirements 1–5](requirements.md). Review and freeze
+Proposed protocol for [requirements 1–7](requirements.md). Review and freeze
 before execution. [R223](../../../docs/research/2026-12-13/01-solver-guided-reduction.md)
 records the initial screen. This gate authorizes no production tasks.
 
@@ -106,3 +106,27 @@ drift, unstable replay, invalid controls or exceeded budgets. Record raw
 evidence and failures in a dated amendment. Apply the [native unlock](../deconvolution-native-core/prototype-gate.md)
 and [prototype policy](../../steering/prototype-first.md), including independent
 review and explicit disposition of inherited gates before production planning.
+
+## C. Native deployment and hybrid feedback amendment · 2026-12-13
+
+[R224](../../../docs/research/2026-12-13/02-native-deployment.md) establishes
+the installer baseline. Run the initial Rust spike without Python on PATH,
+using a native Z3 executable. Record dependencies, versions, features, child
+processes and platform requirements. Block adoption if a Python setup or
+runtime dependency is required. The installed workflow in §6.4 is a later
+release gate, separate from the disposable spike.
+
+Repeat B on the larger history domain with the same limits and an isolated
+Rust LibAFL trial. Hold the typed mutator, starting corpus and scoring fixed.
+Compare E with a LibAFL scheduler using the same feedback, then add observed
+branch outcomes and finally surviving-mutant objectives. Use a separate,
+frozen set of training mutants for guidance. Never expose held-out scoring
+faults or their labels to the scheduler. Charge observations, training
+executions and queries to the same budget. Deduplicate early termination
+prefixes. Replay on uninstrumented binaries. Stop on observer-induced drift.
+
+Apply B's detection and reproducibility thresholds to the full hybrid versus
+E. Report the incremental contribution of each change. Keep the four-hour
+campaign cap across B and C. Mark unfinished comparisons inconclusive.
+A useful scheduler does not establish a benefit from symbolic guidance or
+vice versa. Retain the simpler option if the evidence cannot distinguish them.

@@ -56,3 +56,23 @@ Open before design approval are the demonstrated semantic subset, solver
 distribution and licensing per platform, compatibility of old declarations,
 receipt schema, bounded resource costs and independent gate review. No new
 production dependency has been selected.
+
+## Deployment amendment · 2026-12-13
+
+[R224](../../../docs/research/2026-12-13/02-native-deployment.md) reproduced
+the Unix setup gap. Move the behavior of scripts/install-skills.py and
+scripts/lesscode-setup.py into a shared Rust setup entry point. Keep shell
+and PowerShell as download and launch wrappers. Preserve platform-specific
+paths and permissions, the existing model.env format and the ability to
+install skills without enabling model or solver setup. Use the same entry
+point on Windows. Verify compatibility before retiring existing helpers.
+Keep native Z3 as an explicit checked executable. A Rust implementation
+does not require linking the solver into the application.
+
+The pack-driven site inventory in native/src/adapters/driver/sites.rs gives
+locations. The runner's suite results do not say which input reached which
+branch. Prototype input-scoped observation in disposable copies. Feed
+observations to a Rust scheduler and direct the solver to unresolved modeled
+decisions. Use the same typed cases for all backends. Persist only replayable
+cases and bounded evidence. Confirm differences on uninstrumented copies.
+A target runtime remains the responsibility of the analyzed project.

@@ -100,3 +100,43 @@ solver on supported platforms, a green-suite faulty edit refused, correction
 and successful replay, missing-solver and stale-receipt failures, and a
 Windows run without Python. A direct invocation of bound-check alone cannot
 satisfy this requirement.
+
+## 6. Deploy without Python
+
+6.1 A clean Linux, macOS or Windows installation shall support the complete
+Lesscode workflow without Python, pip, a Python environment, Cargo or an AFL
+tool installation. Shell and PowerShell may select, verify and launch the
+appropriate native binaries. Implement skill installation, endpoint setup
+and solver configuration in Rust. Preserve existing settings, secret handling,
+interactive and unattended choices, conflict protection and upgrade behavior.
+
+6.2 Ship the Rust implementation of observation, scheduling, typed input
+mutation, constraint generation, execution control and replay. Any selected
+LibAFL functionality shall be consumed as Rust libraries. Validate native Z3
+separately. Do not fetch an interpreter, require a Python bridge or ship a
+Python fallback for these functions.
+
+6.3 Distinguish tool dependencies from project dependencies. Parsing Python
+source must not require Python. Executing a project's Python tests may require
+its own interpreter. Report missing project tools per component and keep
+unrelated checks available. Apply the same rule to every target language.
+
+6.4 On every supported release target, exercise the packaged installer with
+Python unavailable. Verify all five skills, repeat installation, local changes,
+mock endpoint validation without secrets, solver preflight and a checked
+native edit with real solver invocation and witness replay. Exercise upgrade
+from v2.5.1 settings. Confirm missing tools cannot silently skip selected steps.
+Collect subprocess and artifact evidence. Test the installer and CLI separately
+from any toolchain needed to compile the specimen.
+
+## 7. Evaluate hybrid feedback in Rust
+
+7.1 Evaluate a Rust LibAFL observer and scheduler with native Z3 against
+the controls in the [prototype gate](prototype-gate.md). A fault surviving
+the suite is a search objective. Confirm reachability, a changed intermediate
+value and an observable consequence separately before counting a detection.
+
+7.2 Associate each input with observed site outcomes and state transitions.
+Mark unobserved, unsupported and unstable sites. Keep source instrumentation
+and input mutation distinct. Verify that observation preserves behavior.
+Require a representative real workflow before adopting the framework.

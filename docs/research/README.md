@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R223 Input mutation and solver-guided reduction (2026-12-13)
+## Latest · R224 Native deployment without Python (2026-12-13)
+
+[R224](2026-12-13/02-native-deployment.md) records two missing setup features and the [Rust deployment requirements](../../.kiro/specs/solver-guided-reduction/requirements.md).
+
+## R223 Input mutation and solver-guided reduction (2026-12-13)
 
 [R223](2026-12-13/01-solver-guided-reduction.md) screens three Rust crates and sets out the [proposed comparison](../../.kiro/specs/solver-guided-reduction/prototype-gate.md). No benchmark has run.
 
