@@ -1,0 +1,108 @@
+# Prototype gate · not-run
+
+Proposed protocol for [requirements 1–5](requirements.md). Review and freeze
+before execution. [R223](../../../docs/research/2026-12-13/01-solver-guided-reduction.md)
+records the initial screen. This gate authorizes no production tasks.
+
+## A. Can an ordinary edit reach the solver?
+
+Use disposable copies of Lesscode at baseline
+`214c2a1c79ad4a5eaa3ecd7e1d328c7966982869` and candidate
+`48010b5e2b63650c969a17849043e4b5af31e517`. Trace the guide adapter's
+reply check through model/src/repair.rs, check.rs and measure.rs. Freeze
+the guide adapter, these three files, their tests, manifests, locks and the
+[historical harness](../../../docs/experiments/state-consolidation/reply-machine/harness.rs)
+by hash. Use the harness only as an independent oracle. Exclude old formula
+generators and hand-written solver targets from the input to extraction.
+No live endpoint. Keep historical code isolated from the working tree.
+
+Use two retries and all 125 three-event words over complete valid reply,
+complete malformed reply, cut-off, refusal and call error. Compare concrete
+adapter records and loop outcomes, including attempt order, reasons, reported
+usage and early termination. Record any observation outside the model.
+Preserve existing tests on each revision. Require two identical baseline
+recordings, baseline replay and zero differences for the clean pair.
+
+First freeze a harmless rename, removal of refusal handling, two identically
+wrong models, a missing solver and a stale candidate receipt. Run unchanged
+tests before examining solver output. If tests already catch the planted edit,
+retain the result and register another control before claiming added detection.
+Require multiple paths on each side, green equivalent control, rejection of
+bad models, missing evidence and stale receipts, and SAT with fresh concrete
+replay for the fault. Reproduce the historical 39 divergent records for that
+fault using the original control definition. Send a replay to the agent and
+require a corrected edit that survives the new case and fresh bounded check.
+Stop after two repair attempts. No manual target or operator-issued solver call.
+
+Measure related production files together with measure-scope and count added
+helpers, wrappers, changed callers and moved logic. Require removal of the
+shared stop cell and its write/read handoff, at least 5 fewer production
+tokens and at least 1% fewer across the four files. The expected saving is
+the removed cell, closure and inspection logic less the revised callback
+and direct reply access. These thresholds are proposals, not observations.
+Report test, harness, extraction and dependency costs separately. Preserve
+Kiro before/after metrics or record blockers. Cap each query at 10 seconds,
+each arm at 10 minutes and the isolated trial at 2 hours including setup.
+
+## B. Does mutating inputs help?
+
+A full census cannot gain coverage through mutation. Withhold the census
+from generators and use it for scoring. Before execution freeze a second,
+larger real case from the same reply loop using six retries and seven-event
+words (78,125 possible words). First verify that the real adapter accepts
+the configured retry count. Report distinct executed prefixes separately.
+Keep this exploratory until a second independent responsibility replicates it.
+
+Freeze at least six non-equivalent planted source faults per scope across
+refusal, cutoff, retry boundary, malformed replies, stale state and error
+handling. Keep confirmed clean and equivalent controls. Establish concrete
+distinguishing cases independently, hide the fault labels and oracle from
+generators, publish excluded or duplicate faults and retain the denominator.
+Only the solver arms may inspect candidate constraints. No adaptive tuning
+against held-out outcomes.
+
+| Arm | Additional search after identical baseline inputs |
+| --- | --- |
+| A | Fresh uniform valid histories with replacement |
+| B | Seeded Rust edits without a crate, choosing one substitution, swap or prefix splice uniformly |
+| C | Structure-aware crate using the same seeds, validity rules and feedback as B |
+| D | SMT witnesses with blocking clauses, then fresh generation if time remains |
+| E | Same solver allocation as D, then mutation of witnesses and corpus parents using B |
+| F | Same as E using C |
+
+Use shared starting histories of all valid replies and all malformed replies.
+Reinitialize state per case. Run paired seeds 0 through 19, rotating arm
+order. Allow 8 proposals per fault on the small case and 64 on the larger,
+including duplicate and invalid proposals. Give each arm 30 seconds per
+fault and seed, including generation, solver time and replay. Limit D–F to
+two 5-second queries within that allowance. Charge returned witnesses to
+the proposal budget. Stop on first confirmed difference per fault. Preserve
+timeouts as misses. Cap the campaign at four hours, mark incomplete cells
+inconclusive. Keep an unmodified starting corpus and log all descendants.
+
+Primary measure per scope and seed is the fraction of distinct held-out
+faults confirmed by fresh replay within budget. Compare B−A, E−D, C−B
+and F−E separately. Report paired deltas, per-fault outcomes, 95% paired
+bootstrap intervals over seeds, time and executions to first witness with
+misses at the cap, new transitions, duplicate and invalid rates, peak memory,
+build cost and exact replay on a second machine. Seed variation describes
+these specimens only. Report search and shrinking costs separately.
+
+Recommend mutation for the larger scope only if E improves on D by at least
+10 percentage points with a positive lower interval bound, no clean false
+alarms and reproducible witnesses. Require confirmation on an independent
+responsibility before broad adoption. Prefer a crate only if C or F beats
+its matched hand-written control by the same bar or matches detection on
+every fault with at least 20% lower median capped time. Require license,
+locked dependency, toolchain, binary size and platform review before adoption.
+Report negative results. Never add mutation work to a complete census by default.
+
+## Decision
+
+Score extraction, fidelity, detection, compression, feedback, mutation and
+crate adoption separately. A failure in A blocks a proceed decision on the
+workflow. A null result in B drops the unhelpful strategy. Stop on scope
+drift, unstable replay, invalid controls or exceeded budgets. Record raw
+evidence and failures in a dated amendment. Apply the [native unlock](../deconvolution-native-core/prototype-gate.md)
+and [prototype policy](../../steering/prototype-first.md), including independent
+review and explicit disposition of inherited gates before production planning.

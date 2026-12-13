@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R222 Two Flask seeds find eight direct calls (2026-12-12)
+## Latest · R223 Input mutation and solver-guided reduction (2026-12-13)
+
+[R223](2026-12-13/01-solver-guided-reduction.md) screens three Rust crates and sets out the [proposed comparison](../../.kiro/specs/solver-guided-reduction/prototype-gate.md). No benchmark has run.
+
+## R222 Two Flask seeds find eight direct calls (2026-12-12)
 
 [R222](2026-12-12/05-flask-seeds.md) records two failed probes, the revised result and a separate manual reduction with 283 passing cases per arm. The [design](../../.kiro/specs/responsibility-discovery/design.md) was approved for task planning.
 

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Proposed corrective integration · 2026-12-13
+
+[Solver-guided reduction](../specs/solver-guided-reduction/brief.md) connects the existing bounded SMT command to ordinary checked edits. The [owner port decisions](../corrective-tasks.md#L145) remain in scope. Evaluate input mutation separately. Requirements await review and the prototype has not run. Earlier exclusions below describe their original delivery slices.
+
 ## Correction, owner, 2026-11-27: drift hardening is not closed; every model integration iterates, guarded against the endpoint
 
 The wording below that drift hardening "stays closed (R104); only the drift of one model over time is

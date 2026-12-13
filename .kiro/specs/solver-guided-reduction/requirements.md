@@ -1,0 +1,102 @@
+# Solver-guided reduction requirements
+
+Draft for review. A responsibility comprises the observable operation, relevant
+callers, helpers, state, effects and tests across the reviewed boundary.
+
+## 1. Plan the check automatically
+
+1.1 During discovery, the agent shall survey all components without a default
+language. Discovery stays read-only. Report candidate pure decisions, state
+transitions, effect boundaries and unknown edges with source locations.
+
+1.2 During planning, Rust shall classify each selected pair as supported,
+partially modeled or unsupported, with reasons and affected observations.
+Record input ranges, valid and deliberately invalid cases, initial state,
+history length, observations, resource limits and the baseline identity.
+Apply this per component, including mixed-language boundaries.
+
+1.3 For supported pairs the ordinary workflow shall schedule SMT automatically.
+Separate the obligation from tool availability. Detect an absent or mismatched
+solver before editing and explain the blocked phase and setup command. Never
+downgrade a required check because a tool, model or adapter failed.
+
+1.4 Keep ordinary checks available on unsupported code. Report exactly which
+behavior lacks solver evidence. If that behavior is essential to a required
+claim, withhold that claim and allow the agent to decline the reduction.
+
+## 2. Derive and challenge the model
+
+2.1 Rust shall derive each version's constraints independently from its own
+source and the frozen input contract. Map guards, state reads and writes,
+initial values, returns and relevant errors to source spans. Preserve target
+semantics including overflow, short circuiting and evaluation order or declare
+the construct unsupported. No substitution of candidate logic into the oracle.
+
+2.2 The normal path shall require no user-written formulas, target JSON or
+per-change invocation scripts. A proposed agent abstraction must pass the
+same checks. The production engine, generation and orchestration shall run in
+Rust with a native solver. Python is permitted for disposable prototypes or
+as the runtime of a Python specimen. No Python tooling prerequisite.
+
+2.3 Before trusting a verdict, require multiple explored paths per side,
+stable baseline recordings, concrete driver agreement on shared inputs,
+a detectable planted change, an equivalent refactoring control and concrete
+replay of every reported witness. Check each arm's predicted observations
+against that arm's actual execution. Agreement on which pairs differ alone
+cannot establish fidelity. Report driver disagreements as concrete evidence.
+
+## 3. Guide the edit
+
+3.1 For eligible pairs, ask whether any admitted input or history distinguishes
+original and candidate. Preserve the query, pinned solver identity, bounds,
+answer and any witness. Include the first divergent event and observation.
+
+3.2 Replay a witness on fresh copies. A confirmed observable difference shall
+refuse the edit even if all existing tests pass. Return a reproducible case to
+the editing agent, retain it as a regression input, and rerun the check after
+repair. Link attempts without changing the original reference or shrinking
+the domain. Stop at the declared budget. Require authorization for edits.
+
+3.3 A negative solver result shall cover only the validated model and bounds.
+An unknown answer, timeout, invalid control, stale source, inconsistent replay
+or missing evidence shall invalidate the affected solver claim. Preserve
+independent test and mutation results. Keep any confirmed divergence visible.
+
+## 4. Evaluate mutation of inputs
+
+4.1 Distinguish changes to input values and operation histories from planted
+source faults used to evaluate test sensitivity. The evaluation shall compare
+fresh generation, seed mutation, solver guidance and their combination under
+matched budgets, including a no-new-crate control. Preserve the original corpus.
+
+4.2 Record generator version, seed, parent case, operator, arguments, minimized
+input, validity, trace and replay outcome. Support exact replay without the
+generator. Version corpus additions and keep held-out faults out of feedback.
+
+4.3 Judge strategies by distinct confirmed faults reached, time and executions
+to first witness, missed faults, and additional coverage of observable transitions.
+Report duplicates, invalid cases, cost and uncertainty. Require separate
+evidence for strategy benefit and dependency adoption per [gate](prototype-gate.md).
+
+## 5. Enforce and ship
+
+5.1 Bind the declaration and receipt to baseline, candidate, scope, model,
+solver, commands, corpus and budgets. Check, record and guard shall reject a
+missing or altered required result, including one from a different run.
+Keep existing tests, fault checks and whole-scope reduction thresholds in force.
+
+5.2 The installer shall offer a verified native solver or validate a compatible
+local binary, report platform gaps and respect noninteractive opt-out.
+Document setup, diagnostics and the optional standalone command. A model API
+key shall not be needed to run deterministic checks.
+
+5.3 Discovery shall hand the obligation to the appropriate reduction or state
+skill. The protection skill shall retain confirmed cases. The editing skill
+shall consume the counterexample and repeat the check. Show bounded coverage,
+unmodeled effects, old and new measurements, failed attempts and final verdict.
+
+5.4 Release evidence shall include an ordinary installed workflow with a real
+solver on supported platforms, a green-suite faulty edit refused, correction
+and successful replay, missing-solver and stale-receipt failures, and a
+Windows run without Python. A direct invocation of bound-check alone cannot
+satisfy this requirement.
