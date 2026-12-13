@@ -5,7 +5,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 1. A nested from-import of a submodule records the module and attributes used through its alias.
   - Requirements 2, 3
   - Faults `drop_statement@304:12` (#18), `negate@314:31` (#20), `drop_statement@315:32` (#21), `drop_statement@316:32` (#22), `arg_literal:string->empty@252:68` (#14), `arg_literal:string->empty@252:89` (#15), `drop_statement@253:20` (#16)
-- [ ] 2. A plain module import contributes a module marker even when no attribute is read.
+- [x] 2. A plain module import contributes a module marker even when no attribute is read.
   - Requirements 2
   - Faults `drop_statement@337:28` (#26)
 - [ ] 3. A renamed symbol import lists the original symbol without treating the source module as another imported name.
