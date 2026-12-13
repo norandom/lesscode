@@ -465,3 +465,15 @@ fn future_import_does_not_interrupt_symbol_collection() {
     assert_eq!(names.len(), 1);
     assert_eq!(names[0].0, "VALUE");
 }
+
+#[test]
+fn qualified_setattr_records_a_dotted_patch_in_scope() {
+    let report = import_report(
+        "dotted-patch",
+        "monkeypatch.setattr('elsewhere.mod.ignored', 1)\nmonkeypatch.setattr('pkg.mod.VALUE', 'replacement')\n",
+    );
+    let names = module_names(&report);
+    assert_eq!(names.len(), 1);
+    assert_eq!(names[0].0, "VALUE");
+    assert_eq!(items(get(&names[0].1, "via")), &[J::str("patched")]);
+}
