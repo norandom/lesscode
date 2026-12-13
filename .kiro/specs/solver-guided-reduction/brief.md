@@ -21,3 +21,6 @@ See [R223](../../../docs/research/2026-12-13/01-solver-guided-reduction.md).
 The [native deployment amendment](requirements.md#6-deploy-without-python)
 covers installation as well as execution. [R224](../../../docs/research/2026-12-13/02-native-deployment.md)
 documents the v2.5.1 gap. The gate now evaluates Rust LibAFL feedback with Z3.
+
+[Agent routing and Windows verification](agent-routing.md) proposes model
+and reasoning choices per change, escalation criteria and independent review.
