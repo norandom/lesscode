@@ -1,0 +1,437 @@
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "0cb2422313e67d868c5a2699a9de844b1e0a0c4b91d6917df17aacaaac65806d",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "dummy",
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "cases": 1,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "8d688686b78bde867cdfc2147cd8df8b461b6727bdb667d3c1ffb073dd434153",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 4,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "38490241fc7ad24132e00eabb6e923cf6f8b85972cb272785b69f0937f9ed312",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 16,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "sat",
+      "modeled_differences": 4,
+      "report_differences": 4,
+      "difference_ids": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "unexplained_ids": [],
+      "witness": {
+        "id": 12,
+        "values": {
+          "e0": 3,
+          "e1": 0
+        },
+        "reproduced": true
+      },
+      "verdict": "different"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "cb973f61ba8fc73af18db234a1fa3562f250c168cc2dfa386530920bad95a0e1",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 64,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "sat",
+      "modeled_differences": 28,
+      "report_differences": 28,
+      "difference_ids": [
+        12,
+        13,
+        14,
+        15,
+        28,
+        29,
+        30,
+        31,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "unexplained_ids": [],
+      "witness": {
+        "id": 48,
+        "values": {
+          "e0": 3,
+          "e1": 0,
+          "e2": 0
+        },
+        "reproduced": true
+      },
+      "verdict": "different"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "dcee160ef7364abe5ccf427bc945a73f4e5b57c105890d1fba7665e4331086ef",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e3",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 256,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "sat",
+      "modeled_differences": 148,
+      "report_differences": 148,
+      "difference_ids": [
+        12,
+        13,
+        14,
+        15,
+        28,
+        29,
+        30,
+        31,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        76,
+        77,
+        78,
+        79,
+        92,
+        93,
+        94,
+        95,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        140,
+        141,
+        142,
+        143,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "unexplained_ids": [],
+      "witness": {
+        "id": 12,
+        "values": {
+          "e0": 0,
+          "e1": 0,
+          "e2": 3,
+          "e3": 0
+        },
+        "reproduced": true
+      },
+      "verdict": "different"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "c41d0c05f11c34341e5d19412ae74bb1e5a549383d8c083bb0932efb3546fbe0",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e3",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e4",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 1024,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}

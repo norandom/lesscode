@@ -1,0 +1,3 @@
+sat
+((arm_base 1)
+ (arm_edit 1))

@@ -109,3 +109,10 @@ density command reports its own fixed policy separately. No instruction here
 overrides an explicit repository policy or changes a CLI exit code.
 
 [SG8](sg8.md) demonstrates JVM replay on one supplied iterator model. A compiler-valid C++ control failed parsing. Require the [target checks](targets.md) before attributing any operation to a new language.
+
+## SMT workflow update · 2026-12-13
+
+[SG11](sg11.md) closes the explicit step criterion experiment on SG7's
+Rust responsibility. [R236](../../../docs/research/2026-12-13/14-step-smt.md)
+shows why checking each model separately must accompany pair comparison.
+Automatic planning, native evidence enforcement and packaging remain open.

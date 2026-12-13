@@ -1,0 +1,10 @@
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+witness "30" attempts 1 -> 2
+length 2 cases 16 differences 4
+witness "300" attempts 1 -> 3
+length 3 cases 64 differences 28
+witness "0030" attempts 3 -> 4
+length 4 cases 256 differences 148
+length 5 cases 1024 differences 0
+full differences 180

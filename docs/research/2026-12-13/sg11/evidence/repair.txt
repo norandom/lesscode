@@ -1,0 +1,7 @@
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+length 2 cases 16 differences 0
+length 3 cases 64 differences 0
+length 4 cases 256 differences 0
+length 5 cases 1024 differences 0
+full differences 0

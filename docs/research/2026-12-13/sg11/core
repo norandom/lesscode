@@ -1,0 +1,3 @@
+#!/bin/sh
+lib=/trial/glibc/usr/lib/x86_64-linux-gnu
+exec "$lib/ld-linux-x86-64.so.2" --library-path "$lib" /trial/bin/lesscode-core "$@"

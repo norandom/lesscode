@@ -207,3 +207,13 @@ No automatic semantic lowering or reduction was exercised. Retain **revise**.
 a narrowing error through inflate. Keep **revise**. Next test whether
 compiler-derived conversions and macro provenance recover this model
 and reject unsupported cases before considering a general adapter.
+
+## SG11 · 2026-12-13
+
+[SG11](sg11.md) reached Z3 from the installed step check on the SG4
+responsibility and passed the repair and rejection controls in
+[R236](../../../docs/research/2026-12-13/14-step-smt.md). Retain **revise**
+for production. Prioritize a plan-owned SMT obligation over more language
+probes. Require the per-arm fidelity check in the native verdict. Bind
+receipts to each revision and refuse removal of the obligation at record
+and guard. The prototype uses an explicit criterion and external scripts.

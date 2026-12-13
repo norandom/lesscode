@@ -1,0 +1,30 @@
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "0f08514cd98729e82a102e3e39eeeabbee5833a5e65695de76495c204bb05dce",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "dummy",
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "cases": 1,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}

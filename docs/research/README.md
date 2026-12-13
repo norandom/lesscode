@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R235 Integer fidelity (2026-12-13)
+## Latest · R236 Step check invokes SMT (2026-12-13)
+
+[SG11 results and replay](2026-12-13/14-step-smt.md) show the [bounded criterion](../../.kiro/specs/solver-guided-reduction/sg11.md) refusing a faulty edit and accepting its repair.
+
+## R235 Integer fidelity (2026-12-13)
 
 [SG10 results](2026-12-13/13-integer-fidelity.md) reproduce a narrowing error in zlib under the [frozen protocol](../../.kiro/specs/solver-guided-reduction/sg10.md).
 
