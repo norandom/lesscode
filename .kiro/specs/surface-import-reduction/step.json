@@ -5,7 +5,9 @@
   "focus": {
     "native/src/surface.rs": [
       "scan_imports",
-      "imported_names"
+      "imported_names",
+      "top_level_kinds",
+      "derive_surface"
     ]
   },
   "language": "rust",
