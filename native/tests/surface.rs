@@ -454,3 +454,14 @@ fn last_import_owns_reads_through_a_reused_alias() {
     let value = get(get(other, "names"), "VALUE");
     assert_eq!(items(get(value, "importers")), &[J::str("src/client.py")]);
 }
+
+#[test]
+fn future_import_does_not_interrupt_symbol_collection() {
+    let report = import_report(
+        "future",
+        "from __future__ import annotations\nfrom pkg.mod import VALUE\n",
+    );
+    let names = module_names(&report);
+    assert_eq!(names.len(), 1);
+    assert_eq!(names[0].0, "VALUE");
+}
