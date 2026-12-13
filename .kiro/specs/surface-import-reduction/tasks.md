@@ -1,7 +1,7 @@
 # Consolidate plain Python import handling
 
-[Requirements](requirements.md) and [design](design.md) approved. Tasks await
-owner review. Use the [checked step workflow](../../../docs/steps.md) with
+[Requirements](requirements.md), [design](design.md) and tasks approved.
+Use the [checked step workflow](../../../docs/steps.md) with
 separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 1. Establish the baseline and declare the step
