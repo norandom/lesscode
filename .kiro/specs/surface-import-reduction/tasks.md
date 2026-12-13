@@ -10,7 +10,7 @@ separate commits for the declaration, any pins, the reduction and the evidence.
   and Kiro baseline. Work from a clean copy of the commit. Preserve existing
   evidence files in the original checkout. Use a fresh external work directory
   for fault results and isolated build output per worker. (Requirement 3)
-- [ ] **1.2** Build the locked `scripted_model` example in the Linux container.
+- [x] **1.2** Build the locked `scripted_model` example in the Linux container.
   Confirm repeatable surface and regenerator cargo-nextest results. Run
   `deconvolute measure-scope` once for all six Rust files in the design.
   Trace the CLI, both callers of the decoder, alias writes and report output.
