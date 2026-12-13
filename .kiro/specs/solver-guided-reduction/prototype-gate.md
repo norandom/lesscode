@@ -186,3 +186,7 @@ for the released bound-check command. It missed a concrete effect.
 [SG7](sg7.md) recovered the missing differences using attempted requests.
 The case is bounded to a known Rust loop and event contract. The ordinary
 step path does not yet invoke the extractor. Retain **revise**.
+
+## Transfer across target languages
+
+Use the [target contract](targets.md) for the next transfer. SG6 and SG7 supply Rust-specific evidence only. Keep the shared decision logic independent of the source grammar.

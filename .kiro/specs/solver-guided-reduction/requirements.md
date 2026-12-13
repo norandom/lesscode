@@ -1,6 +1,6 @@
 # Solver-guided reduction requirements
 
-Draft for review. A responsibility comprises the observable operation, relevant
+A responsibility comprises the observable operation, relevant
 callers, helpers, state, effects and tests across the reviewed boundary.
 
 ## 1. Plan the check automatically
@@ -9,7 +9,7 @@ callers, helpers, state, effects and tests across the reviewed boundary.
 language. Discovery stays read-only. Report candidate pure decisions, state
 transitions, effect boundaries and unknown edges with source locations.
 
-1.2 During planning, Rust shall classify each selected pair as supported,
+1.2 During planning, the engine shall classify each selected pair as supported,
 partially modeled or unsupported, with reasons and affected observations.
 Record input ranges, valid and deliberately invalid cases, initial state,
 history length, observations, resource limits and the baseline identity.
@@ -155,3 +155,15 @@ remains valid within its recorded bounds regardless of size outcome.
 8.3 When the next change cannot justify its cost, retain the current version
 and explain why. Do not force edits, narrow the denominator, move code outside
 the count or relax tests to keep reporting gains.
+
+## 9. Qualify each target independently
+
+9.1 The implementation language is Rust. Apply the same evidence contract
+to Java, JavaScript, Python, Rust and TypeScript. Report inventory, discovery,
+instrumentation, extraction, execution and replay support separately per
+component. See [target coverage](targets.md).
+
+9.2 Before claiming transfer, exercise the shared engine on another target
+language with an independent concrete oracle. Before claiming mixed-language
+support, validate the actual cross-language observations. A passing single
+language or file cannot qualify another language or the whole repository.
