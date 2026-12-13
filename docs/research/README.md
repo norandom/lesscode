@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R227 Trial counting screen (2026-12-13)
+## Latest · R228 Target-relative usefulness (2026-12-13)
+
+[R228](2026-12-13/06-target-relative-usefulness.md) preserves the historical measurements and corrects how [future trials](../../.kiro/specs/solver-guided-reduction/acceptance.md) judge remaining headroom.
+
+## R227 Trial counting screen (2026-12-13)
 
 [R227](2026-12-13/05-trial-counting-screen.md) estimates removal headroom under the [independent acceptance criteria](../../.kiro/specs/solver-guided-reduction/acceptance.md).
 

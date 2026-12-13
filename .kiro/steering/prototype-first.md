@@ -19,7 +19,7 @@ analysis/modeling assumptions, not routine fixes or documentation changes.
 1. Establish requirements and a provisional design proposal. Identify its riskiest
    assumptions, candidate real-world scope and expected net compression mechanism.
 2. Write `prototype-gate.md` in the spec: frozen inputs, observable behaviors,
-   absolute and relative useful-reduction targets, evidence requirements, budget,
+   target-specific usefulness criteria, absolute and relative measurements, budget,
    adverse controls and stop conditions. Explain why the expected savings are
    plausible by naming the implementation that could disappear and the support
    that must replace it. An estimate is not a measured result.
@@ -80,3 +80,13 @@ disposition" table. Record source authority, resolution, evidence and affected
 consumers. Open contract contradictions block approval; empirical unknowns remain
 explicit prototype blockers. A research checklist may precede production tasks,
 but must not be mislabeled an executable production plan or a completed gate.
+
+## Remaining headroom · owner clarification 2026-12-13
+
+Set usefulness relative to the work that could disappear from this target.
+Record its boundary and replacement costs before the trial. Report absolute
+and relative changes across the complete replacement. Historical numeric
+floors apply to the trials that declared them. Stop when no worthwhile
+opportunity remains. Record that outcome separately from a failed check,
+an unverified claim or a successful reduction. Preserve prior evidence and
+explicit project policies. See [the decision guide](../specs/solver-guided-reduction/acceptance.md).

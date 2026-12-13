@@ -83,7 +83,7 @@ evidence for strategy benefit and dependency adoption per [gate](prototype-gate.
 5.1 Bind the declaration and receipt to baseline, candidate, scope, model,
 solver, commands, corpus and budgets. Check, record and guard shall reject a
 missing or altered required result, including one from a different run.
-Keep existing tests, fault checks and whole-scope reduction thresholds in force.
+Keep existing tests, fault checks and explicit project policies in force.
 
 5.2 The installer shall offer a verified native solver or validate a compatible
 local binary, report platform gaps and respect noninteractive opt-out.
@@ -140,3 +140,18 @@ value and an observable consequence separately before counting a detection.
 Mark unobserved, unsupported and unstable sites. Keep source instrumentation
 and input mutation distinct. Verify that observation preserves behavior.
 Require a representative real workflow before adopting the framework.
+
+## 8. Stop when further reduction has no demonstrated value
+
+8.1 Before proposing an edit, the agent shall identify the removable burden,
+necessary replacement costs and a [target-specific objective](acceptance.md#target-relative-usefulness).
+No universal token or percentage floor applies to successive reductions.
+
+8.2 Report target and whole-scope deltas separately. Distinguish net size
+reduction, structural simplification, no worthwhile remaining change,
+incomplete evidence and behavioral failure. A passing verification result
+remains valid within its recorded bounds regardless of size outcome.
+
+8.3 When the next change cannot justify its cost, retain the current version
+and explain why. Do not force edits, narrow the denominator, move code outside
+the count or relax tests to keep reporting gains.

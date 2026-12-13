@@ -132,6 +132,10 @@ Write: “Replace [specific owned implementation] with [specific existing capabi
 
 Rank candidates by evidenced removal opportunity, clarity of the boundary, and validation feasibility. Prefer a substantial repeated burden with an existing replacement over a convenient toy example. Record uncertainty instead of assigning an invented quality score. A control chosen to test rejection must be labeled a control, not presented as an efficacy trial.
 
+Before editing, name the specific burden that could disappear, the cost of replacing it and what would make the change worthwhile here. Use a target-specific criterion. Report the target delta and the net change across the entire replacement separately. Keep explicit project checks in force. A fixed percentage from another trial is no reason to force or reject this edit.
+
+Reassess after each accepted change. If further edits would add more complexity or risk than they remove, keep the current code and explain which alternatives you ruled out. Report exhausted headroom separately from missing evidence, failed behavior checks or an achieved reduction.
+
 Consider only plausible alternatives, always retaining the original as a valid choice:
 
 | Mechanism | Evidence needed before a trial |

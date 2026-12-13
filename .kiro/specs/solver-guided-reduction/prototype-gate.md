@@ -161,3 +161,13 @@ each hidden fault. This supersedes online per-fault stopping and prevents
 held-out feedback. Keep all original thresholds and the overall time limit.
 The [SG3 screen](../../../docs/research/2026-12-13/05-trial-counting-screen.md)
 is a feasibility observation only.
+
+## Owner clarification · 2026-12-13 · subsequent trials
+
+The numerical floors in A and SG1 apply to that historical trial alone.
+Use [target-relative usefulness](acceptance.md#target-relative-usefulness)
+for new trials. Freeze the target, removable burden, expected replacement
+cost, observable benefit and stopping condition first. Keep whole-scope
+accounting and behavioral checks. An exhausted opportunity ends further
+optimization of that target. It supplies no positive compression evidence.
+A verification-only trial may proceed independently. See [R228](../../../docs/research/2026-12-13/06-target-relative-usefulness.md).

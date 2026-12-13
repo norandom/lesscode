@@ -13,7 +13,7 @@ a design, authorize production tasks or establish platform support.
 | Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | One compiled fragment reproduced the refusal witness. Ordinary workflow open. |
 | Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | No integrated protection result. |
 | Input generation | Measure new held-out faults found per matched budget, with reproducible replay, separately from the value of a crate. | [B and C](prototype-gate.md) remain unrun. |
-| Reduction | Preserve behavior and meet both whole-scope minima, five production tokens and 1%, counting helpers, tables, wrappers and changed callers. Keep existing step and release checks. | [SG1](../../../docs/research/2026-12-13/03-reply-scope.md) missed. [SG3](../../../docs/research/2026-12-13/05-trial-counting-screen.md) screened out one opportunity. |
+| Reduction | Preserve behavior and judge the predeclared [target-relative objective](#target-relative-usefulness). Report the entire replacement cost and allow a justified stop. | [SG1](../../../docs/research/2026-12-13/03-reply-scope.md) missed its frozen target. [SG3](../../../docs/research/2026-12-13/05-trial-counting-screen.md) estimated an upper bound. |
 | Deployment | Install and exercise skills, setup, solver and replay without Python on each supported platform. Report every platform individually. | [R224](../../../docs/research/2026-12-13/02-native-deployment.md) identified missing Unix setup features. |
 
 Keep a result for each axis with scope, inputs, revisions, command versions,
@@ -67,3 +67,43 @@ Delegate semantic extraction, hybrid verification, workflow integration
 and native deployment according to [agent routing](agent-routing.md).
 Keep the scoring oracle with an independent reviewer. Assign one owner per
 writable path and run concurrent work only after interfaces are agreed.
+
+## Target-relative usefulness
+
+Before editing, identify one observable responsibility and record two boundaries.
+
+- **Target.** Name the specific duplication, handoff, branch family or state
+  representation that could disappear. Count its existing cost and name
+  what must replace it. Estimate achievable savings as a range if possible.
+  The gross size of the old code is only an upper bound.
+- **Whole replacement.** Freeze all affected production paths, including
+  callers, shared helpers, data tables and adapters. Compare the same
+  responsibility before and after, adding every new cost. Report tests,
+  tooling, dependencies and unknown coverage separately.
+
+Choose a useful outcome before seeing the candidate result. For example,
+replace two independently maintained decisions with one rule while preserving
+the public interface and avoiding new indirection. For a size objective state
+the expected absolute saving and its share of the replaceable target, with
+the reason that saving matters here. Use a numeric minimum only when justified
+for this target. Report the absolute and relative whole-scope change alongside
+it. Leave percentages undefined for a zero denominator. Do not divide by a
+speculative maximum and call the result efficiency.
+
+A smaller whole replacement can support a compression claim after required
+checks pass. A simpler state model with flat or increased implementation
+size can support a separately declared structural improvement. Disclose the
+size cost. Never count that result as a net size saving.
+
+At each iteration compare the next plausible benefit with its added cost,
+risk and complexity. When no worthwhile change remains in the reviewed
+boundary, keep the current version and report **headroom exhausted for this
+target** with the alternatives considered. This is a valid stopping decision.
+It proves neither optimality nor successful compression. Missing evidence is
+inconclusive. A behavioral regression still rejects the candidate.
+
+The historical five-token and 1% conditions belong to SG1. Preserve original
+verdicts. [R228](../../../docs/research/2026-12-13/06-target-relative-usefulness.md)
+clarifies which conclusions from SG1 and SG3 carry forward. The native
+density command reports its own fixed policy separately. No instruction here
+overrides an explicit repository policy or changes a CLI exit code.
