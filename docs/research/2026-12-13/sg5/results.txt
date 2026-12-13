@@ -1,0 +1,15 @@
+round-suite
+     Summary [  30.140s] 124 tests run: 124 passed, 0 skipped
+round
+     Summary [   0.731s] 1 test run: 1 passed, 18 skipped
+sg5/pin-round
+    assertion `left == right` failed: the second trial must remain unstarted
+      left: 0
+     right: 2
+     Summary [   0.006s] 1 test run: 0 passed, 1 failed, 19 skipped
+sg5/pin-original
+     Summary [   0.006s] 1 test run: 1 passed, 19 skipped
+sg5/pin-candidate
+     Summary [   0.006s] 1 test run: 1 passed, 19 skipped
+sg5/final
+     Summary [  30.110s] 125 tests run: 125 passed, 0 skipped

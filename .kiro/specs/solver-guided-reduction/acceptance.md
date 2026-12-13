@@ -9,11 +9,11 @@ a design, authorize production tasks or establish platform support.
 
 | Decision | Required observation | Current evidence |
 | --- | --- | --- |
-| Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG2](sg2.md) covers a stubbed match expression only. Full behavior open. |
-| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | One compiled fragment reproduced the refusal witness. Ordinary workflow open. |
-| Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | No integrated protection result. |
+| Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG5](sg5.md) extracts the stop guard. State updates remain manual. |
+| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | [SG5](sg5.md) reproduced a two-trial error in the actual loop. Ordinary workflow open. |
+| Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | [SG5](sg5.md) adds a distinguishing test manually. Integrated protection is open. |
 | Input generation | Measure new held-out faults found per matched budget, with reproducible replay, separately from the value of a crate. | [B and C](prototype-gate.md) remain unrun. |
-| Reduction | Preserve behavior and judge the predeclared [target-relative objective](#target-relative-usefulness). Report the entire replacement cost and allow a justified stop. | [SG1](../../../docs/research/2026-12-13/03-reply-scope.md) missed its frozen target. [SG3](../../../docs/research/2026-12-13/05-trial-counting-screen.md) estimated an upper bound. |
+| Reduction | Preserve behavior and judge the predeclared [target-relative objective](#target-relative-usefulness). Report the entire replacement cost and allow a justified stop. | [SG4](sg4.md) consolidated one rule and removed 35 tokens. Review the new dependency. |
 | Deployment | Install and exercise skills, setup, solver and replay without Python on each supported platform. Report every platform individually. | [R224](../../../docs/research/2026-12-13/02-native-deployment.md) identified missing Unix setup features. |
 
 Keep a result for each axis with scope, inputs, revisions, command versions,

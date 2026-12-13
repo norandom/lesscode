@@ -171,3 +171,10 @@ cost, observable benefit and stopping condition first. Keep whole-scope
 accounting and behavioral checks. An exhausted opportunity ends further
 optimization of that target. It supplies no positive compression evidence.
 A verification-only trial may proceed independently. See [R228](../../../docs/research/2026-12-13/06-target-relative-usefulness.md).
+
+## SG4 and SG5 · 2026-12-13
+
+[SG4](sg4.md) met its target-relative objective on a real accounting loop.
+[SG5](sg5.md) found an untested threshold error using source-derived guards.
+Overall decision stays **revise**. Require source-derived state updates,
+binding fidelity and an installed step workflow before production planning.

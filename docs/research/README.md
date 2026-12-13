@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R229 Shared trial counter (2026-12-13)
+## Latest · R230 Two-trial solver witness (2026-12-13)
+
+[R230](2026-12-13/08-rounding-witness.md) records the first [SG5](../../.kiro/specs/solver-guided-reduction/sg5.md) distinguishing test and the manual model boundary.
+
+## R229 Shared trial counter (2026-12-13)
 
 [SG4](2026-12-13/07-shared-trial-counter.md) preserves 1,366 reports. [SG5](../../.kiro/specs/solver-guided-reduction/sg5.md) tests guard extraction.
 

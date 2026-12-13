@@ -16,3 +16,9 @@ against the fault first. If it detects the edit, report that result. Compare
 all predicted counters to concrete histories. Ten seconds per query, thirty
 minutes total. A guard-only probe cannot close general extraction, adoption
 or the installed workflow.
+
+## Outcome · 2026-12-13
+
+[R230](../../../docs/research/2026-12-13/08-rounding-witness.md) reproduced a
+two-trial witness after 124 passing tests. The guard was derived from source.
+The transition model and regression test were manual. The full gate is open.

@@ -1,0 +1,25 @@
+--- a/queries.rs
++++ b/queries.rs
+@@ -18,7 +18,20 @@
+             writeln!(model, "(define-fun {arm}_{field}0 () Int 0)").unwrap();
+         }
+-        let continue_if = if arm == "fault" { "<" } else { "<=" };
++        let guards = fs::read_to_string("guards.txt").unwrap();
++        let guard = guards
++            .lines()
++            .nth(match arm {
++                "old" => 0,
++                "new" => 1,
++                _ => 2,
++            })
++            .unwrap();
+         for i in 0..5 {
+-            writeln!(model,"(define-fun {arm}_go{i} () Bool (and (< {i} n) ({continue_if} (* 5 {arm}_miss{i}) n)))").unwrap();
++            let go = guard.replace("MISS", &format!("{arm}_miss{i}"));
++            writeln!(
++                model,
++                "(define-fun {arm}_go{i} () Bool (and (< {i} n) {go}))"
++            )
++            .unwrap();
+             let done = if arm == "old" {
+                 format!("(ite (= e{i} 3) 0 1)")
