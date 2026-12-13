@@ -432,3 +432,25 @@ fn renamed_import_reports_only_the_original_name() {
 fn module_name_keeps_nondefault_directories() {
     assert_eq!(surface::module_name("vendor/pkg/mod.py"), "vendor.pkg.mod");
 }
+
+#[test]
+fn last_import_owns_reads_through_a_reused_alias() {
+    let root = scratch("reused");
+    let scope = [SCOPE[0], "src/pkg/other.py"];
+    for path in scope {
+        fs::write(root.join(path), "VALUE = 1\n").unwrap();
+    }
+    fs::write(
+        root.join("src/client.py"),
+        "import pkg.mod as m\nimport pkg.other as m\nprint(m.VALUE)\n",
+    )
+    .unwrap();
+    let report = derive(&root, &scope, &[]);
+    fs::remove_dir_all(root).unwrap();
+    assert!(!module_names(&report)
+        .iter()
+        .any(|(name, _)| name == "VALUE"));
+    let other = get(get(&report, "modules"), "pkg.other");
+    let value = get(get(other, "names"), "VALUE");
+    assert_eq!(items(get(value, "importers")), &[J::str("src/client.py")]);
+}
