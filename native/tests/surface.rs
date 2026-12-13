@@ -427,3 +427,8 @@ fn renamed_import_reports_only_the_original_name() {
     assert_eq!(names[0].0, "VALUE");
     assert_eq!(items(get(&names[0].1, "via")), &[J::str("import")]);
 }
+
+#[test]
+fn module_name_keeps_nondefault_directories() {
+    assert_eq!(surface::module_name("vendor/pkg/mod.py"), "vendor.pkg.mod");
+}
