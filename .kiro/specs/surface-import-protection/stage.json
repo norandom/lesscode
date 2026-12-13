@@ -1,0 +1,228 @@
+{
+  "base": "b98b99fcfc9327c02264cead51f6b86855f56e63",
+  "chosen": [
+    {
+      "faults": [
+        {
+          "column": 42,
+          "id": "arg_literal:string->empty@385:43",
+          "line": 385,
+          "operator": "arg_literal:string->empty@385:43",
+          "seconds": 9.3,
+          "text": "(\"attribute\")"
+        },
+        {
+          "column": 23,
+          "id": "swap:<=-><@398:40",
+          "line": 398,
+          "operator": "swap:<=-><@398:40",
+          "seconds": 6.3,
+          "text": "positional.len() <= 1"
+        },
+        {
+          "column": 23,
+          "id": "swap:&&->||@402:52",
+          "line": 402,
+          "operator": "swap:&&->||@402:52",
+          "seconds": 6.3,
+          "text": "first.kind() == \"identifier\" && second.kind() == \"string\""
+        },
+        {
+          "column": 30,
+          "id": "negate@408:30",
+          "line": 408,
+          "operator": "negate",
+          "seconds": 6.4,
+          "text": "first.kind() == \"string\""
+        },
+        {
+          "column": 35,
+          "id": "negate@413:35",
+          "line": 413,
+          "operator": "negate",
+          "seconds": 6.5,
+          "text": "modules.contains(head)"
+        },
+        {
+          "column": 36,
+          "id": "drop_statement@414:36",
+          "line": 414,
+          "operator": "drop_statement",
+          "seconds": 6.8,
+          "text": "events.push(ScanEvent::Patched(\n                                        head.to_string(),\n                                        tail.to_string(),\n                                    ))"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "scan_uses",
+      "noticed": 12,
+      "other": 2,
+      "unnoticed": 6
+    },
+    {
+      "faults": [
+        {
+          "column": 12,
+          "id": "drop_statement@304:12",
+          "line": 304,
+          "operator": "drop_statement",
+          "seconds": 6.5,
+          "text": "next.extend(node.named_children())"
+        },
+        {
+          "column": 31,
+          "id": "negate@314:31",
+          "line": 314,
+          "operator": "negate",
+          "seconds": 6.4,
+          "text": "modules.contains(&candidate)"
+        },
+        {
+          "column": 32,
+          "id": "drop_statement@315:32",
+          "line": 315,
+          "operator": "drop_statement",
+          "seconds": 6.4,
+          "text": "events.push(ScanEvent::ModuleMarker(candidate.clone()))"
+        },
+        {
+          "column": 32,
+          "id": "drop_statement@316:32",
+          "line": 316,
+          "operator": "drop_statement",
+          "seconds": 6.8,
+          "text": "upsert(&mut alias, local, candidate)"
+        },
+        {
+          "column": 28,
+          "id": "drop_statement@337:28",
+          "line": 337,
+          "operator": "drop_statement",
+          "seconds": 6.5,
+          "text": "events.push(ScanEvent::ModuleMarker(candidate.clone()))"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "scan_imports",
+      "noticed": 5,
+      "other": 2,
+      "unnoticed": 5
+    },
+    {
+      "faults": [
+        {
+          "column": 33,
+          "id": "arg_literal:string->empty@240:34",
+          "line": 240,
+          "operator": "arg_literal:string->empty@240:34",
+          "seconds": 6.2,
+          "text": "(\"module_name\")"
+        },
+        {
+          "column": 67,
+          "id": "arg_literal:string->empty@252:68",
+          "line": 252,
+          "operator": "arg_literal:string->empty@252:68",
+          "seconds": 6.2,
+          "text": "(\"name\")"
+        },
+        {
+          "column": 88,
+          "id": "arg_literal:string->empty@252:89",
+          "line": 252,
+          "operator": "arg_literal:string->empty@252:89",
+          "seconds": 6.4,
+          "text": "(\"alias\")"
+        },
+        {
+          "column": 20,
+          "id": "drop_statement@253:20",
+          "line": 253,
+          "operator": "drop_statement",
+          "seconds": 6.4,
+          "text": "out.push((original.text().into_owned(), local.text().into_owned()))"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "imported_names",
+      "noticed": 2,
+      "other": 0,
+      "unnoticed": 4
+    },
+    {
+      "faults": [
+        {
+          "column": 11,
+          "id": "swap:&&->||@39:46",
+          "line": 39,
+          "operator": "swap:&&->||@39:46",
+          "seconds": 6.1,
+          "text": "DEFAULT_SCAN_DIRS.contains(&first) && !rest.is_empty()"
+        },
+        {
+          "column": 16,
+          "id": "arg_literal:string->empty@43:22",
+          "line": 43,
+          "operator": "arg_literal:string->empty@43:22",
+          "seconds": 6.0,
+          "text": "('/', \".\")"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "module_name",
+      "noticed": 3,
+      "other": 0,
+      "unnoticed": 2
+    },
+    {
+      "faults": [
+        {
+          "column": 8,
+          "id": "drop_statement@215:8",
+          "line": 215,
+          "operator": "drop_statement",
+          "seconds": 6.2,
+          "text": "entry.1 = value"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "upsert",
+      "noticed": 1,
+      "other": 0,
+      "unnoticed": 1
+    },
+    {
+      "faults": [
+        {
+          "column": 15,
+          "id": "rewrite:try_expression@228:15",
+          "line": 228,
+          "operator": "rewrite:try_expression",
+          "seconds": 6.0,
+          "text": "node.field(\"module_name\")?"
+        }
+      ],
+      "file": "native/src/surface.rs",
+      "function": "module_text",
+      "noticed": 2,
+      "other": 0,
+      "unnoticed": 1
+    }
+  ],
+  "left_out": [],
+  "plan": {
+    "file": "/home/mc/.cache/lesscode/surface-b98b99f/plan.json",
+    "sha256": "689281e53536f8fba97fb388d7a6f15f4ae4a66054c91e55b5e6f56a9b61b8ad"
+  },
+  "receipt": "step-stage-v1",
+  "reported": [],
+  "spec": "surface-import-protection",
+  "test": [
+    "sh",
+    "-c",
+    "exec docker exec -w \"$PWD\" lc-surface-b98b99f cargo nextest run --locked --manifest-path native/Cargo.toml --test surface --test regenerator --test-threads 4 --no-fail-fast"
+  ],
+  "to_run_again": {
+    "faults": 48,
+    "seconds": 1018.7
+  }
+}

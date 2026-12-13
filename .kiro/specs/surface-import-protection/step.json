@@ -1,0 +1,63 @@
+{
+  "base": "b98b99fcfc9327c02264cead51f6b86855f56e63",
+  "branch": "protect/surface-import-protection",
+  "env": {},
+  "focus": {
+    "native/src/surface.rs": [
+      "scan_uses",
+      "scan_imports",
+      "imported_names",
+      "module_name",
+      "upsert",
+      "module_text"
+    ]
+  },
+  "language": "rust",
+  "max_token_growth": 0,
+  "outputs": {
+    "evidence": ".kiro/specs/surface-import-protection/evidence.json",
+    "ledger": ".kiro/steps/ledger.jsonl",
+    "verdict": ".kiro/specs/surface-import-protection/verdict.json"
+  },
+  "run": {
+    "error_output_patterns": [
+      "memory allocation of",
+      "found invalid metadata files",
+      "paging file is too small"
+    ],
+    "exclusions": [
+      "target"
+    ],
+    "invalid_output_patterns": [
+      "could not compile",
+      "error[E"
+    ],
+    "runner_evidence_patterns": [
+      "Starting ",
+      "Summary ["
+    ],
+    "timeout_ceiling_s": 900,
+    "timeout_floor_s": 180,
+    "workers": 3
+  },
+  "scope": [
+    "native/src/surface.rs"
+  ],
+  "setup": [
+    [
+      "sh",
+      "-c",
+      "exec docker exec -w \"$PWD\" lc-surface-b98b99f cargo build --locked --manifest-path native/Cargo.toml --example scripted_model"
+    ]
+  ],
+  "spec": "surface-import-protection",
+  "step": "surface-import-protection",
+  "test": [
+    "sh",
+    "-c",
+    "exec docker exec -w \"$PWD\" lc-surface-b98b99f cargo nextest run --locked --manifest-path native/Cargo.toml --test surface --test regenerator --test-threads 4 --no-fail-fast"
+  ],
+  "test_paths": [
+    "native/tests/"
+  ]
+}
