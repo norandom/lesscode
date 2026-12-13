@@ -1,6 +1,11 @@
 # Research log
 
-## Latest · R233 Java replay and C/C++ parsing (2026-12-13)
+## Latest · R234 Compiler binding and mixed replay (2026-12-13)
+
+[SG9 results](2026-12-13/12-compiler-binding.md) identify the GoogleTest
+reference and check zlib file opens across the [C++ to C boundary](../../.kiro/specs/solver-guided-reduction/sg9.md).
+
+## R233 Java replay and C/C++ parsing (2026-12-13)
 
 [SG8 results](2026-12-13/11-java-iterator-transfer.md) compare 363 JVM traces and test [two additional grammars](../../.kiro/specs/solver-guided-reduction/sg8.md).
 

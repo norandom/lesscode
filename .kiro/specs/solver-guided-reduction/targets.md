@@ -50,6 +50,10 @@ and analyzing a different language must remain possible without Python.
 
 ## C and C++ qualification
 
+[SG9](sg9.md) checked a GoogleTest reference with Clang and replayed
+one zlib stream test through the C API on Linux. See [R234](../../../docs/research/2026-12-13/12-compiler-binding.md)
+for the scope and adverse controls. The built-in pack inventory is unchanged.
+
 Start with read-only scope evidence. Enable the two grammars separately.
 Use the actual translation unit and build configuration to select language,
 standard, includes, defines and active branches. A header can participate

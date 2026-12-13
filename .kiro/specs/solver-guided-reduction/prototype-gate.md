@@ -191,4 +191,11 @@ step path does not yet invoke the extractor. Retain **revise**.
 
 Use the [target contract](targets.md) for the next transfer. SG6 and SG7 supply Rust-specific evidence only. Keep the shared decision logic independent of the source grammar.
 
+## SG9 · 2026-12-13
+
+[R234](../../../docs/research/2026-12-13/12-compiler-binding.md) passed
+the [compiler and mixed replay checks](sg9.md) for one Linux configuration.
+The compiler resolved the GoogleTest declaration that Tree-sitter rejected.
+No automatic semantic lowering or reduction was exercised. Retain **revise**.
+
 [SG8](sg8.md) adds one Java guard with manual transitions. Both raw C and C++ probes failed. Apply the [separate qualification gates](targets.md#c-and-c-qualification).

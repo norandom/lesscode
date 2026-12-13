@@ -1,0 +1,53 @@
+Sun Dec 13 16:31:52 UTC 2026
+googletest.tgz: OK
+zlib.tgz: OK
+llvm/clang-14_1%3a14.0.6-12_amd64.deb: OK
+llvm/jq_1.6-2.1+deb12u2_amd64.deb: OK
+llvm/libclang-common-14-dev_1%3a14.0.6-12_all.deb: OK
+llvm/libclang-cpp14_1%3a14.0.6-12_amd64.deb: OK
+llvm/libjq1_1.6-2.1+deb12u2_amd64.deb: OK
+llvm/libllvm14_1%3a14.0.6-12_amd64.deb: OK
+llvm/libonig5_6.9.8-1_amd64.deb: OK
+llvm/libz3-4_4.8.12-3.1_amd64.deb: OK
+Debian clang version 14.0.6
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /out/llvm/usr/bin
+jq-1.6
+{
+  "declarations": 1,
+  "uses": 1,
+  "declaration": 273,
+  "type": "const testing::internal::FilePath &",
+  "dereference": true,
+  "receiver": 287,
+  "bound": true
+}
+{
+  "declarations": 1,
+  "uses": 1,
+  "declaration": 273,
+  "type": "const testing::internal::FilePath",
+  "dereference": false,
+  "receiver": 287,
+  "bound": true
+}
+true
+false
+true
+true
+                 U gzopen
+0000000000000000 T gzopen
+zfstream.cc:(.text+0x3c1): undefined reference to `gzopen'
+a2fc6e171e035d6d12d61939ac9bf844bfa5e3c429a06e311fbfca09af77f43c  decoded
+a2fc6e171e035d6d12d61939ac9bf844bfa5e3c429a06e311fbfca09af77f43c  decoded
+125d53dbebce21346adf78e41d3224eff537de76dfc2f3e026a97bb4ecd9a030  ordinary.run/stdout
+a2fc6e171e035d6d12d61939ac9bf844bfa5e3c429a06e311fbfca09af77f43c  decoded
+a2fc6e171e035d6d12d61939ac9bf844bfa5e3c429a06e311fbfca09af77f43c  decoded
+125d53dbebce21346adf78e41d3224eff537de76dfc2f3e026a97bb4ecd9a030  traced.run/stdout
+test1.txt.gz w ok
+test1.txt.gz r ok
+test2.txt.gz w ok
+test2.txt.gz r ok
+absent.gz r failed
+Sun Dec 13 16:32:04 UTC 2026

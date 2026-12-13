@@ -22,3 +22,9 @@ Clang 14, C++17 and C11. Stop on unresolved binding or replay mismatch.
 3. No edits to upstream trees, production implementation, reduction
    measurement, solver qualification or approval change. Even a pass
    leaves the overall gate at revise.
+
+## Outcome
+
+[R234](../../../docs/research/2026-12-13/12-compiler-binding.md) records
+both passing controls and the fresh archive replay. The declaration and
+one linked call were checked on Linux. Overall **revise**.
