@@ -1,0 +1,10 @@
+model/src/measure.rs: INFO CODE_FILE_UNOWNED the file has findings and is mapped by no spec's File Structure Plan
+    fix: add the file to the File Structure Plan of the design that owns it
+model/src/measure.rs:206: WARNING CODE_ROUTINE_LIMIT routine `Measured::lines`: lines_per_statement is 6.14, limit 4 (default)
+    shrink: write each statement on fewer lines until the average is at most 4
+.kiro/code-rules.toml: INFO CODE_COVERAGE 1 files selected: 1 measured, 0 failed to parse, 0 not measured (no profile for the language), 0 ignored by configuration, 1 mapped by no spec; configuration 94b6e63a39b0e621; before side: revision 1f645023f4bf64dc59d245788e147b2b3eb01a53; 14 entities paired; net: -1 statements, -6 lines; duplicate blocks: 20 files searched, 0 blocks of at least 12 lines, 0 frequent windows skipped; locality: 20 files searched, 34 module-level definitions, 21 literal comparisons; similar routines: 63 of 175 routines compared, 3 pairs scored, 1950 refused before scoring, 0 families; data access: 20 files searched, 0 positional accesses; column names were not grounded (no data topic is configured)
+    fix: read this line before trusting a clean report; unmeasured files were not judged
+
+(no spec): 1 files, 0 errors, 1 warnings, 1 info
+Code: 1 of 1 selected files measured: 0 errors, 1 warnings, 2 info
+fail-on error: pass

@@ -1,0 +1,23 @@
+base
+     Summary [  34.203s] 124 tests run: 124 passed, 0 skipped
+clean
+     Summary [  30.616s] 124 tests run: 124 passed, 0 skipped
+mutant
+        FAIL [   0.010s] ( 64/124) lesscode-model::measure a_trial_whose_call_failed_is_not_run_and_does_not_count_against_the_model
+        FAIL [   0.012s] ( 72/124) lesscode-model::measure once_no_verdict_is_possible_the_trials_left_are_not_started
+        FAIL [   0.092s] ( 69/124) lesscode-model::measure an_endpoint_that_fails_gives_no_verdict_with_exit_code_3_and_says_why
+     Summary [  29.273s] 124 tests run: 121 passed, 3 failed, 0 skipped
+original
+     Summary [   0.860s] 1 test run: 1 passed, 18 skipped
+repeat
+     Summary [   0.762s] 1 test run: 1 passed, 18 skipped
+candidate
+     Summary [   0.730s] 1 test run: 1 passed, 18 skipped
+fault
+     Summary [   0.702s] 1 test run: 1 passed, 18 skipped
+replay-original
+     Summary [   0.007s] 1 test run: 1 passed, 18 skipped
+replay-candidate
+     Summary [   0.007s] 1 test run: 1 passed, 18 skipped
+replay-fault
+     Summary [   0.007s] 1 test run: 1 passed, 18 skipped

@@ -1,0 +1,122 @@
+{
+  "receipt": "scope-calls-v2",
+  "lang": "rust",
+  "pack_sha256": "944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d",
+  "files": {
+    "model/src/guard.rs": {
+      "functions": 20,
+      "call_occurrences": 49,
+      "names": [
+        "add",
+        "beyond",
+        "floored",
+        "for_size",
+        "from",
+        "from_record",
+        "limit",
+        "median",
+        "moved",
+        "names",
+        "plus",
+        "pooled",
+        "record_error",
+        "relative",
+        "renamed",
+        "shown",
+        "tolerances",
+        "values",
+        "words",
+        "worse_up"
+      ]
+    },
+    "model/src/guard_cli.rs": {
+      "functions": 5,
+      "call_occurrences": 3,
+      "names": [
+        "adopt_command",
+        "asked",
+        "check_command",
+        "run_of",
+        "tolerance_lines"
+      ]
+    },
+    "model/src/guard_report.rs": {
+      "functions": 11,
+      "call_occurrences": 8,
+      "names": [
+        "decided",
+        "exit",
+        "json",
+        "label",
+        "lines",
+        "measurement_json",
+        "measurements",
+        "moved_line",
+        "new",
+        "rows",
+        "with"
+      ]
+    },
+    "model/src/guard_run.rs": {
+      "functions": 12,
+      "call_occurrences": 19,
+      "names": [
+        "adopt",
+        "begin",
+        "call",
+        "calls",
+        "check",
+        "end",
+        "fmt",
+        "measure",
+        "measure_once",
+        "measured_line",
+        "new",
+        "open"
+      ]
+    },
+    "model/src/main.rs": {
+      "functions": 8,
+      "call_occurrences": 20,
+      "names": [
+        "call_command",
+        "check_command",
+        "main",
+        "measure_asked",
+        "measure_command",
+        "options",
+        "usage",
+        "whole"
+      ]
+    },
+    "model/src/measure.rs": {
+      "functions": 9,
+      "call_occurrences": 8,
+      "names": [
+        "above",
+        "at_least",
+        "exit",
+        "json",
+        "lines",
+        "measure",
+        "share",
+        "verdict",
+        "words"
+      ]
+    },
+    "model/src/repair.rs": {
+      "functions": 2,
+      "call_occurrences": 1,
+      "names": [
+        "repair_request",
+        "with_repairs"
+      ]
+    }
+  },
+  "total": {
+    "functions": 67,
+    "call_occurrences": 108,
+    "edges": 141,
+    "module_hops": 23
+  }
+}

@@ -1,0 +1,40 @@
+--- a/model/src/measure.rs
++++ b/model/src/measure.rs
+@@ -6,5 +6,5 @@
+ use crate::error::CallError;
+ use crate::protocol::{EXIT_ANSWERED, EXIT_FAILED, EXIT_REJECTED};
+-use crate::repair::{self, Outcome, with_repairs};
++use crate::repair::{self, with_repairs};
+ use crate::request::{CallRequest, Reply};
+ use crate::taskset::{Task, TaskSet};
+@@ -147,7 +147,7 @@
+         ..Counts::default()
+     };
+-    let (mut ran, mut failed) = (0, 0);
++    let mut observed = crate::guard::TrialCounts::default();
+     for trial in 0..trials {
+-        if set.tasks.is_empty() || above(failed, trials, NOT_RUN_AT_MOST) {
++        if set.tasks.is_empty() || above(observed.not_run, trials, NOT_RUN_AT_MOST) {
+             break;
+         }
+@@ -166,15 +166,10 @@
+             repairs,
+         );
+-        match outcome {
+-            Outcome::Accepted { attempts, .. } => {
+-                ran += 1;
+-                counts.passed += 1;
+-                counts.first_passed += u32::from(attempts.len() == 1);
+-            }
+-            Outcome::Rejected { .. } => ran += 1,
+-            Outcome::Failed { .. } => failed += 1,
+-        }
++        observed.add(&outcome);
+     }
+-    counts.not_run = trials - ran;
++    // Unstarted trials count as not run only after the stop decision.
++    counts.not_run = trials - observed.trials + observed.not_run;
++    counts.first_passed = observed.first_passed;
++    counts.passed = observed.passed;
+     counts
+ }

@@ -47,3 +47,7 @@ transition cannot pass automatic extraction. Query limit ten seconds.
 Stop after 90 minutes total, two candidate revisions or an unresolved
 source mismatch. Separate tool setup from behavioral failure. No installed
 workflow, generator, platform or production claim follows from this spike.
+
+## Outcome · 2026-12-13
+
+[R229](../../../docs/research/2026-12-13/07-shared-trial-counter.md) confirmed shared accounting on the frozen domain. Extraction and the ordinary installed solver path remain open.
