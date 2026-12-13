@@ -9,7 +9,8 @@ Follow one operation from source to a recorded decision. Use the existing
 | Discover and plan | Discovery supplies a reviewed scope to step plan. Rust adapters derive a baseline transition or expression model and a concrete runner. | Print eligibility, solver preflight, bounds and missing effects before editing. |
 | Protect | Replay recorded inputs on the baseline twice. Exercise controls in isolated copies and turn useful distinguishing inputs into regression cases. | An unstable baseline or failed control disqualifies the affected comparison. |
 | Edit and check | The agent changes code. Rust extracts the candidate independently. Step check invokes the shared solver driver with frozen inputs and fresh outputs. | Compare return values, state and errors after each event. Link the first differing observation to the source and input. |
-| Revise | Replay the original witness, then minimize it while preserving the same divergence. Give both cases to the agent. | A repaired candidate must survive the accumulated corpus and a fresh solver query. |
+| Repair a divergence | Replay the original witness, then minimize it while preserving the same divergence. Give both cases to the agent. | A repaired candidate must survive the accumulated corpus and a fresh solver query. |
+| Decide on the reduction | Apply the [reduction decision](acceptance.md#reduction-decision) to the checked replacement. | Identify the net saving and the complexity removed. Keep the current version if the benefit is insufficient. |
 | Record and guard | The step verdict carries obligations from the plan. Record validates evidence and guard rechecks its binding to the recorded revision. | Dropping a pair or substituting a previous receipt fails closed. |
 
 ## Reuse and gaps
@@ -79,7 +80,7 @@ A target runtime remains the responsibility of the analyzed project.
 
 ## Shared representation and independent verification
 
-Use the [Rust representation and decision table](acceptance.md) across the four work streams. Design review remains pending the real-code prototype.
+Use the [Rust representation and decision table](acceptance.md) across the four work streams. Use [the updated gate](prototype-gate.md#sg13-and-owner-decision) to distinguish the demonstrated Rust workflow from open production work.
 
 ## Bounded SMT workflow after SG12
 
@@ -91,8 +92,8 @@ independent of input generation experiments. Design approval is open.
 | --- | --- | --- |
 | Plan | A Rust adapter recognizes a supported transition and its complete observation contract. Store a required check with the base, source identities, adapter version, solver pin, bounds and observations. Preflight after determining eligibility. | Define the recognized syntax and unsupported cases without a specimen hash. |
 | Check | Derive the two models independently and compare every predicted integer to the corresponding observation. Report a reproduced difference with its input. Distinguish invalid evidence from a confirmed difference. | Version the integer projection so legacy targets with other report encodings keep their contract. |
-| Record | Verify the immutable plan and receipt manifest before appending an accepted entry. Hash the exact verdict bytes that were validated. | Choose storage for the trusted plan and immutable artifacts across machines. |
-| Guard | Verify the same evidence against the judged revision without executing project code. Keep overrides distinct from an accepted SMT claim. | Specify how evidence-only commits, rebases, missing declarations and earlier ledgers are handled. |
+| Record | Verify the immutable plan and receipt manifest before appending an accepted entry. Hash the exact verdict bytes that were validated. | Keep the expected run with the step and define artifact retention for later checks. |
+| Guard | Verify the same evidence against the judged revision without executing project code. Keep overrides distinct from an accepted SMT claim. | Preserve the checks below when integrating with existing branches and ledgers. |
 
 The [native patch](../../../docs/research/2026-12-13/sg12/native.patch)
 is a disposable test of these boundaries. Keep the replay as an
@@ -114,7 +115,7 @@ unapproved. Keep SG12 as historical evidence.
 | [Requirements 2–3](requirements.md), extractor and driver | The patch interprets every Int target as an integer report. SG11 also compares structured traces. | Version the observation schema separately from the solver sort. Preserve ordinary target behavior. |
 | [Requirement 5.1](requirements.md), record | Record rereads the verdict after validation. The prototype identifies a run by revision alone. | Pass the validated snapshot into append. Identify each check attempt separately. |
 | [Step workflow](../../../docs/steps.md), guard and CI | A committed verdict moves the tip. SG12 requires the exact checked commit and local proof files. | Separate the checked commit from one directly following evidence commit. Verify from Git objects alone. |
-| [Step workflow](../../../docs/steps.md), branch discovery | Undeclared branches pass. SG12 recognizes one literal branch. | Use a trusted registration for required steps. Leave unrelated branches alone. |
+| [Step workflow](../../../docs/steps.md), branch discovery | Undeclared branches pass. SG12 recognizes one literal branch. | Resolve the required step from the plan and project policy. Refuse a missing or ambiguous declaration for that step. Leave unrelated branches alone. |
 
 #### What the plan covers
 
@@ -122,9 +123,10 @@ Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their
 paths and content. Reject a dirty planning input. Include the adapter and
 schema versions, solver digest, commands, corpus, controls and resource
-limits. Retain the trusted plan digest and branch-to-step mapping outside
-the candidate's control in the verifier's input. A candidate copy alone
-cannot establish that registration. The CI provisioning mechanism is open.
+limits. Retain the plan digest and branch-to-step mapping with the step
+that requested the check. Compare them with the declaration at check,
+record and guard. A submitted receipt alone cannot establish what was
+required.
 
 For the first adapter restrict recognition to the reviewed accounting
 transition. Require resolved request, retry and termination edges, known
@@ -147,10 +149,11 @@ difference. Keep legacy targets on their existing comparison path.
 
 #### What travels with an accepted step
 
-1. Check a committed candidate C against the pinned base. Assign a fresh
-   attempt ID even on retry. Bind the expected attempt and manifest digest
-   in the trusted verifier input after a successful check. Carry the ID
-   in each receipt and the manifest.
+1. Check a committed candidate C against the pinned base. The invoking workflow
+   assigns a fresh attempt ID before each check, including retries. Retain
+   the expected ID with the plan. Starting a retry invalidates the previous
+   selection, even if the retry fails. On success retain the manifest digest
+   with that ID. Carry the ID in each receipt and the manifest.
    Link repairs to the refused attempt and replay its witnesses. Preserve
    independent checks. Record invalid evidence separately from confirmed
    differences, including the first divergent event and replay input.
@@ -172,24 +175,21 @@ difference. Keep legacy targets on their existing comparison path.
    merges, rebases, extra changes and missing objects. A local check at C
    can report readiness to record. It cannot certify a push using files
    on disk. A new candidate needs a new check.
-5. For a registered step require a unique matching declaration and trusted
-   plan at every boundary. Missing registration data for a required check
-   blocks verification. Preserve historical ledger entries without
-   inferring SMT coverage. A policy-authorized override carries its reason
-   and exact content binding and reports only overridden. Guard executes
-   no project code. Digests alone cannot authenticate a rewritten bundle.
+5. For a required step compare the expected run, plan and manifest digest
+   with the supplied evidence at record and guard. A missing, altered or
+   different-run result blocks acceptance even for identical source. If
+   the expected run cannot be established, repeat the check before recording.
+   Guard executes no project code. Preserve historical ledger entries without
+   inferring SMT coverage. Report a policy-authorized override only as
+   overridden, with its reason and exact content binding.
 
-#### Next falsification check
+#### Owner decision after SG13
 
-[SG13](sg13.md) freezes the controls and stopping rules before execution.
-
-Hold the SG12 specimen fixed. First require a clean second checkout of E
-to pass without the trial directory or solver. Repeat the empty-commit
-control and require refusal. Independently change a build input, remove
-the declaration, substitute a same-C receipt from another attempt, omit
-a query, supply only an on-disk verdict and change the verdict between
-validation and append. No altered bytes may acquire accepted standing.
-Check a legacy target, an unrelated branch and a reasoned override
-separately. Stop on any wrong standing or unintended ledger change.
-Defer broader recognition until this boundary and trusted registration
-have evidence.
+[SG13](sg13.md) exercised transfer with a producer-supplied fixture.
+[R240](../../../docs/research/2026-12-13/18-smt-checkout.md) demonstrated
+that selecting B rejected both a receipt and a complete bundle from A for
+the same commit. Preserve that regression case. The fixture was one way
+to supply the expected values. [R241](../../../docs/research/2026-12-13/19-reduction-decision.md)
+makes independent registration optional. The ordinary workflow compares
+the result with the run it requested. It makes no claim about a compromised
+producer rewriting both the expectation and the result.

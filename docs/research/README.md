@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R240 SMT repair in a second checkout (2026-12-13)
+## Latest · R241 Reduction decision (2026-12-13)
+
+[Owner amendment](2026-12-13/19-reduction-decision.md) makes independent registration optional and preserves [run matching](../../.kiro/specs/solver-guided-reduction/requirements.md#L83).
+
+## R240 SMT repair in a second checkout (2026-12-13)
 
 [Trial and replay](2026-12-13/18-smt-checkout.md) exercise [SG13](../../.kiro/specs/solver-guided-reduction/sg13.md) with a fixture supplied by the producer.
 

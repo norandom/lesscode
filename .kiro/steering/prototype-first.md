@@ -90,3 +90,13 @@ floors apply to the trials that declared them. Stop when no worthwhile
 opportunity remains. Record that outcome separately from a failed check,
 an unverified claim or a successful reduction. Preserve prior evidence and
 explicit project policies. See [the decision guide](../specs/solver-guided-reduction/acceptance.md).
+
+## Reduction workflow · owner clarification 2026-12-13
+
+For an authorized reduction, compare the complete replacement with its
+baseline. Proceed when the code is smaller and simpler and tests, fault
+injection and applicable solver checks show no regression within the
+reviewed scope. Require valid evidence for the run being judged. An
+independent registration service is optional. Keep the
+[reduction decision](../specs/solver-guided-reduction/acceptance.md#reduction-decision)
+separate from approval of a production feature or release.

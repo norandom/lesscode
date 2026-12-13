@@ -228,3 +228,19 @@ hash, trial paths and external build script cannot serve as adapter
 discovery, portable evidence storage or deployment. Review the
 [design boundary](design-proposal.md#bounded-smt-workflow-after-sg12)
 before widening eligibility. No approval change.
+
+## SG13 and owner decision
+
+2026-12-13 · [R240](../../../docs/research/2026-12-13/18-smt-checkout.md)
+met all 16 [SG13](sg13.md) controls for the pinned Rust repair.
+[R241](../../../docs/research/2026-12-13/19-reduction-decision.md)
+supersedes the suggested registration follow-up. Independent registration
+is optional for both reduction decisions and design review. No further
+registration trial is required.
+
+Apply the [reduction decision](acceptance.md#reduction-decision) directly.
+The production gate still concerns the scope of demonstrated support.
+Review the [proposal](design-proposal.md#smt-evidence-review) against
+the approved requirements, identifying where recognition depends on a
+fixed specimen and which installed workflows remain unverified. Keep
+phase approvals separate from individual candidate outcomes.

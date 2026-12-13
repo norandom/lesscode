@@ -5,12 +5,38 @@ Owner direction accepted 2026-12-13. This refines the
 The overall prototype remains **revise**. Direction approval does not certify
 a design, authorize production tasks or establish platform support.
 
+## Reduction decision
+
+Owner amendment · 2026-12-13. Apply this decision to one complete
+responsibility within the authorized scope.
+
+1. Establish a reproducible baseline. Name the behavior, scope, intended
+   simplification and [size objective](#target-relative-usefulness) before editing.
+2. Run the existing tests and fault injection on both versions. Compare
+   detected and surviving faults to check test sensitivity. Investigate
+   new survivors and replay differences. Keep applicable solver checks,
+   concrete observations and required controls.
+3. Reject a confirmed regression. Repair and rerun against the original
+   baseline or discard the change. Withhold acceptance when a required
+   check is missing, invalid or inconclusive. Report the limits of coverage.
+4. When the checks pass with no observed regression, show the net saving
+   across the whole replacement and explain what became simpler, such as a
+   duplicated decision removed. Count moved code, new helpers and changed
+   callers. If both benefits meet the objective, accept the reduction and
+   proceed. Otherwise keep the baseline or report a separately justified
+   structural improvement.
+
+[Requirement 5.1](requirements.md#L83) still requires matching evidence
+for the actual run. Independent registration is optional. Do not start a
+separate registration experiment as a condition of accepting a reduction.
+Design approval and release qualification are separate decisions.
+
 ## What each result means
 
 | Decision | Required observation | Current evidence |
 | --- | --- | --- |
 | Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG6](sg6.md) extracts counter updates in the frozen Rust subset. [SG7](sg7.md) checks attempted calls with a supplied event contract. |
-| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | [SG7](sg7.md) used the released command and replayed both faults. Ordinary workflow open. |
+| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | [SG7](sg7.md) used the released command and replayed both faults. See the bounded workflow below. |
 | Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | [SG5](sg5.md) adds a distinguishing test manually. Integrated protection is open. |
 | Input generation | Measure new held-out faults found per matched budget, with reproducible replay, separately from the value of a crate. | [B and C](prototype-gate.md) remain unrun. |
 | Reduction | Preserve behavior and judge the predeclared [target-relative objective](#target-relative-usefulness). Report the entire replacement cost and allow a justified stop. | [SG4](sg4.md) consolidated one rule and removed 35 tokens. Review the new dependency. |
@@ -115,4 +141,6 @@ overrides an explicit repository policy or changes a CLI exit code.
 [SG11](sg11.md) closes the explicit step criterion experiment on SG7's
 Rust responsibility. [R236](../../../docs/research/2026-12-13/14-step-smt.md)
 shows why checking each model separately must accompany pair comparison.
-Automatic planning, native evidence enforcement and packaging remain open.
+[SG12](sg12.md) demonstrated native scheduling for a fixed Rust case.
+[SG13](sg13.md) exercised committed evidence in a second checkout. Neither
+trial establishes general adapter support or an installed release.
