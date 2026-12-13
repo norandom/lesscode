@@ -26,7 +26,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 8. A setattr call with only one positional argument contributes no patch and scanning continues.
   - Requirements 1
   - Faults `swap:<=-><@398:40` (#40)
-- [ ] 9. Document any remaining faults and reasons in `write-offs.json` for owner review.
+- [x] 9. All 19 pins were admitted. No write-offs proposed.
 
 ## Result
 
