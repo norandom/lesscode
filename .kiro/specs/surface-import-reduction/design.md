@@ -1,6 +1,6 @@
 # Share import name decoding
 
-Design for review against the [approved requirements](requirements.md).
+Approved design against the [approved requirements](requirements.md).
 The source and tests at `afbe7f9` match the protected revision `86986dd`.
 
 ## Proposed change

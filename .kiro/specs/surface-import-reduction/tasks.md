@@ -1,0 +1,64 @@
+# Consolidate plain Python import handling
+
+[Requirements](requirements.md) and [design](design.md) approved. Tasks await
+owner review. Use the [checked step workflow](../../../docs/steps.md) with
+separate commits for the declaration, any pins, the reduction and the evidence.
+
+## 1. Establish the baseline and declare the step
+
+- [ ] **1.1** Record the exact approved base, available storage, tool versions
+  and Kiro baseline. Work from a clean copy of the commit. Preserve existing
+  evidence files in the original checkout. Use a fresh external work directory
+  for fault results and isolated build output per worker. (Requirement 3)
+- [ ] **1.2** Build the locked `scripted_model` example in the Linux container.
+  Confirm repeatable surface and regenerator cargo-nextest results. Run
+  `deconvolute measure-scope` once for all six Rust files in the design.
+  Trace the CLI, both callers of the decoder, alias writes and report output.
+  Save the baseline production metrics. (Requirements 1–3)
+- [ ] **1.3** Run `step plan` with that joint file list and separate
+  `native/tests/` paths. Check coverage of `scan_imports`, `imported_names`
+  and callers. Compare timeouts with faults 17, 28, 29 and 48 from the
+  [protection handover](../../task_135_handover.md) by fault identity.
+  Commit a declaration naming the actual checked branch and base, with
+  `scan_imports` in focus and `max_token_growth` set to zero. (Requirements 2–3)
+
+## 2. Capture behavior before editing the scanner
+
+- [ ] **2.1** Freeze all seven fixture groups from the [comparison table](design.md#comparison).
+  Save the exact arguments, input files, raw output streams and exit codes.
+  Confirm the expected markers and subsequent valid reads on the baseline.
+  Compare each relative-import root separately. Run `surface check-syntax`
+  on malformed importers as well as deriving their reports. Never execute
+  the fixtures. (Requirement 1)
+- [ ] **2.2** Check whether report aggregation hides event order. If it does,
+  assert the sequence directly in Rust and ensure the test command runs that
+  assertion on both revisions. For relevant missed faults, commit tests
+  separately and confirm each pin with `step pin`. Revisit protection if
+  the refreshed plan exposes broader gaps. (Requirements 1, 3)
+
+## 3. Reuse the decoder and compare results
+
+- [ ] **3.1** Replace only the plain import decoding loop with the approved
+  `imported_names(node)` loop and update its documentation. Keep filtering,
+  traversal, alias updates and serialization intact. Format and commit the
+  production change separately. (Requirements 1–2)
+- [ ] **3.2** Replay the frozen cases at identical absolute paths. Require
+  byte-identical stdout and stderr and equal exit codes for every pair.
+  Rerun both suites and any added checks. Investigate any difference before
+  continuing. (Requirements 1, 3)
+- [ ] **3.3** Repeat joint measurement and run the Kiro changed-file check
+  against the base. Compare production lines, statements, decisions and
+  tokens including all helpers and callers. Report test growth separately.
+  Require a net reduction and no token growth. (Requirements 2–3)
+
+## 4. Verify the committed result
+
+- [ ] **4.1** Require `step check` exit zero and inspect per-function fault
+  outcomes, including timeouts. Record with `step record`, commit the verdict,
+  evidence and ledger, then run `step guard` against the declared branch and
+  committed revision. Require exit zero and explicit acceptance. The guard
+  also exits zero for an undeclared branch. (Requirement 3)
+- [ ] **4.2** Review the diff inline, run the full Linux nextest suite and
+  report any missing platform coverage. Document the temporary allocation,
+  unresolved faults, evidence paths, storage cleanup and adoption decision
+  still owed by the owner in the next handover. (Requirements 1–3)
