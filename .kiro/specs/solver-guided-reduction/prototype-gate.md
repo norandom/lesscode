@@ -130,3 +130,23 @@ E. Report the incremental contribution of each change. Keep the four-hour
 campaign cap across B and C. Mark unfinished comparisons inconclusive.
 A useful scheduler does not establish a benefit from symbolic guidance or
 vice versa. Retain the simpler option if the evidence cannot distinguish them.
+
+## SG1 freeze · 2026-12-13
+
+Requirements and routing approved. Run the A feasibility checks in order
+of cost. First use the released 2.5.1 Linux x64 measure-scope on both trees,
+all four production files together. Use total lexical tokens, including all
+unchanged production functions in that boundary. Hold the 5-token and 1%
+minimums jointly. If the command lacks that measure, count Rust syntax tokens
+with the same tokenizer on both trees and document it. Stop this trial on
+failed usefulness before any heavier solver campaign. A smaller file list,
+a different candidate or a relaxed target requires a new dated protocol.
+No downstream task is unlocked by this check alone.
+
+Use the historical commits above as immutable tree identities. Freeze
+their selected subtrees and harness in [SG1 inputs](sg1-inputs.txt).
+The adverse edit removes the candidate adapter refusal match arm only.
+Rename the local binding judged consistently as the equivalent control.
+Use constant success on both sides for the shared-model fault, a nonexistent
+executable for the missing solver and the clean receipt against the changed
+adapter for stale evidence.
