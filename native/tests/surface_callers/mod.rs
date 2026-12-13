@@ -64,7 +64,7 @@ fn unreadable_scan_directory_returns_its_path() {
     let root = scratch("unreadable");
     let path = root.join("src/pkg");
     let original = fs::metadata(&path).unwrap().permissions();
-    fs::set_permissions(&path, fs::Permissions::from_mode(0)).unwrap();
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).unwrap();
     // Privileged runners can still list a mode-zero directory.
     if fs::read_dir(&path).is_err() {
         let err = surface::derive_surface(&root, &[], &[], &[]).unwrap_err();
