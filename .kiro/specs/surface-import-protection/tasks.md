@@ -14,7 +14,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 4. A module under a nondefault directory keeps its full dotted name.
   - Requirements 4
   - Faults `swap:&&->||@39:46` (#3), `arg_literal:string->empty@43:22` (#5)
-- [ ] 5. When an alias is reassigned to another module, later reads belong to that module.
+- [x] 5. When an alias is reassigned to another module, later reads belong to that module.
   - Requirements 5
   - Faults `drop_statement@215:8` (#6)
 - [ ] 6. A future import without a module field leaves the report usable.
