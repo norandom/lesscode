@@ -1,0 +1,1 @@
+error: /trial/arms/helper/guard.rs does not have SHA-256 aa675935566cb5752ab175fb088f4ec9102581b9f56ad4a72c01d2aa27b1216c

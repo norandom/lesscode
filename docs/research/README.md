@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R230 Two-trial solver witness (2026-12-13)
+## Latest · R231 Source-derived updates (2026-12-13)
+
+[SG6](2026-12-13/09-source-transitions.md) missed 45 request differences. [SG7](../../.kiro/specs/solver-guided-reduction/sg7.md) extends the observation.
+
+## R230 Two-trial solver witness (2026-12-13)
 
 [R230](2026-12-13/08-rounding-witness.md) records the first [SG5](../../.kiro/specs/solver-guided-reduction/sg5.md) distinguishing test and the manual model boundary.
 

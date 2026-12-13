@@ -1,0 +1,9 @@
+[package]
+name = "sg6-lower"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+syn = { version = "=2.0.119", features = ["full","visit","extra-traits"] }
+quote = "=1.0.47"
+serde_json = "=1.0.154"
+sha2 = "=0.11.0"

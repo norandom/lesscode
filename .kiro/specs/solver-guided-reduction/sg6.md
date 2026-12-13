@@ -37,3 +37,9 @@ Limit to 45 minutes, two corrective attempts per blocker and 60 seconds
 per length. Use isolated Linux containers without Python in the runtime PATH.
 Stop on unresolved mismatch. Success unlocks evaluation of integration only.
 No production, broad language support, Windows or LibAFL claim follows.
+
+## Result on 2026-12-13
+
+[R231](../../../docs/research/2026-12-13/09-source-transitions.md) confirmed
+the projected counts. The projection misses 45 observable differences.
+[SG7](sg7.md) tests the missing request observation separately.

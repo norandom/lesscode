@@ -1,0 +1,8 @@
+rejected unbound receiver
+rejected shadow
+rejected unknown write
+base {"counts.first_passed": [1, 0, 0, 0], "counts.passed": [1, 1, 0, 0], "failed": [0, 0, 0, 1], "ran": [1, 1, 1, 0]} (not (> (* 5 s2) (* n 1))) ["(- N s3)", "s0", "s1"]
+shared {"observed.first_passed": [1, 0, 0, 0], "observed.not_run": [0, 0, 0, 1], "observed.passed": [1, 1, 0, 0], "observed.trials": [1, 1, 1, 1]} (not (> (* 5 s1) (* n 1))) ["(+ (- N s3) s1)", "s0", "s2"]
+rounding {"observed.first_passed": [1, 0, 0, 0], "observed.not_run": [0, 0, 0, 1], "observed.passed": [1, 1, 0, 0], "observed.trials": [1, 1, 1, 1]} (not (> s1 (div (+ n 4) 5))) ["(+ (- N s3) s1)", "s0", "s2"]
+helper {"observed.first_passed": [0, 1, 0, 0], "observed.not_run": [0, 0, 0, 1], "observed.passed": [1, 1, 0, 0], "observed.trials": [1, 1, 1, 1]} (not (> (* 5 s1) (* n 1))) ["(+ (- N s3) s1)", "s0", "s2"]
+rename {"tally.first_passed": [1, 0, 0, 0], "tally.not_run": [0, 0, 0, 1], "tally.passed": [1, 1, 0, 0], "tally.trials": [1, 1, 1, 1]} (not (> (* 5 s1) (* n 1))) ["(+ (- N s3) s1)", "s0", "s2"]
