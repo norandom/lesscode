@@ -23,7 +23,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 7. A qualified setattr call with a dotted string target records the patch only for a scoped module.
   - Requirements 1
   - Faults `arg_literal:string->empty@385:43` (#36), `swap:&&->||@402:52` (#43), `negate@408:30` (#45), `negate@413:35` (#46), `drop_statement@414:36` (#47)
-- [ ] 8. A setattr call with only one positional argument contributes no patch and scanning continues.
+- [x] 8. A setattr call with only one positional argument contributes no patch and scanning continues.
   - Requirements 1
   - Faults `swap:<=-><@398:40` (#40)
 - [ ] 9. Document any remaining faults and reasons in `write-offs.json` for owner review.

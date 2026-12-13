@@ -1,0 +1,3 @@
+copy 3 waits for its turn: a run like this took about 0.0 GiB, 41.8 GiB were free with nothing going on, and 0.0 GiB are set aside
+copy 2 waits for its turn: a run like this took about 0.0 GiB, 41.8 GiB were free with nothing going on, and 0.0 GiB are set aside
+#40 line 398 swap:<=-><@398:40: admitted (the tests with the pin pass on the unchanged code and fail on the fault)
