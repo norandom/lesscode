@@ -9,8 +9,8 @@ a design, authorize production tasks or establish platform support.
 
 | Decision | Required observation | Current evidence |
 | --- | --- | --- |
-| Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG5](sg5.md) extracts the stop guard. State updates remain manual. |
-| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | [SG5](sg5.md) reproduced a two-trial error in the actual loop. Ordinary workflow open. |
+| Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG6](sg6.md) extracts counter updates in the frozen Rust subset. [SG7](sg7.md) checks attempted calls with a supplied event contract. |
+| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | [SG7](sg7.md) used the released command and replayed both faults. Ordinary workflow open. |
 | Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | [SG5](sg5.md) adds a distinguishing test manually. Integrated protection is open. |
 | Input generation | Measure new held-out faults found per matched budget, with reproducible replay, separately from the value of a crate. | [B and C](prototype-gate.md) remain unrun. |
 | Reduction | Preserve behavior and judge the predeclared [target-relative objective](#target-relative-usefulness). Report the entire replacement cost and allow a justified stop. | [SG4](sg4.md) consolidated one rule and removed 35 tokens. Review the new dependency. |

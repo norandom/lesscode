@@ -15,3 +15,9 @@ of divergent words for all four pairs, including the 45 missed by SG6.
 Require fresh replay on every SAT witness. Any disagreement stops the claim.
 The same per-length timeout and resource limits apply. No claim beyond the
 frozen corpus, no implication that equal counts prove equal request payloads.
+
+## Outcome · 2026-12-13
+
+[R232](../../../docs/research/2026-12-13/10-attempted-requests.md) matched all
+four divergent sets on the fixed corpus. Attempt counts use the supplied
+event contract. The original full trace remains the independent check.

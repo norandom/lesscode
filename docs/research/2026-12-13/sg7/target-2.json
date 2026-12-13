@@ -1,0 +1,153 @@
+{
+  "arms": [
+    {
+      "command": [
+        "/trial/arms/base/run",
+        "{inputs}",
+        "{output}"
+      ],
+      "expression": "(let ((n 2) (N 2) (attempts 0) (s0 0)(s1 0)(s2 0)(s3 0)) (let ((go (not (> (* 5 s2) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e0 0) 1 (ite (= e0 1) 0 (ite (= e0 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s2 (+ s2 (ite go (ite (= e0 0) 0 (ite (= e0 1) 0 (ite (= e0 2) 0 1))) 0)))(s3 (+ s3 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 1 0))) 0)))(attempts (+ attempts (ite go (ite (or (= e0 1) (= e0 2)) 2 1) 0)))) (let ((go (not (> (* 5 s2) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e1 0) 1 (ite (= e1 1) 0 (ite (= e1 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s2 (+ s2 (ite go (ite (= e1 0) 0 (ite (= e1 1) 0 (ite (= e1 2) 0 1))) 0)))(s3 (+ s3 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 1 0))) 0)))(attempts (+ attempts (ite go (ite (or (= e1 1) (= e1 2)) 2 1) 0)))) (+ (* 11 (+ (* 6 (+ (* 6 (+ (* 6 0) (- N s3))) s0)) s1)) attempts))))))",
+      "label": "base"
+    },
+    {
+      "command": [
+        "/trial/arms/shared/run",
+        "{inputs}",
+        "{output}"
+      ],
+      "expression": "(let ((n 2) (N 2) (attempts 0) (s0 0)(s1 0)(s2 0)(s3 0)) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e0 0) 1 (ite (= e0 1) 0 (ite (= e0 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e0 0) 0 (ite (= e0 1) 0 (ite (= e0 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e0 1) (= e0 2)) 2 1) 0)))) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e1 0) 1 (ite (= e1 1) 0 (ite (= e1 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e1 0) 0 (ite (= e1 1) 0 (ite (= e1 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e1 1) (= e1 2)) 2 1) 0)))) (+ (* 11 (+ (* 6 (+ (* 6 (+ (* 6 0) (+ (- N s3) s1))) s0)) s2)) attempts))))))",
+      "label": "shared"
+    },
+    {
+      "command": [
+        "/trial/arms/rounding/run",
+        "{inputs}",
+        "{output}"
+      ],
+      "expression": "(let ((n 2) (N 2) (attempts 0) (s0 0)(s1 0)(s2 0)(s3 0)) (let ((go (not (> s1 (div (+ n 4) 5))))) (let ((s0 (+ s0 (ite go (ite (= e0 0) 1 (ite (= e0 1) 0 (ite (= e0 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e0 0) 0 (ite (= e0 1) 0 (ite (= e0 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e0 1) (= e0 2)) 2 1) 0)))) (let ((go (not (> s1 (div (+ n 4) 5))))) (let ((s0 (+ s0 (ite go (ite (= e1 0) 1 (ite (= e1 1) 0 (ite (= e1 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e1 0) 0 (ite (= e1 1) 0 (ite (= e1 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e1 1) (= e1 2)) 2 1) 0)))) (+ (* 11 (+ (* 6 (+ (* 6 (+ (* 6 0) (+ (- N s3) s1))) s0)) s2)) attempts))))))",
+      "label": "rounding"
+    },
+    {
+      "command": [
+        "/trial/arms/helper/run",
+        "{inputs}",
+        "{output}"
+      ],
+      "expression": "(let ((n 2) (N 2) (attempts 0) (s0 0)(s1 0)(s2 0)(s3 0)) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e0 0) 0 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e0 0) 0 (ite (= e0 1) 0 (ite (= e0 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e0 1) (= e0 2)) 2 1) 0)))) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e1 0) 0 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e1 0) 0 (ite (= e1 1) 0 (ite (= e1 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e1 1) (= e1 2)) 2 1) 0)))) (+ (* 11 (+ (* 6 (+ (* 6 (+ (* 6 0) (+ (- N s3) s1))) s0)) s2)) attempts))))))",
+      "label": "helper"
+    },
+    {
+      "command": [
+        "/trial/arms/rename/run",
+        "{inputs}",
+        "{output}"
+      ],
+      "expression": "(let ((n 2) (N 2) (attempts 0) (s0 0)(s1 0)(s2 0)(s3 0)) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e0 0) 1 (ite (= e0 1) 0 (ite (= e0 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e0 0) 0 (ite (= e0 1) 0 (ite (= e0 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e0 0) 1 (ite (= e0 1) 1 (ite (= e0 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e0 1) (= e0 2)) 2 1) 0)))) (let ((go (not (> (* 5 s1) (* n 1))))) (let ((s0 (+ s0 (ite go (ite (= e1 0) 1 (ite (= e1 1) 0 (ite (= e1 2) 0 0))) 0)))(s1 (+ s1 (ite go (ite (= e1 0) 0 (ite (= e1 1) 0 (ite (= e1 2) 0 1))) 0)))(s2 (+ s2 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 0 0))) 0)))(s3 (+ s3 (ite go (ite (= e1 0) 1 (ite (= e1 1) 1 (ite (= e1 2) 1 1))) 0)))(attempts (+ attempts (ite go (ite (or (= e1 1) (= e1 2)) 2 1) 0)))) (+ (* 11 (+ (* 6 (+ (* 6 (+ (* 6 0) (+ (- N s3) s1))) s0)) s2)) attempts))))))",
+      "label": "rename"
+    }
+  ],
+  "case": {
+    "events": [
+      "{e0}",
+      "{e1}"
+    ],
+    "id": "{id}"
+  },
+  "compare": [
+    [
+      "base",
+      "shared"
+    ],
+    [
+      "base",
+      "rounding"
+    ],
+    [
+      "shared",
+      "helper"
+    ],
+    [
+      "shared",
+      "rename"
+    ]
+  ],
+  "pins": [
+    {
+      "path": "/trial/arms/base/measure.rs",
+      "sha256": "9a36931f24efe7cdd235f321c8e326e5d3feca01ecd65acc126348c54c67361f"
+    },
+    {
+      "path": "/trial/arms/base/guard.rs",
+      "sha256": "d76a93a816a3f8f7512c86814cc858469bf904f9aeba4b71b29b36b22008c37c"
+    },
+    {
+      "path": "/trial/arms/base/run",
+      "sha256": "c77f0b574f000bb23d21d97af42b365ba89314d00e1f8c68e59ef20765613326"
+    },
+    {
+      "path": "/trial/arms/shared/measure.rs",
+      "sha256": "9ec0fb307c7179af7cb34dad55ee38492df1b5171662a6e4bb85e41430ce7efa"
+    },
+    {
+      "path": "/trial/arms/shared/guard.rs",
+      "sha256": "d76a93a816a3f8f7512c86814cc858469bf904f9aeba4b71b29b36b22008c37c"
+    },
+    {
+      "path": "/trial/arms/shared/run",
+      "sha256": "53d2c5960ad5b3370cd636a9bbdbbbec46d5ec6481ab7a4a0716c90b10eda28a"
+    },
+    {
+      "path": "/trial/arms/rounding/measure.rs",
+      "sha256": "aa62689cab404a376413e4381c2fdc3c446b3b93f73920a793b956bab6550011"
+    },
+    {
+      "path": "/trial/arms/rounding/guard.rs",
+      "sha256": "d76a93a816a3f8f7512c86814cc858469bf904f9aeba4b71b29b36b22008c37c"
+    },
+    {
+      "path": "/trial/arms/rounding/run",
+      "sha256": "1dfdd86771a024a29f9cb0b83a27b449b82247f8e317f15c73bf3065ccb173ce"
+    },
+    {
+      "path": "/trial/arms/helper/measure.rs",
+      "sha256": "9ec0fb307c7179af7cb34dad55ee38492df1b5171662a6e4bb85e41430ce7efa"
+    },
+    {
+      "path": "/trial/arms/helper/guard.rs",
+      "sha256": "aa675935566cb5752ab175fb088f4ec9102581b9f56ad4a72c01d2aa27b1216c"
+    },
+    {
+      "path": "/trial/arms/helper/run",
+      "sha256": "bc2b56b6683f395e593e6d55ce5a5ee74983bf4373c94b6697219102a78efa85"
+    },
+    {
+      "path": "/trial/arms/rename/measure.rs",
+      "sha256": "499c5735b910dc9262f6727dbb71cb2aba40742b6a66511345c30a35faf63d12"
+    },
+    {
+      "path": "/trial/arms/rename/guard.rs",
+      "sha256": "d76a93a816a3f8f7512c86814cc858469bf904f9aeba4b71b29b36b22008c37c"
+    },
+    {
+      "path": "/trial/arms/rename/run",
+      "sha256": "53d2c5960ad5b3370cd636a9bbdbbbec46d5ec6481ab7a4a0716c90b10eda28a"
+    }
+  ],
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "c28f5598836fe6312ed4b25a98525fb58e2800d4c4f8117a1daeb04e6327686c"
+  },
+  "sort": "Int",
+  "symbols": [
+    {
+      "max": 3,
+      "min": 0,
+      "name": "e0"
+    },
+    {
+      "max": 3,
+      "min": 0,
+      "name": "e1"
+    }
+  ]
+}

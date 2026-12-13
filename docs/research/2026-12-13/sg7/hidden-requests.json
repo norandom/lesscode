@@ -1,0 +1,143 @@
+{
+  "base": {
+    "word": "033",
+    "empty": false,
+    "asked": [
+      "task a",
+      "task b"
+    ],
+    "guard": {
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1
+    },
+    "full": {
+      "task_set": "two",
+      "check": "the text is good",
+      "model": "script",
+      "host": "stub",
+      "quick": false,
+      "repairs": 1,
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1,
+      "calls": 1,
+      "output_tokens": 7,
+      "seconds": 0.5,
+      "verdict": "no verdict",
+      "why": "2 of 3 trials did not run, a verdict allows at most one fifth"
+    },
+    "lines": [
+      "task set: two",
+      "check: the text is good",
+      "model: script at stub",
+      "trials: 3, 2 not run",
+      "first reply passed: 1 of 1 (100 %)",
+      "passed within 1 repairs: 1 of 1 (100 %)",
+      "per accepted answer: 1.0 calls, 7 output tokens, 0.5 s",
+      "verdict: no verdict",
+      "  2 of 3 trials did not run, a verdict allows at most one fifth"
+    ],
+    "quick": {
+      "task_set": "two",
+      "check": "the text is good",
+      "model": "script",
+      "host": "stub",
+      "quick": true,
+      "repairs": 1,
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1,
+      "calls": 1,
+      "output_tokens": 7,
+      "seconds": 0.5,
+      "verdict": "no verdict",
+      "why": "2 of 3 trials did not run, a verdict allows at most one fifth"
+    },
+    "quick_lines": [
+      "task set: two",
+      "check: the text is good",
+      "model: script at stub",
+      "trials: 3 (quick), 2 not run",
+      "first reply passed: 1 of 1 (100 %)",
+      "passed within 1 repairs: 1 of 1 (100 %)",
+      "per accepted answer: 1.0 calls, 7 output tokens, 0.5 s",
+      "verdict: no verdict",
+      "  2 of 3 trials did not run, a verdict allows at most one fifth"
+    ]
+  },
+  "fault": {
+    "word": "033",
+    "empty": false,
+    "asked": [
+      "task a",
+      "task b",
+      "task a"
+    ],
+    "guard": {
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1
+    },
+    "full": {
+      "task_set": "two",
+      "check": "the text is good",
+      "model": "script",
+      "host": "stub",
+      "quick": false,
+      "repairs": 1,
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1,
+      "calls": 1,
+      "output_tokens": 7,
+      "seconds": 0.5,
+      "verdict": "no verdict",
+      "why": "2 of 3 trials did not run, a verdict allows at most one fifth"
+    },
+    "lines": [
+      "task set: two",
+      "check: the text is good",
+      "model: script at stub",
+      "trials: 3, 2 not run",
+      "first reply passed: 1 of 1 (100 %)",
+      "passed within 1 repairs: 1 of 1 (100 %)",
+      "per accepted answer: 1.0 calls, 7 output tokens, 0.5 s",
+      "verdict: no verdict",
+      "  2 of 3 trials did not run, a verdict allows at most one fifth"
+    ],
+    "quick": {
+      "task_set": "two",
+      "check": "the text is good",
+      "model": "script",
+      "host": "stub",
+      "quick": true,
+      "repairs": 1,
+      "trials": 3,
+      "not_run": 2,
+      "first_passed": 1,
+      "passed": 1,
+      "calls": 1,
+      "output_tokens": 7,
+      "seconds": 0.5,
+      "verdict": "no verdict",
+      "why": "2 of 3 trials did not run, a verdict allows at most one fifth"
+    },
+    "quick_lines": [
+      "task set: two",
+      "check: the text is good",
+      "model: script at stub",
+      "trials: 3 (quick), 2 not run",
+      "first reply passed: 1 of 1 (100 %)",
+      "passed within 1 repairs: 1 of 1 (100 %)",
+      "per accepted answer: 1.0 calls, 7 output tokens, 0.5 s",
+      "verdict: no verdict",
+      "  2 of 3 trials did not run, a verdict allows at most one fifth"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+--- a/main.rs
++++ b/main.rs
+@@ -230,2 +230,3 @@
+             .fold("0".to_string(), |acc, k| format!("(+ (* 6 {acc}) {k})"));
++        term = format!("(+ (* 11 {term}) attempts)");
+         for step in (0..n).rev() {
+@@ -239,2 +240,5 @@
+             }
++            vars += &format!(
++                "(attempts (+ attempts (ite go (ite (or (= e{step} 1) (= e{step} 2)) 2 1) 0)))"
++            );
+             term = format!("(let ((go {})) (let ({vars}) {term}))", self.stop);
+@@ -244,3 +248,3 @@
+             .collect::<String>();
+-        format!("(let ((n {n}) (N {n}) {init}) {term})")
++        format!("(let ((n {n}) (N {n}) (attempts 0) {init}) {term})")
+     }
+--- a/runner.rs
++++ b/runner.rs
+@@ -23,3 +23,6 @@
+                 });
+-            json!({"id":case["id"], "value":code, "word":word, "guard":counts})
++            let attempts = row["asked"].as_array().unwrap().len();
++            assert!(attempts <= 10);
++            let code = code * 11 + attempts as u64;
++            json!({"id":case["id"], "value":code, "word":word, "guard":counts, "attempts":attempts})
+         })
+--- a/verify.rs
++++ b/verify.rs
+@@ -69,2 +69,5 @@
+                     .fold(0, |acc, k| acc * 6 + record["guard"][*k].as_u64().unwrap());
++                let attempts = record["asked"].as_array().unwrap().len();
++                assert_eq!(row["attempts"], attempts);
++                let code = code * 11 + attempts as u64;
+                 assert_eq!(row["value"], code);
+@@ -94,2 +97,13 @@
+             let right = pair["right"].as_str().unwrap();
++            let left = pair["left"].as_str().unwrap();
++            let full_ids: Vec<_> = reports[0]["reports"]
++                .as_array()
++                .unwrap()
++                .iter()
++                .filter_map(|row| {
++                    let key = row["word"].as_str().unwrap();
++                    (records[left][key] != records[right][key]).then_some(row["id"].clone())
++                })
++                .collect();
++            assert_eq!(pair["difference_ids"], json!(full_ids));
+             let expected = match right {

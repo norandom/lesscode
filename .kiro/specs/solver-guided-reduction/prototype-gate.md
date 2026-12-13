@@ -178,3 +178,11 @@ A verification-only trial may proceed independently. See [R228](../../../docs/re
 [SG5](sg5.md) found an untested threshold error using source-derived guards.
 Overall decision stays **revise**. Require source-derived state updates,
 binding fidelity and an installed step workflow before production planning.
+
+## SG6 and SG7 · 2026-12-13
+
+[SG6](sg6.md) extracted both sets of counter updates and generated targets
+for the released bound-check command. It missed a concrete effect.
+[SG7](sg7.md) recovered the missing differences using attempted requests.
+The case is bounded to a known Rust loop and event contract. The ordinary
+step path does not yet invoke the extractor. Retain **revise**.

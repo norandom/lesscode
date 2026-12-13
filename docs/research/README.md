@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R231 Source-derived updates (2026-12-13)
+## Latest · R232 Attempted requests (2026-12-13)
+
+[SG7](2026-12-13/10-attempted-requests.md) accounts for all 180 known rounding differences in the [bounded trial](../../.kiro/specs/solver-guided-reduction/sg7.md).
+
+## R231 Source-derived updates (2026-12-13)
 
 [SG6](2026-12-13/09-source-transitions.md) missed 45 request differences. [SG7](../../.kiro/specs/solver-guided-reduction/sg7.md) extends the observation.
 
