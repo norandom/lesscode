@@ -199,3 +199,11 @@ The compiler resolved the GoogleTest declaration that Tree-sitter rejected.
 No automatic semantic lowering or reduction was exercised. Retain **revise**.
 
 [SG8](sg8.md) adds one Java guard with manual transitions. Both raw C and C++ probes failed. Apply the [separate qualification gates](targets.md#c-and-c-qualification).
+
+## SG10 · 2026-12-13
+
+[SG10](sg10.md) matched the manual bit-vector model on one Linux C macro.
+[R235](../../../docs/research/2026-12-13/13-integer-fidelity.md) reproduces
+a narrowing error through inflate. Keep **revise**. Next test whether
+compiler-derived conversions and macro provenance recover this model
+and reject unsupported cases before considering a general adapter.

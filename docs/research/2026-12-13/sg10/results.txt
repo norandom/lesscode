@@ -1,0 +1,29 @@
+Sun Dec 13 16:44:30 UTC 2026
+zlib.tgz: OK
+z3.deb: OK
+Z3 version 4.8.12 - 64 bit
+12.2.0
+rustc 1.98.1 (48a229cea 2026-09-01)
+#define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
+#define ZSWAP32(q) ((((q) >> 24) & 0xfe) + (((q) >> 8) & 0xff00) + (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
+changed mask rejected
+wrong width rejected
+inflate arm original
+unsat
+sat
+((x #x0000000000010000))
+original=0x00000100 clean=0x00000100 adverse=0x00000000 DICTID=0x00000100
+132 cases, 396 model matches, 83 adverse differences
+inflate arm clean
+unsat
+sat
+((x #x0000000000010000))
+original=0x00000100 clean=0x00000100 adverse=0x00000000 DICTID=0x00000100
+132 cases, 396 model matches, 83 adverse differences
+inflate arm adverse
+unsat
+sat
+((x #x0000000000010000))
+original=0x00000100 clean=0x00000100 adverse=0x00000000 DICTID=0x00000000
+132 cases, 396 model matches, 83 adverse differences
+Sun Dec 13 16:44:41 UTC 2026

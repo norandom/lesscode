@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R234 Compiler binding and mixed replay (2026-12-13)
+## Latest · R235 Integer fidelity (2026-12-13)
+
+[SG10 results](2026-12-13/13-integer-fidelity.md) reproduce a narrowing error in zlib under the [frozen protocol](../../.kiro/specs/solver-guided-reduction/sg10.md).
+
+## R234 Compiler binding and mixed replay (2026-12-13)
 
 [SG9 results](2026-12-13/12-compiler-binding.md) identify the GoogleTest
 reference and check zlib file opens across the [C++ to C boundary](../../.kiro/specs/solver-guided-reduction/sg9.md).
