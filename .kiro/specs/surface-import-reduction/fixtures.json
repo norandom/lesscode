@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "forms/clients/use.py": "from __future__ import annotations\nfrom pkg.alpha import exposed as renamed, decorated\nfrom pkg import beta as sub\nfrom pkg.beta import *\nsub.VALUE\n",
+    "forms/pkg/alpha.py": "from origin import original as exposed\n@wrap\ndef decorated(): pass\n",
+    "forms/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "list/clients/use.py": "import pkg.alpha,, unrelated\npass\nimport pkg.beta as valid\nvalid.VALUE\n",
+    "list/pkg/alpha.py": "VALUE = 1\n",
+    "list/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "long/clients/use.py": "import pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x, pkg.alpha as x, unrelated, pkg.beta as x\nx.VALUE\n",
+    "long/pkg/alpha.py": "VALUE = 1\n",
+    "long/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "missing/clients/use.py": "import pkg.alpha as\npass\nimport pkg.beta as valid\nvalid.VALUE\n",
+    "missing/pkg/alpha.py": "VALUE = 1\n",
+    "missing/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "mixed/clients/use.py": "import pkg.beta, unrelated, pkg.alpha\n",
+    "mixed/pkg/alpha.py": "VALUE = 1\n",
+    "mixed/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "nested/clients/use.py": "import pkg.alpha\ndef read():\n    import pkg.beta as inner\n    return inner.VALUE\n",
+    "nested/pkg/alpha.py": "VALUE = 1\n",
+    "nested/pkg/beta.py": "VALUE = 2\nPATCH = 3\n",
+    "relative/pkg/alpha.py": "VALUE = 1\n",
+    "relative/pkg/use.py": "from .alpha import VALUE\n",
+    "reuse/clients/use.py": "import pkg.alpha as x, pkg.beta as x\nx.VALUE\nsetattr(x, \"PATCH\", 4)\n",
+    "reuse/pkg/alpha.py": "VALUE = 1\n",
+    "reuse/pkg/beta.py": "VALUE = 2\nPATCH = 3\n"
+  },
+  "cases": [
+    {
+      "label": "nested",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/nested",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/nested\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "mixed",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/mixed",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/mixed\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "reuse",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/reuse",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/reuse\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"PATCH\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"patched\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "forms",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/forms",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/forms\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"exposed\": {\n     \"kind\": \"reexport:origin\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"import\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"decorated\": {\n     \"kind\": \"function\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"import\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"*\": {\n     \"kind\": \"missing\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"import\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "parent",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/relative",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scan-dir",
+        "pkg"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/relative\",\n \"scope_files\": [\n  \"pkg/alpha.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 2,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {},\n   \"importers\": {}\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "package",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/relative/pkg",
+        "--scope-file",
+        "alpha.py",
+        "--scan-dir",
+        "."
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/relative/pkg\",\n \"scope_files\": [\n  \"alpha.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 2,\n \"modules\": {\n  \"alpha\": {\n   \"file\": \"alpha.py\",\n   \"names\": {\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"import\"\n     ],\n     \"importers\": [\n      \"use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"alpha\": {}\n },\n \"intra_set\": {\n  \"alpha\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "missing",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/missing",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/missing\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {},\n   \"importers\": {}\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "missing-syntax",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "check-syntax",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/missing",
+        "--scope-file",
+        "clients/use.py"
+      ],
+      "status": 1,
+      "stdout": "[\n \"clients/use.py:1:1: invalid syntax\"\n]\n",
+      "stderr": ""
+    },
+    {
+      "label": "list",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/list",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/list\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "list-syntax",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "check-syntax",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/list",
+        "--scope-file",
+        "clients/use.py"
+      ],
+      "status": 1,
+      "stdout": "[\n \"clients/use.py:1:17: invalid syntax\"\n]\n",
+      "stderr": ""
+    },
+    {
+      "label": "long",
+      "argv": [
+        "native/target/debug/lesscode-core",
+        "surface",
+        "derive",
+        "--root",
+        "/home/mc/.cache/lesscode/import-reduction/fixtures/long",
+        "--scope-file",
+        "pkg/alpha.py",
+        "--scope-file",
+        "pkg/beta.py",
+        "--scan-dir",
+        "clients"
+      ],
+      "status": 0,
+      "stdout": "{\n \"extractor_version\": \"rust-tspython-v1\",\n \"root\": \"/home/mc/.cache/lesscode/import-reduction/fixtures/long\",\n \"scope_files\": [\n  \"pkg/alpha.py\",\n  \"pkg/beta.py\"\n ],\n \"recorder_files\": [],\n \"files_scanned\": 1,\n \"modules\": {\n  \"pkg.alpha\": {\n   \"file\": \"pkg/alpha.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  },\n  \"pkg.beta\": {\n   \"file\": \"pkg/beta.py\",\n   \"names\": {\n    \"<module>\": {\n     \"kind\": \"module\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"module\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    },\n    \"VALUE\": {\n     \"kind\": \"constant\",\n     \"tags\": [\n      \"prod\"\n     ],\n     \"via\": [\n      \"attribute\"\n     ],\n     \"importers\": [\n      \"clients/use.py\"\n     ]\n    }\n   },\n   \"importers\": {\n    \"clients/use.py\": \"prod\"\n   }\n  }\n },\n \"unresolved\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n },\n \"intra_set\": {\n  \"pkg.alpha\": {},\n  \"pkg.beta\": {}\n }\n}\n",
+      "stderr": ""
+    }
+  ]
+}

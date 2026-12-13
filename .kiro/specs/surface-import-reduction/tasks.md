@@ -24,7 +24,7 @@ separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 2. Capture behavior before editing the scanner
 
-- [ ] **2.1** Freeze all seven fixture groups from the [comparison table](design.md#comparison).
+- [x] **2.1** Freeze all seven fixture groups from the [comparison table](design.md#comparison).
   Save the exact arguments, input files, raw output streams and exit codes.
   Confirm the expected markers and subsequent valid reads on the baseline.
   Compare each relative-import root separately. Run `surface check-syntax`
