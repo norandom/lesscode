@@ -1,0 +1,79 @@
+{
+  "receipt": "step-protection-v1",
+  "spec": "surface-import-protection",
+  "base": "b98b99fcfc9327c02264cead51f6b86855f56e63",
+  "revision": "d6eb8254561d086837c291fccbde7cc661f5159b",
+  "verdict_sha256": "c1cc3037f390ca55e29faa56cb1b485ec5128c69f4dcae52da2807fc3ef13ae0",
+  "result": "protected_enough",
+  "unnoticed_rose": false,
+  "functions": [
+    {
+      "file": "native/src/surface.rs",
+      "function": "scan_uses",
+      "noticed_before": 12,
+      "noticed_now": 18,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "scan_imports",
+      "noticed_before": 5,
+      "noticed_now": 10,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "imported_names",
+      "noticed_before": 2,
+      "noticed_now": 6,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "module_name",
+      "noticed_before": 3,
+      "noticed_now": 5,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "upsert",
+      "noticed_before": 1,
+      "noticed_now": 2,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "module_text",
+      "noticed_before": 2,
+      "noticed_now": 3,
+      "written_off": 0,
+      "waiting": 0,
+      "write_offs": [],
+      "waiting_faults": [],
+      "noticed_write_offs": []
+    }
+  ],
+  "reported": [],
+  "from_the_base_run": []
+}

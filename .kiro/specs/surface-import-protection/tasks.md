@@ -30,4 +30,18 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 
 ## Result
 
-Not judged yet.
+`lesscode-core step check` accepted the change. `lesscode-core step protect result` exited 0.
+
+```text
+The stage surface-import-protection on protect/surface-import-protection:
+  native/src/surface.rs: scan_uses  noticed before 12, noticed now 18, written off 0, waiting 0
+  native/src/surface.rs: scan_imports  noticed before 5, noticed now 10, written off 0, waiting 0
+  native/src/surface.rs: imported_names  noticed before 2, noticed now 6, written off 0, waiting 0
+  native/src/surface.rs: module_name  noticed before 3, noticed now 5, written off 0, waiting 0
+  native/src/surface.rs: upsert  noticed before 1, noticed now 2, written off 0, waiting 0
+  native/src/surface.rs: module_text  noticed before 2, noticed now 3, written off 0, waiting 0
+Protected enough: nothing waits in any chosen function.
+Next: declare the reduction of a chosen function as a step.
+The stage advises: a reduction that begins without it is judged as any other.
+Written: ./.kiro/specs/surface-import-protection/protection.json
+```
