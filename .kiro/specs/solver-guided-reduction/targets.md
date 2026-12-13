@@ -1,7 +1,7 @@
 # Target languages and evidence
 
 Rust implements the engine, adapters, input generator and solver driver.
-The [product scope](../../steering/product.md) includes five target languages.
+The [product scope](../../steering/product.md) includes seven target languages.
 There is no default. Follow the selected responsibility across all its
 components, including code a pack cannot yet analyze.
 
@@ -15,6 +15,8 @@ and commands. Neither capability establishes automatic solver extraction.
 
 | Target | Built-in pack | Function-seeded discover | Evidence to carry into adapter evaluation |
 | --- | --- | --- | --- |
+| C | No | No | [SG8](sg8.md) recovered a clean zlib parse after preprocessing. Require build flags, source mapping and checked integer semantics. |
+| C++ | No | No | [SG8](sg8.md) found a valid GoogleTest declaration that still fails to parse. Require independent qualification. |
 | Java | Yes | No | [Iterator guard](../../../docs/research/2026-11-18/12-commons-csv-closure-guard.md) and [look-ahead](../../../docs/research/2026-11-18/13-commons-csv-lookahead.md) research. Preserve exception order and state after each call. |
 | JavaScript | No separate pack | No | Qualify independently, including coercion, missing properties and undefined values. TypeScript results cannot qualify JavaScript. |
 | Python | Yes | Yes | [State discovery](../../../docs/research/2026-11-18/06-rust-job-machine-discovery.md) research. Check truthiness, exceptions and state against actual execution. |
@@ -34,13 +36,9 @@ Keep language-specific parsing and binding in the adapter. The shared engine
 owns scheduling, solving, witness replay and receipts. Neither Rust syntax
 nor a particular specimen's event alphabet belongs in the shared contract.
 
-The next transfer should use Java's Commons CSV iterator because it has
-existing concrete observations and an adverse guard change. Freeze its
-sources, operations, independent oracle and limits before execution. Derive
-the model from Java and replay against the JVM. Keep the existing Rust
-case as a regression control. Record exactly what is shared and which
-parts remain manual. Qualify each remaining language independently without
-requiring completion of the Rust target first.
+[SG8](sg8.md) transferred a closure guard to JVM replay with supplied
+iterator transitions. See [R233](../../../docs/research/2026-12-13/11-java-iterator-transfer.md)
+for the Java and C family controls. Qualify targets independently.
 
 For mixed projects, measure related files together per language and verify
 the actual boundary separately. Compare the serialized request, result,
@@ -49,3 +47,28 @@ responsibility before claiming cross-language coverage. Preserve partial
 results and withhold the overall claim when an essential crossing is unknown.
 Target runtimes belong to the projects being executed. Installing Lesscode
 and analyzing a different language must remain possible without Python.
+
+## C and C++ qualification
+
+Start with read-only scope evidence. Enable the two grammars separately.
+Use the actual translation unit and build configuration to select language,
+standard, includes, defines and active branches. A header can participate
+in both languages and multiple configurations. Record unresolved variants.
+Never infer a header's language solely from its extension. Treat build
+metadata as data and avoid executing arbitrary compile database commands.
+
+* **Syntax**. Compare definitions and call sites with source spans against
+  a compiler reference. Keep recovered trees diagnostic. Preserve macro
+  spelling and expansion locations. Refuse an essential unresolved scope.
+* **Binding**. Evaluate a compiler-backed path for ambiguous syntax, types,
+  function pointers, overloads, templates and virtual calls. Check an actual
+  C API called from C++ through the linker and a replay harness.
+* **Behavior**. Begin with deterministic pure functions with explicit
+  widths, conversions and defined inputs. Compare a clean rewrite and an
+  adverse control with compiled executions. Withhold equivalence for
+  unmodeled overflow, aliasing, lifetime, exceptions or destructor effects.
+  Check Windows and Linux separately, including differences in long width
+  and compiler flags. Keep the driver in Rust.
+
+These are proposed evidence gates. Measurement, discovery, mutation and
+automatic SMT extraction each need their own evidence before release.

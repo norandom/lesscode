@@ -107,3 +107,5 @@ verdicts. [R228](../../../docs/research/2026-12-13/06-target-relative-usefulness
 clarifies which conclusions from SG1 and SG3 carry forward. The native
 density command reports its own fixed policy separately. No instruction here
 overrides an explicit repository policy or changes a CLI exit code.
+
+[SG8](sg8.md) demonstrates JVM replay on one supplied iterator model. A compiler-valid C++ control failed parsing. Require the [target checks](targets.md) before attributing any operation to a new language.

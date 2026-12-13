@@ -1,6 +1,6 @@
 # Solver-guided reduction
 
-Rust implements the engine. [Target coverage](targets.md) includes Java, JavaScript, Python, Rust and TypeScript, individually and in mixed projects. No language is the default.
+Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java, JavaScript, Python, Rust and TypeScript, individually and in mixed projects. No language is the default.
 
 Complete the connection between the [corrective port](../../task_75_handover.md)
 and an ordinary checked edit. An agent should be able to consolidate a scattered

@@ -1,0 +1,8 @@
+unsat
+sat
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+lesscode-core 2.5.1
+error: /trial/base/classes/GuardReplay.class does not have SHA-256 0000000000000000000000000000000000000000000000000000000000000000
+exit 3

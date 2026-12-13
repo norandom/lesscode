@@ -1,0 +1,37 @@
+[
+  {
+    "length": 0,
+    "checked": 3,
+    "differences": []
+  },
+  {
+    "length": 1,
+    "checked": 9,
+    "differences": []
+  },
+  {
+    "length": 2,
+    "checked": 27,
+    "differences": []
+  },
+  {
+    "length": 3,
+    "checked": 81,
+    "differences": [
+      5
+    ]
+  },
+  {
+    "length": 4,
+    "checked": 243,
+    "differences": [
+      5,
+      11,
+      14,
+      15,
+      16,
+      17,
+      59
+    ]
+  }
+]

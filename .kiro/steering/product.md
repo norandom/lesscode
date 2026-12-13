@@ -1,5 +1,12 @@
 # Lesscode / Deconvolute
 
+## Target-language scope amendment — 2026-12-13
+
+Include C and C++ as separate targets alongside the five below. Track
+[capability and evidence per target](../specs/solver-guided-reduction/targets.md).
+This expands specification scope. Released support still depends on the
+operation, build configuration and available adapter.
+
 ## Target-language scope amendment — 2026-11-09
 
 The owner confirmed Java was recently added. Authorized targets are Python,

@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R232 Attempted requests (2026-12-13)
+## Latest · R233 Java replay and C/C++ parsing (2026-12-13)
+
+[SG8 results](2026-12-13/11-java-iterator-transfer.md) compare 363 JVM traces and test [two additional grammars](../../.kiro/specs/solver-guided-reduction/sg8.md).
+
+## R232 Attempted requests (2026-12-13)
 
 [SG7](2026-12-13/10-attempted-requests.md) accounts for all 180 known rounding differences in the [bounded trial](../../.kiro/specs/solver-guided-reduction/sg7.md).
 

@@ -22,3 +22,9 @@ Frozen 2026-12-13 before execution. Limit to 30 minutes on Linux.
    three and four. Reject a stale pin. Recheck SG7 length two clean and
    rounding solver answers as a Rust regression control.
 3. Keep the overall gate at revise. This tests adapter feasibility only.
+
+## Outcome
+
+[R233](../../../docs/research/2026-12-13/11-java-iterator-transfer.md)
+records the failed raw syntax controls, successful C preprocessing control,
+remaining C++ parse error and bounded JVM replay. Overall **revise**.

@@ -1,0 +1,9 @@
+{"calls":12,"definitions":5,"first_error":[41,10],"language":"c","sha256":"9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211","source":"adler32.c"}
+{"calls":99,"definitions":19,"first_error":[270,38],"language":"cpp","sha256":"b3d0011edbb81f782b88aac6ea20d04b24050e5738b3b2240a22033f675cb71f","source":"filepath.cc"}
+{"calls":3,"definitions":5,"first_error":null,"language":"c","sha256":"abee777e35467b00b0806834d47f6bf1189fa17c079721d347939a73f4e1a63a","source":"c.body"}
+{"calls":71,"definitions":19,"first_error":[149,23],"language":"cpp","sha256":"0d2caf1aa0c3b6a044698ba14158b8d7ceb36fb37f2780b572fbf404b88a3ded","source":"cpp.body"}
+{"condition":"(isClosed())","file":"base/java/org/apache/commons/csv/CSVParser.java","line":275,"predicate":"closed","sha256_lf":"bfe10911dac9f3c54ae1b21a4848ede25944f87a09763f3c4fc50d7fbabf1e63","throw":"throw new NoSuchElementException(\"CSVParser has been closed\");"}
+{"condition":"((isClosed()))","file":"clean/java/org/apache/commons/csv/CSVParser.java","line":275,"predicate":"closed","sha256_lf":"a78487a5b99f27c77ce5e2ec5148916cbc43b739df3290e466e2a1fdfc404401","throw":"throw new NoSuchElementException(\"CSVParser has been closed\");"}
+{"condition":"(isClosed() && current == null)","file":"changed/java/org/apache/commons/csv/CSVParser.java","line":275,"predicate":"(and closed (not pending))","sha256_lf":"ca5ff8b6ec502c8dc22647ae8ed5719f5bbd62f718933ceb9674692ebdc17ac9","throw":"throw new NoSuchElementException(\"CSVParser has been closed\");"}
+refused unsupported guard operator or operands
+refused source outside the modeled condition changed

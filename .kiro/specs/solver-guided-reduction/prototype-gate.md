@@ -190,3 +190,5 @@ step path does not yet invoke the extractor. Retain **revise**.
 ## Transfer across target languages
 
 Use the [target contract](targets.md) for the next transfer. SG6 and SG7 supply Rust-specific evidence only. Keep the shared decision logic independent of the source grammar.
+
+[SG8](sg8.md) adds one Java guard with manual transitions. Both raw C and C++ probes failed. Apply the [separate qualification gates](targets.md#c-and-c-qualification).
