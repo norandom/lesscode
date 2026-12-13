@@ -6,7 +6,7 @@ separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 1. Establish the baseline and declare the step
 
-- [ ] **1.1** Record the exact approved base, available storage, tool versions
+- [x] **1.1** Record the exact approved base, available storage, tool versions
   and Kiro baseline. Work from a clean copy of the commit. Preserve existing
   evidence files in the original checkout. Use a fresh external work directory
   for fault results and isolated build output per worker. (Requirement 3)
