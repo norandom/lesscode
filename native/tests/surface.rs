@@ -406,3 +406,15 @@ fn nested_submodule_import_tracks_the_local_alias() {
         &[J::str("attribute")]
     );
 }
+
+#[test]
+fn unused_module_import_still_marks_the_module() {
+    let report = import_report("unused", "import pkg.mod\n");
+    let names = module_names(&report);
+    assert_eq!(names.len(), 1);
+    assert_eq!(names[0].0, "<module>");
+    assert_eq!(
+        items(get(&names[0].1, "importers")),
+        &[J::str("src/client.py")]
+    );
+}
