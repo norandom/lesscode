@@ -1,0 +1,72 @@
+[
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#1 line 162 arg_literal:string->empty@162:55",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#8 line 204 drop_statement",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#27 line 620 rewrite:try_expression",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#31 line 630 rewrite:try_expression",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#32 line 633 drop_statement",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#33 line 634 drop_statement",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  },
+  {
+    "receipt": "step-pin-v1",
+    "step": "surface-import-reduction",
+    "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+    "tests_of": "eaae8b6e91809c4e24786cabebce236e52bb02bc",
+    "fault": "#34 line 638 rewrite:try_expression",
+    "result": "admitted",
+    "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+    "remaining_unnoticed": []
+  }
+]

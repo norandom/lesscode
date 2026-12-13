@@ -24,13 +24,15 @@ separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 2. Capture behavior before editing the scanner
 
+[Baseline observations, replay and caller pins](behavior.md)
+
 - [x] **2.1** Freeze all seven fixture groups from the [comparison table](design.md#comparison).
   Save the exact arguments, input files, raw output streams and exit codes.
   Confirm the expected markers and subsequent valid reads on the baseline.
   Compare each relative-import root separately. Run `surface check-syntax`
   on malformed importers as well as deriving their reports. Never execute
   the fixtures. (Requirement 1)
-- [ ] **2.2** Check whether report aggregation hides event order. If it does,
+- [x] **2.2** Check whether report aggregation hides event order. If it does,
   assert the sequence directly in Rust and ensure the test command runs that
   assertion on both revisions. For relevant missed faults, commit tests
   separately and confirm each pin with `step pin`. Revisit protection if
