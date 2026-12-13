@@ -313,10 +313,10 @@
     },
     "node_modules/cross-spawn": {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.1",
       "license": "MIT",
-      "source": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
+      "source": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.1.tgz",
+      "integrity": "sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==",
       "notices": [
         "notices/aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1.txt"
       ]
