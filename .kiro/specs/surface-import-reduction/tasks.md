@@ -78,4 +78,12 @@ ignored run-page test needs an external record. There were no doctests.
 Format and all-target Clippy passed. An earlier concurrent run timed out
 in the branch push test. It passed in 202 seconds with the fault workers
 stopped and the same 300-second limit. Hosted runners remain unchecked.
-Adoption is pending owner review.
+
+## Owner adoption
+
+On 2026-12-13 the owner approved the plain Python import reduction at
+`63c1fd7` on local `main` after reviewing the [comparison](comparison.md)
+and [fault evidence](fault-evidence.md). The [verdict](verdict.json) for
+`b8440a7` covers the same production code and tests. The four traversal
+timeouts remain unresolved. The [step declaration](step.json) remains
+active on `main`.
