@@ -17,7 +17,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 5. When an alias is reassigned to another module, later reads belong to that module.
   - Requirements 5
   - Faults `drop_statement@215:8` (#6)
-- [ ] 6. A future import without a module field leaves the report usable.
+- [x] 6. A future import without a module field leaves the report usable.
   - Requirements 6
   - Faults `rewrite:try_expression@228:15` (#8)
 - [ ] 7. A qualified setattr call with a dotted string target records the patch only for a scoped module.
