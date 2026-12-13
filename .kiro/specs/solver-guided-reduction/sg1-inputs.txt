@@ -10,3 +10,6 @@
 040000 tree 938401e033bb35bb952ae80f089c5cc56db67b82	tools/guide-optimizer
 20fdd9e721c153c0443c7a532e0e4d0e76cdd087cddd686b30cfa37bdefe42a8  docs/experiments/state-consolidation/reply-machine/harness.rs
 a7df00c4fa6b1f3e6d5997ba6d7cd4d489d96ffb427aa1803165aa4fe78f1a32  lesscode-core-x86_64-unknown-linux-gnu.tar.gz
+71383373523ef62d47eccf660cf6535c3febcbb3f88e54cb7a43124014b57359  libz3-4_4.13.3-1_amd64.deb
+4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d  z3_4.13.3-1_amd64.deb
+c28f5598836fe6312ed4b25a98525fb58e2800d4c4f8117a1daeb04e6327686c  z3/usr/bin/z3

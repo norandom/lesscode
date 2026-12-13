@@ -1,5 +1,6 @@
-# Prototype gate · not-run
+# Prototype gate · revise
 
+SG1 missed the size threshold. See [R225](../../../docs/research/2026-12-13/03-reply-scope.md) and [SG2](sg2.md).
 Proposed protocol for [requirements 1–7](requirements.md). Review and freeze
 before execution. [R223](../../../docs/research/2026-12-13/01-solver-guided-reduction.md)
 records the initial screen. This gate authorizes no production tasks.

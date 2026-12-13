@@ -10,6 +10,6 @@
     "tasks": {"generated": false, "approved": false}
   },
   "agent_routing": {"approved": true, "policy": "agent-routing.md"},
-  "prototype_gate": {"status": "not-run", "evidence": "prototype-gate.md"},
+  "prototype_gate": {"status": "revise", "evidence": "prototype-gate.md"},
   "ready_for_implementation": false
 }

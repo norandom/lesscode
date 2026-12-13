@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R224 Native deployment without Python (2026-12-13)
+## Latest · R225 Reply scope (2026-12-13)
+
+[SG1](2026-12-13/03-reply-scope.md) missed its relative target. [SG2](../../.kiro/specs/solver-guided-reduction/sg2.md) separates lowering feasibility.
+
+## R224 Native deployment without Python (2026-12-13)
 
 [R224](2026-12-13/02-native-deployment.md) records two missing setup features and the [Rust deployment requirements](../../.kiro/specs/solver-guided-reduction/requirements.md).
 
