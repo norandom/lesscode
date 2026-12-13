@@ -3,6 +3,11 @@
   "branch": "main",
   "env": {},
   "focus": {
+    "native/src/jsonval.rs": [],
+    "native/src/lib.rs": [],
+    "native/src/main.rs": [],
+    "native/src/receipt.rs": [],
+    "native/src/regenerator.rs": [],
     "native/src/surface.rs": [
       "scan_imports",
       "imported_names",
