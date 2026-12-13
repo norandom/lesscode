@@ -1,0 +1,197 @@
+{
+  "receipt": "step-verdict-v1",
+  "step": "surface-import-protection",
+  "spec": "surface-import-protection",
+  "base": "b98b99fcfc9327c02264cead51f6b86855f56e63",
+  "revision": "db39e80f24f518b86d48c64cbe86b1032aa00d34",
+  "hashes": {
+    "scope": {
+      "native/src/surface.rs": "17a64a3aef4135011ed0a63e8870ca36e29d66fd"
+    },
+    "tests": "3bd44a7ef4d192dcfd1108a5cf8e04ca6ff706a960f969e6f9f419f4c5317812",
+    "declaration": "2000ad15439f9ee5d3bf08b12219acb18e0f3ed2"
+  },
+  "checks": [
+    {
+      "name": "declaration and revisions",
+      "result": "pass",
+      "detail": "base b98b99f, step db39e80"
+    },
+    {
+      "name": "changes stay in scope",
+      "result": "pass",
+      "detail": "only scope, tests and the step's own files change"
+    },
+    {
+      "name": "pins apart from the change",
+      "result": "pass",
+      "detail": "no commit changes tests and code under test together"
+    },
+    {
+      "name": "size",
+      "result": "pass",
+      "detail": "within the declared growth"
+    },
+    {
+      "name": "state frame",
+      "result": "pass",
+      "detail": "no state write outside the declared frame, or none declared"
+    },
+    {
+      "name": "tests and fault runs",
+      "result": "pass",
+      "detail": "the project's tests pass on the base and on the step"
+    },
+    {
+      "name": "planted faults",
+      "result": "pass",
+      "detail": "in no function are more faults unnoticed after the step than before"
+    }
+  ],
+  "functions_run": {
+    "native/src/surface.rs": [
+      "imported_names",
+      "module_name",
+      "module_text",
+      "scan_imports",
+      "scan_uses",
+      "upsert"
+    ]
+  },
+  "functions": [
+    {
+      "file": "native/src/surface.rs",
+      "function": "imported_names",
+      "before": {
+        "noticed": 2,
+        "unnoticed": 4,
+        "other": 0
+      },
+      "after": {
+        "noticed": 6,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#11 line 240 arg_literal:string->empty@240:34",
+        "#14 line 252 arg_literal:string->empty@252:68",
+        "#15 line 252 arg_literal:string->empty@252:89",
+        "#16 line 253 drop_statement"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "module_name",
+      "before": {
+        "noticed": 3,
+        "unnoticed": 2,
+        "other": 0
+      },
+      "after": {
+        "noticed": 5,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#3 line 39 swap:&&->||@39:46",
+        "#5 line 43 arg_literal:string->empty@43:22"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "module_text",
+      "before": {
+        "noticed": 2,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "after": {
+        "noticed": 3,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#8 line 228 rewrite:try_expression"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "scan_imports",
+      "before": {
+        "noticed": 5,
+        "unnoticed": 5,
+        "other": 2
+      },
+      "after": {
+        "noticed": 10,
+        "unnoticed": 0,
+        "other": 2
+      },
+      "unnoticed_before": [
+        "#18 line 304 drop_statement",
+        "#20 line 314 negate",
+        "#21 line 315 drop_statement",
+        "#22 line 316 drop_statement",
+        "#26 line 337 drop_statement"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "scan_uses",
+      "before": {
+        "noticed": 12,
+        "unnoticed": 6,
+        "other": 2
+      },
+      "after": {
+        "noticed": 18,
+        "unnoticed": 0,
+        "other": 2
+      },
+      "unnoticed_before": [
+        "#36 line 385 arg_literal:string->empty@385:43",
+        "#40 line 398 swap:<=-><@398:40",
+        "#43 line 402 swap:&&->||@402:52",
+        "#45 line 408 negate",
+        "#46 line 413 negate",
+        "#47 line 414 drop_statement"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "upsert",
+      "before": {
+        "noticed": 1,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "after": {
+        "noticed": 2,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#6 line 215 drop_statement"
+      ],
+      "unnoticed_after": []
+    }
+  ],
+  "unmatched_functions": [],
+  "size": {
+    "tokens": [
+      8131,
+      8131
+    ],
+    "nodes": [
+      6459,
+      6459
+    ]
+  },
+  "result": "accepted",
+  "reasons": []
+}
