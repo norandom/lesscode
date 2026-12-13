@@ -15,7 +15,7 @@ separate commits for the declaration, any pins, the reduction and the evidence.
   `deconvolute measure-scope` once for all six Rust files in the design.
   Trace the CLI, both callers of the decoder, alias writes and report output.
   Save the baseline production metrics. (Requirements 1–3)
-- [ ] **1.3** Run `step plan` with that joint file list and separate
+- [x] **1.3** Run `step plan` with that joint file list and separate
   `native/tests/` paths. Check coverage of `scan_imports`, `imported_names`
   and callers. Compare timeouts with faults 17, 28, 29 and 48 from the
   [protection handover](../../task_135_handover.md) by fault identity.

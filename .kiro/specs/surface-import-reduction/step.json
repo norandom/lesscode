@@ -1,0 +1,64 @@
+{
+  "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+  "branch": "main",
+  "env": {},
+  "focus": {
+    "native/src/surface.rs": [
+      "scan_imports",
+      "imported_names"
+    ]
+  },
+  "language": "rust",
+  "max_token_growth": 0,
+  "outputs": {
+    "evidence": ".kiro/specs/surface-import-reduction/evidence.json",
+    "ledger": ".kiro/steps/ledger.jsonl",
+    "verdict": ".kiro/specs/surface-import-reduction/verdict.json"
+  },
+  "run": {
+    "error_output_patterns": [
+      "memory allocation of",
+      "found invalid metadata files",
+      "paging file is too small"
+    ],
+    "exclusions": [
+      "target"
+    ],
+    "invalid_output_patterns": [
+      "could not compile",
+      "error[E"
+    ],
+    "runner_evidence_patterns": [
+      "Starting ",
+      "Summary ["
+    ],
+    "timeout_ceiling_s": 900,
+    "timeout_floor_s": 180,
+    "workers": 4
+  },
+  "scope": [
+    "native/src/surface.rs",
+    "native/src/main.rs",
+    "native/src/receipt.rs",
+    "native/src/jsonval.rs",
+    "native/src/regenerator.rs",
+    "native/src/lib.rs"
+  ],
+  "setup": [
+    [
+      "sh",
+      "-c",
+      "exec docker exec -w \"$PWD\" lc-import-reduction cargo build --locked --manifest-path native/Cargo.toml --example scripted_model"
+    ]
+  ],
+  "spec": "surface-import-reduction",
+  "step": "surface-import-reduction",
+  "test": [
+    "sh",
+    "-c",
+    "exec docker exec -w \"$PWD\" lc-import-reduction timeout -k 10s \"$(({limit_s}+10))s\" cargo nextest run --locked --manifest-path native/Cargo.toml --test surface --test regenerator --test-threads 4 --no-fail-fast"
+  ],
+  "test_paths": [
+    "native/tests/"
+  ]
+}
