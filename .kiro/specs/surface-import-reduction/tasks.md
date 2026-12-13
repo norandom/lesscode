@@ -57,12 +57,25 @@ separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 4. Verify the committed result
 
-- [ ] **4.1** Require `step check` exit zero and inspect per-function fault
+- [x] **4.1** Require `step check` exit zero and inspect per-function fault
   outcomes, including timeouts. Record with `step record`, commit the verdict,
   evidence and ledger, then run `step guard` against the declared branch and
   committed revision. Require exit zero and explicit acceptance. The guard
   also exits zero for an undeclared branch. (Requirement 3)
-- [ ] **4.2** Review the diff inline, run the full Linux nextest suite and
+- [x] **4.2** Review the diff inline, run the full Linux nextest suite and
   report any missing platform coverage. Document the temporary allocation,
   unresolved faults, evidence paths, storage cleanup and adoption decision
   still owed by the owner in the next handover. (Requirements 1–3)
+
+[Fault results and receipt hashes](fault-evidence.md) cover both accepted
+runs. The guard explicitly accepted `main` at `f237b90`. Inline review
+confirmed the [comparison](comparison.md) still applies. The only later
+test change writes the same permission mode in octal.
+
+The Linux x86-64 container ran `tools/check_native.sh` with Rust 1.98.1
+and nextest 0.9.143 at `f237b90`. All 685 selected tests passed. One
+ignored run-page test needs an external record. There were no doctests.
+Format and all-target Clippy passed. An earlier concurrent run timed out
+in the branch push test. It passed in 202 seconds with the fault workers
+stopped and the same 300-second limit. Hosted runners remain unchecked.
+Adoption is pending owner review.
