@@ -234,8 +234,8 @@ fn module_text(node: &PyNode) -> Option<String> {
     }
 }
 
-/// Imported names of an import_from_statement: (original, local) pairs; a
-/// star import reports `*` for both, mirroring the Python alias model.
+/// Return (original, local) pairs for plain and from imports in source order.
+/// A star import reports `*` for both names.
 fn imported_names(node: &PyNode) -> Vec<(String, String)> {
     let module_range = node.field("module_name").map(|m| m.range());
     let mut out = Vec::new();
@@ -319,20 +319,7 @@ fn scan_imports(
                     }
                 }
                 "import_statement" => {
-                    for child in node.named_children() {
-                        let (candidate, local) = match child.kind().as_ref() {
-                            "dotted_name" => {
-                                let text = child.text().into_owned();
-                                (text.clone(), text)
-                            }
-                            "aliased_import" => match (child.field("name"), child.field("alias")) {
-                                (Some(name), Some(as_name)) => {
-                                    (name.text().into_owned(), as_name.text().into_owned())
-                                }
-                                _ => continue,
-                            },
-                            _ => continue,
-                        };
+                    for (candidate, local) in imported_names(node) {
                         if modules.contains(&candidate) {
                             events.push(ScanEvent::ModuleMarker(candidate.clone()));
                             upsert(&mut alias, local, candidate);
