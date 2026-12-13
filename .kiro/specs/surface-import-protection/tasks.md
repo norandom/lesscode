@@ -8,7 +8,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 2. A plain module import contributes a module marker even when no attribute is read.
   - Requirements 2
   - Faults `drop_statement@337:28` (#26)
-- [ ] 3. A renamed symbol import lists the original symbol without treating the source module as another imported name.
+- [x] 3. A renamed symbol import lists the original symbol without treating the source module as another imported name.
   - Requirements 3
   - Faults `arg_literal:string->empty@240:34` (#11)
 - [ ] 4. A module under a nondefault directory keeps its full dotted name.

@@ -1,0 +1,21 @@
+{
+  "receipt": "step-pin-v1",
+  "step": "surface-import-protection",
+  "base": "b98b99fcfc9327c02264cead51f6b86855f56e63",
+  "tests_of": "87c0b357dff277be7e46208822d49c47bb9fe137",
+  "fault": "#11 line 240 arg_literal:string->empty@240:34",
+  "result": "admitted",
+  "reason": "the tests with the pin pass on the unchanged code and fail on the fault",
+  "remaining_unnoticed": [
+    "#3 line 39 swap:&&->||@39:46",
+    "#5 line 43 arg_literal:string->empty@43:22",
+    "#6 line 215 drop_statement",
+    "#8 line 228 rewrite:try_expression",
+    "#36 line 385 arg_literal:string->empty@385:43",
+    "#40 line 398 swap:<=-><@398:40",
+    "#43 line 402 swap:&&->||@402:52",
+    "#45 line 408 negate",
+    "#46 line 413 negate",
+    "#47 line 414 drop_statement"
+  ]
+}
