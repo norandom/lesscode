@@ -477,3 +477,15 @@ fn qualified_setattr_records_a_dotted_patch_in_scope() {
     assert_eq!(names[0].0, "VALUE");
     assert_eq!(items(get(&names[0].1, "via")), &[J::str("patched")]);
 }
+
+#[test]
+fn incomplete_setattr_is_skipped_before_the_next_patch() {
+    let report = import_report(
+        "short-patch",
+        "setattr('pkg.mod.ignored')\nsetattr('pkg.mod.VALUE', 2)\n",
+    );
+    let names = module_names(&report);
+    assert_eq!(names.len(), 1);
+    assert_eq!(names[0].0, "VALUE");
+    assert_eq!(items(get(&names[0].1, "via")), &[J::str("patched")]);
+}
