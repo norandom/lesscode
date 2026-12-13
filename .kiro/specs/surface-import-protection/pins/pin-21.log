@@ -1,0 +1,17 @@
+copy 3 waits for its turn: a run like this took about 0.1 GiB, 41.3 GiB were free with nothing going on, and 0.0 GiB are set aside
+copy 2 waits for its turn: a run like this took about 0.1 GiB, 41.3 GiB were free with nothing going on, and 0.0 GiB are set aside
+copy 2 waits for its turn: a run like this took about 0.1 GiB, 41.7 GiB were free with nothing going on, and 0.0 GiB are set aside
+copy 1 waits for its turn: a run like this took about 0.1 GiB, 41.7 GiB were free with nothing going on, and 0.0 GiB are set aside
+#21 line 315 drop_statement: admitted (the tests with the pin pass on the unchanged code and fail on the fault)
+still unnoticed: #3 line 39 swap:&&->||@39:46
+still unnoticed: #5 line 43 arg_literal:string->empty@43:22
+still unnoticed: #6 line 215 drop_statement
+still unnoticed: #8 line 228 rewrite:try_expression
+still unnoticed: #11 line 240 arg_literal:string->empty@240:34
+still unnoticed: #26 line 337 drop_statement
+still unnoticed: #36 line 385 arg_literal:string->empty@385:43
+still unnoticed: #40 line 398 swap:<=-><@398:40
+still unnoticed: #43 line 402 swap:&&->||@402:52
+still unnoticed: #45 line 408 negate
+still unnoticed: #46 line 413 negate
+still unnoticed: #47 line 414 drop_statement
