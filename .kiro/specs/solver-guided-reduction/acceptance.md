@@ -1,0 +1,69 @@
+# Independent decisions for solver-guided reduction
+
+Owner direction accepted 2026-12-13. This refines the
+[requirements](requirements.md) and [prototype policy](../../steering/prototype-first.md).
+The overall prototype remains **revise**. Direction approval does not certify
+a design, authorize production tasks or establish platform support.
+
+## What each result means
+
+| Decision | Required observation | Current evidence |
+| --- | --- | --- |
+| Extraction and fidelity | Independently lower both versions, retain source links and compare each prediction with fresh execution. Fail the shared-wrong-model control. | [SG2](sg2.md) covers a stubbed match expression only. Full behavior open. |
+| Solver | A clean control agrees inside recorded bounds. A planted change yields a distinguishing input and the real code reproduces it. Report unknown and timeout separately. | One compiled fragment reproduced the refusal witness. Ordinary workflow open. |
+| Source mutation | An unchanged baseline passes, a meaningful change survives, a new input reaches it, and an assertion observes its effect. Preserve unbuildable and timed-out cases separately. | No integrated protection result. |
+| Input generation | Measure new held-out faults found per matched budget, with reproducible replay, separately from the value of a crate. | [B and C](prototype-gate.md) remain unrun. |
+| Reduction | Preserve behavior and meet both whole-scope minima, five production tokens and 1%, counting helpers, tables, wrappers and changed callers. Keep existing step and release checks. | [SG1](../../../docs/research/2026-12-13/03-reply-scope.md) missed. [SG3](../../../docs/research/2026-12-13/05-trial-counting-screen.md) screened out one opportunity. |
+| Deployment | Install and exercise skills, setup, solver and replay without Python on each supported platform. Report every platform individually. | [R224](../../../docs/research/2026-12-13/02-native-deployment.md) identified missing Unix setup features. |
+
+Keep a result for each axis with scope, inputs, revisions, command versions,
+evidence and limitations. Distinguish passed, failed, inconclusive, unsupported
+and unrun. No weighted score. A confirmed divergence always refuses the edit.
+A passing solver check cannot compensate for a smaller-than-required saving.
+A missed size target cannot invalidate a reproduced witness. It also cannot
+excuse skipping independent generator research.
+
+A production planning decision still requires one end-to-end real responsibility
+that passes the applicable [prototype gate](prototype-gate.md). Results from
+different specimens cannot be assembled into one passing workflow. A negative
+generator comparison excludes the unhelpful strategy. It leaves the bounded
+solver result intact. Deployment claims require packaged evidence.
+
+## Shared Rust representation
+
+The adapter supplies typed inputs, observation points, source locations,
+initial state, guarded transitions, effects and unsupported constructs. Bind
+each side to its own source digest. Retain the operation sequence and concrete
+values independently of the model so replay can challenge the extractor.
+
+The solver reads the constraints. The observer records the executed path.
+The input scheduler consumes replayable cases, transition feedback and
+surviving training mutants. A separate scorer checks held-out faults. The
+agent receives a minimized witness plus its original input and revises the
+candidate. The native checker owns the verdict. Changing the generator must
+leave stored cases replayable.
+
+## Experiment isolation
+
+Freeze three disjoint sets before the first run. Use clean and equivalent
+controls for calibration, training mutants for search, and hidden faults
+for scoring. Group equivalent fault variants by behavior before splitting.
+Hash the sets and keep the scoring manifest outside the generator's working
+directory. Every arm receives the same original program, initial corpus,
+public input contract and budget. Solver arms may inspect training pairs only.
+
+Save generated inputs before scoring. Replay their ordered prefixes against
+held-out variants offline. Never return scoring coverage, mutant locations,
+first-hit times or pass/fail results to the scheduler. Derive time to first
+detection from generation timestamps and replay outcomes. A budget-expired
+search counts as a miss. An infrastructure failure invalidates the affected
+pair. Report scoring cost separately. This clarifies B and C for blinded
+evaluation. Stop on first hit only during offline scoring of each fault.
+
+## Implementation ownership after the gate
+
+The lead freezes the representation and checks the end-to-end workflow.
+Delegate semantic extraction, hybrid verification, workflow integration
+and native deployment according to [agent routing](agent-routing.md).
+Keep the scoring oracle with an independent reviewer. Assign one owner per
+writable path and run concurrent work only after interfaces are agreed.

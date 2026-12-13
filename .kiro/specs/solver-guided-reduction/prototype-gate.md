@@ -151,3 +151,13 @@ Rename the local binding judged consistently as the equivalent control.
 Use constant success on both sides for the shared-model fault, a nonexistent
 executable for the missing solver and the clean receipt against the changed
 adapter for stale evidence.
+
+## 2026-12-13 · Independent decisions and blinded scoring
+
+Use the [decision table and isolation protocol](acceptance.md) for subsequent
+trials. In B and C, execute one fixed search per arm, seed and scope, with
+the same proposal and time caps per search. Replay that stream offline on
+each hidden fault. This supersedes online per-fault stopping and prevents
+held-out feedback. Keep all original thresholds and the overall time limit.
+The [SG3 screen](../../../docs/research/2026-12-13/05-trial-counting-screen.md)
+is a feasibility observation only.

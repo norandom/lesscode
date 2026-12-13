@@ -1,6 +1,6 @@
 # Choosing an implementation agent
 
-Proposed operating model for [solver-guided reduction](brief.md). Apply to
+Approved routing policy for [solver-guided reduction](brief.md). Apply to
 approved work only. This is a routing policy, not a production task list.
 The owner retains phase approval and the foreground lead owns integration.
 Use subagents only when explicitly authorized. The selected Codex agent

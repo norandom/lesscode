@@ -24,3 +24,5 @@ documents the v2.5.1 gap. The gate now evaluates Rust LibAFL feedback with Z3.
 
 [Agent routing and Windows verification](agent-routing.md) proposes model
 and reasoning choices per change, escalation criteria and independent review.
+
+See the [independent acceptance decisions](acceptance.md) for the evidence required from each experiment.

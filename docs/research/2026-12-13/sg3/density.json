@@ -1,0 +1,27 @@
+{
+  "receipt": "deconvolution-density-v2",
+  "lang": "rust",
+  "baseline": "all.rs",
+  "candidate": "ceiling.rs",
+  "baseline_size": {
+    "tokens": 12266,
+    "nodes": 9787,
+    "lines": 1545
+  },
+  "candidate_size": {
+    "tokens": 12179,
+    "nodes": 9707,
+    "lines": 1534
+  },
+  "token_reduction_pct": 0.7092776781346812,
+  "tokens_removed": 87,
+  "node_reduction_pct": 0.8174108511290487,
+  "line_reduction_pct": 0.7119741100323626,
+  "thresholds": {
+    "min_token_reduction_pct": 20.0,
+    "min_tokens_removed": 400,
+    "min_node_reduction_pct": 10.0
+  },
+  "passed": false,
+  "verdict": "marginal"
+}

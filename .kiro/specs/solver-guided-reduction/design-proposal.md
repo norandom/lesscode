@@ -76,3 +76,7 @@ observations to a Rust scheduler and direct the solver to unresolved modeled
 decisions. Use the same typed cases for all backends. Persist only replayable
 cases and bounded evidence. Confirm differences on uninstrumented copies.
 A target runtime remains the responsibility of the analyzed project.
+
+## Shared representation and independent verification
+
+Use the [Rust representation and decision table](acceptance.md) across the four work streams. Design review remains pending the real-code prototype.

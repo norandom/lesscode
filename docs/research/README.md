@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R226 Rust reply decision (2026-12-13)
+## Latest · R227 Trial counting screen (2026-12-13)
+
+[R227](2026-12-13/05-trial-counting-screen.md) estimates removal headroom under the [independent acceptance criteria](../../.kiro/specs/solver-guided-reduction/acceptance.md).
+
+## R226 Rust reply decision (2026-12-13)
 
 [R226](2026-12-13/04-rust-reply-decision.md) reproduces the [SG2](../../.kiro/specs/solver-guided-reduction/sg2.md) solver witness on compiled fragments. Full integration remains open.
 
