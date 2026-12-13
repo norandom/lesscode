@@ -217,3 +217,14 @@ for production. Prioritize a plan-owned SMT obligation over more language
 probes. Require the per-arm fidelity check in the native verdict. Bind
 receipts to each revision and refuse removal of the obligation at record
 and guard. The prototype uses an explicit criterion and external scripts.
+
+## SG12 · 2026-12-13
+
+[SG12](sg12.md) passed for one real Rust responsibility. [R237](../../../docs/research/2026-12-13/15-native-step-smt.md)
+demonstrates automatic scheduling, independent native prediction checks,
+witness replay, repair and ledger enforcement together. The bounded SMT
+workflow is feasible. Retain **revise** for production. The fixed source
+hash, trial paths and external build script cannot serve as adapter
+discovery, portable evidence storage or deployment. Review the
+[design boundary](design-proposal.md#bounded-smt-workflow-after-sg12)
+before widening eligibility. No approval change.

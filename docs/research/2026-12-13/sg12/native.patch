@@ -1,0 +1,346 @@
+diff --git a/native/src/adapters/driver/bound.rs b/native/src/adapters/driver/bound.rs
+index d55b51d..a87547d 100644
+--- a/native/src/adapters/driver/bound.rs
++++ b/native/src/adapters/driver/bound.rs
+@@ -250,6 +250,19 @@ pub fn run_bound_check(target: &Path, out: &Path) -> Result<u8, String> {
+     for arm in &target.arms {
+         census.insert(arm.label.as_str(), run.reports(arm, "all", &ids)?);
+     }
++    // SG12 integer projection. Compare each arm before comparing the pair.
++    if target.sort == "Int" {
++        for (arm, observed) in &census {
++            for (id, value) in observed.iter().enumerate() {
++                let expected = integer(&modeled[id][&format!("arm_{arm}")]);
++                if expected.is_none() || expected != value.as_i64() {
++                    return Err(format!(
++                        "model mismatch {arm} row {id}: {expected:?} vs {value}"
++                    ));
++                }
++            }
++        }
++    }
+     let mut comparisons = Vec::new();
+     for (left, right) in &target.compare {
+         comparisons.push(run.compare(&solver, (left, right), &cases, &modeled, &census)?);
+diff --git a/native/src/step/check.rs b/native/src/step/check.rs
+index 3775039..55118cb 100644
+--- a/native/src/step/check.rs
++++ b/native/src/step/check.rs
+@@ -164,6 +164,9 @@ fn check(
+     );
+     if verdict.result == ACCEPTED {
+         judge_by_runs(context, pack, args, &mut verdict, watch)?;
++        if verdict.result == ACCEPTED {
++            super::smt::check(context, &mut verdict, &args.work.join("step"));
++        }
+     }
+     verdict.write(context)?;
+     if let Some(watch) = watch {
+diff --git a/native/src/step/check_runs.rs b/native/src/step/check_runs.rs
+index 7932c8e..f3aa460 100644
+--- a/native/src/step/check_runs.rs
++++ b/native/src/step/check_runs.rs
+@@ -304,3 +304,16 @@ pub fn judge_by_runs(
+     };
+     evidence(context, &tree, verdict)
+ }
++
++pub(super) fn run_observer(copy: &Path, out: &Path) -> bool {
++    let env = [("SG_OUT".into(), out.display().to_string())]
++        .into_iter()
++        .collect();
++    process::run(
++        &["sh".into(), "/day/sg11/criterion.sh".into()],
++        copy,
++        &env,
++        Duration::from_secs(360),
++    )
++    .passed()
++}
+diff --git a/native/src/step/guard.rs b/native/src/step/guard.rs
+index 78d0de8..12cd9e8 100644
+--- a/native/src/step/guard.rs
++++ b/native/src/step/guard.rs
+@@ -111,6 +111,9 @@ pub fn standing(
+     let revision = resolve(repo, revision)?;
+     let tree = tree(repo, &revision)?;
+     let Some((path, declaration)) = declaration_of(repo, &tree, branch)? else {
++        if branch == "step/trial" && tree.contains_key("model/src/measure.rs") {
++            return Ok((Standing::Refused("missing trial declaration".into()), None));
++        }
+         return Ok((Standing::NotAStep, None));
+     };
+     let spec = Some(declaration.spec.clone());
+@@ -126,6 +129,17 @@ pub fn standing(
+         Some(bytes) => {
+             let verdict: Value = serde_json::from_slice(&bytes)
+                 .map_err(|e| format!("{} is not JSON: {e}", declaration.outputs.verdict))?;
++            if let Err(why) = super::smt::verify(
++                repo,
++                &declaration,
++                &tree,
++                &revision,
++                &base,
++                &verdict,
++                &bytes,
++            ) {
++                return Ok((Standing::Refused(why), spec));
++            }
+             match stale(&verdict, &now, &base) {
+                 None => return Ok((Standing::Accepted, spec)),
+                 Some(why) => why,
+diff --git a/native/src/step/mod.rs b/native/src/step/mod.rs
+index ea1a069..887d7e9 100644
+--- a/native/src/step/mod.rs
++++ b/native/src/step/mod.rs
+@@ -5,6 +5,7 @@
+ //! Exit codes of every command: 0 accepted or done, 1 refused or rejected,
+ //! 2 not judged because a run is incomplete, 3 bad input or a void run.
+
++mod smt;
+ pub mod approvals;
+ pub mod check;
+ mod check_handed;
+diff --git a/native/src/step/plan.rs b/native/src/step/plan.rs
+index 6be19ad..18c9f1c 100644
+--- a/native/src/step/plan.rs
++++ b/native/src/step/plan.rs
+@@ -73,6 +73,8 @@ struct Row {
+
+ #[derive(Serialize)]
+ struct Plan {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    smt: Option<Value>,
+     receipt: &'static str,
+     run: String,
+     incomplete: bool,
+@@ -217,6 +219,7 @@ fn plan(args: &PlanArgs, config: &RunConfig, pack: &Pack) -> Result<u8, String>
+         }
+         None => None,
+     };
++    let smt = super::smt::schedule(config)?;
+     let run_path = args.work.join("plan-run.json");
+     let code = fault_run(args, run_path.clone())?;
+     let bytes = std::fs::read(&run_path).map_err(|e| format!("{}: {e}", run_path.display()))?;
+@@ -239,6 +242,7 @@ fn plan(args: &PlanArgs, config: &RunConfig, pack: &Pack) -> Result<u8, String>
+         watch.close(functions.iter().filter_map(reaching), code);
+     }
+     let plan = Plan {
++        smt,
+         receipt: "step-plan-v1",
+         run: run_path.to_string_lossy().replace('\\', "/"),
+         incomplete: code != 0,
+diff --git a/native/src/step/record.rs b/native/src/step/record.rs
+index 087de8b..b3e40f1 100644
+--- a/native/src/step/record.rs
++++ b/native/src/step/record.rs
+@@ -90,6 +90,9 @@ fn accepted(context: &Context, entries: &[Value], mut entry: Entry) -> Result<u8
+     }
+     entry.insert("result".into(), ACCEPTED.into());
+     entry.insert("verdict_sha256".into(), hash.into());
++    if let Some(binding) = verdict.get("smt") {
++        entry.insert("smt".into(), binding.clone());
++    }
+     entry.insert("functions".into(), rows(&verdict).into());
+     entry.insert("size".into(), verdict["size"].clone());
+     println!("step {}: recorded as accepted", declaration.step);
+diff --git a/native/src/step/smt.rs b/native/src/step/smt.rs
+new file mode 100644
+index 0000000..2914258
+--- /dev/null
++++ b/native/src/step/smt.rs
+@@ -0,0 +1,173 @@
++// SG12 only. One pinned Rust model and a trusted trial directory.
++use super::{
++    context::Context,
++    declaration::Declaration,
++    ledger,
++    revisions::{blob, resolve},
++    trees::Tree,
++    verdict::Verdict,
++};
++use crate::{
++    adapters::driver::{config::RunConfig, solver::Solver},
++    specimen_runner::sha256_hex_bytes as sha,
++};
++use serde_json::{json, Value};
++use std::{
++    fs,
++    path::{Path, PathBuf},
++};
++
++const FILE: &str = "model/src/measure.rs";
++const PLAN: &str = ".kiro/specs/trial/plan.json";
++const Z3: &str = "/trial/z3/usr/bin/z3";
++const PIN: &str = "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5";
++fn read(path: impl AsRef<Path>) -> Result<Vec<u8>, String> {
++    fs::read(&path).map_err(|e| format!("{}: {e}", path.as_ref().display()))
++}
++fn parse(bytes: &[u8]) -> Result<Value, String> {
++    serde_json::from_slice(bytes).map_err(|e| e.to_string())
++}
++fn require(ok: bool, why: &str) -> Result<(), String> {
++    if ok {
++        Ok(())
++    } else {
++        Err(why.into())
++    }
++}
++fn obligation(base: &str) -> Value {
++    json!({"required":true,"base":base,"adapter":"sg7","lengths":[0,1,2,3,4,5],"alphabet":[0,1,2,3],"solver":PIN})
++}
++pub fn schedule(config: &RunConfig) -> Result<Option<Value>, String> {
++    let root = &config.source_root;
++    if config.language != "rust"
++        || !config.files.iter().any(|f| f == FILE)
++        || sha(&read(root.join(FILE))?)
++            != "9a36931f24efe7cdd235f321c8e326e5d3feca01ecd65acc126348c54c67361f"
++    {
++        return Ok(None);
++    }
++    let probe = Solver::pinned(Path::new(Z3), PIN, Path::new("/trial"))?;
++    require(probe.version.contains("4.8.12"), "Z3 preflight failed")?;
++    Ok(Some(obligation(&resolve(root, "HEAD")?)))
++}
++
++fn validate_plan(repo: &Path, tree: &Tree, base: &str) -> Result<String, String> {
++    let hash = tree.get(PLAN).ok_or("missing committed SMT plan")?;
++    let bytes = blob(repo, hash)?;
++    require(bytes == read("/trial/plan.json")?, "SMT plan changed")?;
++    let plan = parse(&bytes)?;
++    require(
++        plan["smt"] == obligation(base) && plan["incomplete"] == false,
++        "invalid SMT obligation",
++    )?;
++    Ok(sha(&bytes))
++}
++fn output(revision: &str) -> PathBuf {
++    Path::new("/trial/proofs").join(revision)
++}
++fn binding(repo: &Path, tree: &Tree, base: &str, revision: &str) -> Result<Value, String> {
++    let plan = validate_plan(repo, tree, base)?;
++    let dir = output(revision);
++    let mut receipts = Vec::new();
++    for n in 0..=5 {
++        let run = dir.join(format!("run{n}"));
++        let target = read(dir.join(format!("n{n}.json")))?;
++        let bytes = read(run.join("result.json"))?;
++        let r = parse(&bytes)?;
++        let pair = &r["comparisons"][0];
++        require(
++            r["receipt"] == "bound-check-v1"
++                && r["solver"]["sha256"] == PIN
++                && r["cases"] == 4usize.pow(n)
++                && r["target_sha256"] == sha(&target)
++                && r["comparisons"].as_array().is_some_and(|p| p.len() == 1)
++                && pair["left"] == "base"
++                && pair["right"] == "edit"
++                && pair["solver"] == "unsat"
++                && pair["verdict"] == "same"
++                && pair["unexplained_ids"] == json!([])
++                && pair["difference_ids"] == json!([]),
++            "invalid solver receipt",
++        )?;
++        let mut files = vec![sha(&bytes)];
++        for name in [
++            "compare-base-edit.smt2",
++            "compare-base-edit.txt",
++            "census.smt2",
++            "census.txt",
++            "all-base.json",
++            "all-edit.json",
++        ] {
++            files.push(sha(&read(run.join(name))?));
++        }
++        receipts.push(sha(&files.join("").into_bytes()));
++    }
++    Ok(json!({"plan_sha256":plan,"base":base,"revision":revision,"receipts":receipts}))
++}
++
++fn execute(c: &Context, copy: &Path) -> Result<Value, String> {
++    let base = &c.revisions.base;
++    let revision = &c.revisions.step;
++    validate_plan(&c.repo, &c.step_tree, base)?;
++    require(
++        resolve(&c.repo, "HEAD")? == *revision && resolve(&c.repo, "main")? == *base,
++        "unexpected checkout",
++    )?;
++    let out = output(revision);
++    fs::create_dir(&out).map_err(|e| format!("fresh solver directory required: {e}"))?;
++    if !super::check_runs::run_observer(copy, &out) {
++        let log = String::from_utf8_lossy(&read(out.join("criterion.log"))?).into_owned();
++        let summary = log
++            .lines()
++            .filter(|s| s.starts_with("witness ") || s.starts_with("full differences"))
++            .collect::<Vec<_>>()
++            .join(", ");
++        return Err(format!(
++            "SMT check did not pass: {summary} (see {}/criterion.log)",
++            out.display()
++        ));
++    }
++    binding(&c.repo, &c.step_tree, base, revision)
++}
++fn eligible(tree: &Tree) -> bool {
++    tree.get(FILE)
++        .is_some_and(|hash| hash == "8d76bc5320d9668c36f6a8e0998609672708c87a")
++}
++pub fn check(c: &Context, v: &mut Verdict, copy: &Path) {
++    if !eligible(&c.base_tree) {
++        return;
++    }
++    match execute(c, copy) {
++        Ok(proof) => {
++            v.smt = Some(proof);
++            v.pass("SMT", "1365 histories matched");
++        }
++        Err(why) => v.settle("SMT", vec![why], ""),
++    }
++}
++
++pub fn verify(
++    repo: &Path,
++    d: &Declaration,
++    tree: &Tree,
++    revision: &str,
++    base: &str,
++    v: &Value,
++    bytes: &[u8],
++) -> Result<(), String> {
++    if v["result"] != "accepted" || !eligible(&super::trees::tree(repo, base)?) {
++        return Ok(());
++    }
++    require(v["revision"] == revision, "stale SMT revision")?;
++    let proof = binding(repo, tree, base, revision)?;
++    require(v["smt"] == proof, "SMT evidence changed")?;
++    for entry in ledger::read(&repo.join(&d.outputs.ledger))? {
++        if entry["revision"] == revision && entry["result"] == "accepted" {
++            require(
++                entry["smt"] == proof && entry["verdict_sha256"] == sha(bytes),
++                "ledger binding changed",
++            )?;
++        }
++    }
++    Ok(())
++}
+diff --git a/native/src/step/verdict.rs b/native/src/step/verdict.rs
+index accbb21..0dd9983 100644
+--- a/native/src/step/verdict.rs
++++ b/native/src/step/verdict.rs
+@@ -47,6 +47,8 @@ pub struct Size {
+
+ #[derive(Debug, Serialize)]
+ pub struct Verdict {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub smt: Option<serde_json::Value>,
+     pub receipt: &'static str,
+     pub step: String,
+     pub spec: String,
+@@ -67,6 +69,7 @@ pub struct Verdict {
+ impl Verdict {
+     pub fn new(context: &Context) -> Verdict {
+         Verdict {
++            smt: None,
+             receipt: "step-verdict-v1",
+             step: context.declaration.step.clone(),
+             spec: context.declaration.spec.clone(),

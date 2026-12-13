@@ -1,0 +1,214 @@
+{
+  "receipt": "step-verdict-v1",
+  "step": "trial",
+  "spec": "trial",
+  "base": "10b904830c22a6aa683ded9ff19bc7d49d43a905",
+  "revision": "5abc1485ecd823d9ebc5a62b3de36bae5b6f7346",
+  "hashes": {
+    "scope": {
+      "model/src/guard.rs": "bc2d45ef0c3ca5b4a4358f42551da70a751feac0",
+      "model/src/guard_cli.rs": "06b50773fc059ca598fa294d0e53fe42f1c6c3e9",
+      "model/src/guard_report.rs": "f4ce70fbd890e587ada582e54915ed38023ea5da",
+      "model/src/guard_run.rs": "a91c07f693ff45b6c31cb38dd910059d833cd7d6",
+      "model/src/main.rs": "df14d0690eabb74c7156786e19df857ce76000ba",
+      "model/src/measure.rs": "d138d36759be975c49721eeebe199fa130541958",
+      "model/src/repair.rs": "b3b33e9b8413ef7fb838ebe503eb040d70de9fe8"
+    },
+    "tests": "1b166403b9aa0cbfcfa015472efaaf2de4e0ce67208953573fe4d545b537c910",
+    "declaration": "1c03273cff899e86f6075de89811ff93fc2b8f1b"
+  },
+  "checks": [
+    {
+      "name": "declaration and revisions",
+      "result": "pass",
+      "detail": "base 10b9048, step 5abc148"
+    },
+    {
+      "name": "changes stay in scope",
+      "result": "pass",
+      "detail": "only scope, tests and the step's own files change"
+    },
+    {
+      "name": "pins apart from the change",
+      "result": "pass",
+      "detail": "no commit changes tests and code under test together"
+    },
+    {
+      "name": "size",
+      "result": "pass",
+      "detail": "within the declared growth"
+    },
+    {
+      "name": "state frame",
+      "result": "pass",
+      "detail": "no state write outside the declared frame, or none declared"
+    },
+    {
+      "name": "tests and fault runs",
+      "result": "pass",
+      "detail": "the project's tests pass on the base and on the step"
+    },
+    {
+      "name": "planted faults",
+      "result": "pass",
+      "detail": "in no function are more faults unnoticed after the step than before"
+    },
+    {
+      "name": "SMT",
+      "result": "refused",
+      "detail": "SMT check did not pass: witness \"30\" attempts 1 -> 2, witness \"300\" attempts 1 -> 3, witness \"0030\" attempts 3 -> 4, full differences 180 (see /trial/proofs/5abc1485ecd823d9ebc5a62b3de36bae5b6f7346/criterion.log)"
+    }
+  ],
+  "functions_run": {
+    "model/src/guard.rs": [],
+    "model/src/guard_cli.rs": [],
+    "model/src/guard_report.rs": [],
+    "model/src/guard_run.rs": [
+      "adopt",
+      "measure",
+      "measure_once"
+    ],
+    "model/src/main.rs": [
+      "measure_command"
+    ],
+    "model/src/measure.rs": [
+      "measure"
+    ],
+    "model/src/repair.rs": []
+  },
+  "functions": [
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "adopt",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 16,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 16,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#12 line 198 rewrite:try_expression",
+        "#13 line 201 drop_statement",
+        "#14 line 206 drop_statement",
+        "#15 line 213 rewrite:try_expression",
+        "#16 line 216 drop_statement",
+        "#17 line 217 swap_next",
+        "#18 line 217 negate",
+        "#19 line 223 negate",
+        "#20 line 223 swap:>->>=@223:32",
+        "#21 line 231 drop_statement",
+        "#22 line 232 drop_statement",
+        "#23 line 233 drop_statement",
+        "#24 line 234 negate",
+        "#25 line 234 swap:>->>=@234:23",
+        "#26 line 240 drop_statement",
+        "#27 line 242 drop_statement"
+      ],
+      "unnoticed_after": [
+        "#13 line 198 rewrite:try_expression",
+        "#14 line 201 drop_statement",
+        "#15 line 206 drop_statement",
+        "#16 line 213 rewrite:try_expression",
+        "#17 line 216 drop_statement",
+        "#18 line 217 swap_next",
+        "#19 line 217 negate",
+        "#20 line 223 negate",
+        "#21 line 223 swap:>->>=@223:32",
+        "#22 line 231 drop_statement",
+        "#23 line 232 drop_statement",
+        "#24 line 233 drop_statement",
+        "#25 line 234 negate",
+        "#26 line 234 swap:>->>=@234:23",
+        "#27 line 240 drop_statement",
+        "#28 line 242 drop_statement"
+      ]
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure_once",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#11 line 110 arg_literal:1->0@110:40"
+      ],
+      "unnoticed_after": [
+        "#12 line 110 arg_literal:1->0@110:40"
+      ]
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "measure_command",
+      "before": {
+        "noticed": 1,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 1,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "measure",
+      "before": {
+        "noticed": 9,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 10,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    }
+  ],
+  "unmatched_functions": [],
+  "size": {
+    "tokens": [
+      15044,
+      15009
+    ],
+    "nodes": [
+      11748,
+      11721
+    ]
+  },
+  "result": "refused",
+  "reasons": [
+    "SMT check did not pass: witness \"30\" attempts 1 -> 2, witness \"300\" attempts 1 -> 3, witness \"0030\" attempts 3 -> 4, full differences 180 (see /trial/proofs/5abc1485ecd823d9ebc5a62b3de36bae5b6f7346/criterion.log)"
+  ]
+}

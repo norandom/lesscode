@@ -1,0 +1,225 @@
+{
+  "smt": {
+    "base": "10b904830c22a6aa683ded9ff19bc7d49d43a905",
+    "plan_sha256": "a6fc07a2545ba63b5b5295916f2f229e00a8a056065e29858fa360abba98781f",
+    "receipts": [
+      "4abc2e1ff021d6e0c9dc831cc4ff962deb6f80484567265f62101858544ec921",
+      "c2d6c96616e39322dce73935db77ad0e615e224950c8386183ee94e31b7a4e5a",
+      "49bf6006a5da2c75de0eb8d0b2509e51e5565f007558cb5cd1bbe50b6a81d499",
+      "9bd48df154de2c1a927c3e46a391ab3c08ba90125704eaf809c5ac88a0829969",
+      "17128286949f7dddf4d0b77965bc1c3b65e2cf8036fc75cbaf898db6b86fd4e6",
+      "741e6c31be286b21a4bd08d7aa2211c9eae009601ca22ead2d08040a5a4336c9"
+    ],
+    "revision": "52c9a1ec274c2233566dddd3d6e1e5bc80ba4718"
+  },
+  "receipt": "step-verdict-v1",
+  "step": "trial",
+  "spec": "trial",
+  "base": "10b904830c22a6aa683ded9ff19bc7d49d43a905",
+  "revision": "52c9a1ec274c2233566dddd3d6e1e5bc80ba4718",
+  "hashes": {
+    "scope": {
+      "model/src/guard.rs": "bc2d45ef0c3ca5b4a4358f42551da70a751feac0",
+      "model/src/guard_cli.rs": "06b50773fc059ca598fa294d0e53fe42f1c6c3e9",
+      "model/src/guard_report.rs": "f4ce70fbd890e587ada582e54915ed38023ea5da",
+      "model/src/guard_run.rs": "a91c07f693ff45b6c31cb38dd910059d833cd7d6",
+      "model/src/main.rs": "df14d0690eabb74c7156786e19df857ce76000ba",
+      "model/src/measure.rs": "68a9d692061c7fd045812d019be67cdb968a4ff5",
+      "model/src/repair.rs": "b3b33e9b8413ef7fb838ebe503eb040d70de9fe8"
+    },
+    "tests": "1b166403b9aa0cbfcfa015472efaaf2de4e0ce67208953573fe4d545b537c910",
+    "declaration": "1c03273cff899e86f6075de89811ff93fc2b8f1b"
+  },
+  "checks": [
+    {
+      "name": "declaration and revisions",
+      "result": "pass",
+      "detail": "base 10b9048, step 52c9a1e"
+    },
+    {
+      "name": "changes stay in scope",
+      "result": "pass",
+      "detail": "only scope, tests and the step's own files change"
+    },
+    {
+      "name": "pins apart from the change",
+      "result": "pass",
+      "detail": "no commit changes tests and code under test together"
+    },
+    {
+      "name": "size",
+      "result": "pass",
+      "detail": "within the declared growth"
+    },
+    {
+      "name": "state frame",
+      "result": "pass",
+      "detail": "no state write outside the declared frame, or none declared"
+    },
+    {
+      "name": "tests and fault runs",
+      "result": "pass",
+      "detail": "the project's tests pass on the base and on the step"
+    },
+    {
+      "name": "planted faults",
+      "result": "pass",
+      "detail": "in no function are more faults unnoticed after the step than before"
+    },
+    {
+      "name": "SMT",
+      "result": "pass",
+      "detail": "1365 histories matched"
+    }
+  ],
+  "functions_run": {
+    "model/src/guard.rs": [],
+    "model/src/guard_cli.rs": [],
+    "model/src/guard_report.rs": [],
+    "model/src/guard_run.rs": [
+      "adopt",
+      "measure",
+      "measure_once"
+    ],
+    "model/src/main.rs": [
+      "measure_command"
+    ],
+    "model/src/measure.rs": [
+      "measure"
+    ],
+    "model/src/repair.rs": []
+  },
+  "functions": [
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "adopt",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 16,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 16,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#12 line 198 rewrite:try_expression",
+        "#13 line 201 drop_statement",
+        "#14 line 206 drop_statement",
+        "#15 line 213 rewrite:try_expression",
+        "#16 line 216 drop_statement",
+        "#17 line 217 swap_next",
+        "#18 line 217 negate",
+        "#19 line 223 negate",
+        "#20 line 223 swap:>->>=@223:32",
+        "#21 line 231 drop_statement",
+        "#22 line 232 drop_statement",
+        "#23 line 233 drop_statement",
+        "#24 line 234 negate",
+        "#25 line 234 swap:>->>=@234:23",
+        "#26 line 240 drop_statement",
+        "#27 line 242 drop_statement"
+      ],
+      "unnoticed_after": [
+        "#12 line 198 rewrite:try_expression",
+        "#13 line 201 drop_statement",
+        "#14 line 206 drop_statement",
+        "#15 line 213 rewrite:try_expression",
+        "#16 line 216 drop_statement",
+        "#17 line 217 swap_next",
+        "#18 line 217 negate",
+        "#19 line 223 negate",
+        "#20 line 223 swap:>->>=@223:32",
+        "#21 line 231 drop_statement",
+        "#22 line 232 drop_statement",
+        "#23 line 233 drop_statement",
+        "#24 line 234 negate",
+        "#25 line 234 swap:>->>=@234:23",
+        "#26 line 240 drop_statement",
+        "#27 line 242 drop_statement"
+      ]
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure_once",
+      "before": {
+        "noticed": 0,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "after": {
+        "noticed": 0,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#11 line 110 arg_literal:1->0@110:40"
+      ],
+      "unnoticed_after": [
+        "#11 line 110 arg_literal:1->0@110:40"
+      ]
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "measure_command",
+      "before": {
+        "noticed": 1,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 1,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "measure",
+      "before": {
+        "noticed": 9,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 9,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    }
+  ],
+  "unmatched_functions": [],
+  "size": {
+    "tokens": [
+      15044,
+      15009
+    ],
+    "nodes": [
+      11748,
+      11719
+    ]
+  },
+  "result": "accepted",
+  "reasons": []
+}

@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R236 Step check invokes SMT (2026-12-13)
+## Latest · R237 Native step lifecycle with SMT (2026-12-13)
+
+[Results and replay](2026-12-13/15-native-step-smt.md) cover [SG12](../../.kiro/specs/solver-guided-reduction/sg12.md) from plan through guard.
+
+## R236 Step check invokes SMT (2026-12-13)
 
 [SG11 results and replay](2026-12-13/14-step-smt.md) show the [bounded criterion](../../.kiro/specs/solver-guided-reduction/sg11.md) refusing a faulty edit and accepting its repair.
 

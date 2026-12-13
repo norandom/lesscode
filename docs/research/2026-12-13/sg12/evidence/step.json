@@ -1,0 +1,12 @@
+{
+  "step":"trial", "spec":"trial", "branch":"step/trial", "base":"main",
+  "language":"rust",
+  "scope":["model/src/guard.rs","model/src/measure.rs","model/src/repair.rs",
+           "model/src/main.rs","model/src/guard_run.rs","model/src/guard_report.rs",
+           "model/src/guard_cli.rs"],
+  "test_paths":["model/tests/"],
+  "test":["cargo","nextest","run","--locked","--manifest-path","model/Cargo.toml","--test","measure"],
+  "run":{"timeout_floor_s":60,"timeout_ceiling_s":240,"workers":1,
+         "invalid_output_patterns":["could not compile"],"runner_evidence_patterns":["Summary ["]},
+  "outputs":{"verdict":".kiro/specs/trial/verdict.json","evidence":".kiro/specs/trial/evidence.json","ledger":".kiro/steps/ledger.jsonl"}
+}

@@ -1,0 +1,751 @@
+{
+  "smt": {
+    "adapter": "sg7",
+    "alphabet": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "base": "10b904830c22a6aa683ded9ff19bc7d49d43a905",
+    "lengths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "required": true,
+    "solver": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5"
+  },
+  "receipt": "step-plan-v1",
+  "run": "/trial/work/base-run/plan-run.json",
+  "incomplete": false,
+  "functions": [
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "adopt",
+      "noticed": 0,
+      "unnoticed": 16,
+      "other": 0,
+      "tokens": 519,
+      "state_writes": 8,
+      "unprotected": true,
+      "reaches_out": {
+        "calls": [
+          "Err",
+          "Ok",
+          "Record",
+          "Some",
+          "cloned",
+          "create_dir_all",
+          "dedup",
+          "display",
+          "entry",
+          "extend",
+          "fingerprint",
+          "flat_map",
+          "iter",
+          "join",
+          "len",
+          "map",
+          "map_err",
+          "measure",
+          "measured_line",
+          "new",
+          "or_default",
+          "problem",
+          "push",
+          "repeat_n",
+          "sort",
+          "sum",
+          "zip"
+        ],
+        "state_writes": [
+          "line 201: (call.told)(&format!(",
+          "line 206: call.limit = Some(call.made + max_calls)",
+          "line 216: (call.told)(&measured_line(index, total, &observed, call.made))",
+          "line 231: names.extend(observed.reported.iter().cloned())",
+          "line 232: names.sort()",
+          "line 233: names.dedup()",
+          "line 240: spread.entry(trials).or_default().push(observed)",
+          "line 242: call.limit = None"
+        ]
+      }
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure_once",
+      "noticed": 0,
+      "unnoticed": 1,
+      "other": 0,
+      "tokens": 113,
+      "state_writes": 0,
+      "unprotected": true,
+      "reaches_out": {
+        "calls": [
+          "default",
+          "fetch_add",
+          "id",
+          "join",
+          "measure",
+          "remove_file",
+          "temp_dir",
+          "unwrap_or"
+        ],
+        "state_writes": []
+      }
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "add",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 81,
+      "state_writes": 4,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "beyond",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 35,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "floored",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 22,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "for_size",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 50,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "from",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 39,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "from_record",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 310,
+      "state_writes": 7,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "limit",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 68,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "median",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 93,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "moved",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 184,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "names",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 44,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "plus",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 162,
+      "state_writes": 2,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "pooled",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 41,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "record_error",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 54,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "relative",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 22,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "renamed",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 96,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "shown",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 40,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "tolerances",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 242,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "values",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 163,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "words",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 110,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard.rs",
+      "function": "worse_up",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 23,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "above",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 54,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "at_least",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 54,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "exit",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 42,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "json",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 193,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "lines",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 301,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "share",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 55,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "verdict",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 175,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "words",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 77,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/repair.rs",
+      "function": "repair_request",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 75,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/repair.rs",
+      "function": "with_repairs",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 310,
+      "state_writes": 2,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "call_command",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 367,
+      "state_writes": 2,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "check_command",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 276,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "main",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 224,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "measure_asked",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 263,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "options",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 147,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "usage",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 28,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "whole",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 63,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "begin",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 65,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "call",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 96,
+      "state_writes": 2,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "calls",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 14,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "check",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 56,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "end",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 461,
+      "state_writes": 2,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "fmt",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 118,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measure",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 132,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "measured_line",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 84,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "new",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 64,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_run.rs",
+      "function": "open",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 169,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "decided",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 41,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "exit",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 27,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "json",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 301,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "label",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 84,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "lines",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 406,
+      "state_writes": 6,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "measurement_json",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 302,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "measurements",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 169,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "moved_line",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 86,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "new",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 68,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "rows",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 167,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_report.rs",
+      "function": "with",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 29,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_cli.rs",
+      "function": "adopt_command",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 524,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_cli.rs",
+      "function": "asked",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 349,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_cli.rs",
+      "function": "check_command",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 373,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_cli.rs",
+      "function": "run_of",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 232,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/guard_cli.rs",
+      "function": "tolerance_lines",
+      "noticed": 0,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 115,
+      "state_writes": 0,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/main.rs",
+      "function": "measure_command",
+      "noticed": 1,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 401,
+      "state_writes": 1,
+      "unprotected": false
+    },
+    {
+      "file": "model/src/measure.rs",
+      "function": "measure",
+      "noticed": 9,
+      "unnoticed": 0,
+      "other": 0,
+      "tokens": 293,
+      "state_writes": 9,
+      "unprotected": false
+    }
+  ]
+}

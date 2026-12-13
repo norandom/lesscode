@@ -1,0 +1,230 @@
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "46249ef59156461f5bb3c767d5ff4ab605a857f38e78295dc16de84f355379c6",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "dummy",
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "cases": 1,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "6a7bd2639ae16db13cba9d83522620df050c953c85b3abc3137080432d5a71e0",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 4,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "8717b47fe72adb92d344cd3b12dc91bbca63374c6294f3efba013f5115d1b62c",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 16,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "994677ad1b66dcdbac576a205ebd12e4efc5cc795c641c2624e25d580ed184de",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 64,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "1af3c07589d9a241e9b962c94389ff39fb42bab1aca74d0f0a90544714618acf",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e3",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 256,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}
+{
+  "receipt": "bound-check-v1",
+  "target_sha256": "ba5cf1c5cce7ebd9fad0e895d0df3958d3a94bc344e10ac7ddac3ebec7a9455e",
+  "solver": {
+    "path": "/trial/z3/usr/bin/z3",
+    "sha256": "5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5",
+    "version": "Z3 version 4.8.12 - 64 bit"
+  },
+  "symbols": [
+    {
+      "name": "e0",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e1",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e2",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e3",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "e4",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "cases": 1024,
+  "comparisons": [
+    {
+      "left": "base",
+      "right": "edit",
+      "solver": "unsat",
+      "modeled_differences": 0,
+      "report_differences": 0,
+      "difference_ids": [],
+      "unexplained_ids": [],
+      "witness": null,
+      "verdict": "same"
+    }
+  ]
+}

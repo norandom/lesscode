@@ -80,3 +80,21 @@ A target runtime remains the responsibility of the analyzed project.
 ## Shared representation and independent verification
 
 Use the [Rust representation and decision table](acceptance.md) across the four work streams. Design review remains pending the real-code prototype.
+
+## Bounded SMT workflow after SG12
+
+[SG12](sg12.md) supports a narrow integration design. Preserve the
+ordinary plan, check, record and guard commands. Keep solver scheduling
+independent of input generation experiments. Design approval is open.
+
+| Boundary | Proposed contract | Remaining decision |
+| --- | --- | --- |
+| Plan | A Rust adapter recognizes a supported transition and its complete observation contract. Store a required check with the base, source identities, adapter version, solver pin, bounds and observations. Preflight after determining eligibility. | Define the recognized syntax and unsupported cases without a specimen hash. |
+| Check | Derive the two models independently and compare every predicted integer to the corresponding observation. Report a reproduced difference with its input. Distinguish invalid evidence from a confirmed difference. | Version the integer projection so legacy targets with other report encodings keep their contract. |
+| Record | Verify the immutable plan and receipt manifest before appending an accepted entry. Hash the exact verdict bytes that were validated. | Choose storage for the trusted plan and immutable artifacts across machines. |
+| Guard | Verify the same evidence against the judged revision without executing project code. Keep overrides distinct from an accepted SMT claim. | Specify how evidence-only commits, rebases, missing declarations and earlier ledgers are handled. |
+
+The [native patch](../../../docs/research/2026-12-13/sg12/native.patch)
+is a disposable test of these boundaries. Keep the replay as an
+acceptance fixture. Exclude its fixed paths, branch rules and process
+assumptions from the production contract.

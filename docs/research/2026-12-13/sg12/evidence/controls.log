@@ -1,0 +1,29 @@
+length 2 witness repaired
+length 3 witness repaired
+length 4 witness repaired
+error: model mismatch base row 0: Some(1) vs 0
+missing solver receipt
+step trial: not recorded: /trial/proofs/52c9a1ec274c2233566dddd3d6e1e5bc80ba4718/run2/result.json: No such file or directory (os error 2)
+step/trial: refused: /trial/proofs/52c9a1ec274c2233566dddd3d6e1e5bc80ba4718/run2/result.json: No such file or directory (os error 2)
+receipt from refused edit
+step trial: not recorded: invalid solver receipt
+step/trial: refused: invalid solver receipt
+removed binding
+step trial: not recorded: SMT evidence changed
+step/trial: refused: SMT evidence changed
+disabled plan obligation
+step trial: not recorded: SMT plan changed
+step/trial: refused: SMT plan changed
+step trial: recorded as accepted
+step/trial: accepted
+receipt bytes changed after record
+step trial: not recorded: SMT evidence changed
+step/trial: refused: SMT evidence changed
+verdict bytes changed after record
+step trial: not recorded: ledger binding changed
+step/trial: refused: ledger binding changed
+step trial: recorded already
+step/trial: accepted
+stale revision with unchanged scope
+step trial: not recorded: stale SMT revision
+step/trial: refused: stale SMT revision
