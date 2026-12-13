@@ -40,6 +40,7 @@
       "Summary ["
     ],
     "timeout_ceiling_s": 900,
+    "timeout_exit_codes": [124],
     "timeout_floor_s": 180,
     "workers": 4
   },
