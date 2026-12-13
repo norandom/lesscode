@@ -380,3 +380,29 @@ fn verify_violations_carry_locations() {
     assert!(matches!(get(finding, "line"), J::Int(n) if *n == 1));
     assert_eq!(str_of(get(finding, "function")), "used_fn");
 }
+
+fn import_report(case: &str, client: &str) -> J {
+    let root = scratch(case);
+    fs::write(root.join(SCOPE[0]), "VALUE = 1\n").unwrap();
+    fs::write(root.join("src/client.py"), client).unwrap();
+    let report = derive(&root, &SCOPE, &[]);
+    fs::remove_dir_all(root).unwrap();
+    report
+}
+
+#[test]
+fn nested_submodule_import_tracks_the_local_alias() {
+    let report = import_report(
+        "nested",
+        "def read():\n    from pkg import mod as local\n    return local.VALUE\n",
+    );
+    let names = get(get(get(&report, "modules"), MOD), "names");
+    assert_eq!(
+        items(get(get(names, "<module>"), "via")),
+        &[J::str("module")]
+    );
+    assert_eq!(
+        items(get(get(names, "VALUE"), "via")),
+        &[J::str("attribute")]
+    );
+}
