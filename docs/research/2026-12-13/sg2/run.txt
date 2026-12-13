@@ -1,0 +1,12 @@
+cell-0-false: unsat
+cell-0-true: unsat
+cell-1-false: unsat
+cell-1-true: unsat
+cell-2-false: unsat
+cell-2-true: unsat
+differences=1 constant-success errors per clean arm=5 unsupported guard refused
+same: unsat
+counterexample: sat
+((stop 2)
+ (ok true))
+fresh replay: base=false clean=false fault=true

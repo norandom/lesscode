@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R225 Reply scope (2026-12-13)
+## Latest · R226 Rust reply decision (2026-12-13)
+
+[R226](2026-12-13/04-rust-reply-decision.md) reproduces the [SG2](../../.kiro/specs/solver-guided-reduction/sg2.md) solver witness on compiled fragments. Full integration remains open.
+
+## R225 Reply scope (2026-12-13)
 
 [SG1](2026-12-13/03-reply-scope.md) missed its relative target. [SG2](../../.kiro/specs/solver-guided-reduction/sg2.md) separates lowering feasibility.
 

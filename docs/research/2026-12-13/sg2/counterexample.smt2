@@ -1,0 +1,7 @@
+(declare-const stop Int)
+(declare-const ok Bool)
+(assert (and (>= stop 0) (<= stop 2)))
+(define-fun base () Bool (and (distinct stop 2) (and (distinct stop 1) ok)))
+(define-fun clean () Bool (and (distinct stop 2) (and (distinct stop 1) ok)))
+(define-fun fault () Bool (and (distinct stop 1) ok))
+(assert (distinct base fault))(check-sat)(get-value (stop ok))

@@ -20,3 +20,7 @@ fragments and require exactly one differing cell. Reject an unsupported guard
 and detect a common constant-success model error. Stop on any discrepancy.
 This is a specimen-specific research probe. No general extractor, ordinary
 workflow, full replay, mutation benefit or production claim follows.
+
+## Outcome · 2026-12-13
+
+[R226](../../../docs/research/2026-12-13/04-rust-reply-decision.md) reproduced the missing guard. The complete gate remains revise.
