@@ -1,6 +1,6 @@
 # Consolidate plain Python import handling
 
-Review draft against `86986dd`. The [protection result](../surface-import-protection/protection.json)
+Approved requirements against `86986dd`. The [protection result](../surface-import-protection/protection.json)
 covers the starting code. It leaves four traversal faults unresolved.
 
 ## 1. Preserve the surface report
