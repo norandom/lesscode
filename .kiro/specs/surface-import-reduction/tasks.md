@@ -40,15 +40,17 @@ separate commits for the declaration, any pins, the reduction and the evidence.
 
 ## 3. Reuse the decoder and compare results
 
-- [ ] **3.1** Replace only the plain import decoding loop with the approved
+[Candidate comparison](comparison.md)
+
+- [x] **3.1** Replace only the plain import decoding loop with the approved
   `imported_names(node)` loop and update its documentation. Keep filtering,
   traversal, alias updates and serialization intact. Format and commit the
   production change separately. (Requirements 1–2)
-- [ ] **3.2** Replay the frozen cases at identical absolute paths. Require
+- [x] **3.2** Replay the frozen cases at identical absolute paths. Require
   byte-identical stdout and stderr and equal exit codes for every pair.
   Rerun both suites and any added checks. Investigate any difference before
   continuing. (Requirements 1, 3)
-- [ ] **3.3** Repeat joint measurement and run the Kiro changed-file check
+- [x] **3.3** Repeat joint measurement and run the Kiro changed-file check
   against the base. Compare production lines, statements, decisions and
   tokens including all helpers and callers. Report test growth separately.
   Require a net reduction and no token growth. (Requirements 2–3)
