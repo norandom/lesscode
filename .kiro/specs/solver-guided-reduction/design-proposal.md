@@ -98,3 +98,96 @@ The [native patch](../../../docs/research/2026-12-13/sg12/native.patch)
 is a disposable test of these boundaries. Keep the replay as an
 acceptance fixture. Exclude its fixed paths, branch rules and process
 assumptions from the production contract.
+
+### SMT evidence review
+
+[R238](../../../docs/research/2026-12-13/16-smt-contract.md) found that
+the SG12 revision rule rejects the normal evidence commit. The following
+proposal resolves the questions above for a bounded follow-up. It remains
+unapproved. Keep SG12 as historical evidence.
+
+#### Lifecycle contradictions and disposition
+
+| Authority and consumer | Conflict in [SG12](../../../docs/research/2026-12-13/sg12/native.patch) | Proposed decision |
+| --- | --- | --- |
+| [Requirements 1.2–1.4](requirements.md), plan and check | Plan reads working bytes and scope. Check tests one baseline blob even outside that scope. | Classify the selected dependency closure once from the resolved base. Recompute from the same inputs at check. Require an exact match. |
+| [Requirements 2–3](requirements.md), extractor and driver | The patch interprets every Int target as an integer report. SG11 also compares structured traces. | Version the observation schema separately from the solver sort. Preserve ordinary target behavior. |
+| [Requirement 5.1](requirements.md), record | Record rereads the verdict after validation. The prototype identifies a run by revision alone. | Pass the validated snapshot into append. Identify each check attempt separately. |
+| [Step workflow](../../../docs/steps.md), guard and CI | A committed verdict moves the tip. SG12 requires the exact checked commit and local proof files. | Separate the checked commit from one directly following evidence commit. Verify from Git objects alone. |
+| [Step workflow](../../../docs/steps.md), branch discovery | Undeclared branches pass. SG12 recognizes one literal branch. | Use a trusted registration for required steps. Leave unrelated branches alone. |
+
+#### What the plan covers
+
+Resolve the base once. Bind the declaration, selected operations, callers,
+helpers, test inputs, manifests, locks, build settings and observer to their
+paths and content. Reject a dirty planning input. Include the adapter and
+schema versions, solver digest, commands, corpus, controls and resource
+limits. Retain the trusted plan digest and branch-to-step mapping outside
+the candidate's control in the verifier's input. A candidate copy alone
+cannot establish that registration. The CI provisioning mechanism is open.
+
+For the first adapter restrict recognition to the reviewed accounting
+transition. Require resolved request, retry and termination edges, known
+initial state, exhaustively matched event variants, and source spans for
+every read, update and return. Permit only modeled comparisons, branches
+and counter arithmetic with proven ranges. Reject unresolved calls, hidden
+writes and uncertain rounding or overflow. Freeze four event values,
+lengths zero through five and one repair. A changed execution input outside the
+selected closure requires replanning. Classify gaps per observation before
+solver preflight. If extraction fails on the edit, retain the obligation
+and report invalid evidence. Never infer eligibility from solver presence.
+
+Use an explicit versioned attempted-request projection with a JSON integer
+in the signed 64-bit range. Reject missing, duplicate or extra case IDs,
+strings, floats and out-of-range values. Derive each arm from its own
+source. Compare predictions to that arm for every prefix including the
+empty history. Preserve separate concrete checks for replies, billing,
+counts, errors and termination. A matching integer cannot clear a trace
+difference. Keep legacy targets on their existing comparison path.
+
+#### What travels with an accepted step
+
+1. Check a committed candidate C against the pinned base. Assign a fresh
+   attempt ID even on retry. Bind the expected attempt and manifest digest
+   in the trusted verifier input after a successful check. Carry the ID
+   in each receipt and the manifest.
+   Link repairs to the refused attempt and replay its witnesses. Preserve
+   independent checks. Record invalid evidence separately from confirmed
+   differences, including the first divergent event and replay input.
+2. Store a manifest of relative artifact paths, lengths and SHA-256
+   digests. Require exactly one target and result per planned pair and
+   length, their queries, answers, census, concrete records, controls and
+   applicable witness replays. Bind these to the plan, C, attempt and
+   executable identities. Include the manifest digest in the verdict.
+   Keep the verdict and ledger outside the manifest to avoid cycles.
+3. Record reads the verdict once. Validate the snapshot and artifacts,
+   then derive the entry and verdict digest from that snapshot. Require
+   the same C and ledger predecessor at append. A repeated identical
+   record is idempotent. Reject conflicting entries and leave the ledger
+   unchanged on refusal.
+4. Commit the bundle as E with sole parent C. Guard at E requires the
+   complete declared bundle and exactly one matching ledger append over
+   C. Allow only the registered output paths, disjoint from all execution
+   inputs. Check file types, modes and bytes. Reject empty advances,
+   merges, rebases, extra changes and missing objects. A local check at C
+   can report readiness to record. It cannot certify a push using files
+   on disk. A new candidate needs a new check.
+5. For a registered step require a unique matching declaration and trusted
+   plan at every boundary. Missing registration data for a required check
+   blocks verification. Preserve historical ledger entries without
+   inferring SMT coverage. A policy-authorized override carries its reason
+   and exact content binding and reports only overridden. Guard executes
+   no project code. Digests alone cannot authenticate a rewritten bundle.
+
+#### Next falsification check
+
+Hold the SG12 specimen fixed. First require a clean second checkout of E
+to pass without the trial directory or solver. Repeat the empty-commit
+control and require refusal. Independently change a build input, remove
+the declaration, substitute a same-C receipt from another attempt, omit
+a query, supply only an on-disk verdict and change the verdict between
+validation and append. No altered bytes may acquire accepted standing.
+Check a legacy target, an unrelated branch and a reasoned override
+separately. Stop on any wrong standing or unintended ledger change.
+Defer broader recognition until this boundary and trusted registration
+have evidence.

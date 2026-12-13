@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R237 Native step lifecycle with SMT (2026-12-13)
+## Latest · R238 SMT evidence commits (2026-12-13)
+
+[Contract review](2026-12-13/16-smt-contract.md) traces the revision conflict and [proposed checks](../../.kiro/specs/solver-guided-reduction/design-proposal.md#smt-evidence-review).
+
+## R237 Native step lifecycle with SMT (2026-12-13)
 
 [Results and replay](2026-12-13/15-native-step-smt.md) cover [SG12](../../.kiro/specs/solver-guided-reduction/sg12.md) from plan through guard.
 
