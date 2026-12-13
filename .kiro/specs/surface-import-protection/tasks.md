@@ -11,7 +11,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 3. A renamed symbol import lists the original symbol without treating the source module as another imported name.
   - Requirements 3
   - Faults `arg_literal:string->empty@240:34` (#11)
-- [ ] 4. A module under a nondefault directory keeps its full dotted name.
+- [x] 4. A module under a nondefault directory keeps its full dotted name.
   - Requirements 4
   - Faults `swap:&&->||@39:46` (#3), `arg_literal:string->empty@43:22` (#5)
 - [ ] 5. When an alias is reassigned to another module, later reads belong to that module.
