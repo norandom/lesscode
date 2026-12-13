@@ -1,0 +1,157 @@
+{
+  "receipt": "step-verdict-v1",
+  "step": "surface-import-reduction",
+  "spec": "surface-import-reduction",
+  "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
+  "revision": "05bbc01c8b6890774c608978e95dbb884191533e",
+  "hashes": {
+    "scope": {
+      "native/src/jsonval.rs": "5c31a8fd940c3fde0fa02d223a4d2738e5dcdbf3",
+      "native/src/lib.rs": "80c6b09be6c22b55c9874dae59445a79f88b1321",
+      "native/src/main.rs": "e1dc768f9a8cc8369796576366879c6f13b9378d",
+      "native/src/receipt.rs": "242e071a7dbc2a341d83b86d63b944323cd76541",
+      "native/src/regenerator.rs": "e72623e3d80f5ef2fdf641a2c757913a86bc0140",
+      "native/src/surface.rs": "a7602caacbe3e639384e44915e7bb83a721e5e27"
+    },
+    "tests": "c1c039215fb3dcbea3cf07772d5b200e2624fab9d13c44a597ed48fad7c97885",
+    "declaration": "2f591732edd6838837bb06c751e9a747530a727a"
+  },
+  "checks": [
+    {
+      "name": "declaration and revisions",
+      "result": "pass",
+      "detail": "base df71629, step 05bbc01"
+    },
+    {
+      "name": "changes stay in scope",
+      "result": "pass",
+      "detail": "only scope, tests and the step's own files change"
+    },
+    {
+      "name": "pins apart from the change",
+      "result": "pass",
+      "detail": "no commit changes tests and code under test together"
+    },
+    {
+      "name": "size",
+      "result": "pass",
+      "detail": "within the declared growth"
+    },
+    {
+      "name": "state frame",
+      "result": "pass",
+      "detail": "no state write outside the declared frame, or none declared"
+    },
+    {
+      "name": "tests and fault runs",
+      "result": "pass",
+      "detail": "the project's tests pass on the base and on the step"
+    },
+    {
+      "name": "planted faults",
+      "result": "pass",
+      "detail": "in no function are more faults unnoticed after the step than before"
+    }
+  ],
+  "functions_run": {
+    "native/src/jsonval.rs": [],
+    "native/src/lib.rs": [],
+    "native/src/main.rs": [],
+    "native/src/receipt.rs": [],
+    "native/src/regenerator.rs": [],
+    "native/src/surface.rs": [
+      "derive_surface",
+      "imported_names",
+      "scan_imports",
+      "top_level_kinds"
+    ]
+  },
+  "functions": [
+    {
+      "file": "native/src/surface.rs",
+      "function": "derive_surface",
+      "before": {
+        "noticed": 8,
+        "unnoticed": 5,
+        "other": 0
+      },
+      "after": {
+        "noticed": 13,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#27 line 620 rewrite:try_expression",
+        "#31 line 630 rewrite:try_expression",
+        "#32 line 633 drop_statement",
+        "#33 line 634 drop_statement",
+        "#34 line 638 rewrite:try_expression"
+      ],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "imported_names",
+      "before": {
+        "noticed": 6,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "after": {
+        "noticed": 6,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "scan_imports",
+      "before": {
+        "noticed": 10,
+        "unnoticed": 0,
+        "other": 2
+      },
+      "after": {
+        "noticed": 8,
+        "unnoticed": 0,
+        "other": 2
+      },
+      "unnoticed_before": [],
+      "unnoticed_after": []
+    },
+    {
+      "file": "native/src/surface.rs",
+      "function": "top_level_kinds",
+      "before": {
+        "noticed": 6,
+        "unnoticed": 2,
+        "other": 0
+      },
+      "after": {
+        "noticed": 8,
+        "unnoticed": 0,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#1 line 162 arg_literal:string->empty@162:55",
+        "#8 line 204 drop_statement"
+      ],
+      "unnoticed_after": []
+    }
+  ],
+  "unmatched_functions": [],
+  "size": {
+    "tokens": [
+      35305,
+      35190
+    ],
+    "nodes": [
+      27972,
+      27879
+    ]
+  },
+  "result": "accepted",
+  "reasons": []
+}
