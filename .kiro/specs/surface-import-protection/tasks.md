@@ -20,7 +20,7 @@ Each task changes only `native/tests/surface.rs`. Keep production files unchange
 - [x] 6. A future import without a module field leaves the report usable.
   - Requirements 6
   - Faults `rewrite:try_expression@228:15` (#8)
-- [ ] 7. A qualified setattr call with a dotted string target records the patch only for a scoped module.
+- [x] 7. A qualified setattr call with a dotted string target records the patch only for a scoped module.
   - Requirements 1
   - Faults `arg_literal:string->empty@385:43` (#36), `swap:&&->||@402:52` (#43), `negate@408:30` (#45), `negate@413:35` (#46), `drop_statement@414:36` (#47)
 - [ ] 8. A setattr call with only one positional argument contributes no patch and scanning continues.
