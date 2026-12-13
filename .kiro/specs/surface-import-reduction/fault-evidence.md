@@ -36,3 +36,21 @@ SHA-256 of local receipts in `~/.cache/lesscode/import-reduction/g4-work/`
 8a6c5d206d366c077dedcd760c770b5b40676ec4cbee999420b19675c4668968  base-run.json
 08cf456948a8c32aef0a55f13b4fd37dfe33f7da5bd7dcacb256b3749508154a  step-run.json
 ```
+
+## Recheck after the Unix test correction
+
+All-target Clippy rejected the decimal permission mode in the new test.
+Commit `b8440a7` spells zero as `0o000`. The guard refused the earlier
+verdict as expected after the test changed. The new check reused all 39
+matching baseline outcomes and ran all 37 candidate faults afresh.
+Both sides passed all four closing baselines. Every site, operator,
+mutant SHA-256 and outcome class matched the corresponding first run.
+The check and record exited zero again. The ledger retains both entries
+for this single change. No override was used.
+
+SHA-256 of the recheck receipts in `~/.cache/lesscode/import-reduction/g4-final/`
+
+```text
+670a0342c1dff8a00fe0293d25eb1048352eba11ec69b5ff4ef482f1b8b1485f  base-run.json
+eb2645ad1731c4dd521b7d86bf76379d1bcd1916e0f384d977b3975e8a72d24f  step-run.json
+```
