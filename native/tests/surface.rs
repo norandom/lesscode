@@ -418,3 +418,12 @@ fn unused_module_import_still_marks_the_module() {
         &[J::str("src/client.py")]
     );
 }
+
+#[test]
+fn renamed_import_reports_only_the_original_name() {
+    let report = import_report("renamed", "from pkg.mod import VALUE as local\n");
+    let names = module_names(&report);
+    assert_eq!(names.len(), 1);
+    assert_eq!(names[0].0, "VALUE");
+    assert_eq!(items(get(&names[0].1, "via")), &[J::str("import")]);
+}
