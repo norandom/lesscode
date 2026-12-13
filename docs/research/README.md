@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R238 SMT evidence commits (2026-12-13)
+## Latest · R239 SMT checkout controls (2026-12-13)
+
+[Preregistration](2026-12-13/17-smt-controls.md) freezes [SG13](../../.kiro/specs/solver-guided-reduction/sg13.md) before execution.
+
+## R238 SMT evidence commits (2026-12-13)
 
 [Contract review](2026-12-13/16-smt-contract.md) traces the revision conflict and [proposed checks](../../.kiro/specs/solver-guided-reduction/design-proposal.md#smt-evidence-review).
 

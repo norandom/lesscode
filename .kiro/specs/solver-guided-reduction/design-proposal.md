@@ -181,6 +181,8 @@ difference. Keep legacy targets on their existing comparison path.
 
 #### Next falsification check
 
+[SG13](sg13.md) freezes the controls and stopping rules before execution.
+
 Hold the SG12 specimen fixed. First require a clean second checkout of E
 to pass without the trial directory or solver. Repeat the empty-commit
 control and require refusal. Independently change a build input, remove
