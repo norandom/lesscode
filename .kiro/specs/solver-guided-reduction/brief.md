@@ -74,3 +74,5 @@ under Wine. The native-platform qualification remains separate.
 [R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. Both x64 hosts reproduced the compiler-derived byte-order checks, the 2,640 paired decisions and the 26,584 compiled Rust comparisons. Retain the guided control. Production adoption still requires automatic derivation and deployment evidence.
 
 [R263](../../../docs/research/2026-12-14/22-source-derived-stream-fold.md) derived the per-sink fold from two recognized Rust update loops inside pinned layouts. Three adverse solver inputs changed compiled public outputs. The installed planner, general binding extraction and deployment remain open. The gate stays **revise**.
+
+[R264](../../../docs/research/2026-12-14/23-compiler-bound-stream-reader.md) qualifies the string-pair reader bindings on Rust 1.98.1 MIR. Clean and renamed readers agreed with the original on 169 public inputs; four altered readers were refused and changed compiled findings. Writer semantics, the original vector reader and installed integration remain open. The global gate stays **revise**.

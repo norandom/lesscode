@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R263 Source-derived stream fold (2026-12-14)
+## Latest · R264 Compiler-bound stream reader (2026-12-14)
+
+[The Rust MIR experiment](2026-12-14/23-compiler-bound-stream-reader.md) recovered the reporter bindings through renamed locals and refused four reader changes with observable effects.
+
+## R263 Source-derived stream fold (2026-12-14)
 
 [The Rust loop experiment](2026-12-14/22-source-derived-stream-fold.md) derived three replayed counterexamples and detected 480 mismatches when the clean model was applied to the wrong binary.
 
