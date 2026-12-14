@@ -144,3 +144,5 @@ shows why checking each model separately must accompany pair comparison.
 [SG12](sg12.md) demonstrated native scheduling for a fixed Rust case.
 [SG13](sg13.md) exercised committed evidence in a second checkout. Neither
 trial establishes general adapter support or an installed release.
+
+[R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) separates reaching the verdict assignment, changing its cached state and propagating that change to the public adapter record. Keep all three checks when scoring future training objectives. The saturated six-edit panel supplies no positive marginal yield evidence.

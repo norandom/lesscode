@@ -54,3 +54,5 @@ documents the v2.5.1 gap. The gate now evaluates Rust LibAFL feedback with Z3.
 and reasoning choices per change, escalation criteria and independent review.
 
 See the [independent acceptance decisions](acceptance.md) for the evidence required from each experiment.
+
+[R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) tested training feedback within the coupled generator. Both arms covered all 65 measured transitions while the median search reached 51 of 509 executed prefixes. Transfer to a second responsibility remains open.

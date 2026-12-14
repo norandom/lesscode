@@ -1,0 +1,127 @@
+--- main.rs
++++ gen/src/main.rs
+@@ -20,16 +20,7 @@
+
+ type Word = Vec<u8>;
+ type Feature = (usize, u8, u8); // attempt, preceding retry (0 at start), observed event
+-const ARMS: [&str; 8] = [
+-    "uniform",
+-    "typed",
+-    "z3",
+-    "typed-z3",
+-    "afl",
+-    "hybrid",
+-    "guided-afl",
+-    "guided-hybrid",
+-];
++const ARMS: [&str; 2] = ["guided-hybrid", "guided-hybrid-training"];
+
+ struct Pool(InMemoryCorpus<BytesInput>);
+ impl HasCorpus<BytesInput> for Pool {
+@@ -62,6 +53,23 @@
+     rx: BufReader<UnixStream>,
+ }
+ impl Adapter {
++    fn training(&mut self, w: &[u8], clean: &str) -> Value {
++        writeln!(self.tx, "T{}", digits(w)).unwrap();
++        let mut line = String::new();
++        assert!(self.rx.read_line(&mut line).unwrap() > 0);
++        let mut observation: Value = serde_json::from_str(&line).unwrap();
++        let record = observation["record"].as_str().unwrap();
++        let digest = format!("{:x}", Sha256::digest(record.as_bytes()));
++        let checks = observation["checks"].as_array().unwrap();
++        let reached = !checks.is_empty();
++        let changed = checks.iter().any(|c| c["computed"] != c["stored"]);
++        observation["reached"] = json!(reached);
++        observation["changed"] = json!(changed);
++        observation["observable"] = json!(clean != digest);
++        observation["record"] = json!(digest);
++        observation
++    }
++
+     fn connect() -> Self {
+         let tx = UnixStream::connect("/trial/adapter.sock").unwrap();
+         Self {
+@@ -208,7 +216,13 @@
+     let mut witnesses = BTreeSet::new();
+     let mut observer = OwnedMapObserver::new("adapter-depth-and-outcome", vec![0u8; n * 15]);
+     let start = Instant::now();
+-    for step in 0..budget + 2 {
++    let training = arm.ends_with("-training");
++    let mut objective: Option<(Word, Feature)> = None;
++    let mut charged = 0;
++    for step in 0.. {
++        if charged == budget {
++            break;
++        }
+         assert!(
+             start.elapsed().as_secs() < 30,
+             "search deadline {arm}/{n}/{seed}"
+@@ -217,8 +231,13 @@
+         let mut used_solver = false;
+         let mut parent_witness = false;
+         let mut parent_word = None;
++        let training_target = objective.is_some();
+         let word = if step < 2 {
+             vec![step as u8; n]
++        } else if let Some((parent, goal)) = objective.take() {
++            parent_word = Some(digits(&parent));
++            target = Some(goal);
++            guided(&parent, goal, &mut rng)
+         } else {
+             let parent = if afl && plain {
+                 let index = previous.map_or(0, |i| (i + 1) % parents.len());
+@@ -268,6 +287,26 @@
+             }
+         };
+         let (trace, hash) = adapter.run(&word);
++        let observation = if training && (step == 1 || training_target) {
++            let obs = adapter.training(&word, &hash);
++            if step == 1 && obs["reached"] == true && obs["changed"] == false {
++                // Change a repeated rejection into acceptance at the earliest retry.
++                let checks = obs["checks"].as_array().unwrap();
++                if let Some(i) = (1..checks.len()).find(|&i| {
++                    checks[i - 1]["computed"]["admitted"] == false
++                        && checks[i]["computed"]["admitted"] == false
++                        && checks[i]["computed"] == checks[i]["stored"]
++                }) {
++                    objective = Some((word.clone(), (i, trace[i - 1], 0)));
++                }
++            }
++            Some(obs)
++        } else {
++            None
++        };
++        let charge = usize::from(step >= 2) + usize::from(observation.is_some());
++        charged += charge;
++        assert!(charged <= budget);
+         let observed = features(&trace);
+         if let Some(goal) = target {
+             assert!(observed.contains(&goal));
+@@ -307,14 +346,15 @@
+             "{}",
+             json!({"arm":arm,"n":n,"seed":seed,"step":step,"word":digits(&word),
+             "trace":digits(&trace),"record":hash,"micros":micros,"parent":parent_word,
+-            "from_witness":parent_witness,"z3":used_solver,"goal":target,"admitted":admitted})
++            "from_witness":parent_witness,"z3":used_solver,"goal":target,"admitted":admitted,
++            "charge":charge,"charged":charged,"training":observation,"training_target":training_target})
+         )
+         .unwrap();
+     }
+ }
+ fn main() {
+     let mut adapter = Adapter::connect();
+-    for n in [3, 7] {
++    for n in [7] {
+         assert_eq!(adapter.run(&vec![1; n]).0, vec![1; n]);
+         assert_eq!(adapter.run(&vec![0; n]).0, vec![0]);
+     }
+@@ -325,7 +365,7 @@
+         Path::new("/trial/results")
+     };
+     let mut log = fs::File::create(out.join("streams.jsonl")).unwrap();
+-    for n in [3, 7] {
++    for n in [7] {
+         for seed in 0..20 {
+             for offset in 0..ARMS.len() {
+                 let arm = ARMS[(seed + offset) % ARMS.len()];

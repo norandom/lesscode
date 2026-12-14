@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R252 Hybrid corpus transfer to a refactored guard (2026-12-14)
+## Latest · R253 Training on a surviving verdict-cache fault (2026-12-14)
+
+[The paired trial](2026-12-14/12-training-mutant-feedback.md) exposed the cached-verdict error in all 20 training runs. Both arms found all six held-out edits, with median costs of six charges for the control and eight with training.
+
+## R252 Hybrid corpus transfer to a refactored guard (2026-12-14)
 
 [The guard replay](2026-12-14/11-hybrid-guard-transfer.md) found two missing payload classes and seven feedback changes beyond an admission-only model.
 

@@ -349,3 +349,7 @@ found two missing guard input classes and seven differences outside the
 Boolean output model. Concrete replay validated the refined scope. Retain
 that adverse control. The wider B/C campaign, independent replication and
 platform checks remain open. See the [generated provisional design](design.md).
+
+## Surviving training fault · 2026-12-14
+
+**Revise.** [R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) paired the guided hybrid with the same scheduler plus a verdict-cache objective. Both detected 6/6 held-out edits in every seed. The two charged training executions produced a confirmed training witness and zero additional held-out yield. Retain the intermediate-state and hidden-output controls. Independent transfer, the wider campaign and the end-to-end reduction gate remain open.
