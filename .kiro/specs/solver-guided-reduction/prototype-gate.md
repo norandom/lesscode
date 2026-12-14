@@ -523,3 +523,14 @@ attempt to finish an older check after a newer selection. Neither may
 publish a success. Disclose every remaining Python dependency. A pass
 would justify testing native model validation separately. Any false
 acceptance stops expansion. Do not generate production tasks at revise.
+
+### Invoker result · 2026-12-14
+
+**Revise.** [R274](../../../docs/research/2026-12-14/33-invoker-publication.md)
+tested Rust ownership of the selection, command sequence and seal.
+An interrupted selection remained pending and a validated older check
+could not publish. The reply producer and model validation still use Python.
+Apply [§9](requirements.md#9-qualify-each-target-independently) to a
+separate test of the existing SG8 Java guard through the identical binary.
+Keep the JVM oracle independent, the supplied transitions explicit and
+the adapter scope unchanged. Production and general transfer remain open.

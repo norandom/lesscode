@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R273 Rust reply record and guard (2026-12-14)
+## Latest · R274 Rust invoker publication (2026-12-14)
+
+[The invoker](2026-12-14/33-invoker-publication.md) refused publication by an older validated check after the newer attempt was interrupted. The previous success remained ineligible.
+
+## R273 Rust reply record and guard (2026-12-14)
 
 [The Rust lifecycle prototype](2026-12-14/32-rust-reply-lifecycle.md) matched the archived and fresh decisions. A next-day replay exposed a date bug. The corrected build passed both sets and the calendar controls.
 
