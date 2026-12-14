@@ -1,0 +1,45 @@
+--- a/lifecycle.rs
++++ b/lifecycle.rs
+@@ -140,0 +141 @@
++    civil_date(date).ok_or("ledger format")?;
+@@ -154,6 +155,24 @@
+-fn validate_ledger(bytes: &[u8], expected: &[u8]) -> Check<()> {
+-    require(
+-        serde_json::from_slice::<Value>(bytes).is_ok(),
+-        "ledger format",
+-    )?;
+-    require(bytes == expected, "ledger content")
++fn civil_date(date: &str) -> Option<()> {
++    let parts: Vec<_> = date.split('-').collect();
++    let [year, month, day] = parts.as_slice() else {
++        return None;
++    };
++    let y: u32 = year.parse().ok()?;
++    let m: u32 = month.parse().ok()?;
++    let d: u32 = day.parse().ok()?;
++    let leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
++    let last = match m {
++        2 if leap => 29,
++        2 => 28,
++        4 | 6 | 9 | 11 => 30,
++        1..=12 => 31,
++        _ => return None,
++    };
++    ((1..=9999).contains(&y) && (1..=last).contains(&d) && date == format!("{y:04}-{m:02}-{d:02}"))
++        .then_some(())
++}
++
++fn validate_ledger(bytes: &[u8], verdict: &Value, state: &Value) -> Check<()> {
++    let row: Value = serde_json::from_slice(bytes).map_err(|_| "ledger format")?;
++    let date = row["date"].as_str().ok_or("ledger format")?;
++    require(bytes == entry(verdict, state, date)?, "ledger content")
+@@ -166 +184,0 @@
+-    let expected = entry(&verdict, state, &args[4])?;
+@@ -169 +187 @@
+-        validate_ledger(&regular(path)?, &expected)?;
++        validate_ledger(&regular(path)?, &verdict, state)?;
+@@ -171,0 +190 @@
++    let expected = entry(&verdict, state, &args[4])?;
+@@ -230 +249 @@
+-    validate_ledger(&ledger, &entry(&verdict, &state, &args[4])?)?;
++    validate_ledger(&ledger, &verdict, &state)?;

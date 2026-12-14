@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R272 Declared replay on the reply pair (2026-12-14)
+## Latest · R273 Rust reply record and guard (2026-12-14)
+
+[The Rust lifecycle prototype](2026-12-14/32-rust-reply-lifecycle.md) matched the archived and fresh decisions. A next-day replay exposed a date bug. The corrected build passed both sets and the calendar controls.
+
+## R272 Declared replay on the reply pair (2026-12-14)
 
 [Independent Rust replay](2026-12-14/31-declared-replay.md) refused a consistent wrong request on the first history. Both clean attempts passed and all earlier refusals held. Test Rust record and guard next.
 

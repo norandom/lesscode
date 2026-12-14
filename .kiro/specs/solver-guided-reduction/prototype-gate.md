@@ -499,3 +499,27 @@ and Rust replay of both rebuilt programs. The consistent wrong request
 failed on [0]. Both clean attempts and all prior controls behaved as required.
 Under the [bounded research loop](research-loop.md), test Rust record and
 guard on the same attempts. Keep adapter expansion and production tasks paused.
+
+### Rust lifecycle result · 2026-12-14
+
+**Revise.** [R273](../../../docs/research/2026-12-14/32-rust-reply-lifecycle.md)
+matched the prior refusals and ledger in Rust. Next-day replay exposed a
+false refusal. Checking the stored date on reads fixed it. The corrected
+build passed the two matrices. This closes the second
+[loop iteration](research-loop.md) on one pair.
+
+| Required evidence | Disposition after SG41 |
+| --- | --- |
+| §5.1 and §10 on the reply pair | Bounded concrete replay, query reconstruction and selected-bundle decisions exercised. Check ownership and sealing still depend on Python. |
+| Ordinary workflow and transfer | Released record and guard still have the R270 failures. The research executable is separate. Keep R268 and R269 regressions and SG38 controls for transfer review. |
+| §6 and platforms | The Linux experiment uses Python and Unix utilities. Installed operation without Python remains open. |
+| Native unlock and approvals | The [earlier unlock](../deconvolution-native-core/spec.json) records approval for its own attempt. It cannot qualify this workflow. Independent evidence review and production task approval remain open. |
+
+Next, isolate Rust ownership of begin, retry invalidation, validation and
+seal on this same pair. Keep the existing interpreter explicitly external
+for this question. Require the clean path and all SG40 and SG41 controls,
+including next-day idempotence. Interrupt between begin and seal and
+attempt to finish an older check after a newer selection. Neither may
+publish a success. Disclose every remaining Python dependency. A pass
+would justify testing native model validation separately. Any false
+acceptance stops expansion. Do not generate production tasks at revise.
