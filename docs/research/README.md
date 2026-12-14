@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R258 Paired line-set admission (2026-12-14)
+## Latest · R259 Compiler-derived byte reversal (2026-12-14)
+
+[Clang-to-Z3 extraction](2026-12-14/18-compiler-derived-byte-order.md) agreed with the Linux C builds and reproduced a changed dictionary ID in a C++ caller.
+
+## R258 Paired line-set admission (2026-12-14)
 
 [The paired search](2026-12-14/17-line-set-paired-search.md) found 56/80 fresh seed–edit combinations with control and 55/80 with the new admission rule. Four seeds admitted an additional parent.
 

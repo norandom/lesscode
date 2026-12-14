@@ -76,3 +76,13 @@ metadata as data and avoid executing arbitrary compile database commands.
 
 These are proposed evidence gates. Measurement, discovery, mutation and
 automatic SMT extraction each need their own evidence before release.
+
+### Source-derived C behavior and C++ replay · 2026-12-14
+
+[R259](../../../docs/research/2026-12-14/18-compiler-derived-byte-order.md)
+lowered the two actual inflate macro expansions under Clang's Linux LP64
+types. Z3 agreed with the independent reference, and a C++ public-API
+caller reproduced the narrowing witness on the three GCC-built libraries.
+The ordinary and 64-bit upstream tests passed on original and candidate.
+Windows LLP64 failed this extractor's width precondition. Native Windows
+execution, general binding, portable adoption and production packs are open.

@@ -388,3 +388,10 @@ Their paired search comparison remains pending.
 completed the comparison frozen in R257. Four of 20 seeds admitted one
 extra parent each. Control detected 56/80 and treatment 55/80 seed–edit
 combinations. Keep the existing guided hybrid.
+
+### Source-derived C integer semantics · 2026-12-14
+
+[R259](../../../docs/research/2026-12-14/18-compiler-derived-byte-order.md)
+met the bounded Linux C extraction and C++ public-API replay criteria.
+The changed-width control also failed ordinary upstream tests. The global
+gate remains **revise**.
