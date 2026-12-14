@@ -18,6 +18,36 @@ rejection when those are public. The [plan and receipt proposal](design-proposal
 covers the source snapshot, owned check attempt and lifecycle through guard.
 [Requirements 1–3 and 5](requirements.md)
 
+## Validate the full effect path
+
+The [2026-12-14 amendment](requirements.md#10-validate-the-observable-effect-boundary)
+applies before an equivalence query can contribute to acceptance. The planner
+records the observation boundary and the assumptions that let an adapter
+reuse existing behavior. The checker validates both revisions against those
+assumptions on every attempt.
+
+For a compiler-backed transformation, reconstruct the edited operation from
+the extracted operands and an independently reviewed description of the
+surrounding behavior. Compile it under the same settings. Compare the complete
+function bodies, including types, calls, state writes, success and error
+edges, cleanup and returns. Preserve instruction order. Record any permitted
+normalization and the first unexplained difference. The adapter must account
+for effects across helper and caller boundaries too. Requalify changed
+dependencies before reusing a prior invariant.
+
+In the stream experiment, the key set must survive until iteration, both
+texts must reach the reporter in the correct slots, and the ordered findings
+must reach the return intact. The concrete driver compares every field of
+every returned finding. A reconstruction can faithfully reproduce a wrong
+slot assignment. The bounded comparison must still test that assignment
+against the original. Conversely, an extra deletion or a cleared findings
+vector invalidates coverage before solving.
+
+The [R269 prototype](../../../docs/research/2026-12-14/28-stream-proof-repair-proposal.md)
+used a frozen baseline and a reviewed Rust template. Production eligibility
+requires the [transfer test](prototype-gate.md#effect-coverage-transfer-test)
+without a template written for the candidate.
+
 ## Exploration and checking
 
 1. **Calibrate on compiled code.** Replay valid, rejected and equivalent
@@ -38,8 +68,10 @@ covers the source snapshot, owned check attempt and lifecycle through guard.
    encoder before counting it as covered. Record distinct prefixes as a
    separate measure of history coverage.
 4. **Check the edit.** Lower baseline and candidate semantics separately.
-   Ask for a reachable difference in the declared observations. Store the
-   actual query, solver identity, bounds, status and returned assignment.
+   Replay both real implementations independently of model coverage. After
+   validating the full effect path, ask for a reachable difference in the
+   declared observations. Store the actual query, solver identity, bounds,
+   status and returned assignment.
    Replay SAT witnesses against both revisions. Put confirmed witnesses
    back into the corpus as mutation parents and keep them for subsequent
    repairs. A concrete disagreement outside the modeled outputs reopens
@@ -56,6 +88,7 @@ covers the source snapshot, owned check attempt and lifecycle through guard.
 | Producer | Retained evidence | Consumer |
 | --- | --- | --- |
 | Plan and adapter | Revision, scope and snapshot; source bindings, input domains, effects, commands and tool versions | Generator and solver use the same baseline and input meanings |
+| Effect validation | Per-side source and compiler identities, modeled operations, verified invariants, reconstruction and comparison evidence, unexplained effects | Check establishes eligibility for the equivalence query. Record and guard verify the evidence against the selected attempt. |
 | Concrete runner | Case bytes, execution trace up to termination, full public record, per-arm digest | Scheduler admits novelty; verifier can replay without the generator |
 | Scheduler | Seed, parent, operator and arguments, target feature, proposal budget and elapsed time | Reproduction, comparison and repair |
 | Solver | Source-derived predicates where supported; explicit supplied semantics; query, result, witness and bounds | Concrete runner checks each witness, report qualifies each claim |

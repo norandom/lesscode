@@ -26,10 +26,30 @@ responsibility within the authorized scope.
    proceed. Otherwise keep the baseline or report a separately justified
    structural improvement.
 
-[Requirement 5.1](requirements.md#L83) still requires matching evidence
+[Requirement 5.1](requirements.md#5-enforce-and-ship) still requires matching evidence
 for the actual run. Independent registration is optional. Do not start a
 separate registration experiment as a condition of accepting a reduction.
 Design approval and release qualification are separate decisions.
+
+## Observable effect decisions
+
+Apply [§10](requirements.md#10-validate-the-observable-effect-boundary)
+to each required pair. Report coverage, concrete replay and the solver
+outcome separately. A confirmed public divergence takes precedence over
+missing evidence. Retain every independent failure and the original witness.
+
+| Evidence | Decision |
+| --- | --- |
+| A public difference reproduces on fresh copies | Refuse the edit. Pin the counterexample and repeat the full check after repair. |
+| A write, call, branch, error or return remains unexplained | Withhold the equivalence query and report incomplete coverage. Block acceptance when the claim is required. |
+| A baseline is unstable, replay is inconsistent or the model disagrees with its own implementation | Invalidate the affected evidence. Preserve any independently confirmed divergence. |
+| The difference query returns SAT | Replay the assignment on both revisions. A mismatch between prediction and replay reopens model validation. |
+| A required check is pending, missing, stale, timed out or unknown | Keep the obligation open. Record and guard must refuse acceptance. |
+| Coverage and replay pass and the bounded comparison returns UNSAT | Close only the named obligation within its bounds. Require the remaining tests, fault checks and whole-scope benefit before accepting the reduction. |
+
+When another independent check has already refused the edit, preserve its
+reason and identify any skipped solver work as pending. The diagnostic
+grouping result from R267 cannot close the stream obligation.
 
 ## What each result means
 

@@ -167,3 +167,36 @@ component. See [target coverage](targets.md).
 language with an independent concrete oracle. Before claiming mixed-language
 support, validate the actual cross-language observations. A passing single
 language or file cannot qualify another language or the whole repository.
+
+## 10. Validate the observable effect boundary
+
+Amendment of 2026-12-14 to §§1–3 and 5, following
+[R268](../../../docs/research/2026-12-14/27-stream-criterion-adoption-decision.md)
+and [R269](../../../docs/research/2026-12-14/28-stream-proof-repair-proposal.md).
+
+10.1 For each planned equivalence claim, identify all observations the caller
+can distinguish, including ordering, returned values, errors, termination and
+visible state changes. Cover the path from input through the final observation,
+including effects before, between and after the operations selected for modeling.
+Bind the reviewed helpers, callers, build inputs and toolchain to that boundary.
+
+10.2 Validate each model against its own executable implementation using
+compiler or runtime evidence appropriate to that component. Account for
+each relevant instruction, call, write and control-flow edge by a modeled
+operation or a verified invariant of the surrounding code. If any effect is
+unexplained, report the location and affected observation, classify the pair
+as incomplete and withhold the equivalence query. Keep the planned obligation
+open. Diagnostic queries on a narrower scope cannot discharge it.
+
+10.3 Independently replay the same frozen inputs against both real programs.
+Compare complete public records, including their order. Preserve confirmed
+differences and apply §3.2 even when model validation fails. A finite sample
+can establish a counterexample. Agreement on that sample alone cannot close
+a required proof obligation.
+
+10.4 For a required solver check, acceptance requires complete coverage under
+§10.2, valid replay under §10.3 and UNSAT for the validated difference query
+within the declared bounds. Apply the ordinary reduction checks as well.
+Bind the coverage, replay and solver evidence to the same attempt under §5.1.
+Use the [decision rules](acceptance.md#observable-effect-decisions) for
+incomplete, conflicting and adverse results.

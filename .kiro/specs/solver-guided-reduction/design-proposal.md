@@ -10,7 +10,7 @@ Follow one operation from source to a recorded decision. Use the existing
 | --- | --- | --- |
 | Discover and plan | Discovery supplies a reviewed scope to step plan. Rust adapters derive a baseline transition or expression model and a concrete runner. | Print eligibility, solver preflight, bounds and missing effects before editing. |
 | Protect | Replay recorded inputs on the baseline twice. Exercise controls in isolated copies and turn useful distinguishing inputs into regression cases. | An unstable baseline or failed control disqualifies the affected comparison. |
-| Edit and check | The agent changes code. Rust extracts the candidate independently. Step check invokes the shared solver driver with frozen inputs and fresh outputs. | Compare return values, state and errors after each event. Link the first differing observation to the source and input. |
+| Edit and check | Rust derives each model independently and checks the [full effect path](design.md#validate-the-full-effect-path). Step check invokes the equivalence solver only for covered pairs. | Replay both programs independently. Compare all public effects through termination and link the first difference to its source and input. |
 | Repair a divergence | Replay the original witness, then minimize it while preserving the same divergence. Give both cases to the agent. | A repaired candidate must survive the accumulated corpus and a fresh solver query. |
 | Decide on the reduction | Apply the [reduction decision](acceptance.md#reduction-decision) to the checked replacement. | Identify the net saving and the complexity removed. Keep the current version if the benefit is insufficient. |
 | Record and guard | The step verdict carries obligations from the plan. Record validates evidence and guard rechecks its binding to the recorded revision. | Dropping a pair or substituting a previous receipt fails closed. |
@@ -166,6 +166,26 @@ counts, errors and termination. A matching integer cannot clear a trace
 difference. Keep legacy targets on their existing comparison path.
 
 #### What travels with an accepted step
+
+For each required pair, the manifest must bind the following evidence to the
+same plan, revisions, observation boundary and attempt under
+[§10](requirements.md#10-validate-the-observable-effect-boundary).
+
+- Per-side source and build identities, adapter version, modeled operands,
+  verified invariants and the coverage comparison. For reconstruction, include
+  the reviewed surrounding implementation, generated code, compiler outputs
+  and normalization rules.
+- The frozen corpus, repeated baseline recordings, ordered public records
+  from both implementations, per-side prediction comparisons and witness
+  replays.
+- The bounded difference query, solver identity, result and any assignment.
+  Record a withheld query and its reason on incomplete attempts. A successful
+  command exit alone cannot establish that the required artifacts exist.
+
+Check validates the content before accepting. Record and guard verify the
+same manifest and reject missing, stale or substituted artifacts. Retain the
+[R268 false acceptance](../../../docs/research/2026-12-14/27-stream-criterion-adoption-decision.md)
+as a regression case for the coverage decision.
 
 1. Check a committed candidate C against the pinned base. The invoking workflow
    assigns a fresh attempt ID before each check, including retries. Retain

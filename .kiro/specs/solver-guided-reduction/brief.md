@@ -2,6 +2,21 @@
 
 Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java, JavaScript, Python, Rust and TypeScript, individually and in mixed projects. No language is the default.
 
+## Current acceptance rule · 2026-12-14
+
+For a required equivalence check, validate the complete effect path, compare
+the public outputs of both programs independently and solve the bounded
+difference query only for a covered model. A reproduced divergence refuses
+the edit. Incomplete coverage blocks acceptance even when sampled outputs
+agree. [Requirements §10](requirements.md#10-validate-the-observable-effect-boundary)
+and [decision rules](acceptance.md#observable-effect-decisions).
+
+[R269](../../../docs/research/2026-12-14/28-stream-proof-repair-proposal.md)
+reversed the R268 false acceptance on the same faulty source and tests.
+The [next qualification](prototype-gate.md#effect-coverage-transfer-test)
+requires an independent responsibility and a reusable adapter. The
+grouping-only criterion remains diagnostic.
+
 ## Open work streams · owner direction, 2026-12-14
 
 **Current focus: AFL and SMT in one optimization loop.** The compiled trial

@@ -432,3 +432,33 @@ GNU target. The PE binaries ran under Wine. Global gate **revise**.
 ### Proposed repair · 2026-12-14
 
 [R269](../../../docs/research/2026-12-14/28-stream-proof-repair-proposal.md) combines compiler reconstruction, independent public replay and bounded comparison. It refused the same faulty source under the previous tests and accepted the clean repair. The reviewed paired-map template limits applicability. The prior stop decision applies to R267 and the general gate remains **revise**.
+
+## Effect coverage transfer test
+
+Amendment of 2026-12-14. Apply the [decision rules](acceptance.md#observable-effect-decisions)
+before expanding the adapter beyond the R269 specimen.
+
+1. Retain both R268 regressions and the R269 third-event, wrong-slot, rename
+   and loop-reordering controls. Reproduce the original false acceptance
+   comparison with identical source and tests. Verify the regression pin
+   separately so it cannot hide a missed coverage check.
+2. Select another real responsibility with different observable effects.
+   Freeze its caller, helpers, observation contract, independent oracle,
+   bounds, toolchain, budget, controls and held-out edits before evaluation.
+   Derive the models without a template or formula written for the candidate.
+3. Exercise an uncovered write, call, branch and early return. Include a
+   change invisible to the initial corpus and a modeled defect that survives
+   reconstruction. Require the coverage check to withhold the query for
+   every unexplained effect. Require the solver to distinguish the modeled
+   defect and reproduce its witness in the compiled or interpreted program.
+4. Require the ordinary workflow to accept a valid structural change and
+   refuse every confirmed regression. Keep the clean control, original
+   tests, independent per-side validation and whole-scope benefit checks.
+   Recheck after repair. Exercise record and guard with missing, altered and
+   different-attempt evidence, including a different run on identical source.
+
+A false acceptance stops expansion. Missing controls, inability to admit a
+valid structural change, or reliance on a candidate-specific template leave
+transfer unqualified. Passing this test qualifies only the demonstrated
+subset. Platform, deployment and production planning decisions retain their
+own gates.
