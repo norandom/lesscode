@@ -462,3 +462,17 @@ valid structural change, or reliance on a candidate-specific template leave
 transfer unqualified. Passing this test qualifies only the demonstrated
 subset. Platform, deployment and production planning decisions retain their
 own gates.
+
+### Transfer result · 2026-12-14
+
+**Revise.** [R270](../../../docs/research/2026-12-14/29-reply-loop-transfer.md)
+derived both reply-loop models from Rust syntax with fixed callback and helper
+semantics. The released workflow refused five divergent edits and accepted
+the clean reduction. Four refusals occurred at the size check. The separate
+coverage runs withheld those four queries. The modeled guard defect produced
+a replayed SAT witness despite agreement on the initial 155 histories.
+
+Record and guard each accepted five invalid evidence sets, including a previous
+attempt on identical source. Stop expansion. Use the retained cases to test
+[attempt and manifest binding](design-proposal.md#what-travels-with-an-accepted-step)
+before considering a broader adapter. Production tasks remain pending.

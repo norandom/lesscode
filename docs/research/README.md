@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R269 Proposed repair for missed stream effects (2026-12-14)
+## Latest · R270 Reply-loop transfer and evidence failures (2026-12-14)
+
+[The reply-loop trial](2026-12-14/29-reply-loop-transfer.md) refused all five faulty edits and accepted the smaller repair. Record and guard accepted five invalid evidence sets, including an earlier attempt on identical source. The gate stays **revise**.
+
+## R269 Proposed repair for missed stream effects (2026-12-14)
 
 [Reconstructing the modeled edit and replaying public findings](2026-12-14/28-stream-proof-repair-proposal.md) reversed the false acceptance with the same tests and preserved the clean reduction. The prototype uses a reviewed template.
 
