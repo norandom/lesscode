@@ -1,0 +1,5 @@
+arm	physical	file_code	routine_code	routines	statements	cyclomatic	measure	add	functions	calls	edges	hops
+original	1899	1545	1252	69	390	201	6	3	67	89	141	23
+sg4	1894	1539	1246	69	389	199	4	3	67	89	141	23
+moved	1894	1539	1246	69	389	199	4	3	67	90	141	21
+private	1899	1543	1246	69	389	199	4	3	67	90	141	21

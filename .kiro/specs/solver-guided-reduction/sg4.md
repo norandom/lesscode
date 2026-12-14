@@ -51,3 +51,11 @@ workflow, generator, platform or production claim follows from this spike.
 ## Outcome · 2026-12-13
 
 [R229](../../../docs/research/2026-12-13/07-shared-trial-counter.md) confirmed shared accounting on the frozen domain. Extraction and the ordinary installed solver path remain open.
+
+## Coupling review · 2026-12-14
+
+[R242](../../../docs/research/2026-12-14/01-trial-accounting.md) compares
+the original, SG4 and two alternative layouts. The private accounting
+module removes two decision increments and avoids the reverse dependency.
+Its wiring consumes four of the six code lines saved. Preserve the original
+trial result separately. No production change or solver qualification follows.

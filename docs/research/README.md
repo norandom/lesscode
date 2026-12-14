@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R241 Reduction decision (2026-12-13)
+## Latest · R242 Trial accounting complexity (2026-12-14)
+
+[Four Rust layouts](2026-12-14/01-trial-accounting.md) show how to remove the duplicate outcome decision without introducing a guard dependency cycle or another public path.
+
+## R241 Reduction decision (2026-12-13)
 
 [Owner amendment](2026-12-13/19-reduction-decision.md) makes independent registration optional and preserves [run matching](../../.kiro/specs/solver-guided-reduction/requirements.md#L83).
 

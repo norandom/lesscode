@@ -1,0 +1,77 @@
+clean.log and moved.jsonl denote the direct move
+census.log:     Summary [   0.808s] 1 test run: 1 passed, 18 skipped
+clean.log:     Summary [  30.680s] 124 tests run: 124 passed, 0 skipped
+original-census.log:     Summary [   0.846s] 1 test run: 1 passed, 18 skipped
+original-fault-census.log:     Summary [   0.841s] 1 test run: 1 passed, 18 skipped
+original-fault.log:        FAIL [   0.014s] ( 64/124) lesscode-model::measure a_trial_whose_call_failed_is_not_run_and_does_not_count_against_the_model
+original-fault.log:        FAIL [   0.092s] ( 66/124) lesscode-model::measure an_endpoint_that_fails_gives_no_verdict_with_exit_code_3_and_says_why
+original-fault.log:        FAIL [   0.009s] ( 71/124) lesscode-model::measure once_no_verdict_is_possible_the_trials_left_are_not_started
+original-fault.log:     Summary [  28.808s] 124 tests run: 121 passed, 3 failed, 0 skipped
+original-fault.log:        FAIL [   0.014s] ( 64/124) lesscode-model::measure a_trial_whose_call_failed_is_not_run_and_does_not_count_against_the_model
+original-fault.log:        FAIL [   0.092s] ( 66/124) lesscode-model::measure an_endpoint_that_fails_gives_no_verdict_with_exit_code_3_and_says_why
+original-fault.log:        FAIL [   0.009s] ( 71/124) lesscode-model::measure once_no_verdict_is_possible_the_trials_left_are_not_started
+original.log:     Summary [  28.992s] 124 tests run: 124 passed, 0 skipped
+private-census.log:     Summary [   0.881s] 1 test run: 1 passed, 18 skipped
+private-fault-census.log:     Summary [   0.806s] 1 test run: 1 passed, 18 skipped
+private-fault.log:        FAIL [   0.019s] ( 64/124) lesscode-model::measure a_trial_whose_call_failed_is_not_run_and_does_not_count_against_the_model
+private-fault.log:        FAIL [   0.008s] ( 71/124) lesscode-model::measure once_no_verdict_is_possible_the_trials_left_are_not_started
+private-fault.log:        FAIL [   0.090s] ( 75/124) lesscode-model::measure an_endpoint_that_fails_gives_no_verdict_with_exit_code_3_and_says_why
+private-fault.log:     Summary [  28.588s] 124 tests run: 121 passed, 3 failed, 0 skipped
+private-fault.log:        FAIL [   0.019s] ( 64/124) lesscode-model::measure a_trial_whose_call_failed_is_not_run_and_does_not_count_against_the_model
+private-fault.log:        FAIL [   0.008s] ( 71/124) lesscode-model::measure once_no_verdict_is_possible_the_trials_left_are_not_started
+private-fault.log:        FAIL [   0.090s] ( 75/124) lesscode-model::measure an_endpoint_that_fails_gives_no_verdict_with_exit_code_3_and_says_why
+private.log:     Summary [  28.879s] 124 tests run: 124 passed, 0 skipped
+0b55dbbde6d91f98eec36838c0630c945cce25072ba56e4b1a564ee254f300eb  moved.jsonl
+ddbeea70ecac34a23bb3b1f8796ec7190717ad6c20b27e5352289b3a92eb56ab  original-fault.jsonl
+0b55dbbde6d91f98eec36838c0630c945cce25072ba56e4b1a564ee254f300eb  original.jsonl
+ddbeea70ecac34a23bb3b1f8796ec7190717ad6c20b27e5352289b3a92eb56ab  private-fault.jsonl
+0b55dbbde6d91f98eec36838c0630c945cce25072ba56e4b1a564ee254f300eb  private.jsonl
+    1366 moved.jsonl
+    1366 original-fault.jsonl
+    1366 original.jsonl
+    1366 private-fault.jsonl
+    1366 private.jsonl
+    6830 total
+direct.kiro
+model/src/guard.rs:1: WARNING CODE_FILE_LIMIT file: code_lines is 577, limit 500 (default); pre-existing, was 608 before
+model/src/guard.rs:1: WARNING CODE_FILE_LIMIT file: functions is 34, limit 25 (default); pre-existing, was 36 before
+model/src/guard.rs:638: WARNING CODE_ROUTINE_LIMIT routine `tests::trial_counts_are_counted_as_measure_counts_them`: lines_per_statement is 6.75, limit 4 (default)
+model/src/measure.rs:243: WARNING CODE_ROUTINE_LIMIT routine `Measured::lines`: lines_per_statement is 6.14, limit 4 (default)
+fail-on error: pass
+private.kiro
+model/src/guard.rs:1: WARNING CODE_FILE_LIMIT file: code_lines is 577, limit 500 (default); pre-existing, was 608 before
+model/src/guard.rs:1: WARNING CODE_FILE_LIMIT file: functions is 34, limit 25 (default); pre-existing, was 36 before
+model/src/guard.rs:638: WARNING CODE_ROUTINE_LIMIT routine `tests::trial_counts_are_counted_as_measure_counts_them`: lines_per_statement is 6.75, limit 4 (default)
+model/src/measure.rs:248: WARNING CODE_ROUTINE_LIMIT routine `Measured::lines`: lines_per_statement is 6.14, limit 4 (default)
+fail-on error: pass
+sg4.kiro
+model/src/measure.rs:206: WARNING CODE_ROUTINE_LIMIT routine `Measured::lines`: lines_per_statement is 6.14, limit 4 (default)
+fail-on error: pass
+bb0fe9c92653129db2d53e3fe638e576e00d383835d1bac5be87add2f289f567  original/model/src/guard.rs
+8980b07379cb31c53969090c052b6b28b534b7a46809eaea0959f07361803bfc  original/model/src/guard_cli.rs
+9851c37cbadd2f8fd7ef27ba6dc20cd63275991c82edc25f3dd266e6c78f3d16  original/model/src/guard_report.rs
+5eb76effa079d96528c0c8822ecc6dc348d6b7179fe29d0b3158b9e683335225  original/model/src/guard_run.rs
+24c5a17049800fc55c07259af88050e3c1c8863266ec553994077548266ad55d  original/model/src/main.rs
+9a36931f24efe7cdd235f321c8e326e5d3feca01ecd65acc126348c54c67361f  original/model/src/measure.rs
+d6bd4bd587fbfb0ddb3c1e8eeb772aa5cd6e949ed910892a46752834325a63fe  original/model/src/repair.rs
+bb0fe9c92653129db2d53e3fe638e576e00d383835d1bac5be87add2f289f567  sg4/model/src/guard.rs
+8980b07379cb31c53969090c052b6b28b534b7a46809eaea0959f07361803bfc  sg4/model/src/guard_cli.rs
+9851c37cbadd2f8fd7ef27ba6dc20cd63275991c82edc25f3dd266e6c78f3d16  sg4/model/src/guard_report.rs
+5eb76effa079d96528c0c8822ecc6dc348d6b7179fe29d0b3158b9e683335225  sg4/model/src/guard_run.rs
+24c5a17049800fc55c07259af88050e3c1c8863266ec553994077548266ad55d  sg4/model/src/main.rs
+9ec0fb307c7179af7cb34dad55ee38492df1b5171662a6e4bb85e41430ce7efa  sg4/model/src/measure.rs
+d6bd4bd587fbfb0ddb3c1e8eeb772aa5cd6e949ed910892a46752834325a63fe  sg4/model/src/repair.rs
+1dbf81de7bc7c00a5282bd46872a1a360aa485861aeaa7d3b8fcf37053696989  moved/model/src/guard.rs
+8980b07379cb31c53969090c052b6b28b534b7a46809eaea0959f07361803bfc  moved/model/src/guard_cli.rs
+9851c37cbadd2f8fd7ef27ba6dc20cd63275991c82edc25f3dd266e6c78f3d16  moved/model/src/guard_report.rs
+5eb76effa079d96528c0c8822ecc6dc348d6b7179fe29d0b3158b9e683335225  moved/model/src/guard_run.rs
+24c5a17049800fc55c07259af88050e3c1c8863266ec553994077548266ad55d  moved/model/src/main.rs
+869db54a94d95c6188c4ee241c90df7690c24dbeb2c185ed02090945bfb56aa1  moved/model/src/measure.rs
+d6bd4bd587fbfb0ddb3c1e8eeb772aa5cd6e949ed910892a46752834325a63fe  moved/model/src/repair.rs
+be3d6bdd1a3b2db77c7eb2ffecb3b09e2ffc60a26447ef0869428d75754dad88  private/model/src/guard.rs
+8980b07379cb31c53969090c052b6b28b534b7a46809eaea0959f07361803bfc  private/model/src/guard_cli.rs
+9851c37cbadd2f8fd7ef27ba6dc20cd63275991c82edc25f3dd266e6c78f3d16  private/model/src/guard_report.rs
+5eb76effa079d96528c0c8822ecc6dc348d6b7179fe29d0b3158b9e683335225  private/model/src/guard_run.rs
+24c5a17049800fc55c07259af88050e3c1c8863266ec553994077548266ad55d  private/model/src/main.rs
+59724248aea1537b802ae8fd315efff18c8ce73e589bfe2c0e314f858bbd54ef  private/model/src/measure.rs
+d6bd4bd587fbfb0ddb3c1e8eeb772aa5cd6e949ed910892a46752834325a63fe  private/model/src/repair.rs

@@ -1,0 +1,144 @@
+--- a/model/src/guard.rs
++++ b/model/src/guard.rs
+@@ -5,6 +5,5 @@
+ //! returns values; it makes no call and writes no file.
+
+-use crate::measure::Counts;
+-use crate::repair::Outcome;
++pub use crate::measure::accounting::TrialCounts;
+ use serde::{Deserialize, Serialize};
+ use serde_json::Value;
+@@ -16,40 +15,4 @@
+ pub const SIZES: [u32; 3] = [5, 20, 40];
+
+-/// The counts of trials, each one `with_repairs` on a task of a point's set.
+-/// A file of a run's counts may hold more fields (the JSON of `measure`).
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+-pub struct TrialCounts {
+-    pub trials: u32,
+-    pub not_run: u32,
+-    pub first_passed: u32,
+-    pub passed: u32,
+-}
+-
+-impl TrialCounts {
+-    /// Counts one trial by its outcome, as `measure` counts it.
+-    pub fn add(&mut self, outcome: &Outcome) {
+-        self.trials += 1;
+-        match outcome {
+-            Outcome::Accepted { attempts, .. } => {
+-                self.passed += 1;
+-                self.first_passed += u32::from(attempts.len() == 1);
+-            }
+-            Outcome::Rejected { .. } => {}
+-            Outcome::Failed { .. } => self.not_run += 1,
+-        }
+-    }
+-}
+-
+-impl From<&Counts> for TrialCounts {
+-    fn from(counts: &Counts) -> Self {
+-        TrialCounts {
+-            trials: counts.trials,
+-            not_run: counts.not_run,
+-            first_passed: counts.first_passed,
+-            passed: counts.passed,
+-        }
+-    }
+-}
+-
+ /// One measurement: the counts of its trials and what the record of its
+ /// calls says.
+@@ -406,5 +369,5 @@
+ mod tests {
+     use super::*;
+-    use crate::repair::Attempt;
++    use crate::repair::{Attempt, Outcome};
+     use crate::request::Stop;
+
+--- a/model/src/measure.rs
++++ b/model/src/measure.rs
+@@ -6,9 +6,51 @@
+ use crate::error::CallError;
+ use crate::protocol::{EXIT_ANSWERED, EXIT_FAILED, EXIT_REJECTED};
+-use crate::repair::{self, Outcome, with_repairs};
++use crate::repair::{self, with_repairs};
+ use crate::request::{CallRequest, Reply};
+ use crate::taskset::{Task, TaskSet};
+ use serde_json::{Value, json};
+
++pub(crate) mod accounting {
++    use super::Counts;
++    use crate::repair::Outcome;
++    use serde::{Deserialize, Serialize};
++
++    /// The counts of trials, each one `with_repairs` on a task of a point's set.
++    /// A file of a run's counts may hold more fields (the JSON of `measure`).
++    #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
++    pub struct TrialCounts {
++        pub trials: u32,
++        pub not_run: u32,
++        pub first_passed: u32,
++        pub passed: u32,
++    }
++
++    impl TrialCounts {
++        /// Counts one trial by its outcome, as `measure` counts it.
++        pub fn add(&mut self, outcome: &Outcome) {
++            self.trials += 1;
++            match outcome {
++                Outcome::Accepted { attempts, .. } => {
++                    self.passed += 1;
++                    self.first_passed += u32::from(attempts.len() == 1);
++                }
++                Outcome::Rejected { .. } => {}
++                Outcome::Failed { .. } => self.not_run += 1,
++            }
++        }
++    }
++
++    impl From<&Counts> for TrialCounts {
++        fn from(counts: &Counts) -> Self {
++            TrialCounts {
++                trials: counts.trials,
++                not_run: counts.not_run,
++                first_passed: counts.first_passed,
++                passed: counts.passed,
++            }
++        }
++    }
++}
++
+ /// Good enough direct: at least this share of the first replies passed.
+ /// Good enough with the repair loop: at least `WITH_REPAIRS` of the trials
+@@ -147,7 +189,7 @@
+         ..Counts::default()
+     };
+-    let (mut ran, mut failed) = (0, 0);
++    let mut observed = accounting::TrialCounts::default();
+     for trial in 0..trials {
+-        if set.tasks.is_empty() || above(failed, trials, NOT_RUN_AT_MOST) {
++        if set.tasks.is_empty() || above(observed.not_run, trials, NOT_RUN_AT_MOST) {
+             break;
+         }
+@@ -166,15 +208,10 @@
+             repairs,
+         );
+-        match outcome {
+-            Outcome::Accepted { attempts, .. } => {
+-                ran += 1;
+-                counts.passed += 1;
+-                counts.first_passed += u32::from(attempts.len() == 1);
+-            }
+-            Outcome::Rejected { .. } => ran += 1,
+-            Outcome::Failed { .. } => failed += 1,
+-        }
++        observed.add(&outcome);
+     }
+-    counts.not_run = trials - ran;
++    // Unstarted trials count as not run only after the stop decision.
++    counts.not_run = trials - observed.trials + observed.not_run;
++    counts.first_passed = observed.first_passed;
++    counts.passed = observed.passed;
+     counts
+ }
