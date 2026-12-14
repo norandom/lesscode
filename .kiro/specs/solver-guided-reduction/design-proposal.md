@@ -195,3 +195,18 @@ the result with the run it requested. It makes no claim about a compromised
 producer rewriting both the expectation and the result.
 
 See the [bounded design review](prototype-gate.md#bounded-design-review--2026-12-14) for the evidence and remaining gaps.
+
+### Private accounting review
+
+For prefix comparisons preserve the original scheduled trial count and
+initial state throughout replay. The stop guard reads that count before
+each trial. Record the trial index and first differing observation,
+including termination when only one arm continues. Distinguish the full
+witness from a minimized input and replay both under their declared
+parameters. The two archived baseline rows and the inclusive-stop witness
+give concrete checks for this contract. [R244](../../../docs/research/2026-12-14/03-bounded-design-review.md)
+
+Use the verified private move as a positive recognition control alongside
+the renamed baseline. Test an unsupported write in the selected method
+after planning. This exercises the obligation after a definition moves
+across a module boundary. [Recognition controls](../../../docs/research/2026-12-14/03-bounded-design-review.md#next-bounded-check)

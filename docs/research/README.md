@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R243 Private trial counter (2026-12-14)
+## Latest · R244 Bounded design review (2026-12-14)
+
+[Review against R241 and R243](2026-12-14/03-bounded-design-review.md) identifies why witness replay must preserve the scheduled trial count and specifies the next recognition controls.
+
+## R243 Private trial counter (2026-12-14)
 
 [Fresh solver checks](2026-12-14/02-private-accounting.md) matched the private layout across 1,365 histories and detected both planted faults.
 

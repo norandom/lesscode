@@ -290,3 +290,12 @@ schedule the obligation before solver preflight. Excluding a required helper
 must expose incomplete coverage. An unresolved write introduced after planning
 must invalidate the check without dropping the obligation. Reject a design
 that silently skips any required check. Freeze these cases before execution.
+
+## Review after the private accounting trial · 2026-12-14
+
+**Revise.** R243 met the candidate decision under R241. The adapted
+extractor followed the moved method in this layout. Recognizing the
+responsibility through ordinary plan and check is the next prototype
+question. Include the private layout, the missing outcome definition and
+the unsupported method write. The witness contract now preserves the
+scheduled trial count when locating the first divergence. [R244](../../../docs/research/2026-12-14/03-bounded-design-review.md)
