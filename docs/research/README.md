@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R244 Bounded design review (2026-12-14)
+## Latest · R245 Accounting recognition (2026-12-14)
+
+[Native plan and check](2026-12-14/04-accounting-recognition.md) recognized the original, renamed and private layouts. The revised checker retained both reasons for refusing an unsupported edit.
+
+## R244 Bounded design review (2026-12-14)
 
 [Review against R241 and R243](2026-12-14/03-bounded-design-review.md) identifies why witness replay must preserve the scheduled trial count and specifies the next recognition controls.
 

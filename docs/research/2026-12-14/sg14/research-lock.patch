@@ -1,0 +1,15 @@
+--- a/native/Cargo.lock
++++ b/native/Cargo.lock
+@@ -387,0 +388 @@
++ "sg6-lower",
+@@ -530,0 +532,10 @@
++]
++
++[[package]]
++name = "sg6-lower"
++version = "0.1.0"
++dependencies = [
++ "quote",
++ "serde_json",
++ "sha2",
++ "syn 2.0.119",

@@ -1,0 +1,65 @@
+--- a/native/Cargo.toml
++++ b/native/Cargo.toml
+@@ -23,0 +24,2 @@
++
++sg6-lower = { path = "../../lower" }
+--- a/native/src/step/smt.rs
++++ b/native/src/step/smt.rs
+@@ -40,8 +40,11 @@
+-pub fn schedule(config: &RunConfig) -> Result<Option<Value>, String> {
+-    let root = &config.source_root;
+-    if config.language != "rust"
+-        || !config.files.iter().any(|f| f == FILE)
+-        || sha(&read(root.join(FILE))?)
+-            != "9a36931f24efe7cdd235f321c8e326e5d3feca01ecd65acc126348c54c67361f"
+-    {
+-        return Ok(None);
++fn classify(repo: &Path, revision: &str, scope: &[String]) -> Result<Value,String> {
++    let tree=super::trees::tree(repo,revision)?;
++    let mut inputs=json!({});
++    let mut blobs=json!({});
++    for name in ["repair","measure","guard","main","guard_run","guard_report","guard_cli"] {
++        let path=format!("model/src/{name}.rs");
++        require(scope.contains(&path), &format!("missing {path} in accounting scope{}",if name=="repair" {" (Outcome and with_repairs)"}else{""}))?;
++        let id=tree.get(&path).ok_or_else(||format!("missing {path} at {revision}"))?;
++        let bytes=blob(repo,id)?;
++        blobs[&path]=json!(id);
++        inputs[name]=json!(String::from_utf8(bytes).map_err(|e|e.to_string())?);
+@@ -49,3 +52,14 @@
+-    let probe = Solver::pinned(Path::new(Z3), PIN, Path::new("/trial"))?;
+-    require(probe.version.contains("4.8.12"), "Z3 preflight failed")?;
+-    Ok(Some(obligation(&resolve(root, "HEAD")?)))
++    let mut v=obligation(revision);
++    v["adapter"]=json!("sg14");
++    v["scope"]=blobs;
++    v["transition"]=sg6_lower::classify(&inputs)?;
++    Ok(v)
++}
++pub fn schedule(config: &RunConfig) -> Result<Option<Value>, String> {
++    let root=&config.source_root;
++    if config.language!="rust" || !config.files.iter().any(|f| f==FILE) {return Ok(None);}
++    let base=resolve(root,"HEAD")?;
++    let recognized=classify(root,&base,&config.files)?;
++    let probe=Solver::pinned(Path::new(Z3),PIN,Path::new("/trial"))?;
++    require(probe.version.contains("4.8.12"),"Z3 preflight failed")?;
++    Ok(Some(recognized))
+@@ -60 +74 @@
+-        plan["smt"] == obligation(base) && plan["incomplete"] == false,
++        plan["smt"]["base"] == base && plan["smt"]["required"] == true && plan["incomplete"] == false,
+@@ -111,0 +126,3 @@
++    let plan=parse(&read("/trial/plan.json")?)?;
++    require(plan["smt"]==classify(&c.repo,base,&c.declaration.scope)?,"base classification changed")?;
++    classify(&c.repo, revision,&c.declaration.scope)?;
+@@ -132,4 +148,0 @@
+-fn eligible(tree: &Tree) -> bool {
+-    tree.get(FILE)
+-        .is_some_and(|hash| hash == "8d76bc5320d9668c36f6a8e0998609672708c87a")
+-}
+@@ -137,3 +150 @@
+-    if !eligible(&c.base_tree) {
+-        return;
+-    }
++    if !c.step_tree.contains_key(PLAN) && !c.declaration.scope.iter().any(|p|p==FILE) {return;}
+@@ -158 +169 @@
+-    if v["result"] != "accepted" || !eligible(&super::trees::tree(repo, base)?) {
++    if v["result"] != "accepted" || !d.scope.iter().any(|p|p==FILE) {

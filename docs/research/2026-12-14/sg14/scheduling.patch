@@ -1,0 +1,30 @@
+--- a/native/src/step/check.rs
++++ b/native/src/step/check.rs
+@@ -167,3 +166,0 @@
+-        if verdict.result == ACCEPTED {
+-            super::smt::check(context, &mut verdict, &args.work.join("step"));
+-        }
+@@ -170,0 +168 @@
++    super::smt::check(context, &mut verdict, &args.work.join("step"));
+--- a/native/src/step/smt.rs
++++ b/native/src/step/smt.rs
+@@ -122 +122 @@
+-fn execute(c: &Context, copy: &Path) -> Result<Value, String> {
++fn check_sources(c: &Context) -> Result<(), String> {
+@@ -132 +132,6 @@
+-    )?;
++    )
++}
++
++fn execute(c: &Context, copy: &Path) -> Result<Value,String> {
++    let base=&c.revisions.base;
++    let revision=&c.revisions.step;
+@@ -150,0 +156,8 @@
++    if let Err(why)=check_sources(c) {
++        v.settle("SMT", vec![why], "");
++        return;
++    }
++    if v.result != "accepted" {
++        v.settle("SMT",vec!["required solver run pending after independent refusal".into()],"");
++        return;
++    }

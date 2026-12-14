@@ -1,0 +1,90 @@
+--- a/main.rs
++++ b/main.rs
+@@ -41,7 +41,7 @@
+ fn main() {
+     let root = std::env::current_dir().unwrap().display().to_string();
+     let solver = digest("/trial/z3/usr/bin/z3");
+-    let base = read("base/model/src/measure.rs");
++    let base = include_str!("../../reference.rs");
+     let mut pins = vec![];
+     let mut plans = vec![];
+     for label in ["base", "edit"] {
+--- a/lib.rs
++++ b/lib.rs
+@@ -166,11 +166,20 @@
+     let mut names = Names::new();
+     names.insert("trials".into(), "N".into());
+     let miss;
+-    if binding == &frozen.block.stmts[1] {
+-        for k in ["ran", "failed", "counts.first_passed", "counts.passed"] {
+-            fields.insert(k.into(), [0; 4]);
++    if let Some((b,tuple)) = match binding { Stmt::Local(b) => match &b.pat { Pat::Tuple(t)=>Some((b,t)), _=>None }, _=>None } {
++        if text(&b.init.as_ref()?.expr)!="(0,0)" || tuple.elems.len()!=2 {return None;}
++        let mut locals=Vec::new();
++        for pat in &tuple.elems {
++            let Pat::Ident(i)=pat else {return None;};
++            let k=i.ident.to_string();
++            if i.mutability.is_none() || i.by_ref.is_some() || i.subpat.is_some() ||
++                ["counts","trials","trial","task","set","outcome","counted"].contains(&k.as_str()) ||
++                locals.contains(&k) {return None;}
++            fields.insert(k.clone(),[0;4]);
++            locals.push(k);
+         }
+-        miss = "failed".to_owned();
++        for k in ["counts.first_passed","counts.passed"] { fields.insert(k.into(),[0;4]); }
++        miss=locals[1].clone();
+         transitions(&body[4..], &mut fields)?;
+     } else {
+         let Stmt::Local(b) = binding else { return None };
+@@ -262,3 +271,51 @@
+         format!("(let ((n {n}) (N {n}) (attempts 0) {init}) {term})")
+     }
+ }
++pub fn classify(input: &Value) -> Result<Value, String> {
++    let source = |file: &str| input[file].as_str().ok_or_else(|| format!("missing {file}"));
++    let syntax = |file: &str| syn::parse_file(source(file)?).map_err(|e| e.to_string());
++    let repair = syntax("repair")?;
++    let outcome = repair.items.iter().find_map(|i| match i {
++        Item::Enum(e) if e.ident == "Outcome" => Some(e), _ => None
++    }).ok_or("missing Outcome")?;
++    if outcome.variants.iter().map(|v| v.ident.to_string()).collect::<Vec<_>>()
++        != ["Accepted","Rejected","Failed"] { return Err("unsupported Outcome".into()); }
++    let retry = repair.items.iter().find(|i| matches!(i, Item::Fn(f) if f.sig.ident == "with_repairs"));
++    let pinned = syn::parse_file(include_str!("../../reference-repair.rs")).unwrap();
++    let expected = pinned.items.iter().find(|i| matches!(i, Item::Fn(f) if f.sig.ident == "with_repairs"));
++    if retry.is_none() || retry != expected { return Err("unsupported with_repairs".into()); }
++    for (name, caller, expected_import) in [
++        ("main","measure_command","uselesscode_model::measure::{Measured,QUICK_TRIALS,TRIALS,measure};"),
++        ("guard_run","measure","usecrate::measure::measure;")
++    ] {
++        let file = syntax(name)?;
++        if !file.items.iter().any(|i| text(i) == expected_import) { return Err(format!("missing {name} measure import")); }
++        let mut blocks = Vec::new();
++        for item in &file.items {
++            match item {
++                Item::Fn(f) if f.sig.ident == caller => blocks.push(f.block.as_ref()),
++                Item::Impl(i) => for member in &i.items {
++                    if let syn::ImplItem::Fn(f) = member {
++                        if f.sig.ident == caller { blocks.push(&f.block); }
++                    }
++                },
++                _ => {}
++            }
++        }
++        let [block] = blocks.as_slice() else { return Err(format!("unresolved {caller}")); };
++        struct Calls(usize);
++        impl<'ast> syn::visit::Visit<'ast> for Calls {
++            fn visit_expr_call(&mut self, call: &'ast syn::ExprCall) {
++                if text(&call.func)=="measure" {self.0+=1;}
++                syn::visit::visit_expr_call(self,call);
++            }
++        }
++        let mut calls=Calls(0);
++        syn::visit::Visit::visit_block(&mut calls,block);
++        if calls.0 != 1 { return Err(format!("unresolved {caller} call")); }
++    }
++    let plan = extract(source("measure")?,source("guard")?,include_str!("../../reference.rs"))
++        .ok_or("unsupported measurement transition or TrialCounts::add write")?;
++    Ok(json!({"fields":plan.fields,"stop":plan.stop,"projection":plan.projection}))
++}
++

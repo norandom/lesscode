@@ -299,3 +299,12 @@ responsibility through ordinary plan and check is the next prototype
 question. Include the private layout, the missing outcome definition and
 the unsupported method write. The witness contract now preserves the
 scheduled trial count when locating the first divergence. [R244](../../../docs/research/2026-12-14/03-bounded-design-review.md)
+
+## SG14 · Recognition on clean baselines
+
+**Revise.** In the disposable Rust engine, ordinary plan and check
+recognized the original, renamed and private layouts. An incomplete scope
+failed before solver preflight. The first implementation omitted the
+planned SMT result after a mutation refusal. The revised implementation
+reports both findings. Next examine the working-directory inputs to plan
+against its committed classification when a helper is dirty. [R245](../../../docs/research/2026-12-14/04-accounting-recognition.md)

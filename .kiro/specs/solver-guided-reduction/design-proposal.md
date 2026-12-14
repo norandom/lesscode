@@ -210,3 +210,12 @@ Use the verified private move as a positive recognition control alongside
 the renamed baseline. Test an unsupported write in the selected method
 after planning. This exercises the obligation after a definition moves
 across a module boundary. [Recognition controls](../../../docs/research/2026-12-14/03-bounded-design-review.md#next-bounded-check)
+
+### Recording independent refusals
+
+Recheck a planned obligation's base and candidate source coverage when
+another criterion refuses the edit. Report an unsupported candidate
+alongside a surviving fault. If classification succeeds but another
+criterion already refused the edit, report the required solver run as
+pending. The SG14 extra write reproduces the lost diagnostic in the
+earlier scheduling order. [SG14 results](../../../docs/research/2026-12-14/04-accounting-recognition.md)

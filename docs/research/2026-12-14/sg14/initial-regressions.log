@@ -1,0 +1,44 @@
+    Blocking waiting for file lock on build directory
+   Compiling lesscode-core v2.5.1 (/trial/engine/native)
+    Finished `test` profile [unoptimized] target(s) in 1.56s
+────────────
+ Nextest run ID 4ecf6802-fb89-485e-a7db-ab75c6ec4b81 with nextest profile: default
+    Starting 13 tests across 4 binaries
+        PASS [   0.009s] ( 1/13) lesscode-core::step_declaration a_declaration_gives_the_drivers_run_configuration
+        FAIL [   0.011s] ( 2/13) lesscode-core::step_guard only_the_revisions_module_starts_git
+  stdout ───
+
+    running 1 test
+    test only_the_revisions_module_starts_git ... FAILED
+
+    failures:
+
+    failures:
+        only_the_revisions_module_starts_git
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'only_the_revisions_module_starts_git' (507) panicked at tests/step_guard.rs:335:13:
+    assertion `left == right` failed: /trial/engine/native/src/step/smt.rs
+      left: Some("/trial/target/debug/sg6-lower")
+     right: None
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure: 11 tests still running
+        PASS [   0.021s] ( 3/13) lesscode-core::step_declaration wrong_declarations_say_what_is_wrong
+        PASS [   0.067s] ( 4/13) lesscode-core::step_declaration the_base_must_be_an_ancestor_of_the_branch
+        PASS [   0.301s] ( 5/13) lesscode-core::step_plan a_plan_ranks_functions_and_shows_what_unprotected_ones_reach
+        PASS [   0.442s] ( 6/13) lesscode-core::step_check a_step_is_refused_before_any_run_for_what_its_commits_show
+        PASS [   0.472s] ( 7/13) lesscode-core::step_check a_step_that_deletes_a_scope_file_is_judged
+        PASS [   0.479s] ( 8/13) lesscode-core::step_check a_step_with_pins_first_and_a_smaller_change_is_accepted
+        PASS [   0.602s] ( 9/13) lesscode-core::step_guard the_installed_hook_stops_a_push_without_a_matching_verdict
+        PASS [   0.799s] (10/13) lesscode-core::step_guard a_branch_stands_only_with_a_verdict_for_exactly_its_content
+        PASS [   0.899s] (11/13) lesscode-core::step_guard the_ledger_holds_the_best_number_and_cannot_be_rewritten
+        PASS [   0.968s] (12/13) lesscode-core::step_guard record_judges_the_verdict_on_disk_and_the_guard_the_committed_one
+        PASS [   1.646s] (13/13) lesscode-core::step_check a_step_is_refused_for_what_it_leaves_unprotected_or_breaks
+────────────
+     Summary [   1.646s] 13 tests run: 12 passed, 1 failed, 0 skipped
+        FAIL [   0.011s] ( 2/13) lesscode-core::step_guard only_the_revisions_module_starts_git
+error: test run failed
