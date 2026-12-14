@@ -4,6 +4,13 @@ Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java,
 
 ## Open work streams · owner direction, 2026-12-14
 
+**Current focus (2026-12-14): stream 2, AFL input generation.** The first
+comparison asks how many distinct held-out behavioral faults each strategy
+finds and reproduces under the same budget. The larger reply-loop case
+calls for six retries. At frozen revision 48010b5 the guide adapter passes
+its configured repair count to the real loop. A compiled seven-attempt
+control is the first execution check. [Evaluation protocol](prototype-gate.md#b-does-mutating-inputs-help)
+
 | Stream | Current evidence | Next outcome |
 | --- | --- | --- |
 | 1. C and C++ qualification | Partly complete on Linux. Clang resolved a C++ reference, a compiled C++ caller exercised a zlib C API, and a bounded C integer model produced a witness reproduced by the compiled dictionary-ID path. [Binding trial](sg9.md) and [integer trial](sg10.md) | Derive the modeled operation from source and check it against compiled behavior. Track C and C++ coverage and the crossing between them separately. |
