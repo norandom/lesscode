@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R271 Selected attempt survives record and guard (2026-12-14)
+## Latest · R272 Declared replay on the reply pair (2026-12-14)
+
+[Independent Rust replay](2026-12-14/31-declared-replay.md) refused a consistent wrong request on the first history. Both clean attempts passed and all earlier refusals held. Test Rust record and guard next.
+
+## R271 Selected attempt survives record and guard (2026-12-14)
 
 [The reply prototype](2026-12-14/30-selected-attempt-binding.md) accepted the clean bundle and refused 15 invalid cases at both boundaries, including the previous success after a failed retry. It still depends on reviewed outputs for one repair. The gate stays **revise**.
 

@@ -1,0 +1,49 @@
+--- a/bind.py
++++ b/bind.py
+@@ -16,2 +16,2 @@
+-reference = old / "repeat"
+-required = set(json.loads((reference / "manifest.json").read_bytes())["files"])
++required = set(("base.ir.json step.ir.json evidence.json inputs.json observed.json "
++                "predicted.json query.smt2 receipt.json solver.out values.json").split())
+@@ -62,13 +61,0 @@
+-def verify_outputs(raw, verdict, binaries):
+-    # The frozen, audited outputs are an oracle only for this exact specimen.
+-    require(set(raw) == required, "inventory")
+-    for name in sorted(required - {"receipt.json"}):
+-        require(raw[name] == (reference / name).read_bytes(), name)
+-    receipt = json.loads(raw["receipt.json"])
+-    expected = json.loads((reference / "receipt.json").read_bytes())
+-    for side in ("base", "step"):
+-        expected[side + "_binary"] = sha((binaries / (side + ".exe")).read_bytes())
+-    require(encode(receipt) == encode(expected), "receipt")
+-    require(verdict == (old / "repeat.native.json").read_bytes(), "native verdict")
+-
+-
+@@ -80,2 +67,3 @@
+-    verify_outputs(raw, native, proof)
+-    require(replay == (old / "baseline-repeat.jsonl").read_bytes(), "baseline replay")
++    from validate import verify_outputs
++    verify_outputs(raw, native, proof, replay)
++    (out / "latest-proof").write_text(proof.name)
+--- a/challenge.py
++++ b/challenge.py
+@@ -7 +7,3 @@
+-                  root, sha, spec, verify_outputs)
++                  root, sha, spec)
++from validate import verify_outputs
++from probes import challenge_replay
+@@ -140,2 +142,5 @@
+-    proof = next((root / "proofs").iterdir())
+-    raw = {p.name: p.read_bytes() for p in (old / "repeat").iterdir() if p.name != "manifest.json"}
++    proof = root / "proofs" / (out / "latest-proof").read_text()
++    raw = {p.name: p.read_bytes() for p in proof.iterdir()
++           if p.suffix in (".smt2", ".out", ".json")}
++    raw["evidence.json"] = (out / "selected/evidence.json").read_bytes()
++    baseline = (clean / "baseline.jsonl").read_bytes()
+@@ -146 +151,2 @@
+-    verify_outputs(raw, native, proof)
++    verify_outputs(raw, native, proof, baseline)
++    challenge_replay(raw, native, proof, baseline, judge)
+@@ -158 +164 @@
+-        result[name] = judge(verify_outputs, bad, native, proof)
++        result[name] = judge(verify_outputs, bad, native, proof, baseline)

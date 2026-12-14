@@ -490,3 +490,12 @@ The wrapper requires reviewed raw outputs from this exact pair. On the same
 pair, test whether the declaration and independent replay can replace those
 expected output bytes. Keep the existing controls and add an internally
 consistent wrong result. Leave adapter expansion and production tasks paused.
+
+### Declared replay result · 2026-12-14
+
+**Revise.** [R272](../../../docs/research/2026-12-14/31-declared-replay.md)
+replaced saved positive outputs with a declared inventory, source validation
+and Rust replay of both rebuilt programs. The consistent wrong request
+failed on [0]. Both clean attempts and all prior controls behaved as required.
+Under the [bounded research loop](research-loop.md), test Rust record and
+guard on the same attempts. Keep adapter expansion and production tasks paused.
