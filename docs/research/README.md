@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R245 Accounting recognition (2026-12-14)
+## Latest · R246 Dirty planning input (2026-12-14)
+
+[The private-layout comparison](2026-12-14/05-dirty-planning-input.md) issued a complete plan whose SMT classification and mutation run identified different bytes for the same helper.
+
+## R245 Accounting recognition (2026-12-14)
 
 [Native plan and check](2026-12-14/04-accounting-recognition.md) recognized the original, renamed and private layouts. The revised checker retained both reasons for refusing an unsupported edit.
 

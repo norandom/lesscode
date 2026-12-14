@@ -119,6 +119,10 @@ unapproved. Keep SG12 as historical evidence.
 
 #### What the plan covers
 
+[R246](../../../docs/research/2026-12-14/05-dirty-planning-input.md)
+observed divergent source identities for a dirty measurement helper in
+a completed SG14 plan. The dirty-input requirement below remains open.
+
 Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their
 paths and content. Reject a dirty planning input. Include the adapter and
