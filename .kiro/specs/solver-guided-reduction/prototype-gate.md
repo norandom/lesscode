@@ -360,3 +360,10 @@ platform checks remain open. See the [generated provisional design](design.md).
 qualifies a second Rust responsibility for a future paired trial. Four
 observable edits passed the ordinary suite and the median uniform batch
 detected two. Paired hybrid transfer and end-to-end reduction remain open.
+
+### Paired stream comparison search · 2026-12-14
+
+**Revise.** [R255](../../../docs/research/2026-12-14/14-stream-training-transfer.md)
+replayed all 80 solver assignments and exposed the training edit in all 20
+seeds. With room on the four-edit panel, feedback changed held-out yield by
+−2.5 points (paired interval −12.5 to +7.5). Keep the guided hybrid as control.

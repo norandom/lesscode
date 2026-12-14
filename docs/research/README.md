@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R254 Stream-comparison panel qualification (2026-12-14)
+## Latest · R255 Training transfer to stream comparison (2026-12-14)
+
+[The paired trial](2026-12-14/14-stream-training-transfer.md) confirmed the training witness in all 20 seeds. Held-out yield was 55/80 with the guided control and 53/80 with feedback.
+
+## R254 Stream-comparison panel qualification (2026-12-14)
 
 [Four held-out edits](2026-12-14/13-stream-panel-qualification.md) survived the ordinary suite. Across 20 random calibration batches the median yield was two edits.
 

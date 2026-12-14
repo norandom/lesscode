@@ -1,0 +1,77 @@
+{
+  "distinct_pairs": 2420,
+  "deltas": [
+    -25,
+    0,
+    25,
+    25,
+    -25,
+    0,
+    25,
+    25,
+    -25,
+    0,
+    -25,
+    -25,
+    0,
+    0,
+    -25,
+    0,
+    0,
+    25,
+    -50,
+    25
+  ],
+  "gain_points": -2.5,
+  "interval": [
+    -12.5,
+    7.5
+  ],
+  "passes": false,
+  "control": {
+    "hits": {
+      "byte_count": 6,
+      "line_multiplicity": 9,
+      "sink_multiplicity": 20,
+      "finding_order": 20
+    },
+    "median_first_when_hit": {
+      "byte_count": 34.0,
+      "line_multiplicity": 20,
+      "sink_multiplicity": 2.0,
+      "finding_order": 3.0
+    },
+    "total": {
+      "z3": 40,
+      "training": 0,
+      "changed": 0,
+      "clean": 1320,
+      "duplicates": 7,
+      "witness_parent_uses": 21
+    },
+    "median_cells": 81.5
+  },
+  "feedback": {
+    "hits": {
+      "byte_count": 6,
+      "line_multiplicity": 7,
+      "sink_multiplicity": 20,
+      "finding_order": 20
+    },
+    "median_first_when_hit": {
+      "byte_count": 20.0,
+      "line_multiplicity": 27,
+      "sink_multiplicity": 2.0,
+      "finding_order": 3.5
+    },
+    "total": {
+      "z3": 40,
+      "training": 20,
+      "changed": 20,
+      "clean": 1300,
+      "duplicates": 14,
+      "witness_parent_uses": 25
+    },
+    "median_cells": 76.5
+  }
+}
