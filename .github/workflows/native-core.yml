@@ -161,6 +161,10 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         shell: pwsh
         run: python verification/stream-study/native.py search
+      - name: Run released plan, check, record and guard on native binaries
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        shell: pwsh
+        run: python verification/stream-study/lifecycle.py
       - name: Preserve native research evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

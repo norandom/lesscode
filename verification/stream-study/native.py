@@ -102,7 +102,11 @@ def cstudy():
         for unit in objects:
             run(["clang","-std=c11",*flags,"-c",unit+".c","-o",unit+".o"],path)
         obj = [name+".o" for name in objects]
-        run(["clang++","-std=c++17",*flags,base/"dictionary.cc",*obj,"-o","dict"+EXT],path)
+        if WIN:
+            # Use the C++ driver paired with the Visual Studio STL on this runner.
+            run(["cl.exe","/nologo","/std:c++17","/EHsc","/O2","/I.",base/"dictionary.cc",*obj,"/Fe:dict.exe"],path)
+        else:
+            run(["clang++","-std=c++17",*flags,base/"dictionary.cc",*obj,"-o","dict"],path)
         run(["clang","-std=c11",*flags,"test/example.c",*obj,"-o","example"+EXT],path)
         with (OUT/f"{name}.example").open("wb") as f:
             statuses[name] = subprocess.run([str(path/("example"+EXT))],cwd=path,stdout=f,stderr=subprocess.STDOUT).returncode
