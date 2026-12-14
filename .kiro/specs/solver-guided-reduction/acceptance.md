@@ -152,3 +152,7 @@ adds compiler-derived Linux C semantics with a real C++ replay. [R260](../../../
 adds a distinct accepted Rust candidate through a supplied solver criterion.
 [R258](../../../docs/research/2026-12-14/17-line-set-paired-search.md)
 did not meet the scheduler adoption threshold. These decisions are independent.
+
+### Adoption decision · 2026-12-14
+
+**Stop unattended acceptance and packaging of the R267 stream grouping criterion in its current form.** [R268](../../../docs/research/2026-12-14/27-stream-criterion-adoption-decision.md) reproduced a complete released CLI false acceptance on 314/441 public inputs. Both challenged programs produced the identical clean query. A generated public-output pin made the CLI refuse the identical faulty source and accept the clean repair. Keep the grouping comparison diagnostic; further release consideration requires coverage of observable effects outside its current instruction slice. The overall gate remains **revise**.

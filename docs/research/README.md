@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R267 Released two-sided compiler criterion (2026-12-14)
+## Latest · R268 Stop unattended stream-criterion adoption (2026-12-14)
+
+[The adoption challenge](2026-12-14/27-stream-criterion-adoption-decision.md) found a reduction that passed all eight released checks and changed 314 public outputs. A regression test generated from one event reversed the false acceptance and preserved the clean reduction.
+
+## R267 Released two-sided compiler criterion (2026-12-14)
 
 [The released CLI trial](2026-12-14/26-released-compiler-criterion.md) accepted the compiler-checked stream reduction, refused an unsupported reader at the criterion and rejected stale base and candidate inputs.
 

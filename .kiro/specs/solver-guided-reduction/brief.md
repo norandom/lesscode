@@ -82,3 +82,7 @@ under Wine. The native-platform qualification remains separate.
 [R266](../../../docs/research/2026-12-14/25-two-sided-stream-grouping.md) extracted the original vector-map writes, key union, missing defaults and concatenating closures. Its comparison with the independently extracted paired-map candidate agreed on 441 complete groupings and was UNSAT through three events per input side. Three altered bindings yielded replayed differences. Installed integration and general lowering remain open. Global gate **revise**.
 
 [R267](../../../docs/research/2026-12-14/26-released-compiler-criterion.md) executed the revision-bound two-sided compiler criterion through the released Linux step lifecycle. All eight clean checks passed, an unsupported reader failed the criterion, and guard refused stale base and candidate inputs. Native provisioning and automatic selection remain open. Global gate **revise**.
+
+### Adoption decision · 2026-12-14
+
+**Stop unattended acceptance and packaging of the R267 stream grouping criterion in its current form.** [R268](../../../docs/research/2026-12-14/27-stream-criterion-adoption-decision.md) reproduced a complete released CLI false acceptance on 314/441 public inputs. Both challenged programs produced the identical clean query. A generated public-output pin made the CLI refuse the identical faulty source and accept the clean repair. Keep the grouping comparison diagnostic; further release consideration requires coverage of observable effects outside its current instruction slice. The overall gate remains **revise**.

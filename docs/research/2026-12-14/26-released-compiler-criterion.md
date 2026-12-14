@@ -31,3 +31,7 @@ The full CLI checks and direct-command controls have different evidence. The [ve
 From the repository root, set TRIAL to a fresh absolute scratch directory under the lesscode cache and run `bash docs/research/2026-12-14/sg35/run.sh`. The [receipt archive](sg35/receipts.tar.xz) retains the Git history, declaration, plan, test logs, measured scopes, verdicts, ledger, source snapshots, compiler slices, queries, proof receipts and guard logs.
 
 Guard checks recorded revision inputs. The fresh compilation and solver execution happen during check. The CLI records the criterion command and its result; the detailed compiler proof is retained by the research harness. The criterion requires the external Python harness, compiler, solver, pinned fixture, shared repository and frozen compiler structure. This qualification covers Linux x86-64. The earlier hosted runs used the previous supplied-model criterion. The [prototype gate](../../../.kiro/specs/solver-guided-reduction/prototype-gate.md) stays **revise**. Native provisioning and automatic selection of this compiler-derived criterion remain open.
+
+### Dated amendment · 2026-12-14
+
+[R268](27-stream-criterion-adoption-decision.md) supersedes the proposed move toward automatic selection and provisioning of this checker. The released workflow accepted a different source that dropped public findings on 314 of 441 inputs. Preserve the clean R267 result and restrict this criterion to a grouping diagnostic.
