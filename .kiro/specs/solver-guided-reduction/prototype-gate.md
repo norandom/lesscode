@@ -374,3 +374,10 @@ seeds. With room on the four-edit panel, feedback changed held-out yield by
 found 60 mixed classes even after adding line counts and distinct-line
 counts on the exhaustively replayed bounded z sink. The archive alone
 showed zero such classes. A search-yield claim requires fresh held-out evidence.
+
+### Line-set observation and fresh evaluation · 2026-12-14
+
+**Revise.** [R257](../../../docs/research/2026-12-14/16-line-set-observation-freeze.md)
+qualified the clean line-set bit on 24,336 bounded commutative pairs and
+1,284 qualification cases. Four new edits survived the ordinary tests.
+Their paired search comparison remains pending.

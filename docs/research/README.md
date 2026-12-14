@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R256 Line-history collisions in stream feedback (2026-12-14)
+## Latest · R257 Line-set observation and fresh panel freeze (2026-12-14)
+
+[Qualification](2026-12-14/16-line-set-observation-freeze.md) validated the clean line-set bit and four fresh edits. Uniform calibration detected a median of two edits per 64 calls.
+
+## R256 Line-history collisions in stream feedback (2026-12-14)
 
 [Native replay](2026-12-14/15-stream-line-history.md) found that line counts and distinct-line counts separated the archived examples but still merged exposing and non-exposing inputs on the bounded commutative sink.
 
