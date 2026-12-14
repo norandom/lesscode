@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R255 Training transfer to stream comparison (2026-12-14)
+## Latest · R256 Line-history collisions in stream feedback (2026-12-14)
+
+[Native replay](2026-12-14/15-stream-line-history.md) found that line counts and distinct-line counts separated the archived examples but still merged exposing and non-exposing inputs on the bounded commutative sink.
+
+## R255 Training transfer to stream comparison (2026-12-14)
 
 [The paired trial](2026-12-14/14-stream-training-transfer.md) confirmed the training witness in all 20 seeds. Held-out yield was 55/80 with the guided control and 53/80 with feedback.
 

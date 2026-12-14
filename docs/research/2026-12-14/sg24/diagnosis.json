@@ -1,0 +1,481 @@
+{
+  "archived_clean_rows": 2620,
+  "checked_cell_rows": 2640,
+  "validated_line_histories": 156,
+  "unique_pairs": 26584,
+  "output_sha256": {
+    "clean": "29ef1f3a2bfbbfd56c539e8fd7294e5be3f064be9cc5dbf8f5f8f54e566752fa",
+    "equivalent": "29ef1f3a2bfbbfd56c539e8fd7294e5be3f064be9cc5dbf8f5f8f54e566752fa",
+    "line_multiplicity": "b687be75538c6210c42251ae2aefd07aac10770c7aa28db0570f0ce5dd910030"
+  },
+  "archive": {
+    "pairs": 2420,
+    "positives": 28,
+    "partitions": {
+      "original": {
+        "classes": 1720,
+        "mixed": 10,
+        "inputs_in_mixed": 35,
+        "positives_in_mixed": 10,
+        "witness": {
+          "positive": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "a\n",
+                "actual": "a\na"
+              }
+            ],
+            "edited": []
+          },
+          "negative": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "é"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": ""
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "é",
+                "actual": "a"
+              }
+            ],
+            "edited": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "é",
+                "actual": "a"
+              }
+            ]
+          }
+        }
+      },
+      "line_counts": {
+        "classes": 1848,
+        "mixed": 1,
+        "inputs_in_mixed": 4,
+        "positives_in_mixed": 1,
+        "witness": {
+          "positive": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": ""
+                },
+                {
+                  "seq": 3,
+                  "sink": "z",
+                  "payload": "a\n"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 3,
+                  "sink": "z",
+                  "payload": "aa"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "aa\n",
+                "actual": "aa\naa"
+              }
+            ],
+            "edited": []
+          },
+          "negative": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": ""
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "é"
+                },
+                {
+                  "seq": 3,
+                  "sink": "z",
+                  "payload": "aa"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": ""
+                },
+                {
+                  "seq": 3,
+                  "sink": "z",
+                  "payload": "aa"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "éaa",
+                "actual": "a\naa"
+              }
+            ],
+            "edited": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "éaa",
+                "actual": "a\naa"
+              }
+            ]
+          }
+        }
+      },
+      "distinct_counts": {
+        "classes": 1859,
+        "mixed": 0,
+        "inputs_in_mixed": 0,
+        "positives_in_mixed": 0
+      },
+      "identity": {
+        "classes": 2420,
+        "mixed": 0,
+        "inputs_in_mixed": 0,
+        "positives_in_mixed": 0
+      }
+    }
+  },
+  "exhaustive_z": {
+    "pairs": 24336,
+    "positives": 324,
+    "partitions": {
+      "original": {
+        "classes": 120,
+        "mixed": 29,
+        "inputs_in_mixed": 21896,
+        "positives_in_mixed": 324,
+        "witness": {
+          "positive": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "a",
+                "actual": "a\na"
+              }
+            ],
+            "edited": []
+          },
+          "negative": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": ""
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": ""
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "",
+                "actual": "a"
+              }
+            ],
+            "edited": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "",
+                "actual": "a"
+              }
+            ]
+          }
+        }
+      },
+      "line_counts": {
+        "classes": 374,
+        "mixed": 68,
+        "inputs_in_mixed": 7436,
+        "positives_in_mixed": 324,
+        "witness": {
+          "positive": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "a",
+                "actual": "a\na"
+              }
+            ],
+            "edited": []
+          },
+          "negative": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "aa"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "aa",
+                "actual": "a\na"
+              }
+            ],
+            "edited": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "aa",
+                "actual": "a\na"
+              }
+            ]
+          }
+        }
+      },
+      "distinct_counts": {
+        "classes": 519,
+        "mixed": 60,
+        "inputs_in_mixed": 2191,
+        "positives_in_mixed": 296,
+        "witness": {
+          "positive": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "a",
+                "actual": "a\na"
+              }
+            ],
+            "edited": []
+          },
+          "negative": {
+            "input": [
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "aa"
+                }
+              ],
+              [
+                {
+                  "seq": 1,
+                  "sink": "z",
+                  "payload": "a\n"
+                },
+                {
+                  "seq": 2,
+                  "sink": "z",
+                  "payload": "a"
+                }
+              ]
+            ],
+            "clean": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "aa",
+                "actual": "a\na"
+              }
+            ],
+            "edited": [
+              {
+                "sink": "z",
+                "kind": "ContentMismatch",
+                "witness": "Commutative sink 'z' content mismatch",
+                "expected": "aa",
+                "actual": "a\na"
+              }
+            ]
+          }
+        }
+      },
+      "identity": {
+        "classes": 24336,
+        "mixed": 0,
+        "inputs_in_mixed": 0,
+        "positives_in_mixed": 0
+      }
+    }
+  }
+}

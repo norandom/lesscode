@@ -367,3 +367,10 @@ detected two. Paired hybrid transfer and end-to-end reduction remain open.
 replayed all 80 solver assignments and exposed the training edit in all 20
 seeds. With room on the four-edit panel, feedback changed held-out yield by
 −2.5 points (paired interval −12.5 to +7.5). Keep the guided hybrid as control.
+
+### Line-history diagnosis · 2026-12-14
+
+**Revise.** [R256](../../../docs/research/2026-12-14/15-stream-line-history.md)
+found 60 mixed classes even after adding line counts and distinct-line
+counts on the exhaustively replayed bounded z sink. The archive alone
+showed zero such classes. A search-yield claim requires fresh held-out evidence.
