@@ -381,3 +381,10 @@ showed zero such classes. A search-yield claim requires fresh held-out evidence.
 qualified the clean line-set bit on 24,336 bounded commutative pairs and
 1,284 qualification cases. Four new edits survived the ordinary tests.
 Their paired search comparison remains pending.
+
+### Paired line-set admission · 2026-12-14
+
+**Revise.** [R258](../../../docs/research/2026-12-14/17-line-set-paired-search.md)
+completed the comparison frozen in R257. Four of 20 seeds admitted one
+extra parent each. Control detected 56/80 and treatment 55/80 seed–edit
+combinations. Keep the existing guided hybrid.

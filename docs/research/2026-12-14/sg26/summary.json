@@ -1,0 +1,60 @@
+{
+  "pairs": 1362,
+  "deltas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -25,
+    0,
+    0,
+    0
+  ],
+  "gain_points": -1.25,
+  "interval_points": [
+    -3.75,
+    0
+  ],
+  "passes": false,
+  "control": {
+    "detections": {
+      "terminal_separator": 10,
+      "sorted_witness": 19,
+      "suffix_as_prefix": 16,
+      "empty_order_events": 11
+    },
+    "extra_admissions": 0,
+    "extra_admission_seeds": 0,
+    "duplicates": 16,
+    "solver_parent_uses": 25,
+    "median_cells": 79.0,
+    "median_elapsed_ms": 62.366513
+  },
+  "line_set": {
+    "detections": {
+      "terminal_separator": 10,
+      "sorted_witness": 19,
+      "suffix_as_prefix": 16,
+      "empty_order_events": 10
+    },
+    "extra_admissions": 4,
+    "extra_admission_seeds": 4,
+    "duplicates": 15,
+    "solver_parent_uses": 26,
+    "median_cells": 79.5,
+    "median_elapsed_ms": 62.367185000000006
+  },
+  "median_paired_extra_ms": -0.3876805
+}

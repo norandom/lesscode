@@ -1,0 +1,82 @@
+--- search.py
++++ search.py
+@@ -6,0 +7 @@
++import time
+@@ -106 +107,2 @@
+-def trial(seed, arm, clean, training, queue, log):
++def trial(seed, arm, binary, queue, log, timings):
++    start = time.monotonic_ns()
+@@ -109,2 +111 @@
+-    pending = None
+-    used = False
++    line_keys = set()
+@@ -113 +113,0 @@
+-        binary = clean
+@@ -117,11 +116,0 @@
+-        elif pending:
+-            kind, parent, sink, previous = pending
+-            pending = None
+-            word = [list(side) for side in parent]
+-            if kind == "train":
+-                binary = training
+-            else:
+-                e = next(e for e in reversed(word[1]) if e // 5 == sink)
+-                if len(word[1]) == 3:
+-                    word[1].pop(0)
+-                word[1].append(e)
+@@ -142,0 +132,5 @@
++        bit = None
++        if arm == "line_set":
++            value, response = response.split("\t", 1)
++            assert value in ("0", "1")
++            bit = value == "1"
+@@ -149,17 +143,12 @@
+-        admitted = False
+-        if kind == "train":
+-            if digest != previous:
+-                pending = ("follow", word, sink, digest)
+-        else:
+-            public = {(r["sink"], r["kind"]) for r in result}
+-            admitted = charge < 1 or bool(observed-seen or public-findings)
+-            if admitted:
+-                assert exchange(queue, "add " + json.dumps(word)) == "ok"
+-            seen.update(observed)
+-            findings.update(public)
+-            if arm == "feedback" and not used and 0 < charge < 30:
+-                for s, b, c, _ in sorted(observed):
+-                    if c and not b and any(r["sink"] == SINKS[s] for r in result):
+-                        pending = ("train", word, s, digest)
+-                        used = True
+-                        break
++        public = {(r["sink"], r["kind"]) for r in result}
++        admitted = charge < 1 or bool(observed-seen or public-findings)
++        if arm == "line_set":
++            z_cell = next(cell for cell in observed if cell[0] == 2)
++            line_key = (z_cell, bit)
++            admitted = admitted or line_key not in line_keys
++            line_keys.add(line_key)
++        if admitted:
++            assert exchange(queue, "add " + json.dumps(word)) == "ok"
++        seen.update(observed)
++        findings.update(public)
++        print(json.dumps([seed, arm, charge, time.monotonic_ns()-start]), file=timings)
+@@ -167 +156 @@
+-                              goal=goal, parent=parent, cells=sorted(observed), digest=digest, admitted=admitted)),
++                              goal=goal, parent=parent, cells=sorted(observed), digest=digest, bit=bit, admitted=admitted)),
+@@ -171,3 +160,3 @@
+-with open("results/streams.jsonl", "w") as log, process("./clean-trace") as clean:
+-    for seed in range(16300, 16320):
+-        arms = ["control", "feedback"][::1 if seed % 2 == 0 else -1]
++with open("results/streams.jsonl", "w") as log, open("results/timings.jsonl", "w") as timings:
++    for seed in range(16600, 16620):
++        arms = ["control", "line_set"][::1 if seed % 2 == 0 else -1]
+@@ -175,6 +164,3 @@
+-            with process("queue/target/debug/sg20-hybrid") as queue:
+-                if arm == "feedback":
+-                    with process("./training-trace") as training:
+-                        trial(seed, arm, clean, training, queue, log)
+-                else:
+-                    trial(seed, arm, clean, None, queue, log)
++            path = "./clean-trace" if arm == "control" else "./line-trace"
++            with process(path) as binary, process("queue/target/debug/sg20-hybrid") as queue:
++                trial(seed, arm, binary, queue, log, timings)
