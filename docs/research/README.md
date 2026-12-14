@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R266 Two-sided Rust stream grouping (2026-12-14)
+## Latest · R267 Released two-sided compiler criterion (2026-12-14)
+
+[The released CLI trial](2026-12-14/26-released-compiler-criterion.md) accepted the compiler-checked stream reduction, refused an unsupported reader at the criterion and rejected stale base and candidate inputs.
+
+## R266 Two-sided Rust stream grouping (2026-12-14)
 
 [The baseline and candidate comparison](2026-12-14/25-two-sided-stream-grouping.md) found identical groups on 441 inputs and no bounded symbolic difference. Three changed bindings yielded public and symbolic differences.
 
