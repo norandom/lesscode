@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R262 Native Windows and macOS verification (2026-12-14)
+## Latest · R263 Source-derived stream fold (2026-12-14)
+
+[The Rust loop experiment](2026-12-14/22-source-derived-stream-fold.md) derived three replayed counterexamples and detected 480 mismatches when the clean model was applied to the wrong binary.
+
+## R262 Native Windows and macOS verification (2026-12-14)
 
 [Hosted verification](2026-12-14/21-native-platform-verification.md) replays the byte-order, paired-search and Rust stream studies on two native x64 hosts.
 

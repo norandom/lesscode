@@ -72,3 +72,5 @@ under Wine. The native-platform qualification remains separate.
 ### Native hosted replication · 2026-12-14
 
 [R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. Both x64 hosts reproduced the compiler-derived byte-order checks, the 2,640 paired decisions and the 26,584 compiled Rust comparisons. Retain the guided control. Production adoption still requires automatic derivation and deployment evidence.
+
+[R263](../../../docs/research/2026-12-14/22-source-derived-stream-fold.md) derived the per-sink fold from two recognized Rust update loops inside pinned layouts. Three adverse solver inputs changed compiled public outputs. The installed planner, general binding extraction and deployment remain open. The gate stays **revise**.

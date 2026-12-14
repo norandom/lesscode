@@ -414,3 +414,5 @@ GNU target. The PE binaries ran under Wine. Global gate **revise**.
 ### Native hosted replication · 2026-12-14
 
 [R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. The native C/C++ and paired-search checks reproduced the qualified behavior on Windows x64 and Intel macOS. Installed automatic derivation and deployment remain open. Global gate **revise**.
+
+[R263](../../../docs/research/2026-12-14/22-source-derived-stream-fold.md) derived the per-sink fold from two recognized Rust update loops inside pinned layouts. Three adverse solver inputs changed compiled public outputs. The installed planner, general binding extraction and deployment remain open. The gate stays **revise**.
