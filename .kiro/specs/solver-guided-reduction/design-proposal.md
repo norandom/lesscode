@@ -130,8 +130,10 @@ The plan still completed, and its mutation receipt matched the working
 test tree. Check the selected test paths and bytes against the same
 base before mutation work. [R249](../../../docs/research/2026-12-14/08-selected-test-preflight.md)
 refused edits, additions and deletions under the selected test prefix before
-mutation work and accepted the unrelated edit. Consistency during the run
-remains open.
+mutation work and accepted the unrelated edit. [R250](../../../docs/research/2026-12-14/09-snapshot-plan.md)
+ran the driver and function analysis from the classified commit. Its plan
+matched the clean control after a live integration test changed and failed
+to build. The six controls cover a fresh plan on one plain-file specimen.
 
 Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their

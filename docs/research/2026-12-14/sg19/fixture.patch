@@ -1,0 +1,19 @@
+--- a/native/src/step/plan.rs
++++ b/native/src/step/plan.rs
+@@ -231,6 +231,16 @@
+         if !copy.skipped.is_empty() {
+             return Err(format!("unsupported entries in planning snapshot: {:?}", copy.skipped));
+         }
++        if std::env::var_os("SG19_CHANGED_FIXTURE").is_some() {
++            let fixture = std::path::Path::new("/trial/src");
++            if config.source_root != fixture || !snapshot.join("model/tests/measure.rs").is_file() {
++                return Err("SG19 requires the isolated specimen and its captured test".into());
++            }
++            use std::io::Write;
++            let mut file = std::fs::OpenOptions::new().append(true)
++                .open(fixture.join("model/tests/measure.rs")).map_err(|e| e.to_string())?;
++            writeln!(file, "compile_error!(\"SG19 live checkout control\");").map_err(|e| e.to_string())?;
++        }
+         measured.source_root = snapshot;
+         mutation_work = args.work.join("mutations");
+     }

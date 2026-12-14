@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R249 Selected test preflight (2026-12-14)
+## Latest · R250 Snapshot planning (2026-12-14)
+
+[All six snapshot controls passed](2026-12-14/09-snapshot-plan.md). A late edit stopped the live test from compiling while the plan reproduced all 27 committed mutation outcomes.
+
+## R249 Selected test preflight (2026-12-14)
 
 [Five plan controls](2026-12-14/08-selected-test-preflight.md) show that the research preflight refused edited, added and deleted selected tests before mutation work. The clean and unrelated-file controls produced matching results.
 

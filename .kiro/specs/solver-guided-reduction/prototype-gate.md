@@ -326,3 +326,14 @@ refused a selected test edit, addition and deletion before mutation work.
 The clean and unrelated controls agreed on the committed test digest and
 all 27 mutation outcomes. The next trial should place a repeatable test
 change between preflight and the driver’s later read.
+
+## Planning from the classified commit · 2026-12-14
+
+**Revise.** [R250](../../../docs/research/2026-12-14/09-snapshot-plan.md)
+closes the selected-test timing question for the private accounting specimen.
+All six controls passed. A change to the original checkout after capture
+left all 331 captured files and 27 mutation outcomes consistent with the
+base. The accounting benefit remains the scoped R243 result. Keep the
+product decision tied to its whole-replacement and behavioral evidence;
+production approval, external build inputs and the later lifecycle commands
+have separate gates.
