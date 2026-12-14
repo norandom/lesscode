@@ -476,3 +476,17 @@ Record and guard each accepted five invalid evidence sets, including a previous
 attempt on identical source. Stop expansion. Use the retained cases to test
 [attempt and manifest binding](design-proposal.md#what-travels-with-an-accepted-step)
 before considering a broader adapter. Production tasks remain pending.
+
+### Selected attempt result · 2026-12-14
+
+**Revise.** [R271](../../../docs/research/2026-12-14/30-selected-attempt-binding.md)
+tested the [receipt contract](design-proposal.md#what-travels-with-an-accepted-step)
+on the pinned reply repair. The research invoker selected each check before
+launch. Record appended once and guard accepted the clean commit. Both
+refused all 15 invalid cases, including the complete previous success after
+a failed retry. The released commands remain unchanged.
+
+The wrapper requires reviewed raw outputs from this exact pair. On the same
+pair, test whether the declaration and independent replay can replace those
+expected output bytes. Keep the existing controls and add an internally
+consistent wrong result. Leave adapter expansion and production tasks paused.

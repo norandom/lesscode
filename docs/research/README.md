@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R270 Reply-loop transfer and evidence failures (2026-12-14)
+## Latest · R271 Selected attempt survives record and guard (2026-12-14)
+
+[The reply prototype](2026-12-14/30-selected-attempt-binding.md) accepted the clean bundle and refused 15 invalid cases at both boundaries, including the previous success after a failed retry. It still depends on reviewed outputs for one repair. The gate stays **revise**.
+
+## R270 Reply-loop transfer and evidence failures (2026-12-14)
 
 [The reply-loop trial](2026-12-14/29-reply-loop-transfer.md) refused all five faulty edits and accepted the smaller repair. Record and guard accepted five invalid evidence sets, including an earlier attempt on identical source. The gate stays **revise**.
 
