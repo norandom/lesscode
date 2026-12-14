@@ -193,3 +193,5 @@ to supply the expected values. [R241](../../../docs/research/2026-12-13/19-reduc
 makes independent registration optional. The ordinary workflow compares
 the result with the run it requested. It makes no claim about a compromised
 producer rewriting both the expectation and the result.
+
+See the [bounded design review](prototype-gate.md#bounded-design-review--2026-12-14) for the evidence and remaining gaps.

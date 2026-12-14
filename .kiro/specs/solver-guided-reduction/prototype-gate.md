@@ -244,3 +244,49 @@ Review the [proposal](design-proposal.md#smt-evidence-review) against
 the approved requirements, identifying where recognition depends on a
 fixed specimen and which installed workflows remain unverified. Keep
 phase approvals separate from individual candidate outcomes.
+
+## Bounded design review · 2026-12-14
+
+**Revise.** Inline review of the [proposal](design-proposal.md#smt-evidence-review)
+against the [approved requirements](requirements.md) at 024cc59. The patched
+Rust workflow can detect and replay a regression on the frozen loop. The
+ordinary CLI still lacks evidence that it can recognize the same responsibility
+after a harmless source change. Design approval and production tasks remain
+pending. This review uses existing results only.
+
+### What the candidate established
+
+The [seven-file scope](../../../docs/research/2026-12-13/sg12/config.json)
+covers the measurement command and guard callers. Both reach `measure`,
+which invokes `with_repairs`. A failed request affects the stop decision
+but supplies no reply to bill. The [shared counter](../../../docs/research/2026-12-13/sg4/candidate.patch)
+removes a duplicate outcome match and adds unstarted trials only after
+the loop. It introduces a dependency from measurement back to guard.
+
+For requirements 8.1–8.3, [SG4](../../../docs/research/2026-12-13/07-shared-trial-counter.md)
+met its scoped objective. [SG12](../../../docs/research/2026-12-13/15-native-step-smt.md)
+measured 15,044 to 15,009 tokens across the seven files. Count the same
+35-token saving once. Preserve the earlier result and the
+[decision rule](acceptance.md#reduction-decision). These replay trials
+supply no new paired fault-survivor comparison or adoption decision.
+
+### Which parts of the design have evidence
+
+| Requirements | Demonstrated boundary | What remains open |
+| --- | --- | --- |
+| 1.1–1.4, 2.1 | In the [SG12 patch](../../../docs/research/2026-12-13/sg12/native.patch), plan checks Rust, scope membership and the working SHA-256 of `model/src/measure.rs`. Check tests a fixed Git blob in the base tree. | The two predicates can disagree on a dirty or excluded file. Neither resolves callers, retry edges or arithmetic from the planned closure. Require the same classification from the pinned base at both stages. |
+| 2.2–2.3, 3.1–3.3 | [SG7](sg7.md) supplies the event mapping. SG12 rejected a shared prediction error and found 180 divergent histories despite green tests. All three witnesses replayed after repair and all 1,365 histories agreed. | The [shell criterion](../../../docs/research/2026-12-13/sg11/criterion.sh) installs an observer and builds each arm. Automatic Rust driver generation, source spans and compatibility with other report formats remain open. Keep full trace checks alongside integer predictions. |
+| 5.1 | [SG13](../../../docs/research/2026-12-13/18-smt-checkout.md) passed 16 controls, including rejection of A's entire bundle when B was expected for identical source. | The producer supplied the expectation. The invoking step still needs to retain it through record and guard. If B fails, A must stay invalid. A missing expectation blocks acceptance. [Independent registration is optional](../../../docs/research/2026-12-13/19-reduction-decision.md). |
+| 5.2–5.4, 6.1–6.4 | [SG11](sg11.md) reached Z3 via an explicit criterion. SG12 replaced the launcher with a patched binary. SG13 exercised Git verification in another checkout. | Verify the packaged installer and ordinary skill handoff on Linux, macOS and Windows without Python or Cargo for the tool. Include all five skills, repeat install, local edits, v2.5.1 upgrade, endpoint setup, opt-out, missing solver, stale evidence and real refusal, repair and replay. Separate specimen build tools from installer dependencies. |
+| 4.1–4.3, 7.1–7.2 | Exhaustive replay checks a fixed domain. | It cannot rank mutation strategies or justify LibAFL adoption. Keep matched budgets, per-input observations and held-out comparisons separate from scheduling SMT. |
+| 9.1–9.2 | This workflow exercised Rust on Linux. | Preserve the [target assessments](targets.md). No transfer to Java, JavaScript, Python, TypeScript, C, C++ or mixed execution follows from this loop. |
+
+### Next bounded question
+
+Can plan and check recognize the same operation without a specimen hash?
+Keep the four events, lengths zero through five and one repair. Compare the
+original and a harmless renamed baseline with the same callers. Both should
+schedule the obligation before solver preflight. Excluding a required helper
+must expose incomplete coverage. An unresolved write introduced after planning
+must invalidate the check without dropping the obligation. Reject a design
+that silently skips any required check. Freeze these cases before execution.
