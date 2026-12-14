@@ -2,6 +2,25 @@
 
 Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java, JavaScript, Python, Rust and TypeScript, individually and in mixed projects. No language is the default.
 
+## Open work streams · owner direction, 2026-12-14
+
+| Stream | Current evidence | Next outcome |
+| --- | --- | --- |
+| 1. C and C++ qualification | Partly complete on Linux. Clang resolved a C++ reference, a compiled C++ caller exercised a zlib C API, and a bounded C integer model produced a witness reproduced by the compiled dictionary-ID path. [Binding trial](sg9.md) and [integer trial](sg10.md) | Derive the modeled operation from source and check it against compiled behavior. Track C and C++ coverage and the crossing between them separately. |
+| 2. AFL input generation | The Rust LibAFL and Z3 comparison is specified. The matched-budget input-generation and hybrid-feedback trials remain unrun. [Comparison protocol](prototype-gate.md#c-native-deployment-and-hybrid-feedback-amendment--2026-12-13) | Measure the additional held-out faults found and replayed under the same budget as the simpler controls. Use the result to decide whether to adopt LibAFL. |
+| 3. Build and test different code | Follow-on work. The current [snapshot trial](../../../docs/research/2026-12-14/09-snapshot-plan.md) establishes input consistency for one Rust accounting specimen. | Apply the available workflow to different real code. Build the baseline and candidate, run their tests, and report which behavior, solver checks and reduction results reproduce on that code. |
+
+SMT verification was prioritized because an agent can describe a problem as
+“solved” without invoking a solver. A claim that SMT ran must identify the
+actual solver and version, link the executed query and its result to the
+checked revision and bounds, and give the concrete replay for a reported
+counterexample. Report missing execution evidence as unverified. Distinguish
+a declared solver hook, a verified prototype invocation and an installed
+workflow that invokes it automatically. The [ordinary step trial](sg11.md)
+records what was demonstrated with a declared criterion.
+
+## Original research questions
+
 Complete the connection between the [corrective port](../../task_75_handover.md)
 and an ordinary checked edit. An agent should be able to consolidate a scattered
 rule, learn exactly which input breaks a faulty attempt, repair the edit and
