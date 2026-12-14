@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R248 Selected test input (2026-12-14)
+## Latest · R249 Selected test preflight (2026-12-14)
+
+[Five plan controls](2026-12-14/08-selected-test-preflight.md) show that the research preflight refused edited, added and deleted selected tests before mutation work. The clean and unrelated-file controls produced matching results.
+
+## R248 Selected test input (2026-12-14)
 
 [Three plan controls](2026-12-14/07-selected-test-input.md) show that the planner accepted an edited integration test and recorded its working bytes. The clean and unrelated controls matched the committed test tree.
 

@@ -318,3 +318,11 @@ the same prototype accepted a dirty selected integration test. Its mutation
 receipt used the working test digest. Trial a preflight that checks selected
 test membership and bytes against the resolved base. Concurrent edits
 remain open.
+
+## Selected test preflight · 2026-12-14
+
+**Revise.** The [R249 prototype](../../../docs/research/2026-12-14/08-selected-test-preflight.md)
+refused a selected test edit, addition and deletion before mutation work.
+The clean and unrelated controls agreed on the committed test digest and
+all 27 mutation outcomes. The next trial should place a repeatable test
+change between preflight and the driver’s later read.

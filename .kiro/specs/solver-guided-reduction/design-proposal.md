@@ -128,7 +128,10 @@ helper and accepted an unrelated edit.
 then changed a selected integration test with all seven sources fixed.
 The plan still completed, and its mutation receipt matched the working
 test tree. Check the selected test paths and bytes against the same
-base before mutation work. Consistency during the run remains open.
+base before mutation work. [R249](../../../docs/research/2026-12-14/08-selected-test-preflight.md)
+refused edits, additions and deletions under the selected test prefix before
+mutation work and accepted the unrelated edit. Consistency during the run
+remains open.
 
 Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their

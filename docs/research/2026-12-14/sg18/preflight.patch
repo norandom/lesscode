@@ -1,0 +1,76 @@
+--- a/native/src/adapters/driver/source.rs
++++ b/native/src/adapters/driver/source.rs
+@@ -54,7 +54,17 @@
+     if source.test_paths.is_empty() {
+         return Ok(None);
+     }
+-    let mut lines = Vec::new();
++    let mut lines: Vec<_> = test_inventory(source, exclusions)?.into_iter()
++        .map(|(path, hash)| format!("{path}\t{hash}")).collect();
++    lines.sort();
++    Ok(Some(sha256_hex_bytes(lines.join("\n").as_bytes())))
++}
++
++pub(crate) fn test_inventory(
++    source: &SourceSet,
++    exclusions: &[String],
++) -> Result<std::collections::BTreeMap<String, String>, String> {
++    let mut hashes = std::collections::BTreeMap::new();
+     let mut stack = vec![PathBuf::new()];
+     while let Some(relative) = stack.pop() {
+         let dir = source.root.join(&relative);
+@@ -73,12 +83,11 @@
+                 stack.push(below);
+             } else if kind.is_file() && source.is_test_file(&slashed) {
+                 let bytes = std::fs::read(entry.path()).map_err(failed)?;
+-                lines.push(format!("{slashed}\t{}", sha256_hex_bytes(&bytes)));
++                hashes.insert(slashed, sha256_hex_bytes(&bytes));
+             }
+         }
+     }
+-    lines.sort();
+-    Ok(Some(sha256_hex_bytes(lines.join("\n").as_bytes())))
++    Ok(hashes)
+ }
+ 
+ /// CRLF and lone CR become LF.
+--- a/native/src/adapters/driver/workspace.rs
++++ b/native/src/adapters/driver/workspace.rs
+@@ -56,7 +56,7 @@
+ 
+ /// Whether a copy leaves an entry out: version-control metadata, an excluded
+ /// name, or an excluded relative path.
+-pub(super) fn skipped(name: &str, slashed: &str, exclusions: &[String]) -> bool {
++pub(crate) fn skipped(name: &str, slashed: &str, exclusions: &[String]) -> bool {
+     METADATA.contains(&name) || exclusions.iter().any(|e| e == name || e == slashed)
+ }
+ 
+--- a/native/src/step/smt.rs
++++ b/native/src/step/smt.rs
+@@ -70,1 +70,26 @@
++    if !config.test_paths.is_empty() {
++        use crate::adapters::driver::{source::{SourceSet, test_inventory}, workspace::skipped};
++        let source = SourceSet {
++            root: root.clone(),
++            files: config.files.clone(),
++            test_paths: config.test_paths.clone(),
++        };
++        let working = test_inventory(&source, &config.exclusions)?;
++        let mut committed = Tree::new();
++        for (path, id) in &tree {
++            if !source.is_test_file(path) {
++                continue;
++            }
++            let excluded = Path::new(path).ancestors().any(|ancestor| {
++                ancestor.file_name().and_then(|name| name.to_str()).is_some_and(|name|
++                    skipped(name, &ancestor.to_string_lossy(), &config.exclusions))
++            });
++            if !excluded {
++                committed.insert(path.clone(), sha(&blob(root, id)?));
++            }
++        }
++        if let Some(path) = super::trees::changed_paths(&committed, &working).first() {
++            return Err(format!("dirty selected test: {path} differs from {base}"));
++        }
++    }
+     let recognized=classify(root,&base,&config.files)?;
