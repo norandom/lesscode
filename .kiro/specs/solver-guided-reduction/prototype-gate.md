@@ -353,3 +353,10 @@ platform checks remain open. See the [generated provisional design](design.md).
 ## Surviving training fault · 2026-12-14
 
 **Revise.** [R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) paired the guided hybrid with the same scheduler plus a verdict-cache objective. Both detected 6/6 held-out edits in every seed. The two charged training executions produced a confirmed training witness and zero additional held-out yield. Retain the intermediate-state and hidden-output controls. Independent transfer, the wider campaign and the end-to-end reduction gate remain open.
+
+### Independent stream comparison panel · 2026-12-14
+
+**Revise.** [R254](../../../docs/research/2026-12-14/13-stream-panel-qualification.md)
+qualifies a second Rust responsibility for a future paired trial. Four
+observable edits passed the ordinary suite and the median uniform batch
+detected two. Paired hybrid transfer and end-to-end reduction remain open.

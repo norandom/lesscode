@@ -1,0 +1,92 @@
+{
+  "input_sha256": "6aaae82a3ef196a694a173b53ec85bf9c116139c1ae5695fb06b3c5e800ed7fb",
+  "variants": {
+    "clean": {
+      "source_sha256": "727644d858d6bce601edf004647987c4bf953baf2e0e4db3cb4de948997704f0",
+      "output_sha256": "4ca3707eb9dc19ad574f814d6fc5d41d3e324b16ea5a3d97bc4fdf8659b6a78b"
+    },
+    "equivalent": {
+      "source_sha256": "12f49799d51662d7f2f990b3157725ce91a770c885c80efdda9c71f0f247fd11",
+      "output_sha256": "4ca3707eb9dc19ad574f814d6fc5d41d3e324b16ea5a3d97bc4fdf8659b6a78b"
+    },
+    "training": {
+      "source_sha256": "c9ce91d89ee08278bcce219bfe6c1bbd59db5714740c93dcef0fc2a8d8d4663c",
+      "output_sha256": "907d574e21f79b2f37ac74104c1969aacd3fae51bbf3a64392b07b6159bc3d3d"
+    },
+    "byte_count": {
+      "source_sha256": "dbb5d0c30c4bb8d6f93795af838a68254f2a73963ea1031f66f898172f877cc2",
+      "output_sha256": "36764c14b429731fabf8f29e2cc9f2d6d791550547fb4031e34f2c0cc8ed981a"
+    },
+    "line_multiplicity": {
+      "source_sha256": "b97b6e91957345d72cf2da69f387fc962b6582ea0c6f87f0f0281af3bbf7f1bc",
+      "output_sha256": "854cf705b2e936ea58b49315a0fabf52b15e884ad419ef1bcb59260eacad71e1"
+    },
+    "sink_multiplicity": {
+      "source_sha256": "7be9b3d71588975843420f74a0a8cd2e477beca5606368040a40bacc2c30cb63",
+      "output_sha256": "7bf532989d4324c6638c1fa4531dda2e985a6310517be8dac5625cc1a50c88ef"
+    },
+    "finding_order": {
+      "source_sha256": "3cfd63307406bef7fec4632e2822565a010761b3250d3114a4c43c0b185bbaad",
+      "output_sha256": "3ff7590722264f2d97e890014fc33b81524111cdb0a1ddae949204f56f5ab32f"
+    }
+  },
+  "random_batch_counts": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "median": 2.0,
+  "differing_records": {
+    "clean": 0,
+    "equivalent": 0,
+    "training": 610,
+    "byte_count": 2,
+    "line_multiplicity": 1,
+    "sink_multiplicity": 78,
+    "finding_order": 702
+  },
+  "directed": {
+    "byte_count": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "line_multiplicity": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "sink_multiplicity": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "finding_order": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "qualified": true
+}

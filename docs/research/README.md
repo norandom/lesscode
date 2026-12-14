@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R253 Training on a surviving verdict-cache fault (2026-12-14)
+## Latest · R254 Stream-comparison panel qualification (2026-12-14)
+
+[Four held-out edits](2026-12-14/13-stream-panel-qualification.md) survived the ordinary suite. Across 20 random calibration batches the median yield was two edits.
+
+## R253 Training on a surviving verdict-cache fault (2026-12-14)
 
 [The paired trial](2026-12-14/12-training-mutant-feedback.md) exposed the cached-verdict error in all 20 training runs. Both arms found all six held-out edits, with median costs of six charges for the control and eight with training.
 
