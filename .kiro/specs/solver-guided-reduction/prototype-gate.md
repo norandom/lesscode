@@ -428,3 +428,7 @@ GNU target. The PE binaries ran under Wine. Global gate **revise**.
 ### Adoption decision · 2026-12-14
 
 **Stop unattended acceptance and packaging of the R267 stream grouping criterion in its current form.** [R268](../../../docs/research/2026-12-14/27-stream-criterion-adoption-decision.md) reproduced a complete released CLI false acceptance on 314/441 public inputs. Both challenged programs produced the identical clean query. A generated public-output pin made the CLI refuse the identical faulty source and accept the clean repair. Keep the grouping comparison diagnostic; further release consideration requires coverage of observable effects outside its current instruction slice. The overall gate remains **revise**.
+
+### Proposed repair · 2026-12-14
+
+[R269](../../../docs/research/2026-12-14/28-stream-proof-repair-proposal.md) combines compiler reconstruction, independent public replay and bounded comparison. It refused the same faulty source under the previous tests and accepted the clean repair. The reviewed paired-map template limits applicability. The prior stop decision applies to R267 and the general gate remains **revise**.

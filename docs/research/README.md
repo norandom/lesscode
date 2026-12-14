@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R268 Stop unattended stream-criterion adoption (2026-12-14)
+## Latest · R269 Proposed repair for missed stream effects (2026-12-14)
+
+[Reconstructing the modeled edit and replaying public findings](2026-12-14/28-stream-proof-repair-proposal.md) reversed the false acceptance with the same tests and preserved the clean reduction. The prototype uses a reviewed template.
+
+## R268 Stop unattended stream-criterion adoption (2026-12-14)
 
 [The adoption challenge](2026-12-14/27-stream-criterion-adoption-decision.md) found a reduction that passed all eight released checks and changed 314 public outputs. A regression test generated from one event reversed the false acceptance and preserved the clean reduction.
 
