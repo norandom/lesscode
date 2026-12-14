@@ -1,0 +1,13 @@
+--- a/native/src/step/smt.rs
++++ b/native/src/step/smt.rs
+@@ -61,2 +61,10 @@
+     let base=resolve(root,"HEAD")?;
++    let tree = super::trees::tree(root, &base)?;
++    for path in &config.files {
++        let id = tree.get(path).ok_or_else(|| format!("missing selected source {path} at {base}"))?;
++        let working = read(root.join(path))?;
++        if working != blob(root, id)? {
++            return Err(format!("dirty planning input: {path} differs from {base}"));
++        }
++    }
+     let recognized=classify(root,&base,&config.files)?;

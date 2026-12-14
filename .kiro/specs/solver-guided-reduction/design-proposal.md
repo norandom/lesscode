@@ -121,7 +121,10 @@ unapproved. Keep SG12 as historical evidence.
 
 [R246](../../../docs/research/2026-12-14/05-dirty-planning-input.md)
 observed divergent source identities for a dirty measurement helper in
-a completed SG14 plan. The dirty-input requirement below remains open.
+a completed SG14 plan. [R247](../../../docs/research/2026-12-14/06-selected-source-preflight.md)
+checked selected Rust source bytes before planning. It refused the dirty
+helper and accepted an unrelated edit. Test inputs, other dependencies
+and consistency during the run still require evidence.
 
 Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their

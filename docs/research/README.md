@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R246 Dirty planning input (2026-12-14)
+## Latest · R247 Selected source preflight (2026-12-14)
+
+[Three native plan controls](2026-12-14/06-selected-source-preflight.md) show that the research prototype refuses a dirty selected helper before mutation work and accepts the matching source scope with an unrelated tracked edit.
+
+## R246 Dirty planning input (2026-12-14)
 
 [The private-layout comparison](2026-12-14/05-dirty-planning-input.md) issued a complete plan whose SMT classification and mutation run identified different bytes for the same helper.
 
