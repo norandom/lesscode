@@ -534,3 +534,20 @@ Apply [§9](requirements.md#9-qualify-each-target-independently) to a
 separate test of the existing SG8 Java guard through the identical binary.
 Keep the JVM oracle independent, the supplied transitions explicit and
 the adapter scope unchanged. Production and general transfer remain open.
+
+### Java publication result · 2026-12-14
+
+**Revise.** [R275](../../../docs/research/2026-12-14/34-java-invoker-transfer.md)
+transferred SG42's unchanged invoker to Apache Commons CSV. Both clean
+publications passed and both faulty submissions and the stale source
+failed. The JVM reproduced all eight known differences. Predicates were
+supplied. SG41's record and guard still assume a Rust reply directory,
+fixed filenames and a particular ledger format.
+
+Next test whether a plan can supply the registered paths and evidence
+inventory to a shared Rust verifier on these same two targets. Require
+whole clean bundles, the SG41 matrix, Java publication controls, missing
+or substituted evidence, a wrong-target plan, one repeatable append and
+committed-tree verification without project execution. Keep the two
+observer contracts separate. A fixture ledger cannot qualify the ordinary
+Java workflow. Keep production tasks and broader adapter adoption paused.

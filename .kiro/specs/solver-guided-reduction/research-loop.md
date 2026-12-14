@@ -30,3 +30,20 @@ This batch permits two experiments, each at most two hours and two harness
 repairs. Reassess at the second result. Keep the approved design, prototype
 status, production task approval and release decision separate. A local
 Linux result cannot establish an installed cross-platform workflow.
+
+## Second batch review · 2026-12-14
+
+[R274](../../../docs/research/2026-12-14/33-invoker-publication.md)
+tested interrupted and superseded attempts on the original pair.
+[R275](../../../docs/research/2026-12-14/34-java-invoker-transfer.md)
+then exercised the same binary on the existing Java target. Both
+iterations met their narrow conditions. Keep [the gate](prototype-gate.md#java-publication-result--2026-12-14)
+at revise.
+
+For each shared mechanism, track the implementation language and the
+target language separately. Freeze one known regression on the original
+target. When it passes, exercise a second target with its own concrete
+oracle before claiming transfer. When it fails, retain the failed case
+and repair on that boundary first. Use the [target inventory](targets.md)
+to choose the next unresolved behavior. Never infer support for a third
+language, mixed execution or an installed workflow from those two results.

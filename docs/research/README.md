@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R274 Rust invoker publication (2026-12-14)
+## Latest · R275 Java target through the unchanged invoker (2026-12-14)
+
+[Apache Commons CSV replay](2026-12-14/34-java-invoker-transfer.md) reproduced eight planted differences. JVM disagreement blocked publication even with an accepted verdict. Java record and guard remain open.
+
+## R274 Rust invoker publication (2026-12-14)
 
 [The invoker](2026-12-14/33-invoker-publication.md) refused publication by an older validated check after the newer attempt was interrupted. The previous success remained ineligible.
 

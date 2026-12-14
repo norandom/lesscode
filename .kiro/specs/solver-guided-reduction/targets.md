@@ -94,3 +94,13 @@ C++ caller under Wine on Linux. Native Windows verification remains open.
 ### Native hosted replication · 2026-12-14
 
 [R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. The hosted C/C++ probes qualified both data models with native programs. The LLP64 witness yielded dictionary IDs 1, 1 and 0. The LP64 witness yielded 256, 256 and 0. Both search arms reproduced all frozen Linux decisions.
+
+### Selection and sealing on Java · 2026-12-14
+
+[R275](../../../docs/research/2026-12-14/34-java-invoker-transfer.md)
+used the same invoker binary as the Rust reply trial. The Commons CSV
+observer matched all 121 histories per arm under supplied SG8 semantics.
+A submitted positive verdict could not override JVM disagreement. This
+qualifies only the experimental invocation boundary. Ordinary Java step
+execution, automated lowering and Java ledger enforcement remain open.
+The other five target languages have no new evidence from these two runs.
