@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R259 Compiler-derived byte reversal (2026-12-14)
+## Latest · R260 Ordinary step on different code (2026-12-14)
+
+[The stream reduction](2026-12-14/19-different-code-stream-reduction.md) removed 113 scoped tokens, reproduced 26,584 public records and passed ordinary check, record and guard on Linux.
+
+## R259 Compiler-derived byte reversal (2026-12-14)
 
 [Clang-to-Z3 extraction](2026-12-14/18-compiler-derived-byte-order.md) agreed with the Linux C builds and reproduced a changed dictionary ID in a C++ caller.
 

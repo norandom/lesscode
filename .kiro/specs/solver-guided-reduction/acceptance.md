@@ -146,3 +146,9 @@ shows why checking each model separately must accompany pair comparison.
 trial establishes general adapter support or an installed release.
 
 [R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) separates reaching the verdict assignment, changing its cached state and propagating that change to the public adapter record. Keep all three checks when scoring future training objectives. The saturated six-edit panel supplies no positive marginal yield evidence.
+
+[R259](../../../docs/research/2026-12-14/18-compiler-derived-byte-order.md)
+adds compiler-derived Linux C semantics with a real C++ replay. [R260](../../../docs/research/2026-12-14/19-different-code-stream-reduction.md)
+adds a distinct accepted Rust candidate through a supplied solver criterion.
+[R258](../../../docs/research/2026-12-14/17-line-set-paired-search.md)
+did not meet the scheduler adoption threshold. These decisions are independent.

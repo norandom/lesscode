@@ -395,3 +395,12 @@ combinations. Keep the existing guided hybrid.
 met the bounded Linux C extraction and C++ public-API replay criteria.
 The changed-width control also failed ordinary upstream tests. The global
 gate remains **revise**.
+
+### Ordinary checked reduction on different code · 2026-12-14
+
+[R260](../../../docs/research/2026-12-14/19-different-code-stream-reduction.md)
+ran the installed plan, check, record and guard on a separate Rust module.
+The repaired scope saved 113 of 1,222 tokens with zero differences on 26,584
+pairs. The adverse solver witness replayed. The criterion supplied the
+source-bound folding model. The successful candidate decision does not
+satisfy automatic scheduling, extraction or deployment. **Revise.**

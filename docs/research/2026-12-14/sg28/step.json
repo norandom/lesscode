@@ -1,0 +1,8 @@
+{
+  "step":"streams","spec":"streams","branch":"step/streams","base":"main","language":"rust",
+  "scope":["src/lib.rs","src/main.rs","src/stream_monitor.rs"],"test_paths":["tests/"],
+  "test":["cargo","nextest","run","--locked","--test","stream_monitor"],
+  "run":{"timeout_floor_s":60,"timeout_ceiling_s":240,"workers":1,"invalid_output_patterns":["could not compile"],"runner_evidence_patterns":["Summary ["]},
+  "criteria":[{"id":"sink-fold","command":["python3","/trial/criterion.py"]}],
+  "outputs":{"verdict":".kiro/specs/streams/verdict.json","evidence":".kiro/specs/streams/evidence.json","ledger":".kiro/steps/ledger.jsonl"}
+}

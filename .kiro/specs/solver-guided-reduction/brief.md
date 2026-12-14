@@ -56,3 +56,11 @@ and reasoning choices per change, escalation criteria and independent review.
 See the [independent acceptance decisions](acceptance.md) for the evidence required from each experiment.
 
 [R253](../../../docs/research/2026-12-14/12-training-mutant-feedback.md) tested training feedback within the coupled generator. Both arms covered all 65 measured transitions while the median search reached 51 of 509 executed prefixes. Transfer to a second responsibility remains open.
+
+## Disposition of the three research streams · 2026-12-14
+
+| Stream | Bounded outcome | Remaining evidence |
+| --- | --- | --- |
+| C and C++ | [R259](../../../docs/research/2026-12-14/18-compiler-derived-byte-order.md) translated both C macro expansions from the compiler AST, built three libraries and replayed the solver witness through the C++ caller. | LP64 expression subset only. Windows LLP64, portable replacement and production pack remain open. |
+| AFL and SMT | [R255](../../../docs/research/2026-12-14/14-stream-training-transfer.md) transferred training feedback to the second responsibility. [R258](../../../docs/research/2026-12-14/17-line-set-paired-search.md) closed the fresh-panel comparison at 56/80 versus 55/80. | Retain the guided control. The tested admission changes missed their adoption threshold. Independent platform replication and regime-wide efficacy are unverified. |
+| Different code | [R260](../../../docs/research/2026-12-14/19-different-code-stream-reduction.md) built and tested both versions, reached Z3 through a declared criterion, reduced the whole measured scope, and ran ordinary record and guard. | The candidate qualifies in the extracted specimen. The installed planner still needs automatic model derivation and the product deployment gate remains open. |
