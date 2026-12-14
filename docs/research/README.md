@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R264 Compiler-bound stream reader (2026-12-14)
+## Latest · R265 Compiler-bound stream writers (2026-12-14)
+
+[The writer-to-reader trace](2026-12-14/24-compiler-bound-stream-writers.md) recovered four changed bindings. All 2,646 predictions matched the six supported programs on the fixed panel.
+
+## R264 Compiler-bound stream reader (2026-12-14)
 
 [The Rust MIR experiment](2026-12-14/23-compiler-bound-stream-reader.md) recovered the reporter bindings through renamed locals and refused four reader changes with observable effects.
 

@@ -418,3 +418,5 @@ GNU target. The PE binaries ran under Wine. Global gate **revise**.
 [R263](../../../docs/research/2026-12-14/22-source-derived-stream-fold.md) derived the per-sink fold from two recognized Rust update loops inside pinned layouts. Three adverse solver inputs changed compiled public outputs. The installed planner, general binding extraction and deployment remain open. The gate stays **revise**.
 
 [R264](../../../docs/research/2026-12-14/23-compiler-bound-stream-reader.md) qualifies the string-pair reader bindings on Rust 1.98.1 MIR. Clean and renamed readers agreed with the original on 169 public inputs; four altered readers were refused and changed compiled findings. Writer semantics, the original vector reader and installed integration remain open. The global gate stays **revise**.
+
+[R265](../../../docs/research/2026-12-14/24-compiler-bound-stream-writers.md) joins both append writers to the paired-map reader using compiler bindings. Six extracted programs matched all 441 public predictions each. The original vector path, general control flow and installed derivation remain open. The global gate stays **revise**.
