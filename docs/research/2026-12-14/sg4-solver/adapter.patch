@@ -1,0 +1,101 @@
+--- stock/main.rs
++++ lower/src/main.rs
+@@ -23,17 +23,31 @@
+     let f = found.next()?;
+     found.next().is_none().then_some(f)
+ }
+-fn method(s: &str) -> Option<syn::ImplItemFn> {
++fn method(s: &str, guard: &str) -> Option<syn::ImplItemFn> {
+     let mut found = vec![];
+-    for item in syn::parse_file(s).ok()?.items {
++    let export: Item = parse_quote!(pub use crate::measure::accounting::TrialCounts;);
++    if !syn::parse_file(guard).ok()?.items.contains(&export) {
++        return None;
++    }
++    let file = syn::parse_file(s).ok()?;
++    let mut modules = file.items.iter().filter_map(|item| match item {
++        Item::Mod(m) if m.ident == "accounting" => Some(m),
++        _ => None,
++    });
++    let module = modules.next()?;
++    if modules.next().is_some() || module.vis != parse_quote!(pub(crate)) {
++        return None;
++    }
++    let (_, items) = module.content.as_ref()?;
++    for item in items {
+         if let Item::Impl(i) = item {
+             if i.trait_.is_some() || text(&i.self_ty) != "TrialCounts" {
+                 continue;
+             }
+-            for member in i.items {
++            for member in &i.items {
+                 if let syn::ImplItem::Fn(f) = member {
+                     if f.sig.ident == "add" {
+-                        found.push(f)
++                        found.push(f.clone())
+                     }
+                 }
+             }
+@@ -165,7 +179,7 @@
+         if p.mutability.is_none()
+             || p.by_ref.is_some()
+             || p.subpat.is_some()
+-            || text(&b.init.as_ref()?.expr) != "crate::guard::TrialCounts::default()"
++            || text(&b.init.as_ref()?.expr) != "accounting::TrialCounts::default()"
+         {
+             return None;
+         }
+@@ -181,7 +195,7 @@
+         for k in ["trials", "not_run", "first_passed", "passed"] {
+             fields.insert(format!("self.{k}"), [0; 4]);
+         }
+-        transitions(&method(guard)?.block.stmts, &mut fields)?;
++        transitions(&method(source, guard)?.block.stmts, &mut fields)?;
+         fields = fields
+             .into_iter()
+             .map(|(k, v)| (k.replacen("self.", &format!("{name}."), 1), v))
+--- stock/stop.rs
++++ lower/src/stop.rs
+@@ -30,6 +30,7 @@
+     let mut guards = Guards::default();
+     let mut share = None;
+     let mut exact = false;
++    let mut inclusive = false;
+     for item in file.items {
+         match item {
+             Item::Fn(f) if f.sig.ident == "measure" => guards.visit_item_fn(&f),
+@@ -41,6 +42,14 @@
+                 };
+                 exact = f.sig == expected.sig && f.block == expected.block;
+             }
++            Item::Fn(f) if f.sig.ident == "at_least" => {
++                let expected: ItemFn = parse_quote! {
++                    fn at_least(part:u32,whole:u32,share:(u32,u32))->bool {
++                        u64::from(part)*u64::from(share.1)>=u64::from(whole)*u64::from(share.0)
++                    }
++                };
++                inclusive = f.sig == expected.sig && f.block == expected.block;
++            }
+             Item::Const(c) if c.ident == "NOT_RUN_AT_MOST" => {
+                 let Expr::Tuple(pair) = *c.expr else {
+                     return None;
+@@ -59,15 +68,16 @@
+     let expected: syn::Expr = syn::parse_str(counter).ok()?;
+     match guard {
+         Expr::Call(call)
+-            if exact
+-                && *call.func == parse_quote!(above)
++            if ((exact && *call.func == parse_quote!(above))
++                || (inclusive && *call.func == parse_quote!(at_least)))
+                 && call.args.len() == 3
+                 && call.args[0] == expected
+                 && call.args[1] == parse_quote!(trials)
+                 && call.args[2] == parse_quote!(NOT_RUN_AT_MOST) =>
+         {
+             let (a, b) = share?;
+-            Some(format!("(not (> (* {b} MISS) (* n {a})))"))
++            let op = if *call.func == parse_quote!(above) { ">" } else { ">=" };
++            Some(format!("(not ({op} (* {b} MISS) (* n {a})))"))
+         }
+         Expr::Binary(b) if matches!(b.op, syn::BinOp::Gt(_)) && *b.left == expected => {
+             let Expr::MethodCall(m) = b.right.as_ref() else {

@@ -1,0 +1,7 @@
+R243 2026-12-14 UTC. Use R242 unchanged private patch and original,
+SG11 observer and bound-check over 0..5 with four events. Reject any
+prediction or record mismatch on clean, require 700 differences on
+inclusive stop and positive differences on attempts.len()==2 in moved add.
+Replay each SAT length against clean. Reject missing re-export, unknown
+write and identical wrong predictions. Limit 60s per bound, 30 min total.
+Reuse R242 paired tests. Assess structural and token savings separately.

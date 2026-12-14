@@ -1,0 +1,71 @@
+Mon Dec 14 09:05:20 UTC 2026
+   Compiling sg6-lower v0.1.0 (/trial/lower)
+    Finished `dev` profile [unoptimized] target(s) in 0.73s
+   Compiling lesscode-core v2.5.1 (/trial/base/native)
+   Compiling lesscode-model v0.1.0 (/trial/base/model)
+    Finished `dev` profile [unoptimized] target(s) in 22.56s
+   Compiling lesscode-core v2.5.1 (/trial/clean/native)
+   Compiling lesscode-model v0.1.0 (/trial/clean/model)
+    Finished `dev` profile [unoptimized] target(s) in 21.79s
+    Blocking waiting for file lock on package cache
+   Compiling lesscode-core v2.5.1 (/trial/inclusive/native)
+   Compiling lesscode-model v0.1.0 (/trial/inclusive/model)
+    Finished `dev` profile [unoptimized] target(s) in 19.52s
+    Blocking waiting for file lock on build directory
+   Compiling lesscode-core v2.5.1 (/trial/moved/native)
+   Compiling lesscode-model v0.1.0 (/trial/moved/model)
+    Finished `dev` profile [unoptimized] target(s) in 23.52s
+stock-check
+exit 101
+unsupported source
+export
+exit 101
+unsupported source
+write
+exit 101
+unsupported source
+wrong
+exit 101
+assertion `left == right` failed: model mismatch arm_base row 0
+clean
+exit 0
+full differences 0
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+length 2 cases 16 differences 0
+length 3 cases 64 differences 0
+length 4 cases 256 differences 0
+length 5 cases 1024 differences 0
+inclusive
+exit 1
+full differences 700
+length 0 cases 1 differences 0
+length 1 cases 4 differences 0
+length 2 cases 16 differences 0
+length 3 cases 64 differences 0
+length 4 cases 256 differences 0
+witness "23010" attempts 7 -> 3
+length 5 cases 1024 differences 700
+clean replay inclusive 5
+moved
+exit 1
+full differences 900
+length 0 cases 1 differences 0
+witness "0" attempts 1 -> 1
+length 1 cases 4 differences 2
+witness "03" attempts 2 -> 2
+length 2 cases 16 differences 8
+witness "001" attempts 4 -> 4
+length 3 cases 64 differences 34
+witness "0100" attempts 5 -> 5
+length 4 cases 256 differences 138
+witness "00011" attempts 7 -> 7
+length 5 cases 1024 differences 718
+clean replay moved 1
+clean replay moved 2
+clean replay moved 3
+clean replay moved 4
+clean replay moved 5
+Mon Dec 14 09:07:19 UTC 2026
+test.log:     Summary [  30.752s] 124 tests run: 124 passed, 0 skipped
+clean-test.log:     Summary [  29.437s] 124 tests run: 124 passed, 0 skipped

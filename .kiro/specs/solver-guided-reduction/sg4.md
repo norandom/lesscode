@@ -59,3 +59,10 @@ the original, SG4 and two alternative layouts. The private accounting
 module removes two decision increments and avoids the reverse dependency.
 Its wiring consumes four of the six code lines saved. Preserve the original
 trial result separately. No production change or solver qualification follows.
+
+## Private layout solver follow-up · 2026-12-14
+
+[R243](../../../docs/research/2026-12-14/02-private-accounting.md) found
+no bounded divergence with the private move. Both planted faults produced
+replayable witnesses. Accept the scoped research reduction of 12 tokens
+and two decisions. Native density remains marginal. Product unchanged.

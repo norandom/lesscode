@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R242 Trial accounting complexity (2026-12-14)
+## Latest · R243 Private trial counter (2026-12-14)
+
+[Fresh solver checks](2026-12-14/02-private-accounting.md) matched the private layout across 1,365 histories and detected both planted faults.
+
+## R242 Trial accounting complexity (2026-12-14)
 
 [Four Rust layouts](2026-12-14/01-trial-accounting.md) show how to remove the duplicate outcome decision without introducing a guard dependency cycle or another public path.
 
