@@ -410,3 +410,7 @@ satisfy automatic scheduling, extraction or deployment. **Revise.**
 [R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) reproduced
 the source-derived witness with the 32-bit unsigned long of the Windows
 GNU target. The PE binaries ran under Wine. Global gate **revise**.
+
+### Native hosted replication · 2026-12-14
+
+[R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. The native C/C++ and paired-search checks reproduced the qualified behavior on Windows x64 and Intel macOS. Installed automatic derivation and deployment remain open. Global gate **revise**.

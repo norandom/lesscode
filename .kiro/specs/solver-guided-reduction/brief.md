@@ -68,3 +68,7 @@ See the [independent acceptance decisions](acceptance.md) for the evidence requi
 [R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) subsequently
 replayed the compiler-derived 32-bit unsigned-long case on Windows binaries
 under Wine. The native-platform qualification remains separate.
+
+### Native hosted replication · 2026-12-14
+
+[R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. Both x64 hosts reproduced the compiler-derived byte-order checks, the 2,640 paired decisions and the 26,584 compiled Rust comparisons. Retain the guided control. Production adoption still requires automatic derivation and deployment evidence.

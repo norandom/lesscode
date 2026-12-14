@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R261 Windows ABI byte-order replay under Wine (2026-12-14)
+## Latest · R262 Native Windows and macOS verification (2026-12-14)
+
+[Hosted verification](2026-12-14/21-native-platform-verification.md) replays the byte-order, paired-search and Rust stream studies on two native x64 hosts.
+
+## R261 Windows ABI byte-order replay under Wine (2026-12-14)
 
 [The Win64 build](2026-12-14/20-win64-byte-order.md) reproduced the dictionary witness on three PE executables with 32-bit unsigned long.
 

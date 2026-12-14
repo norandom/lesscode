@@ -1,0 +1,9 @@
+# Task 169 · Hosted verification of solver-guided research
+
+[R262](../docs/research/2026-12-14/21-native-platform-verification.md) records the native Windows x64 and Intel macOS replications. Each host reproduced all 2,640 Linux search decisions, reached all 80 solver goals and scored the two arms at 56/80 and 55/80. Both C++ callers confirmed their own ABI's solver witness. Both released CLI lifecycles accepted the 113-token reduction, refused the adverse edit and rejected a stale revision.
+
+The [verification branch](https://github.com/norandom/lesscode/tree/verify/solver-guided-native-20261214) contains only the isolated workflow and replay harness on top of published main. Its [revised run](https://github.com/norandom/lesscode/actions/runs/49343639380) targeted commit `87fa2e847e3ec4efec3a02a9718c30a52e1e0d77`. The [initial run](https://github.com/norandom/lesscode/actions/runs/49342960140) found the Windows C++ frontend mismatch. The revised branch uses the native MSVC caller with Clang-built C libraries. Both downloadable research artifact ZIP digests and their extracted contents were verified against GitHub's published metadata.
+
+The [spec](specs/solver-guided-reduction/prototype-gate.md) remains at **revise**. Retain the guided control. Automatic model derivation by the installed planner and the production adoption gate remain open. Research documentation is committed on local main. Only the isolated verification branch was published.
+
+All eight jobs passed on the published branch head. The [receipt archive](../docs/research/2026-12-14/sg30/receipts.tar.xz) adds 238,976 bytes of retained evidence. Its SHA-256 is `7f71386b67b726f947fb48de0e65d3b8a4e85e5918a6bbead68edddc79e82ec7`. Re-extraction and the independent audit passed. Removed the task-owned 133 MiB verification worktree and 82 MiB scratch directory after verification. The existing lesscode cache (403 MiB) and native target (1.1 GiB) retain their previous uses.

@@ -90,3 +90,7 @@ execution, general binding, portable adoption and production packs are open.
 [R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) qualified
 a separately guarded LLP64 extractor with Win64 PE programs and the upstream
 C++ caller under Wine on Linux. Native Windows verification remains open.
+
+### Native hosted replication · 2026-12-14
+
+[R262](../../../docs/research/2026-12-14/21-native-platform-verification.md) records the platform evidence. The hosted C/C++ probes qualified both data models with native programs. The LLP64 witness yielded dictionary IDs 1, 1 and 0. The LP64 witness yielded 256, 256 and 0. Both search arms reproduced all frozen Linux decisions.
