@@ -1,0 +1,13 @@
+n,comparison,percentage_points,lower95,upper95
+3,hybrid minus afl,16.67,10.0,23.33
+3,guided-hybrid minus guided-afl,-0.83,-2.5,0.0
+3,guided-hybrid minus hybrid,21.67,16.67,26.67
+3,typed-z3 minus z3,-13.33,-21.67,-5.83
+3,hybrid minus typed-z3,5.0,-3.33,13.33
+3,guided-hybrid minus uniform,12.5,7.5,17.5
+7,hybrid minus afl,0.0,-2.5,2.5
+7,guided-hybrid minus guided-afl,0.0,0.0,0.0
+7,guided-hybrid minus hybrid,3.33,0.83,6.67
+7,typed-z3 minus z3,-1.67,-4.17,0.0
+7,hybrid minus typed-z3,-1.67,-5.0,1.67
+7,guided-hybrid minus uniform,0.0,0.0,0.0

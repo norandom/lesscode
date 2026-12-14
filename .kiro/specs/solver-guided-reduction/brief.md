@@ -4,17 +4,17 @@ Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java,
 
 ## Open work streams · owner direction, 2026-12-14
 
-**Current focus (2026-12-14): stream 2, AFL input generation.** The first
-comparison asks how many distinct held-out behavioral faults each strategy
-finds and reproduces under the same budget. The larger reply-loop case
-calls for six retries. At frozen revision 48010b5 the guide adapter passes
-its configured repair count to the real loop. A compiled seven-attempt
-control is the first execution check. [Evaluation protocol](prototype-gate.md#b-does-mutating-inputs-help)
+**Current focus: AFL and SMT in one optimization loop.** The compiled trial
+demonstrated six repairs, LibAFL-guided coverage, solver-directed inputs and
+concrete replay. The guard trial qualified which observations the corpus
+must represent. The [generated design](design.md) is provisional.
+[R251](../../../docs/research/2026-12-14/10-hybrid-reply-search.md) and
+[R252](../../../docs/research/2026-12-14/11-hybrid-guard-transfer.md).
 
 | Stream | Current evidence | Next outcome |
 | --- | --- | --- |
 | 1. C and C++ qualification | Partly complete on Linux. Clang resolved a C++ reference, a compiled C++ caller exercised a zlib C API, and a bounded C integer model produced a witness reproduced by the compiled dictionary-ID path. [Binding trial](sg9.md) and [integer trial](sg10.md) | Derive the modeled operation from source and check it against compiled behavior. Track C and C++ coverage and the crossing between them separately. |
-| 2. AFL input generation | The Rust LibAFL and Z3 comparison is specified. The matched-budget input-generation and hybrid-feedback trials remain unrun. [Comparison protocol](prototype-gate.md#c-native-deployment-and-hybrid-feedback-amendment--2026-12-13) | Measure the additional held-out faults found and replayed under the same budget as the simpler controls. Use the result to decide whether to adopt LibAFL. |
+| 2. AFL input generation | The matched-budget transition-feedback pilot ran. Guided LibAFL and the hybrid covered all 35 large cells and found the same six faults. The simple queue reproduced the same proposals. [Comparison protocol](prototype-gate.md#c-native-deployment-and-hybrid-feedback-amendment--2026-12-13) | Test surviving-training-mutant guidance and transfer the observation contract to an independent responsibility before adopting a scheduler. |
 | 3. Build and test different code | Follow-on work. The current [snapshot trial](../../../docs/research/2026-12-14/09-snapshot-plan.md) establishes input consistency for one Rust accounting specimen. | Apply the available workflow to different real code. Build the baseline and candidate, run their tests, and report which behavior, solver checks and reduction results reproduce on that code. |
 
 SMT verification was prioritized because an agent can describe a problem as

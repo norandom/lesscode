@@ -1,6 +1,14 @@
 # Research log
 
-## Latest · R250 Snapshot planning (2026-12-14)
+## Latest · R252 Hybrid corpus transfer to a refactored guard (2026-12-14)
+
+[The guard replay](2026-12-14/11-hybrid-guard-transfer.md) found two missing payload classes and seven feedback changes beyond an admission-only model.
+
+## R251 Coupled LibAFL and Z3 search (2026-12-14)
+
+[Eight matched search arms](2026-12-14/10-hybrid-reply-search.md) separate corpus breadth, replayed solver proposals and confirmed held-out faults.
+
+## R250 Snapshot planning (2026-12-14)
 
 [All six snapshot controls passed](2026-12-14/09-snapshot-plan.md). A late edit stopped the live test from compiling while the plan reproduced all 27 committed mutation outcomes.
 

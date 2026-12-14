@@ -1,0 +1,13 @@
+{
+  "plain/streams.jsonl": {
+    "rows": 6080,
+    "sha256": "c769f5ee7bb04b82bc62f93c15d941574e20b8963fcf1fe9354966881a3bf3df"
+  },
+  "streams.jsonl": {
+    "rows": 12160,
+    "sha256": "df987d797ee1dcc347e3abd4faf2de5dde6569825cd73d4f9f98277aaf0c959f"
+  },
+  "additional_files_matched": 996,
+  "archive_sha256": "975b81563460383c9abb2a2962aa981a48f35dcfeeaf884a31a592e77a9d30c4",
+  "same_machine": true
+}

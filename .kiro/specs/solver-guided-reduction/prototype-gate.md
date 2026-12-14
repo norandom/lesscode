@@ -337,3 +337,15 @@ base. The accounting benefit remains the scoped R243 result. Keep the
 product decision tied to its whole-replacement and behavioral evidence;
 production approval, external build inputs and the later lifecycle commands
 have separate gates.
+
+## AFL diversity and SMT adequacy · 2026-12-14
+
+**Revise.** [R251](../../../docs/research/2026-12-14/10-hybrid-reply-search.md)
+closed the real-adapter retry check and exercised the corpus-to-query-to-
+replay loop. Larger-scope held-out detection was saturated for guided
+mutation, the guided hybrid and uniform input generation. Preserve the
+negative marginal result. [R252](../../../docs/research/2026-12-14/11-hybrid-guard-transfer.md)
+found two missing guard input classes and seven differences outside the
+Boolean output model. Concrete replay validated the refined scope. Retain
+that adverse control. The wider B/C campaign, independent replication and
+platform checks remain open. See the [generated provisional design](design.md).

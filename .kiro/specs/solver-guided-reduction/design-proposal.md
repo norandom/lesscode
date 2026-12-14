@@ -1,5 +1,7 @@
 # Proposed integration for review
 
+The [provisional design for review](design.md) records the current coupled AFL/SMT workflow.
+
 Follow one operation from source to a recorded decision. Use the existing
 [driver](../../../native/src/adapters/driver/bound.rs) and
 [step lifecycle](../../../native/src/step/) as the integration points.
@@ -80,7 +82,7 @@ A target runtime remains the responsibility of the analyzed project.
 
 ## Shared representation and independent verification
 
-Use the [Rust representation and decision table](acceptance.md) across the four work streams. Use [the updated gate](prototype-gate.md#sg13-and-owner-decision) to distinguish the demonstrated Rust workflow from open production work.
+Use the [Rust representation and decision table](acceptance.md) across the [three open work streams](brief.md#open-work-streams--owner-direction-2026-12-14). Use [the updated gate](prototype-gate.md#sg13-and-owner-decision) to distinguish the demonstrated Rust workflow from open production work.
 
 ## Bounded SMT workflow after SG12
 
