@@ -123,8 +123,12 @@ unapproved. Keep SG12 as historical evidence.
 observed divergent source identities for a dirty measurement helper in
 a completed SG14 plan. [R247](../../../docs/research/2026-12-14/06-selected-source-preflight.md)
 checked selected Rust source bytes before planning. It refused the dirty
-helper and accepted an unrelated edit. Test inputs, other dependencies
-and consistency during the run still require evidence.
+helper and accepted an unrelated edit.
+[R248](../../../docs/research/2026-12-14/07-selected-test-input.md)
+then changed a selected integration test with all seven sources fixed.
+The plan still completed, and its mutation receipt matched the working
+test tree. Check the selected test paths and bytes against the same
+base before mutation work. Consistency during the run remains open.
 
 Resolve the base once. Bind the declaration, selected operations, callers,
 helpers, test inputs, manifests, locks, build settings and observer to their

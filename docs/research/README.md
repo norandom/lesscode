@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R247 Selected source preflight (2026-12-14)
+## Latest · R248 Selected test input (2026-12-14)
+
+[Three plan controls](2026-12-14/07-selected-test-input.md) show that the planner accepted an edited integration test and recorded its working bytes. The clean and unrelated controls matched the committed test tree.
+
+## R247 Selected source preflight (2026-12-14)
 
 [Three native plan controls](2026-12-14/06-selected-source-preflight.md) show that the research prototype refuses a dirty selected helper before mutation work and accepts the matching source scope with an unrelated tracked edit.
 

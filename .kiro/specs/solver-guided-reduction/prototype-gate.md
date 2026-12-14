@@ -308,3 +308,13 @@ failed before solver preflight. The first implementation omitted the
 planned SMT result after a mutation refusal. The revised implementation
 reports both findings. Next examine the working-directory inputs to plan
 against its committed classification when a helper is dirty. [R245](../../../docs/research/2026-12-14/04-accounting-recognition.md)
+
+## Selected test input · 2026-12-14
+
+**Revise.** The source preflight refused a dirty selected helper in
+[R247](../../../docs/research/2026-12-14/06-selected-source-preflight.md).
+In [R248](../../../docs/research/2026-12-14/07-selected-test-input.md)
+the same prototype accepted a dirty selected integration test. Its mutation
+receipt used the working test digest. Trial a preflight that checks selected
+test membership and bytes against the resolved base. Concurrent edits
+remain open.
