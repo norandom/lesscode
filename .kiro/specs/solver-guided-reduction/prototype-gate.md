@@ -404,3 +404,9 @@ The repaired scope saved 113 of 1,222 tokens with zero differences on 26,584
 pairs. The adverse solver witness replayed. The criterion supplied the
 source-bound folding model. The successful candidate decision does not
 satisfy automatic scheduling, extraction or deployment. **Revise.**
+
+### Windows data-model transfer · 2026-12-14
+
+[R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) reproduced
+the source-derived witness with the 32-bit unsigned long of the Windows
+GNU target. The PE binaries ran under Wine. Global gate **revise**.

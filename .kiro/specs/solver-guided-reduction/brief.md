@@ -64,3 +64,7 @@ See the [independent acceptance decisions](acceptance.md) for the evidence requi
 | C and C++ | [R259](../../../docs/research/2026-12-14/18-compiler-derived-byte-order.md) translated both C macro expansions from the compiler AST, built three libraries and replayed the solver witness through the C++ caller. | LP64 expression subset only. Windows LLP64, portable replacement and production pack remain open. |
 | AFL and SMT | [R255](../../../docs/research/2026-12-14/14-stream-training-transfer.md) transferred training feedback to the second responsibility. [R258](../../../docs/research/2026-12-14/17-line-set-paired-search.md) closed the fresh-panel comparison at 56/80 versus 55/80. | Retain the guided control. The tested admission changes missed their adoption threshold. Independent platform replication and regime-wide efficacy are unverified. |
 | Different code | [R260](../../../docs/research/2026-12-14/19-different-code-stream-reduction.md) built and tested both versions, reached Z3 through a declared criterion, reduced the whole measured scope, and ran ordinary record and guard. | The candidate qualifies in the extracted specimen. The installed planner still needs automatic model derivation and the product deployment gate remains open. |
+
+[R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) subsequently
+replayed the compiler-derived 32-bit unsigned-long case on Windows binaries
+under Wine. The native-platform qualification remains separate.

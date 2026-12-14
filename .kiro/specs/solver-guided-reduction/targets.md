@@ -86,3 +86,7 @@ caller reproduced the narrowing witness on the three GCC-built libraries.
 The ordinary and 64-bit upstream tests passed on original and candidate.
 Windows LLP64 failed this extractor's width precondition. Native Windows
 execution, general binding, portable adoption and production packs are open.
+
+[R261](../../../docs/research/2026-12-14/20-win64-byte-order.md) qualified
+a separately guarded LLP64 extractor with Win64 PE programs and the upstream
+C++ caller under Wine on Linux. Native Windows verification remains open.

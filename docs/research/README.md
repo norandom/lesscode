@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R260 Ordinary step on different code (2026-12-14)
+## Latest · R261 Windows ABI byte-order replay under Wine (2026-12-14)
+
+[The Win64 build](2026-12-14/20-win64-byte-order.md) reproduced the dictionary witness on three PE executables with 32-bit unsigned long.
+
+## R260 Ordinary step on different code (2026-12-14)
 
 [The stream reduction](2026-12-14/19-different-code-stream-reduction.md) removed 113 scoped tokens, reproduced 26,584 public records and passed ordinary check, record and guard on Linux.
 
