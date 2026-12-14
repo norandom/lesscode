@@ -1,4 +1,4 @@
-# Solver-guided reduction · provisional design for review
+# Solver-guided reduction · approved design
 
 **Decision:** use concrete exploration and bounded symbolic checking in one
 edit loop. The generator produces replayable examples of the decisions a
@@ -88,11 +88,10 @@ remain explicit. This exercise supplied no new accepted code reduction.
 
 ## Readiness and outstanding decisions
 
-The generated design is provisional. The full training-mutant-guided
+The owner approved this design on 2026-12-14. The full training-mutant-guided
 scheduler and its marginal benefit, transfer to an independent responsibility,
 exact replay on a second platform, deployment without Python, and ordinary
 lifecycle integration retain their own gates. Preserve C and C++ capability
-limits separately. Before design approval, review these results alongside
-the [contradictions and disposition](design-proposal.md#contradictions-and-disposition),
+limits separately. For the remaining gates, use the [contradictions and disposition](design-proposal.md#contradictions-and-disposition),
 [language coverage](targets.md) and [platform requirements](requirements.md#6-deploy-without-python).
 Production implementation tasks remain pending.

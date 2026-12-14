@@ -7,7 +7,7 @@ Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java,
 **Current focus: AFL and SMT in one optimization loop.** The compiled trial
 demonstrated six repairs, LibAFL-guided coverage, solver-directed inputs and
 concrete replay. The guard trial qualified which observations the corpus
-must represent. The [generated design](design.md) is provisional.
+must represent. The owner approved the [design](design.md) on 2026-12-14.
 [R251](../../../docs/research/2026-12-14/10-hybrid-reply-search.md) and
 [R252](../../../docs/research/2026-12-14/11-hybrid-guard-transfer.md).
 
