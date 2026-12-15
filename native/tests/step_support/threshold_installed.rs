@@ -4,7 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-fn output() -> PathBuf {
+pub(super) fn output() -> PathBuf {
     PathBuf::from(std::env::var_os("SG56_OUT").expect("fresh SG56_OUT"))
 }
 

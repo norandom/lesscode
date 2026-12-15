@@ -471,3 +471,7 @@ mod publication;
 #[cfg(target_arch = "x86_64")]
 #[path = "threshold_installed.rs"]
 mod installed;
+
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_matrix.rs"]
+mod matrix;

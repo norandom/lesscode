@@ -194,7 +194,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Qualification_
     - _Depends: 1.4, 5.3, 6.3_
     - _Requirements: 2.3, 3.1, 3.2, 5.3, 5.4, 10.3, 10.4_
-  - [ ] 7.2 Replay all twenty publication refusals
+  - [x] 7.2 Replay all twenty publication refusals
     - At record and guard exercise missing output, altered output, a substituted query, stale metadata, a fault receipt, changed capture, the prior complete run and an interrupted retry.
     - On each clean run also remove the receipt and substitute the query separately before the first append. Restore clean inputs between probes.
     - Require explicit refusals for all 12 record and eight guard cases. Compare ledger bytes before and after each refusal, including the absent-ledger case.
