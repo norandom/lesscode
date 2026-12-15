@@ -73,7 +73,10 @@ impl SpecimenTraceRunner for RustAdapter {
 /// Only this reviewed finite contract is available for threshold planning.
 /// Coverage still requires the source model and a verified effect boundary.
 pub(crate) mod trial_thresholds {
-    use super::threshold::effects::{self, OBSERVATIONS, SOURCES};
+    pub(crate) use super::threshold::effects;
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    pub(crate) use super::threshold::observer;
+    use effects::{OBSERVATIONS, SOURCES};
     use serde_json::{json, Value};
     use std::path::Path;
 

@@ -17,14 +17,14 @@ pub const OBSERVATIONS: [&str; 10] = [
 
 #[derive(Debug, PartialEq, Serialize)]
 pub struct Record {
-    observer: &'static str,
-    output: Output,
+    pub(super) observer: &'static str,
+    pub(super) output: Output,
     pub stderr: Vec<u8>,
 }
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
-enum Output {
+pub(super) enum Output {
     Direct(Report),
     // Both event streams and the original Counts debug string are observable.
     Script(Vec<Request>, Vec<(String, String)>, String, Report),
@@ -32,38 +32,38 @@ enum Output {
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request {
-    purpose: String,
-    system: String,
-    user: String,
-    max_output_tokens: u32,
+pub(super) struct Request {
+    pub(super) purpose: String,
+    pub(super) system: String,
+    pub(super) user: String,
+    pub(super) max_output_tokens: u32,
     // These are required nulls for the reviewed two-task script.
-    temperature: (),
-    structure: (),
+    pub(super) temperature: (),
+    pub(super) structure: (),
 }
 
 // Debug verdict (including explanation), words, exit, ordered lines and JSON.
-type Report = (String, String, u8, Vec<String>, Presentation);
+pub(super) type Report = (String, String, u8, Vec<String>, Presentation);
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Presentation {
-    task_set: String,
-    check: String,
-    model: String,
-    host: String,
-    quick: bool,
-    repairs: usize,
-    trials: u32,
-    not_run: u32,
-    first_passed: u32,
-    passed: u32,
-    calls: u32,
-    output_tokens: u64,
-    seconds: f64,
-    verdict: String,
+pub(super) struct Presentation {
+    pub(super) task_set: String,
+    pub(super) check: String,
+    pub(super) model: String,
+    pub(super) host: String,
+    pub(super) quick: bool,
+    pub(super) repairs: usize,
+    pub(super) trials: u32,
+    pub(super) not_run: u32,
+    pub(super) first_passed: u32,
+    pub(super) passed: u32,
+    pub(super) calls: u32,
+    pub(super) output_tokens: u64,
+    pub(super) seconds: Seconds,
+    pub(super) verdict: String,
     #[serde(deserialize_with = "Option::deserialize")]
-    why: Option<String>,
+    pub(super) why: Option<String>,
 }
 
 impl Record {
@@ -89,5 +89,74 @@ impl Record {
             Output::Script(requests, ..) => Some(requests.len()),
             Output::Direct(_) => None,
         }
+    }
+}
+
+// The JSON report distinguishes negative zero from positive zero.
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(transparent)]
+pub(super) struct Seconds(pub(super) f64);
+
+impl PartialEq for Seconds {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.to_bits() == other.0.to_bits()
+    }
+}
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+impl Record {
+    fn offset<T: PartialEq>(left: &[T], right: &[T]) -> Option<usize> {
+        left.iter()
+            .zip(right)
+            .position(|(a, b)| a != b)
+            .or_else(|| (left.len() != right.len()).then_some(left.len().min(right.len())))
+    }
+
+    /// Locate the first unequal observation in the reviewed streams. Event
+    /// offsets are zero-based in the named stream. A shorter request prefix
+    /// identifies a different stop, including an immediate stop.
+    pub(crate) fn difference(&self, other: &Self) -> Option<(&'static str, Option<usize>)> {
+        let (a, b) = match (&self.output, &other.output) {
+            (Output::Direct(a), Output::Direct(b)) => (a, b),
+            (Output::Script(ra, ja, ca, a), Output::Script(rb, jb, cb, b)) => {
+                if let Some(i) = Self::offset(ra, rb) {
+                    let stream = if i == ra.len().min(rb.len()) {
+                        "stop"
+                    } else {
+                        "requests"
+                    };
+                    return Some((stream, Some(i)));
+                }
+                if let Some(i) = Self::offset(ja, jb) {
+                    return Some(("judgments", Some(i)));
+                }
+                if ca != cb {
+                    return Some(("counts", None));
+                }
+                (a, b)
+            }
+            _ => return Some(("stop", None)),
+        };
+        Self::report_difference(a, b)
+            .or_else(|| (self.stderr != other.stderr).then_some(("stderr", None)))
+    }
+
+    fn report_difference(a: &Report, b: &Report) -> Option<(&'static str, Option<usize>)> {
+        let field = if a.1 != b.1 {
+            "verdict"
+        } else if a.4.why != b.4.why {
+            "explanation"
+        } else if a.0 != b.0 {
+            "verdict"
+        } else if let Some(i) = Self::offset(&a.3, &b.3) {
+            return Some(("text", Some(i)));
+        } else if a.4 != b.4 {
+            "json"
+        } else if a.2 != b.2 {
+            "exit"
+        } else {
+            return None;
+        };
+        Some((field, None))
     }
 }

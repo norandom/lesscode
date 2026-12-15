@@ -71,20 +71,9 @@ fn key(args: &CheckArgs) -> String {
 }
 
 fn directory(args: &CheckArgs) -> Result<PathBuf, String> {
-    let mut git = args.repo.join(".git");
-    if !git.is_dir() {
-        let out = std::process::Command::new("git")
-            .current_dir(&args.repo)
-            .args(["rev-parse", "--path-format=absolute", "--git-common-dir"])
-            .output()
-            .map_err(|e| e.to_string())?;
-        if !out.status.success() {
-            return Err(String::from_utf8_lossy(&out.stderr).into_owned());
-        }
-        let path = String::from_utf8(out.stdout).map_err(|e| e.to_string())?;
-        git = PathBuf::from(path.trim_end_matches(['\r', '\n']));
-    }
-    Ok(git.join("lesscode/attempts").join(key(args)))
+    Ok(super::revisions::common_dir(&args.repo)?
+        .join("lesscode/attempts")
+        .join(key(args)))
 }
 
 // An identity, not a credential. Separate process seeds distinguish

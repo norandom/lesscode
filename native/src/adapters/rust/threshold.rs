@@ -3,6 +3,10 @@
 pub mod effects;
 mod eval;
 mod expr;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub(crate) mod observer;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod predict;
 mod record;
 
 use expr::{Node, Scope, Ty};

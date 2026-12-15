@@ -1,17 +1,21 @@
 //! A comparison arm owns one committed observer build. Concrete execution
 //! remains available when the decision model is incomplete.
-mod build;
-mod capture;
+#[path = "comparison_calibration.rs"]
+mod calibration;
+#[path = "comparison_domain.rs"]
 mod domain;
+#[path = "comparison_replay.rs"]
 mod replay;
+pub use calibration::{calibrate, Calibration, Divergence, Validation};
 pub use domain::{reviewed_cases, Case};
 pub use replay::{enumerate, Enumeration, Replay};
 
 use super::revisions;
-use crate::adapters::rust::threshold::effects::{self, Record};
+use crate::adapters::trial_thresholds::{effects, observer};
 use crate::receipt::sha256_hex;
-use serde::Serialize;
-use std::collections::BTreeMap;
+use effects::Record;
+use observer::remaining;
+pub use observer::{BuildIdentity, Failure};
 use std::fs;
 use std::hash::{BuildHasher, RandomState};
 use std::os::unix::fs::DirBuilderExt;
@@ -20,60 +24,6 @@ use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 const LIMIT: Duration = Duration::from_secs(600);
-
-#[derive(Debug)]
-pub enum Failure {
-    Input(String),
-    Tool(String),
-    Project(String),
-    Process(String),
-    Timeout,
-    Unstable {
-        index: usize,
-    },
-    Substitution(String),
-    Replay {
-        index: usize,
-        output: std::process::Output,
-    },
-    Malformed {
-        index: usize,
-        reason: String,
-        output: std::process::Output,
-    },
-}
-
-impl std::fmt::Display for Failure {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "trial observer: {self:?}")
-    }
-}
-
-impl From<std::io::Error> for Failure {
-    fn from(e: std::io::Error) -> Self {
-        Self::Process(e.to_string())
-    }
-}
-
-fn remaining(deadline: Instant) -> Result<Duration, Failure> {
-    deadline
-        .checked_duration_since(Instant::now())
-        .ok_or(Failure::Timeout)
-}
-
-type Digests = BTreeMap<&'static str, String>;
-
-#[derive(Debug, Serialize, PartialEq, Eq)]
-pub struct BuildIdentity {
-    pub revision: String,
-    pub inputs: Digests,
-    pub observer: &'static str,
-    pub rustc: String,
-    pub cargo: String,
-    pub flags: &'static [&'static str],
-    pub dependencies: BTreeMap<String, String>,
-    pub executable_sha256: String,
-}
 
 #[derive(Debug)]
 struct Scratch(PathBuf);
@@ -103,7 +53,7 @@ pub struct Arm {
     _scratch: Scratch,
     source: PathBuf,
     identity: BuildIdentity,
-    executable: capture::Image,
+    executable: observer::Image,
     deadline: Instant,
 }
 
@@ -135,7 +85,7 @@ impl Arm {
             )));
         }
         let inputs = effects::build_inputs(&source).map_err(Failure::Input)?;
-        let (identity, executable) = build::compile(&scratch.0, revision, inputs, deadline)?;
+        let (identity, executable) = observer::compile(&scratch.0, revision, inputs, deadline)?;
         let arm = Self {
             _scratch: scratch,
             source,

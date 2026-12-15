@@ -228,8 +228,27 @@ pub fn validate(
             "unknown observer contract",
         ));
     }
+    validate_decisions(root, None)
+}
+
+/// Bind exactly the bytes passed to the interpreter to the executable.
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub(crate) fn snapshot(
+    root: &Path,
+    inputs: &std::collections::BTreeMap<&'static str, String>,
+) -> Result<Coverage, String> {
+    let expected = inputs
+        .get(MEASURE)
+        .ok_or_else(|| uncovered(MEASURE, "missing build hash"))?;
+    validate_decisions(root, Some(expected))
+}
+
+fn validate_decisions(root: &Path, expected: Option<&str>) -> Result<Coverage, String> {
     let mut invariants = fixed_inputs(root)?;
     let src = read(root, MEASURE)?;
+    if expected.is_some_and(|digest| digest != sha256_hex(&src)) {
+        return Err(uncovered(MEASURE, "observer source changed since build"));
+    }
     let source = std::str::from_utf8(&src).map_err(|e| uncovered(MEASURE, e))?;
     let model = derive(source)
         .map_err(|e| uncovered(&format!("{MEASURE}:{}:{}", e.line, e.column), e.reason))?;

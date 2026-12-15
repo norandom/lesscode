@@ -37,7 +37,7 @@ fn seal(bytes: &[u8]) -> Result<File, Failure> {
 }
 
 #[derive(Debug)]
-pub(super) struct Image {
+pub(crate) struct Image {
     file: File,
     path: PathBuf,
     built: fs::Metadata,
@@ -62,12 +62,12 @@ impl Image {
         Err(Failure::Substitution("built executable replaced".into()))
     }
 
-    pub(super) fn read_back(&self) -> Result<Vec<u8>, Failure> {
+    pub(crate) fn read_back(&self) -> Result<Vec<u8>, Failure> {
         self.check_path()?;
         fs::read(&self.path).map_err(|e| Failure::Substitution(e.to_string()))
     }
 
-    pub(super) fn observe(
+    pub(crate) fn observe(
         &self,
         index: usize,
         input: &[u32],

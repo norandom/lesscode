@@ -1,5 +1,5 @@
 //! Concrete executions only. Model coverage and comparisons are independent.
-use super::{domain::TOTAL, reviewed_cases, Arm, BuildIdentity, Case, Failure, Record};
+use super::{domain::TOTAL, observer::compatible, reviewed_cases, Arm, Case, Failure, Record};
 use serde::{Serialize, Serializer};
 use std::path::Path;
 
@@ -80,33 +80,6 @@ impl Inputs {
     }
 }
 
-fn same_settings(base: &BuildIdentity, arm: &BuildIdentity) -> bool {
-    base.rustc == arm.rustc
-        && base.cargo == arm.cargo
-        && base.flags == arm.flags
-        && base.observer == arm.observer
-        && base.dependencies == arm.dependencies
-}
-
-// Both images are independently verified by Arm::capture. Disposable build
-// paths may change their bytes. Only the candidate may edit the decision file.
-fn compatible(base: &BuildIdentity, arm: &BuildIdentity, repeat: bool) -> Result<(), Failure> {
-    if !same_settings(base, arm) {
-        return Err(Failure::Input("mismatched trial build settings".into()));
-    }
-    if repeat && base.revision != arm.revision {
-        return Err(Failure::Input("original revision changed".into()));
-    }
-    if base.inputs.keys().ne(arm.inputs.keys())
-        || base.inputs.iter().any(|(path, digest)| {
-            (repeat || *path != "src/measure.rs") && arm.inputs.get(path) != Some(digest)
-        })
-    {
-        return Err(Failure::Input("mismatched trial build inputs".into()));
-    }
-    Ok(())
-}
-
 fn stable(original: &[Record], repeat: &[Record]) -> Result<(), Failure> {
     if original.len() != TOTAL || repeat.len() != TOTAL {
         return Err(Failure::Input("incomplete repeated trial records".into()));
@@ -146,57 +119,6 @@ pub fn enumerate(repo: &Path, base: &str, candidate: &str) -> Result<Enumeration
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn build() -> BuildIdentity {
-        BuildIdentity {
-            revision: "base".into(),
-            inputs: [
-                ("src/measure.rs", "original".into()),
-                ("Cargo.lock", "lock".into()),
-            ]
-            .into(),
-            observer: "trial-counts-v1",
-            rustc: "rustc".into(),
-            cargo: "cargo".into(),
-            flags: &["--offline", "--locked"],
-            dependencies: [("serde".into(), "digest".into())].into(),
-            executable_sha256: "image".into(),
-        }
-    }
-
-    #[test]
-    fn only_the_candidate_can_change_the_decision() {
-        let base = build();
-        let mut other = build();
-        other.executable_sha256 = "rebuilt".into();
-        compatible(&base, &other, true).unwrap();
-        other.inputs.insert("src/measure.rs", "step".into());
-        assert!(compatible(&base, &other, true).is_err());
-        other.revision = "candidate".into();
-        compatible(&base, &other, false).unwrap();
-        other.inputs.remove("src/measure.rs");
-        assert!(compatible(&base, &other, false).is_err());
-    }
-
-    #[test]
-    fn both_builds_require_matching_settings_and_fixed_inputs() {
-        let edits: [fn(&mut BuildIdentity); 7] = [
-            |a| a.rustc.clear(),
-            |a| a.cargo.clear(),
-            |a| a.observer = "other",
-            |a| a.flags = &["--locked"],
-            |a| a.dependencies.clear(),
-            |a| a.inputs.get_mut("Cargo.lock").unwrap().clear(),
-            |a| a.inputs.clear(),
-        ];
-        for edit in edits {
-            let mut arm = build();
-            edit(&mut arm);
-            for repeat in [true, false] {
-                assert!(compatible(&build(), &arm, repeat).is_err());
-            }
-        }
-    }
 
     #[test]
     fn stability_checks_every_record_including_diagnostics() {

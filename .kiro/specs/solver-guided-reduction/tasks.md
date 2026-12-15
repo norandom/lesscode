@@ -102,7 +102,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Depends: 2.1, 2.3_
     - _Requirements: 1.2, 1.3, 1.4, 2.2, 5.2, 10.1_
 
-- [ ] 4. Own the active attempt and calibrate concrete replay
+- [x] 4. Own the active attempt and calibrate concrete replay
   - [x] 4.1 Persist the expected run separately from submitted results
     - Bind one trusted writer to the step, plan digest and candidate. Invalidate the previous attempt at the start of every check, including identical retries.
     - Persist incomplete state before running checks and close only a verified attempt. Retain the reason for refused attempts and their repair links.
@@ -127,7 +127,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Comparison_
     - _Depends: 1.3, 3.2_
     - _Requirements: 2.3, 4.1, 4.2, 6.2, 10.3_
-  - [ ] 4.4 Validate predictions and preserve concrete failures
+  - [x] 4.4 Validate predictions and preserve concrete failures
     - Compare each model with its own executable on all cases. Independently compare both real executions even when lowering fails and execution is possible.
     - Include ordered events, counters, stop, text, JSON, explanation, verdict, exit and stderr. Retain the first divergence and any independent refusal.
     - Reject the shared wrong prediction before solving. Replay the stderr-only change and the early return. Preserve concrete differences alongside coverage gaps.

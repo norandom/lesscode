@@ -297,6 +297,13 @@
    "disposition": null
   },
   {
+   "path": "adapters/rust/threshold/predict.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Project reviewed trial events and report from the derived decisions (SG56 4.4)",
+   "disposition": null
+  },
+  {
    "path": "adapters/rust/threshold/record.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
@@ -666,35 +673,49 @@
    "disposition": null
   },
   {
-   "path": "step/comparison.rs",
+   "path": "adapters/rust/threshold/observer.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
-   "allocation": "Isolated comparison arm and build identity (SG56 2.3 and 5.1)",
+   "allocation": "Compiled observer contract and compatible settings (SG56 2.3 and 5.1)",
    "disposition": null
   },
   {
-   "path": "step/comparison/build.rs",
+   "path": "step/comparison.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Isolated comparison arm and revision snapshot (SG56 2.3 and 5.1)",
+   "disposition": null
+  },
+  {
+   "path": "adapters/rust/threshold/observer/build.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
    "allocation": "Locked offline observer build and reviewed dependencies (SG56 5.1 and 6.3)",
    "disposition": null
   },
   {
-   "path": "step/comparison/capture.rs",
+   "path": "adapters/rust/threshold/observer/capture.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
    "allocation": "Bounded process and per-input diagnostic capture (SG56 2.3 and 10.3)",
    "disposition": null
   },
   {
-   "path": "step/comparison/domain.rs",
+   "path": "step/comparison_domain.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
    "allocation": "Checked trial count tuples and scripted histories in reviewed order (SG56 4.1 and 4.2)",
    "disposition": null
   },
   {
-   "path": "step/comparison/replay.rs",
+   "path": "step/comparison_calibration.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Keep concrete differences and validate each model against its replay (SG56 4.4)",
+   "disposition": null
+  },
+  {
+   "path": "step/comparison_replay.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
    "allocation": "Repeated original, compatible builds and complete executable records (SG56 2.3 and 10.3)",

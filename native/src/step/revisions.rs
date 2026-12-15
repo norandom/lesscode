@@ -37,6 +37,25 @@ fn output(repo: &Path, args: &[&str]) -> Result<(bool, Vec<u8>), String> {
     Ok((done.status.success(), done.stdout))
 }
 
+/// All worktrees share attempt selection, including linked checkouts.
+pub(super) fn common_dir(repo: &Path) -> Result<PathBuf, String> {
+    let git = repo.join(".git");
+    if git.is_dir() {
+        return Ok(git);
+    }
+    let args = ["rev-parse", "--path-format=absolute", "--git-common-dir"];
+    let (found, bytes) = output(repo, &args)?;
+    let path = String::from_utf8(bytes).map_err(|e| e.to_string())?;
+    let dir = PathBuf::from(path.trim_end_matches(['\r', '\n']));
+    if !found || !dir.is_absolute() {
+        return Err(format!(
+            "Cannot locate Git directory for {}",
+            repo.display()
+        ));
+    }
+    Ok(dir)
+}
+
 /// The full hash of the commit `revision` names.
 pub fn resolve(repo: &Path, revision: &str) -> Result<String, String> {
     let name = format!("{revision}^{{commit}}");

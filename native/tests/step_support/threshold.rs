@@ -450,6 +450,9 @@ fn snapshot(root: &Path, revision: &str) -> String {
 #[path = "threshold_build.rs"]
 mod build;
 #[cfg(target_arch = "x86_64")]
+#[path = "threshold_calibration.rs"]
+mod calibration;
+#[cfg(target_arch = "x86_64")]
 #[path = "threshold_capture.rs"]
 mod capture;
 #[path = "threshold_decisions.rs"]

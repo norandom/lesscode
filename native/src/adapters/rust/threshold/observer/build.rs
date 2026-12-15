@@ -154,7 +154,7 @@ fn artifact(output: Output, executable: &Path) -> Result<(), Failure> {
     Ok(())
 }
 
-pub(super) fn compile(
+pub(crate) fn compile(
     root: &Path,
     revision: String,
     inputs: Digests,
