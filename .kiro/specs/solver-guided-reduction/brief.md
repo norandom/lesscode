@@ -6,8 +6,8 @@ The [proposed operating loop](research-loop.md) connects the ten requirement
 sections to one checked edit, a prototype review and separate decisions on
 search strategy, target coverage and packaged releases. The
 [owner review](research-loop.md#owner-review-after-sg56) approved the
-[bounded design](design.md) for Linux x64. The [tasks](tasks.md) await
-approval. The immediate goal is a Rust workflow that runs without Python.
+[bounded design](design.md) for Linux x64. The owner approved the [tasks](tasks.md)
+on 2026-12-15. The immediate goal is a Rust workflow that runs without Python.
 
 ## Current acceptance rule · 2026-12-14
 

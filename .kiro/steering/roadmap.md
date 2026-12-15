@@ -5,8 +5,8 @@
 The [SG56 prototype](../specs/solver-guided-reduction/prototype-gate.md#sg56-decision--2026-12-15)
 passed for a bounded Rust trial-threshold comparison on Linux x64. The
 owner approved the [revised design](../specs/solver-guided-reduction/design.md).
-The [implementation plan](../specs/solver-guided-reduction/tasks.md) awaits
-task approval. The first qualification uses a reviewed observer, a pinned
+The [implementation plan](../specs/solver-guided-reduction/tasks.md) has
+owner approval. The first qualification uses a reviewed observer, a pinned
 local Z3 and one trusted writer. The installed workflow must operate entirely
 without Python. Release qualification remains open.
 

@@ -1,7 +1,7 @@
 # Implementation plan for the SG56 Rust workflow
 
 The owner approved the [bounded design](design.md) for task generation on
-2026-12-15. **Task approval is pending.** This plan qualifies one installed
+2026-12-15. **The owner approved these tasks on 2026-12-15.** This plan qualifies one installed
 workflow on Linux x64. Keep every deployable part in Rust. Python is excluded
 from setup, the package, execution, verification and fallback paths.
 

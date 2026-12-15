@@ -452,4 +452,4 @@ including local Z3 verification, observation checks, replay and publication.
 The agent selects a reviewed observer. One trusted writer binds evidence
 to the requested attempt. Python stays outside the package and runtime.
 The [task plan](tasks.md) ends with the installed fault, repair and
-20 refusal checks. Task approval and implementation remain pending.
+20 refusal checks. The owner subsequently approved these tasks on 2026-12-15.
