@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R282 Generated reply criterion and changed query (2026-12-15)
+## Latest · R283 Archived reply evidence (2026-12-15)
+
+[The research verifier](2026-12-15/08-reply-evidence.md) rejected the exact changed query at record and guard. A fresh run still needs to preserve each solver call and identify the active attempt.
+
+## R282 Generated reply criterion and changed query (2026-12-15)
 
 [The selected command](2026-12-15/07-generated-criterion.md) caught the fault and accepted the repair. Native guard then accepted the fault’s query beside the repair’s answer. Stop expansion at this boundary.
 

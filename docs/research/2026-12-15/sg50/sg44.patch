@@ -1,0 +1,28 @@
+--- a/main.rs
++++ b/main.rs
+@@ -2,0 +3 @@
++include!("native.rs");
+@@ -42 +43 @@
+-        names.len() == plan.files.len() + 1 && names.contains("verdict.json"),
++        names.len() == plan.files.len() && names.contains("verdict.json"),
+@@ -56 +56,0 @@
+-            .chain(["manifest.json"])
+@@ -95 +95 @@
+-            state["manifest"].is_string() && state["verdict"].is_string(),
++            state["files"].is_object() && state["verdict"].is_string(),
+@@ -99,3 +99 @@
+-        for field in ["base", "revision", "plan", "declaration"] {
+-            require(state[field] == self.pins[field], "selection inputs")?;
+-        }
++        require(state == self.pins, "superseded")?;
+@@ -106,0 +105,4 @@
++        require(
++            digest(&regular(Path::new(&self.declaration))?)? == self.pins["declaration"],
++            "working declaration",
++        )?;
+@@ -123,0 +126 @@
++        let clean = self.pins["clean"].as_str().ok_or("clean parent")?;
+@@ -125 +128,2 @@
+-            parents == format!("{}\n", self.candidate).as_bytes(),
++            parents == format!("{}\n", self.candidate).as_bytes()
++                || parents == format!("{clean}\n").as_bytes(),

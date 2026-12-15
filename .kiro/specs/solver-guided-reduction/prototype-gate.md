@@ -615,3 +615,13 @@ outcomes. Native guard refused a changed declaration but accepted a
 substituted SAT query with the original UNSAT answer. Keep the failed
 pair and require the [same-boundary challenge](research-loop.md#next-decision-after-sg49)
 before any transfer or adoption claim. Production tasks remain unapproved.
+
+### Archived reply evidence · 2026-12-15
+
+**Revise.** [R283](../../../docs/research/2026-12-15/08-reply-evidence.md)
+refused the R282 query on its bytes at record and guard and preserved
+the clean ledger. The adapted verifier trusted separate execution files
+and an external selection. The first SAT call was overwritten during
+witness collection. Require [live capture](research-loop.md#next-decision-after-sg50)
+on the same edit before widening the claim. Native enforcement remains
+open. No production task approval.

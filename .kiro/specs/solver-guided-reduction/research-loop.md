@@ -268,3 +268,24 @@ from the challenged commit alone cannot establish what ran. If the
 inputs needed to establish that link are absent, identify the earliest
 missing observation and revise there. Keep fixture and native enforcement
 separate. No production authorization or change to the R268 prohibition.
+
+## Next decision after SG50
+
+[R283](../../../docs/research/2026-12-15/08-reply-evidence.md) closed the
+archived query challenge in a fixture. For SG51 test whether a bounded
+Rust prototype can supply that evidence during the ordinary reply edit.
+Freeze the boundary and budget first. Keep 5447a31 as the reference,
+the SG49 source and test trees, supplied model, solver and known outcomes.
+Capture the actual input and output for each solver invocation before
+another call can overwrite either. Distinguish the first SAT result,
+witness request and replay, the pinned test failure without solving
+and the repair's single UNSAT result.
+
+Bind the active attempt before the check. Test a new incomplete attempt
+against a previous success on the same plan. Require missing, swapped
+and stale captures to block before publication. Keep the SG50 controls
+at record and guard, including the original changed query and its direct
+child control. Compare fresh commits by content when the adapter changes
+their identities. Stop on false acceptance or an unobservable link.
+Report fixture and native behavior separately. Keep the R268 prohibition,
+source-model, usefulness, target and installation decisions open.
