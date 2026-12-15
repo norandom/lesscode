@@ -605,3 +605,13 @@ transferred the scheduling decision to one reviewed CSV observer. A
 new write left the ordinary trace unchanged and disqualified the source.
 The SG43 witness reproduced. The supplied profile and separate selection
 and execution plans leave ordinary enforcement open. No task approval.
+
+### Generated reply criterion · 2026-12-15
+
+**Revise. Stop expansion at committed evidence.**
+[R282](../../../docs/research/2026-12-15/07-generated-criterion.md)
+generated the criterion independently and reproduced the three original
+outcomes. Native guard refused a changed declaration but accepted a
+substituted SAT query with the original UNSAT answer. Keep the failed
+pair and require the [same-boundary challenge](research-loop.md#next-decision-after-sg49)
+before any transfer or adoption claim. Production tasks remain unapproved.

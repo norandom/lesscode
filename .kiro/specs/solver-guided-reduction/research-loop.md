@@ -248,3 +248,23 @@ and ordinary lifecycle. Identify which plan and query artifacts the
 native guard actually verifies. Do not infer this from a clean append.
 Stop on false acceptance. Keep the R268 prohibition, the separate
 source-model gate and the remaining release and benefit decisions.
+
+## Next decision after SG49
+
+[R282](../../../docs/research/2026-12-15/07-generated-criterion.md)
+reached the ordinary checker from a generated criterion. Guard accepted
+ed517e1 after only the query changed. Stop expansion. For SG50 test
+whether the existing Rust evidence verifier can bind the actual selected
+plan, attempt, queries and answers from this execution at record and
+guard. Freeze the integration boundary and budget first. Keep 5447a31,
+the same original source and test trees, the SG49 command evidence,
+the clean c310f2c and both changed commits as independent controls.
+
+Require a clean append, identical repeat, clean committed acceptance
+and refusal of the exact R282 substitution without a write. Also test
+missing and changed plan and answer, stale declaration and superseded
+attempt. Use the actual executed artifacts. A list of hashes regenerated
+from the challenged commit alone cannot establish what ran. If the
+inputs needed to establish that link are absent, identify the earliest
+missing observation and revise there. Keep fixture and native enforcement
+separate. No production authorization or change to the R268 prohibition.

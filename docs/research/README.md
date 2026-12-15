@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R281 Scheduling the CSV comparison (2026-12-15)
+## Latest · R282 Generated reply criterion and changed query (2026-12-15)
+
+[The selected command](2026-12-15/07-generated-criterion.md) caught the fault and accepted the repair. Native guard then accepted the fault’s query beside the repair’s answer. Stop expansion at this boundary.
+
+## R281 Scheduling the CSV comparison (2026-12-15)
 
 [The unchanged scheduler](2026-12-15/06-csv-obligation.md) withheld an unreviewed Java change despite identical observer output. The JVM reproduced all eight known differences.
 
