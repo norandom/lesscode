@@ -743,6 +743,13 @@
    "disposition": null
   },
   {
+   "path": "step/preflight.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Connect verified effect coverage to the local solver setup check (SG56 3.3)",
+   "disposition": null
+  },
+  {
    "path": "step/plan.rs",
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",

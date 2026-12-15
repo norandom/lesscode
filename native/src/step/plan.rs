@@ -6,6 +6,7 @@
 use super::functions::{FileFunctions, Tally, OUTSIDE};
 use super::plan_page::PlanWatch;
 use super::plan_show::{begin, PageArgs, Showing};
+use super::preflight::Preflight;
 use crate::adapter_traits::FrameSpec;
 use crate::adapters::driver::analysis::{analyse, outside_frame};
 use crate::adapters::driver::cli::emit_json;
@@ -31,6 +32,9 @@ pub struct PlanArgs {
     /// A committed step with an observer reviewed on its base.
     #[arg(long, required_unless_present = "config", conflicts_with_all = ["config", "frame_spec"])]
     pub declaration: Option<String>,
+    /// Absolute path of the pinned Z3 executable for a reviewed step.
+    #[arg(long, requires = "declaration")]
+    pub solver_path: Option<PathBuf>,
     /// Root of the declared project.
     #[arg(long, default_value = ".")]
     pub repo: PathBuf,
@@ -85,6 +89,8 @@ struct Plan {
     incomplete: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     obligation: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    preflight: Option<Preflight>,
     /// Ranked by unnoticed faults, most first.
     functions: Vec<Row>,
 }
@@ -214,7 +220,7 @@ fn fault_run(args: &PlanArgs, out: PathBuf) -> Result<u8, String> {
 }
 
 /// Exit 0 when the plan is complete, 2 when faults of the run have no
-/// class; a void run or bad input is an error (exit 3).
+/// class or required preflight is incomplete. Bad input or a void run exits 3.
 pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
     let obligation = args
         .declaration
@@ -250,13 +256,12 @@ fn plan(
         None => None,
     };
     let run_path = args.work.join("plan-run.json");
+    let preflight = obligation.as_ref().map(|o| Preflight::check(args, o));
+    let pending = obligation.as_ref().is_some_and(|o| {
+        o["effects"].is_null() || !matches!(preflight, Some(Preflight::Verified { .. }))
+    });
     let ordinary = fault_run(args, run_path.clone())?;
-    let code = if obligation.is_some() {
-        eprintln!("Planning incomplete. The required solver comparison lacks verified coverage.");
-        2
-    } else {
-        ordinary
-    };
+    let code = if pending { 2 } else { ordinary };
     let bytes = std::fs::read(&run_path).map_err(|e| format!("{}: {e}", run_path.display()))?;
     let run: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
     let source = SourceSet {
@@ -274,11 +279,7 @@ fn plan(
         key(a).cmp(&key(b))
     });
     if let Some(watch) = &args.watch {
-        watch.close(
-            functions.iter().filter_map(reaching),
-            code,
-            obligation.is_some(),
-        );
+        watch.close(functions.iter().filter_map(reaching), code, pending);
     }
     let plan = Plan {
         receipt: if obligation.is_some() {
@@ -287,6 +288,7 @@ fn plan(
             "step-plan-v1"
         },
         obligation,
+        preflight,
         run: run_path.to_string_lossy().replace('\\', "/"),
         incomplete: code != 0,
         functions,

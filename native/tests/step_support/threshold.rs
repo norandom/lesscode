@@ -450,3 +450,5 @@ fn snapshot(root: &Path, revision: &str) -> String {
 mod decisions;
 #[path = "threshold_effects.rs"]
 mod effects;
+#[path = "threshold_preflight.rs"]
+mod preflight;

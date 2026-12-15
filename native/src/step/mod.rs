@@ -25,6 +25,7 @@ pub mod pin;
 pub mod plan;
 pub mod plan_page;
 pub mod plan_show;
+mod preflight;
 pub mod protect;
 pub mod protect_begin;
 pub mod protect_numbers;

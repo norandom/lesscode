@@ -275,6 +275,7 @@ fn planned(name: &str, passes: bool) -> (Result<u8, String>, Arc<PlanWatch>, Pat
     let ran = run_plan(PlanArgs {
         config: Some(config_path),
         declaration: None,
+        solver_path: None,
         repo: dir.clone(),
         work: dir.join("work"),
         frame_spec: None,

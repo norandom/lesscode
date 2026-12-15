@@ -47,6 +47,7 @@ fn arguments(dir: &Path, config: &Path, show: PageArgs) -> PlanArgs {
     PlanArgs {
         config: Some(config.to_path_buf()),
         declaration: None,
+        solver_path: None,
         repo: dir.to_path_buf(),
         work: dir.join("work"),
         frame_spec: None,

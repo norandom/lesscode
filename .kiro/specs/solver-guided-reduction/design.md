@@ -119,6 +119,7 @@ with that input, outside the installed core.
 | Qualification | `native/tests/step_support/threshold_plan.rs` | Isolated Git fixtures for reviewed planning and refusal tests |
 | Qualification | `native/tests/step_support/threshold_decisions.rs` | Compare derived decisions to the independent boundary calculations |
 | Qualification | `native/tests/step_support/threshold_effects.rs` | Check effect boundaries and ordered observer records against the archive |
+| Qualification | `native/tests/step_support/threshold_preflight.rs` | Compare plans under three local solver configurations |
 | Qualification | `native/tests/run_page_events.rs` | Keep legacy configuration plans covered by event tests |
 | Qualification | `native/tests/run_page_options.rs` | Keep legacy configuration plans covered by page option tests |
 | Qualification | `native/tests/step_support/mod.rs` | Expose fixture support to tests |
@@ -127,6 +128,7 @@ with that input, outside the installed core.
 | Solver | `native/src/adapters/driver/solver.rs` | Reuse process pinning, enforce version and bounded responses |
 | Planning | `native/src/step/declaration.rs` | Versioned observer selection and policy binding |
 | Planning | `native/src/step/plan.rs` | Classify the committed scope and preflight local tools |
+| Planning | `native/src/step/preflight.rs` | Combine adapter eligibility with local solver verification and setup guidance |
 | Planning | `native/src/step/plan_page.rs` | Report pending solver coverage separately from unrun faults |
 | Planning | `native/src/step/obligation.rs` | New immutable plan, eligibility and snapshot checks |
 | Planning | `native/src/step/mod.rs` | Register the step modules |

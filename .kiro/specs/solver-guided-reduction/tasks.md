@@ -77,7 +77,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Planning_
     - _Requirements: 1.2, 1.3, 1.4, 5.1, 9.1, 9.2_
 
-- [ ] 3. Validate the finite Rust threshold model
+- [x] 3. Validate the finite Rust threshold model
   - [x] 3.1 Derive the arithmetic and decisions independently on both sides
     - Read the selected helpers and uses from each snapshot. Preserve source locations, typed arguments, widened multiplication, strict and inclusive ordering and local bindings.
     - Follow short-circuit evaluation, verdict returns and early stopping. Reject ambiguous bindings, unsupported widths, overflow or unknown control flow with a precise location.
@@ -93,7 +93,7 @@ from setup, the package, execution, verification and fallback paths.
     - Pass all applicable caps and retain the receipt from `lesscode-core budgets --config native/complexity-budgets.json --root native/src --out /tmp/sg56-budgets.json`.
     - _Boundary: Threshold_
     - _Requirements: 2.1, 2.3, 10.1, 10.2_
-  - [ ] 3.3 Integrate automatic eligibility and preflight with step planning
+  - [x] 3.3 Integrate automatic eligibility and preflight with step planning
     - Combine the baseline classifier and fixed effect checks with ordinary planning. Accept a local solver path and report the exact corrective command when unavailable.
     - Keep discovery read-only. Plan without user formulas, target JSON or invocation scripts. Expose bounds and exclusions before editing.
     - Show the same required plan with a valid, absent or mismatched solver. Only the valid pin clears preflight. Unrelated ordinary steps still plan.

@@ -9,7 +9,7 @@ fn fixed(root: &Path) -> Result<Coverage, String> {
     validate(root, "trial-counts-v1", "src/main.rs", "review/project.rs")
 }
 
-fn project() -> Trial {
+pub(super) fn project() -> Trial {
     let trial = Trial::new();
     recover(&trial.0).unwrap();
     let repo = trial.0.join("repo");

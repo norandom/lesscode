@@ -165,6 +165,7 @@ fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String>
         if [
             "source",
             "faults",
+            "solver",
             "baseline.json",
             "run.json",
             "obligation.json",
@@ -189,9 +190,6 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> 
     mapping(&c)?;
     let review = Review::select(&c)?.ok_or("no reviewed observer for this step")?;
     let (files, inputs) = freeze(&c, &roots(&c, &review)?)?;
-    let pairs = classify(&review.pairs, &files, &c.declaration.language, |_| {
-        Err("threshold model and effects not yet verified")
-    })?;
     let d = &c.declaration;
     let source = work.join("source");
     let run = d.run_config_json(Path::new("source"), &d.focus)?;
@@ -204,7 +202,7 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> 
             "factor":config.timeout_factor},
     });
     write_entries(&repo, files.into_values().collect(), "", &source)?;
-    let obligation = persist(&work, &baseline, pairs)?;
+    let obligation = assess(&work, &baseline, &review, &c)?;
     let config = work.join("run.json");
     emit_json(&run, Some(&config))?;
     args.config = Some(config);
@@ -213,15 +211,26 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> 
     Ok(obligation)
 }
 
-fn classify(
+fn assess(work: &Path, baseline: &Value, review: &Review, c: &Context) -> Result<Value, String> {
+    let effects = crate::adapters::trial_thresholds::eligibility(&work.join("source"), baseline);
+    let pairs = classify(
+        &review.pairs,
+        &baseline["inputs"],
+        &c.declaration.language,
+        |_| effects.as_ref().map(|_| ()).map_err(String::as_str),
+    )?;
+    persist(work, baseline, pairs, effects.ok())
+}
+
+fn classify<'a>(
     pairs: &[Pair],
-    files: &Files,
+    files: &Value,
     language: &str,
-    derive: impl Fn(&Pair) -> Result<(), &'static str>,
+    derive: impl Fn(&Pair) -> Result<(), &'a str>,
 ) -> Result<Vec<Value>, String> {
     let mut inventory = Vec::new();
     for pair in pairs {
-        if !files.contains_key(&pair.location)
+        if files.get(&pair.location).is_none()
             || pair.component.is_empty()
             || pair.observations.is_empty()
             || pair.observations.iter().any(String::is_empty)
@@ -246,9 +255,15 @@ fn classify(
     Ok(inventory)
 }
 
-fn persist(work: &Path, baseline: &Value, pairs: Vec<Value>) -> Result<Value, String> {
+fn persist(
+    work: &Path,
+    baseline: &Value,
+    pairs: Vec<Value>,
+    effects: Option<Value>,
+) -> Result<Value, String> {
     let bytes = serde_json::to_vec_pretty(baseline).map_err(|e| e.to_string())?;
-    let required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
+    let mut required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
+    required["effects"] = json!(effects);
     fs::write(work.join("baseline.json"), bytes).map_err(|e| e.to_string())?;
     emit_json(&required, Some(&work.join("obligation.json")))?;
     Ok(required)
@@ -263,13 +278,7 @@ mod tests {
     #[test]
     fn covered_fixture_stays_required_when_solver_missing() {
         let path = "source.rs".to_owned();
-        let entry = Entry {
-            mode: "100644".into(),
-            kind: "blob".into(),
-            hash: "fixture".into(),
-            path: path.clone(),
-        };
-        let files = Files::from([(path.clone(), entry)]);
+        let files = json!({"source.rs":{}});
         let pair = |language: &str, crossing| Pair {
             location: path.clone(),
             component: "fixture".into(),
@@ -290,7 +299,7 @@ mod tests {
         .unwrap();
         let work = std::env::temp_dir().join(format!("required-{}", std::process::id()));
         fs::create_dir(&work).unwrap();
-        let plan = persist(&work, &json!({"base":"fixture"}), inventory).unwrap();
+        let plan = persist(&work, &json!({"base":"fixture"}), inventory, None).unwrap();
         let read = || fs::read(work.join("obligation.json")).unwrap();
         let before = read();
         assert!(Solver::preflight(&work.join("missing"), &work).is_err());

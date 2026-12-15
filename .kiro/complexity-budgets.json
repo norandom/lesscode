@@ -57,6 +57,7 @@
             "native/src/step/obligation.rs",
             "native/src/step/plan.rs",
             "native/src/step/plan_page.rs",
+            "native/src/step/preflight.rs",
             "native/src/step/record.rs",
             "native/src/step/verdict.rs"
           ],

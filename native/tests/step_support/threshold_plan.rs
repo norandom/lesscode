@@ -212,6 +212,57 @@ fn required_plan_keeps_each_gap_and_the_ordinary_results() {
 }
 
 #[test]
+fn blocked_preflight_preserves_ordinary_checks_and_prints_a_fresh_retry() {
+    let repo = project("retry owner's path");
+    let (code, message) = plan(&repo, &["--solver-path", "relative"]);
+    assert_eq!(code, 2, "{message}");
+    let result: Value =
+        serde_json::from_slice(&fs::read(repo.work.with_extension("json")).unwrap()).unwrap();
+    assert_eq!(result["obligation"], read(&repo, "obligation.json"));
+    assert!(!result["functions"].as_array().unwrap().is_empty());
+    let check = &result["preflight"];
+    assert_eq!(check["status"], "blocked");
+    let reason = if cfg!(target_arch = "x86_64") {
+        "supply an absolute UTF-8 path to Z3"
+    } else {
+        "the reviewed Z3 build requires Linux x64"
+    };
+    assert_eq!(check["reason"], reason);
+    let retry = check["retry"].as_str().unwrap();
+    for arg in [
+        "step plan",
+        "--repo",
+        "--declaration",
+        "--solver-path",
+        "--work",
+        "--out",
+    ] {
+        assert!(retry.contains(arg), "{retry}");
+    }
+    assert!(message.contains(retry), "{message}");
+    let command = retry.replacen("lesscode-core", "\"$1\"", 1);
+    let output = Command::new("sh")
+        .args(["-c", &command, "retry", env!("CARGO_BIN_EXE_lesscode-core")])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(2), "{output:?}");
+    assert_eq!(
+        read(&repo, "retry-1/plan.json")["obligation"],
+        result["obligation"]
+    );
+}
+
+#[test]
+fn plan_cannot_overwrite_solver_evidence() {
+    let repo = project("overlap");
+    let output = repo.work.join("share/solver/solver-version.command.json");
+    let (rc, _, error) = repo.step("plan", "share", &["--out", output.to_str().unwrap()]);
+    assert_eq!(rc, Some(3), "{error}");
+    assert!(error.contains("overlaps"), "{error}");
+    assert!(!output.exists());
+}
+
+#[test]
 fn missing_project_tool_cannot_erase_the_obligation() {
     let repo = project("unavailable");
     let path = Repo::declaration_path("share");
