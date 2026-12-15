@@ -378,6 +378,12 @@ fn installed_help_without_python() {
         );
         println!("{help}");
     }
+    if let Some(path) = std::env::var_os("SG56_PACKAGE") {
+        let dest = PathBuf::from(path);
+        fs::create_dir_all(&dest).unwrap();
+        fs::copy(bin.join("lesscode-core"), dest.join("lesscode-core")).unwrap();
+        check_package(&dest, cli).unwrap();
+    }
 }
 
 #[test]
@@ -413,6 +419,7 @@ fn solver_checks_each_use_and_keeps_real_answers() {
 
 #[test]
 #[ignore = "requires the reviewed local SG56_Z3 executable"]
+#[cfg(target_arch = "x86_64")]
 fn supplied_target_still_runs_independently() {
     use serde_json::json;
     let trial = Trial::new();
@@ -429,7 +436,7 @@ fn supplied_target_still_runs_independently() {
         "arms":[arm("original"),arm("same")], "compare":[["original","same"]]
     });
     fs::write(&target, config.to_string()).unwrap();
-    let result = run(Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+    let result = run(Command::new(installed::install(&trial.0))
         .args(["deconvolute", "bound-check", "--target"])
         .arg(target)
         .arg("--out")
@@ -475,3 +482,7 @@ mod installed;
 #[cfg(target_arch = "x86_64")]
 #[path = "threshold_matrix.rs"]
 mod matrix;
+
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_compat.rs"]
+mod compat;

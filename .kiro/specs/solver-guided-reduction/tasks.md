@@ -201,7 +201,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Qualification_
     - _Depends: 6.2, 6.3_
     - _Requirements: 5.1, 5.4, 10.4_
-  - [ ] 7.3 Check compatibility and limit the reported capability
+  - [x] 7.3 Check compatibility and limit the reported capability
     - Exercise legacy declarations, supplied targets, historical ledgers and unrelated branches. Test missing solver and missing project tools independently. Preserve ordinary checks outside the selected obligation.
     - Inspect the installed package and process log for Python dependencies throughout setup, replay, record and guard. Require the complete deterministic path with no Python, model key or model service.
     - Check that the report claims only finite Rust coverage on Linux x64. Reject claims of mutation benefit, LibAFL adoption, mixed-language transfer or full release qualification based on this run.

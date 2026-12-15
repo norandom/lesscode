@@ -130,6 +130,11 @@ use crate::step_support::Repo;
 use serde_json::Value;
 
 pub(super) fn install(root: &Path) -> PathBuf {
+    if let Some(path) = std::env::var_os("SG56_PACKAGE") {
+        let dir = PathBuf::from(path);
+        super::check_package(&dir, Path::new(env!("CARGO_BIN_EXE_lesscode-core"))).unwrap();
+        return dir.join("lesscode-core");
+    }
     let package = root.join("installed/bin");
     fs::create_dir_all(&package).unwrap();
     let cli = Path::new(env!("CARGO_BIN_EXE_lesscode-core"));

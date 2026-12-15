@@ -5,7 +5,7 @@ use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
 
-fn declare(repo: &Repo, reviewed: &Path) {
+pub(super) fn declare(repo: &Repo, reviewed: &Path) {
     let scope = repo.json(&reviewed.join("scope.json"));
     let pairs: Vec<_> = scope["files"]
         .as_array()
@@ -38,7 +38,7 @@ fn declare(repo: &Repo, reviewed: &Path) {
     );
 }
 
-fn run_plan(repo: &Repo, solver: Option<&str>, code: i32, expected: &Value) -> Vec<u8> {
+pub(super) fn run_plan(repo: &Repo, solver: Option<&str>, code: i32, expected: &Value) -> Vec<u8> {
     let out = repo.work.with_extension("json");
     let mut args = vec!["--out", out.to_str().unwrap()];
     if let Some(path) = solver {
