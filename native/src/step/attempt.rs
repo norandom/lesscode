@@ -12,6 +12,11 @@ use std::hash::{BuildHasher, RandomState};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Component, Path, PathBuf};
 
+#[path = "evidence.rs"]
+pub(super) mod evidence;
+#[path = "manifest.rs"]
+mod manifest;
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 struct Expected {
     run: String,
@@ -38,16 +43,23 @@ impl Expected {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 enum Status {
-    Incomplete { reasons: Vec<String> },
-    Refused { reasons: Vec<String> },
-    Complete { manifest_sha256: String },
+    Incomplete {
+        reasons: Vec<String>,
+    },
+    Refused {
+        reasons: Vec<String>,
+    },
+    Complete {
+        manifest_sha256: String,
+        verdict_sha256: String,
+    },
 }
 
 // Only the manifest validator in this module can supply this proof.
-// Until that validator exists, no production caller can seal a run.
 pub(super) struct Verified {
     expected: Expected,
-    manifest_sha256: String,
+    pub(super) manifest_sha256: String,
+    verdict_sha256: String,
 }
 
 pub(super) struct Attempt {
@@ -241,11 +253,15 @@ impl Attempt {
         let status = match result {
             ACCEPTED => {
                 let proof = verified.ok_or("no verified manifest")?;
-                if proof.expected != self.expected || self.expected.plan_sha256.is_none() {
+                if proof.expected != self.expected
+                    || self.expected.plan_sha256.is_none()
+                    || proof.verdict_sha256.is_empty()
+                {
                     return Err("unbound or stale manifest".into());
                 }
                 Status::Complete {
                     manifest_sha256: proof.manifest_sha256,
+                    verdict_sha256: proof.verdict_sha256,
                 }
             }
             REFUSED => Status::Refused { reasons },
@@ -264,6 +280,7 @@ mod tests {
         Verified {
             expected: expected.clone(),
             manifest_sha256: sha256_hex_bytes(b"fixture manifest"),
+            verdict_sha256: sha256_hex_bytes(b"fixture verdict"),
         }
     }
 
@@ -272,6 +289,7 @@ mod tests {
         let verified = proof(&sealed);
         sealed.status = Status::Complete {
             manifest_sha256: verified.manifest_sha256.clone(),
+            verdict_sha256: verified.verdict_sha256.clone(),
         };
         attempt.finish(ACCEPTED, &[], Some(verified), None).unwrap();
         sealed

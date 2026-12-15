@@ -124,7 +124,10 @@ fn check(repo: &Repo, result: i32, status: &str) -> Value {
     assert_eq!(rc, Some(result), "{out} {err}");
     let v = repo.json(&repo.dir.join(".kiro/specs/share/verdict.json"));
     assert_eq!(v["comparison"]["status"], status, "{out} {err}");
-    assert_eq!(v["comparison"]["publication"], "pending");
+    assert_eq!(
+        v["comparison"]["publication"],
+        if result == 0 { "verified" } else { "pending" }
+    );
     v
 }
 
@@ -201,7 +204,7 @@ fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str)
     assert_eq!(proof["control"]["exit"], 100);
     eprintln!("pin control {}", proof["control"]);
     repo.commit(&[("src/measure.rs", repair)], "repair");
-    let fixed = check(&repo, 2, "bounded_unsat");
+    let fixed = check(&repo, 0, "bounded_unsat");
     verify_protected_runs(&repo, &fixed["comparison"]);
     let retry = &fixed["comparison"]["handoff"];
     eprintln!("repair {retry}");
@@ -213,7 +216,8 @@ fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str)
     assert_eq!(retry["cost"]["scope"]["tokens"]["delta"], -22);
     assert_eq!(retry["cost"]["scope"]["nodes"]["delta"], -17);
     assert_eq!(retry["cost"]["target"]["tokens"]["delta"], -42);
-    assert_eq!(retry["pending"], json!(["publication"]));
+    assert_eq!(retry["pending"], json!([]));
+    verify_bundle(&repo, &fixed);
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -269,5 +273,48 @@ fn verify_frozen_sources(repo: &Repo, original: &Value, protected: &Value) {
         for (path, hash) in sources {
             assert_eq!(hash, &retry["inputs"][path]["sha256"]);
         }
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+fn verify_bundle(repo: &Repo, v: &Value) {
+    use lesscode_core::specimen_runner::sha256_hex_bytes;
+    let cmp = &v["comparison"];
+    let root = repo
+        .dir
+        .join(".kiro/specs/share/evidence.json.d")
+        .join(cmp["run"].as_str().unwrap());
+    let path = root.join("manifest.json");
+    let manifest = repo.json(&path);
+    assert_eq!(manifest["schema"], "step-manifest-v1");
+    assert_eq!(manifest["run"], cmp["run"]);
+    assert_eq!(manifest["candidate"], v["revision"]);
+    assert_eq!(manifest["receipts"].as_array().unwrap().len(), 24);
+    assert_eq!(
+        cmp["manifest_sha256"],
+        sha256_hex_bytes(&fs::read(path).unwrap())
+    );
+    let mut paths = std::collections::BTreeSet::new();
+    for item in manifest["artifacts"].as_array().unwrap() {
+        let name = item["path"].as_str().unwrap();
+        assert!(paths.insert(name));
+        let bytes = fs::read(root.join(name)).unwrap();
+        assert_eq!(item["bytes"], bytes.len());
+        assert_eq!(item["sha256"], sha256_hex_bytes(&bytes));
+    }
+    assert_eq!(paths.len(), 18);
+    assert!(paths.contains("pin.json"));
+    assert!(paths.contains("exchange/difference.smt2"));
+    assert!(!paths.contains("verdict.json"));
+    eprintln!("sealed {root:?}");
+    if let Some(out) = std::env::var_os("SG56_CAPTURE") {
+        assert!(!Path::new(&out).exists());
+        super::run(
+            std::process::Command::new("cp")
+                .arg("-R")
+                .arg(&repo.dir)
+                .arg(out),
+        )
+        .unwrap();
     }
 }

@@ -15,7 +15,12 @@ pub struct Enumeration {
 }
 
 impl Enumeration {
-    pub(in crate::step) fn controls(&self, repo: &Path, out: &Path) -> Result<(), String> {
+    pub(in crate::step) fn controls(
+        &self,
+        repo: &Path,
+        out: &Path,
+        generated: &mut std::collections::BTreeMap<String, String>,
+    ) -> Result<(), String> {
         for (name, equivalent) in [("equivalent", true), ("planted", false)] {
             let replay = self
                 .challenge(repo, equivalent)
@@ -31,7 +36,9 @@ impl Enumeration {
             let accepted = validation.refusal().is_none() && (differences == 0) == equivalent;
             let data = serde_json::to_vec(&(accepted, differences, &replay, &validation))
                 .map_err(|e| e.to_string())?;
-            std::fs::write(out.join(format!("{name}.json")), data).map_err(|e| e.to_string())?;
+            let file = format!("{name}.json");
+            generated.insert(file.clone(), super::sha256_hex(&data));
+            std::fs::write(out.join(file), data).map_err(|e| e.to_string())?;
             if !accepted {
                 return Err(format!(
                     "{name} control failed: {differences} differences, {:?}",

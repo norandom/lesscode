@@ -154,6 +154,7 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/comparison_solver.rs` | Validate the full record partition, query the pinned solver and replay divergent inputs |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
 | Comparison | `native/src/step/check_runs.rs` | Run protected tests in a copy of the refused revision |
+| Comparison | `native/src/step/faults.rs` | Preserve the digest of the ordinary receipt used to judge faults |
 | Planning | `native/src/step/protected_retry.rs` | Bind a tests-only pin and a verified replay to refreshed planning |
 | Comparison | `native/src/step/repair_handoff.rs` | Agent-facing witnesses, replay, decision and whole-scope cost |
 | Planning | `native/src/step/submitted_plan.rs` | Verify the submitted plan and committed comparison inputs |
@@ -161,6 +162,8 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |
 | Publication | `native/src/step/revisions.rs` | Resolve the shared Git directory for linked worktrees |
 | Publication | `native/src/step/attempt.rs` | New single-writer selection and receipt validation |
+| Publication | `native/src/step/evidence.rs` | Collect generated receipts and enforce plain, disjoint outputs |
+| Publication | `native/src/step/manifest.rs` | Bind reviewed pairs and partitions to one immutable artifact set |
 | Publication | `native/src/step/record.rs` | Append from the validated snapshot |
 | Publication | `native/src/step/ledger.rs` | Idempotent evidence entries and legacy reads |
 | Publication | `native/src/step/guard.rs` | Check selected run against committed objects |

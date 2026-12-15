@@ -182,10 +182,12 @@ fn check(
         super::reviewed_check::judge(context, args, &attempt, &mut verdict, |local, verdict| {
             judge_by_runs(context, pack, local, verdict, watch)
         })?;
-    } else if verdict.result == ACCEPTED {
-        judge_by_runs(context, pack, args, &mut verdict, watch)?;
+    } else {
+        if verdict.result == ACCEPTED {
+            judge_by_runs(context, pack, args, &mut verdict, watch)?;
+        }
+        verdict.write(context)?;
     }
-    verdict.write(context)?;
     if let Some(watch) = watch {
         watch.close(context, &verdict);
     }

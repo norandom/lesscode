@@ -442,3 +442,30 @@ fn an_agent_can_stop_without_erasing_the_refusal_or_skipping_pending_work() {
     assert_eq!(rc, 3);
     assert!(error.contains("tests-only"), "{error}");
 }
+
+#[test]
+fn reviewed_outputs_must_be_disjoint_and_canonical_before_writing() {
+    let repo = project("disjoint");
+    let file = Repo::declaration_path("share");
+    let mut d = repo.json(&repo.dir.join(&file));
+    let ledger = d["outputs"]["ledger"].clone();
+    for path in [
+        "src/helper.rs",
+        "review/project.rs",
+        ".kiro/observers.json",
+        "a/./b",
+        "a//b",
+        ledger.as_str().unwrap(),
+    ] {
+        d["outputs"]["verdict"] = json!(path);
+        repo.commit(&[(&file, &d.to_string())], "invalid output");
+        let (rc, _, err) = repo.step("check", "share", &[]);
+        assert_eq!(rc, Some(3), "{path}: {err}");
+        assert!(err.contains("publication output"), "{err}");
+    }
+    assert_eq!(
+        fs::read_to_string(repo.dir.join("src/helper.rs")).unwrap(),
+        "// helper"
+    );
+    assert!(!repo.dir.join(ledger.as_str().unwrap()).exists());
+}

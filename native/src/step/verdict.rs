@@ -47,6 +47,8 @@ pub struct Size {
 
 #[derive(Debug, Serialize)]
 pub struct Verdict {
+    #[serde(skip)]
+    pub(super) generated: BTreeMap<String, String>,
     pub receipt: &'static str,
     pub step: String,
     pub spec: String,
@@ -69,6 +71,7 @@ pub struct Verdict {
 impl Verdict {
     pub fn new(context: &Context) -> Verdict {
         Verdict {
+            generated: BTreeMap::new(),
             receipt: "step-verdict-v1",
             step: context.declaration.step.clone(),
             spec: context.declaration.spec.clone(),
@@ -166,7 +169,7 @@ pub struct Evidence<'a> {
 
 impl Verdict {
     pub fn write_evidence(
-        &self,
+        &mut self,
         context: &Context,
         criteria: Vec<CriterionEvidence>,
     ) -> Result<(), String> {
@@ -181,6 +184,11 @@ impl Verdict {
             criteria,
         };
         let path = context.repo.join(&context.declaration.outputs.evidence);
+        let bytes = serde_json::to_vec_pretty(&evidence).map_err(|e| e.to_string())?;
+        self.generated.insert(
+            "criteria.json".into(),
+            crate::specimen_runner::sha256_hex_bytes(&bytes),
+        );
         emit_json(&evidence, Some(&path))
     }
 }

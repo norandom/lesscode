@@ -43,6 +43,7 @@ pub struct FaultRun {
     pub faults: Vec<Fault>,
     /// The run's receipt, relative to the work directory.
     pub receipt: String,
+    pub(crate) digest: String,
 }
 
 /// What to run: a copy, the functions per file, and optionally single faults.
@@ -101,7 +102,11 @@ pub fn run(declaration: &Declaration, work: &Path, request: Request) -> Result<F
             .err()
             .unwrap_or_else(|| "the run wrote no receipt".into()));
     };
-    let run: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+    decode(&bytes, outcome, receipt)
+}
+
+fn decode(bytes: &[u8], outcome: Result<u8, String>, receipt: String) -> Result<FaultRun, String> {
+    let run: Value = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
     let ended = match (run["void"].as_str(), outcome) {
         (Some(why), _) if why.contains(TESTS_FAIL) => {
             let detail = why
@@ -116,6 +121,7 @@ pub fn run(declaration: &Declaration, work: &Path, request: Request) -> Result<F
     };
     let mutants = run["mutants"].as_array().map(Vec::as_slice).unwrap_or(&[]);
     Ok(FaultRun {
+        digest: crate::specimen_runner::sha256_hex_bytes(bytes),
         ended,
         faults: mutants.iter().map(fault).collect(),
         receipt,

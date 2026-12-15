@@ -10,6 +10,8 @@ use std::path::Path;
 
 #[derive(Debug, Serialize)]
 pub struct Solution<'a> {
+    #[serde(skip)]
+    pub(in crate::step) generated: BTreeMap<String, String>,
     pub solver: Solver,
     pub inputs: usize,
     pub outcome: Outcome<'a>,
@@ -186,19 +188,35 @@ impl<'a> Calibration<'a> {
         let text = query(self)?;
         self.verify()?;
         fs::create_dir(out).map_err(|e| format!("{}: {e}", out.display()))?;
-        let save = |name: &str, data: serde_json::Result<Vec<u8>>| {
-            fs::write(out.join(name), data.map_err(|e| e.to_string())?).map_err(|e| e.to_string())
-        };
-        save("calibration.json", serde_json::to_vec(self))?;
+        let save =
+            |name: &str, data: Vec<u8>| fs::write(out.join(name), data).map_err(|e| e.to_string());
+        let calibration = serde_json::to_vec(self).map_err(|e| e.to_string())?;
+        let mut generated = BTreeMap::from([
+            (
+                "exchange/calibration.json".into(),
+                super::sha256_hex(&calibration),
+            ),
+            (
+                "exchange/difference.smt2".into(),
+                super::sha256_hex(text.as_bytes()),
+            ),
+        ]);
+        save("calibration.json", calibration)?;
         let solver = Solver::preflight(path, out)?;
         let outcome = self.ask(&solver, &text)?;
         self.verify()?;
-        let result = Solution {
+        generated.extend(solver.receipts());
+        let mut result = Solution {
+            generated,
             solver,
             inputs: TOTAL,
             outcome,
         };
-        save("solution.json", serde_json::to_vec(&result))?;
+        let bytes = serde_json::to_vec(&result).map_err(|e| e.to_string())?;
+        result
+            .generated
+            .insert("exchange/solution.json".into(), super::sha256_hex(&bytes));
+        save("solution.json", bytes)?;
         Ok(result)
     }
 }

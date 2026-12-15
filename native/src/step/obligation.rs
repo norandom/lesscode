@@ -17,7 +17,7 @@ mod protected;
 mod submitted;
 pub(super) use submitted::{remember, verify};
 
-fn mapping(c: &Context) -> Result<(), String> {
+pub(super) fn mapping(c: &Context) -> Result<(), String> {
     let mut matches = Vec::new();
     for (path, hash) in &c.step_tree {
         if !path.starts_with(".kiro/specs/") || !path.ends_with("/step.json") {
@@ -38,7 +38,7 @@ fn mapping(c: &Context) -> Result<(), String> {
     Ok(())
 }
 
-fn roots(c: &Context, review: &Review) -> Result<BTreeSet<String>, String> {
+pub(super) fn roots(c: &Context, review: &Review) -> Result<BTreeSet<String>, String> {
     let d = &c.declaration;
     let mut paths = BTreeSet::from([POLICY.to_owned()]);
     for path in review
@@ -237,7 +237,7 @@ fn assess(work: &Path, baseline: &Value, review: &Review, c: &Context) -> Result
     required(baseline, pairs, effects.ok())
 }
 
-fn classify<'a>(
+pub(super) fn classify<'a>(
     pairs: &[Pair],
     files: &Value,
     language: &str,
@@ -274,7 +274,11 @@ fn encoded(value: &Value) -> Result<Vec<u8>, String> {
     serde_json::to_vec_pretty(value).map_err(|e| e.to_string())
 }
 
-fn required(baseline: &Value, pairs: Vec<Value>, effects: Option<Value>) -> Result<Value, String> {
+pub(super) fn required(
+    baseline: &Value,
+    pairs: Vec<Value>,
+    effects: Option<Value>,
+) -> Result<Value, String> {
     let bytes = encoded(baseline)?;
     let mut required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
     required["effects"] = json!(effects);

@@ -163,7 +163,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 3.2, 5.3, 8.1, 8.2, 8.3_
 
 - [ ] 6. Validate and publish evidence from a single attempt
-  - [ ] 6.1 Validate one immutable evidence bundle
+  - [x] 6.1 Validate one immutable evidence bundle
     - Require one complete receipt set per planned pair and partition. Bind source and executable identities, controls, coverage, observations, solver exchange and required replays.
     - Verify relative paths, types, lengths, digests and schema versions. Keep the verdict and ledger outside the manifest. Seal the selected manifest digest only after validation.
     - Reject duplicate, missing, escaped or substituted artifacts and unknown required versions. An intact bundle from another run on the identical commit fails.

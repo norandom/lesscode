@@ -89,6 +89,9 @@ fn present(
 
 /// What a run that did not end complete means for the verdict.
 fn ended(verdict: &mut Verdict, side: &str, run: &FaultRun) -> bool {
+    verdict
+        .generated
+        .insert(run.receipt.clone(), run.digest.clone());
     let name = "tests and fault runs";
     match &run.ended {
         Ended::Complete => return true,

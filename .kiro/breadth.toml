@@ -29,6 +29,8 @@ test_paths = [
   "native/src/step/comparison.rs",
   "native/src/step/comparison_calibration.rs",
   "native/src/step/attempt.rs",
+  "native/src/step/evidence.rs",
+  "native/src/step/manifest.rs",
 ]
 status = "planned"
 evidence = ["docs/research/2026-12-15/14-threshold-transfer.md (research only)"]

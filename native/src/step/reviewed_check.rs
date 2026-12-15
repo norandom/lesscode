@@ -19,6 +19,11 @@ pub(super) fn judge(
     verdict: &mut Verdict,
     ordinary: impl FnOnce(&CheckArgs, &mut Verdict) -> Result<(), String>,
 ) -> Result<(), String> {
+    super::attempt::evidence::outputs(c)?;
+    let outputs = &c.declaration.outputs;
+    for name in [&outputs.verdict, &outputs.evidence, &outputs.ledger] {
+        super::attempt::evidence::plain(&c.repo, name)?;
+    }
     let mut local = args.clone();
     let attempts = args.work.join("attempts");
     fs::create_dir_all(&attempts).map_err(|e| e.to_string())?;
@@ -46,7 +51,7 @@ pub(super) fn judge(
     let result = compare(
         c,
         &local.work,
-        previous == ACCEPTED,
+        verdict,
         planned.map(|plan| plan.solver),
         &mut report,
     )
@@ -55,10 +60,32 @@ pub(super) fn judge(
         report["status"] = json!("inconclusive");
     }
     finish(verdict, &mut report, previous, result);
+    publish(c, args, attempt, verdict, report)
+}
+
+fn publish(
+    c: &Context,
+    args: &CheckArgs,
+    attempt: &Attempt,
+    verdict: &mut Verdict,
+    mut report: Value,
+) -> Result<(), String> {
+    let mut verified = None;
+    if verdict.result == ACCEPTED {
+        match attempt.publish(c, &args.work, verdict, &report) {
+            Ok(digest) => {
+                report["publication"] = json!("verified");
+                report["manifest_sha256"] = json!(digest.manifest_sha256);
+                verdict.pass("publication", "verified immutable evidence");
+                verified = Some(digest);
+            }
+            Err(reason) => verdict.not_judged("publication", reason),
+        }
+    }
     let handoff = handoff::build(c, args, attempt, verdict, &report)?;
     report["handoff"] = handoff.clone();
     verdict.comparison = Some(report);
-    attempt.finish(verdict.result, &verdict.reasons, None, Some(handoff))
+    attempt.write_verdict(c, verdict, verified, handoff)
 }
 
 fn current(c: &Context, args: &CheckArgs, attempt: &Attempt) -> Result<(), String> {
@@ -102,8 +129,6 @@ fn finish(verdict: &mut Verdict, report: &mut Value, previous: &str, result: Res
         verdict.result = REFUSED;
     } else if previous == REFUSED {
         verdict.result = REFUSED;
-    } else if verdict.result == ACCEPTED {
-        verdict.not_judged("publication", "Required manifest validation is pending.");
     }
 }
 
@@ -111,7 +136,7 @@ fn finish(verdict: &mut Verdict, report: &mut Value, previous: &str, result: Res
 fn compare(
     _: &Context,
     _: &Path,
-    _: bool,
+    _: &mut Verdict,
     _: Result<std::path::PathBuf, String>,
     _: &mut Value,
 ) -> Result<(), String> {
@@ -122,11 +147,12 @@ fn compare(
 fn compare(
     c: &Context,
     out: &Path,
-    ordinary: bool,
+    verdict: &mut Verdict,
     planned: Result<std::path::PathBuf, String>,
     report: &mut Value,
 ) -> Result<(), String> {
     use super::comparison::{calibrate, enumerate, Outcome};
+    let ordinary = verdict.result == ACCEPTED;
     let run = enumerate(&c.repo, &c.revisions.base, &c.revisions.step).map_err(|e| {
         let issue = planned.as_ref().err().cloned().unwrap_or_default();
         format!("{issue} {e}")
@@ -154,7 +180,7 @@ fn compare(
             report["coverage_gaps"]
         ));
     }
-    run.controls(&c.repo, out)?;
+    run.controls(&c.repo, out, &mut verdict.generated)?;
     report["controls"] = json!("passed");
     report["status"] = json!("inconclusive");
     let solution = checked.solve(&planned?, &out.join("exchange"))?;
@@ -166,5 +192,6 @@ fn compare(
             report["witness"] = json!(witness);
         }
     }
+    verdict.generated.extend(solution.generated);
     Ok(())
 }

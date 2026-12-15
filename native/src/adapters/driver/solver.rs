@@ -87,6 +87,8 @@ pub fn bindings(answer: &Term, names: &[String]) -> Result<BTreeMap<String, Stri
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Solver {
+    #[serde(skip)]
+    receipts: std::cell::RefCell<BTreeMap<String, String>>,
     pub path: PathBuf,
     pub sha256: String,
     /// What the program says about itself.
@@ -98,6 +100,11 @@ pub struct Solver {
 }
 
 impl Solver {
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    pub(crate) fn receipts(&self) -> BTreeMap<String, String> {
+        self.receipts.take()
+    }
+
     /// The reviewed Linux x64 build for automatic step comparisons.
     pub fn preflight(path: &Path, out: &Path) -> Result<Self, String> {
         if !cfg!(all(target_os = "linux", target_arch = "x86_64")) {
@@ -117,6 +124,7 @@ impl Solver {
 
     fn open(path: &Path, sha256: &str, out: &Path, reviewed: bool) -> Result<Self, String> {
         let mut solver = Solver {
+            receipts: Default::default(),
             path: path.to_owned(),
             sha256: sha256.to_owned(),
             version: String::new(),
@@ -172,6 +180,12 @@ impl Solver {
             "limit_seconds": seconds, "sha256": self.sha256,
             "timed_out": done.timed_out, "seconds": done.seconds, "launch_error": done.launch_error});
         let keep = |name: String, text: &str| {
+            if self.reviewed {
+                self.receipts.borrow_mut().insert(
+                    format!("exchange/{name}"),
+                    sha256_hex_bytes(text.as_bytes()),
+                );
+            }
             fs::write(self.out.join(&name), text).map_err(|e| format!("Cannot write {name}: {e}"))
         };
         keep(format!("{label}.txt"), &done.output)?;
