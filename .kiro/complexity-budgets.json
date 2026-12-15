@@ -49,6 +49,7 @@
             "native/src/adapters/rust/threshold.rs",
             "native/src/adapters/rust/threshold/expr.rs",
             "native/src/adapters/rust/threshold/eval.rs",
+            "native/src/step/attempt.rs",
             "native/src/step/check.rs",
             "native/src/step/declaration.rs",
             "native/src/step/guard.rs",

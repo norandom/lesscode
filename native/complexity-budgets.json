@@ -659,6 +659,13 @@
    "disposition": null
   },
   {
+   "path": "step/attempt.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Durable attempt selection and refusal history (SG56 publication, 5.1 and 10.4)",
+   "disposition": null
+  },
+  {
    "path": "step/check.rs",
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",

@@ -285,3 +285,76 @@ fn ordinary_success_cannot_discharge_a_reviewed_step() {
     assert_eq!(code, Some(2), "{stdout} {stderr}");
     assert!(stdout.contains("required"), "{stdout}");
 }
+
+#[test]
+fn reviewed_retries_replace_the_expectation_and_keep_refusal_lineage() {
+    use lesscode_core::specimen_runner::sha256_hex_bytes;
+    let repo = project("attempt");
+    let key = sha256_hex_bytes(Repo::declaration_path("share").as_bytes());
+    let state = repo.dir.join(".git/lesscode/attempts").join(key);
+    let active = state.join("expected.json");
+    let expected = || -> Value { serde_json::from_slice(&fs::read(&active).unwrap()).unwrap() };
+    let plan = repo.work.join("share/obligation.json");
+    fs::create_dir_all(plan.parent().unwrap()).unwrap();
+    fs::write(&plan, b"{}").unwrap();
+    let candidate = repo.commit(&[("notes", "outside scope")], "force ordinary refusal");
+    let refuse = || {
+        let (code, out, err) = repo.step("check", "share", &[]);
+        assert_eq!(code, Some(1), "{out} {err}");
+        assert!(active.is_file(), "missing durable expectation after check");
+        expected()
+    };
+    let first = refuse();
+    assert_eq!(first["step"], "share");
+    assert_eq!(first["candidate"], candidate);
+    assert_eq!(first["plan_sha256"], sha256_hex_bytes(b"{}"));
+    assert_eq!(first["status"], "refused");
+    assert!(first["prior_refusal"].is_null());
+    assert!(first["reasons"].to_string().contains("outside the scope"));
+    let repeated = refuse();
+    assert_ne!(first["run"], repeated["run"]);
+    assert_eq!(repeated["prior_refusal"], first["run"]);
+    let saved = state.join(format!("{}.json", first["run"].as_str().unwrap()));
+    assert_eq!(
+        serde_json::from_slice::<Value>(&fs::read(saved).unwrap()).unwrap(),
+        first
+    );
+    fs::write(&plan, b"{ }").unwrap();
+    let repair = repo.commit(&[("notes", "still out of scope")], "try a repair");
+    let next = refuse();
+    assert_eq!(next["prior_refusal"], repeated["run"]);
+    assert_eq!(next["candidate"], repair);
+    assert_eq!(next["plan_sha256"], sha256_hex_bytes(b"{ }"));
+    dirty_retry(&repo, &next, expected);
+}
+
+fn dirty_retry(repo: &Repo, next: &Value, expected: impl Fn() -> Value) {
+    // The dirty input prevents even opening a Context in the next process.
+    // Its predecessor must already be unusable, despite the old outputs.
+    let verdict = repo.dir.join(".kiro/specs/share/verdict.json");
+    let bytes = fs::read(&verdict).unwrap();
+    repo.write("src/lib.rs", "// dirty");
+    let (code, _, err) = repo.step("check", "share", &[]);
+    assert_eq!(code, Some(3), "{err}");
+    assert!(err.contains("differs from what is committed"), "{err}");
+    let interrupted = expected();
+    assert_eq!(interrupted["status"], "incomplete");
+    assert_ne!(interrupted["run"], next["run"]);
+    assert_eq!(interrupted["prior_refusal"], next["run"]);
+    assert_eq!(fs::read(verdict).unwrap(), bytes);
+
+    let (code, message) = repo.cli(
+        &[
+            "check",
+            "--declaration",
+            "./.kiro/specs/share/../share/step.json",
+            "--work",
+            repo.work.to_str().unwrap(),
+        ],
+        "",
+    );
+    assert_eq!(code, Some(3), "{message}");
+    let alias = expected();
+    assert_eq!(alias["status"], "incomplete");
+    assert_ne!(alias["run"], interrupted["run"]);
+}

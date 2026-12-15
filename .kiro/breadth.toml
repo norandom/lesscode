@@ -13,8 +13,16 @@ note = "Solution-first amendment + 2026-11-07 library/complexity audit supersede
 [[capabilities]]
 id = "sg56-bounded-thresholds"
 requirements = ["solver-guided-reduction/requirements.md: 1–3, 5.1, 5.2, 6.2, 8, 10"]
-planned_checks = ["native scope caps", "independent observer", "local solver preflight", "reviewed input closure", "required solver obligation", "missed fault and repair", "12 record and 8 guard refusals", "installed workflow without Python"]
-test_paths = ["native/tests/threshold_workflow.rs", "native/tests/step_support/threshold.rs", "native/tests/step_support/threshold_plan.rs", "native/tests/step_support/threshold_effects.rs", "native/tests/step_support/threshold_decisions.rs", "native/tests/step_support/threshold_preflight.rs"]
+planned_checks = ["native scope caps", "independent observer", "local solver preflight", "reviewed input closure", "required solver obligation", "retry invalidation and refusal history", "missed fault and repair", "12 record and 8 guard refusals", "installed workflow without Python"]
+test_paths = [
+  "native/tests/threshold_workflow.rs",
+  "native/tests/step_support/threshold.rs",
+  "native/tests/step_support/threshold_plan.rs",
+  "native/tests/step_support/threshold_effects.rs",
+  "native/tests/step_support/threshold_decisions.rs",
+  "native/tests/step_support/threshold_preflight.rs",
+  "native/src/step/attempt.rs",
+]
 status = "planned"
 evidence = ["docs/research/2026-12-15/14-threshold-transfer.md (research only)"]
 

@@ -2,6 +2,7 @@
 //! first; the project's tests and the planted faults follow only if those
 //! pass. Every check is in the verdict with its result.
 
+use super::attempt::Attempt;
 use super::check_page::CheckWatch;
 use super::check_runs::judge_by_runs;
 use super::check_show::begin;
@@ -26,7 +27,8 @@ pub struct CheckArgs {
     /// The repository.
     #[arg(long, default_value = ".")]
     pub repo: PathBuf,
-    /// Where copies and reusable outcomes are kept; outside the repository.
+    /// External work directory. For reviewed checks use the plan directory
+    /// containing obligation.json.
     #[arg(long)]
     pub work: PathBuf,
     /// Copies to run at once.
@@ -118,14 +120,13 @@ fn outside_the_frame(context: &Context, pack: &Pack) -> Result<Vec<String>, Stri
 }
 
 /// Exit 0 accepted, 1 refused, 2 not judged. Bad input, including work on
-/// disk that is not committed, is an error (exit 3) and writes nothing.
+/// disk that is not committed, is an error (exit 3) and writes no verdict.
 pub fn run_check(args: CheckArgs) -> Result<u8, String> {
-    let context = Context::open(&args.repo, &args.declaration)?;
-    let required = super::declaration::Review::select(&context)?.is_some();
+    let (context, attempt) = Attempt::prepare(&args)?;
     let pack = embedded(&context.declaration.language).map_err(|e| e.to_string())?;
     let showing = begin(&args, &context, pack)?;
     let watch = showing.as_ref().map(Showing::watch);
-    let ran = check(&args, &context, pack, watch.as_ref(), required);
+    let ran = check(&args, &context, pack, watch.as_ref(), attempt);
     if let (Err(why), Some(watch)) = (&ran, &watch) {
         watch.failed(why);
     }
@@ -139,7 +140,7 @@ fn check(
     context: &Context,
     pack: &Pack,
     watch: Option<&Arc<CheckWatch>>,
-    required: bool,
+    attempt: Option<Attempt>,
 ) -> Result<u8, String> {
     let mut verdict = Verdict::new(context);
     let (base, step) = (&context.revisions.base, &context.revisions.step);
@@ -167,8 +168,11 @@ fn check(
     if verdict.result == ACCEPTED {
         judge_by_runs(context, pack, args, &mut verdict, watch)?;
     }
-    if required && verdict.result == ACCEPTED {
-        verdict.not_judged("solver", "The required solver comparison is pending.");
+    if let Some(attempt) = &attempt {
+        if verdict.result == ACCEPTED {
+            verdict.not_judged("solver", "The required solver comparison is pending.");
+        }
+        attempt.finish(verdict.result, &verdict.reasons, None)?;
     }
     verdict.write(context)?;
     if let Some(watch) = watch {

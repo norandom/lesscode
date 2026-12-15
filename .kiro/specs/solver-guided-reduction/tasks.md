@@ -103,7 +103,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 1.2, 1.3, 1.4, 2.2, 5.2, 10.1_
 
 - [ ] 4. Own the active attempt and calibrate concrete replay
-  - [ ] 4.1 Persist the expected run separately from submitted results
+  - [x] 4.1 Persist the expected run separately from submitted results
     - Bind one trusted writer to the step, plan digest and candidate. Invalidate the previous attempt at the start of every check, including identical retries.
     - Persist incomplete state before running checks and close only a verified attempt. Retain the reason for refused attempts and their repair links.
     - Simulate an interrupted retry and missing selection. Both block reuse of the previous result, including after process restart.
