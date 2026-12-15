@@ -93,9 +93,17 @@ Project memory keeps persistent guidance (steering, specs notes, component docs)
   - `$kiro-validate-impl {feature}` (standalone re-validation)
 - Progress check: `$kiro-spec-status {feature}` (use anytime)
 
-## Skills Structure
-Skills are located in `.agents/skills/kiro-*/SKILL.md`
-- Each skill is a directory with a `SKILL.md` file
+## Kiro workflow and skills
+
+Start in this checkout's `.kiro/` directory. Read the latest task handover,
+the applicable steering and the approved feature spec. Use the feature's
+`agent-routing.md` when present. Keep the workflow local to this checkout.
+
+- Use the Kiro skills below when available. If a skill is missing, follow
+  the local spec and retain its review and verification gates. Report the
+  missing skill and the checks performed.
+- Use `kiro-cli status <feature>` and `kiro-cli check --feature <feature>`
+  for local progress and specification checks.
 - Use `/skills` to inspect currently available skills
 - Invoke a skill directly with `$kiro-<skill-name>`
 - `kiro-review` — task-local adversarial review protocol used by reviewer subagents
