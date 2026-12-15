@@ -292,3 +292,80 @@ fn check_archive(root: &Path) {
     }
     assert_eq!(total, 20_545);
 }
+
+#[test]
+fn package_refuses_a_python_helper_or_fallback() {
+    let trial = Trial::new();
+    let cli = Path::new(env!("CARGO_BIN_EXE_lesscode-core"));
+    let binary = trial.0.join("lesscode-core");
+    fs::copy(cli, &binary).unwrap();
+    let helper = trial.0.join("setup.py");
+    fs::write(&helper, "unexpected helper").unwrap();
+    assert!(check_package(&trial.0, cli).is_err());
+    fs::remove_file(helper).unwrap();
+    fs::write(binary, "#!/usr/bin/env python3\n").unwrap();
+    assert!(check_package(&trial.0, cli).is_err());
+}
+
+fn check_package(package: &Path, cli: &Path) -> Result<(), String> {
+    let binary = package.join("lesscode-core");
+    let entries = fs::read_dir(package).map_err(|e| e.to_string())?;
+    if entries.count() != 1 || !binary.symlink_metadata().is_ok_and(|m| m.is_file()) {
+        return Err("only the locked native CLI belongs in the SG56 package".into());
+    }
+    let bytes = fs::read(&binary).map_err(|e| e.to_string())?;
+    if !bytes.starts_with(b"\x7fELF") || bytes != fs::read(cli).map_err(|e| e.to_string())? {
+        return Err("installed CLI differs from the native build".into());
+    }
+    Ok(())
+}
+
+#[cfg(target_arch = "x86_64")]
+#[test]
+#[ignore = "the Linux Dagger lane supplies a fresh filesystem and chroot"]
+fn installed_help_without_python() {
+    let trial = Trial::new();
+    let cli = Path::new(env!("CARGO_BIN_EXE_lesscode-core"));
+    let package = trial.0.join("package");
+    fs::create_dir(&package).unwrap();
+    fs::copy(cli, package.join("lesscode-core")).unwrap();
+    check_package(&package, cli).unwrap();
+
+    // Only the installed CLI and the Bookworm dynamic runtime enter this root.
+    // The Rust test runner, project, solver and compiler stay outside it.
+    let root = trial.0.join("root");
+    let bin = root.join("home/tester/.local/bin");
+    fs::create_dir_all(&bin).unwrap();
+    let exe = "/home/tester/.local/bin/lesscode-core";
+    fs::copy(package.join("lesscode-core"), bin.join("lesscode-core")).unwrap();
+    check_package(&bin, cli).unwrap();
+    for lib in [
+        "lib64/ld-linux-x86-64.so.2",
+        "lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "lib/x86_64-linux-gnu/libc.so.6",
+    ] {
+        let target = root.join(lib);
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::copy(Path::new("/").join(lib), target).unwrap();
+        println!("runtime /{lib}");
+    }
+    println!(
+        "package {exe} SHA-256 {}",
+        sha256_hex_bytes(&fs::read(cli).unwrap())
+    );
+    for args in [vec!["--help"], vec!["step", "plan", "--help"]] {
+        let mut cmd = Command::new("/usr/sbin/chroot");
+        cmd.env_clear()
+            .arg("--userspec=65532:65532")
+            .arg(&root)
+            .arg(exe)
+            .args(args);
+        println!("launch {cmd:?}");
+        let help = run(&mut cmd).unwrap();
+        assert!(
+            help.contains("Usage:") && help.contains("lesscode-core"),
+            "{help}"
+        );
+        println!("{help}");
+    }
+}

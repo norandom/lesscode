@@ -41,6 +41,10 @@ run_check test cargo +1.98.1 nextest run --locked --manifest-path native/Cargo.t
 run_check doctest cargo +1.98.1 test --locked --manifest-path native/Cargo.toml --doc
 run_check build cargo +1.98.1 build --locked --manifest-path native/Cargo.toml
 run_check help cargo +1.98.1 run --locked --manifest-path native/Cargo.toml -- --help
+if [[ "${LESSCODE_CHECK_SG56_INSTALL:-}" == 1 ]]; then
+  run_check sg56-install cargo +1.98.1 nextest run --locked --offline --manifest-path native/Cargo.toml \
+    --test threshold_workflow --run-ignored only --success-output immediate -E 'test(=threshold::installed_help_without_python)'
+fi
 # The core links no client library: genai is the seam's, reqwest and hyper are the HTTP client and
 # implementation it brings, ureq was the core's own until the seam, and lesscode-model is the seam.
 no_client_in_lock() {

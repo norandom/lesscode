@@ -50,6 +50,7 @@ func (m *LesscodeCi) Evidence(
 		WithExec([]string{"find", "/workspace/native", "-path", "/workspace/native/target", "-prune", "-o", "-type", "f", "-exec", "touch", "{}", "+"}).
 		// The seam's and the guide optimiser's checks run in this job only; no other platform compiles the client library.
 		WithEnvVariable("LESSCODE_CHECK_SEAM", "1").
+		WithEnvVariable("LESSCODE_CHECK_SG56_INSTALL", "1").
 		WithWorkdir("/workspace").
 		WithExec([]string{"bash", "tools/check_native.sh", "/evidence"}, dagger.ContainerWithExecOpts{Expect: dagger.ReturnTypeAny}).
 		Directory("/evidence")

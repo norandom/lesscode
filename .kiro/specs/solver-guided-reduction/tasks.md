@@ -25,7 +25,7 @@ from setup, the package, execution, verification and fallback paths.
 
 ## Work sequence
 
-- [ ] 1. Establish reproducible inputs and an installed test environment
+- [x] 1. Establish reproducible inputs and an installed test environment
   - [x] 1.1 Verify native scope and size enforcement
     - Use the existing pinned Rust build to produce the budget checker from the locked native crate. Reconcile the steering inventory, breadth map and executable budget configuration against the six boundaries.
     - Use the existing checker for baseline and changed-file receipts. Test missing entries and enforce the additional 400-line file, 300-unit and 80-line function limits on touched production code.
@@ -45,7 +45,7 @@ from setup, the package, execution, verification and fallback paths.
     - Reject a corrupt expected record and a changed observer before comparing a candidate. No research script participates.
     - _Boundary: Qualification_
     - _Requirements: 2.3, 3.2, 10.1, 10.3_
-  - [ ] 1.4 Integrate a clean Linux x64 installation fixture
+  - [x] 1.4 Integrate a clean Linux x64 installation fixture
     - Stage the locked native CLI and reviewed assets in the existing Linux Dagger lane. Supply the verified fixture through explicit build inputs. Keep project compilers out of the installation stage.
     - Install into a fresh user directory without Python, pip, Cargo, AFL, endpoint settings or credentials. Capture package contents and process invocations.
     - Run installed help outside the source tree. Reject any Python helper or fallback in the package. Verify that only the project stage receives its Rust toolchain.
