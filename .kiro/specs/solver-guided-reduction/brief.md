@@ -2,6 +2,11 @@
 
 Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java, JavaScript, Python, Rust and TypeScript, individually and in mixed projects. No language is the default.
 
+The [proposed operating loop](research-loop.md) connects the ten requirement
+sections to one checked edit, a prototype review and separate decisions on
+search strategy, target coverage and packaged releases. The
+[current decision](research-loop.md#next-decision-after-sg43) follows SG43.
+
 ## Current acceptance rule · 2026-12-14
 
 For a required equivalence check, validate the complete effect path, compare

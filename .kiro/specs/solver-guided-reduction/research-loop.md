@@ -1,4 +1,143 @@
-# Bounded research loop for solver-guided reduction
+# From an ordinary edit to a qualified release
+
+## Proposed operating loop · 2026-12-15
+
+**Start each batch by naming the decision that the next result can change.**
+The goal is an agent making a smaller, clearer edit through the
+[ordinary commands](../../../docs/steps.md). Lesscode discovers the required
+check, finds a bug that the tests missed, gives the agent a reproducible
+input, and verifies the repair through committed guard. The user supplies
+no formula, target JSON or custom script. Rust owns the tool. A target
+project supplies its own build and test environment.
+
+The [review](../../../docs/research/2026-12-15/01-spec-wide-loop.md)
+maps today's evidence to that goal. This proposal preserves the
+[approved design](design.md), [acceptance rules](acceptance.md) and
+[phase state](spec.json). The two earlier batches are recorded below.
+
+### Select the next experiment
+
+Keep one row per **claim × responsibility × target or crossing × platform**
+in the dated research entry. Record the requirement, frozen base and
+candidate, plan and attempt IDs, commands, controls, budget, outcome,
+evidence links, remaining uncertainty and next decision. Use passed,
+failed, inconclusive, unsupported or unrun for each check. Date changes
+and recheck affected rows when inputs, tools or assumptions change.
+
+Read this table from the top after every result. Apply it separately to
+independent claims. Keep every failure visible even when one decides the edit.
+
+| First applicable condition | Action and exit |
+| --- | --- |
+| A checker accepts a known wrong edit or invalid bundle | Stop expansion of that mechanism. Keep the reproducer, fix the missed boundary in an isolated prototype, and rerun the original positive and negative controls. |
+| A required check cannot run or its evidence is invalid | Mark the affected claim open. Identify the missing input, observation or tool. Retry only with a specific change that could resolve it. Keep independent checks available. |
+| A real responsibility has no worthwhile remaining reduction | Retain it and report exhausted headroom. Choose another evidenced opportunity for a reduction trial. Keep useful verification results. |
+| A required part of the ordinary edit is still manual, bypassed or untested | Select the earliest missing step on the same responsibility. Isolate one falsifiable change and freeze its controls. After a local pass, return to that edit and retest the connected steps. |
+| The whole edit passes under one frozen plan and has no review decision yet | Review the applicable prototype conditions for that subset. Open separate rows for transfer, search strategy, dependencies and packaging. |
+| A proposed claim extends beyond its evidence | Exercise that exact target, boundary or platform under the same contract with its own oracle. Limit the claim if the evidence is absent. |
+
+Before any retry, check the frozen time, query, repair and storage limits.
+On exhaustion, repeated unexplained failure or no changed hypothesis,
+stop that investigation and report the blocker. A missing prerequisite
+before execution is `not-run`. A testable revision is `revise`. Use
+`stop` for a rejected approach. Only the review below can yield `proceed`.
+The earlier two-experiment cap applied to its batch. Freeze each new
+budget in advance and retain any stricter applicable gate.
+
+At the end of a batch, name the manual step removed, failure reproduced,
+claim closed or approach ruled out. If none changed, stop and explain
+what new evidence could change the decision. Repeating the same inputs
+checks reproducibility. It adds no new target coverage.
+
+### Run one real edit
+
+Follow discovery → `step plan` → `step protect` where needed → edit →
+`step check`. A confirmed difference takes the agent back to protection
+and repair. Only a qualifying edit advances to `step record` → evidence
+commit → `step guard`. This is the intended behavior of the ordinary
+commands. The released commands still have the gaps described in R276.
+
+Use the same original reference, observation contract and bounds through
+repair. Every candidate and retry gets a new attempt. Preserve the chain
+from the rejected edit to the accepted repair. Follow the
+[plan and receipt contract](design-proposal.md#what-travels-with-an-accepted-step).
+
+| Stage | Required work | Decision |
+| --- | --- | --- |
+| Discover and plan · §§1, 8, 9 | Trace callers, helpers, writes, tests and crossings read-only. Freeze the removable burden, replacement cost, target and whole-scope objective. Classify each component and observation from a committed snapshot including test and build inputs. | Schedule required SMT before solver preflight. An unavailable solver blocks that obligation. Unsupported code retains ordinary checks. Replan on drift. |
+| Protect · §§2, 3, 5 | Run the baseline twice. Freeze clean, equivalent, planted and shared-wrong-model controls. Separate valid and invalid inputs. Use the protection skill for uncovered behavior. | Require stable public records, multiple paths and a control that can expose a real difference. Keep the distinguishing case. |
+| Propose and explore · §§3, 4, 7 | The appropriate editing or state skill proposes an authorized edit. Run unchanged tests and source faults on both sides. Enumerate small domains. For larger domains use typed inputs, observed transitions and solver-directed gaps. Archive full inputs and consumed prefixes. | Replay confirmed witnesses and add them to the repair corpus. A coverage query closes only its named gap. Sampling cannot establish equivalence. |
+| Validate and solve · §§2, 3, 10 | Independently derive both models from source in Rust. Map effects through helpers and callers to termination. Compare each prediction to its own executable and replay full ordered public observations on both sides. | Withhold the difference query for any unexplained effect. Preserve concrete differences even then. For covered pairs retain the executed query, bounds, solver identity, answer and assignment. |
+| Repair or decide · §§3, 8, 10 | Replay SAT on fresh copies. Report the first divergent event, original and minimized case. Refuse on confirmed divergence, pin it, repair within budget and repeat from protection. | A nonreproducing witness reopens fidelity. Timeout, unknown or skipped work remains open. Bounded UNSAT closes only that required comparison. Apply the reduction rule below. |
+| Record and guard · §5 | The native checker owns the verdict. Verify the selected plan, attempt and exact artifact inventory at both boundaries. Derive one append from the validated snapshot. Check the sole evidence commit from Git objects without project execution. | An identical repeat leaves the ledger unchanged. Reject substitution, omissions, conflicting history and superseded attempts without writing. Retain legacy and override semantics separately. |
+
+For exploration, keep the full input, consumed prefix, seed, parent,
+operator, arguments and observation for each case. Admit new transitions
+to the corpus. Ask SMT for an uncovered reachable case. Replay SAT in
+the program and return confirmed examples as mutation parents. If the
+encoder cannot express the case, reopen the input contract. On UNSAT,
+no useful novelty or exhausted search budget, report remaining gaps and
+return to validation. A search timeout cannot waive a required proof.
+
+**Accept an edit** only when there is no confirmed regression, the ordinary
+tests, fault checks and policies pass, every required comparison has valid
+coverage, replay and bounded UNSAT for this attempt, and the declared
+benefit holds. Compare absolute and relative cost across all moved code,
+helpers, tables, wrappers and callers. Keep structural improvement separate
+from net reduction. Starting a retry invalidates the previous selection
+even if this retry fails or is interrupted. A failed record or guard
+blocks promotion of the edit.
+
+If Lesscode itself invokes a model, apply the
+[model-seam endpoint checks](../model-seam/requirements.md) before and
+after the run. Preserve the endpoint verdict and invalidate dependent
+results on a breach or missing reference. Deterministic runs need no key.
+
+### Decide what can advance
+
+| Decision | Evidence needed | If it falls short |
+| --- | --- | --- |
+| Prototype to production planning | One representative real responsibility completes the entire loop on a frozen baseline and linked attempts. Exercise a green-suite defect, replay, repair, useful net reduction, missing solver, stale evidence and the [effect transfer controls](prototype-gate.md#effect-coverage-transfer-test). Identify manual steps and remaining implementation costs. | Keep `revise` or narrow the proposed scope for review. Evidence from different specimens cannot be added together to satisfy this decision. |
+| Input search and LibAFL · §§4, 7 | Apply [B and C](prototype-gate.md#b-does-mutating-inputs-help) with equal budgets, separate calibration, training and hidden scoring sets, exact replay and a no-crate control. Track reach, state change and public consequence. Compare confirmed faults, misses, cost, uncertainty and replication against the frozen criteria. | Retain the simpler guided control when the strategy misses its bar. Decide crate adoption separately. A negative result leaves valid solver evidence intact. |
+| Target support · §9 | For C, C++, Java, JavaScript, Python, Rust and TypeScript track inventory, discovery, instrumentation, extraction, execution and replay [individually](targets.md). Confirm shared behavior on a second target. Exercise the actual call, effects and errors for a mixed responsibility. | Publish only demonstrated operations and gaps. Separate C from C++ and JavaScript from TypeScript. |
+| Installed release · §§5, 6 | On each [release target](../../../.github/workflows/release.yml), verify packaged fresh install, repeat, local changes, v2.5.1 upgrade, all five skills, mock endpoint, native solver validation and opt-out. Exercise ordinary refusal, repair, replay, missing tools and stale evidence. Retain subprocess and artifact evidence. | Leave the affected platform unqualified. An installed tool must work without Python, pip, Cargo or an AFL installation. Test project prerequisites separately. |
+
+At prototype review reconcile [cross-spec decisions](design-proposal.md#contradictions-and-disposition),
+the [native unlock](../deconvolution-native-core/prototype-gate.md) and
+[independent review](prototype-gate.md#decision). Record the scope and
+evidence for the gate outcome. After `proceed`, reconcile the demonstrated
+subset with the approved design and obtain required human review before
+generating production tasks. Implementation requires approved tasks.
+Retest through the normal workflow after implementation. Use Linux Dagger
+and hosted native checks, then verify the packages on Linux x64 and ARM64,
+macOS Intel and ARM64, and Windows x64. Report each separately.
+
+Keep the three [research streams](brief.md#open-work-streams--owner-direction-2026-12-14)
+visible at each review. A scheduler comparison cannot certify the edit.
+An accepted edit cannot settle the scheduler comparison. C and C++
+require their own language checks and a real linked crossing. Test on
+different real code before widening a claim beyond the original specimen.
+
+### Next decision after SG43
+
+1. **SG44 proposal.** Can the plan supply paths and required evidence to one
+   Rust record and guard verifier for both the reply and Java cases? Keep
+   all SG41–43 controls. Swap a plan between targets, omit or replace each
+   required artifact, and test the clean append, repeat and committed guard.
+   Record Java fixture evidence explicitly. A false acceptance returns to
+   the failing boundary.
+2. **If that passes**, return to the ordinary workflow on one real
+   responsibility. Start with the protected reply repair and test which
+   planning, lowering, replay and decision steps still need the research
+   harness. Replace the first unsupported manual step in a bounded Rust
+   prototype. Rerun the same fault and repair through the ordinary entry
+   points. Repeat until the full chain is evidenced or a stop rule applies.
+3. **If a reusable check passes**, challenge it on the independent target
+   before claiming transfer. Keep the [R268 prohibition](acceptance.md#adoption-decision--2026-12-14)
+   and all adverse controls. A second fixture pass alone cannot close the
+   ordinary workflow or the product gate.
+
+## Earlier batch protocol · 2026-12-14
 
 Use [the gate](prototype-gate.md#effect-coverage-transfer-test) and
 [§§5, 6, 8 and 10](requirements.md) for Task 180 and follow-ups.

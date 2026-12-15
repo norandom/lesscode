@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R275 Java target through the unchanged invoker (2026-12-14)
+## Latest · R276 Whole-spec loop review (2026-12-15)
+
+[The decision review](2026-12-15/01-spec-wide-loop.md) traces the next shared verifier experiment back to an ordinary edit. The proposal separates prototype, strategy, language and release decisions. No new experiment ran.
+
+## R275 Java target through the unchanged invoker (2026-12-14)
 
 [Apache Commons CSV replay](2026-12-14/34-java-invoker-transfer.md) reproduced eight planted differences. JVM disagreement blocked publication even with an accepted verdict. Java record and guard remain open.
 

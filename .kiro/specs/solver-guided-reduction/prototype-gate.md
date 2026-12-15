@@ -551,3 +551,12 @@ or substituted evidence, a wrong-target plan, one repeatable append and
 committed-tree verification without project execution. Keep the two
 observer contracts separate. A fixture ledger cannot qualify the ordinary
 Java workflow. Keep production tasks and broader adapter adoption paused.
+
+### Whole-spec review · 2026-12-15
+
+**Retain revise.** [R276](../../../docs/research/2026-12-15/01-spec-wide-loop.md)
+reviews the existing results against all ten requirement sections. No
+new experiment ran. The [proposed loop](research-loop.md) directs a
+successful local check back to one ordinary end-to-end edit and keeps
+language, scheduler and release decisions separate. The next open
+experiment remains the plan-driven verifier on both SG42 and SG43.
