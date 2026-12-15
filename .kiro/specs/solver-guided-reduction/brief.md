@@ -5,8 +5,9 @@ Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java,
 The [proposed operating loop](research-loop.md) connects the ten requirement
 sections to one checked edit, a prototype review and separate decisions on
 search strategy, target coverage and packaged releases. The
-[current decision](research-loop.md#group-review-after-sg56) permits
-design review for the bounded Rust trial threshold workflow on Linux x64.
+[owner review](research-loop.md#owner-review-after-sg56) approved the
+[bounded design](design.md) for Linux x64. The [tasks](tasks.md) await
+approval. The immediate goal is a Rust workflow that runs without Python.
 
 ## Current acceptance rule · 2026-12-14
 
@@ -25,7 +26,7 @@ grouping-only criterion remains diagnostic.
 
 ## Open work streams · owner direction, 2026-12-14
 
-**Current focus: AFL and SMT in one optimization loop.** The compiled trial
+**Research focus on 2026-12-14.** The compiled AFL and SMT trial
 demonstrated six repairs, LibAFL-guided coverage, solver-directed inputs and
 concrete replay. The guard trial qualified which observations the corpus
 must represent. The owner approved the [design](design.md) on 2026-12-14.

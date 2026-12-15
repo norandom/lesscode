@@ -709,3 +709,9 @@ calls, 4,109 frozen inputs, the supplied observation contract, Rust
 Apply the [review](research-loop.md#group-review-after-sg56) before
 design reconciliation. All other targets, native installation, release
 and phase approvals keep their own gates. Production tasks stay closed.
+
+### Design review outcome · 2026-12-15
+
+The [owner review](research-loop.md#owner-review-after-sg56) subsequently
+authorized generation of the [bounded tasks](tasks.md). Their execution
+requires task approval. The prototype decision and exclusions are unchanged.

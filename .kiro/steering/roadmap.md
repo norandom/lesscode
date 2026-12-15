@@ -1,8 +1,20 @@
 # Roadmap
 
-## Solver-guided reduction · updated 2026-12-14
+## Solver-guided reduction · updated 2026-12-15
 
-[Solver-guided reduction](../specs/solver-guided-reduction/brief.md) connects the existing bounded SMT command to ordinary checked edits. The [owner port decisions](../corrective-tasks.md#L145) remain in scope. The [approved design](../specs/solver-guided-reduction/design.md) couples corpus exploration with SMT gap and difference queries. Evaluate the contribution of each against matched controls. Requirements and design are approved and the prototype gate remains **revise**. The [three open work streams](../specs/solver-guided-reduction/brief.md#open-work-streams--owner-direction-2026-12-14) are C/C++ qualification, the LibAFL evaluation, and subsequent builds and tests on different code. Earlier exclusions below describe their original delivery slices.
+The [SG56 prototype](../specs/solver-guided-reduction/prototype-gate.md#sg56-decision--2026-12-15)
+passed for a bounded Rust trial-threshold comparison on Linux x64. The
+owner approved the [revised design](../specs/solver-guided-reduction/design.md).
+The [implementation plan](../specs/solver-guided-reduction/tasks.md) awaits
+task approval. The first qualification uses a reviewed observer, a pinned
+local Z3 and one trusted writer. The installed workflow must operate entirely
+without Python. Release qualification remains open.
+
+The [port decisions](../corrective-tasks.md#L145) and
+[research streams](../specs/solver-guided-reduction/brief.md#open-work-streams--owner-direction-2026-12-14)
+retain their own scope. Compare search strategies under matched budgets.
+Qualify other targets, including C and C++, separately. Earlier exclusions
+below describe their original delivery slices.
 
 ## Correction, owner, 2026-11-27: drift hardening is not closed; every model integration iterates, guarded against the endpoint
 

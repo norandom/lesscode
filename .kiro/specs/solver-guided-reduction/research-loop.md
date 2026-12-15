@@ -443,3 +443,13 @@ macOS or Linux ARM64. No native CI or release claim follows.
 Stop this experiment. Review the [bounded design reconciliation](design.md#sg56-scope-for-review)
 with the owner before production task generation. Keep the existing
 phase approvals intact. Implementation still requires approved tasks.
+
+### Owner review after SG56
+
+On 2026-12-15 the owner approved the [revised design](design.md) for
+bounded task generation. Rust owns the installed Linux x64 workflow,
+including local Z3 verification, observation checks, replay and publication.
+The agent selects a reviewed observer. One trusted writer binds evidence
+to the requested attempt. Python stays outside the package and runtime.
+The [task plan](tasks.md) ends with the installed fault, repair and
+20 refusal checks. Task approval and implementation remain pending.

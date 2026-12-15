@@ -1,20 +1,38 @@
 {
   "feature_name": "solver-guided-reduction",
   "created_at": "2026-12-13T09:19:52+01:00",
-  "updated_at": "2026-12-15T13:47:53+00:00",
+  "updated_at": "2026-12-15T14:05:41Z",
   "language": "en",
-  "phase": "design-approved",
+  "phase": "tasks-generated",
   "approvals": {
-    "requirements": {"generated": true, "approved": true},
-    "design": {"generated": true, "approved": true},
-    "tasks": {"generated": false, "approved": false}
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": true
+    },
+    "tasks": {
+      "generated": true,
+      "approved": false
+    }
   },
-  "agent_routing": {"approved": true, "policy": "agent-routing.md"},
+  "agent_routing": {
+    "approved": true,
+    "policy": "agent-routing.md"
+  },
   "prototype_gate": {
     "status": "proceed",
     "evidence": "prototype-gate.md",
     "scope": "SG56 bounded Rust trial thresholds on Linux x64, 4109 inputs, supplied observer and trusted serial publication store",
     "review": "Independent review passed for the SG56 repeat on 2026-12-15"
   },
-  "ready_for_implementation": false
+  "ready_for_implementation": false,
+  "design_revision": {
+    "date": "2026-12-15",
+    "scope": "SG56 installed Linux x64 Rust threshold check without Python",
+    "review": "Owner approved bounded revision for task generation",
+    "prior_approval": "2026-12-14"
+  }
 }
