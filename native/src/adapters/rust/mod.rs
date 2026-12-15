@@ -11,6 +11,8 @@ use crate::adapter_traits::{
 use crate::adapters::driver::contract;
 use crate::specimen_runner::NativeSpecimenRunner;
 
+pub mod threshold;
+
 /// Main Rust language adapter answering the adapter traits; analysis and mutation come from the driver.
 pub struct RustAdapter {
     pub runner: NativeSpecimenRunner,

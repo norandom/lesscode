@@ -131,6 +131,8 @@ with that input, outside the installed core.
 | Threshold | `native/src/adapters/mod.rs` | Expose the qualified contract to the shared planner |
 | Threshold | `native/src/adapters/rust/mod.rs` | Expose the reviewed Rust capability |
 | Threshold | `native/src/adapters/rust/threshold.rs` | New expression lowering and validation |
+| Threshold | `native/src/adapters/rust/threshold/expr.rs` | Typed expressions and local bindings within the adapter |
+| Threshold | `native/src/adapters/rust/threshold/eval.rs` | Evaluation in Rust execution order within the adapter |
 | Threshold | `native/src/adapters/rust/threshold/effects.rs` | New caller invariants and typed observations |
 | Comparison | `native/src/step/comparison.rs` | New paired execution, finite query and witness replay |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |

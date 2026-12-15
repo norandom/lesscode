@@ -290,6 +290,27 @@
    "disposition": null
   },
   {
+   "path": "adapters/rust/threshold.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Typed threshold functions, source regions and stop condition (SG56 3.1)",
+   "disposition": null
+  },
+  {
+   "path": "adapters/rust/threshold/expr.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Lower supported threshold expressions and bindings (SG56 3.1)",
+   "disposition": null
+  },
+  {
+   "path": "adapters/rust/threshold/eval.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Evaluate the checked Rust decisions in order (SG56 3.1)",
+   "disposition": null
+  },
+  {
    "path": "adapters/typescript/mod.rs",
    "max_logical_units": 300,
    "owner": "typescript-deconvolution-adapter",

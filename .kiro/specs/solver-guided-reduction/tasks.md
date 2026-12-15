@@ -78,7 +78,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 1.2, 1.3, 1.4, 5.1, 9.1, 9.2_
 
 - [ ] 3. Validate the finite Rust threshold model
-  - [ ] 3.1 Derive the arithmetic and decisions independently on both sides
+  - [x] 3.1 Derive the arithmetic and decisions independently on both sides
     - Read the selected helpers and uses from each snapshot. Preserve source locations, typed arguments, widened multiplication, strict and inclusive ordering and local bindings.
     - Follow short-circuit evaluation, verdict returns and early stopping. Reject ambiguous bindings, unsupported widths, overflow or unknown control flow with a precise location.
     - Compare original, renamed and consolidated helpers with independent boundary cases. A changed predicate affects only its own model.
