@@ -64,7 +64,7 @@ enum Value {
     Number(u64),
     Boolean(bool),
     Order(Ordering),
-    Verdict(&'static str),
+    Verdict(&'static str, Span),
 }
 
 type Frame = BTreeMap<String, Value>;
@@ -84,6 +84,10 @@ impl Test {
 
 impl Model {
     pub fn verdict(&self, input: &[u32]) -> Result<&'static str> {
+        self.verdict_at(input).map(|(tag, _)| tag)
+    }
+
+    pub(super) fn verdict_at(&self, input: &[u32]) -> Result<(&'static str, Span)> {
         let fun = &self.defs.functions["verdict"];
         let [t, n, first, passed, quick] = *input else {
             return Err(gap(fun.body.at, "expected five verdict arguments"));
@@ -95,8 +99,8 @@ impl Model {
             (fun.params[0].clone(), Value::Counts([t, n, first, passed])),
             (fun.params[1].clone(), Value::Boolean(quick == 1)),
         ]);
-        if let Value::Verdict(tag) = self.defs.eval(&fun.body, &env)? {
-            return Ok(tag);
+        if let Value::Verdict(tag, at) = self.defs.eval(&fun.body, &env)? {
+            return Ok((tag, at));
         }
         Err(gap(fun.body.at, "expected verdict"))
     }
@@ -162,7 +166,7 @@ impl Definitions {
                 Ok(Value::Number(v.into()))
             }
             Op::Num(n) => Ok(Value::Number((*n).into())),
-            Op::Verdict(tag) => Ok(Value::Verdict(tag)),
+            Op::Verdict(tag) => Ok(Value::Verdict(tag, node.at)),
             Op::Widen => arg(0),
             Op::Is(test) => match arg(0)? {
                 Value::Order(o) => Ok(test.on(o)),

@@ -65,6 +65,33 @@ impl Presentation {
 }
 
 impl Coverage {
+    /// Locate the selected return expression, or the loop guard when
+    /// the request prefixes differ. Coordinates are one-based.
+    pub(crate) fn decision_site(&self, record: &Record, stop: bool) -> Result<String, String> {
+        let at = if stop {
+            self.model.stop.at
+        } else {
+            let (Output::Direct(report) | Output::Script(_, _, _, report)) = &record.output;
+            let p = &report.4;
+            let counts = [
+                p.trials,
+                p.not_run,
+                p.first_passed,
+                p.passed,
+                p.quick.into(),
+            ];
+            self.model.verdict_at(&counts).map_err(location)?.1
+        };
+        let (start, end) = (at.start(), at.end());
+        Ok(format!(
+            "src/measure.rs:{}:{}-{}:{}",
+            start.line,
+            start.column + 1,
+            end.line,
+            end.column + 1
+        ))
+    }
+
     fn report(&self, input: [u32; 5], calls: u32) -> Result<Report, String> {
         let tag = self.model.verdict(&input).map_err(location)?;
         let (words, exit) = meaning(tag)?;

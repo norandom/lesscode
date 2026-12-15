@@ -151,6 +151,7 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/comparison_domain.rs` | Validate input bounds and enumerate the reviewed counts and scripted histories |
 | Comparison | `native/src/step/comparison_replay.rs` | Check isolated build identities and repeatability while retaining each consumed prefix |
 | Comparison | `native/src/step/comparison_calibration.rs` | Check predictions per side and preserve independent execution differences and coverage gaps |
+| Comparison | `native/src/step/comparison_solver.rs` | Validate the full record partition, query the pinned solver and replay divergent inputs |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |
 | Publication | `native/src/step/revisions.rs` | Resolve the shared Git directory for linked worktrees |

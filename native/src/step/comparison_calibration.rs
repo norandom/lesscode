@@ -59,13 +59,17 @@ impl<'a> Calibration<'a> {
     }
 
     pub fn first(&self) -> Option<Divergence<'a>> {
-        let index = *self.differences.first()?;
+        self.divergence(*self.differences.first()?)
+    }
+
+    pub(super) fn divergence(&self, index: usize) -> Option<Divergence<'a>> {
+        let case = self.enumeration.cases().get(index)?;
         let original = &self.enumeration.original().records()[index];
         let candidate = &self.enumeration.candidate().records()[index];
         let (observation, event) = original.difference(candidate)?;
         Some(Divergence {
             index,
-            case: &self.enumeration.cases()[index],
+            case,
             original,
             candidate,
             observation,

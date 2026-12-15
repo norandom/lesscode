@@ -6,9 +6,12 @@ mod calibration;
 mod domain;
 #[path = "comparison_replay.rs"]
 mod replay;
+#[path = "comparison_solver.rs"]
+mod solver;
 pub use calibration::{calibrate, Calibration, Divergence, Validation};
 pub use domain::{reviewed_cases, Case};
 pub use replay::{enumerate, Enumeration, Replay};
+pub use solver::{Outcome, Solution, Witness};
 
 use super::revisions;
 use crate::adapters::trial_thresholds::{effects, observer};

@@ -715,6 +715,13 @@
    "disposition": null
   },
   {
+   "path": "step/comparison_solver.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Validated record partition, finite query and witness replay (SG56 5.1)",
+   "disposition": null
+  },
+  {
    "path": "step/comparison_replay.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",

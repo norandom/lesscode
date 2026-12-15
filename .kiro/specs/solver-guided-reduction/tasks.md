@@ -137,7 +137,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 2.3, 3.3, 10.2, 10.3_
 
 - [ ] 5. Check the edit and guide the repair
-  - [ ] 5.1 Solve the validated difference and replay its witness
+  - [x] 5.1 Solve the validated difference and replay its witness
     - Encode a bounded difference over the full record identities. Verify the partition against concrete outputs before invoking the pinned solver.
     - Save the exact query and response. Validate assignment range and replay SAT on fresh copies. Report first difference, input, event and location.
     - Reject unknown, timeout, malformed answers, inconsistent replay and a clean answer contradicted by execution. Require complete evidence for bounded UNSAT.
