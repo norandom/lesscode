@@ -597,3 +597,11 @@ The protected edit reproduced, including both refusal stages. This
 depends on reviewed source trees, a supplied declaration and Python.
 The installed commands lack the selected plan and linked attempts.
 Challenge only the common scheduling rule on CSV before claiming transfer.
+
+### CSV obligation · 2026-12-15
+
+**Revise.** [R281](../../../docs/research/2026-12-15/06-csv-obligation.md)
+transferred the scheduling decision to one reviewed CSV observer. A
+new write left the ordinary trace unchanged and disqualified the source.
+The SG43 witness reproduced. The supplied profile and separate selection
+and execution plans leave ordinary enforcement open. No task approval.

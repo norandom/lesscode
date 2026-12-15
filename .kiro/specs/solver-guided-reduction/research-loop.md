@@ -226,3 +226,25 @@ CSV observer contract. Require stale and incomplete inputs to block,
 keep absent and wrong solvers separate, then recheck the original JVM
 witness and clean control. Measure Java and Rust separately. The SG43
 model remains supplied. A pass cannot qualify ordinary Java steps.
+
+## Next decision after SG48
+
+[R281](../../../docs/research/2026-12-15/06-csv-obligation.md)
+transferred preflight to the CSV fixture. Both trials still need an
+external harness to connect the selected adapter to execution.
+
+For SG49 return to the reply edit. Freeze the same comparison, observer,
+controls and budget before execution. Test whether the selected plan
+can supply the actual criterion to the ordinary check without borrowing
+the historical declaration. Keep the existing Python model explicit.
+Use the old declaration as an independent comparison only. Reproduce
+the original edits by content if a new declaration changes commit IDs.
+
+Require an omitted, substituted or stale criterion to block before it
+can authorize an edit. Keep the required obligation on tool failure.
+Recheck test drift at protection and link attempts to the unchanged
+reference. If those controls pass, repeat the missed fault, pin, repair
+and ordinary lifecycle. Identify which plan and query artifacts the
+native guard actually verifies. Do not infer this from a clean append.
+Stop on false acceptance. Keep the R268 prohibition, the separate
+source-model gate and the remaining release and benefit decisions.

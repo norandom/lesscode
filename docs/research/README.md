@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R280 Scheduling the reply comparison (2026-12-15)
+## Latest · R281 Scheduling the CSV comparison (2026-12-15)
+
+[The unchanged scheduler](2026-12-15/06-csv-obligation.md) withheld an unreviewed Java change despite identical observer output. The JVM reproduced all eight known differences.
+
+## R280 Scheduling the reply comparison (2026-12-15)
 
 [The Rust scheduler](2026-12-15/05-obligation-planning.md) kept the same required comparison without Z3, withheld it on an unknown effect and reproduced the missed fault and repair. The contract is supplied.
 

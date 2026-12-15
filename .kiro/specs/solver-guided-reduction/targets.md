@@ -120,3 +120,14 @@ generated the run configuration from one function name in a conventional
 Cargo package. This external prototype uses the existing Rust scope graph
 and Cargo metadata. The installed discover command and the other six
 targets are unchanged. SMT scheduling still requires the declaration.
+
+### Preflight for two reviewed observers · 2026-12-15
+
+[R280](../../../docs/research/2026-12-15/05-obligation-planning.md)
+and [R281](../../../docs/research/2026-12-15/06-csv-obligation.md)
+used one external Rust executable to qualify supplied Rust reply and
+Java CSV profiles before checking solver availability. Both retained
+the obligation under tool failure. Unreviewed sources withheld the
+comparison. This establishes no general source inference. Rust used
+ordinary checks with an existing declaration. Java used the SG43 JVM
+fixture. The other five targets and mixed execution remain open.

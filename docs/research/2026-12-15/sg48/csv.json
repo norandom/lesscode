@@ -1,0 +1,27 @@
+{
+  "language":"java", "suffix":".java",
+  "inputs":{
+    "GuardReplay.java":["b824bdde5ddc3fc3f4a677abeabb25c9bcc459d6"],
+    "compile.sh":["8aa32dc63438a2fde55ee3e33522585960ea6286"],
+    "io.jar":["4d09b3835e6912f58b501a27c390516f7df88c3b"],
+    "pom.xml":["4104bdb88bd2b29800570727d29e01ddba7b19bd"],
+    "src":["57c73dfdd60714cc0dff24353f0404c268984f28"]
+  },
+  "edges":[
+    ["GuardReplay.java","enumerate","GuardReplay.java","observe"],
+    ["GuardReplay.java","observe","src/main/java/org/apache/commons/csv/CSVParser.java","hasNext"],
+    ["GuardReplay.java","observe","src/main/java/org/apache/commons/csv/CSVParser.java","close"],
+    ["GuardReplay.java","observe","src/main/java/org/apache/commons/csv/CSVParser.java","next"],
+    ["GuardReplay.java","observe","src/main/java/org/apache/commons/csv/CSVParser.java","getRecordNumber"],
+    ["src/main/java/org/apache/commons/csv/CSVParser.java","hasNext","src/main/java/org/apache/commons/csv/CSVParser.java","getNextRecord"]
+  ],
+  "required":["events","results","exception","count"],
+  "sites":{
+    "events":[["GuardReplay.java","String event : events"],["GuardReplay.java","iterator.hasNext()"],["GuardReplay.java","parser.close()"],["GuardReplay.java","iterator.next()"]],
+    "results":[["src/main/java/org/apache/commons/csv/CSVParser.java","current = getNextRecord()"],["src/main/java/org/apache/commons/csv/CSVParser.java","return current != null"],["src/main/java/org/apache/commons/csv/CSVParser.java","lexer.close()"],["src/main/java/org/apache/commons/csv/CSVParser.java","current = null;"],["GuardReplay.java","id, event, result,"]],
+    "exception":[["src/main/java/org/apache/commons/csv/CSVParser.java","if (isClosed())"],["src/main/java/org/apache/commons/csv/CSVParser.java","throw new NoSuchElementException"],["GuardReplay.java","catch (NoSuchElementException ex)"]],
+    "count":[["src/main/java/org/apache/commons/csv/CSVParser.java","recordNumber++"],["GuardReplay.java","parser.getRecordNumber()"]]
+  },
+  "domain":{"initial":"oak and elm records, open parser, no pending row, count 0","events":["hasNext","close","next"],"length":[0,4],"invalid":"closed and exhausted reads included, other events excluded","cases":121,"solver_seconds":60},
+  "adapter":"sg43-csv","ordinary":["java","-cp","base/classes:io.jar","GuardReplay","all"]
+}
