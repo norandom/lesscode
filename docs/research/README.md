@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R283 Archived reply evidence (2026-12-15)
+## Latest · R284 Live reply evidence (2026-12-15)
+
+[The Rust adapter](2026-12-15/09-live-reply.md) preserved both SAT calls and the repair's UNSAT. An interrupted retry on the same plan and revision blocked the earlier success at record and guard. The fixture still trusts a contract built after check.
+
+## R283 Archived reply evidence (2026-12-15)
 
 [The research verifier](2026-12-15/08-reply-evidence.md) rejected the exact changed query at record and guard. A fresh run still needs to preserve each solver call and identify the active attempt.
 

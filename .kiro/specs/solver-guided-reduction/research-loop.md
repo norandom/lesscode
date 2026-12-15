@@ -289,3 +289,27 @@ child control. Compare fresh commits by content when the adapter changes
 their identities. Stop on false acceptance or an unobservable link.
 Report fixture and native behavior separately. Keep the R268 prohibition,
 source-model, usefulness, target and installation decisions open.
+
+## Next decision after SG51
+
+[R284](../../../docs/research/2026-12-15/09-live-reply.md) captured each
+solver call and blocked an interrupted successor. A Python driver still
+checks the expected inventory and provides the publication contract after
+the clean commit exists. For SG52 freeze one question before running.
+Can the Rust adapter decide completeness from the selected obligation
+and actual execution before the fixture creates any publication commit?
+
+Keep the reference, original source and test trees, supplied semantics,
+solver and attempt chain. Require an initial call, a witness request and
+matching replay on SAT, no solver on the pinned test refusal and exactly
+one UNSAT call on the repair. Bind the input and result at each call.
+Omit or replace a required pair before completion, including the first
+SAT pair. Challenge a missing replay and a changed result with the
+original native verdict still present. An incomplete attempt must block
+publication even if a prior attempt succeeded.
+
+Keep Python as an independent scorer. Require a clean append before the
+evidence commit, identical repeat, clean committed guard and the SG51
+controls including both R282 query parent shapes. Stop at a missing link
+or false acceptance. Keep native behavior, R268, source-model coverage,
+usefulness, other targets and installation separate. No phase change.

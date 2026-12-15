@@ -625,3 +625,13 @@ and an external selection. The first SAT call was overwritten during
 witness collection. Require [live capture](research-loop.md#next-decision-after-sg50)
 on the same edit before widening the claim. Native enforcement remains
 open. No production task approval.
+
+### Live reply evidence · 2026-12-15
+
+**Revise.** [R284](../../../docs/research/2026-12-15/09-live-reply.md)
+retained all three solver calls and blocked the earlier success when a
+fourth check stopped on the same revision and plan. The 29 adverse cases
+passed in a serial research fixture. A trusted driver still checks the
+call inventory and supplies a contract after the clean evidence commit.
+Test [completion of the same check](research-loop.md#next-decision-after-sg51)
+before expanding. Native enforcement and production tasks remain open.
