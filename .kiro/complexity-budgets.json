@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created": "2026-11-07",
-  "updated": "2026-11-07",
+  "updated": "2026-12-15",
   "metric": "physical lines + rust-syntax-units-v1 (syn + proc-macro2 span-locations, already in native/Cargo.lock, defined by the checker foundation task)",
   "limits": {
     "physical_per_file": 400,
@@ -38,6 +38,22 @@
       "root": ".",
       "mode": "all",
       "owners": [
+        {
+          "spec": "solver-guided-reduction",
+          "include": [
+            "native/src/adapters/driver/solver.rs",
+            "native/src/adapters/rust/mod.rs",
+            "native/src/step/check.rs",
+            "native/src/step/declaration.rs",
+            "native/src/step/guard.rs",
+            "native/src/step/ledger.rs",
+            "native/src/step/mod.rs",
+            "native/src/step/plan.rs",
+            "native/src/step/record.rs",
+            "native/src/step/verdict.rs"
+          ],
+          "note": "The SG56 test applies the physical and logical caps alongside native/complexity-budgets.json. Register new maintained paths in both inventories when added. Qualification uses only tests and CI wiring."
+        },
         {
           "spec": "capability-compression-core",
           "include": [

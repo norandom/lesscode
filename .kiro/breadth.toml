@@ -7,8 +7,16 @@
 # Per-spec scope guards live in .kiro/specs/<spec>/breath.toml (mmhmem convention).
 
 [meta]
-updated = "2026-11-07"
+updated = "2026-12-15"
 note = "Solution-first amendment + 2026-11-07 library/complexity audit supersede broad plans below: historical/deferred, not prerequisites. Current requirements replace N1-N10. No execution approved."
+
+[[capabilities]]
+id = "sg56-bounded-thresholds"
+requirements = ["solver-guided-reduction/requirements.md: 1–3, 5.1, 5.2, 6.2, 8, 10"]
+planned_checks = ["native scope caps", "independent observer", "local solver preflight", "missed fault and repair", "12 record and 8 guard refusals", "installed workflow without Python"]
+test_paths = ["native/tests/threshold_workflow.rs"]
+status = "planned"
+evidence = ["docs/research/2026-12-15/14-threshold-transfer.md (research only)"]
 
 [[capabilities]]
 id = "native-core-agnostic-contract"

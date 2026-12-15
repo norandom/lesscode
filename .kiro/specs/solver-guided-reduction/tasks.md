@@ -26,7 +26,7 @@ from setup, the package, execution, verification and fallback paths.
 ## Work sequence
 
 - [ ] 1. Establish reproducible inputs and an installed test environment
-  - [ ] 1.1 Verify native scope and size enforcement
+  - [x] 1.1 Verify native scope and size enforcement
     - Use the existing pinned Rust build to produce the budget checker from the locked native crate. Reconcile the steering inventory, breadth map and executable budget configuration against the six boundaries.
     - Use the existing checker for baseline and changed-file receipts. Test missing entries and enforce the additional 400-line file, 300-unit and 80-line function limits on touched production code.
     - Show that an omitted file and a deliberately exceeded cap block the audit. Retain the baseline receipt and existing exceptions.
