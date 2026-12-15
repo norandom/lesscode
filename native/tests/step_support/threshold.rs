@@ -369,3 +369,62 @@ fn installed_help_without_python() {
         println!("{help}");
     }
 }
+
+#[test]
+#[ignore = "requires the reviewed local SG56_Z3 executable"]
+fn solver_checks_each_use_and_keeps_real_answers() {
+    use lesscode_core::adapters::driver::solver::Solver;
+    let trial = Trial::new();
+    let path = trial.0.join("z3");
+    let open = |p: &Path| Solver::preflight(p, &trial.0);
+    assert!(open(Path::new("z3")).unwrap_err().contains("absolute"));
+    assert!(open(&path).unwrap_err().contains("Cannot read"));
+    fs::copy(std::env::var_os("SG56_Z3").unwrap(), &path).unwrap();
+    let solver = open(&path).unwrap();
+    for (name, value) in [("possible", true), ("impossible", false)] {
+        let query = format!("(assert {value})\n(check-sat)\n");
+        assert_eq!(solver.satisfiable(name, &query).unwrap(), value);
+        let read = |ext| fs::read_to_string(trial.0.join(format!("{name}.{ext}"))).unwrap();
+        assert_eq!(read("smt2"), query);
+        assert_eq!(read("txt").trim(), if value { "sat" } else { "unsat" });
+        let receipt: Value = serde_json::from_str(&read("command.json")).unwrap();
+        assert_eq!(receipt["limit_seconds"], 10);
+        assert_eq!(receipt["timed_out"], false);
+        assert_eq!(receipt["argv"][0], path.to_str().unwrap());
+    }
+    fs::write(&path, "#!/bin/sh\ntouch ran\n").unwrap();
+    assert!(open(&path).unwrap_err().contains("SHA-256"));
+    assert!(solver
+        .ask("changed", "(check-sat)")
+        .unwrap_err()
+        .contains("SHA-256"));
+    assert!(!trial.0.join("ran").exists());
+}
+
+#[test]
+#[ignore = "requires the reviewed local SG56_Z3 executable"]
+fn supplied_target_still_runs_independently() {
+    use serde_json::json;
+    let trial = Trial::new();
+    let target = trial.0.join("target.json");
+    let out = trial.0.join("out");
+    let arm = |label| {
+        json!({"label":label, "expression":"true",
+        "command":["sh","-c",r#"echo '{"reports":[{"id":0,"value":true}]}' > "$1""#,"arm","{output}"]})
+    };
+    let config = json!({
+        "solver":{"path":std::env::var("SG56_Z3").unwrap(),
+            "sha256":"5def71f04f8df16e633c084f611a7cd9fbe633cd87d5016e980ee18949e769b5"},
+        "symbols":[{"name":"x","min":0,"max":0}], "case":{"id":"{id}","x":"{x}"},
+        "arms":[arm("original"),arm("same")], "compare":[["original","same"]]
+    });
+    fs::write(&target, config.to_string()).unwrap();
+    let result = run(Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        .args(["deconvolute", "bound-check", "--target"])
+        .arg(target)
+        .arg("--out")
+        .arg(out))
+    .unwrap();
+    let receipt: Value = serde_json::from_str(&result).unwrap();
+    assert_eq!(receipt["comparisons"][0]["verdict"], "same");
+}

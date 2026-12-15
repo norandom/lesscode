@@ -53,7 +53,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 5.2, 5.4, 6.1, 6.3, 6.4_
 
 - [ ] 2. Create the required check before the agent edits code
-  - [ ] 2.1 Verify the configured local solver
+  - [x] 2.1 Verify the configured local solver
     - Use the existing process runner. Validate the absolute path and approved digest before invocation, then compare the reported version. Repeat validation at use.
     - Bound each query to ten seconds. Preserve commands, output, timeout and invalid answer diagnostics without contacting a model service.
     - Run a real satisfiable and unsatisfiable query. Refuse missing, substituted and wrong-version executables. Confirm the original standalone command still works.
