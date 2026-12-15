@@ -313,3 +313,25 @@ evidence commit, identical repeat, clean committed guard and the SG51
 controls including both R282 query parent shapes. Stop at a missing link
 or false acceptance. Keep native behavior, R268, source-model coverage,
 usefulness, other targets and installation separate. No phase change.
+
+## Next decision after SG52
+
+[R285](../../../docs/research/2026-12-15/10-reply-completion.md) removed
+the fixture's dependency on a future clean commit. The serial adapter
+binds the query bytes at invocation. For SG53 freeze whether Rust can
+check the relation before the first Z3 call on the same reply edit.
+Keep the original reference, source and test trees, supplied lowering,
+399 histories, public record order and solver settings. Compare each
+prediction stream to its own executable's observations. Require the
+query to represent the complete difference relation on that domain.
+
+Challenge a changed prediction, a missing or permuted history, a changed
+mapping of a public result and the repair's clean query on the missed
+fault. Change inputs before the adapter hashes them. Require mismatches
+to withhold the query and block publication. Preserve concrete differences
+and report the earliest unsupported link. Keep the known SAT witness,
+pinned refusal, UNSAT repair and SG52 controls. Stop on false acceptance.
+
+This tests the supplied model's encoding on one finite domain. Independent
+source lowering, usefulness, target transfer, native enforcement and
+installation remain separate. Keep R268 and the phase state unchanged.

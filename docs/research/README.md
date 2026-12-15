@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R284 Live reply evidence (2026-12-15)
+## Latest · R285 Reply completion before publication (2026-12-15)
+
+[The Rust adapter](2026-12-15/10-reply-completion.md) refused 17 changes before completion and issued the repair contract before record. The clean tree matched native publication. All 29 earlier adverse cases blocked again.
+
+## R284 Live reply evidence (2026-12-15)
 
 [The Rust adapter](2026-12-15/09-live-reply.md) preserved both SAT calls and the repair's UNSAT. An interrupted retry on the same plan and revision blocked the earlier success at record and guard. The fixture still trusts a contract built after check.
 

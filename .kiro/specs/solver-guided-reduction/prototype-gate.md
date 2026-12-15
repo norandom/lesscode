@@ -635,3 +635,12 @@ passed in a serial research fixture. A trusted driver still checks the
 call inventory and supplies a contract after the clean evidence commit.
 Test [completion of the same check](research-loop.md#next-decision-after-sg51)
 before expanding. Native enforcement and production tasks remain open.
+
+### Reply completion before publication · 2026-12-15
+
+**Revise.** [R285](../../../docs/research/2026-12-15/10-reply-completion.md)
+blocked 17 changes before completion. Rust issued the contract before
+record, the committed tree matched native publication and all 29 earlier
+adverse cases passed in the serial fixture. The supplied criterion still
+encodes the observations. Test the [first query](research-loop.md#next-decision-after-sg52)
+against the complete ordered histories. No production authorization.
