@@ -43,7 +43,7 @@ pub fn read(path: &Path) -> Result<Vec<Value>, String> {
 
 /// Append an entry, chained to the last line. Earlier lines are read to
 /// check the chain and are never written.
-pub fn append(path: &Path, mut entry: Map<String, Value>) -> Result<(), String> {
+pub fn append(path: &Path, entry: Map<String, Value>) -> Result<(), String> {
     let failed = |e: std::io::Error| format!("{}: {e}", path.display());
     let text = match std::fs::read_to_string(path) {
         Ok(text) => text,
@@ -51,11 +51,7 @@ pub fn append(path: &Path, mut entry: Map<String, Value>) -> Result<(), String> 
         Err(e) => return Err(failed(e)),
     };
     parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-    let mut lines = text.lines().map(|l| l.trim_end_matches('\r'));
-    let last = lines.rfind(|l| !l.trim().is_empty());
-    let previous = last.map_or(String::new(), |l| sha256_hex_bytes(l.as_bytes()));
-    entry.insert("previous".into(), Value::String(previous));
-    let line = Value::Object(entry).to_string();
+    let line = suffix(&text, entry);
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).map_err(failed)?;
     }
@@ -64,12 +60,105 @@ pub fn append(path: &Path, mut entry: Map<String, Value>) -> Result<(), String> 
         .append(true)
         .open(path)
         .map_err(failed)?;
+    file.write_all(line.as_bytes()).map_err(failed)
+}
+
+fn suffix(text: &str, mut entry: Map<String, Value>) -> String {
+    let mut lines = text.lines().map(|l| l.trim_end_matches('\r'));
+    let last = lines.rfind(|l| !l.trim().is_empty());
+    let previous = last.map_or(String::new(), |l| sha256_hex_bytes(l.as_bytes()));
+    entry.insert("previous".into(), Value::String(previous));
+    let line = Value::Object(entry).to_string();
     let gap = if text.is_empty() || text.ends_with('\n') {
         ""
     } else {
         "\n"
     };
-    writeln!(file, "{gap}{line}").map_err(failed)
+    format!("{gap}{line}\n")
+}
+
+/// A reviewed publication extends the exact ledger at C, including its
+/// line endings. A missing predecessor differs from an empty file.
+pub(super) fn predecessor(c: &super::context::Context) -> Result<Option<Vec<u8>>, String> {
+    let name = &c.declaration.outputs.ledger;
+    let found = super::revisions::entries(&c.repo, &c.revisions.step, name)?;
+    match found.as_slice() {
+        [] => Ok(None),
+        [e] if e.path == *name && e.mode == "100644" && e.kind == "blob" => {
+            super::revisions::blob(&c.repo, &e.hash).map(Some)
+        }
+        _ => Err("invalid ledger predecessor".into()),
+    }
+}
+
+pub(super) fn working(c: &super::context::Context) -> Result<Option<Vec<u8>>, String> {
+    let name = &c.declaration.outputs.ledger;
+    super::attempt::evidence::plain(&c.repo, name)?
+        .then(|| std::fs::read(c.repo.join(name)).map_err(|e| e.to_string()))
+        .transpose()
+}
+
+pub(super) fn last(bytes: &[u8]) -> Result<Value, String> {
+    let text = std::str::from_utf8(bytes).map_err(|e| e.to_string())?;
+    let row = parse(text)?.pop().ok_or("missing ledger entry")?;
+    let date = row["date"].as_str().ok_or("missing record date")?;
+    if date.len() != 10
+        || !date.bytes().enumerate().all(|(i, b)| match i {
+            4 | 7 => b == b'-',
+            _ => b.is_ascii_digit(),
+        })
+    {
+        return Err("invalid ledger date".into());
+    }
+    Ok(row)
+}
+
+pub(super) fn extend(before: Option<&[u8]>, entry: Map<String, Value>) -> Result<Vec<u8>, String> {
+    let text = std::str::from_utf8(before.unwrap_or_default()).map_err(|e| e.to_string())?;
+    let old = parse(text)?;
+    if old
+        .iter()
+        .any(|e| e["step"] == entry["step"] && e["revision"] == entry["revision"])
+    {
+        return Err("conflicting entry for this candidate".into());
+    }
+    Ok((text.to_owned() + &suffix(text, entry)).into_bytes())
+}
+
+pub(super) fn publish(
+    c: &super::context::Context,
+    before: Option<Vec<u8>>,
+    after: &[u8],
+) -> Result<bool, String> {
+    let path = c.repo.join(&c.declaration.outputs.ledger);
+    let disk = working(c)?;
+    if disk.as_deref() == Some(after) {
+        return Ok(false);
+    }
+    if disk != before {
+        return Err("ledger predecessor changed".into());
+    }
+    let parent = path.parent().ok_or("missing ledger parent")?;
+    let fail = |e: std::io::Error| e.to_string();
+    std::fs::create_dir_all(parent).map_err(fail)?;
+    let tmp = parent.join(format!(".lesscode-ledger-{}", std::process::id()));
+    let mut file = std::fs::File::create_new(&tmp).map_err(fail)?;
+    let install = || {
+        file.write_all(after)
+            .and_then(|_| file.sync_all())
+            .map_err(fail)?;
+        drop(file);
+        if working(c)? != before || c.declaration.revisions(&c.repo)? != c.revisions {
+            return Err("candidate or ledger changed at append".into());
+        }
+        std::fs::rename(&tmp, path).map_err(fail)?;
+        Ok(true)
+    };
+    let result = install();
+    if result.is_err() {
+        let _ = std::fs::remove_file(tmp);
+    }
+    result
 }
 
 /// The number of unnoticed faults of a function after the last accepted

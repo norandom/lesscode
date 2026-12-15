@@ -469,3 +469,34 @@ fn reviewed_outputs_must_be_disjoint_and_canonical_before_writing() {
     );
     assert!(!repo.dir.join(ledger.as_str().unwrap()).exists());
 }
+
+#[test]
+fn explicit_reviewed_override_is_bound_to_the_candidate_without_solver_credit() {
+    let repo = project("reviewed-override");
+    let file = repo.dir.join(".kiro/steps/ledger.jsonl");
+    let append = |reason: &str, code| {
+        let (rc, msg) = repo.cli(
+            &[
+                "record",
+                "--declaration",
+                &Repo::declaration_path("share"),
+                "--override",
+                "--reason",
+                reason,
+            ],
+            "",
+        );
+        assert_eq!(rc, Some(code), "{msg}");
+    };
+    append(" ", 1);
+    assert!(!file.exists());
+    append("owner approved exception", 0);
+    let bytes = fs::read(&file).unwrap();
+    let row: Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(row["result"], "overridden");
+    assert_eq!(row["revision"], repo.git(&["rev-parse", "HEAD"]));
+    assert!(row.get("solver").is_none());
+    append("owner approved exception", 0);
+    append("another reason", 1);
+    assert_eq!(fs::read(&file).unwrap(), bytes);
+}

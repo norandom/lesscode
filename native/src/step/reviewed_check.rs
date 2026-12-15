@@ -20,6 +20,7 @@ pub(super) fn judge(
     ordinary: impl FnOnce(&CheckArgs, &mut Verdict) -> Result<(), String>,
 ) -> Result<(), String> {
     super::attempt::evidence::outputs(c)?;
+    predecessor(c)?;
     let outputs = &c.declaration.outputs;
     for name in [&outputs.verdict, &outputs.evidence, &outputs.ledger] {
         super::attempt::evidence::plain(&c.repo, name)?;
@@ -89,10 +90,18 @@ fn publish(
 }
 
 fn current(c: &Context, args: &CheckArgs, attempt: &Attempt) -> Result<(), String> {
+    predecessor(c)?;
     if c.declaration.revisions(&c.repo)? != c.revisions {
         return Err("revisions changed during comparison".into());
     }
     obligation::verify(c, &args.work, args.workers, attempt.plan()).map(|_| ())
+}
+
+fn predecessor(c: &Context) -> Result<(), String> {
+    if super::ledger::predecessor(c)? != super::ledger::working(c)? {
+        return Err("reviewed check requires the candidate ledger".into());
+    }
+    Ok(())
 }
 
 fn finish(verdict: &mut Verdict, report: &mut Value, previous: &str, result: Result<(), String>) {

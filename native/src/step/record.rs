@@ -2,9 +2,11 @@
 //! matches the committed content, an override with a written reason, or a
 //! release. Earlier entries are never rewritten.
 
+use super::attempt::{self, evidence, Verified};
 use super::context::Context;
 use super::guard::{standing, Standing};
 use super::ledger::{append, read, since_release, today, ACCEPTED, OVERRIDDEN, RELEASE};
+use super::{declaration::Review, ledger, obligation};
 use crate::specimen_runner::sha256_hex_bytes;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
@@ -50,6 +52,84 @@ fn rows(verdict: &Value) -> Vec<Value> {
 }
 
 type Entry = serde_json::Map<String, Value>;
+
+fn common(c: &Context, date: &str) -> Entry {
+    object(json!({
+        "step":c.declaration.step,"date":date,"base":c.revisions.base,
+        "revision":c.revisions.step,"hashes":c.hashes_of(&c.step_tree)
+    }))
+}
+
+pub(super) fn verified_entry(
+    c: &Context,
+    date: &str,
+    proof: &Verified,
+    read: impl FnMut(&str) -> Result<Vec<u8>, String>,
+) -> Result<Entry, String> {
+    let verdict = proof.validate(c, read)?;
+    let report = &verdict["comparison"];
+    let mut entry = common(c, proof.date(date));
+    entry.extend(object(json!({
+        "result":ACCEPTED,"verdict_sha256":proof.verdict_sha256,
+        "functions":rows(&verdict),"size":verdict["size"],
+        "run":report["run"],"plan_sha256":report["plan_sha256"],
+        "manifest_sha256":proof.manifest_sha256,"solver":report["status"]
+    })));
+    Ok(entry)
+}
+
+pub(super) fn overridden(c: &Context, date: &str, reason: &str) -> Result<Entry, String> {
+    let reason = reason.trim();
+    if reason.is_empty() {
+        return Err("an override needs a reason".into());
+    }
+    let mut entry = common(c, date);
+    entry.insert("result".into(), OVERRIDDEN.into());
+    entry.insert("reason".into(), reason.into());
+    Ok(entry)
+}
+
+fn reviewed(c: &Context, args: &RecordArgs) -> Result<u8, String> {
+    obligation::mapping(c)?;
+    evidence::outputs(c)?;
+    let before = ledger::predecessor(c)?;
+    let disk = ledger::working(c)?;
+    let date = if disk == before {
+        today()
+    } else {
+        ledger::last(disk.as_deref().ok_or("missing ledger predecessor")?)?["date"]
+            .as_str()
+            .ok_or("missing record date")?
+            .to_owned()
+    };
+    let proof = (!args.overridden)
+        .then(|| Verified::selected(c))
+        .transpose()?;
+    let entry = match &proof {
+        Some(p) => verified_entry(c, &date, p, |name| evidence::disk(&c.repo, name))?,
+        None => overridden(c, &date, args.reason.as_deref().unwrap_or_default())?,
+    };
+    let result = entry["result"].clone();
+    let after = ledger::extend(before.as_deref(), entry)?;
+    if let Some(p) = proof {
+        p.current(c)?;
+    }
+    if c.declaration.revisions(&c.repo)? != c.revisions || ledger::working(c)? != disk {
+        return Err("candidate or ledger changed during validation".into());
+    }
+    let written = ledger::publish(c, before, &after)?;
+    let action = if written {
+        "recorded as"
+    } else {
+        "recorded already as"
+    };
+    println!(
+        "step {}: {action} {}",
+        c.declaration.step,
+        result.as_str().unwrap()
+    );
+    Ok(0)
+}
 
 /// A release entry; the steps since the release before are listed.
 fn release(ledger: &Path, entries: &[Value], name: &str) -> Result<u8, String> {
@@ -107,22 +187,18 @@ pub fn run_record(args: RecordArgs) -> Result<u8, String> {
     let path = args.declaration.as_deref().unwrap_or_default();
     let context = Context::open(&args.repo, path)?;
     let declaration = &context.declaration;
+    if Review::select(&context)?.is_some() || attempt::tracked(&context)? {
+        return reviewed(&context, &args).or_else(|why| {
+            println!("step {}: not recorded: {why}", declaration.step);
+            Ok(1)
+        });
+    }
     let ledger = args.repo.join(&declaration.outputs.ledger);
-    let entries = read(&ledger)?;
-    let mut entry = object(json!({
-        "step": declaration.step, "date": today(),
-        "base": context.revisions.base, "revision": context.revisions.step,
-        "hashes": context.hashes_of(&context.step_tree),
-    }));
     if !args.overridden {
-        return accepted(&context, &entries, entry);
+        return accepted(&context, &read(&ledger)?, common(&context, &today()));
     }
     let reason = args.reason.as_deref().unwrap_or("").trim();
-    if reason.is_empty() {
-        return Err("an override needs a reason".into());
-    }
-    entry.insert("result".into(), OVERRIDDEN.into());
-    entry.insert("reason".into(), reason.into());
+    let entry = overridden(&context, &today(), reason)?;
     println!("step {}: overridden ({reason})", declaration.step);
     append(&ledger, entry).map(|()| 0)
 }

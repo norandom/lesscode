@@ -20,6 +20,8 @@ mod manifest;
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 struct Expected {
     run: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    checked_on: Option<String>,
     step: Option<String>,
     candidate: Option<String>,
     plan_sha256: Option<String>,
@@ -59,7 +61,53 @@ enum Status {
 pub(super) struct Verified {
     expected: Expected,
     pub(super) manifest_sha256: String,
-    verdict_sha256: String,
+    pub(super) verdict_sha256: String,
+}
+
+impl Verified {
+    // The date belongs to the checked attempt, so a retry after midnight
+    // reconstructs exactly the same line. Earlier seals lacked this field.
+    pub(super) fn date<'a>(&'a self, fallback: &'a str) -> &'a str {
+        self.expected.checked_on.as_deref().unwrap_or(fallback)
+    }
+
+    pub(super) fn selected(c: &Context) -> Result<Self, String> {
+        let path = directory(&c.repo, &c.path)?.join("expected.json");
+        let bytes =
+            fs::read(path).map_err(|e| format!("no expected attempt, repeat step check: {e}"))?;
+        let expected: Expected = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+        let Status::Complete {
+            manifest_sha256,
+            verdict_sha256,
+        } = &expected.status
+        else {
+            return Err("required attempt did not complete".into());
+        };
+        if expected.run.len() != 64
+            || !expected.run.bytes().all(|b| b.is_ascii_hexdigit())
+            || expected.candidate.as_ref() != Some(&c.revisions.step)
+            || expected.step.as_ref() != Some(&c.declaration.step)
+        {
+            return Err("stale or invalid attempt selection".into());
+        }
+        Ok(Self {
+            manifest_sha256: manifest_sha256.clone(),
+            verdict_sha256: verdict_sha256.clone(),
+            expected,
+        })
+    }
+
+    pub(super) fn current(&self, c: &Context) -> Result<(), String> {
+        self.expected
+            .require_current(&directory(&c.repo, &c.path)?)
+            .map_err(|e| e.to_string())
+    }
+}
+
+pub(super) fn tracked(c: &Context) -> Result<bool, String> {
+    directory(&c.repo, &c.path)?
+        .try_exists()
+        .map_err(|e| e.to_string())
 }
 
 pub(super) struct Attempt {
@@ -199,6 +247,7 @@ impl Attempt {
         let prior = read_optional(&dir.join("last-refusal"))?;
         let expected = Expected {
             run: fresh_id(),
+            checked_on: Some(super::ledger::today()),
             step: None,
             candidate: None,
             plan_sha256: None,

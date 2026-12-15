@@ -464,3 +464,6 @@ mod domain;
 mod effects;
 #[path = "threshold_preflight.rs"]
 mod preflight;
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_publication.rs"]
+mod publication;

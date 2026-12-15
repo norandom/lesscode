@@ -171,7 +171,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Publication_
     - _Depends: 4.1, 5.2_
     - _Requirements: 3.3, 5.1, 10.4_
-  - [ ] 6.2 Append the validated verdict exactly once
+  - [x] 6.2 Append the validated verdict exactly once
     - Read and validate the verdict and its artifacts once against the expected run. Derive the entry and digest from those same bytes. Recheck candidate and predecessor before appending.
     - Refuse stale selections and conflicting entries without writing the ledger. Preserve legacy reads and distinguish an authorized override from solver acceptance.
     - An identical repeat leaves exactly one entry. A changed predecessor, missing receipt or swapped query leaves the ledger absent or unchanged.
