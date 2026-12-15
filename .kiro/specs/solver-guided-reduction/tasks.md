@@ -33,7 +33,7 @@ from setup, the package, execution, verification and fallback paths.
     - Pass all applicable caps and retain the receipt from `lesscode-core budgets --config native/complexity-budgets.json --root native/src --out /tmp/sg56-budgets.json`.
     - _Boundary: Qualification_
     - _Requirements: 5.1, 8.1, 8.2_
-  - [ ] 1.2 Recover the reviewed trial in a disposable Git repository
+  - [x] 1.2 Recover the reviewed trial in a disposable Git repository
     - Verify the archive digest and its 926 checksums before consuming the reviewed history. Restore the original, both faults, tests-only pin and repair by identity. Test data and harness code remain outside the package.
     - Supply Git, Rust 1.98.1, the reviewed lockfiles, cached dependencies, cargo-nextest and local Z3 4.8.12 to the appropriate test stages. Keep the production checkout untouched.
     - Rebuild the original offline and reproduce its 18 measurement tests. A changed input or missing tool fails preparation with the affected stage.

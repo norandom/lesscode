@@ -15,7 +15,7 @@ type LesscodeCi struct{}
 // Use Check to enforce the recorded result.
 func (m *LesscodeCi) Evidence(
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) *dagger.Directory {
@@ -29,6 +29,7 @@ func (m *LesscodeCi) Evidence(
 		// The report's vocabulary, which the core takes in as text (spec report-set, decision D10).
 		WithFile("/workspace/.kiro/vocabulary.toml", source.File(".kiro/vocabulary.toml")).
 		WithFile("/workspace/.kiro/complexity-budgets.json", source.File(".kiro/complexity-budgets.json")).
+		WithFile("/workspace/docs/research/2026-12-15/sg56/receipts.tar.xz", source.File("docs/research/2026-12-15/sg56/receipts.tar.xz")).
 		// The example of a report set, which the checks make again from its inputs (task 8.1).
 		WithDirectory("/workspace/docs/examples/report-set", source.Directory("docs/examples/report-set")).
 		// The seam: its source scan, and the guide optimiser's dependency on it.
@@ -57,7 +58,7 @@ func (m *LesscodeCi) Evidence(
 func (m *LesscodeCi) Check(
 	ctx context.Context,
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) (string, error) {
