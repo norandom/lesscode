@@ -1,5 +1,6 @@
 //! Linux-only test harness. The installed binary never imports this module.
 use lesscode_core::specimen_runner::sha256_hex_bytes;
+use serde_json::Value;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -36,18 +37,16 @@ fn recover_reviewed_history() {
     let trial = Trial::new();
     let repo = trial.0.join("repo");
     recover(&trial.0).unwrap();
+    let git = |args: &[&str]| run(Command::new("git").current_dir(&repo).args(args)).unwrap();
+    let pin_files = git(&["diff-tree", "--no-commit-id", "--name-only", "-r", PIN]);
+    assert_eq!(pin_files.trim(), "tests/measure.rs");
     for revision in [BASE, FIRST, LITERAL, PIN, REPAIR] {
-        let git = |args: &[&str]| run(Command::new("git").current_dir(&repo).args(args)).unwrap();
         git(&["checkout", "--quiet", "--detach", revision]);
         assert_eq!(git(&["rev-parse", "HEAD"]).trim(), revision);
         assert!(git(&["status", "--porcelain"]).is_empty());
-        if revision == PIN {
-            assert_eq!(
-                git(&["diff", "--name-only", "HEAD^", "HEAD"]).trim(),
-                "tests/measure.rs"
-            );
-        }
+        check_observer(&repo.join("src/main.rs")).unwrap();
     }
+    check_archive(&trial.0);
 }
 
 #[test]
@@ -173,4 +172,123 @@ fn verify_full_snapshot(root: &Path) {
         "7cd4a051880dafb573896e9f01673f6529703cd8afb43ee04723864ccecc6c02",
         "full project inputs changed since 5140161"
     );
+}
+
+#[test]
+fn altered_observer_and_public_record_are_refused() {
+    let trial = Trial::new();
+    let observer = trial.0.join("main.rs");
+    fs::write(&observer, "fn main() {}").unwrap();
+    let expected = crate::domain::predict(&oracle::Model::Original, &[1, 0, 0, 1, 1]);
+    let mut altered = expected.clone();
+    assert_eq!(altered[2], 0);
+    altered[2] = Value::from(3);
+    assert!(check_observer(&observer).is_err());
+    assert!(compare_record(&expected, &altered, 5).is_err());
+}
+
+fn check_observer(observer: &Path) -> Result<(), String> {
+    verify(
+        observer,
+        "7dd71a590906edcee15467124e48612eb230de03a8e833a2933e7df26ca925f3",
+    )
+}
+
+fn compare_record(expected: &Value, actual: &Value, row: usize) -> Result<(), String> {
+    if expected != actual {
+        return Err(format!(
+            "public record {row}: expected {expected}, found {actual}"
+        ));
+    }
+    Ok(())
+}
+
+pub(super) mod oracle {
+    pub enum Model {
+        Original,
+        Missed,
+        Literal,
+    }
+
+    impl Model {
+        pub fn stop(&self, failed: u32, trials: u32) -> bool {
+            failed > trials / 5
+        }
+
+        pub fn verdict(&self, input: &[u32]) -> &'static str {
+            let [trials, failed, first, passed, quick] = *input else {
+                panic!("unexpected count tuple {input:?}");
+            };
+            let ran = trials - failed;
+            // Each fault affects only the zero-run predicate. The stop
+            // predicate and integer cutoffs remain independently fixed.
+            let no_result = match self {
+                Self::Original => ran == 0,
+                Self::Missed => ran <= 1,
+                Self::Literal => ran == 1,
+            };
+            if no_result || self.stop(failed, trials) {
+                return "NoVerdict";
+            }
+            if quick == 1 {
+                return match passed {
+                    p if p == trials => "GoodEnoughSoFar",
+                    p if u64::from(p) > 2 * u64::from(ran) / 5 => "Undecided",
+                    _ => "NotGoodEnough",
+                };
+            }
+            if ran - first <= ran / 4 {
+                "GoodEnoughDirect"
+            } else if ran - passed <= ran / 10 {
+                "GoodEnoughWithRepair"
+            } else {
+                "NotGoodEnoughAsIs"
+            }
+        }
+    }
+}
+
+fn check_archive(root: &Path) {
+    use oracle::Model::{Literal, Missed, Original};
+    let reviewed = root.join("reviewed");
+    let projection = include_bytes!("../../../docs/research/2026-12-15/sg56/domain.rs");
+    assert_eq!(
+        fs::read(reviewed.join("engine/src/domain.rs")).unwrap(),
+        projection
+    );
+    let inputs = crate::domain::cases();
+    assert_eq!(inputs.len(), 4109);
+    assert_eq!(
+        inputs
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>()
+            .len(),
+        inputs.len()
+    );
+    let mut total = 0;
+    for (run, side, model) in [
+        ("missed", "base", Original),
+        ("missed", "step", Missed),
+        ("literal", "step", Literal),
+        ("repair", "step", Original),
+        ("repeat", "step", Original),
+    ] {
+        let dir = reviewed.join("out").join(run);
+        let frozen = fs::read(dir.join("inputs.json")).unwrap();
+        assert_eq!(
+            serde_json::from_slice::<Vec<Vec<u32>>>(&frozen).unwrap(),
+            inputs
+        );
+        let diagnostics = fs::read(dir.join(format!("{side}.stderr"))).unwrap();
+        assert!(diagnostics.is_empty(), "{run}/{side} emitted diagnostics");
+        let text = fs::read_to_string(dir.join(format!("{side}.jsonl"))).unwrap();
+        assert_eq!(text.lines().count(), inputs.len());
+        for (i, line) in text.lines().enumerate() {
+            let expected = crate::domain::predict(&model, &inputs[i]);
+            let actual: Value = serde_json::from_str(line).unwrap();
+            compare_record(&expected, &actual, i).unwrap_or_else(|e| panic!("{run}/{side} {e}"));
+            total += 1;
+        }
+    }
+    assert_eq!(total, 20_545);
 }

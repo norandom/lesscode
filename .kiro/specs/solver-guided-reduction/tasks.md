@@ -39,7 +39,7 @@ from setup, the package, execution, verification and fallback paths.
     - Rebuild the original offline and reproduce its 18 measurement tests. A changed input or missing tool fails preparation with the affected stage.
     - _Boundary: Qualification_
     - _Requirements: 2.3, 5.1, 10.1_
-  - [ ] 1.3 Provide an independent observer and expected outcomes
+  - [x] 1.3 Provide an independent observer and expected outcomes
     - Stage the frozen Rust observer and projection as reviewed project inputs. Keep the independent expected calculations and held-out faults in the test harness.
     - Recover the ordered corpus, five archived result sets and public outputs, including diagnostic bytes. Check all 20,545 archived records independently in Rust.
     - Reject a corrupt expected record and a changed observer before comparing a candidate. No research script participates.

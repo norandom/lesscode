@@ -74,3 +74,13 @@ fn within_scope(reports: &[FileReport], path: &str) -> bool {
 #[cfg(target_os = "linux")]
 #[path = "step_support/threshold.rs"]
 mod threshold;
+
+// The frozen projection expects this type at the crate root. Only the test
+// binary links it. The oracle below does not depend on either implementation.
+#[cfg(target_os = "linux")]
+use threshold::oracle as lower;
+
+#[cfg(target_os = "linux")]
+mod domain {
+    include!("../../docs/research/2026-12-15/sg56/domain.rs");
+}
