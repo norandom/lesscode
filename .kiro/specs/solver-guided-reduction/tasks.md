@@ -61,7 +61,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Solver_
     - _Depends: 1.2_
     - _Requirements: 1.3, 5.2, 6.2_
-  - [ ] 2.2 Bind a reviewed scope and observer to the baseline
+  - [x] 2.2 Bind a reviewed scope and observer to the baseline
     - Accept a reviewed observer identity in the ordinary declaration. Resolve policy and the branch-to-step mapping independently of submitted results. Preserve legacy declarations.
     - Freeze the selected sources, helpers, callers, tests, build inputs, observer, projection, tools and limits before executing the isolated plan.
     - Exercise changed helpers, added or deleted tests, changed manifests and ambiguous steps. Reject affected inputs and allow unrelated changes.

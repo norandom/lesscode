@@ -48,6 +48,7 @@
             "native/src/step/guard.rs",
             "native/src/step/ledger.rs",
             "native/src/step/mod.rs",
+            "native/src/step/obligation.rs",
             "native/src/step/plan.rs",
             "native/src/step/record.rs",
             "native/src/step/verdict.rs"

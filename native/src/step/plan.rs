@@ -26,7 +26,13 @@ use std::sync::Arc;
 pub struct PlanArgs {
     /// A run configuration as for `deconvolute run`: files, test paths, commands.
     #[arg(long)]
-    pub config: PathBuf,
+    pub config: Option<PathBuf>,
+    /// A committed step with an observer reviewed on its base.
+    #[arg(long, required_unless_present = "config", conflicts_with_all = ["config", "frame_spec"])]
+    pub declaration: Option<String>,
+    /// Root of the declared project.
+    #[arg(long, default_value = ".")]
+    pub repo: PathBuf,
     /// Where the working copies and reusable outcomes are kept; outside the source root.
     #[arg(long)]
     pub work: PathBuf,
@@ -181,7 +187,7 @@ fn print(plan: &Plan) {
 fn fault_run(args: &PlanArgs, out: PathBuf) -> Result<u8, String> {
     let _listening = args.watch.clone().map(|watch| Watching::begin(watch));
     run_run(RunArgs {
-        config: args.config.clone(),
+        config: args.config.clone().ok_or("missing plan configuration")?,
         work: args.work.clone(),
         workers: args.workers,
         annotations: None,
@@ -194,7 +200,10 @@ fn fault_run(args: &PlanArgs, out: PathBuf) -> Result<u8, String> {
 /// Exit 0 when the plan is complete, 2 when faults of the run have no
 /// class; a void run or bad input is an error (exit 3).
 pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
-    let config = RunConfig::read(&args.config)?;
+    if let Some(path) = args.declaration.clone() {
+        super::obligation::prepare(&mut args, &path)?;
+    }
+    let config = RunConfig::read(args.config.as_deref().ok_or("missing plan configuration")?)?;
     let pack = embedded(&config.language).map_err(|e| e.to_string())?;
     let showing = begin(&args, &config, pack)?;
     if let Some(showing) = &showing {

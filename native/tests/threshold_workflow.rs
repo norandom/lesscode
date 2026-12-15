@@ -84,3 +84,9 @@ use threshold::oracle as lower;
 mod domain {
     include!("../../docs/research/2026-12-15/sg56/domain.rs");
 }
+
+#[cfg(target_os = "linux")]
+mod step_support;
+#[cfg(target_os = "linux")]
+#[path = "step_support/threshold_plan.rs"]
+mod threshold_plan;

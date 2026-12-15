@@ -4,7 +4,7 @@
 
 use super::revisions::{is_ancestor, resolve};
 use crate::adapters::driver::config::RunConfig;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::path::{Component, Path};
@@ -41,6 +41,8 @@ pub struct Declaration {
     /// The identifier of the step's spec.
     pub spec: String,
     pub branch: String,
+    /// Identity of a contract reviewed on the base, independent of submitted results.
+    pub observer: Option<String>,
     /// The revision the step starts from.
     pub base: String,
     pub language: String,
@@ -81,7 +83,7 @@ pub struct Revisions {
     pub step: String,
 }
 
-fn inside(path: &str) -> bool {
+pub(super) fn inside(path: &str) -> bool {
     !path.is_empty()
         && !path.contains('\\')
         && Path::new(path)
@@ -195,5 +197,74 @@ impl Declaration {
             ));
         }
         Ok(Revisions { base, step })
+    }
+}
+
+/// Trusted project policy, read from the base commit only. Paths select
+/// files or complete subtrees, including helpers and callers outside scope.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Review {
+    pub schema: u32,
+    pub branch: String,
+    pub step: String,
+    pub observer: String,
+    pub sources: Vec<String>,
+    pub tests: Vec<String>,
+    pub build_inputs: Vec<String>,
+    pub observer_source: String,
+    pub projection: String,
+    pub tools: BTreeMap<String, String>,
+}
+
+pub(super) const POLICY: &str = ".kiro/observers.json";
+
+impl Review {
+    pub fn select(context: &super::context::Context) -> Result<Self, String> {
+        use super::revisions::blob;
+        let d = &context.declaration;
+        let hash = context
+            .base_tree
+            .get(POLICY)
+            .ok_or_else(|| format!("no reviewed observer policy at {POLICY} on the base"))?;
+        let reviews: Vec<Self> = serde_json::from_slice(&blob(&context.repo, hash)?)
+            .map_err(|e| format!("{POLICY}: {e}"))?;
+        let mut matching = reviews.into_iter().filter(|r| r.branch == d.branch);
+        let review = matching
+            .next()
+            .ok_or_else(|| format!("no observer for {}", d.branch))?;
+        if matching.next().is_some() || review.step != d.step {
+            return Err(format!("ambiguous or mismatched step for {}", d.branch));
+        }
+        review.validate(d)?;
+        Ok(review)
+    }
+
+    fn validate(&self, d: &Declaration) -> Result<(), String> {
+        if self.schema != 1 || self.observer.trim().is_empty() {
+            return Err(format!("{POLICY}: unknown schema or empty observer"));
+        }
+        if d.observer.as_ref() != Some(&self.observer) {
+            return Err(format!("{} requires observer {}", d.branch, self.observer));
+        }
+        self.check_inputs(d)
+    }
+
+    fn check_inputs(&self, d: &Declaration) -> Result<(), String> {
+        if self.build_inputs.is_empty() || self.tools.is_empty() || d.test_paths.is_empty() {
+            return Err("review requires build inputs, tools and tests".into());
+        }
+        if self.tests != d.test_paths {
+            return Err("test paths differ from the review".into());
+        }
+        if self.tools.iter().any(|(k, v)| k.is_empty() || v.is_empty()) {
+            return Err("missing tool identity".into());
+        }
+        for file in &d.scope {
+            if !self.sources.iter().any(|p| Path::new(file).starts_with(p)) {
+                return Err(format!("{file} outside reviewed sources"));
+            }
+        }
+        Ok(())
     }
 }

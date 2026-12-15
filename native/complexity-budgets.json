@@ -680,6 +680,13 @@
    "disposition": null
   },
   {
+   "path": "step/obligation.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Reviewed observer, immutable baseline and required comparison (SG56 planning)",
+   "disposition": null
+  },
+  {
    "path": "step/mod.rs",
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",

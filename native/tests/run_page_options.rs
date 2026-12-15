@@ -45,7 +45,9 @@ fn project(name: &str) -> (PathBuf, PathBuf) {
 
 fn arguments(dir: &Path, config: &Path, show: PageArgs) -> PlanArgs {
     PlanArgs {
-        config: config.to_path_buf(),
+        config: Some(config.to_path_buf()),
+        declaration: None,
+        repo: dir.to_path_buf(),
         work: dir.join("work"),
         frame_spec: None,
         workers: None,

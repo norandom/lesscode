@@ -116,6 +116,9 @@ with that input, outside the installed core.
 | Qualification | `.kiro/complexity-budgets.json` | Reconcile scope and exclusions |
 | Qualification | `native/tests/threshold_workflow.rs` | New installed workflow and compatibility tests |
 | Qualification | `native/tests/step_support/threshold.rs` | New isolated fixture preparation and receipt checks |
+| Qualification | `native/tests/step_support/threshold_plan.rs` | Isolated Git fixtures for reviewed planning and refusal tests |
+| Qualification | `native/tests/run_page_events.rs` | Keep legacy configuration plans covered by event tests |
+| Qualification | `native/tests/run_page_options.rs` | Keep legacy configuration plans covered by page option tests |
 | Qualification | `native/tests/step_support/mod.rs` | Expose fixture support to tests |
 | Qualification | `.dagger/main.go` | Stage Linux test inputs and invoke the Rust tests |
 | Qualification | `tools/check_native.sh` | Run the installed check in the existing Linux lane |

@@ -1,0 +1,177 @@
+//! Exercise the actual CLI with separate base, step, working copy and work directory.
+use super::step_support::Repo;
+use serde_json::{json, Value};
+use std::fs;
+use std::process::Command;
+
+const POLICY: &str = ".kiro/observers.json";
+const CODE: &str = "pub fn above(n: u64) -> bool { n > 3 }\n";
+
+fn project(name: &str) -> Repo {
+    let repo = Repo::new(name);
+    let policy = json!([{
+        "schema":1,"branch":"step/share","step":"share","observer":"counts-v1",
+        "sources":["src"],"tests":["tests/"],"build_inputs":["Cargo.toml","Cargo.lock"],
+        "observer_source":"src/main.rs","projection":"review/project.rs",
+        "tools":{"rustc":"1.98.1","cargo-nextest":"0.9.143"}
+    }]);
+    repo.commit(
+        &[
+            (POLICY, &policy.to_string()),
+            ("src/lib.rs", CODE),
+            ("src/helper.rs", "// helper"),
+            ("src/main.rs", "fn main() {}"),
+            ("review/project.rs", "// projection"),
+            ("Cargo.toml", "[package]"),
+            ("Cargo.lock", "version = 4"),
+            ("notes", "old"),
+        ],
+        "review",
+    );
+    repo.begin("share", json!({
+        "language":"rust","scope":["src/lib.rs"],"focus":{},
+        "observer":"counts-v1", "test":["sh","-ec","test -f src/helper.rs && test ! -f notes && touch ran"]
+    }));
+    repo
+}
+
+fn plan(repo: &Repo, extra: &[&str]) -> (i32, String) {
+    let output = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        .args([
+            "step",
+            "plan",
+            "--declaration",
+            &Repo::declaration_path("share"),
+            "--repo",
+        ])
+        .arg(&repo.dir)
+        .arg("--work")
+        .arg(&repo.work)
+        .arg("--out")
+        .arg(repo.work.with_extension("json"))
+        .args(extra)
+        .output()
+        .unwrap();
+    (
+        output.status.code().unwrap(),
+        String::from_utf8_lossy(&output.stderr).into_owned(),
+    )
+}
+
+fn read(repo: &Repo, path: &str) -> Value {
+    serde_json::from_slice(&fs::read(repo.work.join(path)).unwrap()).unwrap()
+}
+
+#[test]
+fn freezes_reviewed_inputs_before_isolated_mutation() {
+    let repo = project("frozen");
+    repo.write("notes", "unrelated");
+    let (code, stderr) = plan(&repo, &[]);
+    assert_eq!(code, 0, "{stderr}");
+    let baseline = read(&repo, "baseline.json");
+    assert_eq!(baseline["base"], repo.git(&["rev-parse", "main"]));
+    assert_eq!(baseline["review"]["observer"], "counts-v1");
+    assert_eq!(baseline["run"]["workers"], 2);
+    for file in [
+        "src/helper.rs",
+        "src/main.rs",
+        "review/project.rs",
+        "tests/expect.txt",
+        "Cargo.lock",
+    ] {
+        assert_eq!(
+            baseline["inputs"][file]["sha256"].as_str().unwrap().len(),
+            64
+        );
+    }
+    assert!(!repo.dir.join("ran").exists());
+    assert_eq!(
+        fs::read_to_string(repo.dir.join("notes")).unwrap(),
+        "unrelated"
+    );
+}
+
+#[test]
+fn dirty_inputs_and_uncommitted_additions_block_planning() {
+    let repo = project("dirty-review");
+    for file in [
+        "src/helper.rs",
+        "src/main.rs",
+        "review/project.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        POLICY,
+        "tests/new.rs",
+    ] {
+        let path = repo.dir.join(file);
+        let old = fs::read(&path).ok();
+        repo.write(file, "changed");
+        let (code, message) = plan(&repo, &[]);
+        assert_eq!(code, 3, "{file}: {message}");
+        assert!(message.contains(file), "{message}");
+        match old {
+            Some(data) => fs::write(path, data).unwrap(),
+            None => fs::remove_file(path).unwrap(),
+        }
+    }
+    fs::remove_file(repo.dir.join("tests/expect.txt")).unwrap();
+    assert!(plan(&repo, &[]).1.contains("tests/expect.txt"));
+    assert!(!repo.work.exists());
+}
+
+#[test]
+fn committed_changes_cannot_redefine_the_review_or_the_branch() {
+    let repo = project("committed-review");
+    let declaration = Repo::declaration_path("share");
+    let original = fs::read_to_string(repo.dir.join(&declaration)).unwrap();
+    let mut omitted: Value = serde_json::from_str(&original).unwrap();
+    omitted.as_object_mut().unwrap().remove("observer");
+    repo.commit(&[(&declaration, &omitted.to_string())], "omit");
+    assert!(plan(&repo, &[]).1.contains("counts-v1"));
+    repo.commit(
+        &[(&declaration, &original), ("src/helper.rs", "changed")],
+        "change",
+    );
+    assert!(plan(&repo, &[]).1.contains("src/helper.rs"));
+    repo.commit(
+        &[("src/helper.rs", "// helper"), ("tests/extra.rs", "new")],
+        "add",
+    );
+    assert!(plan(&repo, &[]).1.contains("tests/extra.rs"));
+    repo.commit(
+        &[(&Repo::declaration_path("other"), &original)],
+        "ambiguous",
+    );
+    assert!(plan(&repo, &[]).1.contains("ambiguous"));
+    assert!(!repo.work.exists());
+}
+
+#[test]
+fn baseline_policy_cannot_be_substituted_on_the_step() {
+    let repo = project("policy");
+    let path = Repo::declaration_path("share");
+    let replace = |file: &str| {
+        fs::read_to_string(repo.dir.join(file))
+            .unwrap()
+            .replace("counts-v1", "other-v1")
+    };
+    repo.commit(
+        &[(POLICY, &replace(POLICY)), (&path, &replace(&path))],
+        "substitute",
+    );
+    assert!(plan(&repo, &[]).1.contains("counts-v1"));
+    assert!(!repo.work.exists());
+}
+
+#[test]
+fn rejects_a_changed_mode_or_link_before_executing() {
+    use std::os::unix::fs::{symlink, PermissionsExt};
+    let repo = project("input-mode");
+    let helper = repo.dir.join("src/helper.rs");
+    fs::set_permissions(&helper, fs::Permissions::from_mode(0o755)).unwrap();
+    assert!(plan(&repo, &[]).1.contains("src/helper.rs"));
+    fs::remove_file(&helper).unwrap();
+    symlink("lib.rs", &helper).unwrap();
+    assert!(plan(&repo, &[]).1.contains("src/helper.rs"));
+    assert!(!repo.work.exists());
+}

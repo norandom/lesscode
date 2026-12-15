@@ -273,7 +273,9 @@ fn planned(name: &str, passes: bool) -> (Result<u8, String>, Arc<PlanWatch>, Pat
     let pack = embedded(&config.language).unwrap();
     let watch = Arc::new(PlanWatch::new(&config, pack, &dir.join("work"), 2).unwrap());
     let ran = run_plan(PlanArgs {
-        config: config_path,
+        config: Some(config_path),
+        declaration: None,
+        repo: dir.clone(),
         work: dir.join("work"),
         frame_spec: None,
         workers: None,

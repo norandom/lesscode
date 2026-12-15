@@ -20,6 +20,7 @@ pub mod functions;
 pub mod guard;
 pub mod hook;
 pub mod ledger;
+mod obligation;
 pub mod pin;
 pub mod plan;
 pub mod plan_page;
