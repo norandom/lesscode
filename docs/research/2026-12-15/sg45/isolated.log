@@ -1,0 +1,55 @@
+3dd3eab2765e939a82ee364fc5921ef06aeae3ae5c24280a2da19f756886e688  calendar.sh
+a731621cbd85b5db18211e34220a68c0aaafe451aead529dbe8b2015b92e4fe6  matrix.py
+250c0b8c6245b2b4186d6ff5f83be3ac914f9bf8b26f61e59fb73445eb530b79  reply.json
+96c575ac23951f3151c171a683eeceda142520747f3348e481a0dea9048484fb  calendar/sg39/trials.bundle
+reply.json: OK
+fcb8177ee05d9df36107ab60b9ee87a08e1f3f7c4543ac61ced26090dcd29642  verifier/target/debug/lifecycle
+920fdb505e5053ab423eca652b6825efb9217bc3f8a2918487781110faee08d4  results/sg39/trials.bundle
+verifier/target/debug/lifecycle: OK
+control guard c273b77a1a4e11105e0001aca575042a6a3bcfc9 accepted
+control record - appended
+control record - unchanged
+missing guard ef3eb033f9cb33312edb2585f7771636dad16673 refused committed outputs
+missing record - refused inventory
+altered guard d485d7dc57ddade27fc6221bfde73a2763588d6d refused artifact bytes
+altered record - refused artifact bytes
+missing-query guard 3452c95e3b4448c8945a3bbd809b6f6e9fa879f7 refused committed outputs
+missing-query record - refused inventory
+altered-answer guard e743c2d473028c0a4d43d6a75f2f9ef82e7c3636 refused artifact bytes
+altered-answer record - refused artifact bytes
+previous guard a1d10f11bce3b3eb50d6eaee978be7dd008d23db refused verdict
+previous record - refused verdict
+missing-verdict guard 60be0683f8bb58e5e7a7e06fd432f173ffc85dd4 refused committed outputs
+missing-verdict record - refused inventory
+moved-source guard 2de2905aca72eab2f6d279b5997fc372b1ebb1d4 refused parent
+moved-source record - refused candidate
+moved-base guard 8eb48cdd47904bf12cc97f91f5bc9638f1f8a2d3 refused base
+moved-base record - refused base
+mode guard fb411f8249013c3893040ff298cf7b87908ae3ab refused committed mode
+mode record - refused output mode
+manifest guard 4ae9083562e1f08960f0549c91edc3fae2433d09 refused manifest
+manifest record - refused manifest
+receipt guard a9c68a67750e174942374228041797b786d51545 refused artifact bytes
+receipt record - refused artifact bytes
+verdict guard 6276538d460f4c0f07a5ca1383cc556dd00d3f01 refused verdict
+verdict record - refused verdict
+conflict guard 2d39452b45a28c846414fd8d51330bb9218f20de refused ledger format
+conflict record - refused ledger format
+no-selection guard 710c4063e7d2257f567bae6038337b04aba6639d refused no selection
+no-selection record - refused no selection
+failed-retry guard 4ccaac920151dfdebf7140979facb828d7c32c57 refused incomplete check
+failed-retry record - refused incomplete check
+control guard 1408505ccb745f1837b48eb3e68d19236e490e7f refused committed outputs
+control guard 489eb3fb5c223f130c3f0dd8966eb25fdc55c826 refused committed outputs
+control guard 851a86b14f58ad74a4cb21d4e5d92ffe881ac134 refused changed input
+control guard 873c22209887e35fe66dbe911a70434aa078c7df refused parent
+control guard 22ab8ca31d29cf357fd8ac900ae4cfae79409a45 refused committed outputs
+control record - refused plan
+control guard c273b77a1a4e11105e0001aca575042a6a3bcfc9 refused plan
+control record - refused output mode
+control guard c273b77a1a4e11105e0001aca575042a6a3bcfc9 accepted
+Matched 16 pairs, one repeat, five extra trees and four additional decisions.
+record day 2026-12-15 exit 0 unchanged
+guard day 2026-12-15 exit 0 accepted
+record day 2026-12-15 exit 1 refused ledger format
+verifier/target/debug/lifecycle: OK

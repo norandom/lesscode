@@ -569,3 +569,11 @@ policy. The SG41 matrix passed. The calendar harness invoked the old
 binary and exhausted its repair allowance. Retire that harness. Require
 an independent check with only the intended executable present before
 returning to the ordinary edit. The Java ledger is fixture evidence only.
+
+### Isolated replication · 2026-12-15
+
+**Revise.** [R278](../../../docs/research/2026-12-15/03-isolated-calendar.md)
+closed the missing SG44 calendar control with the same executable under
+isolation. Return to the ordinary protected reply edit. Test removal of
+manual configuration before step plan. Require the missed fault, the
+pinned regression and the repaired control on the original histories.

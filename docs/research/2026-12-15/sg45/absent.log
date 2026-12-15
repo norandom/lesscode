@@ -1,0 +1,11 @@
+3dd3eab2765e939a82ee364fc5921ef06aeae3ae5c24280a2da19f756886e688  calendar.sh
+a731621cbd85b5db18211e34220a68c0aaafe451aead529dbe8b2015b92e4fe6  matrix.py
+250c0b8c6245b2b4186d6ff5f83be3ac914f9bf8b26f61e59fb73445eb530b79  reply.json
+96c575ac23951f3151c171a683eeceda142520747f3348e481a0dea9048484fb  calendar/sg39/trials.bundle
+reply.json: OK
+timeout: failed to run command '/trial/verifier/target/debug/lifecycle': No such file or directory
+record day 2026-12-15 exit 127
+timeout: failed to run command '/trial/verifier/target/debug/lifecycle': No such file or directory
+guard day 2026-12-15 exit 127
+timeout: failed to run command '/trial/verifier/target/debug/lifecycle': No such file or directory
+record day 2026-12-15 exit 127

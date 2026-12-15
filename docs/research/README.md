@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R277 Plan-driven record and guard (2026-12-15)
+## Latest · R278 Isolated calendar replication (2026-12-15)
+
+[The missing executable control](2026-12-15/03-isolated-calendar.md) failed as expected. The shared verifier passed the original matrix and calendar probes. Return to the ordinary edit.
+
+## R277 Plan-driven record and guard (2026-12-15)
 
 [Two evidence layouts](2026-12-15/02-plan-driven-verification.md) passed 148 paired checks. The old executable ran the separate calendar controls, so the overall result remains open.
 
