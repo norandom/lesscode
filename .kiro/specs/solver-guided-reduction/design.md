@@ -120,6 +120,7 @@ with that input, outside the installed core.
 | Qualification | `native/tests/step_support/threshold_decisions.rs` | Compare derived decisions to the independent boundary calculations |
 | Qualification | `native/tests/step_support/threshold_effects.rs` | Check effect boundaries and ordered observer records against the archive |
 | Qualification | `native/tests/step_support/threshold_preflight.rs` | Compare plans under three local solver configurations |
+| Qualification | `native/tests/step_support/threshold_installed.rs` | Replay full and fixture tests and verify installed attempts |
 | Qualification | `native/tests/step_support/threshold_publication.rs` | Replay publication against the sealed CLI checkout |
 | Qualification | `native/tests/step_support/threshold_build.rs` | Exercise isolated builds, repeated execution and input or binary substitution |
 | Qualification | `native/tests/step_support/threshold_capture.rs` | Compare diagnostic bytes and every observed record against the frozen trial |

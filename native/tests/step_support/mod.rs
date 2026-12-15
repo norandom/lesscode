@@ -25,6 +25,7 @@ pub fn toy() -> String {
 }
 
 pub struct Repo {
+    pub binary: PathBuf,
     pub dir: PathBuf,
     pub work: PathBuf,
 }
@@ -35,6 +36,7 @@ impl Repo {
         let root = std::env::temp_dir().join(format!("lc-step-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let repo = Repo {
+            binary: env!("CARGO_BIN_EXE_lesscode-core").into(),
             dir: root.join("repo"),
             work: root.join("work"),
         };
@@ -121,7 +123,7 @@ impl Repo {
 
     /// Run a `step` command on a step of this repository.
     pub fn step(&self, command: &str, step: &str, more: &[&str]) -> (Option<i32>, String, String) {
-        let output = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        let output = Command::new(&self.binary)
             .args(["step", command, "--declaration"])
             .arg(Repo::declaration_path(step))
             .arg("--repo")
@@ -141,7 +143,7 @@ impl Repo {
     /// Run any `step` command in this repository, with text on standard input.
     pub fn cli(&self, args: &[&str], input: &str) -> (Option<i32>, String) {
         use std::io::Write;
-        let mut child = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        let mut child = Command::new(&self.binary)
             .arg("step")
             .args(args)
             .arg("--repo")

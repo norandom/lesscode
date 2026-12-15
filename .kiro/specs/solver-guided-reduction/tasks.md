@@ -187,7 +187,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Requirements: 5.1, 10.4_
 
 - [ ] 7. Qualify the installed Linux x64 workflow
-  - [ ] 7.1 Integrate the missed-fault and repair replay
+  - [x] 7.1 Integrate the missed-fault and repair replay
     - Drive the installed step commands on the reviewed history. Confirm the literal fault passes 18 original tests and seven ordinary checks before the required solver criterion refuses it.
     - Reproduce the exit change from 0 to 3 on the one-trial witness. Confirm the first fault also fails mutation. Both faults fail the new regression before solving.
     - Require 19 full tests and 11 fixture tests on the repair. Obtain two independent UNSAT attempts on the same candidate, each with a successful record and committed guard before starting the next.

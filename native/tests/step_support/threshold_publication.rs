@@ -6,9 +6,9 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
-const SPEC: &str = ".kiro/specs/share/step.json";
-const VERDICT: &str = ".kiro/specs/share/verdict.json";
-const LEDGER: &str = ".kiro/steps/ledger.jsonl";
+pub(super) const SPEC: &str = ".kiro/specs/share/step.json";
+pub(super) const VERDICT: &str = ".kiro/specs/share/verdict.json";
+pub(super) const LEDGER: &str = ".kiro/steps/ledger.jsonl";
 
 fn captured() -> Repo {
     let source = PathBuf::from(std::env::var_os("SG56_CAPTURE").unwrap());
@@ -16,6 +16,7 @@ fn captured() -> Repo {
     let root = std::env::temp_dir().join(format!("sg56-publication-{}", std::process::id()));
     fs::create_dir(&root).unwrap();
     let repo = Repo {
+        binary: env!("CARGO_BIN_EXE_lesscode-core").into(),
         dir: root.join("repo"),
         work: root.join("work"),
     };
@@ -23,13 +24,13 @@ fn captured() -> Repo {
     repo
 }
 
-fn record(repo: &Repo, expected: i32) {
+pub(super) fn record(repo: &Repo, expected: i32) {
     let (rc, message) = repo.cli(&["record", "--declaration", SPEC], "");
     assert_eq!(rc, Some(expected), "{message}");
     eprintln!("{message}");
 }
 
-fn selection(repo: &Repo) -> PathBuf {
+pub(super) fn selection(repo: &Repo) -> PathBuf {
     fs::read_dir(repo.dir.join(".git/lesscode/attempts"))
         .unwrap()
         .next()
@@ -88,7 +89,7 @@ fn record_validates_even_on_retries_and_never_uses_another_selection() {
     assert_eq!(fs::read(ledger).unwrap(), line);
 }
 
-fn guard(repo: &Repo, rev: &str, code: i32) {
+pub(super) fn guard(repo: &Repo, rev: &str, code: i32) {
     let (rc, msg) = repo.cli(&["guard", "--branch", "step/share", "--revision", rev], "");
     assert_eq!(rc, Some(code), "{msg}");
     eprintln!("{msg}");
@@ -155,7 +156,7 @@ fn only_the_evidence_child_passes_even_without_a_checkout() {
     secondary(&repo, &publication);
 }
 
-fn secondary(repo: &Repo, rev: &str) {
+pub(super) fn secondary(repo: &Repo, rev: &str) {
     let other = repo.dir.with_file_name("other");
     super::run(
         Command::new("git")
@@ -176,7 +177,7 @@ fn secondary(repo: &Repo, rev: &str) {
     )
     .unwrap();
     let check = |code| {
-        let result = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        let result = Command::new(&repo.binary)
             .args([
                 "step",
                 "guard",

@@ -467,3 +467,7 @@ mod preflight;
 #[cfg(target_arch = "x86_64")]
 #[path = "threshold_publication.rs"]
 mod publication;
+
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_installed.rs"]
+mod installed;

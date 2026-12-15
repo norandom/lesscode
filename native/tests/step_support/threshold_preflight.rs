@@ -84,6 +84,7 @@ fn same_required_plan_with_verified_absent_and_substituted_solver() {
     let dir = checkout.join("repo");
     fs::rename(root.join("repo"), &dir).unwrap();
     let mut repo = Repo {
+        binary: env!("CARGO_BIN_EXE_lesscode-core").into(),
         dir,
         work: root.join("valid"),
     };
@@ -100,12 +101,13 @@ fn same_required_plan_with_verified_absent_and_substituted_solver() {
 }
 
 #[cfg(target_arch = "x86_64")]
-fn planned(root: &Path) -> Repo {
+pub(super) fn planned(root: &Path) -> Repo {
     let checkout = root.join("checkout");
     fs::create_dir(&checkout).unwrap();
     let dir = checkout.join("repo");
     fs::rename(root.join("repo"), &dir).unwrap();
     let repo = Repo {
+        binary: super::installed::install(root),
         dir,
         work: root.join("unprotected"),
     };
@@ -118,7 +120,7 @@ fn planned(root: &Path) -> Repo {
 }
 
 #[cfg(target_arch = "x86_64")]
-fn check(repo: &Repo, result: i32, status: &str) -> Value {
+pub(super) fn check(repo: &Repo, result: i32, status: &str) -> Value {
     let (rc, out, err) = repo.step("check", "share", &[]);
     eprintln!("{out}");
     assert_eq!(rc, Some(result), "{out} {err}");
@@ -144,6 +146,7 @@ fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
     let v = check(&repo, 1, "sat");
     let checks = v["checks"].as_array().unwrap();
     assert!(checks[..7].iter().all(|c| c["result"] == "pass"));
+    assert_eq!(checks[7]["name"], "solver");
     assert_eq!(checks[7]["result"], "refused");
     let cmp = &v["comparison"];
     assert_eq!(cmp["differences"], 10);
@@ -169,6 +172,9 @@ fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
     assert_eq!(handoff["witnesses"][0]["first"], cmp["first"]);
     assert_eq!(handoff["decision"]["action"], "repair");
     eprintln!("handoff {handoff}");
+    if std::env::var_os("SG56_OUT").is_some() {
+        super::installed::literal(&repo, cmp, &run);
+    }
     protect_and_repair(repo, cmp, &original, &repair);
 }
 
@@ -204,6 +210,11 @@ fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str)
     assert_eq!(proof["control"]["exit"], 100);
     eprintln!("pin control {}", proof["control"]);
     repo.commit(&[("src/measure.rs", repair)], "repair");
+    qualify_repair(repo, cmp, protection);
+}
+
+#[cfg(target_arch = "x86_64")]
+fn qualify_repair(repo: Repo, cmp: &Value, protection: &Value) {
     let fixed = check(&repo, 0, "bounded_unsat");
     verify_protected_runs(&repo, &fixed["comparison"]);
     let retry = &fixed["comparison"]["handoff"];
@@ -218,6 +229,15 @@ fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str)
     assert_eq!(retry["cost"]["target"]["tokens"]["delta"], -42);
     assert_eq!(retry["pending"], json!([]));
     verify_bundle(&repo, &fixed);
+    if std::env::var_os("SG56_OUT").is_some() {
+        super::installed::publish(&repo, "repair", &fixed);
+        let repeat = check(&repo, 0, "bounded_unsat");
+        assert_eq!(repeat["revision"], fixed["revision"]);
+        assert_ne!(repeat["comparison"]["run"], fixed["comparison"]["run"]);
+        verify_protected_runs(&repo, &repeat["comparison"]);
+        verify_bundle(&repo, &repeat);
+        super::installed::publish(&repo, "repeat", &repeat);
+    }
 }
 
 #[cfg(target_arch = "x86_64")]
