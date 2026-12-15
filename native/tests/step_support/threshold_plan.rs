@@ -358,3 +358,58 @@ fn dirty_retry(repo: &Repo, next: &Value, expected: impl Fn() -> Value) {
     assert_eq!(alias["status"], "incomplete");
     assert_ne!(alias["run"], interrupted["run"]);
 }
+
+#[test]
+fn required_check_keeps_ordinary_refusal_and_blocks_stale_publication() {
+    let repo = project("combined");
+    repo.commit(&[("notes", "outside")], "ordinary refusal");
+    let (rc, out, err) = repo.step("check", "share", &[]);
+    assert_eq!(rc, Some(1), "{out} {err}");
+    let path = ".kiro/specs/share/verdict.json";
+    let mut verdict = repo.json(&repo.dir.join(path));
+    assert_eq!(verdict["comparison"]["status"], "pending");
+    assert!(verdict["reasons"].to_string().contains("outside the scope"));
+    assert!(verdict["reasons"].to_string().contains("obligation.json"));
+    verdict["result"] = json!("accepted");
+    repo.write(path, &verdict.to_string());
+    let (rc, message) = repo.cli(
+        &["record", "--declaration", &Repo::declaration_path("share")],
+        "",
+    );
+    assert_eq!(rc, Some(1), "{message}");
+    assert!(!repo.dir.join(".kiro/steps/ledger.jsonl").exists());
+}
+
+#[test]
+fn check_recomputes_frozen_inputs_and_obligation_even_after_refusal() {
+    let repo = project("recompute");
+    assert_eq!(plan(&repo, &[]).0, 2);
+    repo.commit(&[("notes", "outside")], "force ordinary refusal");
+    let check = |reason: &str| {
+        let (rc, output) = repo.cli(
+            &[
+                "check",
+                "--declaration",
+                &Repo::declaration_path("share"),
+                "--work",
+                repo.work.to_str().unwrap(),
+            ],
+            "",
+        );
+        assert_eq!(rc, Some(1), "{output}");
+        assert!(output.contains(reason), "{output}");
+    };
+    check("uncovered plan");
+    let file = repo.work.join("obligation.json");
+    let original = fs::read(&file).unwrap();
+    fs::write(&file, b"{}").unwrap();
+    check("differs from recomputed plan");
+    fs::write(&file, original).unwrap();
+    repo.write("review/project.rs", "dirty");
+    check("stale source");
+    repo.commit(
+        &[("review/project.rs", "substitution")],
+        "replace projection",
+    );
+    check("changed fixed input");
+}

@@ -153,6 +153,8 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/comparison_calibration.rs` | Check predictions per side and preserve independent execution differences and coverage gaps |
 | Comparison | `native/src/step/comparison_solver.rs` | Validate the full record partition, query the pinned solver and replay divergent inputs |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
+| Planning | `native/src/step/submitted_plan.rs` | Verify the submitted plan and committed comparison inputs |
+| Comparison | `native/src/step/reviewed_check.rs` | Combine ordinary verdict, coverage, controls and bounded solver evidence |
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |
 | Publication | `native/src/step/revisions.rs` | Resolve the shared Git directory for linked worktrees |
 | Publication | `native/src/step/attempt.rs` | New single-writer selection and receipt validation |

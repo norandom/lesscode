@@ -11,6 +11,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+#[path = "submitted_plan.rs"]
+mod submitted;
+pub(super) use submitted::{remember, verify};
+
 fn mapping(c: &Context) -> Result<(), String> {
     let mut matches = Vec::new();
     for (path, hash) in &c.step_tree {
@@ -169,6 +173,8 @@ fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String>
             "baseline.json",
             "run.json",
             "obligation.json",
+            "submission.json",
+            "attempts",
         ]
         .iter()
         .any(|name| dest.starts_with(work.join(name)))
@@ -190,24 +196,17 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> 
     mapping(&c)?;
     let review = Review::select(&c)?.ok_or("no reviewed observer for this step")?;
     let (files, inputs) = freeze(&c, &roots(&c, &review)?)?;
-    let d = &c.declaration;
     let source = work.join("source");
-    let run = d.run_config_json(Path::new("source"), &d.focus)?;
-    let config = d.run_config(&source, &d.focus)?;
-    let baseline = json!({
-        "schema":1,"base":c.revisions.base,"step_commit":c.revisions.step,
-        "declaration":path,"declaration_sha256":sha256_hex_bytes(&blob(&repo,&c.step_tree[path])?),
-        "review": review, "inputs": inputs, "run":run,"workers":config.parallel(args.workers),
-        "timeout_seconds":{"floor":config.timeout_floor_s,"ceiling":config.timeout_ceiling_s,
-            "factor":config.timeout_factor},
-    });
+    let baseline = submitted::baseline(&c, &review, inputs, &c.revisions.step, args.workers)?;
     write_entries(&repo, files.into_values().collect(), "", &source)?;
     let obligation = assess(&work, &baseline, &review, &c)?;
+    fs::write(work.join("baseline.json"), encoded(&baseline)?).map_err(|e| e.to_string())?;
+    emit_json(&obligation, Some(&work.join("obligation.json")))?;
     let config = work.join("run.json");
-    emit_json(&run, Some(&config))?;
+    emit_json(&baseline["run"], Some(&config))?;
     args.config = Some(config);
     args.work = work.join("faults");
-    args.frame_spec = d.frame_spec.as_ref().map(|p| source.join(p));
+    args.frame_spec = c.declaration.frame_spec.as_ref().map(|p| source.join(p));
     Ok(obligation)
 }
 
@@ -219,7 +218,7 @@ fn assess(work: &Path, baseline: &Value, review: &Review, c: &Context) -> Result
         &c.declaration.language,
         |_| effects.as_ref().map(|_| ()).map_err(String::as_str),
     )?;
-    persist(work, baseline, pairs, effects.ok())
+    required(baseline, pairs, effects.ok())
 }
 
 fn classify<'a>(
@@ -255,17 +254,14 @@ fn classify<'a>(
     Ok(inventory)
 }
 
-fn persist(
-    work: &Path,
-    baseline: &Value,
-    pairs: Vec<Value>,
-    effects: Option<Value>,
-) -> Result<Value, String> {
-    let bytes = serde_json::to_vec_pretty(baseline).map_err(|e| e.to_string())?;
+fn encoded(value: &Value) -> Result<Vec<u8>, String> {
+    serde_json::to_vec_pretty(value).map_err(|e| e.to_string())
+}
+
+fn required(baseline: &Value, pairs: Vec<Value>, effects: Option<Value>) -> Result<Value, String> {
+    let bytes = encoded(baseline)?;
     let mut required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
     required["effects"] = json!(effects);
-    fs::write(work.join("baseline.json"), bytes).map_err(|e| e.to_string())?;
-    emit_json(&required, Some(&work.join("obligation.json")))?;
     Ok(required)
 }
 
@@ -299,7 +295,8 @@ mod tests {
         .unwrap();
         let work = std::env::temp_dir().join(format!("required-{}", std::process::id()));
         fs::create_dir(&work).unwrap();
-        let plan = persist(&work, &json!({"base":"fixture"}), inventory, None).unwrap();
+        let plan = required(&json!({"base":"fixture"}), inventory, None).unwrap();
+        emit_json(&plan, Some(&work.join("obligation.json"))).unwrap();
         let read = || fs::read(work.join("obligation.json")).unwrap();
         let before = read();
         assert!(Solver::preflight(&work.join("missing"), &work).is_err());

@@ -116,6 +116,12 @@ pub fn standing(
     let spec = Some(declaration.spec.clone());
     let now = hashes(&declaration, &path, &tree);
     let base = resolve(repo, &declaration.base)?;
+    let required = super::declaration::Review::from_base(
+        repo,
+        &super::trees::tree(repo, &base)?,
+        &declaration,
+    )?
+    .is_some();
     let written = std::fs::read(repo.join(&declaration.outputs.verdict)).ok();
     let verdict = match written.filter(|_| on_disk) {
         Some(bytes) => Some(bytes),
@@ -127,6 +133,7 @@ pub fn standing(
             let verdict: Value = serde_json::from_slice(&bytes)
                 .map_err(|e| format!("{} is not JSON: {e}", declaration.outputs.verdict))?;
             match stale(&verdict, &now, &base) {
+                None if required => "required manifest is unverified".into(),
                 None => return Ok((Standing::Accepted, spec)),
                 Some(why) => why,
             }

@@ -124,14 +124,23 @@ fn confirm(expected: [&Record; 2], replay: &[Record; 2]) -> Result<(), String> {
 }
 
 impl<'a> Calibration<'a> {
+    pub(in crate::step) fn confirm_difference(
+        &self,
+        difference: &Divergence<'_>,
+    ) -> Result<[Record; 2], String> {
+        let run = self.enumeration();
+        let replay = [
+            fresh(run.original(), difference)?,
+            fresh(run.candidate(), difference)?,
+        ];
+        confirm([difference.original, difference.candidate], &replay)?;
+        Ok(replay)
+    }
+
     fn replay(&self, index: usize) -> Result<Box<Witness<'a>>, String> {
         let difference = self.divergence(index).ok_or("no observable difference")?;
         let run = self.enumeration();
-        let replay = [
-            fresh(run.original(), &difference)?,
-            fresh(run.candidate(), &difference)?,
-        ];
-        confirm([difference.original, difference.candidate], &replay)?;
+        let replay = self.confirm_difference(&difference)?;
         let stop = difference.observation == "stop";
         let locations = [
             site(self.original(), difference.original, stop)?,

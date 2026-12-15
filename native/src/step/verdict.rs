@@ -60,6 +60,8 @@ pub struct Verdict {
     /// Functions that exist before or after the step only.
     pub unmatched_functions: Vec<String>,
     pub size: Size,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub comparison: Option<serde_json::Value>,
     pub result: &'static str,
     pub reasons: Vec<String>,
 }
@@ -78,6 +80,7 @@ impl Verdict {
             functions: Vec::new(),
             unmatched_functions: Vec::new(),
             size: Size::default(),
+            comparison: None,
             result: ACCEPTED,
             reasons: Vec::new(),
         }

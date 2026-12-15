@@ -232,12 +232,18 @@ pub(super) const POLICY: &str = ".kiro/observers.json";
 
 impl Review {
     pub fn select(context: &super::context::Context) -> Result<Option<Self>, String> {
-        use super::revisions::blob;
-        let d = &context.declaration;
-        let Some(hash) = context.base_tree.get(POLICY) else {
+        Self::from_base(&context.repo, &context.base_tree, &context.declaration)
+    }
+
+    pub fn from_base(
+        repo: &Path,
+        base: &super::trees::Tree,
+        d: &Declaration,
+    ) -> Result<Option<Self>, String> {
+        let Some(hash) = base.get(POLICY) else {
             return Self::absent(d);
         };
-        let reviews: Vec<Self> = serde_json::from_slice(&blob(&context.repo, hash)?)
+        let reviews: Vec<Self> = serde_json::from_slice(&super::revisions::blob(repo, hash)?)
             .map_err(|e| format!("{POLICY}: {e}"))?;
         let mut matching = reviews.into_iter().filter(|r| r.branch == d.branch);
         let Some(review) = matching.next() else {

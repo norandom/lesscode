@@ -10,6 +10,45 @@ use serde::Serialize;
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
+/// Two isolated challenges to the original. Rename the helper used in
+/// the loop, or plant a wrong stop decision. Never edit the repository.
+pub(crate) fn challenge(root: &std::path::Path, equivalent: bool) -> Result<(), Failure> {
+    use syn::visit::Visit;
+    let path = root.join("src/measure.rs");
+    let mut source = std::fs::read_to_string(&path)?;
+    let model = super::derive(&source).map_err(|e| Failure::Input(e.reason.into()))?;
+    if equivalent {
+        let super::expr::Op::Call(helper) = &model.stop.op else {
+            return Err(Failure::Input("no stop helper to rename".into()));
+        };
+        let mut rename = Rename {
+            helper,
+            positions: vec![],
+        };
+        rename.visit_file(&syn::parse_file(&source).map_err(|e| Failure::Input(e.to_string()))?);
+        for offset in rename.positions.into_iter().rev() {
+            source.insert_str(offset, "control_");
+        }
+    } else {
+        source.replace_range(model.ranges()[1].clone(), "failed == 0");
+    }
+    std::fs::write(path, source)?;
+    Ok(())
+}
+
+struct Rename<'a> {
+    helper: &'a str,
+    positions: Vec<usize>,
+}
+
+impl<'ast> syn::visit::Visit<'ast> for Rename<'_> {
+    fn visit_ident(&mut self, ident: &'ast syn::Ident) {
+        if ident == self.helper {
+            self.positions.push(ident.span().byte_range().start);
+        }
+    }
+}
+
 #[derive(Debug)]
 pub enum Failure {
     Input(String),

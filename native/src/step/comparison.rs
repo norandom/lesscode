@@ -64,11 +64,15 @@ impl Arm {
     /// Resolve once before copying Git blobs. The same deadline covers Git,
     /// compiler probes, the locked build, observations and any fresh replays.
     pub fn build(repo: &Path, revision: &str) -> Result<Self, Failure> {
+        Self::build_variant(repo, revision, None)
+    }
+
+    fn build_variant(repo: &Path, revision: &str, control: Option<bool>) -> Result<Self, Failure> {
         let deadline = Instant::now() + LIMIT;
         let (repo, revision) = (repo.to_owned(), revision.to_owned());
         let (tx, rx) = mpsc::channel();
         std::thread::Builder::new().spawn(move || {
-            let _ = tx.send(Self::prepare(&repo, &revision, deadline));
+            let _ = tx.send(Self::prepare(&repo, &revision, deadline, control));
         })?;
         rx.recv_timeout(remaining(deadline)?).map_err(|e| match e {
             mpsc::RecvTimeoutError::Timeout => Failure::Timeout,
@@ -76,7 +80,12 @@ impl Arm {
         })?
     }
 
-    fn prepare(repo: &Path, revision: &str, deadline: Instant) -> Result<Self, Failure> {
+    fn prepare(
+        repo: &Path,
+        revision: &str,
+        deadline: Instant,
+        control: Option<bool>,
+    ) -> Result<Self, Failure> {
         let scratch = Scratch::create()?;
         let source = scratch.0.join("source");
         let revision = revisions::resolve(repo, revision).map_err(Failure::Input)?;
@@ -86,6 +95,9 @@ impl Arm {
                 "non-regular entries: {:?}",
                 copied.skipped
             )));
+        }
+        if let Some(equivalent) = control {
+            observer::challenge(&source, equivalent)?;
         }
         let inputs = effects::build_inputs(&source).map_err(Failure::Input)?;
         let (identity, executable) = observer::compile(&scratch.0, revision, inputs, deadline)?;

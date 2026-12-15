@@ -125,7 +125,7 @@ fn coverage(replay: &Replay) -> Result<Coverage, String> {
     effects::snapshot(arm.source(), &arm.identity().inputs)
 }
 
-fn validate(replay: &Replay, cases: &[Case]) -> Validation {
+pub(super) fn validate(replay: &Replay, cases: &[Case]) -> Validation {
     let mut result = Validation {
         coverage: None,
         predictions: Vec::new(),

@@ -233,7 +233,12 @@ pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
     if let Some(showing) = &showing {
         args.watch = Some(showing.watch());
     }
-    let ran = plan(&args, &config, pack, obligation);
+    let ran = plan(&args, &config, pack, obligation).and_then(|code| {
+        if args.declaration.is_some() {
+            super::obligation::remember(&args)?;
+        }
+        Ok(code)
+    });
     if let (Err(why), Some(watch)) = (&ran, &args.watch) {
         watch.failed(why);
     }

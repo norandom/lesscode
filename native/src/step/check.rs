@@ -123,6 +123,9 @@ fn outside_the_frame(context: &Context, pack: &Pack) -> Result<Vec<String>, Stri
 /// disk that is not committed, is an error (exit 3) and writes no verdict.
 pub fn run_check(args: CheckArgs) -> Result<u8, String> {
     let (context, attempt) = Attempt::prepare(&args)?;
+    if attempt.is_some() {
+        crate::adapters::driver::workspace::check_separate(&context.repo, &args.work)?;
+    }
     let pack = embedded(&context.declaration.language).map_err(|e| e.to_string())?;
     let showing = begin(&args, &context, pack)?;
     let watch = showing.as_ref().map(Showing::watch);
@@ -165,20 +168,24 @@ fn check(
         outside_the_frame(context, pack)?,
         "no state write outside the declared frame, or none declared",
     );
-    if verdict.result == ACCEPTED {
+    if let Some(attempt) = attempt {
+        super::reviewed_check::judge(context, args, &attempt, &mut verdict, |local, verdict| {
+            judge_by_runs(context, pack, local, verdict, watch)
+        })?;
+    } else if verdict.result == ACCEPTED {
         judge_by_runs(context, pack, args, &mut verdict, watch)?;
-    }
-    if let Some(attempt) = &attempt {
-        if verdict.result == ACCEPTED {
-            verdict.not_judged("solver", "The required solver comparison is pending.");
-        }
-        attempt.finish(verdict.result, &verdict.reasons, None)?;
     }
     verdict.write(context)?;
     if let Some(watch) = watch {
         watch.close(context, &verdict);
     }
     println!("step {}: {}", verdict.step, verdict.result);
+    if let Some(comparison) = &verdict.comparison {
+        println!(
+            "required solver: {} (attempt {})",
+            comparison["status"], comparison["run"]
+        );
+    }
     for reason in &verdict.reasons {
         println!("  {reason}");
     }

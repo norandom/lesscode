@@ -60,6 +60,8 @@
             "native/src/step/comparison_replay.rs",
             "native/src/step/comparison_calibration.rs",
             "native/src/step/comparison_solver.rs",
+            "native/src/step/submitted_plan.rs",
+            "native/src/step/reviewed_check.rs",
             "native/src/step/check.rs",
             "native/src/step/declaration.rs",
             "native/src/step/guard.rs",

@@ -98,3 +98,64 @@ fn same_required_plan_with_verified_absent_and_substituted_solver() {
     assert_eq!(run_plan(&repo, Some("/bin/true"), 2, &expected), valid);
     assert_eq!(repo.state(), before);
 }
+
+#[cfg(target_arch = "x86_64")]
+fn planned(root: &Path) -> Repo {
+    let checkout = root.join("checkout");
+    fs::create_dir(&checkout).unwrap();
+    let dir = checkout.join("repo");
+    fs::rename(root.join("repo"), &dir).unwrap();
+    let repo = Repo {
+        dir,
+        work: root.join("unprotected"),
+    };
+    let reviewed = root.join("reviewed/a");
+    declare(&repo, &reviewed);
+    let expected = repo.json(&reviewed.join("unprotected-plan.json"));
+    let solver = std::env::var("SG56_Z3").unwrap();
+    run_plan(&repo, Some(&solver), 0, &expected);
+    repo
+}
+
+#[cfg(target_arch = "x86_64")]
+fn check(repo: &Repo, result: i32, status: &str) -> Value {
+    let (rc, out, err) = repo.step("check", "share", &[]);
+    eprintln!("{out}");
+    assert_eq!(rc, Some(result), "{out} {err}");
+    let v = repo.json(&repo.dir.join(".kiro/specs/share/verdict.json"));
+    assert_eq!(v["comparison"]["status"], status, "{out} {err}");
+    assert_eq!(v["comparison"]["publication"], "pending");
+    v
+}
+
+#[cfg(target_arch = "x86_64")]
+#[test]
+#[ignore = "requires offline project builds and pinned SG56_Z3"]
+fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
+    let trial = super::effects::project();
+    let fault = super::snapshot(&trial.0, super::LITERAL);
+    let repo = planned(&trial.0);
+    repo.commit(&[("src/measure.rs", &fault)], "literal");
+    let v = check(&repo, 1, "sat");
+    let checks = v["checks"].as_array().unwrap();
+    assert!(checks[..7].iter().all(|c| c["result"] == "pass"));
+    assert_eq!(checks[7]["result"], "refused");
+    let cmp = &v["comparison"];
+    assert_eq!(cmp["differences"], 10);
+    assert_eq!(cmp["controls"], "passed");
+    let run = repo
+        .work
+        .join("share/attempts")
+        .join(cmp["run"].as_str().unwrap());
+    let saved = repo.json(&run.join("exchange/solution.json"));
+    assert_eq!(saved["outcome"]["witness"], cmp["witness"]);
+    assert_eq!(saved["outcome"]["first"], cmp["first_replay"]);
+    for path in [
+        "base-run.json",
+        "step-run.json",
+        "equivalent.json",
+        "planted.json",
+    ] {
+        assert!(run.join(path).is_file());
+    }
+}

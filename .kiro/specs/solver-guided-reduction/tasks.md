@@ -145,7 +145,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Comparison_
     - _Depends: 2.1, 4.4_
     - _Requirements: 3.1, 3.2, 3.3, 10.3, 10.4_
-  - [ ] 5.2 Integrate the solver and ordinary step verdict
+  - [x] 5.2 Integrate the solver and ordinary step verdict
     - Begin a new attempt before check work. Recompute the obligation and verify the submitted plan and candidate closure. Preserve independent tests, fault checks, scope and size results.
     - Report unsupported effects even alongside an ordinary refusal. Mark a skipped required query pending. Expose bounded results and diagnostics through ordinary step outputs.
     - Verify a missing obligation, coverage gap or incomplete run blocks acceptance. A confirmed divergence always refuses. Keep publication blocked until the manifest is validated.

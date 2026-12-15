@@ -107,6 +107,18 @@ fn save(dir: &Path, name: &str, bytes: &[u8]) -> io::Result<()> {
 }
 
 impl Attempt {
+    pub(super) fn run(&self) -> &str {
+        &self.expected.run
+    }
+
+    pub(super) fn prior(&self) -> Option<&str> {
+        self.expected.prior_refusal.as_deref()
+    }
+
+    pub(super) fn plan(&self) -> Option<&str> {
+        self.expected.plan_sha256.as_deref()
+    }
+
     /// Revoke the last selection even if opening the context or checking
     /// policy fails. A step with no review or history creates no state.
     pub(super) fn prepare(args: &CheckArgs) -> Result<(Context, Option<Self>), String> {
@@ -119,6 +131,9 @@ impl Attempt {
             .map_err(|e| e.to_string())?;
         let context = Context::open(&args.repo, &args.declaration)?;
         if Review::select(&context)?.is_none() {
+            if retry.is_some() {
+                return Err("a reviewed attempt cannot drop its required observer".into());
+            }
             return Ok((context, None));
         }
         let mut attempt = match retry {

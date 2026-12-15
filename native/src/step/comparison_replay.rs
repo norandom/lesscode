@@ -15,6 +15,51 @@ pub struct Enumeration {
 }
 
 impl Enumeration {
+    pub(in crate::step) fn controls(&self, repo: &Path, out: &Path) -> Result<(), String> {
+        for (name, equivalent) in [("equivalent", true), ("planted", false)] {
+            let replay = self
+                .challenge(repo, equivalent)
+                .map_err(|e| e.to_string())?;
+            let validation = super::calibration::validate(&replay, &self.cases);
+            let differences = self
+                .original
+                .records
+                .iter()
+                .zip(&replay.records)
+                .filter(|(a, b)| a != b)
+                .count();
+            let accepted = validation.refusal().is_none() && (differences == 0) == equivalent;
+            let data = serde_json::to_vec(&(accepted, differences, &replay, &validation))
+                .map_err(|e| e.to_string())?;
+            std::fs::write(out.join(format!("{name}.json")), data).map_err(|e| e.to_string())?;
+            if !accepted {
+                return Err(format!(
+                    "{name} control failed: {differences} differences, {:?}",
+                    validation.refusal()
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    fn challenge(&self, repo: &Path, equivalent: bool) -> Result<Replay, Failure> {
+        let original = self.original.arm.identity();
+        let arm = Arm::build_variant(repo, &original.revision, Some(equivalent))?;
+        compatible(original, arm.identity(), false)?;
+        if arm.identity().inputs == original.inputs {
+            return Err(Failure::Input("unchanged control".into()));
+        }
+        let inputs = Inputs {
+            cases: self.cases.clone(),
+            words: self
+                .cases
+                .iter()
+                .map(|case| case.input().to_vec())
+                .collect(),
+        };
+        inputs.capture(arm)
+    }
+
     pub fn cases(&self) -> &[Case] {
         &self.cases
     }

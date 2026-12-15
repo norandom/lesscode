@@ -722,6 +722,20 @@
    "disposition": null
   },
   {
+   "path": "step/reviewed_check.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Combine ordinary verdict, coverage, controls and bounded solver evidence (SG56)",
+   "disposition": null
+  },
+  {
+   "path": "step/submitted_plan.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Verify the submitted plan and committed comparison inputs (SG56)",
+   "disposition": null
+  },
+  {
    "path": "step/comparison_replay.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",
