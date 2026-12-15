@@ -290,6 +290,20 @@
    "disposition": null
   },
   {
+   "path": "adapters/rust/threshold/effects.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Bind modeled decisions to the reviewed effect path (SG56 3.2)",
+   "disposition": null
+  },
+  {
+   "path": "adapters/rust/threshold/record.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Preserve typed, ordered public observer output (SG56 3.2)",
+   "disposition": null
+  },
+  {
    "path": "adapters/rust/threshold.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",

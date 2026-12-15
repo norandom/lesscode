@@ -117,6 +117,8 @@ with that input, outside the installed core.
 | Qualification | `native/tests/threshold_workflow.rs` | New installed workflow and compatibility tests |
 | Qualification | `native/tests/step_support/threshold.rs` | New isolated fixture preparation and receipt checks |
 | Qualification | `native/tests/step_support/threshold_plan.rs` | Isolated Git fixtures for reviewed planning and refusal tests |
+| Qualification | `native/tests/step_support/threshold_decisions.rs` | Compare derived decisions to the independent boundary calculations |
+| Qualification | `native/tests/step_support/threshold_effects.rs` | Check effect boundaries and ordered observer records against the archive |
 | Qualification | `native/tests/run_page_events.rs` | Keep legacy configuration plans covered by event tests |
 | Qualification | `native/tests/run_page_options.rs` | Keep legacy configuration plans covered by page option tests |
 | Qualification | `native/tests/step_support/mod.rs` | Expose fixture support to tests |
@@ -134,6 +136,7 @@ with that input, outside the installed core.
 | Threshold | `native/src/adapters/rust/threshold/expr.rs` | Typed expressions and local bindings within the adapter |
 | Threshold | `native/src/adapters/rust/threshold/eval.rs` | Evaluation in Rust execution order within the adapter |
 | Threshold | `native/src/adapters/rust/threshold/effects.rs` | New caller invariants and typed observations |
+| Threshold | `native/src/adapters/rust/threshold/record.rs` | Typed observer records and ordered events |
 | Comparison | `native/src/step/comparison.rs` | New paired execution, finite query and witness replay |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |

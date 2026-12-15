@@ -86,7 +86,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Threshold_
     - _Depends: 1.3, 2.2_
     - _Requirements: 2.1, 2.2, 10.2_
-  - [ ] 3.2 Account for surrounding effects and public observations
+  - [x] 3.2 Account for surrounding effects and public observations
     - Validate fixed caller and helper context through requests, state writes, reporting, errors and termination. Track which operations are modeled and which rely on unchanged context.
     - Bind the complete typed public record and ordering to the observer version. Keep output projection separate from the candidate expression.
     - Exercise an added write, diagnostic, branch and early return. Each reports an uncovered effect and withholds eligibility even when sampled values agree.

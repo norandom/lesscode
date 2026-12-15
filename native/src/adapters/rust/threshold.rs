@@ -1,7 +1,9 @@
 //! Derive the reviewed integer decisions from one src/measure.rs snapshot.
-//! This does not establish caller invariants or authorize a comparison.
+//! Check caller invariants separately with effects::validate before comparison.
+pub mod effects;
 mod eval;
 mod expr;
+mod record;
 
 use expr::{Node, Scope, Ty};
 use proc_macro2::{Span, TokenStream};

@@ -44,6 +44,8 @@
             "native/src/adapters/driver/solver.rs",
             "native/src/adapters/mod.rs",
             "native/src/adapters/rust/mod.rs",
+            "native/src/adapters/rust/threshold/effects.rs",
+            "native/src/adapters/rust/threshold/record.rs",
             "native/src/adapters/rust/threshold.rs",
             "native/src/adapters/rust/threshold/expr.rs",
             "native/src/adapters/rust/threshold/eval.rs",
