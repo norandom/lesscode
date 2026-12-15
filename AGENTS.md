@@ -2,7 +2,16 @@
 
 Kiro-style Spec-Driven Development on an agentic SDLC
 
-## Lesscode analysis scope
+## Developing Lesscode
+
+Follow the Kiro workflow and the approved specification for implementation.
+The Lesscode skills in `.agents/skills/` are product deliverables. Do not
+invoke them as part of the repository development workflow.
+
+## Running a requested Lesscode analysis
+
+This section applies only when the user asks to use Lesscode to assess a
+codebase, including an explicit self-application trial.
 
 Start with `lesscode-discovery`. There is no default language. Before selecting a
 target, survey the repository layout, nested manifests, build targets and entry
