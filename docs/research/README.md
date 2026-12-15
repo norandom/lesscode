@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R276 Whole-spec loop review (2026-12-15)
+## Latest · R277 Plan-driven record and guard (2026-12-15)
+
+[Two evidence layouts](2026-12-15/02-plan-driven-verification.md) passed 148 paired checks. The old executable ran the separate calendar controls, so the overall result remains open.
+
+## R276 Whole-spec loop review (2026-12-15)
 
 [The decision review](2026-12-15/01-spec-wide-loop.md) traces the next shared verifier experiment back to an ordinary edit. The proposal separates prototype, strategy, language and release decisions. No new experiment ran.
 

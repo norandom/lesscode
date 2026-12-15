@@ -560,3 +560,12 @@ new experiment ran. The [proposed loop](research-loop.md) directs a
 successful local check back to one ordinary end-to-end edit and keeps
 language, scheduler and release decisions separate. The next open
 experiment remains the plan-driven verifier on both SG42 and SG43.
+
+### Plan-driven verification · 2026-12-15
+
+**Revise.** [R277](../../../docs/research/2026-12-15/02-plan-driven-verification.md)
+matched the paired Rust and Java decisions with a separately trusted
+policy. The SG41 matrix passed. The calendar harness invoked the old
+binary and exhausted its repair allowance. Retire that harness. Require
+an independent check with only the intended executable present before
+returning to the ordinary edit. The Java ledger is fixture evidence only.

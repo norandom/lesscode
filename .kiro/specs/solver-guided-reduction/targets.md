@@ -104,3 +104,11 @@ A submitted positive verdict could not override JVM disagreement. This
 qualifies only the experimental invocation boundary. Ordinary Java step
 execution, automated lowering and Java ledger enforcement remain open.
 The other five target languages have no new evidence from these two runs.
+
+### Two layouts at record and guard · 2026-12-15
+
+[R277](../../../docs/research/2026-12-15/02-plan-driven-verification.md)
+checked Rust reply evidence and a Java CSV fixture ledger with one
+executable. The Java fixture uses source digests and supplied semantics.
+The ordinary Java workflow, other five targets and mixed execution
+remain open. The separate calendar regression used the legacy binary.
