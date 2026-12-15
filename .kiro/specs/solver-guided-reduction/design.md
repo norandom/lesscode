@@ -120,6 +120,8 @@ with that input, outside the installed core.
 | Qualification | `native/tests/step_support/threshold_decisions.rs` | Compare derived decisions to the independent boundary calculations |
 | Qualification | `native/tests/step_support/threshold_effects.rs` | Check effect boundaries and ordered observer records against the archive |
 | Qualification | `native/tests/step_support/threshold_preflight.rs` | Compare plans under three local solver configurations |
+| Qualification | `native/tests/step_support/threshold_build.rs` | Exercise isolated builds, repeated execution and input or binary substitution |
+| Qualification | `native/tests/step_support/threshold_capture.rs` | Compare diagnostic bytes and every observed record against the frozen trial |
 | Qualification | `native/tests/run_page_events.rs` | Keep legacy configuration plans covered by event tests |
 | Qualification | `native/tests/run_page_options.rs` | Keep legacy configuration plans covered by page option tests |
 | Qualification | `native/tests/step_support/mod.rs` | Expose fixture support to tests |
@@ -140,6 +142,8 @@ with that input, outside the installed core.
 | Threshold | `native/src/adapters/rust/threshold/effects.rs` | New caller invariants and typed observations |
 | Threshold | `native/src/adapters/rust/threshold/record.rs` | Typed observer records and ordered events |
 | Comparison | `native/src/step/comparison.rs` | New paired execution, finite query and witness replay |
+| Comparison | `native/src/step/comparison/build.rs` | Bind committed sources, locked dependencies and compiler settings to executable bytes |
+| Comparison | `native/src/step/comparison/capture.rs` | Run the observer within the arm deadline and retain ordered output and diagnostics |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |
 | Publication | `native/src/step/attempt.rs` | New single-writer selection and receipt validation |

@@ -13,6 +13,8 @@ pub mod check_page;
 mod check_report;
 mod check_runs;
 mod check_show;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub mod comparison;
 pub mod context;
 pub mod declaration;
 pub mod faults;

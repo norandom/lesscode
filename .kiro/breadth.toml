@@ -21,6 +21,8 @@ test_paths = [
   "native/tests/step_support/threshold_effects.rs",
   "native/tests/step_support/threshold_decisions.rs",
   "native/tests/step_support/threshold_preflight.rs",
+  "native/tests/step_support/threshold_build.rs",
+  "native/tests/step_support/threshold_capture.rs",
   "native/src/step/attempt.rs",
 ]
 status = "planned"

@@ -111,7 +111,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Publication_
     - _Depends: 2.3_
     - _Requirements: 5.1, 10.4_
-  - [ ] 4.2 Build and capture each committed implementation
+  - [x] 4.2 Build and capture each committed implementation
     - Run locked offline builds in separate disposable directories. Bind compiler version, flags, source tree, observer, lockfile, resolved inputs and executable bytes to each arm.
     - Capture the complete ordered observations, including stderr, from fresh processes under the ten-minute arm limit. Distinguish tool failure from a project rejection.
     - Refuse mismatched build inputs and substituted executables. Verify a repeated original gives the same records.

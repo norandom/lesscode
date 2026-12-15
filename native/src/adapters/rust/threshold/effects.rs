@@ -202,6 +202,20 @@ fn fixed_inputs(root: &Path) -> Result<Vec<Region>, String> {
         .collect()
 }
 
+/// Bind the reviewed observer, manifests and surrounding modules for concrete
+/// execution. The decision file can still run when its syntax cannot be modeled.
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+pub(crate) fn build_inputs(
+    root: &Path,
+) -> Result<std::collections::BTreeMap<&'static str, String>, String> {
+    let decision = sha256_hex(&read(root, MEASURE)?);
+    Ok(fixed_inputs(root)?
+        .into_iter()
+        .map(|r| (r.path, r.sha256))
+        .chain([(MEASURE, decision)])
+        .collect())
+}
+
 pub fn validate(
     root: &Path,
     observer: &str,

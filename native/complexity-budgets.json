@@ -666,6 +666,27 @@
    "disposition": null
   },
   {
+   "path": "step/comparison.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Isolated comparison arm and build identity (SG56 2.3 and 5.1)",
+   "disposition": null
+  },
+  {
+   "path": "step/comparison/build.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Locked offline observer build and reviewed dependencies (SG56 5.1 and 6.3)",
+   "disposition": null
+  },
+  {
+   "path": "step/comparison/capture.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Bounded process and per-input diagnostic capture (SG56 2.3 and 10.3)",
+   "disposition": null
+  },
+  {
    "path": "step/check.rs",
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",
