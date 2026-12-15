@@ -2,6 +2,10 @@
 //! remains available when the decision model is incomplete.
 mod build;
 mod capture;
+mod domain;
+mod replay;
+pub use domain::{reviewed_cases, Case};
+pub use replay::{enumerate, Enumeration, Replay};
 
 use super::revisions;
 use crate::adapters::rust::threshold::effects::{self, Record};
@@ -24,6 +28,9 @@ pub enum Failure {
     Project(String),
     Process(String),
     Timeout,
+    Unstable {
+        index: usize,
+    },
     Substitution(String),
     Replay {
         index: usize,
@@ -148,11 +155,18 @@ impl Arm {
         &self.identity
     }
 
-    pub fn verify(&self) -> Result<(), Failure> {
-        remaining(self.deadline)?;
+    /// Validate the retained source when lowering after other arms have run.
+    /// Execution still requires the image check and the original arm deadline.
+    pub fn verify_source(&self) -> Result<(), Failure> {
         if effects::build_inputs(&self.source).map_err(Failure::Input)? != self.identity.inputs {
             return Err(Failure::Input("committed observer inputs changed".into()));
         }
+        Ok(())
+    }
+
+    pub fn verify(&self) -> Result<(), Failure> {
+        remaining(self.deadline)?;
+        self.verify_source()?;
         let bytes = self.executable.read_back()?;
         if sha256_hex(&bytes) != self.identity.executable_sha256 {
             return Err(Failure::Substitution("observer bytes changed".into()));

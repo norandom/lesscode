@@ -53,6 +53,8 @@
             "native/src/step/comparison.rs",
             "native/src/step/comparison/build.rs",
             "native/src/step/comparison/capture.rs",
+            "native/src/step/comparison/domain.rs",
+            "native/src/step/comparison/replay.rs",
             "native/src/step/check.rs",
             "native/src/step/declaration.rs",
             "native/src/step/guard.rs",

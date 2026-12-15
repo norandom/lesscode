@@ -687,6 +687,20 @@
    "disposition": null
   },
   {
+   "path": "step/comparison/domain.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Checked trial count tuples and scripted histories in reviewed order (SG56 4.1 and 4.2)",
+   "disposition": null
+  },
+  {
+   "path": "step/comparison/replay.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Repeated original, compatible builds and complete executable records (SG56 2.3 and 10.3)",
+   "disposition": null
+  },
+  {
    "path": "step/check.rs",
    "max_logical_units": 300,
    "owner": "gradual-refactoring-steps",

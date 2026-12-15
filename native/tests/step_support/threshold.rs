@@ -454,6 +454,9 @@ mod build;
 mod capture;
 #[path = "threshold_decisions.rs"]
 mod decisions;
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_domain.rs"]
+mod domain;
 #[path = "threshold_effects.rs"]
 mod effects;
 #[path = "threshold_preflight.rs"]

@@ -119,7 +119,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Comparison_
     - _Depends: 1.2, 1.3_
     - _Requirements: 2.3, 5.1, 6.3, 10.3_
-  - [ ] 4.3 Enumerate the complete reviewed domain
+  - [x] 4.3 Enumerate the complete reviewed domain
     - Verify the two locked build identities and repeat the original in isolated snapshots with ten minutes per arm. Use the same typed domain for both sides.
     - Check arithmetic bounds before allocating the 3,962 count tuples, 20 high-product cases and 127 scripted histories. Preserve the full input, initial state and consumed prefix.
     - Require 4,109 unique cases and stable public records. Reject duplicates, truncation, instability and unsupported histories. Label the run as enumeration with no mutation or search credit.
