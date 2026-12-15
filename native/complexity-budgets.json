@@ -673,6 +673,13 @@
    "disposition": null
   },
   {
+   "path": "step/committed.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Check the sole parent, committed outputs and exact ledger extension (SG56 publication, 5.1 and 10.4)",
+   "disposition": null
+  },
+  {
    "path": "step/evidence.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",

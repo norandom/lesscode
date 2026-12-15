@@ -162,7 +162,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Depends: 2.2_
     - _Requirements: 3.2, 5.3, 8.1, 8.2, 8.3_
 
-- [ ] 6. Validate and publish evidence from a single attempt
+- [x] 6. Validate and publish evidence from a single attempt
   - [x] 6.1 Validate one immutable evidence bundle
     - Require one complete receipt set per planned pair and partition. Bind source and executable identities, controls, coverage, observations, solver exchange and required replays.
     - Verify relative paths, types, lengths, digests and schema versions. Keep the verdict and ledger outside the manifest. Seal the selected manifest digest only after validation.
@@ -178,7 +178,7 @@ from setup, the package, execution, verification and fallback paths.
     - Pass all applicable caps and retain the receipt from `lesscode-core budgets --config native/complexity-budgets.json --root native/src --out /tmp/sg56-budgets.json`.
     - _Boundary: Publication_
     - _Requirements: 5.1, 10.4_
-  - [ ] 6.3 Verify committed evidence without executing project code
+  - [x] 6.3 Verify committed evidence without executing project code
     - Validate a single evidence commit immediately after its candidate. Require one matching ledger append and only registered outputs outside execution inputs.
     - Use committed bytes and a separately supplied expected selection. Reject an absent expectation, changed modes, missing objects, merges, other parents and extra changes.
     - Reproduce an accepted guard in a second checkout with project execution disabled. A local readiness result, stale selection or ambiguous required declaration cannot certify publication.

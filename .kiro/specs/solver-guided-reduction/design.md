@@ -163,6 +163,7 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |
 | Publication | `native/src/step/revisions.rs` | Resolve the shared Git directory for linked worktrees |
 | Publication | `native/src/step/attempt.rs` | New single-writer selection and receipt validation |
+| Publication | `native/src/step/committed.rs` | Check the sole parent, committed outputs and exact ledger extension |
 | Publication | `native/src/step/evidence.rs` | Collect generated receipts and enforce plain, disjoint outputs |
 | Publication | `native/src/step/manifest.rs` | Bind reviewed pairs and partitions to one immutable artifact set |
 | Publication | `native/src/step/record.rs` | Append from the validated snapshot |

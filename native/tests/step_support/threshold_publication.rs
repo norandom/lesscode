@@ -87,3 +87,121 @@ fn record_validates_even_on_retries_and_never_uses_another_selection() {
     record(&repo, 1);
     assert_eq!(fs::read(ledger).unwrap(), line);
 }
+
+fn guard(repo: &Repo, rev: &str, code: i32) {
+    let (rc, msg) = repo.cli(&["guard", "--branch", "step/share", "--revision", rev], "");
+    assert_eq!(rc, Some(code), "{msg}");
+    eprintln!("{msg}");
+}
+
+#[test]
+#[ignore = "uses the SG56_CAPTURE directory from reviewed_check_refuses"]
+fn only_the_evidence_child_passes_even_without_a_checkout() {
+    let repo = captured();
+    let candidate = repo.git(&["rev-parse", "HEAD"]);
+    record(&repo, 0);
+    guard(&repo, &candidate, 1);
+    let publication = repo.commit(&[], "recorded evidence");
+    guard(&repo, &publication, 0);
+    // The identical query already exists in the archived pack. Remove
+    // the new command receipt's loose object to exercise missing blobs.
+    let command = repo
+        .dir
+        .join(".kiro/specs/share/evidence.json.d")
+        .join(
+            repo.json(&repo.dir.join(VERDICT))["comparison"]["run"]
+                .as_str()
+                .unwrap(),
+        )
+        .join("exchange/difference.command.json");
+    let bytes = fs::read(&command).unwrap();
+    fs::remove_file(&command).unwrap();
+    fs::remove_file(repo.dir.join(VERDICT)).unwrap();
+    guard(&repo, &publication, 0);
+    let object = repo.git(&[
+        "rev-parse",
+        &format!(
+            "HEAD:{}",
+            command.strip_prefix(&repo.dir).unwrap().display()
+        ),
+    ]);
+    let blob = repo
+        .dir
+        .join(".git/objects")
+        .join(&object[..2])
+        .join(&object[2..]);
+    let saved = fs::read(&blob).unwrap();
+    fs::remove_file(&blob).unwrap();
+    guard(&repo, &publication, 1);
+    fs::write(&blob, saved).unwrap();
+    assert_eq!(
+        repo.git(&["cat-file", "-s", &object]),
+        bytes.len().to_string()
+    );
+    let tree = repo.git(&["rev-parse", "HEAD^{tree}"]);
+    let merge = repo.git(&[
+        "commit-tree",
+        &tree,
+        "-p",
+        &candidate,
+        "-p",
+        "main",
+        "-m",
+        "merge",
+    ]);
+    guard(&repo, &merge, 1);
+    let late = repo.git(&["commit-tree", &tree, "-p", &publication, "-m", "late"]);
+    guard(&repo, &late, 1);
+    secondary(&repo, &publication);
+}
+
+fn secondary(repo: &Repo, rev: &str) {
+    let other = repo.dir.with_file_name("other");
+    super::run(
+        Command::new("git")
+            .args(["clone", "--no-local", "--no-checkout"])
+            .arg(&repo.dir)
+            .arg(&other),
+    )
+    .unwrap();
+    let git = super::run(Command::new("which").arg("git")).unwrap();
+    let bin = other.join("bin");
+    fs::create_dir(&bin).unwrap();
+    std::os::unix::fs::symlink(git.trim(), bin.join("git")).unwrap();
+    super::run(
+        Command::new("git")
+            .arg("-C")
+            .arg(&other)
+            .args(["branch", "main", "origin/main"]),
+    )
+    .unwrap();
+    let check = |code| {
+        let result = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+            .args([
+                "step",
+                "guard",
+                "--branch",
+                "step/share",
+                "--revision",
+                rev,
+                "--repo",
+            ])
+            .arg(&other)
+            .env("PATH", &bin)
+            .output()
+            .unwrap();
+        assert_eq!(result.status.code(), Some(code), "{result:?}");
+        assert!(!other.join(VERDICT).exists());
+        assert!(!other.join(SPEC).exists());
+    };
+    check(1);
+    let from = selection(repo);
+    let to = other.join(from.strip_prefix(&repo.dir).unwrap());
+    fs::create_dir_all(to.parent().unwrap()).unwrap();
+    fs::copy(from, &to).unwrap();
+    check(0);
+    let mut stale: Value = serde_json::from_slice(&fs::read(&to).unwrap()).unwrap();
+    stale["run"] = json!("0".repeat(64));
+    fs::write(&to, stale.to_string()).unwrap();
+    check(1);
+}

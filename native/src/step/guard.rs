@@ -13,6 +13,9 @@ use serde_json::Value;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
+#[path = "committed.rs"]
+mod committed;
+
 /// Arguments of `step guard`.
 #[derive(clap::Args, Clone, Debug)]
 pub struct GuardArgs {
@@ -110,22 +113,38 @@ pub fn standing(
 ) -> Result<(Standing, Option<String>), String> {
     let revision = resolve(repo, revision)?;
     let tree = tree(repo, &revision)?;
-    let Some((path, declaration)) = declaration_of(repo, &tree, branch)? else {
+    match committed::reviewed(repo, &revision, &tree, branch) {
+        Ok(Some(found)) => return Ok(found),
+        Err(why) => return Ok((Standing::Refused(why), None)),
+        Ok(None) => {}
+    }
+    ordinary(repo, branch, &tree, on_disk)
+}
+
+fn ordinary(
+    repo: &Path,
+    branch: &str,
+    tree: &Tree,
+    on_disk: bool,
+) -> Result<(Standing, Option<String>), String> {
+    let Some((path, declaration)) = declaration_of(repo, tree, branch)? else {
         return Ok((Standing::NotAStep, None));
     };
     let spec = Some(declaration.spec.clone());
-    let now = hashes(&declaration, &path, &tree);
+    let now = hashes(&declaration, &path, tree);
     let base = resolve(repo, &declaration.base)?;
-    let required = super::declaration::Review::from_base(
-        repo,
-        &super::trees::tree(repo, &base)?,
-        &declaration,
-    )?
-    .is_some();
+    if super::declaration::Review::from_base(repo, &super::trees::tree(repo, &base)?, &declaration)?
+        .is_some()
+    {
+        return Ok((
+            Standing::Refused("missing committed observer policy".into()),
+            spec,
+        ));
+    }
     let written = std::fs::read(repo.join(&declaration.outputs.verdict)).ok();
     let verdict = match written.filter(|_| on_disk) {
         Some(bytes) => Some(bytes),
-        None => committed_or_on_disk(repo, &tree, &declaration.outputs.verdict)?,
+        None => committed_or_on_disk(repo, tree, &declaration.outputs.verdict)?,
     };
     let refusal = match verdict {
         None => "there is no verdict; run step check".to_owned(),
@@ -133,14 +152,12 @@ pub fn standing(
             let verdict: Value = serde_json::from_slice(&bytes)
                 .map_err(|e| format!("{} is not JSON: {e}", declaration.outputs.verdict))?;
             match stale(&verdict, &now, &base) {
-                None if required => "required manifest is unverified".into(),
                 None => return Ok((Standing::Accepted, spec)),
                 Some(why) => why,
             }
         }
     };
-    let ledger =
-        committed_or_on_disk(repo, &tree, &declaration.outputs.ledger)?.unwrap_or_default();
+    let ledger = committed_or_on_disk(repo, tree, &declaration.outputs.ledger)?.unwrap_or_default();
     let entries = parse(&String::from_utf8_lossy(&ledger))?;
     let same = serde_json::to_value(&now).map_err(|e| e.to_string())?;
     let overridden = entries

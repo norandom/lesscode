@@ -499,4 +499,32 @@ fn explicit_reviewed_override_is_bound_to_the_candidate_without_solver_credit() 
     append("owner approved exception", 0);
     append("another reason", 1);
     assert_eq!(fs::read(&file).unwrap(), bytes);
+    repo.commit(&[], "publish exception");
+    let guard = || repo.cli(&["guard", "--branch", "step/share"], "");
+    let (rc, msg) = guard();
+    assert_eq!(rc, Some(0), "{msg}");
+    assert!(msg.contains("overridden (owner approved exception)"));
+    let mut forged = row;
+    forged["solver"] = json!("bounded_unsat");
+    repo.write(".kiro/steps/ledger.jsonl", &format!("{forged}\n"));
+    repo.git(&["add", "-A"]);
+    repo.git(&["commit", "--amend", "--no-edit", "-q"]);
+    assert_eq!(guard().0, Some(1));
+}
+
+#[test]
+fn committed_policy_still_requires_a_unique_step_when_outputs_disappear() {
+    let repo = project("required-guard");
+    let name = Repo::declaration_path("share");
+    let step = fs::read_to_string(repo.dir.join(&name)).unwrap();
+    let check = || repo.cli(&["guard", "--branch", "step/share"], "");
+    repo.commit(&[(".kiro/specs/duplicate/step.json", &step)], "ambiguous");
+    repo.commit(&[(".kiro/steps/ledger.jsonl", "{}")], "invalid publication");
+    let (rc, msg) = check();
+    assert_eq!(rc, Some(1), "{msg}");
+    assert!(msg.contains("ambiguous"), "{msg}");
+    repo.git(&["rm", "-q", &name, POLICY, ".kiro/specs/duplicate/step.json"]);
+    repo.commit(&[], "delete review inputs");
+    assert_eq!(check().0, Some(1));
+    assert_eq!(repo.cli(&["guard", "--branch", "main"], "").0, Some(0));
 }

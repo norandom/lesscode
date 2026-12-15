@@ -32,6 +32,8 @@ test_paths = [
   "native/src/step/evidence.rs",
   "native/src/step/manifest.rs",
   "native/src/step/ledger.rs",
+  "native/src/step/guard.rs",
+  "native/tests/step_guard.rs",
   "native/tests/step_support/threshold_publication.rs",
 ]
 status = "planned"

@@ -21,6 +21,8 @@ fn command(repo: &Path, args: &[&str]) -> Result<Command, String> {
         .arg(repo)
         .args(args)
         .env("GIT_OPTIONAL_LOCKS", "0")
+        .env("GIT_NO_REPLACE_OBJECTS", "1")
+        .env("GIT_NO_LAZY_FETCH", "1")
         .stdin(Stdio::null())
         .stderr(Stdio::piped());
     Ok(command)
@@ -81,7 +83,7 @@ pub struct Copied {
 }
 
 /// One entry of a tree: a file, a link or another repository.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Entry {
     pub mode: String,
     pub kind: String,
