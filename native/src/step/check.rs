@@ -39,6 +39,9 @@ pub struct CheckArgs {
     /// Numbers of the state and local-complexity lenses, measured elsewhere, to show on the page.
     #[arg(long, value_name = "FILE")]
     pub measures: Option<PathBuf>,
+    /// Record the editing agent's reason to retain the current version.
+    #[arg(long)]
+    pub retain_reason: Option<String>,
 }
 
 fn short(hash: &str) -> &str {
@@ -123,6 +126,13 @@ fn outside_the_frame(context: &Context, pack: &Pack) -> Result<Vec<String>, Stri
 /// disk that is not committed, is an error (exit 3) and writes no verdict.
 pub fn run_check(args: CheckArgs) -> Result<u8, String> {
     let (context, attempt) = Attempt::prepare(&args)?;
+    if args
+        .retain_reason
+        .as_ref()
+        .is_some_and(|s| s.trim().is_empty() || attempt.is_none())
+    {
+        return Err("--retain-reason requires a reviewed step and a nonempty reason".into());
+    }
     if attempt.is_some() {
         crate::adapters::driver::workspace::check_separate(&context.repo, &args.work)?;
     }
@@ -183,7 +193,12 @@ fn check(
     if let Some(comparison) = &verdict.comparison {
         println!(
             "required solver: {} (attempt {})",
-            comparison["status"], comparison["run"]
+            comparison["status"].as_str().unwrap_or_default(),
+            comparison["run"].as_str().unwrap_or_default()
+        );
+        println!(
+            "repair handoff: {} (comparison.handoff)",
+            context.declaration.outputs.verdict
         );
     }
     for reason in &verdict.reasons {

@@ -6,6 +6,7 @@ use super::declaration::Review;
 use super::verdict::{ACCEPTED, REFUSED};
 use crate::specimen_runner::sha256_hex_bytes;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::fs::{self, File};
 use std::hash::{BuildHasher, RandomState};
 use std::io::{self, ErrorKind, Write};
@@ -18,6 +19,8 @@ struct Expected {
     candidate: Option<String>,
     plan_sha256: Option<String>,
     prior_refusal: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    handoff: Option<Value>,
     #[serde(flatten)]
     status: Status,
 }
@@ -55,10 +58,10 @@ pub(super) struct Attempt {
 
 // Invalid spellings must still revoke an earlier run. Normalize without
 // reading the declaration, which might have been deleted or replaced.
-fn key(args: &CheckArgs) -> String {
-    let path = args.repo.join(args.declaration.replace('\\', "/"));
+fn key(repo: &Path, declaration: &str) -> String {
+    let path = repo.join(declaration.replace('\\', "/"));
     let mut relative = PathBuf::new();
-    for part in path.strip_prefix(&args.repo).unwrap_or(&path).components() {
+    for part in path.strip_prefix(repo).unwrap_or(&path).components() {
         match part {
             Component::ParentDir => {
                 relative.pop();
@@ -70,10 +73,10 @@ fn key(args: &CheckArgs) -> String {
     sha256_hex_bytes(relative.to_string_lossy().replace('\\', "/").as_bytes())
 }
 
-fn directory(args: &CheckArgs) -> Result<PathBuf, String> {
-    Ok(super::revisions::common_dir(&args.repo)?
+fn directory(repo: &Path, declaration: &str) -> Result<PathBuf, String> {
+    Ok(super::revisions::common_dir(repo)?
         .join("lesscode/attempts")
-        .join(key(args)))
+        .join(key(repo, declaration)))
 }
 
 // An identity, not a credential. Separate process seeds distinguish
@@ -107,6 +110,22 @@ fn save(dir: &Path, name: &str, bytes: &[u8]) -> io::Result<()> {
 }
 
 impl Attempt {
+    pub(super) fn refusal(c: &Context, id: &str) -> Result<Value, String> {
+        if id.len() != 64 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err("invalid refusal ID".into());
+        }
+        let path = directory(&c.repo, &c.path)?.join(format!("{id}.json"));
+        let bytes = fs::read(path).map_err(|e| format!("missing refusal {id}: {e}"))?;
+        let saved: Expected = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+        if saved.run != id
+            || saved.step.as_ref() != Some(&c.declaration.step)
+            || !matches!(saved.status, Status::Refused { .. })
+        {
+            return Err("wrong refusal for this step".into());
+        }
+        Ok(saved.handoff.unwrap_or_default())
+    }
+
     pub(super) fn run(&self) -> &str {
         &self.expected.run
     }
@@ -122,7 +141,7 @@ impl Attempt {
     /// Revoke the last selection even if opening the context or checking
     /// policy fails. A step with no review or history creates no state.
     pub(super) fn prepare(args: &CheckArgs) -> Result<(Context, Option<Self>), String> {
-        let dir = directory(args)?;
+        let dir = directory(&args.repo, &args.declaration)?;
         let retry = dir
             .try_exists()
             .map_err(|e| e.to_string())?
@@ -171,6 +190,7 @@ impl Attempt {
             step: None,
             candidate: None,
             plan_sha256: None,
+            handoff: None,
             prior_refusal: prior
                 .map(String::from_utf8)
                 .transpose()
@@ -196,10 +216,11 @@ impl Attempt {
         )
     }
 
-    fn close(&self, status: Status) -> io::Result<()> {
+    fn close(&self, status: Status, handoff: Option<Value>) -> io::Result<()> {
         self.expected.require_current(&self.dir)?;
         let mut final_state = self.expected.clone();
         final_state.status = status;
+        final_state.handoff = handoff;
         let bytes = serde_json::to_vec(&final_state)?;
         if matches!(final_state.status, Status::Refused { .. }) {
             let id = &final_state.run;
@@ -214,6 +235,7 @@ impl Attempt {
         result: &str,
         reasons: &[String],
         verified: Option<Verified>,
+        handoff: Option<Value>,
     ) -> Result<(), String> {
         let reasons = reasons.to_vec();
         let status = match result {
@@ -229,7 +251,7 @@ impl Attempt {
             REFUSED => Status::Refused { reasons },
             _ => Status::Incomplete { reasons },
         };
-        self.close(status)
+        self.close(status, handoff)
             .map_err(|e| format!("cannot close attempt: {e}"))
     }
 }
@@ -251,7 +273,7 @@ mod tests {
         sealed.status = Status::Complete {
             manifest_sha256: verified.manifest_sha256.clone(),
         };
-        attempt.finish(ACCEPTED, &[], Some(verified)).unwrap();
+        attempt.finish(ACCEPTED, &[], Some(verified), None).unwrap();
         sealed
     }
 
@@ -267,14 +289,16 @@ mod tests {
         };
         let first = start();
         assert!(Attempt::start(&dir).is_err());
-        assert!(first.finish(ACCEPTED, &[], None).is_err());
+        assert!(first.finish(ACCEPTED, &[], None, None).is_err());
         let initial = first.expected.clone();
         let sealed = seal(first);
         sealed.require_current(&dir).unwrap();
 
         let retry = start();
         assert_ne!(retry.expected.run, initial.run);
-        assert!(retry.finish(ACCEPTED, &[], Some(proof(&initial))).is_err());
+        assert!(retry
+            .finish(ACCEPTED, &[], Some(proof(&initial)), None)
+            .is_err());
         let pending = retry.expected.clone();
         drop(retry); // interrupted before a verdict
         pending.require_current(&dir).unwrap();
@@ -283,7 +307,7 @@ mod tests {
         let reopened = start();
         fs::remove_file(dir.join("expected.json")).unwrap();
         assert!(reopened
-            .finish(ACCEPTED, &[], Some(proof(&reopened.expected)))
+            .finish(ACCEPTED, &[], Some(proof(&reopened.expected)), None)
             .is_err());
         drop(reopened);
         assert!(sealed.require_current(&dir).is_err());

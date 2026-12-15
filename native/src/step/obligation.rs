@@ -11,6 +11,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+#[path = "protected_retry.rs"]
+mod protected;
 #[path = "submitted_plan.rs"]
 mod submitted;
 pub(super) use submitted::{remember, verify};
@@ -122,9 +124,15 @@ fn matches_disk(path: &Path, _file: &Entry, bytes: &[u8]) -> bool {
 fn freeze(
     c: &Context,
     paths: &BTreeSet<String>,
+    pinned: bool,
 ) -> Result<(Files, BTreeMap<String, Value>), String> {
     let base = selected(c, &c.revisions.base, paths)?;
     let mut step = selected(c, &c.revisions.step, paths)?;
+    let base = if pinned {
+        protected::with_tests(c, base, &step)
+    } else {
+        base
+    };
     for path in paths {
         if !base.keys().any(|p| Path::new(p).starts_with(path)) {
             return Err(format!("{path} missing from base"));
@@ -175,6 +183,8 @@ fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String>
             "obligation.json",
             "submission.json",
             "attempts",
+            "pin.json",
+            "pin-control",
         ]
         .iter()
         .any(|name| dest.starts_with(work.join(name)))
@@ -195,10 +205,16 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> 
     let c = Context::open(&repo, path)?;
     mapping(&c)?;
     let review = Review::select(&c)?.ok_or("no reviewed observer for this step")?;
-    let (files, inputs) = freeze(&c, &roots(&c, &review)?)?;
+    let pin = protected::prepare(&c, args)?;
+    let (files, inputs) = freeze(&c, &roots(&c, &review)?, pin.is_some())?;
     let source = work.join("source");
-    let baseline = submitted::baseline(&c, &review, inputs, &c.revisions.step, args.workers)?;
+    let mut baseline = submitted::baseline(&c, &review, inputs, &c.revisions.step, args.workers)?;
     write_entries(&repo, files.into_values().collect(), "", &source)?;
+    if let Some(identity) = pin {
+        crate::adapters::trial_thresholds::eligibility(&source, &baseline)?;
+        baseline["protection"] =
+            protected::prove(&c, &work, identity, args.minimized_input.as_deref())?;
+    }
     let obligation = assess(&work, &baseline, &review, &c)?;
     fs::write(work.join("baseline.json"), encoded(&baseline)?).map_err(|e| e.to_string())?;
     emit_json(&obligation, Some(&work.join("obligation.json")))?;
@@ -262,6 +278,9 @@ fn required(baseline: &Value, pairs: Vec<Value>, effects: Option<Value>) -> Resu
     let bytes = encoded(baseline)?;
     let mut required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
     required["effects"] = json!(effects);
+    if let Some(pin) = baseline.get("protection") {
+        required["protection"] = pin.clone();
+    }
     Ok(required)
 }
 

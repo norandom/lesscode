@@ -25,9 +25,16 @@ fn retry(args: &PlanArgs, work: &Path) -> String {
         .workers
         .map(|n| format!(" --workers {n}"))
         .unwrap_or_default();
+    let mut protection = String::new();
+    if let Some(id) = &args.protect_refusal {
+        protection.push_str(&format!(" --protect-refusal {}", quote(Path::new(id))));
+    }
+    if let Some(input) = &args.minimized_input {
+        protection.push_str(&format!(" --minimized-input {}", quote(Path::new(input))));
+    }
     let declaration = args.declaration.as_deref().expect("reviewed plan");
     format!(
-        "lesscode-core step plan --repo {} --declaration {} --work {} --out {}{workers} --solver-path '/absolute/path/to/z3'",
+        "lesscode-core step plan --repo {} --declaration {} --work {} --out {}{workers}{protection} --solver-path '/absolute/path/to/z3'",
         quote(&args.repo), quote(Path::new(declaration)), quote(&dir), quote(&dir.join("plan.json"))
     )
 }

@@ -736,6 +736,20 @@
    "disposition": null
   },
   {
+   "path": "step/repair_handoff.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Agent-facing witnesses, replay, decision and whole-scope cost (SG56)",
+   "disposition": null
+  },
+  {
+   "path": "step/protected_retry.rs",
+   "max_logical_units": 300,
+   "owner": "solver-guided-reduction",
+   "allocation": "Bind a tests-only pin and a verified replay to refreshed planning (SG56)",
+   "disposition": null
+  },
+  {
    "path": "step/comparison_replay.rs",
    "max_logical_units": 300,
    "owner": "solver-guided-reduction",

@@ -413,3 +413,32 @@ fn check_recomputes_frozen_inputs_and_obligation_even_after_refusal() {
     );
     check("changed fixed input");
 }
+
+#[test]
+fn refreshed_plan_needs_a_real_refusal_and_a_tests_only_pin() {
+    let repo = project("invalid-refusal");
+    repo.commit(&[("tests/check.rs", "added")], "new test");
+    let (rc, error) = plan(&repo, &["--protect-refusal", &"f".repeat(64)]);
+    assert_eq!(rc, 3, "{error}");
+    assert!(error.contains("missing refusal"), "{error}");
+    assert!(!repo.work.exists());
+}
+
+#[test]
+fn an_agent_can_stop_without_erasing_the_refusal_or_skipping_pending_work() {
+    let mut repo = project("retain");
+    repo.commit(&[("notes", "outside scope")], "ordinary refusal");
+    let reason = "Sharing the last decision would require another wrapper.";
+    let (rc, out, err) = repo.step("check", "share", &["--retain-reason", reason]);
+    assert_eq!(rc, Some(1), "{out} {err}");
+    let v = repo.json(&repo.dir.join(".kiro/specs/share/verdict.json"));
+    let h = &v["comparison"]["handoff"];
+    assert_eq!(h["decision"], json!({"action":"retain","reason":reason}));
+    assert_eq!(h["result"], "refused");
+    assert_eq!(h["pending"], json!(["solver"]));
+    repo.work = repo.work.with_file_name("new-plan");
+    let id = h["run"].as_str().unwrap();
+    let (rc, error) = plan(&repo, &["--protect-refusal", id]);
+    assert_eq!(rc, 3);
+    assert!(error.contains("tests-only"), "{error}");
+}

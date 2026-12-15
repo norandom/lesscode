@@ -136,7 +136,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Depends: 3.2, 4.2_
     - _Requirements: 2.3, 3.3, 10.2, 10.3_
 
-- [ ] 5. Check the edit and guide the repair
+- [x] 5. Check the edit and guide the repair
   - [x] 5.1 Solve the validated difference and replay its witness
     - Encode a bounded difference over the full record identities. Verify the partition against concrete outputs before invoking the pinned solver.
     - Save the exact query and response. Validate assignment range and replay SAT on fresh copies. Report first difference, input, event and location.
@@ -153,7 +153,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Comparison, Planning, Publication_
     - _Depends: 3.3, 4.1_
     - _Requirements: 1.3, 2.2, 3.3, 5.1, 10.2, 10.4_
-  - [ ] 5.3 Integrate a reproducible agent handoff and protected retry
+  - [x] 5.3 Integrate a reproducible agent handoff and protected retry
     - Return the original witness, first divergence and replay instructions to the editing agent. Validate any agent-minimized case against the same divergence, initial state and trial count.
     - Bind the tests-only pin to refreshed planning on the original source. Retain the original tests, protected tests, prior refusal and accumulated witnesses separately.
     - Show both target and whole-scope cost from reviewed measurements, pending work and the agent’s decision when no worthwhile reduction remains. Demonstrate that repair retains the full domain.

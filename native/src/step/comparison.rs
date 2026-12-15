@@ -19,6 +19,7 @@ use crate::receipt::sha256_hex;
 use effects::Record;
 use observer::remaining;
 pub use observer::{BuildIdentity, Failure};
+use serde_json::{json, Value};
 use std::fs;
 use std::hash::{BuildHasher, RandomState};
 use std::os::unix::fs::DirBuilderExt;
@@ -151,5 +152,91 @@ impl Arm {
         }
         self.verify()?;
         Ok(records)
+    }
+}
+
+fn replay_inputs(difference: &Value, proposal: Option<&str>) -> Result<Vec<Vec<u32>>, String> {
+    let cases = reviewed_cases().map_err(|e| e.to_string())?;
+    let case = difference["index"]
+        .as_u64()
+        .and_then(|i| cases.get(i as usize))
+        .filter(|case| json!(case) == difference["case"])
+        .ok_or("witness outside reviewed domain")?;
+    let input = case.input();
+    let mut inputs = vec![input.to_vec()];
+    if let Some(text) = proposal {
+        let smaller: Vec<u32> = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        if smaller.len() != input.len()
+            || smaller[0] != input[0]
+            || smaller.as_slice() >= input
+            || !cases.iter().any(|c| c.input() == smaller)
+        {
+            return Err(
+                "minimized case must preserve the initial state, domain and trial count".into(),
+            );
+        }
+        inputs.push(smaller);
+    }
+    Ok(inputs)
+}
+
+pub(super) fn reproduce(
+    repo: &Path,
+    base: &str,
+    candidate: &str,
+    difference: &Value,
+    proposal: Option<&str>,
+) -> Result<Value, String> {
+    let inputs = replay_inputs(difference, proposal)?;
+    let capture = |rev| {
+        Arm::build(repo, rev)
+            .and_then(|arm| arm.capture(&inputs))
+            .map_err(|e| e.to_string())
+    };
+    let original = capture(base)?;
+    let changed = capture(candidate)?;
+    if json!(original[0]) != difference["original"] || json!(changed[0]) != difference["candidate"]
+    {
+        return Err("original witness did not reproduce".into());
+    }
+    for (a, b) in original.iter().zip(&changed) {
+        let (field, event) = a.difference(b).ok_or("replay did not diverge")?;
+        if field != difference["observation"]
+            || json!(event) != difference["event"]
+            || !a.same_observation(&original[0], field, event)
+            || !b.same_observation(&changed[0], field, event)
+        {
+            return Err("replay changed the first divergence".into());
+        }
+    }
+    Ok(json!({"input":inputs[0],"minimized":inputs.get(1),"original":original,"candidate":changed}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn minimization_keeps_the_reviewed_schedule_and_start() {
+        let cases = reviewed_cases().unwrap();
+        let witness = |input: &[u32]| {
+            let i = cases.iter().position(|c| c.input() == input).unwrap();
+            json!({"index":i,"case":cases[i]})
+        };
+        let mut script = witness(&[5, 30]);
+        assert_eq!(
+            replay_inputs(&script, Some("[5,6]")).unwrap(),
+            [vec![5, 30], vec![5, 6]]
+        );
+        for word in ["[3,6]", "[5,30]", "[5,32]", "[5,0,0,0,0]", "[]"] {
+            assert!(replay_inputs(&script, Some(word)).is_err());
+        }
+        script["case"]["Script"]["initial_requests"] = json!(1);
+        assert!(replay_inputs(&script, None).is_err());
+        let counts = witness(&[2, 0, 1, 1, 0]);
+        for word in ["[1,0,1,1,0]", "[2,0,1,0,0]"] {
+            assert!(replay_inputs(&counts, Some(word)).is_err());
+        }
+        assert!(replay_inputs(&counts, Some("[2,0,0,1,0]")).is_ok());
     }
 }

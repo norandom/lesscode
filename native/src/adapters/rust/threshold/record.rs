@@ -141,6 +141,37 @@ impl Record {
             .or_else(|| (self.stderr != other.stderr).then_some(("stderr", None)))
     }
 
+    /// A smaller input must reproduce each side of the same transition.
+    /// Ignore unrelated report fields, such as the counts that were reduced.
+    pub(crate) fn same_observation(&self, other: &Self, field: &str, event: Option<usize>) -> bool {
+        let (a, b) = match (&self.output, &other.output) {
+            (Output::Direct(a), Output::Direct(b)) => (a, b),
+            (Output::Script(ra, ja, ca, a), Output::Script(rb, jb, cb, b)) => match field {
+                "requests" => return event.map(|i| ra.get(i)) == event.map(|i| rb.get(i)),
+                "judgments" => return event.map(|i| ja.get(i)) == event.map(|i| jb.get(i)),
+                "counts" => return ca == cb,
+                "stop" => return ra.len() == rb.len(),
+                _ => (a, b),
+            },
+            _ => return false,
+        };
+        if field == "stderr" {
+            return self.stderr == other.stderr;
+        }
+        Self::same_report_value(a, b, field, event)
+    }
+
+    fn same_report_value(a: &Report, b: &Report, field: &str, event: Option<usize>) -> bool {
+        match field {
+            "verdict" => a.0 == b.0 && a.1 == b.1,
+            "explanation" => a.4.why == b.4.why,
+            "text" => event.map(|i| a.3.get(i)) == event.map(|i| b.3.get(i)),
+            "json" => a.4 == b.4,
+            "exit" => a.2 == b.2,
+            _ => false,
+        }
+    }
+
     fn report_difference(a: &Report, b: &Report) -> Option<(&'static str, Option<usize>)> {
         let field = if a.1 != b.1 {
             "verdict"

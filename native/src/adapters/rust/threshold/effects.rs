@@ -9,8 +9,26 @@ use std::ops::Range;
 use std::path::Path;
 
 const ENTRY: &str = "src/main.rs";
-const MEASURE: &str = "src/measure.rs";
+pub(crate) const MEASURE: &str = "src/measure.rs";
 const PROJECTION: &str = "review/project.rs";
+
+/// Count all threshold helper definitions before the verdict separately
+/// from the entire measured scope, which includes their callers.
+pub(crate) fn helpers(source: &str) -> Result<&str, String> {
+    use syn::spanned::Spanned;
+    let file = syn::parse_file(source).map_err(|e| e.to_string())?;
+    let (items, _) = super::boundaries(&file).map_err(|e| e.reason.to_owned())?;
+    let functions = &file.items[items];
+    let verdict = functions
+        .iter()
+        .position(|item| matches!(item, syn::Item::Fn(f) if f.sig.ident == "verdict"))
+        .ok_or("missing verdict")?;
+    let start = functions[0].span().byte_range().start;
+    let end = functions[verdict].span().byte_range().start;
+    source
+        .get(start..end)
+        .ok_or_else(|| "invalid helper span".into())
+}
 
 pub const SOURCES: [&str; 8] = [
     "src/error.rs",

@@ -105,9 +105,15 @@ fn inputs(
     selected_paths: &BTreeSet<String>,
     planned: &str,
     work: &Path,
+    pinned: bool,
 ) -> Result<BTreeMap<String, Value>, String> {
     let base = selected(c, &c.revisions.base, selected_paths)?;
     let original = selected(c, planned, selected_paths)?;
+    let base = if pinned {
+        protected::with_tests(c, base, &original)
+    } else {
+        base
+    };
     let candidate = selected(c, &c.revisions.step, selected_paths)?;
     let repo = c.repo.canonicalize().map_err(|e| e.to_string())?;
     if original.keys().ne(base.keys()) || candidate.keys().ne(original.keys()) {
@@ -135,12 +141,17 @@ fn inputs(
     Ok(inputs)
 }
 
+pub(in crate::step) struct Submitted {
+    pub solver: PathBuf,
+    pub protection: Value,
+}
+
 pub(in crate::step) fn verify(
     c: &Context,
     work: &Path,
     workers: Option<usize>,
     digest: Option<&str>,
-) -> Result<PathBuf, String> {
+) -> Result<Submitted, String> {
     mapping(c)?;
     let work = std::path::absolute(work).map_err(|e| e.to_string())?;
     check_separate(&c.repo, &work)?;
@@ -149,10 +160,19 @@ pub(in crate::step) fn verify(
         return Err("obligation changed during check".into());
     }
     let saved = read(&work.join("baseline.json"))?;
-    let planned = planned_revision(c, &parse(&saved)?)?;
+    let snapshot = parse(&saved)?;
+    let protection = &snapshot["protection"];
+    let planned = planned_revision(c, &snapshot)?;
+    let pinned = !protection.is_null();
+    if pinned {
+        protected::verify(c, &work, &planned, protection)?;
+    }
     let review = Review::select(c)?.ok_or("missing review")?;
-    let files = inputs(c, &roots(c, &review)?, &planned, &work)?;
-    let expected = baseline(c, &review, files, &planned, workers)?;
+    let files = inputs(c, &roots(c, &review)?, &planned, &work, pinned)?;
+    let mut expected = baseline(c, &review, files, &planned, workers)?;
+    if pinned {
+        expected["protection"] = protection.clone();
+    }
     if encoded(&expected)? != saved || encoded(&expected["run"])? != read(&work.join("run.json"))? {
         return Err("baseline or run configuration changed".into());
     }
@@ -163,5 +183,8 @@ pub(in crate::step) fn verify(
     if required["effects"].is_null() {
         return Err(format!("uncovered plan: {}", required["pairs"]));
     }
-    submission(&work, &required)
+    Ok(Submitted {
+        solver: submission(&work, &required)?,
+        protection: protection.clone(),
+    })
 }

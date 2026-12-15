@@ -133,6 +133,8 @@ fn check(repo: &Repo, result: i32, status: &str) -> Value {
 #[ignore = "requires offline project builds and pinned SG56_Z3"]
 fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
     let trial = super::effects::project();
+    let original = super::snapshot(&trial.0, super::BASE);
+    let repair = super::snapshot(&trial.0, super::REPAIR);
     let fault = super::snapshot(&trial.0, super::LITERAL);
     let repo = planned(&trial.0);
     repo.commit(&[("src/measure.rs", &fault)], "literal");
@@ -157,5 +159,115 @@ fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
         "planted.json",
     ] {
         assert!(run.join(path).is_file());
+    }
+
+    let handoff = &cmp["handoff"];
+    assert_eq!(handoff["witnesses"][0]["solver"], cmp["witness"]);
+    assert_eq!(handoff["witnesses"][0]["first"], cmp["first"]);
+    assert_eq!(handoff["decision"]["action"], "repair");
+    eprintln!("handoff {handoff}");
+    protect_and_repair(repo, cmp, &original, &repair);
+}
+
+#[cfg(target_arch = "x86_64")]
+fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str) {
+    let pin = repo.git(&["show", &format!("{}:tests/measure.rs", super::PIN)]) + "\n";
+    fs::remove_file(repo.dir.join(".kiro/specs/share/verdict.json")).unwrap();
+    repo.commit(&[("src/measure.rs", original)], "restore");
+    let commit = repo.commit(&[("tests/measure.rs", &pin)], "pin");
+    repo.work = repo.work.with_file_name("protected");
+    let out = repo.work.with_extension("json");
+    let (rc, stdout, err) = repo.step(
+        "plan",
+        "share",
+        &[
+            "--out",
+            out.to_str().unwrap(),
+            "--solver-path",
+            &std::env::var("SG56_Z3").unwrap(),
+            "--protect-refusal",
+            cmp["run"].as_str().unwrap(),
+        ],
+    );
+    assert_eq!(rc, Some(0), "{stdout} {err}");
+    let plan = repo.json(&out);
+    let protection = &plan["obligation"]["protection"];
+    assert_eq!(protection["identity"]["pin"], commit);
+    let case = &cmp["witness"]["difference"]["case"];
+    let input = case.get("Counts").unwrap_or(&case["Script"]["word"]);
+    assert_eq!(protection["replay"]["input"], *input);
+    assert_eq!(plan["obligation"]["domain"]["cases"], 4109);
+    let proof = repo.json(&repo.work.join("share/pin.json"));
+    assert_eq!(proof["control"]["exit"], 100);
+    eprintln!("pin control {}", proof["control"]);
+    repo.commit(&[("src/measure.rs", repair)], "repair");
+    let fixed = check(&repo, 2, "bounded_unsat");
+    verify_protected_runs(&repo, &fixed["comparison"]);
+    let retry = &fixed["comparison"]["handoff"];
+    eprintln!("repair {retry}");
+    assert_eq!(retry["prior_refusal"], cmp["run"]);
+    assert_eq!(retry["witnesses"], cmp["handoff"]["witnesses"]);
+    assert_eq!(retry["protection"], *protection);
+    assert_ne!(retry["original_tests"], retry["candidate_tests"]);
+    assert_eq!(retry["original_tests"], cmp["handoff"]["original_tests"]);
+    assert_eq!(retry["cost"]["scope"]["tokens"]["delta"], -22);
+    assert_eq!(retry["cost"]["scope"]["nodes"]["delta"], -17);
+    assert_eq!(retry["cost"]["target"]["tokens"]["delta"], -42);
+    assert_eq!(retry["pending"], json!(["publication"]));
+}
+
+#[cfg(target_arch = "x86_64")]
+fn verify_protected_runs(repo: &Repo, comparison: &Value) {
+    let work = repo.work.join("share");
+    let run = work
+        .join("attempts")
+        .join(comparison["run"].as_str().unwrap());
+    let original = repo.json(&run.join("base-run.json"));
+    let protected = repo.json(&work.join("faults/plan-run.json"));
+    let edited = repo.json(&run.join("step-run.json"));
+    for result in [&original, &protected, &edited] {
+        assert_eq!(result["incomplete"], false);
+        assert_eq!(result["workers"][0]["closing_baseline_passed"], true);
+        eprintln!(
+            "test files {} mutations {}",
+            result["test_files_sha256"], result["counts_by_class"]
+        );
+    }
+    verify_frozen_sources(repo, &original, &protected);
+    assert_ne!(
+        original["test_files_sha256"],
+        protected["test_files_sha256"]
+    );
+    assert_eq!(edited["test_files_sha256"], protected["test_files_sha256"]);
+    assert_eq!(comparison["domain"]["cases"], 4109);
+    assert_eq!(comparison["differences"], 0);
+    assert_eq!(comparison["controls"], "passed");
+}
+
+#[cfg(target_arch = "x86_64")]
+fn verify_frozen_sources(repo: &Repo, original: &Value, protected: &Value) {
+    // Mutation runs list only the chosen functions and their callers.
+    // Compare the entire source closure in the two frozen baselines.
+    let first = repo.json(
+        &repo
+            .work
+            .with_file_name("unprotected")
+            .join("share/baseline.json"),
+    );
+    let retry = repo.json(&repo.work.join("share/baseline.json"));
+    let scope = retry["run"]["files"].as_array().unwrap();
+    assert_eq!(scope.len(), 8);
+    assert_eq!(first["run"]["files"], retry["run"]["files"]);
+    for path in scope {
+        let path = path.as_str().unwrap();
+        assert!(first["inputs"][path]["sha256"].is_string());
+        assert_eq!(first["inputs"][path], retry["inputs"][path]);
+    }
+    for receipt in [original, protected] {
+        let sources = receipt["source_files_sha256"].as_object().unwrap();
+        assert!(sources.contains_key("src/measure.rs"));
+        for (path, hash) in sources {
+            assert_eq!(hash, &retry["inputs"][path]["sha256"]);
+        }
     }
 }

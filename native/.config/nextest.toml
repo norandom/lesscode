@@ -2,3 +2,9 @@
 # hangs shows its name in the log. The slowest test took 115 s on a hosted runner (2026-11-16).
 [profile.default]
 slow-timeout = { period = "60s", terminate-after = 5 }
+
+# This opt-in test runs two complete plans and two checked edits, including
+# fresh observer builds. Keep the per-arm and solver deadlines in force.
+[[profile.default.overrides]]
+filter = 'binary(threshold_workflow) & test(reviewed_check_refuses_an_ordinary_green_literal_fault)'
+slow-timeout = { period = "60s", terminate-after = 12 }

@@ -9,6 +9,9 @@ use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
 
+#[path = "repair_handoff.rs"]
+mod handoff;
+
 pub(super) fn judge(
     c: &Context,
     args: &CheckArgs,
@@ -26,21 +29,36 @@ pub(super) fn judge(
         "status":"pending", "publication":"pending",
         "domain":crate::adapters::trial_thresholds::domain()
     });
-    let planned = obligation::verify(c, &args.work, args.workers, attempt.plan());
+    let planned =
+        obligation::verify(c, &args.work, args.workers, attempt.plan()).and_then(|plan| {
+            handoff::require_pin(c, attempt, &plan.protection)?;
+            Ok(plan)
+        });
+    if let Ok(plan) = &planned {
+        report["protection"] = plan.protection.clone();
+    }
     if verdict.result == ACCEPTED {
         if let Err(reason) = ordinary(&local, verdict) {
             verdict.not_judged("tests and fault runs", reason);
         }
     }
     let previous = verdict.result;
-    let result = compare(c, &local.work, previous == ACCEPTED, planned, &mut report)
-        .and_then(|_| current(c, args, attempt));
+    let result = compare(
+        c,
+        &local.work,
+        previous == ACCEPTED,
+        planned.map(|plan| plan.solver),
+        &mut report,
+    )
+    .and_then(|_| current(c, args, attempt));
     if result.is_err() && report["status"] == "bounded_unsat" {
         report["status"] = json!("inconclusive");
     }
     finish(verdict, &mut report, previous, result);
+    let handoff = handoff::build(c, args, attempt, verdict, &report)?;
+    report["handoff"] = handoff.clone();
     verdict.comparison = Some(report);
-    attempt.finish(verdict.result, &verdict.reasons, None)
+    attempt.finish(verdict.result, &verdict.reasons, None, Some(handoff))
 }
 
 fn current(c: &Context, args: &CheckArgs, attempt: &Attempt) -> Result<(), String> {

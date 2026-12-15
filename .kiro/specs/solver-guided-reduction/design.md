@@ -153,6 +153,9 @@ with that input, outside the installed core.
 | Comparison | `native/src/step/comparison_calibration.rs` | Check predictions per side and preserve independent execution differences and coverage gaps |
 | Comparison | `native/src/step/comparison_solver.rs` | Validate the full record partition, query the pinned solver and replay divergent inputs |
 | Comparison | `native/src/step/check.rs` | Schedule comparisons and combine independent checks |
+| Comparison | `native/src/step/check_runs.rs` | Run protected tests in a copy of the refused revision |
+| Planning | `native/src/step/protected_retry.rs` | Bind a tests-only pin and a verified replay to refreshed planning |
+| Comparison | `native/src/step/repair_handoff.rs` | Agent-facing witnesses, replay, decision and whole-scope cost |
 | Planning | `native/src/step/submitted_plan.rs` | Verify the submitted plan and committed comparison inputs |
 | Comparison | `native/src/step/reviewed_check.rs` | Combine ordinary verdict, coverage, controls and bounded solver evidence |
 | Comparison | `native/src/step/verdict.rs` | Preserve statuses, reasons, bounded result and digests |

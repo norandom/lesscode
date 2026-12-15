@@ -276,6 +276,8 @@ fn planned(name: &str, passes: bool) -> (Result<u8, String>, Arc<PlanWatch>, Pat
         config: Some(config_path),
         declaration: None,
         solver_path: None,
+        protect_refusal: None,
+        minimized_input: None,
         repo: dir.clone(),
         work: dir.join("work"),
         frame_spec: None,

@@ -243,6 +243,8 @@ mod tests {
             let mut changed = script.clone();
             changed[field] = value;
             predicted[i] = decode(&changed);
+            assert!(!actual[i].same_observation(&predicted[i], observation, event));
+            assert!(actual[i].same_observation(&decode(&script), observation, event));
             assert_eq!(
                 actual[i].difference(&predicted[i]),
                 Some((observation, event))
@@ -266,6 +268,8 @@ mod tests {
             let mut wire = serde_json::to_value(&actual[field]).unwrap()["output"].take();
             wire[field] = value;
             predicted[field] = Record::decode(&serde_json::to_vec(&wire).unwrap(), &[]).unwrap();
+            let event = actual[field].difference(&predicted[field]).unwrap().1;
+            assert!(!actual[field].same_observation(&predicted[field], observation, event));
             assert_eq!(
                 actual[field].difference(&predicted[field]).unwrap().0,
                 observation

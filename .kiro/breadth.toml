@@ -26,6 +26,8 @@ test_paths = [
   "native/tests/step_support/threshold_domain.rs",
   "native/tests/step_support/threshold_calibration.rs",
   "native/src/step/comparison_solver.rs",
+  "native/src/step/comparison.rs",
+  "native/src/step/comparison_calibration.rs",
   "native/src/step/attempt.rs",
 ]
 status = "planned"

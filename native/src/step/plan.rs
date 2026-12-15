@@ -35,6 +35,12 @@ pub struct PlanArgs {
     /// Absolute path of the pinned Z3 executable for a reviewed step.
     #[arg(long, requires = "declaration")]
     pub solver_path: Option<PathBuf>,
+    /// Refresh the plan on an original-source, tests-only commit after this refusal.
+    #[arg(long, requires = "declaration")]
+    pub protect_refusal: Option<String>,
+    /// Smaller JSON input array to replay alongside the original witness.
+    #[arg(long, requires = "protect_refusal")]
+    pub minimized_input: Option<String>,
     /// Root of the declared project.
     #[arg(long, default_value = ".")]
     pub repo: PathBuf,

@@ -304,3 +304,11 @@ pub fn judge_by_runs(
     };
     evidence(context, &tree, verdict)
 }
+
+/// Test the protected suite against the refused code in an isolated copy.
+pub(super) fn pin_control(context: &Context, copy: &Path) -> Result<process::Finished, String> {
+    let d = &context.declaration;
+    let config = d.run_config(copy, &d.focus)?;
+    let limit = Duration::from_secs(config.timeout_ceiling_s);
+    Ok(process::run(&d.test, copy, &d.env, limit))
+}
