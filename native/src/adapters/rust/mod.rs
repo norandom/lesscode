@@ -67,3 +67,21 @@ impl SpecimenTraceRunner for RustAdapter {
         self.runner.run(&isolated_request)
     }
 }
+
+/// Only this reviewed finite contract is available for threshold planning.
+/// Coverage still requires the source model and a verified effect boundary.
+pub(crate) mod trial_thresholds {
+    pub const LANGUAGE: &str = "rust";
+    pub const ID: &str = "rust-trial-thresholds-v1";
+
+    pub fn domain() -> serde_json::Value {
+        serde_json::json!({
+            "cases":4109, "count_tuples":3962, "trials":[0,1,2,3,4,5,6,20],
+            "modes":["full","quick"], "high_product_cases":20,
+            "histories":127, "max_calls":6, "initial_requests":0,
+            "events":["immediate pass","immediate failure"],
+            "zero_trials":"library only, invalid at CLI",
+            "excluded":["impossible counts","transport errors","in-call repairs"]
+        })
+    }
+}

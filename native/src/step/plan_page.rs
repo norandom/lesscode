@@ -155,6 +155,7 @@ impl PlanWatch {
         &self,
         reaching: impl Iterator<Item = (&'a str, &'a str, &'a [String])>,
         code: u8,
+        pending: bool,
     ) {
         let mut log = self.log();
         for (file, function, calls) in reaching {
@@ -171,6 +172,7 @@ impl PlanWatch {
         );
         let outcome = match code {
             0 => "The plan is written",
+            _ if pending => "The plan is written, and required solver coverage is incomplete",
             _ => "The plan is written, and some faults could not be run",
         };
         log.finish(outcome, &detail, code, lines(AFTER_A_PLAN), now());

@@ -9,3 +9,5 @@ pub mod driver;
 pub mod java;
 pub mod rust;
 pub mod typescript;
+
+pub(crate) use rust::trial_thresholds;

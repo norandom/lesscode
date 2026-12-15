@@ -52,7 +52,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Qualification_
     - _Requirements: 5.2, 5.4, 6.1, 6.3, 6.4_
 
-- [ ] 2. Create the required check before the agent edits code
+- [x] 2. Create the required check before the agent edits code
   - [x] 2.1 Verify the configured local solver
     - Use the existing process runner. Validate the absolute path and approved digest before invocation, then compare the reported version. Repeat validation at use.
     - Bound each query to ten seconds. Preserve commands, output, timeout and invalid answer diagnostics without contacting a model service.
@@ -69,7 +69,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Planning_
     - _Depends: 1.3_
     - _Requirements: 1.1, 1.2, 1.4, 2.2, 9.1, 10.1_
-  - [ ] 2.3 Classify the selected pair and persist the solver obligation
+  - [x] 2.3 Classify the selected pair and persist the solver obligation
     - Represent covered, partial and unsupported pairs with locations, affected observations and reasons. Preserve inventory and ordinary checks across unqualified components.
     - Persist a required obligation before checking availability. Bind the schema, source snapshot, domain, controls, solver pin and budget to the plan. Use test inputs for classification until the real adapter is connected in 3.3.
     - Fixture tests show that missing tools leave the obligation required. Another language or an unverified crossing never inherits the Rust result.

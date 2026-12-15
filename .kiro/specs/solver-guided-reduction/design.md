@@ -125,8 +125,10 @@ with that input, outside the installed core.
 | Solver | `native/src/adapters/driver/solver.rs` | Reuse process pinning, enforce version and bounded responses |
 | Planning | `native/src/step/declaration.rs` | Versioned observer selection and policy binding |
 | Planning | `native/src/step/plan.rs` | Classify the committed scope and preflight local tools |
+| Planning | `native/src/step/plan_page.rs` | Report pending solver coverage separately from unrun faults |
 | Planning | `native/src/step/obligation.rs` | New immutable plan, eligibility and snapshot checks |
 | Planning | `native/src/step/mod.rs` | Register the step modules |
+| Threshold | `native/src/adapters/mod.rs` | Expose the qualified contract to the shared planner |
 | Threshold | `native/src/adapters/rust/mod.rs` | Expose the reviewed Rust capability |
 | Threshold | `native/src/adapters/rust/threshold.rs` | New expression lowering and validation |
 | Threshold | `native/src/adapters/rust/threshold/effects.rs` | New caller invariants and typed observations |

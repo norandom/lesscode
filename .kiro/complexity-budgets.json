@@ -42,6 +42,7 @@
           "spec": "solver-guided-reduction",
           "include": [
             "native/src/adapters/driver/solver.rs",
+            "native/src/adapters/mod.rs",
             "native/src/adapters/rust/mod.rs",
             "native/src/step/check.rs",
             "native/src/step/declaration.rs",
@@ -50,6 +51,7 @@
             "native/src/step/mod.rs",
             "native/src/step/obligation.rs",
             "native/src/step/plan.rs",
+            "native/src/step/plan_page.rs",
             "native/src/step/record.rs",
             "native/src/step/verdict.rs"
           ],

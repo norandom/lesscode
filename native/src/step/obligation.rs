@@ -1,9 +1,10 @@
 //! Freeze the reviewed project inputs before executing any project command.
 use super::context::Context;
-use super::declaration::{inside, Review, POLICY};
+use super::declaration::{inside, Pair, Review, POLICY};
 use super::plan::PlanArgs;
 use super::revisions::{blob, entries, write_entries, Entry};
 use crate::adapters::driver::{cli::emit_json, workspace::check_separate};
+use crate::adapters::trial_thresholds::LANGUAGE;
 use crate::specimen_runner::sha256_hex_bytes;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -161,9 +162,15 @@ fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String>
     {
         check_separate(repo, &dest)?;
         let dest = std::path::absolute(dest).map_err(|e| e.to_string())?;
-        if ["source", "faults", "baseline.json", "run.json"]
-            .iter()
-            .any(|name| dest.starts_with(work.join(name)))
+        if [
+            "source",
+            "faults",
+            "baseline.json",
+            "run.json",
+            "obligation.json",
+        ]
+        .iter()
+        .any(|name| dest.starts_with(work.join(name)))
         {
             return Err("plan output overlaps its inputs or evidence".into());
         }
@@ -171,7 +178,7 @@ fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String>
     Ok(())
 }
 
-pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<(), String> {
+pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<Value, String> {
     if !inside(path) {
         return Err(format!("invalid declaration path {path}"));
     }
@@ -180,8 +187,11 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<(), String> {
     destinations(args, &repo, &work)?;
     let c = Context::open(&repo, path)?;
     mapping(&c)?;
-    let review = Review::select(&c)?;
+    let review = Review::select(&c)?.ok_or("no reviewed observer for this step")?;
     let (files, inputs) = freeze(&c, &roots(&c, &review)?)?;
+    let pairs = classify(&review.pairs, &files, &c.declaration.language, |_| {
+        Err("threshold model and effects not yet verified")
+    })?;
     let d = &c.declaration;
     let source = work.join("source");
     let run = d.run_config_json(Path::new("source"), &d.focus)?;
@@ -194,11 +204,102 @@ pub(super) fn prepare(args: &mut PlanArgs, path: &str) -> Result<(), String> {
             "factor":config.timeout_factor},
     });
     write_entries(&repo, files.into_values().collect(), "", &source)?;
-    emit_json(&baseline, Some(&work.join("baseline.json")))?;
+    let obligation = persist(&work, &baseline, pairs)?;
     let config = work.join("run.json");
     emit_json(&run, Some(&config))?;
     args.config = Some(config);
     args.work = work.join("faults");
     args.frame_spec = d.frame_spec.as_ref().map(|p| source.join(p));
-    Ok(())
+    Ok(obligation)
+}
+
+fn classify(
+    pairs: &[Pair],
+    files: &Files,
+    language: &str,
+    derive: impl Fn(&Pair) -> Result<(), &'static str>,
+) -> Result<Vec<Value>, String> {
+    let mut inventory = Vec::new();
+    for pair in pairs {
+        if !files.contains_key(&pair.location)
+            || pair.component.is_empty()
+            || pair.observations.is_empty()
+            || pair.observations.iter().any(String::is_empty)
+        {
+            return Err(format!("invalid reviewed pair at {}", pair.location));
+        }
+        let (coverage, reason) = if pair.language != LANGUAGE || language != LANGUAGE {
+            ("unsupported", "outside the reviewed threshold adapter")
+        } else if pair.crossing {
+            ("partial", "unverified component crossing")
+        } else {
+            match derive(pair) {
+                Ok(()) => ("covered", "verified threshold and effect boundary"),
+                Err(gap) => ("partial", gap),
+            }
+        };
+        let mut row = json!(pair);
+        row["coverage"] = json!(coverage);
+        row["reason"] = json!(reason);
+        inventory.push(row);
+    }
+    Ok(inventory)
+}
+
+fn persist(work: &Path, baseline: &Value, pairs: Vec<Value>) -> Result<Value, String> {
+    let bytes = serde_json::to_vec_pretty(baseline).map_err(|e| e.to_string())?;
+    let required = super::plan::required(&sha256_hex_bytes(&bytes), pairs);
+    fs::write(work.join("baseline.json"), bytes).map_err(|e| e.to_string())?;
+    emit_json(&required, Some(&work.join("obligation.json")))?;
+    Ok(required)
+}
+
+#[cfg(test)]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod tests {
+    use super::*;
+    use crate::adapters::driver::solver::Solver;
+
+    #[test]
+    fn covered_fixture_stays_required_when_solver_missing() {
+        let path = "source.rs".to_owned();
+        let entry = Entry {
+            mode: "100644".into(),
+            kind: "blob".into(),
+            hash: "fixture".into(),
+            path: path.clone(),
+        };
+        let files = Files::from([(path.clone(), entry)]);
+        let pair = |language: &str, crossing| Pair {
+            location: path.clone(),
+            component: "fixture".into(),
+            language: language.into(),
+            crossing,
+            observations: vec!["exit".into()],
+        };
+        let selected = [
+            pair(LANGUAGE, false),
+            pair("other", false),
+            pair(LANGUAGE, true),
+        ];
+        let inventory = classify(&selected, &files, LANGUAGE, |p| {
+            assert_eq!(p.language, LANGUAGE);
+            assert!(!p.crossing);
+            Ok(())
+        })
+        .unwrap();
+        let work = std::env::temp_dir().join(format!("required-{}", std::process::id()));
+        fs::create_dir(&work).unwrap();
+        let plan = persist(&work, &json!({"base":"fixture"}), inventory).unwrap();
+        let read = || fs::read(work.join("obligation.json")).unwrap();
+        let before = read();
+        assert!(Solver::preflight(&work.join("missing"), &work).is_err());
+        assert_eq!(read(), before);
+        assert_eq!(serde_json::from_slice::<Value>(&before).unwrap(), plan);
+        assert_eq!(plan["required"], true);
+        assert_eq!(plan["pairs"][0]["coverage"], "covered");
+        assert_eq!(plan["pairs"][1]["coverage"], "unsupported");
+        assert_eq!(plan["pairs"][2]["coverage"], "partial");
+        fs::remove_dir_all(work).unwrap();
+    }
 }

@@ -121,10 +121,11 @@ fn outside_the_frame(context: &Context, pack: &Pack) -> Result<Vec<String>, Stri
 /// disk that is not committed, is an error (exit 3) and writes nothing.
 pub fn run_check(args: CheckArgs) -> Result<u8, String> {
     let context = Context::open(&args.repo, &args.declaration)?;
+    let required = super::declaration::Review::select(&context)?.is_some();
     let pack = embedded(&context.declaration.language).map_err(|e| e.to_string())?;
     let showing = begin(&args, &context, pack)?;
     let watch = showing.as_ref().map(Showing::watch);
-    let ran = check(&args, &context, pack, watch.as_ref());
+    let ran = check(&args, &context, pack, watch.as_ref(), required);
     if let (Err(why), Some(watch)) = (&ran, &watch) {
         watch.failed(why);
     }
@@ -138,6 +139,7 @@ fn check(
     context: &Context,
     pack: &Pack,
     watch: Option<&Arc<CheckWatch>>,
+    required: bool,
 ) -> Result<u8, String> {
     let mut verdict = Verdict::new(context);
     let (base, step) = (&context.revisions.base, &context.revisions.step);
@@ -164,6 +166,9 @@ fn check(
     );
     if verdict.result == ACCEPTED {
         judge_by_runs(context, pack, args, &mut verdict, watch)?;
+    }
+    if required && verdict.result == ACCEPTED {
+        verdict.not_judged("solver", "The required solver comparison is pending.");
     }
     verdict.write(context)?;
     if let Some(watch) = watch {

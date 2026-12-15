@@ -215,29 +215,46 @@ pub(super) struct Review {
     pub observer_source: String,
     pub projection: String,
     pub tools: BTreeMap<String, String>,
+    pub pairs: Vec<Pair>,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Pair {
+    pub component: String,
+    pub location: String,
+    pub language: String,
+    pub crossing: bool,
+    pub observations: Vec<String>,
 }
 
 pub(super) const POLICY: &str = ".kiro/observers.json";
 
 impl Review {
-    pub fn select(context: &super::context::Context) -> Result<Self, String> {
+    pub fn select(context: &super::context::Context) -> Result<Option<Self>, String> {
         use super::revisions::blob;
         let d = &context.declaration;
-        let hash = context
-            .base_tree
-            .get(POLICY)
-            .ok_or_else(|| format!("no reviewed observer policy at {POLICY} on the base"))?;
+        let Some(hash) = context.base_tree.get(POLICY) else {
+            return Self::absent(d);
+        };
         let reviews: Vec<Self> = serde_json::from_slice(&blob(&context.repo, hash)?)
             .map_err(|e| format!("{POLICY}: {e}"))?;
         let mut matching = reviews.into_iter().filter(|r| r.branch == d.branch);
-        let review = matching
-            .next()
-            .ok_or_else(|| format!("no observer for {}", d.branch))?;
+        let Some(review) = matching.next() else {
+            return Self::absent(d);
+        };
         if matching.next().is_some() || review.step != d.step {
             return Err(format!("ambiguous or mismatched step for {}", d.branch));
         }
         review.validate(d)?;
-        Ok(review)
+        Ok(Some(review))
+    }
+
+    fn absent(d: &Declaration) -> Result<Option<Self>, String> {
+        match &d.observer {
+            Some(id) => Err(format!("{POLICY}: no reviewed {id} for {}", d.branch)),
+            None => Ok(None),
+        }
     }
 
     fn validate(&self, d: &Declaration) -> Result<(), String> {
@@ -247,7 +264,13 @@ impl Review {
         if d.observer.as_ref() != Some(&self.observer) {
             return Err(format!("{} requires observer {}", d.branch, self.observer));
         }
-        self.check_inputs(d)
+        self.check_inputs(d)?;
+        for file in &d.scope {
+            if !self.pairs.iter().any(|pair| &pair.location == file) {
+                return Err(format!("{file} has no reviewed pair"));
+            }
+        }
+        Ok(())
     }
 
     fn check_inputs(&self, d: &Declaration) -> Result<(), String> {

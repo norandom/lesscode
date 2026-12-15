@@ -13,6 +13,11 @@ fn project(name: &str) -> Repo {
         "schema":1,"branch":"step/share","step":"share","observer":"counts-v1",
         "sources":["src"],"tests":["tests/"],"build_inputs":["Cargo.toml","Cargo.lock"],
         "observer_source":"src/main.rs","projection":"review/project.rs",
+        "pairs":[
+          {"component":"threshold","location":"src/lib.rs","language":"rust","crossing":false,"observations":["exit"]},
+          {"component":"other","location":"src/app.py","language":"python","crossing":false,"observations":["text"]},
+          {"component":"bridge","location":"src/main.rs","language":"rust","crossing":true,"observations":["calls"]}
+        ],
         "tools":{"rustc":"1.98.1","cargo-nextest":"0.9.143"}
     }]);
     repo.commit(
@@ -67,7 +72,7 @@ fn freezes_reviewed_inputs_before_isolated_mutation() {
     let repo = project("frozen");
     repo.write("notes", "unrelated");
     let (code, stderr) = plan(&repo, &[]);
-    assert_eq!(code, 0, "{stderr}");
+    assert_eq!(code, 2, "{stderr}");
     let baseline = read(&repo, "baseline.json");
     assert_eq!(baseline["base"], repo.git(&["rev-parse", "main"]));
     assert_eq!(baseline["review"]["observer"], "counts-v1");
@@ -174,4 +179,58 @@ fn rejects_a_changed_mode_or_link_before_executing() {
     symlink("lib.rs", &helper).unwrap();
     assert!(plan(&repo, &[]).1.contains("src/helper.rs"));
     assert!(!repo.work.exists());
+}
+
+#[test]
+fn required_plan_keeps_each_gap_and_the_ordinary_results() {
+    let repo = project("obligation");
+    let (code, message) = plan(&repo, &[]);
+    assert_eq!(code, 2, "{message}");
+    assert!(message.contains("required"));
+    let obligation = read(&repo, "obligation.json");
+    let result: Value =
+        serde_json::from_slice(&fs::read(repo.work.with_extension("json")).unwrap()).unwrap();
+    assert_eq!(result["obligation"], obligation);
+    assert_eq!(result["incomplete"], true);
+    assert!(!result["functions"].as_array().unwrap().is_empty());
+    assert_eq!(obligation["required"], true);
+    assert_eq!(obligation["solver"]["query_seconds"], 10);
+    assert_eq!(obligation["domain"]["cases"], 4109);
+    assert_eq!(
+        obligation["baseline_sha256"],
+        lesscode_core::specimen_runner::sha256_hex_bytes(
+            &fs::read(repo.work.join("baseline.json")).unwrap()
+        )
+    );
+    let pairs = &obligation["pairs"];
+    assert_eq!(pairs[0]["coverage"], "partial");
+    assert_eq!(pairs[1]["coverage"], "unsupported");
+    assert_eq!(pairs[2]["coverage"], "partial");
+    assert_eq!(pairs[1]["location"], "src/app.py");
+    assert_eq!(pairs[2]["observations"][0], "calls");
+    assert!(pairs[2]["reason"].as_str().unwrap().contains("crossing"));
+}
+
+#[test]
+fn missing_project_tool_cannot_erase_the_obligation() {
+    let repo = project("unavailable");
+    let path = Repo::declaration_path("share");
+    let mut d: Value = serde_json::from_slice(&fs::read(repo.dir.join(&path)).unwrap()).unwrap();
+    d["test"] = json!(["absent-project-tool"]);
+    repo.commit(&[(&path, &d.to_string())], "tool unavailable");
+    assert_ne!(plan(&repo, &[]).0, 0);
+    assert_eq!(read(&repo, "obligation.json")["required"], true);
+}
+
+#[test]
+fn ordinary_success_cannot_discharge_a_reviewed_step() {
+    let repo = project("unjudged");
+    let path = Repo::declaration_path("share");
+    let mut d: Value = serde_json::from_slice(&fs::read(repo.dir.join(&path)).unwrap()).unwrap();
+    d["test"] = json!(["true"]);
+    d["focus"] = json!({"src/lib.rs":["above"]});
+    repo.commit(&[(&path, &d.to_string())], "ordinary success");
+    let (code, stdout, stderr) = repo.step("check", "share", &[]);
+    assert_eq!(code, Some(2), "{stdout} {stderr}");
+    assert!(stdout.contains("required"), "{stdout}");
 }

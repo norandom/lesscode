@@ -15,9 +15,10 @@ use crate::adapters::driver::registry::embedded;
 use crate::adapters::driver::run_command::{run_run, RunArgs};
 use crate::adapters::driver::source::SourceSet;
 use crate::adapters::driver::Kind;
+use crate::adapters::trial_thresholds;
 use crate::dashboard::watch::Watching;
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -82,8 +83,23 @@ struct Plan {
     receipt: &'static str,
     run: String,
     incomplete: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    obligation: Option<Value>,
     /// Ranked by unnoticed faults, most first.
     functions: Vec<Row>,
+}
+
+/// Scope of the reviewed v1 comparison. No result or local tool state belongs here.
+pub(super) fn required(baseline: &str, pairs: Vec<Value>) -> Value {
+    use crate::adapters::driver::solver::{QUERY_SECONDS, Z3_SHA256, Z3_VERSION};
+    json!({
+        "schema":"step-obligation-v1", "adapter":trial_thresholds::ID,
+        "required":true, "baseline_sha256":baseline, "pairs":pairs,
+        "domain":trial_thresholds::domain(),
+        "controls":["repeat baseline","equivalent change","planted difference"],
+        "solver":{"version":Z3_VERSION,"sha256":Z3_SHA256,"query_seconds":QUERY_SECONDS},
+        "arm_seconds":600
+    })
 }
 
 /// The faults of a run receipt for one file, as position and class.
@@ -200,16 +216,18 @@ fn fault_run(args: &PlanArgs, out: PathBuf) -> Result<u8, String> {
 /// Exit 0 when the plan is complete, 2 when faults of the run have no
 /// class; a void run or bad input is an error (exit 3).
 pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
-    if let Some(path) = args.declaration.clone() {
-        super::obligation::prepare(&mut args, &path)?;
-    }
+    let obligation = args
+        .declaration
+        .clone()
+        .map(|path| super::obligation::prepare(&mut args, &path))
+        .transpose()?;
     let config = RunConfig::read(args.config.as_deref().ok_or("missing plan configuration")?)?;
     let pack = embedded(&config.language).map_err(|e| e.to_string())?;
     let showing = begin(&args, &config, pack)?;
     if let Some(showing) = &showing {
         args.watch = Some(showing.watch());
     }
-    let ran = plan(&args, &config, pack);
+    let ran = plan(&args, &config, pack, obligation);
     if let (Err(why), Some(watch)) = (&ran, &args.watch) {
         watch.failed(why);
     }
@@ -217,7 +235,12 @@ pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
     ran
 }
 
-fn plan(args: &PlanArgs, config: &RunConfig, pack: &Pack) -> Result<u8, String> {
+fn plan(
+    args: &PlanArgs,
+    config: &RunConfig,
+    pack: &Pack,
+    obligation: Option<Value>,
+) -> Result<u8, String> {
     let frame: Option<FrameSpec> = match &args.frame_spec {
         Some(path) => {
             let bytes = std::fs::read(path)
@@ -227,7 +250,13 @@ fn plan(args: &PlanArgs, config: &RunConfig, pack: &Pack) -> Result<u8, String> 
         None => None,
     };
     let run_path = args.work.join("plan-run.json");
-    let code = fault_run(args, run_path.clone())?;
+    let ordinary = fault_run(args, run_path.clone())?;
+    let code = if obligation.is_some() {
+        eprintln!("Planning incomplete. The required solver comparison lacks verified coverage.");
+        2
+    } else {
+        ordinary
+    };
     let bytes = std::fs::read(&run_path).map_err(|e| format!("{}: {e}", run_path.display()))?;
     let run: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
     let source = SourceSet {
@@ -245,10 +274,19 @@ fn plan(args: &PlanArgs, config: &RunConfig, pack: &Pack) -> Result<u8, String> 
         key(a).cmp(&key(b))
     });
     if let Some(watch) = &args.watch {
-        watch.close(functions.iter().filter_map(reaching), code);
+        watch.close(
+            functions.iter().filter_map(reaching),
+            code,
+            obligation.is_some(),
+        );
     }
     let plan = Plan {
-        receipt: "step-plan-v1",
+        receipt: if obligation.is_some() {
+            "step-plan-v2"
+        } else {
+            "step-plan-v1"
+        },
+        obligation,
         run: run_path.to_string_lossy().replace('\\', "/"),
         incomplete: code != 0,
         functions,
