@@ -644,3 +644,13 @@ record, the committed tree matched native publication and all 29 earlier
 adverse cases passed in the serial fixture. The supplied criterion still
 encodes the observations. Test the [first query](research-loop.md#next-decision-after-sg52)
 against the complete ordered histories. No production authorization.
+
+### Reply relation before solving · 2026-12-15
+
+**Revise.** [R286](../../../docs/research/2026-12-15/11-reply-relation.md)
+reran both supplied executables and checked every public record and
+query mapping in the 399-history domain. All 21 changes blocked before
+the first invocation. The original clean query on the fault still
+left 77 concrete differences visible. Executable selection and source
+lowering rely on Python. Test the [build boundary](research-loop.md#next-decision-after-sg53)
+on the same edit. Production tasks remain closed.

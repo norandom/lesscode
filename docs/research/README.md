@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R285 Reply completion before publication (2026-12-15)
+## Latest · R286 Reply relation before solving (2026-12-15)
+
+[The Rust adapter](2026-12-15/11-reply-relation.md) rejected all 21 changes before the first solver call, including the repair's clean query on the fault. All 77 concrete differences survived. Python still builds the observer executables.
+
+## R285 Reply completion before publication (2026-12-15)
 
 [The Rust adapter](2026-12-15/10-reply-completion.md) refused 17 changes before completion and issued the repair contract before record. The clean tree matched native publication. All 29 earlier adverse cases blocked again.
 

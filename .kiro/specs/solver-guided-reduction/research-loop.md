@@ -335,3 +335,25 @@ pinned refusal, UNSAT repair and SG52 controls. Stop on false acceptance.
 This tests the supplied model's encoding on one finite domain. Independent
 source lowering, usefulness, target transfer, native enforcement and
 installation remain separate. Keep R268 and the phase state unchanged.
+
+## Next decision after SG53
+
+[R286](../../../docs/research/2026-12-15/11-reply-relation.md) checked
+the finite query against fresh execution of the two supplied binaries.
+For SG54 freeze whether Rust can own their construction from the selected
+Git inputs during the ordinary check. Keep 5447a31, the three original
+source and test pairs, observer, lock, supplied lowering, 399 histories
+and solver settings. Review the [earlier replay](../../../docs/research/2026-12-14/32-rust-reply-lifecycle.md)
+before deciding what build support to reuse.
+
+Require each arm to correspond to the intended source, driver and build
+inputs. Challenge a stale worker, changed driver or lock and the clean
+binary substituted on the missed fault before observation. Include a
+case where supplying the same executable twice could hide the difference.
+Withhold the affected call and publication on an unresolved identity.
+Preserve the 77 differences, replay, pinned refusal, UNSAT repair and
+SG53 controls. Stop on a missing link or false acceptance.
+
+Building a selected observer cannot validate its supplied event meanings
+or establish independent source lowering. Keep R268, usefulness, native
+enforcement, transfer, installation and the phase state separate.
