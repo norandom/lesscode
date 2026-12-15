@@ -662,3 +662,14 @@ bound both Rust builds to Git and refused the real repair executable
 on the fault. All 19 build probes and earlier controls blocked. The
 criterion still runs in Python. Test the [bounded Rust criterion](research-loop.md#next-decision-after-sg54)
 before reviewing the group. No production authorization.
+
+### Bounded Rust reply criterion · 2026-12-15
+
+**Revise.** [R288](../../../docs/research/2026-12-15/13-rust-reply-criterion.md)
+matched the prior predictions, compiled records and all three solver
+exchanges. The extra CutOff comparison agreed on 399 histories. Four
+unsupported changes were refused. The fixed context still supplies
+helper and loop semantics. Production planning lacks a useful qualifying
+edit, independent effect transfer and native enforcement of the evidence
+contract. Follow the [group review](research-loop.md#group-review-after-sg55).
+No phase or adoption change.

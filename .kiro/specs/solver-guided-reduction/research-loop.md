@@ -371,3 +371,40 @@ the full records, solver pairs and publication against R287. Label
 supplied semantics and any restrictions on accepted source syntax.
 Stop at a missing link or false acceptance. Review the group against
 the prototype gate and all three research streams. No phase change.
+
+## Group review after SG55
+
+**Revise.** [R287](../../../docs/research/2026-12-15/12-reply-builds.md)
+moved both observer builds into Rust. [R288](../../../docs/research/2026-12-15/13-rust-reply-criterion.md)
+moved the bounded criterion there too. This closes two manual steps in
+one Linux research fixture. The review was inline. The production gate
+still requires independent review and a qualifying edit.
+
+| Stage | What the group establishes | What remains open |
+| --- | --- | --- |
+| Discover and plan · §§1, 8, 9 | The reviewed profile scheduled a required comparison. Missing or wrong Z3 blocked before editing. The new test forced a fresh plan. | Automatic discovery of the observation contract and a justified reduction objective. |
+| Protect and explore · §§2–5, 7 | Repeated baseline, planted fault, equivalent change and a supplied regression exercised the native check. | The trial reused known edits and the test. No hidden scoring or automatic generation of a regression. |
+| Validate and solve · §§2, 3, 10 | Both arms matched their own executions. The second request distinguished the fault even when final replies agreed. | Only a narrow guard and reason access came from each source. The helper, loop and event meanings are supplied. Full effect and span coverage remain open. |
+| Repair and decide · §§3, 8, 10 | The pinned test refused the fault. The known repair passed 399 histories. | The small inline change has no new demonstrated benefit. Retain the specimen as a control. |
+| Record and guard · §§5, 6 | The research verifier refused substituted evidence and an interrupted retry. Clean publication matched native output. | R282 remains open in the installed guard. The separate verifier trusts a serial writer. No packaged install, upgrade or cross-platform qualification. |
+
+Keep the [three streams](brief.md#open-work-streams--owner-direction-2026-12-14)
+separate. C and C++ gained no source-derived operation or crossing
+evidence. The AFL and SMT search comparison gained no matched-budget
+or held-out result. Retain the simpler control and defer LibAFL
+adoption. The different-code stream still needs one independent real
+responsibility with its own oracle. The other target rows stay unchanged.
+
+### Next decision after SG55
+
+Stop expanding the fixed reply example. Start the next research group
+with read-only discovery for a real reduction opportunity with different
+observable effects. Before choosing a target, check the whole caller,
+helper, state, build and test path and account for replacement cost.
+If no useful opportunity has sufficient coverage, report that finding.
+Otherwise freeze the [effect transfer test](prototype-gate.md#effect-coverage-transfer-test)
+before execution. Keep R268 and R269 as separate regression controls.
+Require a reusable source-derived model, independent observations and
+held-out changes. An unexplained effect must withhold the query. A false
+acceptance stops expansion. Do not combine passes across specimens or
+infer production approval.

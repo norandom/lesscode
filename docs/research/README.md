@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R287 Reply observer builds (2026-12-15)
+## Latest · R288 Bounded Rust reply criterion (2026-12-15)
+
+[The Rust criterion](2026-12-15/13-rust-reply-criterion.md) reproduced the missed fault, pinned refusal and repair on 399 histories. The group review keeps the gate at revise. The model still relies on hand-written loop and helper semantics.
+
+## R287 Reply observer builds (2026-12-15)
 
 [The Rust adapter](2026-12-15/12-reply-builds.md) built both observers from Git. All 19 build probes blocked, including the actual clean executable on the fault.
 
