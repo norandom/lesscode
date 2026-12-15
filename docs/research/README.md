@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R279 From discovery to the protected repair (2026-12-15)
+## Latest · R280 Scheduling the reply comparison (2026-12-15)
+
+[The Rust scheduler](2026-12-15/05-obligation-planning.md) kept the same required comparison without Z3, withheld it on an unknown effect and reproduced the missed fault and repair. The contract is supplied.
+
+## R279 From discovery to the protected repair (2026-12-15)
 
 [A named function](2026-12-15/04-discovery-to-repair.md) reproduced the ordinary plan. The supplied criterion found 77 differences. The repaired case passed, but the ordinary plan still did not schedule the solver.
 

@@ -588,3 +588,12 @@ solver check. The plan and attempt are absent from the evidence commit.
 The small source delta does not establish useful net reduction. Follow
 the [next decision](research-loop.md#next-decision-after-sg46) before
 claiming automatic planning. Production tasks remain unapproved.
+
+### Reply obligation · 2026-12-15
+
+**Revise.** [R280](../../../docs/research/2026-12-15/05-obligation-planning.md)
+qualified preflight and drift handling for the frozen reply observer.
+The protected edit reproduced, including both refusal stages. This
+depends on reviewed source trees, a supplied declaration and Python.
+The installed commands lack the selected plan and linked attempts.
+Challenge only the common scheduling rule on CSV before claiming transfer.

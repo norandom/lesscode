@@ -216,3 +216,13 @@ cannot establish support.
 Freeze budgets before execution. Preserve the separate decisions on
 source-derived modeling, input exploration, adoption, net reduction,
 other target languages and installation. This is a research proposal.
+
+## Next decision after SG47
+
+[R280](../../../docs/research/2026-12-15/05-obligation-planning.md)
+matched the reviewed reply evidence and required comparison before
+preflight. For SG48 keep the exact scheduler binary. Supply a separate
+CSV observer contract. Require stale and incomplete inputs to block,
+keep absent and wrong solvers separate, then recheck the original JVM
+witness and clean control. Measure Java and Rust separately. The SG43
+model remains supplied. A pass cannot qualify ordinary Java steps.

@@ -1,0 +1,25 @@
+{
+  "language":"rust", "suffix":".rs",
+  "inputs":{
+    ".gitignore":["b83d22266ac8aa2f8df2edef68082c789727841d"],
+    "Cargo.lock":["e641696744823648917edf848c98d04162b5bdc1"],
+    "Cargo.toml":["bec273c3dd282be1aacbe39a4cdc6e4d90c399dc"],
+    "src":["a584b7fd636e3059eac242225679082efbb3da4a"],
+    "tests":["28ed919ddf281c4d7e700afe7dd6a7bdc1ac6121","80003ab60150745b55bef92cb5a923f001244734"]
+  },
+  "edges":[
+    ["src/main.rs","observe","src/repair.rs","with_repairs"],
+    ["tests/repair.rs","run","src/repair.rs","with_repairs"],
+    ["src/repair.rs","with_repairs","src/repair.rs","repair_request"]
+  ],
+  "required":["requests","judgments","attempts","termination","payload"],
+  "sites":{
+    "requests":[["src/repair.rs","match call(&asked)"],["src/repair.rs","asked = repair_request("],["src/main.rs","requests.push("],["tests/repair.rs","sent.push("]],
+    "judgments":[["src/repair.rs","_ => check(&reply)"],["src/main.rs","judges.push("],["tests/repair.rs","checked.push("]],
+    "attempts":[["src/repair.rs","attempts.push("],["src/main.rs","a.passed, a.reasons, a.stop, a.input_tokens, a.output_tokens"]],
+    "termination":[["src/repair.rs","return Outcome::Accepted"],["src/repair.rs","return Outcome::Rejected"],["src/repair.rs","return Outcome::Failed"],["src/main.rs","attempts, end, value"]],
+    "payload":[["src/main.rs","json!(reply)"],["src/main.rs","json!(last)"],["src/main.rs","json!(error.reason())"]]
+  },
+  "domain":{"initial":"test/pick/color, max 80, no temperature or structure, empty trace","events":["blue","red","cut off","refused","offline error","blank","other filter"],"length":[1,3],"repairs":"length minus one","invalid":"outside alphabet or length excluded","cases":399,"solver_seconds":10},
+  "adapter":"reply-effects","ordinary":["cargo","nextest","run","--locked","--test","repair"]
+}
