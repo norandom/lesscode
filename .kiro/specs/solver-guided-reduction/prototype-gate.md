@@ -577,3 +577,14 @@ closed the missing SG44 calendar control with the same executable under
 isolation. Return to the ordinary protected reply edit. Test removal of
 manual configuration before step plan. Require the missed fault, the
 pinned regression and the repaired control on the original histories.
+
+### Ordinary reply edit · 2026-12-15
+
+**Revise.** [R279](../../../docs/research/2026-12-15/04-discovery-to-repair.md)
+replaced handwritten run configuration on one Rust package. The ordinary
+plan, missed fault, pinned regression, repair and clean native lifecycle
+reproduced. The supplied declaration and Python criterion still own the
+solver check. The plan and attempt are absent from the evidence commit.
+The small source delta does not establish useful net reduction. Follow
+the [next decision](research-loop.md#next-decision-after-sg46) before
+claiming automatic planning. Production tasks remain unapproved.

@@ -112,3 +112,11 @@ checked Rust reply evidence and a Java CSV fixture ledger with one
 executable. The Java fixture uses source digests and supplied semantics.
 The ordinary Java workflow, other five targets and mixed execution
 remain open. The separate calendar regression used the legacy binary.
+
+### Rust planning input · 2026-12-15
+
+[R279](../../../docs/research/2026-12-15/04-discovery-to-repair.md)
+generated the run configuration from one function name in a conventional
+Cargo package. This external prototype uses the existing Rust scope graph
+and Cargo metadata. The installed discover command and the other six
+targets are unchanged. SMT scheduling still requires the declaration.

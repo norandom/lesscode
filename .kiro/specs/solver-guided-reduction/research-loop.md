@@ -186,3 +186,33 @@ oracle before claiming transfer. When it fails, retain the failed case
 and repair on that boundary first. Use the [target inventory](targets.md)
 to choose the next unresolved behavior. Never infer support for a third
 language, mixed execution or an installed workflow from those two results.
+
+## Next decision after SG46
+
+[SG44](../../../docs/research/2026-12-15/02-plan-driven-verification.md)
+and [SG45](../../../docs/research/2026-12-15/03-isolated-calendar.md)
+qualified the shared verifier on two fixture layouts. Returning to the
+[ordinary edit](../../../docs/research/2026-12-15/04-discovery-to-repair.md)
+removed one manual input. The first remaining gap is classifying the
+obligation before the agent writes a criterion.
+
+For SG47 freeze the same reply baseline, observation contract, fault
+and repair. Test whether a Rust planning prototype can derive and retain
+the required comparison from the committed scope, callers, effects and
+test and build inputs. Require specific evidence for each observation.
+Keep the supplied observer explicit. A recognized function name alone
+cannot establish support.
+
+* If the solver is absent or mismatched, require the same planned
+  obligation and a blocked preflight before editing.
+* If tests, build inputs or source drift, invalidate the old plan and
+  reclassify. Keep ordinary checks available on unsupported code.
+* If an essential effect is unknown, withhold the equivalence claim.
+  A silent downgrade or false acceptance stops expansion.
+* If the controls pass, replay the fault and repair through the ordinary
+  path and identify what is still supplied. Challenge any reusable
+  scheduling claim on the CSV observer before claiming transfer.
+
+Freeze budgets before execution. Preserve the separate decisions on
+source-derived modeling, input exploration, adoption, net reduction,
+other target languages and installation. This is a research proposal.

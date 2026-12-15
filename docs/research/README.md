@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R278 Isolated calendar replication (2026-12-15)
+## Latest · R279 From discovery to the protected repair (2026-12-15)
+
+[A named function](2026-12-15/04-discovery-to-repair.md) reproduced the ordinary plan. The supplied criterion found 77 differences. The repaired case passed, but the ordinary plan still did not schedule the solver.
+
+## R278 Isolated calendar replication (2026-12-15)
 
 [The missing executable control](2026-12-15/03-isolated-calendar.md) failed as expected. The shared verifier passed the original matrix and calendar probes. Return to the ordinary edit.
 
