@@ -654,3 +654,11 @@ the first invocation. The original clean query on the fault still
 left 77 concrete differences visible. Executable selection and source
 lowering rely on Python. Test the [build boundary](research-loop.md#next-decision-after-sg53)
 on the same edit. Production tasks remain closed.
+
+### Reply observer builds · 2026-12-15
+
+**Revise.** [R287](../../../docs/research/2026-12-15/12-reply-builds.md)
+bound both Rust builds to Git and refused the real repair executable
+on the fault. All 19 build probes and earlier controls blocked. The
+criterion still runs in Python. Test the [bounded Rust criterion](research-loop.md#next-decision-after-sg54)
+before reviewing the group. No production authorization.

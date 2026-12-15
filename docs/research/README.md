@@ -1,6 +1,10 @@
 # Research log
 
-## Latest · R286 Reply relation before solving (2026-12-15)
+## Latest · R287 Reply observer builds (2026-12-15)
+
+[The Rust adapter](2026-12-15/12-reply-builds.md) built both observers from Git. All 19 build probes blocked, including the actual clean executable on the fault.
+
+## R286 Reply relation before solving (2026-12-15)
 
 [The Rust adapter](2026-12-15/11-reply-relation.md) rejected all 21 changes before the first solver call, including the repair's clean query on the fault. All 77 concrete differences survived. Python still builds the observer executables.
 

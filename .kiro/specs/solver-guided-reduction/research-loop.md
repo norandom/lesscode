@@ -357,3 +357,17 @@ SG53 controls. Stop on a missing link or false acceptance.
 Building a selected observer cannot validate its supplied event meanings
 or establish independent source lowering. Keep R268, usefulness, native
 enforcement, transfer, installation and the phase state separate.
+
+## Next decision after SG54
+
+[R287](../../../docs/research/2026-12-15/12-reply-builds.md) moved
+both builds into the adapter. Within this group, freeze whether Rust
+can own the remaining reply criterion on this exact edit. Keep the
+reference, edits, 399 histories, test and solver settings and all SG54
+controls. Keep Python outside the criterion as a test driver and oracle.
+Require per-arm predictions before solving, a changed source condition
+outside the original pair and refusal of unsupported effects. Compare
+the full records, solver pairs and publication against R287. Label
+supplied semantics and any restrictions on accepted source syntax.
+Stop at a missing link or false acceptance. Review the group against
+the prototype gate and all three research streams. No phase change.
