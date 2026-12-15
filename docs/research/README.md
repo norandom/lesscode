@@ -1,6 +1,14 @@
 # Research log
 
-## Latest · R288 Bounded Rust reply criterion (2026-12-15)
+## Latest · R289 Trial threshold transfer (2026-12-15)
+
+[The reviewed threshold trial](2026-12-15/14-threshold-transfer.md)
+passed the prototype gate for one bounded Rust workflow on Linux x64.
+The solver caught a wrong exit missed by the ordinary checks. The repair
+saved 22 tokens and 17 nodes across all model sources. Production and
+release decisions remain separate.
+
+## R288 Bounded Rust reply criterion (2026-12-15)
 
 [The Rust criterion](2026-12-15/13-rust-reply-criterion.md) reproduced the missed fault, pinned refusal and repair on 399 histories. The group review keeps the gate at revise. The model still relies on hand-written loop and helper semantics.
 

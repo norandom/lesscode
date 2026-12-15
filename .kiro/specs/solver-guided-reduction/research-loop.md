@@ -408,3 +408,38 @@ Require a reusable source-derived model, independent observations and
 held-out changes. An unexplained effect must withhold the query. A false
 acceptance stops expansion. Do not combine passes across specimens or
 infer production approval.
+
+## Group review after SG56
+
+**Proceed for the demonstrated subset.** The [decision](prototype-gate.md#sg56-decision--2026-12-15)
+and [R289](../../../docs/research/2026-12-15/14-threshold-transfer.md)
+cover the complete checked edit on one baseline. The first independent
+review required fresh treatment of stderr and the native test plan.
+The repeat captured the diagnostic alone, pinned the output, reran
+planning on the new tests and verified all ordinary outcomes through
+committed guard. The independent reviewer confirmed both changes,
+the 4,109-input partitions, 20,545 independently checked public
+records, the net cost and all 20 publication refusals.
+
+### Contradictions and disposition
+
+| Authority and evidence | Disposition | Affected work |
+| --- | --- | --- |
+| [Prototype policy](../../steering/prototype-first.md) and [decision rule](prototype-gate.md#decision) | The SG1 result stands. Its historical numeric floor applied to that trial. SG56 exercised the workflow conditions afresh under the later target-relative rule. No historical pass supplies a missing link in SG56. | Design review for this subset |
+| [Native unlock](../deconvolution-native-core/prototype-gate.md), [recorded status and audit](../deconvolution-native-core/spec.json) and [R31](../../../docs/research/2026-11-07/05-descoped-stratum-rerun.md) | The original plan header says not-run. The later [attempt 2 review](../../../docs/experiments/deconvolution/native-prototype/results/s10-evidence-review-2.json) records U1–U7 for E3/E4 with inline review, reused U6 evidence and 1,193 charged lines against 1,400. The November audit records retired recording paths. Keep that unlock historical to its native scope. SG56 changes none of that shared core or wiring. Revalidate affected contracts before any production change. | Native production eligibility and future implementation effort |
+| [Acceptance](acceptance.md#target-relative-usefulness) and density | One duplicated calculation disappeared and the whole replacement shrank. The independent density policy still returns marginal. Do not extrapolate a product-wide compression rate. | Checked edit and reports |
+| [Observable effects](requirements.md#10-validate-the-observable-effect-boundary) and [R282](../../../docs/research/2026-12-15/07-generated-criterion.md) | The research adapter ties native checks to one set of results and an active attempt. The installed guard still lacks this binding. The grouping-only stream criterion remains barred. | Step, record, guard and legacy compatibility |
+| [Integration proposal](design-proposal.md#contradictions-and-disposition) and [design](design.md) | Preserve read-only discovery, distinguish replay from solver execution and retain mandatory evidence on incomplete runs. No new shipped solver dependency, generic port, model service contact or implicit support for a new target. | Skills, command surface and deployment |
+
+Keep the three research streams distinct. The different-code stream
+now has a useful checked reduction on another real responsibility.
+C and C++ gained no new verified operation or crossing. Input search
+gained no comparative result. Keep the simpler control and defer any
+crate choice. The gate does not qualify packaged installation, Windows,
+macOS or Linux ARM64. No native CI or release claim follows.
+
+### Next decision after SG56
+
+Stop this experiment. Review the [bounded design reconciliation](design.md#sg56-scope-for-review)
+with the owner before production task generation. Keep the existing
+phase approvals intact. Implementation still requires approved tasks.

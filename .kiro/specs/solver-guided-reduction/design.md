@@ -5,7 +5,8 @@ edit loop. The generator produces replayable examples of the decisions a
 real responsibility exercises. The solver checks whether the declared
 representation is missing a reachable case and whether a candidate can
 produce a different observable result. A concrete replay decides what
-the counterexample means for the edit. The prototype gate remains **revise**.
+the counterexample means for the edit. The [prototype gate](prototype-gate.md#sg56-decision--2026-12-15) reached
+**proceed** for the bounded Rust threshold comparison on Linux x64.
 
 ## Inputs and ownership
 
@@ -122,9 +123,28 @@ remain explicit. This exercise supplied no new accepted code reduction.
 ## Readiness and outstanding decisions
 
 The owner approved this design on 2026-12-14. The full training-mutant-guided
-scheduler and its marginal benefit, transfer to an independent responsibility,
+scheduler and its marginal benefit, transfer beyond the SG56 subset,
 exact replay on a second platform, deployment without Python, and ordinary
 lifecycle integration retain their own gates. Preserve C and C++ capability
 limits separately. For the remaining gates, use the [contradictions and disposition](design-proposal.md#contradictions-and-disposition),
 [language coverage](targets.md) and [platform requirements](requirements.md#6-deploy-without-python).
 Production implementation tasks remain pending.
+
+## SG56 scope for review
+
+The [independent decision](prototype-gate.md#sg56-decision--2026-12-15)
+supports a first bounded Rust integration for review. The proposed
+boundary is a reviewed finite input domain, independently derived
+threshold expressions, frozen surrounding effects, per-arm validation,
+fresh replay and an attempt-bound proof checked at publication. The
+agent still chooses the scope, defines the observation contract and
+writes the repair and regression. Enumeration sufficed for this domain.
+
+The installed implementation would need native ownership of selection
+and attempt state, structured incomplete-coverage diagnostics,
+compatible evidence and ledger validation, and packaged solver
+discovery. Evaluate those changes with the retained adverse cases
+before widening the scope. The research interpreter is tied to a
+known source boundary. No new automatic discovery, scheduler, language
+or release support is approved here. The owner has not reviewed this
+reconciliation or approved production tasks.

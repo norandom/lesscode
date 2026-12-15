@@ -5,7 +5,8 @@ Rust implements the engine. [Target coverage](targets.md) includes C, C++, Java,
 The [proposed operating loop](research-loop.md) connects the ten requirement
 sections to one checked edit, a prototype review and separate decisions on
 search strategy, target coverage and packaged releases. The
-[current decision](research-loop.md#group-review-after-sg55) follows SG55.
+[current decision](research-loop.md#group-review-after-sg56) permits
+design review for the bounded Rust trial threshold workflow on Linux x64.
 
 ## Current acceptance rule · 2026-12-14
 

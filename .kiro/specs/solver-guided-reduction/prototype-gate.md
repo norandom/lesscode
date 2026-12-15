@@ -1,4 +1,8 @@
-# Prototype gate · revise
+# Prototype gate · proceed for bounded Rust trial thresholds
+
+The [SG56 decision](#sg56-decision--2026-12-15) applies to the Linux x64
+research workflow and its frozen bounds. Earlier decisions retain their
+original scopes. No production task or release approval follows from this gate.
 
 SG1 missed the size threshold. See [R225](../../../docs/research/2026-12-13/03-reply-scope.md) and [SG2](sg2.md).
 Proposed protocol for [requirements 1–7](requirements.md). Review and freeze
@@ -673,3 +677,35 @@ helper and loop semantics. Production planning lacks a useful qualifying
 edit, independent effect transfer and native enforcement of the evidence
 contract. Follow the [group review](research-loop.md#group-review-after-sg55).
 No phase or adoption change.
+
+### Trial threshold transfer · 2026-12-15
+
+[SG56 protocol](../../../docs/research/2026-12-15/sg56/protocol.md)
+freezes the strict and inclusive decisions in model/src/measure.rs,
+including the stop in the trial loop and the report and exit observed
+by the command. Test consolidation of the duplicate integer comparison,
+source-derived coverage and live publication under the existing effect
+transfer conditions. Keep the gate at revise pending evidence and review.
+
+### SG56 decision · 2026-12-15
+
+**Proceed for bounded Rust trial thresholds on Linux x64.** Independent
+review of [R289](../../../docs/research/2026-12-15/14-threshold-transfer.md)
+approved the repeat after the diagnostic stream and protected plan
+were checked explicitly. The evidence covers one original Git baseline
+965b155, the reviewed trial and verdict callers, two tasks with scripted
+calls, 4,109 frozen inputs, the supplied observation contract, Rust
+1.98.1, Z3 4.8.12 and a trusted serial publication store.
+
+| Decision | Evidence and scope |
+| --- | --- |
+| Extraction and fidelity | Rust parsed both sets of threshold helpers and their uses. Each prediction matched the corresponding executable on supported pairs. The shared wrong prediction failed. Four unsupported changes withheld the query. |
+| Detection and feedback | The first fault failed both mutation and solver checks. Literal fault 1975c0c passed all prior checks. SAT replayed a wrong exit on one trial. A tests-only pin stopped both faults. |
+| Repair and cost | The first repair 09c1960 passed twice. Both fresh comparisons were UNSAT. One widened comparison replaced two, saving 22 tokens and 17 nodes across all callers. The fixed density threshold separately returned marginal. |
+| Publication | Two clean evidence commits passed guard through the research adapter. Twelve record and eight guard challenges refused with the ledger absent or unchanged. |
+| Transfer | The trial addressed different effects from R269. The reviewed interpreter admits the consolidation and rename without a candidate template. The fixed outer context and manual observation contract bound the claim. |
+| Search and dependencies | Enumeration discharged this finite comparison. No benefit or adoption decision for mutation scheduling, hybrid search, LibAFL or another production dependency. |
+
+Apply the [review](research-loop.md#group-review-after-sg56) before
+design reconciliation. All other targets, native installation, release
+and phase approvals keep their own gates. Production tasks stay closed.

@@ -1,7 +1,7 @@
 {
   "feature_name": "solver-guided-reduction",
   "created_at": "2026-12-13T09:19:52+01:00",
-  "updated_at": "2026-12-15T13:00:46+00:00",
+  "updated_at": "2026-12-15T13:47:53+00:00",
   "language": "en",
   "phase": "design-approved",
   "approvals": {
@@ -10,6 +10,11 @@
     "tasks": {"generated": false, "approved": false}
   },
   "agent_routing": {"approved": true, "policy": "agent-routing.md"},
-  "prototype_gate": {"status": "revise", "evidence": "prototype-gate.md"},
+  "prototype_gate": {
+    "status": "proceed",
+    "evidence": "prototype-gate.md",
+    "scope": "SG56 bounded Rust trial thresholds on Linux x64, 4109 inputs, supplied observer and trusted serial publication store",
+    "review": "Independent review passed for the SG56 repeat on 2026-12-15"
+  },
   "ready_for_implementation": false
 }

@@ -2,7 +2,9 @@
 
 Owner direction accepted 2026-12-13. This refines the
 [requirements](requirements.md) and [prototype policy](../../steering/prototype-first.md).
-The overall prototype remains **revise**. Direction approval does not certify
+The [SG56 prototype](prototype-gate.md#sg56-decision--2026-12-15) reached
+**proceed** for the reviewed Rust trial thresholds on Linux x64.
+Broader capabilities remain unqualified. Direction approval does not certify
 a design, authorize production tasks or establish platform support.
 
 ## Reduction decision
