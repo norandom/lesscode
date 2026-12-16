@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R307 A checked test file changed before Node loaded it (2026-12-16)
+## Latest · R308 Execution disagreements survived removal of the case labels (2026-12-16)
+
+The [offline reader](2026-12-16/19-reading-execution-evidence.md)
+found 28 contradictions in 421 archived worker calls. It preserved
+a concrete refusal and identified missing evidence. Direct review
+already used one display, so the file reduction target failed. The
+[gate](../../.kiro/specs/unified-language-support/prototype-gate.md#reading-execution-evidence--2026-12-16)
+closes this comparison without adoption.
+
+## R307 A checked test file changed before Node loaded it (2026-12-16)
 
 The [build and execution study](2026-12-16/18-build-and-execution.md)
 blocked three incomplete or changed outputs before launch. Both

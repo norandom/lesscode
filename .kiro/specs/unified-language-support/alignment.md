@@ -110,6 +110,12 @@ contents. Both workers still accepted a changed suite after the last
 file comparison. The external audit required the intervention schedule.
 No ordinary execution check or shared mechanism is qualified.
 
+[R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
+identified contradictions without stage labels and retained the
+original native outcomes. The reader needed trusted archive input
+and failed its adoption target. Close this comparison. All five
+language rows remain open, including the Python cursor observation.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

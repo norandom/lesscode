@@ -9,8 +9,9 @@ the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-ob
 [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md),
 [Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md),
 the [execution study](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md),
-the [selection study](../../../docs/research/2026-12-16/17-test-selection.md)
-and the [compiler study](../../../docs/research/2026-12-16/18-build-and-execution.md).
+the [selection study](../../../docs/research/2026-12-16/17-test-selection.md),
+the [compiler study](../../../docs/research/2026-12-16/18-build-and-execution.md)
+and the [offline reader](../../../docs/research/2026-12-16/19-reading-execution-evidence.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
 keeps every qualification open. This proposal has
 no design, dependency, implementation or release approval.
@@ -281,6 +282,14 @@ If execution evidence is absent or contradictory, withhold the
 affected claim. The [compiler comparison](prototype-gate.md#build-and-execution--2026-12-16)
 used an external audit that knew the planned interventions.
 
+The [offline comparison](prototype-gate.md#reading-execution-evidence--2026-12-16)
+found positive contradictions even when other evidence was missing.
+Retain both findings. Keep a failed assertion visible when the
+expected files ran. A process ID and path can recur across attempts.
+Require evidence of the originating invocation before using a load
+record for replay. The archived checksum depended on trusted extraction.
+The reader missed its adoption target.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -446,6 +455,7 @@ The following design-specific questions remain subject to the gate.
 | [R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md) found identical accepted verdicts for different tests and a loaded launcher with no evaluation. | Preserve declared input identities and require distinct evidence for actual execution. Reused classifications may coexist with a void run. | Execution, reuse, replay and guard |
 | [R306](../../../docs/research/2026-12-16/17-test-selection.md) found that a clean glob silently omitted a test. Both direct runners passed substituted bytes. | Check required outputs against an independent expectation. Separate missing outputs, content mismatches and failed assertions. | Test selection and execution |
 | [R307](../../../docs/research/2026-12-16/18-build-and-execution.md) found an accepted revision with different test bytes at preflight and execution. | Limit comparisons to their invocation and time. Preserve execution gaps and contradictions independently of the test result. | Build, execution and replay |
+| [R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md) found the same worker, process ID and test path with different loaded bytes. | Preserve invocation identity and retain independent gaps alongside contradictions. Do not adopt the offline reader. | Replay and review |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

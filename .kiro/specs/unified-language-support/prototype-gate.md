@@ -16,7 +16,10 @@ found different test sets behind identical verdicts.
 [R306](../../../docs/research/2026-12-16/17-test-selection.md)
 found a missing test after a clean build and a content gap in both
 runners. [R307](../../../docs/research/2026-12-16/18-build-and-execution.md)
-identified test bytes that changed between comparison and loading. The
+identified test bytes that changed between comparison and loading.
+[R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
+recovered execution disagreements without case labels but missed
+the adoption target. The
 [delivery review](alignment.md#review-after-the-four-feasibility-groups)
 keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
@@ -273,6 +276,32 @@ reused classifications and withdraw or exchange evidence across
 attempts. Compare the minimum inputs and cost against direct review.
 Stop if the result depends on knowing the intervention. Do not
 reclassify historical verdicts or generate production tasks.
+
+## Reading execution evidence · 2026-12-16
+
+The [offline comparison](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
+recovered 28 contradictions among 421 archived TypeScript calls.
+Eight also lacked compiler evidence. Another 273 calls remained
+open. The reader agreed with eight manual judgments and withheld
+agreement on twenty altered copies. The same worker, PID and path
+occurred with different bytes. The exchange check required trusted
+archive input. No live association was established.
+
+Stop this reader study. Direct inspection already consolidated the
+sample into one display. The proposed replacement failed the file
+reduction target. Keep the [design](design.md#executed-files) at
+**revise**. Preserve historical verdicts and unresolved claims.
+No new receipt format, observer or production task is selected.
+
+Return to the [five-language review](alignment.md#review-after-the-four-feasibility-groups).
+For a separate bounded study, start from the Python cursor difference
+in [R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md).
+Check whether the existing workflow can retain the original test
+outcome, the caller-visible state after success and failure, and
+any unresolved source binding together. Freeze the original,
+equivalent, faulty and repaired cases and a missing observation.
+Keep manual observations distinct from ordinary evidence. Stop at
+the first unsupported step and record cost before proposing changes.
 
 ## Evidence to freeze before execution
 
