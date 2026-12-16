@@ -10,7 +10,7 @@ and where it ran out of evidence.
 [Requirements](requirements.md) · [Baseline](alignment.md)
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [First validation group](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
-· [Current evidence](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
+· [Current evidence](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
 
 ## Order of work
 

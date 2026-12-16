@@ -6,8 +6,10 @@ found six pre-error differences and five divergent dispatches. The
 [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
 identified a reusable comparison and lost gap details. The
 [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
-retained a concrete refusal alongside an open obligation. Native
-qualification remains open in all five rows. Groups C and D remain unrun.
+retained a concrete refusal alongside an open obligation.
+[Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
+found two ordinary acceptances despite changed state. Native
+qualification remains open in all five rows. Group D remains unrun.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
@@ -137,6 +139,33 @@ target. Preserve a blocked row wherever a required link is absent.
 Do not treat the direct library calls as ordinary evidence or submit
 their synthetic results to a step. Keep design, dependency and
 production task approval pending.
+
+## Ordinary steps · 2026-12-16
+
+[R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
+tested five real project slices. All five missed changed state after
+the same error. Ordinary checks accepted the Python and clean TypeScript
+edits. A prior TypeScript build left an extra compiled test that reversed
+the verdict with matching declared hashes. Rust refused a rising count
+of unnoticed faults. Java exceeded the reference budget on the first
+history. JavaScript lacked a pack. No ordinary command supplied the
+independent observation and input needed for 6.1–6.2.
+
+Retain the separate evidence for four manually added regressions.
+Each caused two test refusals, allowed the original source to be
+restored and guarded, and exposed a stale source change to guard and
+record. Only Python also cleared the protection stage. No faulty
+revision was recorded. Keep the unjudged Java attempt separate from
+the later protected history, which reused partial reference outcomes.
+
+Close this bounded Group C study at **revise**. Require a clean build
+and evidence of the actual test set when reviewing the observation
+contract. Preserve existing mutation outcomes and publication checks.
+Do not extend an acceptance to the missing behaviour. Group D may
+independently probe a real crossing and reconcile costs and gaps
+across all five rows. Freeze both endpoints, transformations, caller,
+independent observations and a negative integration control first.
+No transfer of qualification, dependency approval or production tasks.
 
 ## Evidence to freeze before execution
 

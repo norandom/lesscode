@@ -4,9 +4,10 @@
 The [feasibility gate](prototype-gate.md) requires revision after
 [Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
-the [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
-and the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md).
-Groups C and D remain unrun. This proposal has
+the [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md),
+the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
+and [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md).
+Group D remains unrun. This proposal has
 no design, dependency, implementation or release approval.
 
 ## Overview
@@ -397,6 +398,7 @@ The following design-specific questions remain subject to the gate.
 | [R300](../../../docs/research/2026-12-16/11-bindings-and-effects.md) reproduced six equal errors with different state. A single observed dispatch missed an alternative in each language. | Keep direct bindings, observed providers and unresolved choices separate. Require the caller-visible state after an error and evidence of the preceding write. Manual probes leave 9.6 and 9.7 open. | Resolution, observation, qualification |
 | [R301](../../../docs/research/2026-12-16/12-native-observation-consumers.md) distinguished ordered arrays but lost provider and consequence fields in a legacy gap. | Reuse structural comparison on supplied histories. Check the dependent gap and the expected run separately. Keep the existing declaration and threshold decoder strict. | Observation, workflow, qualification |
 | [R302](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md) kept a concrete refusal alongside an unavailable obligation only with explicit precedence. | Preserve separate check outcomes and refuse on a validated difference. Withhold a concrete finding when its own input or run is invalid. The research controller and solver label cannot supply the production contract. | Workflow, observation, qualification |
+| [R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md) found equal unnoticed counts despite cursor and alias changes. An old emitted test reversed one verdict with matching declared inputs. | Preserve mutation checks and require independent observations. Verify which tests actually executed against a clean build. Keep the affected claim open if the executed set cannot be established. | Execution, checking and publication |
 | The existing driver accepts one language per run. Requirement 7 needs a real crossing. | Retain one language per run and verify a separately observed integrated path. Challenge conflicting scopes and incomplete crossings. | Planning, checking and reporting |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
