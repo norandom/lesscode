@@ -1,0 +1,53 @@
+{
+  "py": {
+    "use": "src/itsdangerous/serializer.py:336",
+    "name": "want_bytes",
+    "definition": "src/itsdangerous/encoding.py:11",
+    "other": "src/observe.py:6",
+    "basis": "relative import at serializer.py:7 and profile",
+    "dispatch": "src/itsdangerous/serializer.py:341",
+    "providers": ["Signer.unsign", "TimestampSigner.unsign", "Other.unsign"],
+    "affects": "result or BadSignature"
+  },
+  "ts": {
+    "use": "src/v4.ts:15",
+    "name": "rng",
+    "definition": "src/rng.ts:6",
+    "other": "src/rng-browser.ts:9",
+    "basis": "NodeNext resolution and emitted stack",
+    "dispatch": "src/v4.ts:15",
+    "providers": ["zeros", "ones"],
+    "affects": "first destination byte"
+  },
+  "js": {
+    "use": "src/v4.js:7",
+    "name": "rng",
+    "definition": "src/rng.js:6",
+    "other": "src/rng-browser.js:9",
+    "basis": "relative ESM import and stack under module marker",
+    "dispatch": "src/v4.js:7",
+    "providers": ["zeros", "ones"],
+    "affects": "first destination byte"
+  },
+  "java": {
+    "use": "src/main/java/org/apache/commons/csv/Lexer.java:107",
+    "name": "getCurrentLineNumber",
+    "definition": "src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java:75",
+    "other": "src/main/java/org/apache/commons/csv/CSVParser.java:541",
+    "also": "src/main/java/org/apache/commons/csv/Lexer.java:106",
+    "basis": "javap final receiver and ()J",
+    "dispatch": "Observe.java:17",
+    "providers": ["StringReader.read", "Broken.read"],
+    "affects": "exception detail and public line"
+  },
+  "rs": {
+    "use": "src/bits.rs:324",
+    "name": "length_bits_count",
+    "definition": "src/types.rs:217",
+    "other": "src/observe.rs:10",
+    "basis": "MIR Mode receiver under no features",
+    "dispatch": "src/observe.rs:18",
+    "providers": ["Bits::push_alphanumeric_data", "Bits::push_byte_data"],
+    "affects": "error variant and bit state"
+  }
+}
