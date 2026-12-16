@@ -771,3 +771,18 @@ seven different gaps. Each rule used 15 changes. After inspecting the
 survivors, 15 extra tests exposed three more native cases. Keep those
 results separate. The outcome supports testing a fixed mix. It confers
 no production approval, solver qualification or general ranking.
+
+### SG61 · Mixed QR mutations · 2026-12-16
+
+**Reject the fixed split for this operation.** The
+[protocol](../../../docs/research/2026-12-16/sg61/protocol.md)
+required more distinct findings overall and no loss in either round.
+In [R295](../../../docs/research/2026-12-16/06-mixed-qr-mutations.md),
+each strategy used 12 changes to the alphanumeric writer and helpers in
+the Rust library `qrcode`. Incrementing returned integers exposed seven
+missed punctuation errors, the fixed mix exposed three of those and
+native changes alone exposed none. The 12 mixed runs repeated selected
+changes. Seven new tests caught all seven errors. Out-of-alphabet
+diagnostics earned no credit. Keep the integer rule for research here.
+A smaller test covering the entire alphabet could be evaluated against
+fresh changes. No general ranking or production approval follows.

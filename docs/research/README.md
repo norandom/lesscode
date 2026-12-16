@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R294 Matched date conversions (2026-12-16)
+## Latest · R295 Mixed QR mutations (2026-12-16)
+
+The [QR encoding experiment](2026-12-16/06-mixed-qr-mutations.md)
+gave each strategy 12 changes. Incrementing returned integers exposed
+seven punctuation errors missed by the original tests. An equal mix
+of native and integer changes exposed three of those seven. Native
+changes alone exposed none. Seven new assertions caught all seven.
+
+## R294 Matched date conversions (2026-12-16)
 
 The [httpdate comparison](2026-12-16/05-matched-date-conversions.md)
 tested 15 changes per rule across three date formats. Changing returned
