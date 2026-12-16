@@ -22,3 +22,16 @@ run to configured inputs and the test glob is expanded later by the
 shell. This is a counterexample to inferring a test list from an
 accepted verdict, without a change in observed fault counts. Stop
 that inference. Keep the remaining controls as separate diagnostics.
+
+## Stale and reset · 20:11
+
+Both candidate workers tried the stale regression twice and refused
+the faulty edit. Moving the regression aside restored the clean verdict.
+All three accepted verdict files were identical. Stop any interpretation
+of the reset as a product repair. Only the test set was restored.
+
+The first offline audit mistakenly expected no mutation rows on a
+void run. The receipt carried all 20 reused rows and zero new worker
+mutations. Require both the void condition and those markers for this
+replay. Preserve the failed assertion and earlier script. No execution
+or acceptance criteria changed. Do not count those rows as fresh work.

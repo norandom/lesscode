@@ -1,0 +1,8 @@
+clean accepted 8 unchanged emits, 32 different v4 emits, ['dist/src/test/v4.test.js']
+silent accepted 8 unchanged emits, 0 different v4 emits, ['dist/src/test/retired.test.js', 'dist/src/test/v4.test.js']
+stale refused 8 unchanged emits, 0 different v4 emits, ['dist/src/test/failure.test.js', 'dist/src/test/v4.test.js']
+reset accepted 8 unchanged emits, 0 different v4 emits, ['dist/src/test/v4.test.js']
+base exit 0 18 covered modules daa130ca926ffac9d538d47e82c7b9bbbd894006ab8a90dead255c21c58233cb
+changed exit 0 18 covered modules 9095c4df1922bb4e0d10b204558651c9ea859e97f96e00f368037e34807dbf65
+missing exit 1 0 covered modules unresolved
+repair exit 0 18 covered modules daa130ca926ffac9d538d47e82c7b9bbbd894006ab8a90dead255c21c58233cb

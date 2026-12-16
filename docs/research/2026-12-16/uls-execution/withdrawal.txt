@@ -1,0 +1,12 @@
+verify/logs/silent/1797451825770527590/v8/coverage-201-1797451826081-0.json
+clean accepted 8 unchanged emits, 32 different v4 emits, ['dist/src/test/v4.test.js']
+Traceback (most recent call last):
+  File "/kit/audit.py", line 203, in <module>
+    steps()
+  File "/kit/audit.py", line 129, in steps
+    call, executed = observe(path.parent, outer)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/audit.py", line 61, in observe
+    assert loaded and {pid for pid, _ in loaded} <= covered, (path, "missing coverage")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (PosixPath('logs/silent/1797451825770527590'), 'missing coverage')
