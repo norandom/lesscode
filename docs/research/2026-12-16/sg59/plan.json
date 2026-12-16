@@ -1,0 +1,21 @@
+{
+  "language": "rust",
+  "source_root": "/trial/keys",
+  "files": ["src/code.rs", "src/composition.rs", "src/key.rs", "src/key_state.rs",
+            "src/keyboard_event.rs", "src/lib.rs", "src/location.rs", "src/modifiers.rs",
+            "src/named_key.rs", "src/shortcuts.rs", "src/webdriver.rs"],
+  "functions": {
+    "src/code.rs": [], "src/composition.rs": [], "src/key.rs": ["legacy_keycode"],
+    "src/key_state.rs": [], "src/keyboard_event.rs": [], "src/lib.rs": ["first_char"],
+    "src/location.rs": [], "src/modifiers.rs": [], "src/named_key.rs": [],
+    "src/shortcuts.rs": [], "src/webdriver.rs": []
+  },
+  "test": ["sh", "-c", "touch src/key.rs src/lib.rs && cargo nextest run --locked --offline --all-features --color never --no-fail-fast && cargo test --locked --offline --all-features --doc"],
+  "workers": 1,
+  "timeout_floor_s": 30,
+  "timeout_ceiling_s": 120,
+  "exclusions": ["target"],
+  "invalid_output_patterns": ["could not compile", "error[E"],
+  "runner_evidence_patterns": ["Starting ", "Summary ["],
+  "error_output_patterns": ["memory allocation of", "found invalid metadata files"]
+}

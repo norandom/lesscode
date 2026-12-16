@@ -745,3 +745,16 @@ the ordinary step accepted each faulty refactoring. With the shared
 test it refused both and accepted the clean change. Keep the protected
 SG57 reduction. The controls were disclosed. No input generation,
 solver transfer, production change or phase approval follows.
+
+### SG59 · Returned key codes · 2026-12-16
+
+**Feasible on this method. Revise before production.** The
+[protocol](../../../docs/research/2026-12-16/sg59/protocol.md) required
+a new source fault that passed the original tests, changed a public
+key code and failed a regression test on replay.
+[R293](../../../docs/research/2026-12-16/04-returned-key-codes.md)
+confirmed 31 such changes in the Rust library `keyboard-types`.
+The ordinary planner generated one helper change with no observed
+effect. The local rule used 31 changes. Keep the extra work visible.
+No blinded comparison, solver result, production operator or approval
+change follows. The previous terminal colour controls stayed separate.

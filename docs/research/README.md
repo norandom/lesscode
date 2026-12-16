@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R292 Terminal colour faults (2026-12-16)
+## Latest · R293 Returned key codes (2026-12-16)
+
+The [keyboard-types experiment](2026-12-16/04-returned-key-codes.md)
+changed 31 numbers returned by a Rust key conversion method, one at
+a time. Each change passed the original suite and altered a public
+result. One regression test caught all 31. Ordinary planning changed
+only a helper's error message. The two approaches used different
+numbers of executions.
+
+## R292 Terminal colour faults (2026-12-16)
 
 The [follow-up on the Rust library `colored`](2026-12-16/03-terminal-colour-faults.md)
 found that ordinary planning missed two known errors in terminal colour
