@@ -1,0 +1,19 @@
+base 0 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+base 1 0 79d4db4c-73a9-5cec-bd37-4fc862e2120d
+base 2 0 ddd040ad-863e-5031-a4aa-df5d2da6056d
+base 3 1 Invalid UUID
+equivalent 0 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+equivalent 1 0 79d4db4c-73a9-5cec-bd37-4fc862e2120d
+equivalent 2 0 ddd040ad-863e-5031-a4aa-df5d2da6056d
+equivalent 3 1 Invalid UUID
+fault 0 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+fault 1 0 79d4db4c-73a9-5cec-bd37-4fc862e2120d
+fault 2 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+fault 3 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+repair 0 0 cfbff0d1-9375-5685-968c-48ce8b15ae17
+repair 1 0 79d4db4c-73a9-5cec-bd37-4fc862e2120d
+repair 2 0 ddd040ad-863e-5031-a4aa-df5d2da6056d
+repair 3 1 Invalid UUID
+missing handler: unresolved, isolated syntax and suite pass
+15 of 15 A2 command, exit and byte comparisons match
+JS launcher unsupported, TS barrel refused, Node subset has no handler edge
