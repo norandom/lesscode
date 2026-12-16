@@ -1,6 +1,14 @@
 # Research log
 
-## Latest · R290 Installed Rust trial thresholds (2026-12-16)
+## Latest · R291 Independent Rust palette (2026-12-16)
+
+The [colored trial](2026-12-16/02-independent-palette.md) removed
+532 production tokens across six modules. Both versions matched every
+RGB fallback input. A new test caught two errors that the original suite
+missed. Including the test and its registration, the crate grew by 49
+physical lines. The ordinary guard passed. Solver transfer remains open.
+
+## R290 Installed Rust trial thresholds (2026-12-16)
 
 The [installed Linux x64 CLI](2026-12-16/01-installed-thresholds.md)
 caught an exit change from 0 to 3 after seven ordinary checks passed.

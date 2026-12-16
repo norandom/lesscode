@@ -1,0 +1,19 @@
+{
+  "language": "rust",
+  "source_root": "/trial/repo",
+  "env": {"CLICOLOR_FORCE": "1", "COLORTERM": "truecolor"},
+  "files": ["src/color.rs", "src/control.rs", "src/customcolors.rs", "src/error.rs", "src/lib.rs", "src/style.rs"],
+  "functions": {
+    "src/color.rs": ["truecolor_support", "to_fg_str", "to_bg_str", "closest_color_euclidean", "into_truecolor"],
+    "src/control.rs": [], "src/customcolors.rs": [], "src/error.rs": [], "src/lib.rs": [], "src/style.rs": []
+  },
+  "test_paths": ["tests/", "src/snapshots/"],
+  "test": ["sh", "-c", "touch src/color.rs && exec cargo nextest run --color never --locked --offline --test-threads 4 --no-fail-fast"],
+  "workers": 1,
+  "timeout_floor_s": 30,
+  "timeout_ceiling_s": 180,
+  "exclusions": ["target"],
+  "invalid_output_patterns": ["could not compile", "error[E"],
+  "runner_evidence_patterns": ["Starting ", "Summary ["],
+  "error_output_patterns": ["memory allocation of", "found invalid metadata files"]
+}

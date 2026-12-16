@@ -715,3 +715,21 @@ and phase approvals keep their own gates. Production tasks stay closed.
 The [owner review](research-loop.md#owner-review-after-sg56) subsequently
 authorized generation of the [bounded tasks](tasks.md). Their execution
 requires task approval. The prototype decision and exclusions are unchanged.
+
+### SG57 · Independent Rust palette · 2026-12-16
+
+The [frozen protocol](../../../docs/research/2026-12-16/sg57/protocol.md)
+tests whether paired terminal codes and an ordered palette can remove
+at least 400 tokens across a complete independent crate. Require the
+ordinary tests, fault checks and public observations. The threshold
+observer does not model this operation. No SG56 approval transfers.
+
+**Accept the isolated reduction. Keep solver transfer at revise.**
+[R291](../../../docs/research/2026-12-16/02-independent-palette.md)
+removed 532 of 7,665 production tokens. The ordinary workflow detected
+all 15 baseline and 19 candidate faults and passed committed guard.
+Two additional manual faults survived until a shared regression test
+was added. Direct fallback observations covered all RGB triples. The
+test and its registration cost 142 lines against 93 production lines
+removed. This evidence supports neither an automatic solver comparison
+nor adoption. No phase approval changes.
