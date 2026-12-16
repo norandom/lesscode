@@ -370,6 +370,11 @@ fn required_check_keeps_ordinary_refusal_and_blocks_stale_publication() {
     assert_eq!(verdict["comparison"]["status"], "pending");
     assert!(verdict["reasons"].to_string().contains("outside the scope"));
     assert!(verdict["reasons"].to_string().contains("obligation.json"));
+    #[cfg(not(target_arch = "x86_64"))]
+    assert!(verdict["comparison"]["reason"]
+        .as_str()
+        .unwrap()
+        .contains("reviewed trial checks require Linux x64"));
     verdict["result"] = json!("accepted");
     repo.write(path, &verdict.to_string());
     let (rc, message) = repo.cli(
@@ -398,6 +403,11 @@ fn check_recomputes_frozen_inputs_and_obligation_even_after_refusal() {
         );
         assert_eq!(rc, Some(1), "{output}");
         assert!(output.contains(reason), "{output}");
+        #[cfg(not(target_arch = "x86_64"))]
+        assert!(
+            output.contains("reviewed trial checks require Linux x64"),
+            "{output}"
+        );
     };
     check("uncovered plan");
     let file = repo.work.join("obligation.json");

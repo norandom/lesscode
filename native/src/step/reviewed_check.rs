@@ -146,10 +146,14 @@ fn compare(
     _: &Context,
     _: &Path,
     _: &mut Verdict,
-    _: Result<std::path::PathBuf, String>,
+    planned: Result<std::path::PathBuf, String>,
     _: &mut Value,
 ) -> Result<(), String> {
-    Err("reviewed trial checks require Linux x64".into())
+    let platform = "reviewed trial checks require Linux x64";
+    Err(match planned {
+        Err(reason) => format!("{reason} ({platform})"),
+        Ok(_) => platform.into(),
+    })
 }
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
