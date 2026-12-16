@@ -1,0 +1,10 @@
+clean warm accepted matched 40 32 0 51.63
+clean silent accepted matched 8 0 20 16.08
+clean stale accepted matched 8 0 20 16.13
+clean added refused matched 7 0 0 14.83
+clean fixed accepted matched 24 16 0 34.27
+list warm accepted matched 40 32 0 52.18
+list silent accepted matched 8 0 20 16.1
+list stale accepted matched 8 0 20 17.2
+list added refused matched 8 0 0 16.13
+list fixed accepted matched 24 16 0 34.36
