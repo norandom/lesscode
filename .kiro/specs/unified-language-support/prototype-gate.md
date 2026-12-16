@@ -1,7 +1,9 @@
 # Feasibility gate for unified language support
 
-**Revise · 2026-12-16.** [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md)
-closes the Group A inventory. Groups B–D remain unrun.
+**Revise · 2026-12-16.** After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
+[Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
+found six pre-error differences and five divergent dispatches. Native
+qualification remains open in all five rows. Groups C and D remain unrun.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
@@ -59,6 +61,33 @@ identifies an initial Commons CSV path. Select stateful cases for the
 remaining targets and a divergent unresolved dispatch before freezing
 the next protocol. A missed effect or an unsupported minimum case keeps
 that target open. No production task generation follows from Group A.
+
+## Group B disposition · 2026-12-16
+
+The [frozen protocol](../../../docs/research/2026-12-16/uls-b/protocol.md)
+tested the same five projects. [Native scopes](../../../docs/research/2026-12-16/uls-b/scope.md)
+reproduced A. Four new scopes had competing edges or missed the call.
+JavaScript remained unavailable. Python explicitly required review.
+None identified the alternatives with a refusal tied to the affected
+observation. No complete native verdict or false acceptance was observed.
+
+The [separate executions](../../../docs/research/2026-12-16/uls-b/effects.md)
+distinguished each omission. These manually selected bindings, probes
+and traces supply controls for 9.6 and 9.7. They cannot close either
+criterion. Preserve the difference between package and public state in
+Java and between the default and supplied bytes paths in both uuid rows.
+
+Revise B before advancing the mechanism to ordinary checked changes.
+Can an existing evidence consumer take a located binding and ordered
+observations without a per-edit translation, preserve unresolved
+alternatives and withhold the dependent result even after one good
+sample? Start by tracing what the current consumer loses. Use the
+aliased Python import and the TypeScript erased import as additional
+controls. Carry forward all six omissions, the competing names and the
+five alternate providers. Reject a design that promotes name edges or
+observed calls to proof, drops a required event or accepts a substituted
+arm. Freeze that revised question and costs before a new trial. No
+production design, dependency or task approval follows.
 
 ## Evidence to freeze before execution
 

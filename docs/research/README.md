@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R299 Language alignment on real code (2026-12-16)
+## Latest · R300 Binding and effects before errors (2026-12-16)
+
+The [five-language study](2026-12-16/11-bindings-and-effects.md)
+found six edits that preserved an error and changed the state a caller
+could read afterward. Each dispatch had a second outcome. The
+[gate](../../.kiro/specs/unified-language-support/prototype-gate.md)
+remains at revise because ordinary commands lack the required evidence.
+
+## R299 Language alignment on real code (2026-12-16)
 
 The [Group A inventory](2026-12-16/10-language-alignment-inventory.md)
 reproduced 20 commands across five languages. The TypeScript package
