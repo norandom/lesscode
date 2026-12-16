@@ -486,3 +486,7 @@ mod matrix;
 #[cfg(target_arch = "x86_64")]
 #[path = "threshold_compat.rs"]
 mod compat;
+
+#[cfg(target_arch = "x86_64")]
+#[path = "threshold_cost.rs"]
+mod cost;

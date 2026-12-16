@@ -137,11 +137,25 @@ pub(super) fn check(repo: &Repo, result: i32, status: &str) -> Value {
 #[test]
 #[ignore = "requires offline project builds and pinned SG56_Z3"]
 fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
+    reviewed_literal(false);
+}
+
+#[cfg(target_arch = "x86_64")]
+#[test]
+#[ignore = "requires installed SG56_PACKAGE, SG56_Z3 and fresh SG56_OUT"]
+fn installed_literal_and_two_repairs() {
+    assert!(std::env::var_os("SG56_PACKAGE").is_some());
+    assert!(super::installed::output().is_dir());
+    reviewed_literal(true);
+}
+
+#[cfg(target_arch = "x86_64")]
+fn reviewed_literal(publish: bool) {
     let trial = super::effects::project();
     let original = super::snapshot(&trial.0, super::BASE);
     let repair = super::snapshot(&trial.0, super::REPAIR);
     let fault = super::snapshot(&trial.0, super::LITERAL);
-    let repo = planned(&trial.0);
+    let mut repo = planned(&trial.0);
     repo.commit(&[("src/measure.rs", &fault)], "literal");
     let v = check(&repo, 1, "sat");
     let checks = v["checks"].as_array().unwrap();
@@ -172,14 +186,17 @@ fn reviewed_check_refuses_an_ordinary_green_literal_fault() {
     assert_eq!(handoff["witnesses"][0]["first"], cmp["first"]);
     assert_eq!(handoff["decision"]["action"], "repair");
     eprintln!("handoff {handoff}");
-    if std::env::var_os("SG56_OUT").is_some() {
+    if publish {
         super::installed::literal(&repo, cmp, &run);
     }
-    protect_and_repair(repo, cmp, &original, &repair);
+    let fixed = protect_and_repair(&mut repo, cmp, &original, &repair);
+    if publish {
+        publish_twice(&repo, &fixed);
+    }
 }
 
 #[cfg(target_arch = "x86_64")]
-fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str) {
+fn protect_and_repair(repo: &mut Repo, cmp: &Value, original: &str, repair: &str) -> Value {
     let pin = repo.git(&["show", &format!("{}:tests/measure.rs", super::PIN)]) + "\n";
     fs::remove_file(repo.dir.join(".kiro/specs/share/verdict.json")).unwrap();
     repo.commit(&[("src/measure.rs", original)], "restore");
@@ -210,13 +227,13 @@ fn protect_and_repair(mut repo: Repo, cmp: &Value, original: &str, repair: &str)
     assert_eq!(proof["control"]["exit"], 100);
     eprintln!("pin control {}", proof["control"]);
     repo.commit(&[("src/measure.rs", repair)], "repair");
-    qualify_repair(repo, cmp, protection);
+    qualify_repair(repo, cmp, protection)
 }
 
 #[cfg(target_arch = "x86_64")]
-fn qualify_repair(repo: Repo, cmp: &Value, protection: &Value) {
-    let fixed = check(&repo, 0, "bounded_unsat");
-    verify_protected_runs(&repo, &fixed["comparison"]);
+fn qualify_repair(repo: &Repo, cmp: &Value, protection: &Value) -> Value {
+    let fixed = check(repo, 0, "bounded_unsat");
+    verify_protected_runs(repo, &fixed["comparison"]);
     let retry = &fixed["comparison"]["handoff"];
     eprintln!("repair {retry}");
     assert_eq!(retry["prior_refusal"], cmp["run"]);
@@ -228,16 +245,19 @@ fn qualify_repair(repo: Repo, cmp: &Value, protection: &Value) {
     assert_eq!(retry["cost"]["scope"]["nodes"]["delta"], -17);
     assert_eq!(retry["cost"]["target"]["tokens"]["delta"], -42);
     assert_eq!(retry["pending"], json!([]));
-    verify_bundle(&repo, &fixed);
-    if std::env::var_os("SG56_OUT").is_some() {
-        super::installed::publish(&repo, "repair", &fixed);
-        let repeat = check(&repo, 0, "bounded_unsat");
-        assert_eq!(repeat["revision"], fixed["revision"]);
-        assert_ne!(repeat["comparison"]["run"], fixed["comparison"]["run"]);
-        verify_protected_runs(&repo, &repeat["comparison"]);
-        verify_bundle(&repo, &repeat);
-        super::installed::publish(&repo, "repeat", &repeat);
-    }
+    verify_bundle(repo, &fixed);
+    fixed
+}
+
+#[cfg(target_arch = "x86_64")]
+fn publish_twice(repo: &Repo, fixed: &Value) {
+    super::installed::publish(repo, "repair", fixed);
+    let repeat = check(repo, 0, "bounded_unsat");
+    assert_eq!(repeat["revision"], fixed["revision"]);
+    assert_ne!(repeat["comparison"]["run"], fixed["comparison"]["run"]);
+    verify_protected_runs(repo, &repeat["comparison"]);
+    verify_bundle(repo, &repeat);
+    super::installed::publish(repo, "repeat", &repeat);
 }
 
 #[cfg(target_arch = "x86_64")]

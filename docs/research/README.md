@@ -1,6 +1,14 @@
 # Research log
 
-## Latest · R289 Trial threshold transfer (2026-12-15)
+## Latest · R290 Installed Rust trial thresholds (2026-12-16)
+
+The [installed Linux x64 CLI](2026-12-16/01-installed-thresholds.md)
+caught an exit change from 0 to 3 after seven ordinary checks passed.
+Two independent checks accepted the same protected repair across 4,109
+cases. All 20 publication challenges were refused. The model edit saved
+22 tokens and 17 nodes, a marginal result.
+
+## R289 Trial threshold transfer (2026-12-15)
 
 [The reviewed threshold trial](2026-12-15/14-threshold-transfer.md)
 passed the prototype gate for one bounded Rust workflow on Linux x64.

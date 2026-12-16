@@ -15,7 +15,7 @@ type LesscodeCi struct{}
 // Use Check to enforce the recorded result.
 func (m *LesscodeCi) Evidence(
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/research/2026-12-15/sg56/domain.rs", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/check_sg56.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/research/2026-12-15/sg56/domain.rs", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) *dagger.Directory {
@@ -36,6 +36,7 @@ func (m *LesscodeCi) Evidence(
 		// The seam: its source scan, and the guide optimiser's dependency on it.
 		WithDirectory("/workspace/model", source.Directory("model")).
 		WithFile("/workspace/tools/check_native.sh", source.File("tools/check_native.sh")).
+		WithFile("/workspace/tools/check_sg56.sh", source.File("tools/check_sg56.sh")).
 		WithDirectory("/workspace/tools/guide-optimizer", source.Directory("tools/guide-optimizer")).
 		// The one document the optimiser's dry run reads.
 		WithFile("/workspace/docs/experiments/annotation-driver/pack-guide-v3.md", source.File("docs/experiments/annotation-driver/pack-guide-v3.md")).
@@ -49,6 +50,15 @@ func (m *LesscodeCi) Evidence(
 		// get the time of this run, so the core is built in every run; its dependencies stay built.
 		WithExec([]string{"find", "/workspace/native", "-path", "/workspace/native/target", "-prune", "-o", "-type", "f", "-exec", "touch", "{}", "+"}).
 		// The seam's and the guide optimiser's checks run in this job only; no other platform compiles the client library.
+		// Keep both experiment targets disposable, including the full model suite.
+		WithMountedTemp("/sg56").
+		WithMountedTemp("/workspace/model/target").
+		WithEnvVariable("CARGO_PROFILE_DEV_DEBUG", "0").
+		WithEnvVariable("CARGO_PROFILE_TEST_DEBUG", "0").
+		WithEnvVariable("CARGO_INCREMENTAL", "0").
+		// This isolated image must be able to run the entire lane without Python.
+		WithoutFile("/usr/bin/python3").
+		WithoutFile("/usr/bin/python3.11").
 		WithEnvVariable("LESSCODE_CHECK_SEAM", "1").
 		WithEnvVariable("LESSCODE_CHECK_SG56_INSTALL", "1").
 		WithWorkdir("/workspace").
@@ -60,7 +70,7 @@ func (m *LesscodeCi) Evidence(
 func (m *LesscodeCi) Check(
 	ctx context.Context,
 	// +defaultPath="/"
-	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/research/2026-12-15/sg56/domain.rs", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
+	// +ignore=["**", "!native/**", "!model/**", "!tools/check_native.sh", "!tools/check_sg56.sh", "!tools/install_nextest.sh", "!tools/guide-optimizer/**", "!docs/experiments/annotation-driver/pack-guide-v3.md", "!.kiro/vocabulary.toml", "!.kiro/complexity-budgets.json", "!docs/research/2026-12-15/sg56/receipts.tar.xz", "!docs/research/2026-12-15/sg56/domain.rs", "!docs/examples/report-set/**", "native/target/**", "model/target/**", "tools/guide-optimizer/target/**"]
 	source *dagger.Directory,
 	revision string,
 ) (string, error) {

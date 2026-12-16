@@ -7,13 +7,14 @@
 # Per-spec scope guards live in .kiro/specs/<spec>/breath.toml (mmhmem convention).
 
 [meta]
-updated = "2026-12-15"
-note = "Solution-first amendment + 2026-11-07 library/complexity audit supersede broad plans below: historical/deferred, not prerequisites. Current requirements replace N1-N10. No execution approved."
+updated = "2026-12-16"
+note = "SG56 covers the installed Linux x64 trial only. The 2026-11-07 audit and solution-first amendment supersede the historical plans below. Current requirements replace N1-N10. The deferred plans remain unapproved for execution."
 
 [[capabilities]]
 id = "sg56-bounded-thresholds"
 requirements = ["solver-guided-reduction/requirements.md: 1–3, 5.1, 5.2, 6.2, 8, 10"]
-planned_checks = ["native scope caps", "independent observer", "local solver preflight", "reviewed input closure", "required solver obligation", "retry invalidation and refusal history", "missed fault and repair", "12 record and 8 guard refusals", "installed workflow without Python"]
+scope = "Rust trial-counts-v1 on Linux x64, 4,109 enumerated cases, reviewed observer and local Z3, one trusted writer"
+verified_checks = ["native scope caps", "independent observer", "local solver preflight", "reviewed input closure", "required solver obligation", "retry invalidation and refusal history", "missed exit change and two bounded UNSAT attempts", "12 record and 8 guard refusals", "installed workflow without Python", "20-source cost and density audit"]
 test_paths = [
   "native/tests/threshold_workflow.rs",
   "native/tests/step_support/threshold.rs",
@@ -35,9 +36,20 @@ test_paths = [
   "native/src/step/guard.rs",
   "native/tests/step_guard.rs",
   "native/tests/step_support/threshold_publication.rs",
+  "native/tests/step_support/threshold_installed.rs",
+  "native/tests/step_support/threshold_matrix.rs",
+  "native/tests/step_support/threshold_compat.rs",
+  "native/tests/step_support/threshold_cost.rs",
+  "tools/check_sg56.sh",
+  "tools/check_native.sh",
+  ".dagger/main.go",
 ]
-status = "planned"
-evidence = ["docs/research/2026-12-15/14-threshold-transfer.md (research only)"]
+status = "verified"
+evidence = [
+  "docs/research/2026-12-15/14-threshold-transfer.md (prototype)",
+  "docs/research/2026-12-16/01-installed-thresholds.md",
+  "docs/evidence/sg56-linux-x64.json",
+]
 
 [[capabilities]]
 id = "native-core-agnostic-contract"

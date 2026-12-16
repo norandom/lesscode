@@ -1,0 +1,283 @@
+{
+  "scope": {
+    "cases": 4109,
+    "language": "rust",
+    "libafl": false,
+    "method": "enumeration",
+    "mixed_language": false,
+    "mutation_credit": false,
+    "observer": "trial-counts-v1",
+    "release": false,
+    "search_credit": false,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "source_manifest_sha256": "b5b2ae340e944cea5c88ab79a0527132a2245b70e3c5c05031a55699eaa681cc",
+  "package": "package /home/tester/.local/bin/lesscode-core SHA-256 076ff53f6a75d6800ab55ebeba74d98fea26685cde1fd8b87674f8d9013f03ba",
+  "first": {
+    "candidate": "859a8f8df1f0e2b4f14680a49ffceaa65b12be8a",
+    "checks": [
+      {
+        "name": "declaration and revisions",
+        "result": "pass"
+      },
+      {
+        "name": "changes stay in scope",
+        "result": "pass"
+      },
+      {
+        "name": "pins apart from the change",
+        "result": "pass"
+      },
+      {
+        "name": "size",
+        "result": "pass"
+      },
+      {
+        "name": "state frame",
+        "result": "pass"
+      },
+      {
+        "name": "tests and fault runs",
+        "result": "pass"
+      },
+      {
+        "name": "planted faults",
+        "result": "refused"
+      },
+      {
+        "name": "solver",
+        "result": "not_judged"
+      },
+      {
+        "name": "concrete replay",
+        "result": "refused"
+      }
+    ],
+    "differences": 7,
+    "solver": "pending",
+    "reasons": [
+      "src/measure.rs: verdict: unnoticed faults rise from 0 to 1: #7 line 103 swap:<=-><@103:11",
+      "src/measure.rs: functions could not be matched by name and the unnoticed faults of the file rise from 0 to 1",
+      "required solver \"pending\": ordinary checks did not pass, coverage gaps [null,null]",
+      "observable difference at input {\"Counts\":[1,0,0,0,0]}, \"verdict\" event null"
+    ]
+  },
+  "literal": {
+    "candidate": "497d0e264358c30b36edc1df0270ac045119b5f3",
+    "checks": [
+      {
+        "name": "declaration and revisions",
+        "result": "pass"
+      },
+      {
+        "name": "changes stay in scope",
+        "result": "pass"
+      },
+      {
+        "name": "pins apart from the change",
+        "result": "pass"
+      },
+      {
+        "name": "size",
+        "result": "pass"
+      },
+      {
+        "name": "state frame",
+        "result": "pass"
+      },
+      {
+        "name": "tests and fault runs",
+        "result": "pass"
+      },
+      {
+        "name": "planted faults",
+        "result": "pass"
+      },
+      {
+        "name": "solver",
+        "result": "refused"
+      },
+      {
+        "name": "concrete replay",
+        "result": "refused"
+      }
+    ],
+    "differences": 10,
+    "solver": "sat",
+    "reasons": [
+      "SAT, replayed input {\"Counts\":[1,0,0,1,1]}",
+      "observable difference at input {\"Counts\":[0,0,0,0,0]}, \"verdict\" event null"
+    ]
+  },
+  "witness": {
+    "case": {
+      "Counts": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "exits": [
+      0,
+      3
+    ]
+  },
+  "attempts": [
+    {
+      "candidate": "3a1730508c8a6d161c32087728a3f2dfcbdfb296",
+      "run": "517851bc8263c46ecda4ff501a96ca29358d50240c9e854e194642208c52d803",
+      "solver": "bounded_unsat",
+      "manifest_sha256": "94803073cf0a0382c78d91ef8e947cb19c22f9a1f98e50d8ef07eede7244d1da",
+      "verdict_sha256": "06cefa6c1a63132733b2134ab78ad48f584cec0435bc35bf931cd42a619db9fc",
+      "differences": 0,
+      "controls": {
+        "equivalent": 0,
+        "planted": 126
+      },
+      "query_sha256": "30b205ed6854eb086fa563349db672483f3a7d201eb35b735167279cc29d2617"
+    },
+    {
+      "candidate": "3a1730508c8a6d161c32087728a3f2dfcbdfb296",
+      "run": "cb444af1f066a5a06dffc07dd462a6e5e1282ac139b3b34c5828df969c1d0ea3",
+      "solver": "bounded_unsat",
+      "manifest_sha256": "4f4730f6de539512c895c87fe8c0b3240b4132ea1aa448930d58c94ded85b793",
+      "verdict_sha256": "6691402b6c8272755c57ec17c7a248b01168c25871c32a559d17c073f408b9a4",
+      "differences": 0,
+      "controls": {
+        "equivalent": 0,
+        "planted": 126
+      },
+      "query_sha256": "30b205ed6854eb086fa563349db672483f3a7d201eb35b735167279cc29d2617"
+    }
+  ],
+  "guards": [
+    {
+      "check": "repair",
+      "commit": "1f7370c746e7e3dd62f3a32c7fbddd8a1c5def09",
+      "run": "517851bc8263c46ecda4ff501a96ca29358d50240c9e854e194642208c52d803"
+    },
+    {
+      "check": "repeat",
+      "commit": "896446a099db5ed10e02310fc6b3262b8e35c16f",
+      "run": "cb444af1f066a5a06dffc07dd462a6e5e1282ac139b3b34c5828df969c1d0ea3"
+    }
+  ],
+  "refusals": [
+    "record repair-receipt absent step share: not recorded: missing evidence .kiro/specs/share/evidence.json.d/517851bc8263c46ecda4ff501a96ca29358d50240c9e854e194642208c52d803/manifest.json",
+    "record repair-query absent step share: not recorded: manifest differs from required receipts",
+    "record repeat-receipt absent step share: not recorded: missing evidence .kiro/specs/share/evidence.json.d/cb444af1f066a5a06dffc07dd462a6e5e1282ac139b3b34c5828df969c1d0ea3/manifest.json",
+    "record repeat-query absent step share: not recorded: manifest differs from required receipts",
+    "record missing 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: missing evidence .kiro/specs/share/evidence.json.d/cb444af1f066a5a06dffc07dd462a6e5e1282ac139b3b34c5828df969c1d0ea3/exchange/difference.txt",
+    "guard missing 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: missing committed evidence .kiro/specs/share/evidence.json.d/cb444af1f066a5a06dffc07dd462a6e5e1282ac139b3b34c5828df969c1d0ea3/exchange/difference.txt",
+    "record altered 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: manifest differs from required receipts",
+    "guard altered 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: manifest differs from required receipts",
+    "record substituted 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: manifest differs from required receipts",
+    "guard substituted 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: manifest differs from required receipts",
+    "record stale 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: changed or stale manifest",
+    "guard stale 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: changed or stale manifest",
+    "record fault 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: unverified solver exchange",
+    "guard fault 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: unverified solver exchange",
+    "record capture 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: manifest differs from required receipts",
+    "guard capture 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: manifest differs from required receipts",
+    "record previous f5c0f245c5621bd60c1c80c9758c87c159de35d5f10bcdd0655fc61e1acf5f87 step share: not recorded: changed or stale verdict",
+    "guard previous f5c0f245c5621bd60c1c80c9758c87c159de35d5f10bcdd0655fc61e1acf5f87 step/share: refused: changed or stale verdict",
+    "record interrupted 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step share: not recorded: required attempt did not complete",
+    "guard interrupted 0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5 step/share: refused: required attempt did not complete"
+  ],
+  "model": {
+    "before": {
+      "edges": 354,
+      "nodes": 22417,
+      "physical_lines": 4252,
+      "tokens": 28701
+    },
+    "after": {
+      "edges": 352,
+      "nodes": 22400,
+      "physical_lines": 4247,
+      "tokens": 28679
+    },
+    "density": "marginal"
+  },
+  "native": {
+    "baseline": "bd97e91",
+    "before": {
+      "tokens": 19583,
+      "lines": 2533,
+      "units": 1014,
+      "test_lines": 124,
+      "files": 15
+    },
+    "after": {
+      "tokens": 64788,
+      "lines": 7944,
+      "units": 3321,
+      "test_lines": 724,
+      "files": 39
+    },
+    "inventory": {
+      "total": 149,
+      "within_budget": 142,
+      "disposed": 7,
+      "exceeded": 0,
+      "unlisted": 0,
+      "missing": 0
+    },
+    "inventory_sha256": "b1decfbf0e1f4c46709bfae4780ffe89470f4cb5a7f3d112ef33cea2894b8b9a"
+  },
+  "sha256": {
+    "after-cost.json": "63b65007b9d70641412f1e40eed0d957cfaf74f2d20f0d6eef284faa19756ec3",
+    "before-cost.json": "708ef9457f6a9964327b0e09d734353159d7e2873b93851eb2475563b48d8d39",
+    "compatibility.exec.gz": "77fcb7851301983890f665bd918d39eee0def54cd53c07e105301f5d6632d090",
+    "compatibility.log": "103b3112e997c25916e62e6d5ec37cc8394b8ccee7276cbec918985dca84dd25",
+    "density.json": "8894ef66cad2cb2f32191043792bae41e399d8e66f90f3162a1edbb00c7f5bbd",
+    "fault.tar.gz": "19c17370f99b59ea6cc7c5f538ae3d936dac82814334c3e62720041e3f6891ce",
+    "first.json": "0769c24a2dfc59b1827806b840c8ec08449d606f31463174ef3e1b2b8387c4d0",
+    "first.log": "ae208da10a6acb01db1c300dca356d2cfc23ffe139370c040c2424e3f3f6cbd0",
+    "fixture-pin-first.log": "5eed8f51b12bf313d8fba787056b0ce5415cfac5555bea512c3318da59e7c855",
+    "fixture-pin-literal.log": "6ba06b32ec6fe2a55742cdf7ab975806a3049bb439169102765b02c6acf1268c",
+    "fixture-pin.log": "3c77799c802c9370ace52e760ec1f7063d9e8825b0b0c12099ea04fda5d0cad8",
+    "fixture-repair.log": "fec868def7a11f1a54ccbdf3f4d83bbe587e08f647731ac21d33c4aa1ddf2ccc",
+    "install.exec.gz": "fbb986a00d419d7eb3d8749fca10bf79500b37278fd6bdec419156fa815a15c9",
+    "install.log": "66204960f252da972cfb5b4f439eaf8d8b3f100a6a13a3758e0954c4ba57a144",
+    "legacy-plan.json": "06bb6a52e53e8bc2cdeb179f5ca2391a7c7cbdbc9fbbf2be1e64b95f85cb7f0a",
+    "legacy.jsonl": "e4d5f204c2dc37b95dbd0750af803df0b6353ec1b48b7b41c434b39a162f7325",
+    "literal.json": "181a48a1dd451015c125631d009952f7d39a88b9c5570e70f16af22a39b5f5f8",
+    "literal.log": "574c2f068c7de2dc21cb0a42f19dc0117afb46833caec06fed407f4fc2d275ab",
+    "missing-project.log": "fcbe7423c801676492623e3c703d8cdb894ed3201de73ce22fc3c0cbd87c144d",
+    "missing-solver.json": "d105713d64300596c650b5a7b12afc4e5f2efa9c9c8ba535e82a2288de71f431",
+    "original.log": "f2799337512c7086dae4110230df163abdc646ce31c10a046ca6e804c8389c10",
+    "package.txt": "cb2c75f4076fb0d4f6054d8bca7fb5746f551b15ef8a16717ca28e9ce3f7122c",
+    "pin-first.log": "52e5c566d7d99d32f3e646ceca1e54ef72196a2aed8d4c966c0d3bc484f4c4bc",
+    "pin-literal.log": "cc4149a9e55741401c77ecb2d5038b5ccb766b1d64c07b9459a53f2757055d08",
+    "pin.log": "b88770de1dd02497e3df5eac1acbfe4b46693aeafaeafbecf77d820ced82c20e",
+    "publication.exec.gz": "4c30eaeadef074f349883c29d9ea2afdfb8f781104655faabbef02127e3b2e7b",
+    "publication.log": "0402023954bc262807478f519b02e30ea069abaa88d27db4bdbbe6cd0ba863ae",
+    "refusals.log": "b5b39df6445228a361f35fe2a6825eabfde67227e25de8e9c757a26d2894e3e2",
+    "repair-scope.json": "309f094ed46215c6d3fd1588125d5dfdca3bf1aa3697dfe34ffa54791a195fab",
+    "repair.jsonl": "f5c0f245c5621bd60c1c80c9758c87c159de35d5f10bcdd0655fc61e1acf5f87",
+    "repair.log": "fc46a414ccd75cf79f43227485c8a671ec71be2dd84f07a5f2618fba97d0969d",
+    "repair.tar.gz": "1652ab9fef13be0b6bfbdd7cf4cfd9e7622d653bcf6412f0a161472e3d57706e",
+    "repeat-scope.json": "309f094ed46215c6d3fd1588125d5dfdca3bf1aa3697dfe34ffa54791a195fab",
+    "repeat.jsonl": "0f12e97c3802409435ea41ba10ab5afa9e2e94d995dd6d660be50d3637cf7de5",
+    "repeat.tar.gz": "f4acb7f07d85813a63838892f8e1eb0e7ab9a1a445df78f1d1845bb040f9705a",
+    "suites.exec.gz": "beb8235be31ab80ef5673c5a32d475f977e31726dcdd32f5e6e9c1981e82e9c3",
+    "suites.log": "1215826af8bdd0cb1de9841b0d112459af65153dca63580b35b5980bba4cd65a",
+    "workflow.exec.gz": "70819bba56c8249d55f5526d85d81c88903c5c16603fb859827c855a04ffa2fa",
+    "workflow.log": "de6cb08b765617a97ae29ec4ab9f2c128b38edc5ec6c352d3cccb7649ebdf275"
+  },
+  "linux": {
+    "environment": "local Dagger",
+    "native_passed": 740,
+    "native_skipped": 31,
+    "installed_passed": 10,
+    "model_passed": 124,
+    "optimizer_dry_runs": [
+      "gepa",
+      "mipro"
+    ],
+    "hosted": false
+  }
+}

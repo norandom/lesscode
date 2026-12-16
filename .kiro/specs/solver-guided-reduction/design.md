@@ -13,7 +13,9 @@ The owner selected these five decisions on 2026-12-15 after the
 [SG56 review](research-loop.md#group-review-after-sg56). This revision
 narrows the first delivery of the 2026-12-14 design. The
 [prototype decision](prototype-gate.md#sg56-decision--2026-12-15) covers
-the experiment. The installed workflow still needs qualification.
+the experiment. [R290](../../../docs/research/2026-12-16/01-installed-thresholds.md)
+records the installed qualification on Linux x64. The partial and deferred
+criteria in the traceability table remain open.
 
 | Decision | Consequence for the agent |
 | --- | --- |
@@ -124,6 +126,10 @@ with that input, outside the installed core.
 | Qualification | `native/tests/step_support/threshold_publication.rs` | Replay publication against the sealed CLI checkout |
 | Qualification | `native/tests/step_support/threshold_matrix.rs` | Verify twenty installed publication refusals against the two saved selections |
 | Qualification | `native/tests/step_support/threshold_compat.rs` | Check installed compatibility, unavailable tools and the bounded report |
+| Qualification | `native/tests/step_support/threshold_cost.rs` | Measure the complete reviewed replacement and check density |
+| Qualification | `native/tests/fixtures/sg56/full.tar.xz` | Frozen project and native path dependency from 5140161 for offline checks |
+| Qualification | `tools/check_sg56.sh` | Stage and trace the isolated installation and project tests |
+| Qualification | `native/.config/nextest.toml` | Bound the two-check and three-check workflows separately |
 | Qualification | `native/tests/fixtures/sg56/ledger.jsonl` | Four historical entries from 5140161 for the compatibility check |
 | Qualification | `native/tests/step_support/threshold_build.rs` | Exercise isolated builds, repeated execution and input or binary substitution |
 | Qualification | `native/tests/step_support/threshold_capture.rs` | Compare diagnostic bytes and every observed record against the frozen trial |

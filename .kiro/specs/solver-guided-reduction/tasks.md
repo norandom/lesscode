@@ -186,7 +186,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Publication_
     - _Requirements: 5.1, 10.4_
 
-- [ ] 7. Qualify the installed Linux x64 workflow
+- [x] 7. Qualify the installed Linux x64 workflow
   - [x] 7.1 Integrate the missed-fault and repair replay
     - Drive the installed step commands on the reviewed history. Confirm the literal fault passes 18 original tests and seven ordinary checks before the required solver criterion refuses it.
     - Reproduce the exit change from 0 to 3 on the one-trial witness. Confirm the first fault also fails mutation. Both faults fail the new regression before solving.
@@ -208,7 +208,7 @@ from setup, the package, execution, verification and fallback paths.
     - _Boundary: Qualification_
     - _Depends: 1.4, 3.3_
     - _Requirements: 1.4, 4.1, 4.2, 4.3, 5.2, 6.1, 6.2, 6.3, 6.4, 7.1, 7.2, 9.1, 9.2_
-  - [ ] 7.4 Integrate the final evidence and cost audit into Linux CI
+  - [x] 7.4 Integrate the final evidence and cost audit into Linux CI
     - Run the installed checks through the existing Dagger lane. Retain control outcomes, check attempts, package contents, process evidence and all refusal results. A missing result fails the lane.
     - Audit the frozen cost fixture against the complete 20-source model diff including five callers. Reproduce 22 fewer tokens and 17 fewer nodes with the existing metrics and report density as marginal. Keep fixture and native costs separate.
     - Audit the complete shared native change and retained receipts. Record verified evidence in the breadth map. Keep hosted jobs and release decisions separate from Linux evidence.
