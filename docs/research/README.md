@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R305 Identical verdicts covered different test files (2026-12-16)
+## Latest · R306 A clean build passed with a required test missing (2026-12-16)
+
+The [test selection study](2026-12-16/17-test-selection.md) found
+that a source list stopped a missing output on both TypeScript
+workers. Both direct runners passed a duplicate suite at the required
+path. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#test-selection--2026-12-16)
+keeps content and execution evidence open.
+
+## R305 Identical verdicts covered different test files (2026-12-16)
 
 The [execution study](2026-12-16/16-executed-tests-and-modules.md)
 found ten and twenty passing tests under identical verdict bytes.

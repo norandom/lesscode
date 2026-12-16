@@ -97,6 +97,13 @@ and loading without evaluation. This leaves ordinary test identity
 open for TypeScript and provides no JavaScript pack or native mixed
 publication. Preserve the earlier rows and their limits.
 
+[R306](../../../docs/research/2026-12-16/17-test-selection.md)
+found that a source-derived list rejected a missing TypeScript test
+that a clean build silently omitted. Both direct runners accepted
+the wrong contents at a required path. This narrows the evidence to
+file selection in one compiler layout. Ordinary execution identity
+and all five language qualifications remain open.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

@@ -7,8 +7,9 @@ The [feasibility gate](prototype-gate.md) requires revision after
 the [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md),
 the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md),
 [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md),
-[Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md)
-and the [execution study](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md).
+[Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md),
+the [execution study](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md)
+and the [selection study](../../../docs/research/2026-12-16/17-test-selection.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
 keeps every qualification open. This proposal has
 no design, dependency, implementation or release approval.
@@ -263,6 +264,14 @@ the stronger claim. Preserve a gap when the originating attempt cannot
 be identified. The Node observations are external feasibility evidence.
 No production instrumentation or new receipt format is selected.
 
+Derive the expected tests independently of the files left in a worker.
+If a required output is absent, stop before invoking the test command
+and name the missing file. Preserve this distinction from an assertion
+failure. A matching name can still refer to a different suite. Keep
+the contents and execution claims open when only names were checked.
+The [selection comparison](prototype-gate.md#test-selection--2026-12-16)
+covers a single TypeScript output layout.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -426,6 +435,7 @@ The following design-specific questions remain subject to the gate.
 | [R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md) found equal unnoticed counts despite cursor and alias changes. An old emitted test reversed one verdict with matching declared inputs. | Preserve mutation checks and require independent observations. Verify which tests actually executed against a clean build. Keep the affected claim open if the executed set cannot be established. | Execution, checking and publication |
 | [R304](../../../docs/research/2026-12-16/15-real-command-boundary.md) showed two changed command outcomes despite passing isolated controls. A missing handler still allowed the library suite to pass. | Retain per-language evidence. Require the actual integrated path with both endpoints, transformations and ordered observations before a joint decision. | Planning, checking and reporting |
 | [R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md) found identical accepted verdicts for different tests and a loaded launcher with no evaluation. | Preserve declared input identities and require distinct evidence for actual execution. Reused classifications may coexist with a void run. | Execution, reuse, replay and guard |
+| [R306](../../../docs/research/2026-12-16/17-test-selection.md) found that a clean glob silently omitted a test. Both direct runners passed substituted bytes. | Check required outputs against an independent expectation. Separate missing outputs, content mismatches and failed assertions. | Test selection and execution |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

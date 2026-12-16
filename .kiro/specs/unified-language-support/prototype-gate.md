@@ -12,7 +12,10 @@ found two ordinary acceptances despite changed state.
 [Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md)
 found two differences at a real module boundary.
 [R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md)
-found different test sets behind identical verdicts. The
+found different test sets behind identical verdicts.
+[R306](../../../docs/research/2026-12-16/17-test-selection.md)
+found a missing test after a clean build and a content gap in both
+runners. The
 [delivery review](alignment.md#review-after-the-four-feasibility-groups)
 keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
@@ -222,6 +225,29 @@ both stale cases, a newly added legitimate regression, a missing
 expected output, an exact restoration and independent execution
 checks. A passing result that silently drops a required test rules
 out that approach. Record cost and limits before extending the result.
+
+## Test selection · 2026-12-16
+
+The [selection study](../../../docs/research/2026-12-16/17-test-selection.md)
+excluded two stale files and caught the legitimate regression with
+both policies. A clean output glob accepted ten passes with the same
+verdict it issued for eleven. A source list refused the missing
+output on both workers. Both recovered on restoration. Both direct
+runners passed a copy of the old suite under the expected new name.
+
+Keep **revise**. Reject the clean glob for completeness. Retain the
+one-level source mapping only as a check for expected names in this
+layout. The [design](design.md#executed-files) keeps file contents
+and evidence of execution open. No policy qualifies a language.
+
+Next, test whether evidence from a particular build can distinguish
+its expected outputs and bytes from files left in the directory.
+Freeze the legitimate addition, stale files, omission, substitution
+and recovery before comparing with independent execution observations
+on the same workers. Include an old file at a required path and a
+change after the last preflight check. Report which claim survives
+each case. Stop if the inventory only restates the directory contents.
+Keep this a bounded study pending design review.
 
 ## Evidence to freeze before execution
 
