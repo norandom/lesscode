@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R293 Returned key codes (2026-12-16)
+## Latest · R294 Matched date conversions (2026-12-16)
+
+The [httpdate comparison](2026-12-16/05-matched-date-conversions.md)
+tested 15 changes per rule across three date formats. Changing returned
+numbers exposed 11 distinct behaviours missed by the original tests.
+Native mutations exposed seven others. A later check of malformed days
+and years exposed three more native cases. Keep both rules in research.
+
+## R293 Returned key codes (2026-12-16)
 
 The [keyboard-types experiment](2026-12-16/04-returned-key-codes.md)
 changed 31 numbers returned by a Rust key conversion method, one at

@@ -1,0 +1,31 @@
+case	line	operator	original	changed	first_index	first_input	expected	actual	new_failures
+imf-native-1	286	rewrite:try_expression	pass	0	-	-	-	-	0
+imf-literal-1	298	+1	fail	30	1275	Wed, 01 Nov 2000 12:34:56 GMT	973082096	err	0
+imf-native-2	285	rewrite:try_expression	pass	12	10	Sat, 01 Jan 2000 x2:34:56 GMT	err	panic	1
+imf-literal-2	306	+1	fail	52	48	Wed, 05 Jan 2000 12:34:56 GMT	947075696	err	0
+imf-native-3	284	rewrite:try_expression	pass	12	11	Sat, 01 Jan 2000 12:x4:56 GMT	err	panic	1
+imf-literal-3	307	+1	fail	53	51	Thu, 06 Jan 2000 12:34:56 GMT	947162096	err	0
+imf-native-4	302	rewrite:try_expression	pass	0	-	-	-	-	0
+imf-literal-4	304	+1	fail	52	42	Mon, 03 Jan 2000 12:34:56 GMT	946902896	err	0
+imf-native-5	279	swap:||->&&@279:21	fail	513	26	Sat Jan  1 12:34:56 2000	946730096	panic	8
+imf-literal-5	294	+1	pass	31	762	Sat, 01 Jul 2000 12:34:56 GMT	962454896	err	1
+rfc-native-1	328	arg_literal:1->0@328:28	pass	52	43	Monday, 03-Jan-00 12:34:56 GMT	946902896	err	1
+rfc-literal-1	357	+1	pass	31	775	Saturday, 01-Jul-00 12:34:56 GMT	962454896	err	1
+rfc-native-2	343	drop_statement	fail	2	1531	Thursday, 01-Jan-70 12:34:56 GMT	45296	err	0
+rfc-literal-2	360	+1	pass	31	1159	Sunday, 01-Oct-00 12:34:56 GMT	970403696	err	1
+rfc-native-3	340	negate	fail	369	13	Saturday, 01-Jan-00 12:34:56 GMT	946730096	err	6
+rfc-literal-3	352	+1	pass	30	142	Tuesday, 01-Feb-00 12:34:56 GMT	949408496	err	1
+rfc-native-4	318	negate	fail	369	13	Saturday, 01-Jan-00 12:34:56 GMT	946730096	err	6
+rfc-literal-4	354	+1	pass	30	394	Saturday, 01-Apr-00 12:34:56 GMT	954592496	err	1
+rfc-native-5	347	rewrite:try_expression	pass	12	24	Saturday, 01-Jan-00 12:x4:56 GMT	err	panic	1
+rfc-literal-5	359	+1	pass	30	1033	Friday, 01-Sep-00 12:34:56 GMT	967811696	err	1
+asc-native-1	376	rewrite:try_expression	pass	12	38	Sat Jan  1 12:34:x6 2000	err	panic	1
+asc-literal-1	395	+1	pass	30	662	Thu Jun  1 12:34:56 2000	959862896	err	1
+asc-native-2	377	rewrite:try_expression	pass	12	37	Sat Jan  1 12:x4:56 2000	err	panic	1
+asc-literal-2	411	+1	pass	53	26	Sat Jan  1 12:34:56 2000	946730096	err	2
+asc-native-3	381	rewrite:try_expression	pass	0	-	-	-	-	0
+asc-literal-3	393	+1	pass	30	407	Sat Apr  1 12:34:56 2000	954592496	err	1
+asc-native-4	372	swap:||->&&@372:21	pass	12	27	Sat Jan  1 12:34:56 200	err	panic	1
+asc-literal-4	406	+1	pass	52	44	Mon Jan  3 12:34:56 2000	946902896	err	1
+asc-native-5	372	swap:!=->==@372:15	fail	381	26	Sat Jan  1 12:34:56 2000	946730096	err	6
+asc-literal-5	401	+1	pass	31	1427	Fri Dec  1 12:34:56 2000	975674096	err	1

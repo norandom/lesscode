@@ -758,3 +758,16 @@ The ordinary planner generated one helper change with no observed
 effect. The local rule used 31 changes. Keep the extra work visible.
 No blinded comparison, solver result, production operator or approval
 change follows. The previous terminal colour controls stayed separate.
+
+### SG60 · Matched date conversions · 2026-12-16
+
+**Proceed with research only.** The [protocol](../../../docs/research/2026-12-16/sg60/protocol.md)
+required more distinct confirmed differences at equal counts of source
+changes and a unique contribution in at least two formats. In
+[R294](../../../docs/research/2026-12-16/05-matched-date-conversions.md),
+changing returned integers exposed 11 gaps in the Rust library
+`httpdate` across all three formats. The native operators exposed
+seven different gaps. Each rule used 15 changes. After inspecting the
+survivors, 15 extra tests exposed three more native cases. Keep those
+results separate. The outcome supports testing a fixed mix. It confers
+no production approval, solver qualification or general ranking.
