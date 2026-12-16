@@ -1,0 +1,11 @@
+py	fault	BadSignature No b'.' found in value	cursor 3	=>	cursor 0
+py	challenge	start 0 3	return 7	cursor 3
+ts	fault	RangeError UUID byte range 0:15 is out of buffer bounds	after 64 128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0	=>	after 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ts	challenge	dispatch 1 1 1 1 1 1 65 1 129 1 1 1 1 1 1 1
+js	fault	TypeError Cannot add property 0, object is not extensible	after 64 128	=>	after 0 0
+js	challenge	dispatch 1 1 1 1 1 1 65 1 129 1 1 1 1 1 1 1
+java	fault	java.io.IOException: (startline 1) EOF reached before encapsulated token finished	after position 5	=>	after position 4
+java	line	java.io.IOException: (startline 1) EOF reached before encapsulated token finished	after line 1	=>	after line 0
+java	challenge	before line 0	java.io.IOException: reader failed	after line 0
+rs	fault	Err(DataTooLong)	after 1 [128]	=>	after 0 []
+rs	challenge	before 0	Err(UnsupportedCharacterSet)	after 0 []
