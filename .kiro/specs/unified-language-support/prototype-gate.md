@@ -10,7 +10,9 @@ retained a concrete refusal alongside an open obligation.
 [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
 found two ordinary acceptances despite changed state.
 [Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md)
-found two differences at a real module boundary. The
+found two differences at a real module boundary.
+[R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md)
+found different test sets behind identical verdicts. The
 [delivery review](alignment.md#review-after-the-four-feasibility-groups)
 keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
@@ -197,6 +199,29 @@ replay of the intended source, actual files and observed result, with
 an explicit gap if a required fact is unavailable. Reuse existing
 receipts before considering any additional schema or dependency.
 This is a research question. No production tasks or phase approvals.
+
+## Executed tests and modules · 2026-12-16
+
+The [execution study](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md)
+reproduced the TypeScript refusal on a stale regression. An extra
+passing file doubled the tests without changing the verdict bytes.
+A missing handler left a launcher load event but no observed evaluation.
+The loader and V8 reports distinguished these cases outside the native
+workflow. They do not establish the public effect or qualify an edit.
+
+Keep **revise**. Reuse input manifests, native statuses and reuse
+markers within their original meaning. Do not infer the executed set
+from them or count prior classifications as fresh mutation runs.
+Keep the missing execution claim open even with a passing suite.
+The [design](design.md#executed-files) records the distinction without
+approving a new schema, dependency or product change.
+
+Before proposing permanent instrumentation, compare a clean output
+directory and a source-derived test list on the same workers. Freeze
+both stale cases, a newly added legitimate regression, a missing
+expected output, an exact restoration and independent execution
+checks. A passing result that silently drops a required test rules
+out that approach. Record cost and limits before extending the result.
 
 ## Evidence to freeze before execution
 

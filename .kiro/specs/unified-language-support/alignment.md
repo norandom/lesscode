@@ -87,6 +87,16 @@ this evidence. Costs of native resolution, JS grammar admission,
 actual build identity and mixed publication remain unmeasured.
 Keep the migration and delivery gates open.
 
+### Follow-up on execution evidence
+
+[R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md)
+replayed one TypeScript revision with different compiled test files.
+Ten and twenty passes produced identical accepted verdict bytes.
+An external Node observer distinguished test paths, handler bytes
+and loading without evaluation. This leaves ordinary test identity
+open for TypeScript and provides no JavaScript pack or native mixed
+publication. Preserve the earlier rows and their limits.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

@@ -6,8 +6,9 @@ The [feasibility gate](prototype-gate.md) requires revision after
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
 the [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md),
 the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md),
-[Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
-and [Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md).
+[Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md),
+[Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md)
+and the [execution study](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
 keeps every qualification open. This proposal has
 no design, dependency, implementation or release approval.
@@ -248,6 +249,20 @@ conversion. Associate the source with the executable bytes and record
 any observer changes separately. Check the uninstrumented outcome too.
 These are proposed checks. The research hook needed known source text.
 
+### Executed files
+
+Keep the declared inventory, the emitted files, the files selected for
+testing and the evidence of execution separate. Two different test paths
+can contain identical bytes. A loader can supply a module that never
+evaluates. A digest change can preserve the public response. Compare
+relative paths and digests within one invocation, including the side,
+worker and status. Retain the native refusal on a failing baseline
+even if the receipt contains previously classified mutations. An
+earlier outcome needs its own execution evidence before it can support
+the stronger claim. Preserve a gap when the originating attempt cannot
+be identified. The Node observations are external feasibility evidence.
+No production instrumentation or new receipt format is selected.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -410,6 +425,7 @@ The following design-specific questions remain subject to the gate.
 | [R302](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md) kept a concrete refusal alongside an unavailable obligation only with explicit precedence. | Preserve separate check outcomes and refuse on a validated difference. Withhold a concrete finding when its own input or run is invalid. The research controller and solver label cannot supply the production contract. | Workflow, observation, qualification |
 | [R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md) found equal unnoticed counts despite cursor and alias changes. An old emitted test reversed one verdict with matching declared inputs. | Preserve mutation checks and require independent observations. Verify which tests actually executed against a clean build. Keep the affected claim open if the executed set cannot be established. | Execution, checking and publication |
 | [R304](../../../docs/research/2026-12-16/15-real-command-boundary.md) showed two changed command outcomes despite passing isolated controls. A missing handler still allowed the library suite to pass. | Retain per-language evidence. Require the actual integrated path with both endpoints, transformations and ordered observations before a joint decision. | Planning, checking and reporting |
+| [R305](../../../docs/research/2026-12-16/16-executed-tests-and-modules.md) found identical accepted verdicts for different tests and a loaded launcher with no evaluation. | Preserve declared input identities and require distinct evidence for actual execution. Reused classifications may coexist with a void run. | Execution, reuse, replay and guard |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
