@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R301 Native observation consumers (2026-12-16)
+## Latest · R302 Decisions with open obligations (2026-12-16)
+
+The [decision study](2026-12-16/13-decisions-with-open-obligations.md)
+reproduced 21 project runs and 140 decisions. The reviewed combiner
+preserved 30 concrete refusals alongside an open check. The
+[gate](../../.kiro/specs/unified-language-support/prototype-gate.md)
+keeps qualification open because an external controller supplied the evidence.
+
+## R301 Native observation consumers (2026-12-16)
 
 The [revised Group B study](2026-12-16/12-native-observation-consumers.md)
 reproduced 56 comparisons. The native JSON comparison retained event

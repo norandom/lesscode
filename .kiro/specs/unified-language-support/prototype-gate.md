@@ -4,8 +4,10 @@
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
 found six pre-error differences and five divergent dispatches. The
 [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
-identified a reusable comparison and lost gap details. Native qualification
-remains open in all five rows. Groups C and D remain unrun.
+identified a reusable comparison and lost gap details. The
+[decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
+retained a concrete refusal alongside an open obligation. Native
+qualification remains open in all five rows. Groups C and D remain unrun.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
@@ -112,6 +114,29 @@ remain visible alongside that gap. Require the exact provider set,
 affected outcome and an independent source and run identity. Reject
 lost providers and substituted equal-output runs. Preserve the existing
 step contract. Do not generate production tasks from this result.
+
+## Decision study · 2026-12-16
+
+[R302](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
+reproduced 21 project observations. In 140 paired decisions the
+reviewed combiner kept 30 concrete refusals, left 50 equal samples
+open and withheld findings from 60 invalid submissions. The simpler
+sequence lost the aggregate refusal in all 30 cases. Preserve the
+reviewed precedence. Keep an unresolved choice attached to its
+location, possible providers and affected observation.
+
+The study required an external controller, an isolated visibility
+change and a synthetic unavailable obligation. It established no
+installed binding, dispatch refusal, source derivation or step
+qualification. Retain the five open rows and the earlier controls.
+
+Close the decision experiment. Scope Group C as a separate feasibility
+test of the existing ordinary commands. Freeze the available operations,
+project test controls, budgets and first missing prerequisite for each
+target. Preserve a blocked row wherever a required link is absent.
+Do not treat the direct library calls as ordinary evidence or submit
+their synthetic results to a step. Keep design, dependency and
+production task approval pending.
 
 ## Evidence to freeze before execution
 
