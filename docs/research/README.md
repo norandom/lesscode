@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R303 Ordinary checks accepted two observable regressions (2026-12-16)
+## Latest · R304 A launcher changed the arguments received by a command (2026-12-16)
+
+The [real command study](2026-12-16/15-real-command-boundary.md)
+found two differences missed by isolated JavaScript and TypeScript
+checks. All 15 earlier native probes repeated exactly. The
+[five-language review](../../.kiro/specs/unified-language-support/alignment.md#review-after-the-four-feasibility-groups)
+keeps the [gate](../../.kiro/specs/unified-language-support/prototype-gate.md)
+at revise. The crossing required an external observer.
+
+## R303 Ordinary checks accepted two observable regressions (2026-12-16)
 
 The [ordinary step study](2026-12-16/14-ordinary-checked-steps.md)
 found five changes missed by upstream test slices. Python and TypeScript

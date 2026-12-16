@@ -8,8 +8,11 @@ identified a reusable comparison and lost gap details. The
 [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
 retained a concrete refusal alongside an open obligation.
 [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
-found two ordinary acceptances despite changed state. Native
-qualification remains open in all five rows. Group D remains unrun.
+found two ordinary acceptances despite changed state.
+[Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md)
+found two differences at a real module boundary. The
+[delivery review](alignment.md#review-after-the-four-feasibility-groups)
+keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
@@ -166,6 +169,34 @@ independently probe a real crossing and reconcile costs and gaps
 across all five rows. Freeze both endpoints, transformations, caller,
 independent observations and a negative integration control first.
 No transfer of qualification, dependency approval or production tasks.
+
+## Transfer and integration · 2026-12-16
+
+[R304](../../../docs/research/2026-12-16/15-real-command-boundary.md)
+ran an upstream JavaScript launcher and its TypeScript handler together.
+The isolated controls passed while a changed argument altered one UUID
+and converted an error into a successful write. Withholding the handler
+left the library suite green. Traced and uninstrumented calls agreed.
+An external observer and a separate oracle supplied this evidence.
+
+The 15 repeated native probes matched the earlier receipts and
+diagnostics. The full TypeScript scope still failed. The smaller
+scope missed the top-level call. No JavaScript selection, independent
+native observation, guarded crossing, migration approval or installed
+qualification followed. The [cost and coverage review](alignment.md#review-after-the-four-feasibility-groups)
+leaves the shared minimum open.
+
+Close the four scheduled feasibility studies at **revise**. Stop using
+isolated passes or unchanged mutation counts to infer preservation.
+Keep existing structural, mutation and source guard results within
+their documented limits. A useful next prototype would test whether
+one ordinary attempt can distinguish declared from actually executed
+artifacts using the TypeScript stale-output case and this missing
+handler. Freeze controls and costs before a new experiment. Require
+replay of the intended source, actual files and observed result, with
+an explicit gap if a required fact is unavailable. Reuse existing
+receipts before considering any additional schema or dependency.
+This is a research question. No production tasks or phase approvals.
 
 ## Evidence to freeze before execution
 

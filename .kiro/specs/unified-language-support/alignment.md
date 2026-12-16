@@ -41,6 +41,52 @@ same-named helpers an import resolves to. For Java and Rust, exercise
 two receiver types with different visible effects. Record any cases
 the adapter cannot resolve.
 
+## Review after the four feasibility groups
+
+The [integration study](../../../docs/research/2026-12-16/15-real-command-boundary.md)
+on 2026-12-16 repeated 15 [structural probes](../../../docs/research/2026-12-16/uls-a/matrix.tsv).
+All commands, exits and both streams matched. The
+[effect and dispatch cases](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
+and [ordinary step results](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
+below are earlier evidence from the same native tree. The specimens
+vary across probes. Do not join their partial results into one qualified
+responsibility.
+
+| Target and scope | Analysis, discovery and binding | Effect or mutation result | Repair, publication and first gap |
+| --- | --- | --- | --- |
+| Python source | Analysis and scope available. Bounded discovery still requires review. Dynamic rebinding remains open. | The ordinary edit passed despite cursor loss after BadSignature. One generated fault was caught. | Manual regression, repair and stale source refusal worked. Missing independent cursor comparison. |
+| TypeScript Node ESM | Analysis available. Discovery refused. Full scope rejected a type export. A 22-file subset missed the top-level call. | Three faults stayed unnoticed. Old emitted JS reversed a clean acceptance despite matching declared inputs. | Manual repair and stale refusal worked. Bind the real test set and caller-visible bytes. |
+| JavaScript ESM and extensionless Node entry | Analysis, scope and discovery refused. No independent pack. | External array and argument observations only. No ordinary mutation plan. | No ordinary repair or guard. Selecting TypeScript cannot establish JavaScript support. |
+| Java source | Analysis and scope available. Discovery refused. Named read selection pooled overloads. | Unprotected check exceeded 420 seconds. The protected history reused 111 results. Position changed at strict EOF. | Manual repair and stale refusal worked. Preserve the unjudged edit and dispatch uncertainty. |
+| Rust source | Analysis and scope available. Discovery refused. An unrelated method remained a candidate. | A rise in unnoticed mutations triggered refusal without the missing header bit or its input. | Manual repair and stale refusal worked. Missing independent partial-write replay. |
+
+All four ordinary repairs restored original source with a new test.
+Only Python cleared the separate protection stage. No row gained
+source-derived binding and effect evidence or a complete unresolved
+dispatch refusal under 9.6–9.7. The JS launcher and TS command crossed
+one actual Node interface. A separate observer identified two changed
+outcomes. Native checking and publication of that crossing remain open.
+
+The [published command matrix](../../../README.md#what-you-can-do-with-it-today)
+distinguishes Python discovery, four structural choices and name-based
+calls. The [step guide](../../../docs/steps.md) describes the four
+mutation workflows. The [agent guidance](../../../docs/agents.md#check-a-mixed-project)
+requires separate interface checks. Preserve these limits and distinguish
+the [external measurement profiles](../../../docs/agents.md) from
+driver selection. The full TS refusal limits parser coverage. Neither
+the CLI receipts nor a report of unchanged mutation counts establishes
+behavioural equivalence. Retain the earlier [guidance and parity review](../../../docs/research/2026-12-16/10-language-alignment-inventory.md#reconciliation-and-cost).
+No installed skill, dashboard, release or migration suite was rerun here.
+
+No solver claim transfers to these five cases. Prior SG56 evidence
+retains its own Rust scope. New runs used a frozen Linux binary and
+disposable Docker workspaces. No row has new installed Linux, macOS
+or Windows qualification. No production dependency changed. The
+external observer, test fixtures and compiler remain necessary for
+this evidence. Costs of native resolution, JS grammar admission,
+actual build identity and mixed publication remain unmeasured.
+Keep the migration and delivery gates open.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |
@@ -75,6 +121,7 @@ the final error would falsely accept this change.
 
 | Authority and evidence | Resolution proposed for review | Affected consumers |
 | --- | --- | --- |
+| [R304](../../../docs/research/2026-12-16/15-real-command-boundary.md) reproduced a real import and top-level call with no corresponding handler edge. | Retain historical counts, record the module entry separately and compare caller intent with received values. Require the actual loaded artifact before accepting a handoff. | Scope, execution, reporting and guard |
 | [Driver requirements](../agnostic-annotation-driver/requirements.md) and [driver architecture](../../../docs/multi-language-deconvolution.md) describe four packs. The [CLI](../../../native/src/cli_deconvolute.rs) also names supported languages. | Reconcile the grammar, admission, registry, CLI names, discovery and step configuration together. Exercise failures on an unregistered language. Keep structural rules in packs. | CLI, packs, tests and guidance |
 | The original admission spec states 40 lines and 2,500 characters. The [current rules](../../../docs/driver.md#language-packs) and [checker](../../../native/src/adapters/driver/admission.rs) use 50 and 3,200. | Preserve the current enforced limits and admission controls. Reconcile the historical wording at design review before adding a pack. | Pack authors and admission tests |
 | [Python-first discovery](../responsibility-discovery/requirements.md) is shipped. Other language traces and the older [TypeScript adapter](../typescript-deconvolution-adapter/spec.json) have different status. | Preserve Python's snapshot and review semantics. Require ordinary command evidence for each target. Keep the old adapter audit visible. | Discovery, skills and scope plans |

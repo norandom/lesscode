@@ -5,9 +5,11 @@ The [feasibility gate](prototype-gate.md) requires revision after
 [Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
 the [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md),
-the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md)
-and [Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md).
-Group D remains unrun. This proposal has
+the [decision study](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md),
+[Group C](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md)
+and [Group D](../../../docs/research/2026-12-16/15-real-command-boundary.md).
+The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
+keeps every qualification open. This proposal has
 no design, dependency, implementation or release approval.
 
 ## Overview
@@ -238,6 +240,14 @@ field sent as null can change whether existing state is retained. A mock
 at one end cannot verify this crossing. Unobserved essential crossings
 block the overall result while valid component evidence remains available.
 
+Include calls at module evaluation. In the uuid case the JavaScript
+entry imports a compiled TypeScript module. Arguments travel through
+process state and the response uses stdout and exit. Record caller
+intent before any normalization and the received values before handler
+conversion. Associate the source with the executable bytes and record
+any observer changes separately. Check the uninstrumented outcome too.
+These are proposed checks. The research hook needed known source text.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -399,7 +409,7 @@ The following design-specific questions remain subject to the gate.
 | [R301](../../../docs/research/2026-12-16/12-native-observation-consumers.md) distinguished ordered arrays but lost provider and consequence fields in a legacy gap. | Reuse structural comparison on supplied histories. Check the dependent gap and the expected run separately. Keep the existing declaration and threshold decoder strict. | Observation, workflow, qualification |
 | [R302](../../../docs/research/2026-12-16/13-decisions-with-open-obligations.md) kept a concrete refusal alongside an unavailable obligation only with explicit precedence. | Preserve separate check outcomes and refuse on a validated difference. Withhold a concrete finding when its own input or run is invalid. The research controller and solver label cannot supply the production contract. | Workflow, observation, qualification |
 | [R303](../../../docs/research/2026-12-16/14-ordinary-checked-steps.md) found equal unnoticed counts despite cursor and alias changes. An old emitted test reversed one verdict with matching declared inputs. | Preserve mutation checks and require independent observations. Verify which tests actually executed against a clean build. Keep the affected claim open if the executed set cannot be established. | Execution, checking and publication |
-| The existing driver accepts one language per run. Requirement 7 needs a real crossing. | Retain one language per run and verify a separately observed integrated path. Challenge conflicting scopes and incomplete crossings. | Planning, checking and reporting |
+| [R304](../../../docs/research/2026-12-16/15-real-command-boundary.md) showed two changed command outcomes despite passing isolated controls. A missing handler still allowed the library suite to pass. | Retain per-language evidence. Require the actual integrated path with both endpoints, transformations and ordered observations before a joint decision. | Planning, checking and reporting |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
