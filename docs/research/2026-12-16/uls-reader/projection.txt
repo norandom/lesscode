@@ -1,0 +1,3 @@
+distinct projected source files and bytes 1722 189701538
+calls 421 attempts 29
+same worker, PID and path [216, 'dist/src/test/failure.test.js'] different digests 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
