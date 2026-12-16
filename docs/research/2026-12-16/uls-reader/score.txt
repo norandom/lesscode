@@ -1,0 +1,4 @@
+direct 8 matched
+real calls 421 [('agree', 120), ('contradict', 28), ('gap', 273)]
+altered 20 [('contradict', 1), ('gap', 19)]
+order identical

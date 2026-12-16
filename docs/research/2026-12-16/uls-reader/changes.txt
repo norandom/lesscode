@@ -1,0 +1,20 @@
+added-drop-anchor gap coverage loader unobserved
+added-drop-build gap build
+added-drop-coverage gap coverage unobserved
+added-drop-loads gap coverage loader unobserved
+added-drop-manifest gap build
+added-drop-source gap emission source
+added-swap-build gap build
+added-swap-coverage gap coverage unobserved
+added-swap-loads gap coverage loader unobserved
+fixed-drop-anchor gap coverage loader unobserved
+fixed-drop-build gap build
+fixed-drop-coverage gap coverage unobserved
+fixed-drop-loads gap coverage loader unobserved
+fixed-drop-manifest gap build
+fixed-drop-source gap emission source
+fixed-swap-build gap build
+fixed-swap-coverage gap coverage unobserved
+fixed-swap-loads gap coverage loader unobserved
+partial contradict coverage unobserved
+same-pid gap coverage loader unobserved

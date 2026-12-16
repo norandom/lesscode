@@ -1,0 +1,9 @@
+location	finding	gaps	contradictions
+G/logs/recover/1797453625286977416	agree	-	-
+G/logs/old/1797453487421668910	gap	coverage,emission,loader,unobserved	-
+G/logs/fixed/1797453445492163569	agree	-	-
+E/logs/silent/1797451825770527590	contradict	build	extra dist/src/test/retired.test.js PID 201
+G/logs/early/1797453519490421697	gap	coverage,loader,unobserved	-
+G/logs/added/1797453428246547909	agree	-	-
+G/logs/late/1797453563550925306	contradict	-	bytes dist/src/test/failure.test.js PID 216
+F/logs/clean-missing/1797452789460026377	gap	build,unobserved	-
