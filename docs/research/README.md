@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R297 QR ordered pairs (2026-12-16)
+## Latest · R298 Language support inventory (2026-12-16)
+
+The [retrospective inventory](2026-12-16/09-language-support-inventory.md)
+records the current driver and the limits of the earlier CLI probes.
+The [alignment specification](../../.kiro/specs/unified-language-support/brief.md)
+comes first. Further research on QR segments is deferred.
+
+## R297 QR ordered pairs (2026-12-16)
 
 The [ordered-pair experiment](2026-12-16/08-qr-ordered-pairs.md)
 exposed 23 new errors that depended on a character's position. Checks

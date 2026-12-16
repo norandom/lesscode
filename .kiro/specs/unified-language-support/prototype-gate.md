@@ -1,0 +1,93 @@
+# Feasibility gate for unified language support
+
+**Not run.** [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
+is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
+It does not qualify the proposed mechanism. This is a proposed review
+sequence under [prototype-first steering](../../steering/prototype-first.md).
+The [requirements](requirements.md) await review. No production tasks
+or additional dependencies have been approved.
+
+## Decision to test
+
+Can one native workflow resolve a call across files, preserve ordered
+effects and refuse an incorrect change across different languages
+without a project-specific rule in the driver? A concrete counterexample
+accepted by the workflow disproves the claim for that boundary.
+
+Start by testing whether the existing discovery, pack and step
+representations can carry the required evidence. Look for an existing
+compiler or runtime facility before implementing a resolver. Retain the
+smallest justified change. A second implementation of parsing, execution
+or reporting needs evidence that the existing path cannot meet the need.
+
+## Sequence for review
+
+These are related feasibility questions. They guide a future design and
+its validation. They are not a production task list.
+
+| Group | Iterate through these checks | Evidence needed to close the group |
+| --- | --- | --- |
+| A. Existing paths and gaps, requirements 1–3 | Trace commands to implementations, inventory dialects and build inputs, compare Python discovery and the four packs, challenge JavaScript selection, check legacy evidence | A reproducible capability matrix and negative examples for ambiguous and unsupported selections |
+| B. Bindings and effects, requirements 3–5 and 9.6–9.7 | Locate competing declarations, resolve a direct cross-file call, trace state and errors, compare executions, challenge an omitted effect | A correct binding and ordered state change in each minimum case, and explicit refusal on unresolved dispatch |
+| C. Ordinary checked changes, requirements 6–8 | Reuse the earlier scope, plant a change missed by tests, reject it, retain the input, protect, repair and guard, then substitute stale evidence | One complete chain per proposed qualification with repeatable refusals and preserved earlier workflows |
+| D. Transfer and integration, requirements 7–9 | Exercise the other language rows, check a real crossing, audit changed callers and dependencies, reconcile reports and guidance | Per-target evidence, a separately tested crossing and a review of remaining gaps and cost |
+
+Within a group, carry the same responsibility and reference through
+connected checks. Stop and diagnose a false acceptance before expanding
+that mechanism. Repeat affected controls after a changed hypothesis.
+One successful parser, one script or one language cannot close the group.
+Review all rows together at the end. Keep individual failures visible.
+
+## Evidence to freeze before execution
+
+- Select real multi-file responsibilities with callers, tests and a
+  visible state change or error. Start with Python and independently
+  exercised TypeScript and JavaScript as contrasting paths. Include
+  Java and Rust to test compatibility and transfer. Record a separate
+  crossing with a public consequence that isolated tests can miss.
+- Record revision, licence, source and test roots, omitted files, build
+  inputs, grammars, packs, tool versions, dependency locks, operating
+  system, commands and an independent oracle. Preserve the existing
+  behaviour and the cost of the old path before changing anything.
+- Set numeric time, storage, traversal, execution, retry and comparison
+  limits per proposed trial before selecting changes. Name the manual
+  work or duplicated logic expected to disappear and the maximum
+  acceptable replacement cost. Include adapters, support and callers.
+  Apply the repository storage and complexity rules.
+- Freeze order, initial state, valid and invalid inputs, public results,
+  errors and effects. Compare each arm with its own implementation.
+  Keep clean and equivalent controls, a fault missed by the tests,
+  an ambiguity, a missing tool, a shared erroneous model, a stale
+  attempt and a repaired change. Reuse earlier controls where applicable
+  and record every manual intervention.
+
+## Decision rules
+
+**Proceed** only for a demonstrated subset. Require the complete path
+on representative real code, stable clean and equivalent results, a
+reproduced public difference, a protected repair and refusal of stale
+evidence. Demonstrate reuse across distinct targets before claiming a
+shared mechanism. Meet the declared usefulness and cost objectives and
+review [contradictions](alignment.md#contradictions-and-disposition).
+Record unsupported semantics and the cost of remaining implementation.
+The decision permits review of that subset only.
+
+**Revise** when a required binding, effect, independent observation,
+dependency or end-to-end step is missing. Preserve working structural
+checks. A disagreement between model and execution withholds a required
+solver claim. Keep the claim open even if unrelated tests pass.
+
+**Stop** when the approach has no worthwhile remaining benefit, when
+the budget is exhausted without an actionable revision or when it relies
+on accepting an incorrect change. Retain adverse evidence in a dated
+entry linked here and in the index. Record unexecuted rows separately.
+
+## Delivery review
+
+Require the minimum path for **all five languages** before describing
+alignment as complete. For each, report separately the dialects, discovery,
+binding, effects, mutations, execution, replay, solver scope, publication
+and installed platforms. Include the integration evidence, regressions,
+manual steps and known exclusions. Keep feasibility, production approvals
+and release qualification separate. Resume the deferred experiments only
+after this review establishes the approved alignment scope.

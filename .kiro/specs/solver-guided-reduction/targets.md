@@ -5,6 +5,12 @@ The [product scope](../../steering/product.md) includes seven target languages.
 There is no default. Follow the selected responsibility across all its
 components, including code a pack cannot yet analyze.
 
+**Priority amendment, 2026-12-16.** See the separate
+[unified language support specification](../unified-language-support/brief.md)
+for alignment of Python, TypeScript, JavaScript, Java and Rust. It
+precedes resumption of the experiment stream. C and C++ remain a later
+extension. Preserve the following evidence at its recorded scope.
+
 ## Capabilities at v2.5.1
 
 The [pack registry](../../../native/src/adapters/driver/registry.rs) and

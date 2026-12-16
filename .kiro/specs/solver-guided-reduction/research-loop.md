@@ -1,5 +1,12 @@
 # From an ordinary edit to a qualified release
 
+**Scheduling amendment, 2026-12-16.** The owner deferred this experiment
+stream until [unified language support](../unified-language-support/brief.md)
+is aligned and qualified. The QR follow-up in
+[R297](../../../docs/research/2026-12-16/08-qr-ordered-pairs.md) stays
+open. When the stream resumes, use the selection rule below. C and C++
+follow separately under the [roadmap](../../steering/roadmap.md).
+
 ## Proposed operating loop · 2026-12-15
 
 **Start each batch by naming the decision that the next result can change.**

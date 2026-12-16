@@ -1,0 +1,70 @@
+# Unified language support
+
+**Priority set by the owner on 2026-12-16. Requirements proposed for review.**
+A developer tracing one observable operation should be able to find its
+callers, understand its effects, protect it with tests and check a change
+through the same Lesscode workflow in Python, TypeScript, JavaScript,
+Java and Rust. Each conclusion must say which parts the tool established
+and where it ran out of evidence.
+
+[Requirements](requirements.md) · [Baseline and architecture](alignment.md)
+· [Prototype gate](prototype-gate.md) · [Roadmap](../../steering/roadmap.md)
+· [Current evidence](../../../docs/research/2026-12-16/09-language-support-inventory.md)
+
+## Order of work
+
+1. **Align the five languages.** Retain the native Rust engine, ast-grep,
+   Tree-sitter and the language packs. Bring existing operations under
+   one contract, add independent JavaScript support and make source
+   bindings and observable effects available to the ordinary workflow.
+   Preserve existing evidence and working paths during migration.
+2. **Resume the experiment stream after alignment.** Revisit the
+   [solver-guided research questions](../solver-guided-reduction/research-loop.md#decide-what-can-advance)
+   against the aligned workflow. Keep the proposed longer QR segments,
+   comparative input generation, hybrid search and further solver
+   transfer in that backlog. Select by the decision a result can change.
+3. **Handle C and C++ in a subsequent extension.** Preserve their
+   [existing findings](../solver-guided-reduction/targets.md#c-and-c-qualification).
+   Give each its own qualification and test the actual crossing separately.
+   This feature schedules no work on their grammars, ABI or compiler models.
+
+Only feasibility and acceptance checks needed for alignment belong in
+the first stage. Continuing a specimen series cannot substitute for them.
+The three stages describe delivery order. The five languages depend on
+the shared contract and can qualify independently.
+
+## What alignment means
+
+For example, consider an order update that calls a helper, writes a
+status and then reports an error. A caller can observe the status even
+on failure. A structural search can find two helpers with the same name.
+The workflow must show the competing bindings, identify which evidence
+resolves the call and compare the write and the failure in order. If a
+dynamic dispatch remains unresolved, the report must show exactly which
+conclusion is unavailable. A missing JavaScript property, an explicit
+undefined value and a thrown exception may produce different results.
+
+The common minimum is a usable path for each language from a reviewed
+function through discovery, structural analysis, measurement, mutation,
+project tests, effect comparison, repair and committed evidence. A row
+marked unsupported makes the gap visible. It cannot satisfy a required
+capability. Language-specific features beyond the qualified subset may
+stay open with explicit limitations. General program equivalence and
+universal type inference are outside the claim.
+
+## Review and completion
+
+The [SG56 plan](../solver-guided-reduction/tasks.md#what-remains-outside-the-plan)
+ends at installed Linux qualification. This is a separate specification.
+Owner review of requirements precedes design approval. The bounded
+prototype and a review of contradictions precede production task
+generation. Implementation needs separately approved tasks.
+
+When tasks are generated, organize each parent around an observable
+outcome. Iterate through its numbered children, including adverse
+controls, repair and verification. Commit each completed child on main.
+Review the combined result against the requirements and write one
+handover for the parent. A prototype run alone does not close a group.
+If a required check cannot run, record the remaining work and its cause.
+Resume the deferred stream only after reviewing the five-language
+qualification and migration evidence against the approved scope.

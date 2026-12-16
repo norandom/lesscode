@@ -14,6 +14,14 @@ Reserve **tokens** for AI model usage. Report native code size in
 baseline, candidate and checks. Separate production, tests and tooling.
 Keep published identifiers, quoted evidence and historical receipts intact.
 
+## Language alignment priority · 2026-12-16
+
+The owner prioritizes [unified language support](../specs/unified-language-support/brief.md)
+for Python, TypeScript, JavaScript, Java and Rust. Apply one evidence
+contract and report support separately by operation, language and dialect.
+Resume the experiment stream after alignment. Keep C and C++ for a
+separate later extension. The [roadmap](roadmap.md) records the sequence.
+
 ## Target-language scope amendment — 2026-12-13
 
 Include C and C++ as separate targets alongside the five below. Track

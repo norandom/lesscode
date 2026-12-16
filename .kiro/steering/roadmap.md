@@ -1,5 +1,28 @@
 # Roadmap
 
+## Specs (dependency order)
+
+**Owner priority, 2026-12-16.** Align existing language support before
+resuming the experiment stream. This order supersedes the older priority
+notes below. Existing qualifications retain their original bounds.
+
+1. [Unified language support](../specs/unified-language-support/brief.md)
+   comes first. Align Python, TypeScript, JavaScript, Java and Rust on the
+   native Tree-sitter driver, source resolution, observable effects and
+   checked changes. Require separate JavaScript evidence. The requirements
+   are pending review. Only validation needed to establish alignment is
+   in scope for this stage.
+2. Resume the [experiment stream](../specs/solver-guided-reduction/research-loop.md)
+   after qualification of that common workflow. Reassess the open
+   questions as a group. The proposed QR follow-up in
+   [handover 214](../task_214_handover.md) is deferred.
+3. Address [C and C++](../specs/solver-guided-reduction/targets.md#c-and-c-qualification)
+   afterwards in a separate extension. Preserve earlier evidence and
+   qualify the two languages and their crossing independently.
+
+The [SG56 plan](../specs/solver-guided-reduction/tasks.md) finished at
+group 7. The new specification has its own approval sequence.
+
 ## Solver-guided reduction · updated 2026-12-15
 
 The [SG56 prototype](../specs/solver-guided-reduction/prototype-gate.md#sg56-decision--2026-12-15)
@@ -213,7 +236,14 @@ checks, fixtures and research support separately. No byte/gzip benefit scores,
 hardware validation or performance benchmarking. Tests are behavioral evidence,
 not a default reduction target.
 
-## Active specifications
+## Historical specification status
+
+The entries below record earlier decisions. Use the current feature
+records, including the later [TypeScript](../specs/typescript-deconvolution-adapter/spec.json),
+[Java](../specs/java-deconvolution-unification/spec.json) and
+[Rust](../specs/rust-deconvolution-unification/spec.json) audits, and
+the [current inventory](../specs/unified-language-support/alignment.md)
+when deciding which operations are available today.
 
 - `agnostic-annotation-driver`: initialized 2026-11-10 as the owner's top priority (R56); brief and prototype gate written; gate attempt 1 was revise (R61); attempt 2 the same day met every mechanism row for the rules-as-data form on four languages with model-written packs for the held-out ones (R64); the apparatus ceiling is the open row; no requirements, design or tasks yet. R55 narrowed the dogfood claims below: the porcelain mutation operators are specimen-bound and the hook enforces budgets only.
 - `dogfood-self-application`: requirements, design, tasks, and full clean-clone dogfooding validation completed with GO decision on 2026-11-09; verified across 352 native tests (100% pass), CRLF byte preservation in `.gitattributes`, deconvolution porcelain CLI, and intelligent Git pre-push hook integration (R54).

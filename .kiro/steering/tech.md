@@ -1,6 +1,16 @@
 # Technology Direction
 
-## Current adapter boundary — 2026-11-09
+## Language support · 2026-12-16
+
+Keep the native Rust engine, ast-grep and Tree-sitter. Use the
+[current inventory and proposed boundaries](../specs/unified-language-support/alignment.md)
+for the alignment work. Structural packs, semantic resolution, target
+execution and solver coverage each require their own evidence. The
+older runtime profile names below do not establish which commands
+invoke them today. New dependencies still require a decision and a
+bounded real-code prototype.
+
+## Historical adapter boundary — 2026-11-09
 
 The native Rust substrate (`lesscode-core`) is the sole production and reference engine, superseding the historical Python baseline (`src/lesscode_baseline/`), which is formally retired per owner instruction (2026-11-09) and preserved at commit `fd0b5b9` (indexed in `docs/archive/preserved-python-baseline.md`).
 
