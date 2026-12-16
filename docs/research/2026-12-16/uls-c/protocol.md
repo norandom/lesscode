@@ -66,3 +66,48 @@ other lines too. Additional differences constrain attribution.
    new production code or dependencies here. Report remaining manual
    work and unsupported paths. Require all links per target and reuse
    across targets for any positive claim. Keep 9.6 and 9.7 open.
+
+## Setup amendment · 19:09 UTC
+
+Python protection returned a verdict but result refused exit 2 because
+the harness omitted the [commit](../../../steps.md#end-step-protect-result).
+Keep this negative control on all judged protection stages. Then run
+finish once on each. It commits only the byte-identical verdict in the
+isolated stage and repeats result. No new tests, changed verdicts, signoffs
+or extra mutations. Count both calls.
+
+## Stop and diagnosis · 19:10 UTC
+
+The unprotected Python check accepted the cursor loss. Stop using
+acceptance as evidence of equivalence. No record or guard on that
+history. The verdict passed project tests and one generated argument
+mutation on both sides. The [comparison](../../../../native/src/step/check_runs.rs)
+holds a per-function count of unnoticed faults. Neither that count nor
+an undeclared state frame compares cursors. The oracle lived outside
+the declaration. The remaining frozen cases are independent negative
+controls for this diagnosis. A second history checks whether the extra
+assertion alone permits the repair sequence. It cannot qualify 6.1.
+
+## Setup amendment · 19:11 UTC
+
+The first TS unprotected refusal ran a test absent from that commit.
+Both workers retained the same compiled failure.test.js as the earlier
+protected control under excluded dist. Keep the contaminated run,
+its logs and both hashes. Move that work directory aside. Recheck
+the identical Git revision once with new work and verify the actual
+test list. Isolate Java work after protection too, since its excluded
+classes can retain a removed test. Use clean work when a compiled
+test disappears. Adding the assertion later removes no test.
+The frozen growth field max_token_growth measures syntax tree leaves.
+Resource limits apply per Docker invocation. Stages for different
+languages overlapped and no aggregate CPU or RAM peak was measured.
+
+## Stop and diagnosis · 19:14 UTC
+
+The clean TS check accepted the alias change at the identical commit
+with the same declared hashes. Only v4.test.js existed in each clean
+output tree. Both versions left the same three generated faults
+unnoticed. The check compared neither the input array nor the actual
+emitted test list. Stop this history before record. Retain the dirty
+and clean results separately. The independent protected control adds
+the missing assertion in source.

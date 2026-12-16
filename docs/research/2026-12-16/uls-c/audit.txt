@@ -1,0 +1,19 @@
+py 41 passed changed lines [3, 6] caught and restored
+py {'killed': 1} waiting 0
+py without regression 0 with regression 1
+py two refusals, restoration, record, guard, two stale refusals
+ts pass 10 changed lines [4, 7] caught and restored
+ts {'invalid': 4, 'killed': 13, 'survived': 3} waiting 3
+ts without regression 0 with regression 1
+ts two refusals, restoration, record, guard, two stale refusals
+js pass 5 changed lines [4, 7] caught and restored
+js unsupported
+java 33 tests successful changed lines [4] caught and restored
+java {'killed': 2, 'survived': 21, 'timeout': 1} waiting 20
+java without regression 124 with regression 1
+java two refusals, restoration, record, guard, two stale refusals
+rs 49 passed changed lines [6] caught and restored
+rs {'killed': 2, 'survived': 1} waiting 1
+rs without regression 1 with regression 1
+rs two refusals, restoration, record, guard, two stale refusals
+121 commands

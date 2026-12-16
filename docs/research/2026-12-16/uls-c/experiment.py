@@ -171,3 +171,17 @@ elif stage == "protect":
     protect()
 elif stage in {"unprotected", "guarded"}:
     ordinary(stage, stage == "guarded")
+elif stage == "finish":
+    repo = area / "stage"
+    verdict = ".kiro/specs/trial/verdict.json"
+    assert (repo / verdict).read_bytes() == (out / "protection/specs/trial/verdict.json").read_bytes()
+    assert git(repo, "status", "--porcelain", "--untracked-files=all") == "?? " + verdict
+    commit(repo, "commit verdict")
+    snapshot(repo, "committed")
+    call("finish", repo, cli + ["protect", "result", "--declaration", decl, "--out", out / "finish.json"])
+elif stage == "clean" and lang == "ts":
+    repo = area / "unprotected"
+    old = json.loads((out / "unprotected/specs/trial/verdict.json").read_text())
+    assert old["revision"] == git(repo, "rev-parse", "HEAD")
+    assert not work.exists()
+    check("clean", repo)
