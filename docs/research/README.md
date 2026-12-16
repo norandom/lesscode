@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R296 QR alphabet test (2026-12-16)
+## Latest · R297 QR ordered pairs (2026-12-16)
+
+The [ordered-pair experiment](2026-12-16/08-qr-ordered-pairs.md)
+exposed 23 new errors that depended on a character's position. Checks
+for single characters and pairs preserved all 30 earlier findings.
+Both checks missed a separate error confined to a longer segment.
+
+## R296 QR alphabet test (2026-12-16)
 
 The [alphabet test](2026-12-16/07-qr-alphabet-test.md) caught all
 23 fresh character swaps missed by the Rust library's original tests.

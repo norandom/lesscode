@@ -801,3 +801,19 @@ archived file, below the native 400-leaf minimum. It cost 12 more
 bytes than the compact loop. Every added suite missed a change limited
 to the pair `00`. Keep this as evidence about single-symbol mappings.
 No production adoption or solver qualification follows.
+
+### SG63 · QR ordered pairs · 2026-12-16
+
+**Keep both checks for research.** The
+[protocol](../../../docs/research/2026-12-16/sg63/protocol.md)
+required both positions to yield new detections, no lost earlier
+detections and a complete file smaller than the seven SG61 cases.
+In [R297](../../../docs/research/2026-12-16/08-qr-ordered-pairs.md),
+the pair check exposed 12 missed first-position substitutions and
+11 missed second-position substitutions. The two checks retained all
+30 earlier findings. The combined file uses 799 bytes and 228 syntax
+tree leaves, 78 leaves more than the alphabet test alone. It uses
+2,070 calls on clean code. The native reduction verdict remains
+marginal. Separate controls required both checks and a longer segment
+escaped them. Test longer segments under fresh budgets before drawing
+broader conclusions. No production or solver approval follows.
