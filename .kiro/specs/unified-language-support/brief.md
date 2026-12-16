@@ -7,8 +7,9 @@ through the same Lesscode workflow in Python, TypeScript, JavaScript,
 Java and Rust. Each conclusion must say which parts the tool established
 and where it ran out of evidence.
 
-[Requirements](requirements.md) · [Baseline and architecture](alignment.md)
-· [Prototype gate](prototype-gate.md) · [Roadmap](../../steering/roadmap.md)
+[Requirements](requirements.md) · [Baseline](alignment.md)
+· [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
+· [First validation group](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Current evidence](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 
 ## Order of work
@@ -56,7 +57,7 @@ universal type inference are outside the claim.
 
 The [SG56 plan](../solver-guided-reduction/tasks.md#what-remains-outside-the-plan)
 ends at installed Linux qualification. This is a separate specification.
-Owner review of requirements precedes design approval. The bounded
+The requirements review is complete. The bounded
 prototype and a review of contradictions precede production task
 generation. Implementation needs separately approved tasks.
 

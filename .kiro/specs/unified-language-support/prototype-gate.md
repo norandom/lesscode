@@ -4,8 +4,10 @@
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
 sequence under [prototype-first steering](../../steering/prototype-first.md).
-The owner approved the [requirements](requirements.md) on 2026-12-16. No production tasks
-or additional dependencies have been approved.
+The owner approved the [requirements](requirements.md) on 2026-12-16.
+The [provisional design](design.md) and [group A protocol](validation-plan.md)
+set out the proposed checks. No production tasks or additional dependencies
+have been approved.
 
 ## Decision to test
 

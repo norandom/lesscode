@@ -1,9 +1,9 @@
 # Current capabilities and proposed alignment
 
-This is a gap analysis for [requirements review](requirements.md).
+This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 records the source revision, CLI probes and evidence limits. There is
-no approved design or choice of new dependencies.
+no approval yet for the [provisional design](design.md) or new dependencies.
 
 ## Starting point
 

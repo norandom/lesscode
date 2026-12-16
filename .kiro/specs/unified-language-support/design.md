@@ -1,0 +1,403 @@
+# Unified language support design
+
+**Provisional · 2026-12-16.** The owner approved the [44 requirements](requirements.md).
+The [feasibility gate](prototype-gate.md) is unrun. This proposal has
+no design, dependency, implementation or release approval.
+
+## Overview
+
+Keep one Rust workflow for a developer who wants to change an observable
+operation. For example, a failed debit can still update the attempt count.
+The developer needs to know which helper the caller reaches, whether a
+write occurs before the error and which test would detect a change.
+The same questions apply in all five languages. The evidence needed to
+answer them depends on the target.
+
+The main design choice is to **share the reviewed scope and evidence
+contract while resolving names and effects in the target language**.
+Keep the structural driver and its existing measurements. Extend the
+ordinary commands at the points where they select a component, review
+a scope, execute a comparison and verify its evidence. A project that
+uses several languages gets one decision for the reviewed responsibility
+with separate results for each component and crossing.
+
+## Boundary Commitments
+
+### This Spec Owns
+
+- Selection by component, dialect and operation for Python, TypeScript,
+  JavaScript, Java and Rust, including independent JavaScript admission.
+- Read-only discovery, binding evidence, ordered observable effects,
+  concrete comparison and handling of unresolved observations.
+- Integration with ordinary protection, repair, publication and guard.
+  Migration includes the CLI, reports, installed guidance and receipts.
+
+### Out of Boundary
+
+Keep C and C++ for the subsequent extension. Defer the experiment stream,
+including longer QR cases, search strategies and new solver models.
+Preserve existing bounded solver obligations. No general equivalence,
+complete dynamic dispatch inference or qualification of all dialects and
+platforms is implied. See the [priority decision](brief.md#order-of-work).
+
+### Allowed Dependencies
+
+Use the existing Rust binary, ast-grep, Tree-sitter, admitted JSON packs,
+serde, existing hashes and isolated project runner. Evaluate the matching
+JavaScript grammar feature under the repository dependency review before
+changing Cargo features or locks. Inspect the resolved grammar and version
+in the built executable. A name recognized by ast-grep can still lack a
+compiled grammar. No new resolver library, runtime bridge, hosted service
+or compiler invocation during discovery is approved.
+
+A target project supplies its own build, runtime, tests and reviewed
+observations. Missing project tools affect their dependent checks.
+Installation and structural inspection stay independent of these tools.
+
+### Revalidation Triggers
+
+Recheck affected results when a grammar, pack, adapter, file role, source,
+generated output, compiler option, build feature, dependency, test, observer
+or runtime changes. A different component graph or essential crossing
+requires a new review. Changes to selection or publication reopen the
+existing stale-attempt and interrupted-retry controls.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    I[Read-only component inventory] --> S[Select language and dialect]
+    S --> T[Tree-sitter and admitted pack]
+    T --> D[Structural sites and candidate calls]
+    D --> R[Target-specific bindings and effects]
+    R --> P[Reviewed responsibility and check plan]
+    P --> C[Isolated component runs]
+    P --> X[Integrated crossing runs]
+    C --> V[Compare ordered observations and required checks]
+    X --> V
+    V -->|Difference| F[Protect and repair]
+    F -->|New attempt| P
+    V -->|Missing evidence| G[Keep claim open]
+    V -->|All required checks pass| L[Record and guard]
+```
+
+Read-only discovery ends at a reviewable suggestion. Planning verifies a
+committed snapshot and starts execution only through the existing commands
+that run project code. An incomplete suggestion can still help the reviewer.
+It cannot authorize a change.
+
+### Selection and compatibility
+
+Use one inventory of registered capabilities to drive CLI validation,
+selection diagnostics and the support matrix. Each entry identifies the
+canonical language, accepted aliases, source forms, compatible grammar,
+pack identity and available operations. Check the registry against the
+compiled grammars and pack admission controls. Expose a missing entry as
+unsupported. Keep the driver free of project identifiers and target rules.
+
+- Preserve current canonical names and CLI aliases. Propose `javascript`
+  and `js` for independent admission. Never redirect a JavaScript request
+  to TypeScript. Retain the current unsupported-language failure until
+  the new path qualifies.
+- Read root and nested manifests, lock references, entry points, build
+  targets and source roles as data. Use explicit language selection with
+  the nearest applicable configuration. Surface contradictory evidence
+  with file locations. A successful parse cannot break a tie.
+- For `.js`, consider package boundaries and module mode. Keep `.mjs`,
+  `.cjs`, `.jsx`, `.mts`, `.cts`, `.tsx` and `.pyi` distinct in the
+  matrix. Link authored and emitted files by verified build evidence.
+  Record transformations once and exclude duplicate generated copies
+  from source measurements. Retain existing TSX comparison support.
+- Preserve the existing Python discovery form, its 100-file bound,
+  deterministic ordering, ambiguity handling and stale snapshot check.
+  In the extended form report the roots, per-component and total limits,
+  omissions and stopping reasons. Exhaustion leaves completeness open.
+
+### From syntax to binding
+
+Keep [the structural driver](../../../native/src/adapters/driver) responsible
+for syntax sites, measurement, operator selection and parse checks.
+A language adapter consumes its selected component, syntax trees and
+read-only module index. Resolve a use only if the applicable scope,
+visibility, import or receiver rules and configuration justify the target.
+Preserve competing declarations and explain their exclusion. For ambiguous
+seeds request a source position. An unresolved downstream edge instead
+becomes a gap attached to affected observations.
+
+| Target | Minimum direct binding to demonstrate | Counterexample to handle conservatively |
+| --- | --- | --- |
+| Python | An explicit import with an alias and a same-named helper in another module | A subsequent rebind or dynamic attribute lookup changes the receiver |
+| TypeScript | A value import resolved under the project's compiler options | A type-only import disappears or the emitted target differs |
+| JavaScript | A static module import with an explicit export | Conditional exports, computed properties or receiver-dependent calls |
+| Java | A uniquely identified call under the project class path and signature | An overloaded or virtual call has multiple possible implementations |
+| Rust | A module-qualified item in the selected feature configuration | A different configuration or trait implementation selects another item |
+
+Use binding evidence separately from runtime observations. Seeing one
+receiver at runtime is compatible with several possible targets. Keep
+both the static alternatives and the observed call. Preserve historical
+name-based call counts even when the new resolver finds a unique target.
+
+### Shared observations
+
+Use source-linked records for the supported subset. Adapters preserve
+target semantics in their translation. The common comparison code checks
+the order, values and completeness of the selected observations. It
+does not interpret source syntax. Keep missing, undefined, null, ordinary
+values and exceptions distinct. A serialization that loses a required
+distinction is an observation gap.
+
+- Represent aliasing by stable logical object identities within a run.
+  Compare public relationships across runs, never memory addresses.
+  Include before and after values for relevant writes.
+- Retain per-operation sequence, initiating call and outcome. Where
+  asynchronous execution matters, record required ordering constraints
+  and validate them against events. Do not invent a total order from
+  timestamps. Withhold an order-sensitive conclusion if order is unknown.
+- Represent prior state explicitly. Reset between independent cases and
+  preserve state within a history. Retain observable partial writes on
+  an error. A timeout is incomplete unless the reviewed contract defines
+  that result and supplies a way to distinguish it from runner failure.
+- Preserve target-specific truth testing, coercion, erasure, exception
+  propagation and arithmetic. Translate only operations with an established
+  meaning. Every unsupported operation identifies the observations at risk.
+
+For a failed debit starting at zero attempts, one execution can emit
+`write(attempts, 0, 1)` followed by `error(denied)`. An edit that emits
+only `error(denied)` leaves the next read at zero. Capture the write,
+the error and the next read on the same instance. A difference at any
+required observation refuses the edit, even if a separate check is missing.
+
+## Components and Interfaces
+
+The following operations describe proposed Rust responsibilities. They
+are internal contracts. The ordinary CLI remains the user interface.
+
+| Component | Input | Output and invariant |
+| --- | --- | --- |
+| Selection | Reviewed roots, manifest references and requested target | A selected component or located conflict, with the operations actually available |
+| Discovery | Selected components, source location, budgets and previous snapshot if supplied | Deterministic scope suggestion with independent source, test, generated and tooling populations |
+| Resolution | File index, selected use, language configuration and syntax evidence | Located alternatives with reasons, proven binding if available, affected observations and gaps |
+| Observation | Per-revision bindings, reviewed public contract, inputs and execution evidence | Independent expected and actual records with visible state, order, errors and termination |
+| Workflow | Reviewed component sets, crossing declarations, obligations and current attempt | Per-check results, the first confirmed difference and the aggregate decision |
+| Publication | Selected completed attempt and committed evidence | Verified record and guard result bound to the exact candidate |
+| Qualification | Fixtures, prior receipts and installed commands | Per-language and crossing matrix, migration results and whole-change costs |
+
+### Existing commands and new information
+
+1. **Discover.** Extend `deconvolute discover` to select registered
+   targets while retaining the legacy Python response. Separate file
+   candidates, direct edges, export evidence, test leads and unknowns.
+   Return unambiguous spans for review. Never run package hooks or
+   execute an import to decide what it means.
+2. **Measure and plan.** Use `analyze` and `measure-scope` on the same
+   reviewed source population as `step plan`. Partition by component
+   and language. Include all related files for each analysis. Keep
+   tests and supporting inputs separate. Recheck snapshot identity
+   before executing any configured project command.
+3. **Protect and check.** Use `step protect` or `step pin` on the
+   original reference. Preserve confirmed failures and perform a fresh
+   plan when tests change. In `step check` start a new attempt before
+   any fallible action. Run the existing tests, mutations and required
+   observations in separate copies of the baseline and candidate.
+   Keep invalid changes, missing commands and timeouts visible.
+4. **Repair.** Replay a confirmed difference on clean copies and retain
+   the input, prior state, first differing observation and supporting
+   locations. Require the added test to pass the baseline and fail
+   the faulty revision. Link the repair to the refusal. Recheck the
+   same input contract, including earlier regressions.
+5. **Publish.** Use `step record` and `step guard` under the existing
+   trusted selection and commit rules. Verify current evidence before
+   appending. Repeating the same successful record is idempotent.
+   Guard reads committed objects without invoking the project.
+
+### Mixed components
+
+The present [step declaration](../../../native/src/step/declaration.rs)
+and [run configuration](../../../native/src/adapters/driver/config.rs)
+each name one language. Keep a single-language run as the execution
+unit. Propose a versioned declaration for the extended workflow with
+one reviewed root snapshot, identified components and explicit crossings.
+Dispatch it before strict legacy deserialization. Reject unknown versions,
+duplicate identifiers, orphan crossings and conflicting source ownership.
+Each component supplies its own existing input configuration. Resolve its
+files relative to the reviewed root. A mixed plan still selects one
+candidate, one attempt and one publication decision.
+
+For example, a TypeScript client sends an update to a Python service.
+Run each component's tests in its own copy. Then run the real client and
+service from the same revision together in a fresh integrated copy.
+Compare the caller's intent, serialized request, receiver's decoded value,
+visible write and response under the same input. A missing field and a
+field sent as null can change whether existing state is retained. A mock
+at one end cannot verify this crossing. Unobserved essential crossings
+block the overall result while valid component evidence remains available.
+
+## Data Models
+
+| Record | Required identity and payload |
+| --- | --- |
+| Component | Repository-relative roots, role, language, dialect, module context, manifests, build target, generated-source links and selected capability versions |
+| Snapshot | Ordered paths and content digests for source, tests, configuration and supporting inputs, tool identities, traversal limits and exclusions |
+| Binding | Use span, possible definitions, chosen declaration if justified, evidence for selection or uncertainty, dependent effects |
+| Observation | Operation and case, ordered events, tagged values, initial and final public state, termination, source references and any missing evidence |
+| Crossing | Source and destination components, interface, transformations, actual invocation and related events on each end |
+| Attempt | Plan and parent identities, both revision identities, expected obligations, selected tools, input corpus, per-check results and observation digests |
+
+Use stable ordering and unambiguous encoding for identity inputs. Keep
+source locations revision-specific. Normalize paths under the reviewed
+root and reject escapes and inconsistent spelling with existing path
+rules. Compare observable values by the reviewed contract. Source spans,
+diagnostic timestamps and transient process identifiers do not become
+behavioural differences unless the operation exposes them to its caller.
+
+### Compatibility
+
+Keep the existing `responsibility-discovery-v1` response and legacy
+declarations readable under their current semantics. Provide the richer
+evidence under a distinct version, with an explicit request for migration
+when a legacy receipt lacks required fields. Do not silently populate new
+claims with values from an older receipt. Reconstruct obligations from the
+reviewed reference and active policy even when a submitted plan omits them.
+A legacy declaration cannot bypass a required comparison.
+
+[SG56 planning](../../../native/src/step/plan.rs) and
+[obligation checks](../../../native/src/step/obligation.rs) currently
+invoke the Rust threshold adapter directly. Preserve its identity,
+observer checks, tool pin, comparison domain and refusal behaviour.
+Keep it as a bounded provider. Route new target resolution outside the
+shared driver. Enabling a structural pack never selects this provider.
+Changing this existing integration requires its full installed regression
+suite, including all 20 publication refusals.
+
+## Error Handling
+
+Classify coverage for each operation before execution. **Supported**
+means qualified within stated bounds. **Partial** identifies the subset
+and omissions. **Unsupported** names the missing capability.
+**Unverified** identifies a proposed or unavailable check with no valid
+result. Store execution outcomes separately from these classifications.
+
+| Condition | Decision and retained evidence |
+| --- | --- |
+| Conflicting selection, ambiguous seed or invalid snapshot | Stop the affected operation before execution. Return locations, alternatives and the needed correction. |
+| Unresolved binding, order, effect or crossing | Mark the dependent claim incomplete. Retain independent structural and concrete checks. |
+| Confirmed difference alongside missing evidence | Reject the edit and preserve the witness as well as every outstanding obligation. |
+| Tool unavailable, invalid mutation, interrupted run or timeout | Keep the exact failed stage. Never count an invalid mutation as a surviving or detected fault. |
+| Required solver comparison | Validate each model against its own execution, require complete effects and replay, then require bounded UNSAT. Replay a SAT witness concretely. Unknown or conflicting evidence keeps the obligation open. |
+| No applicable solver model | Limit the conclusion to the executed checks and declared bounds. Retain any independent reduction conditions. |
+| Stale or substituted evidence | Reject publication before any ledger change. A new attempt supersedes an interrupted selection. |
+
+A behavioural success cannot, by itself, establish a smaller replacement,
+release qualification or general language support.
+
+## File Structure Plan
+
+The table identifies likely ownership and integration points for
+feasibility review. Proposed files are subject to evidence that existing
+code cannot carry the responsibility. No file is authorized for
+implementation by this table.
+
+| Component | File | Responsibility |
+| --- | --- | --- |
+| Selection | `native/Cargo.toml` | Grammar feature selection under dependency review |
+| Selection | `native/packs/javascript.json` | Proposed independent structural rules and operators |
+| Selection | `native/src/adapters/driver/registry.rs` | Registered pack identities and admission consistency |
+| Selection | `native/src/cli_deconvolute.rs` | Canonical language names, aliases and discover dispatch |
+| Selection | `native/src/adapters/capabilities.rs` | Proposed shared capability description for CLI and reports |
+| Discovery | `native/src/scope/discovery.rs` | Root checks, snapshot and component inventory |
+| Discovery | `native/src/scope/discovery/index.rs` | Declaration index and seed disambiguation |
+| Discovery | `native/src/scope/discovery/edges.rs` | Incoming and outgoing leads with alternatives |
+| Discovery | `native/src/scope/discovery/review.rs` | Stable review output and explicit omissions |
+| Resolution | `native/src/scope/discovery/imports.rs` | Retain existing Python import evidence |
+| Resolution | `native/src/adapters/binding.rs` | Proposed shared binding records and adapter dispatch |
+| Resolution | `native/src/adapters/python/binding.rs` | Proposed import, scope and rebinding rules |
+| Resolution | `native/src/adapters/typescript/binding.rs` | Proposed type and value space resolution |
+| Resolution | `native/src/adapters/javascript/binding.rs` | Proposed runtime module and receiver resolution |
+| Resolution | `native/src/adapters/java/binding.rs` | Proposed signature and dispatch evidence |
+| Resolution | `native/src/adapters/rust/binding.rs` | Proposed item and feature resolution |
+| Observation | `native/src/adapters/effects.rs` | Proposed source-linked values, event order and gaps |
+| Observation | `native/src/step/comparison_replay.rs` | Independent arm observations and replay checks |
+| Workflow | `native/src/step/declaration.rs` | Legacy compatibility and version selection |
+| Workflow | `native/src/step/components.rs` | Proposed partitioning and integrated crossing execution |
+| Workflow | `native/src/step/plan.rs` | Bind the scope and required checks |
+| Workflow | `native/src/step/obligation.rs` | Recompute required checks and preserve SG56 |
+| Workflow | `native/src/step/check.rs` | Combine ordinary and integrated checks |
+| Workflow | `native/src/step/repair_handoff.rs` | First difference, protection and repair history |
+| Publication | `native/src/step/manifest.rs` | Bind complete component and crossing evidence |
+| Publication | `native/src/step/attempt.rs` | Keep selected attempt and failure semantics |
+| Publication | `native/src/step/record.rs` | Require current evidence before append |
+| Publication | `native/src/step/guard.rs` | Verify committed evidence and legacy paths |
+| Qualification | `native/tests/driver_parity.rs` | Admission controls and shared-engine independence |
+| Qualification | `native/tests/discovery.rs` | Legacy discovery and new selection controls |
+| Qualification | `native/tests/language_alignment.rs` | Proposed installed target and crossing checks |
+| Qualification | `native/tests/threshold_workflow.rs` | Preserve the installed bounded Rust workflow |
+| Qualification | `docs/agents.md` | Per-operation guidance and review limits |
+| Qualification | `docs/driver.md` | Pack support, gaps and evidence versions |
+| Qualification | `docs/steps.md` | Mixed plans, protection, repair and migration |
+
+Reconcile the final file inventory with the Rust module declarations,
+pack controls, lockfile, agent skills, report consumers and existing
+Dagger configuration before task generation. Keep project fixtures out
+of production logic. Check complete touched files under
+[complexity steering](../../steering/complexity.md). In particular,
+`attempt.rs` already has 390 physical lines against the 400-line cap.
+Keep new evidence validation in its owning module and avoid expanding
+the selection state machine unless the gate demonstrates a need.
+
+## Requirements Traceability
+
+| Requirement | Responsible components | Contract and check |
+| --- | --- | --- |
+| 1.1, 1.2, 1.3, 1.4 | Selection, Discovery | Mixed roots, conflicting dialect and unavailable grammar |
+| 2.1, 2.2, 2.3, 2.4, 2.5 | Selection, Workflow | Independent JavaScript pack, ordinary command parity, parse failures and classified mutations |
+| 3.1, 3.2, 3.3, 3.4 | Discovery, Workflow | Read-only deterministic seed review, truncation and stale plan refusal |
+| 4.1, 4.2 | Resolution | Located alternatives and static versus observed calls |
+| 4.3, 4.4, 4.5, 4.6, 4.7 | Resolution, Observation | Target-specific positive and adverse cases in the binding table |
+| 5.1, 5.2, 5.3, 5.4 | Observation | Ordered effects, distinct values, unknown effects and independent arms |
+| 6.1, 6.2, 6.3, 6.4, 6.5 | Workflow, Observation | Missed fault, concrete witness, protected repair and solver obligations |
+| 7.1, 7.2, 7.3 | Workflow, Observation | Actual crossing fault and a missing endpoint |
+| 8.1, 8.2, 8.3, 8.4, 8.5 | Workflow, Publication, Selection | Legacy input, substituted evidence and unavailable project runtime |
+| 9.1, 9.2, 9.3 | Qualification | Independent real cases and one integrated path |
+| 9.4, 9.5 | Qualification | Migration, guidance, scope and cost audit |
+| 9.6, 9.7 | Resolution, Observation, Qualification | Correct same-name choice, pre-error write and unresolved dispatch refusal |
+
+## Testing Strategy
+
+Use the [gate groups](prototype-gate.md#sequence-for-review) in order.
+The [first validation protocol](validation-plan.md) separates existing
+command evidence from any later development of the proposed mechanism.
+The release matrix requires installed binaries. Test-only adapters or
+manual annotations must be reported and cannot satisfy an ordinary
+command requirement.
+
+For each qualified target include real multi-file code, an independent
+oracle, repeatable clean results, the adverse binding and state controls,
+an equivalent edit, a fault missed by the original suite and a protected
+repair. Check stale configuration, reordered observations, swapped
+component results and an interrupted attempt. Verify legacy outcomes
+and the existing installed SG56 refusal matrix. Run Rust tests with
+cargo-nextest and doctests separately. Run Python tests with pytest-xdist.
+Use the repository Dagger lane and distinguish hosted platforms and
+release evidence from local container results.
+
+## Contradictions and disposition
+
+Retain the [prior reconciliation](alignment.md#contradictions-and-disposition).
+The following design-specific questions remain subject to the gate.
+
+| Authority and evidence | Disposition | Affected consumers |
+| --- | --- | --- |
+| The existing driver accepts one language per run. Requirement 7 needs a real crossing. | Retain one language per run and verify a separately observed integrated path. Challenge conflicting scopes and incomplete crossings. | Planning, checking and reporting |
+| Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
+| The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
+| SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
+| A collection of single-language checks cannot prove a crossing. A real project might lack independent observability. | Require an actual witness across both endpoints. Keep the crossing open when either side is missing. | Qualification and release claims |
+
+## Readiness and outstanding decisions
+
+The common record format, JavaScript dependency delta, real target
+selection, available observers and added cost remain to be tested.
+Record exact evidence and revise this design after feasibility work.
+An unresolved public contract, unverified minimum or failed gate blocks
+the affected scope. Complete the cross-spec review and obtain owner
+design approval before generating any production task plan.
