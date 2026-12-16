@@ -9,8 +9,8 @@ notes below. Existing qualifications retain their original bounds.
 1. [Unified language support](../specs/unified-language-support/brief.md)
    comes first. Align Python, TypeScript, JavaScript, Java and Rust on the
    native Tree-sitter driver, source resolution, observable effects and
-   checked changes. Require separate JavaScript evidence. The requirements
-   are pending review. Only validation needed to establish alignment is
+   checked changes. Require separate JavaScript evidence. The owner
+   approved the requirements on 2026-12-16. Only validation needed to establish alignment is
    in scope for this stage.
 2. Resume the [experiment stream](../specs/solver-guided-reduction/research-loop.md)
    after qualification of that common workflow. Reassess the open

@@ -1,6 +1,6 @@
 # Unified language support
 
-**Priority set by the owner on 2026-12-16. Requirements proposed for review.**
+**Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its
 callers, understand its effects, protect it with tests and check a change
 through the same Lesscode workflow in Python, TypeScript, JavaScript,

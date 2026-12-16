@@ -1,6 +1,6 @@
 # Unified language support requirements
 
-**Draft for owner review.** The system under test is the target project.
+**Approved by the owner on 2026-12-16.** The system under test is the target project.
 Lesscode checks a change to one observable responsibility. The five
 targets are Python, TypeScript, JavaScript, Java and Rust. Apply each
 requirement independently to each target unless a narrower case is
