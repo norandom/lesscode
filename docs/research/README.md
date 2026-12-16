@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R298 Language support inventory (2026-12-16)
+## Latest · R299 Language alignment on real code (2026-12-16)
+
+The [Group A inventory](2026-12-16/10-language-alignment-inventory.md)
+reproduced 20 commands across five languages. The TypeScript package
+export and mixed JavaScript candidates keep the
+[feasibility gate](../../.kiro/specs/unified-language-support/prototype-gate.md)
+open. Binding and ordered effects are the next question.
+
+## R298 Language support inventory (2026-12-16)
 
 The [retrospective inventory](2026-12-16/09-language-support-inventory.md)
 records the current driver and the limits of the earlier CLI probes.

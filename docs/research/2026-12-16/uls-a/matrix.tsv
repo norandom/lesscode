@@ -1,0 +1,86 @@
+stage	case	operation	requested	prediction	exit	actual	receipt	disposition	pack_sha256	diagnostic
+A1	--version	help/version	-	help	0	-	help/version	interface only	-	-
+A1	deconvolute---help	help/version	-	help	0	-	help/version	interface only	-	-
+A1	deconvolute-discover---help	help/version	-	help	0	-	help/version	interface only	-	-
+A1	deconvolute-run---help	help/version	-	help	0	-	help/version	interface only	-	-
+A1	step---help	help/version	-	help	0	-	help/version	interface only	-	-
+A1	step-plan---help	help/version	-	help	0	-	help/version	interface only	-	-
+A2	py-0	analyze	python	analysis	0	python	deconvolution-analysis-v2	structural only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A2	py-1	analyze	python	analysis	0	python	deconvolution-analysis-v2	structural only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A2	py-scope	measure-scope	python	scope	0	python	scope-calls-v2	name edges only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A2	py-discover	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A2	ts-0	analyze	typescript	analysis	0	typescript	deconvolution-analysis-v2	structural only	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A2	ts-1	analyze	typescript	analysis	0	typescript	deconvolution-analysis-v2	structural only	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A2	ts-scope	measure-scope	typescript	scope	3	-	refused	blocked at type star export	-	error: src/index.ts:1:7: the source does not parse
+A2	ts-discover	discover	typescript	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'typescript' for '--lang <LANG>'
+A2	js-0	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A2	js-1	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A2	js-scope	measure-scope	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A2	js-discover	discover	javascript	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'javascript' for '--lang <LANG>'
+A2	java-0	analyze	java	analysis	0	java	deconvolution-analysis-v2	structural only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A2	java-1	analyze	java	analysis	0	java	deconvolution-analysis-v2	structural only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A2	java-scope	measure-scope	java	scope	0	java	scope-calls-v2	name edges only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A2	java-discover	discover	java	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'java' for '--lang <LANG>'
+A2	rs-0	analyze	rust	analysis	0	rust	deconvolution-analysis-v2	structural only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A2	rs-1	analyze	rust	analysis	0	rust	deconvolution-analysis-v2	structural only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A2	rs-scope	measure-scope	rust	scope	0	rust	scope-calls-v2	name edges only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A2	rs-discover	discover	rust	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'rust' for '--lang <LANG>'
+A3	alias-py	analyze	py	analysis	0	python	deconvolution-analysis-v2	structural only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	alias-ts	analyze	ts	analysis	0	typescript	deconvolution-analysis-v2	structural only	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	alias-js	analyze	js	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'js'. Supported: rust, java, typescript, python
+A3	alias-rs	analyze	rs	analysis	0	rust	deconvolution-analysis-v2	structural only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A3	alias-java	analyze	JAVA	analysis	0	java	deconvolution-analysis-v2	structural only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A3	unknown	analyze	unknown	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'unknown'. Supported: rust, java, typescript, python
+A3	js-plain.ts	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-plain.js	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-plain.mjs	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-plain.cjs	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-view.jsx	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-mixed-read.js	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	js-mixed-nested-read.js	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A3	ts-plain.ts	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-plain.mts	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-plain.cts	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-plain.js	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-plain.mjs	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-plain.cjs	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-api.d.ts	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-mixed-read.js	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	ts-mixed-nested-read.js	analyze	typescript	syntax-only	0	typescript	deconvolution-analysis-v2	no runtime claim	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	jsx	analyze	jsx	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'jsx'. Supported: rust, java, typescript, python
+A3	ts-jsx	analyze	typescript	parse-refusal	3	-	refused	syntax refused	-	error: controls/view.jsx:1:0: the source does not parse
+A3	tsx	analyze	tsx	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'tsx'. Supported: rust, java, typescript, python
+A3	ts-tsx	analyze	typescript	parse-refusal	3	-	refused	syntax refused	-	error: controls/view.tsx:1:0: the source does not parse
+A3	stub	analyze	python	syntax-only	0	python	deconvolution-analysis-v2	no runtime claim	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	bad-ts	analyze	typescript	parse-refusal	3	-	refused	syntax refused	-	error: controls/bad.ts:1:7: the source does not parse
+A3	bad-py	analyze	python	parse-refusal	3	-	refused	syntax refused	-	error: controls/broken/src/a.py:1:6: the source does not parse
+A3	mixed	measure-scope	typescript	syntax-only	0	typescript	scope-calls-v2	two candidates for one import	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A3	malformed	measure-scope	typescript	parse-refusal	3	-	refused	syntax refused	-	error: bad.ts:1:7: the source does not parse
+A3	short	discover	py	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'py' for '--lang <LANG>'
+A3	ambiguous	discover	python	ambiguity	3	-	refused	line required	-	error: ambiguous f in src/a.py, use --line with one of [1, 2]
+A3	located	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	broken	discover	python	parse-refusal	3	-	refused	syntax refused	-	error: src/a.py:1:6: the source does not parse
+A3	full	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	truncated	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	unchanged	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A3	stale	discover	python	stale	3	-	refused	stale refused	-	error: stale discovery snapshot
+A4	py-0	analyze	python	analysis	0	python	deconvolution-analysis-v2	structural only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A4	py-1	analyze	python	analysis	0	python	deconvolution-analysis-v2	structural only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A4	py-scope	measure-scope	python	scope	0	python	scope-calls-v2	name edges only	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A4	py-discover	discover	python	review	0	python	responsibility-discovery-v1	incomplete review	5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7	-
+A4	ts-0	analyze	typescript	analysis	0	typescript	deconvolution-analysis-v2	structural only	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A4	ts-1	analyze	typescript	analysis	0	typescript	deconvolution-analysis-v2	structural only	ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21	-
+A4	ts-scope	measure-scope	typescript	scope	3	-	refused	blocked at type star export	-	error: src/index.ts:1:7: the source does not parse
+A4	ts-discover	discover	typescript	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'typescript' for '--lang <LANG>'
+A4	js-0	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A4	js-1	analyze	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A4	js-scope	measure-scope	javascript	unsupported	3	-	refused	unavailable	-	error: Unsupported language 'javascript'. Supported: rust, java, typescript, python
+A4	js-discover	discover	javascript	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'javascript' for '--lang <LANG>'
+A4	java-0	analyze	java	analysis	0	java	deconvolution-analysis-v2	structural only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A4	java-1	analyze	java	analysis	0	java	deconvolution-analysis-v2	structural only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A4	java-scope	measure-scope	java	scope	0	java	scope-calls-v2	name edges only	a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337	-
+A4	java-discover	discover	java	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'java' for '--lang <LANG>'
+A4	rs-0	analyze	rust	analysis	0	rust	deconvolution-analysis-v2	structural only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A4	rs-1	analyze	rust	analysis	0	rust	deconvolution-analysis-v2	structural only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A4	rs-scope	measure-scope	rust	scope	0	rust	scope-calls-v2	name edges only	944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d	-
+A4	rs-discover	discover	rust	choice	3	-	refused	refused as intended, exit 3 vs 2	-	error: invalid value 'rust' for '--lang <LANG>'

@@ -1,6 +1,6 @@
 # Group A · Existing command paths and gaps
 
-**Proposed protocol, unrun.** This is the first feasibility group in the
+**Executed 2026-12-16.** This is the first feasibility group in the
 [gate](prototype-gate.md#sequence-for-review). The question is whether
 the installed commands already expose consistent language selection,
 scope and evidence for the proposed [design](design.md). Establish the
@@ -65,3 +65,20 @@ The subsequent groups require their own frozen cases, numeric limits
 and cost targets. In particular, group B must demonstrate the minimum
 cross-file binding and pre-error state change in requirements 9.6–9.7.
 A successful inventory alone cannot pass the feasibility gate.
+
+## Group review · 2026-12-16
+
+The [frozen protocol](../../../docs/research/2026-12-16/uls-a/protocol.md)
+kept the proposed limits. A1 traced dispatch and help. A2 attempted
+scope measurement on five real slices. A3 challenged selection, ambiguity, narrowed roots and
+stale inputs. A4 repeated all 20 real commands and checked the evidence
+against the earlier fixtures, documentation and installed guidance.
+See the [85 observations](../../../docs/research/2026-12-16/uls-a/matrix.tsv)
+and [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md)
+for the exact mismatches, costs, replay and remaining gaps. The original
+predictions are preserved, including the incorrect discovery error code.
+
+Close A1–A4 as inventory work. The next hypothesis concerns separate
+binding and effect evidence. Freeze a new bounded protocol before B.
+Keep the TypeScript export refusal and the two mixed candidates as
+regressions to check before migration.

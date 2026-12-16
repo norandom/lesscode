@@ -1,6 +1,8 @@
 # Feasibility gate for unified language support
 
-**Not run.** [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
+**Revise · 2026-12-16.** [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md)
+closes the Group A inventory. Groups B–D remain unrun.
+[R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
 sequence under [prototype-first steering](../../steering/prototype-first.md).
@@ -39,6 +41,24 @@ connected checks. Stop and diagnose a false acceptance before expanding
 that mechanism. Repeat affected controls after a changed hypothesis.
 One successful parser, one script or one language cannot close the group.
 Review all rows together at the end. Keep individual failures visible.
+
+## Group A disposition · 2026-12-16
+
+The [matrix](../../../docs/research/2026-12-16/uls-a/matrix.tsv) reproduced
+every real row. A pack name alone cannot select a supported dialect,
+establish a binding or qualify a command. Keep working structural
+checks and Python's incomplete review. Preserve the TypeScript export
+refusal and require independent JavaScript admission. Do not silently
+drop the barrel or count both mixed candidates as runtime callees.
+
+For B, test whether explicit import and receiver evidence can select
+the right definition among same-named alternatives, and whether an
+independently observed write before an error distinguishes two otherwise
+equal outcomes. [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md)
+identifies an initial Commons CSV path. Select stateful cases for the
+remaining targets and a divergent unresolved dispatch before freezing
+the next protocol. A missed effect or an unsupported minimum case keeps
+that target open. No production task generation follows from Group A.
 
 ## Evidence to freeze before execution
 

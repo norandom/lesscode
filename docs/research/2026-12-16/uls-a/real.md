@@ -26,7 +26,7 @@ and command errors to 3. Preserve the message to distinguish them.
 `export *` and `export type` with an `export_clause` (braces). It lacks
 this combination. See `native/Cargo.lock:684` and the error walk and
 zero-based columns in `native/src/adapters/driver/tree.rs`. The failure
-occurs in syntax parsing, before import resolution. The omitted types.js
-target cannot explain the parser error. Retain the barrel in the repeat.
+occurs in syntax parsing, before import resolution. The omission of
+types.ts from the slice cannot explain the parser error. Retain the barrel in the repeat.
 Require this form in a separate grammar evaluation before claiming this
 project slice. No dependency change was tried.

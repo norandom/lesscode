@@ -1,7 +1,9 @@
 # Unified language support design
 
 **Provisional · 2026-12-16.** The owner approved the [44 requirements](requirements.md).
-The [feasibility gate](prototype-gate.md) is unrun. This proposal has
+The [feasibility gate](prototype-gate.md) requires revision after
+[Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md).
+Groups B–D remain unrun. This proposal has
 no design, dependency, implementation or release approval.
 
 ## Overview
@@ -387,6 +389,8 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [Group A](validation-plan.md) found the four names repeated in CLI dispatch, a narrower discovery choice and exact stored pack names. | Derive the CLI name list and diagnostic from the registry. Keep aliases at the CLI boundary. Check operation eligibility separately and preserve stored identities. | CLI, configuration, steps, help and diagnostics |
+| [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md) found a rejected TypeScript export and competing targets for a single mixed import. | Retain the full failing scope as a grammar control. Require module-aware binding evidence separate from name edges. Withhold JavaScript and dialect qualification. | Selection, adapters, review and reports |
 | The existing driver accepts one language per run. Requirement 7 needs a real crossing. | Retain one language per run and verify a separately observed integrated path. Challenge conflicting scopes and incomplete crossings. | Planning, checking and reporting |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
