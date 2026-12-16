@@ -125,7 +125,7 @@ pub struct DensityReceipt {
     pub lang: String,
     pub baseline: String,
     pub candidate: String,
-    /// Syntax measures of both files; the verdict rests on tokens and nodes.
+    /// Compare syntax tree leaves and named syntax nodes in both files.
     pub baseline_size: Size,
     pub candidate_size: Size,
     pub token_reduction_pct: f64,
@@ -139,7 +139,7 @@ pub struct DensityReceipt {
 }
 
 /// What `pass` needs. The percentages are those of the earlier line and
-/// statement rule; 400 tokens stand for its 50 lines.
+/// statement rule. The minimum reduction went from 50 lines to 400 syntax tree leaves.
 #[derive(Serialize)]
 pub struct DensityThresholds {
     pub min_token_reduction_pct: f64,

@@ -102,7 +102,7 @@ Choose the goal before paying for fault runs. For compression, name what code
 will disappear and measure total cost. For tangled state, use `untangle-state`
 and compare writable combinations, transitions and size separately. For a risky
 edit, use `refactor-in-steps` to identify observable gaps and pin them first.
-A smaller state space can justify more tokens. Report that tradeoff explicitly.
+A smaller state space can justify an increase in source size. Report that tradeoff explicitly.
 
 ## Find the unit worth replacing
 

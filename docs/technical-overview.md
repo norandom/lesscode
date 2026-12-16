@@ -113,7 +113,7 @@ download tools. Applicable notices are retained in
 | Measurement | Definition and useful interpretation |
 | --- | --- |
 | `complexity` | Lizard function locations and cyclomatic complexity, with count, min/max, median, nearest-rank p95 and hotspots. This is the pinned analyzer's definition, not interchangeable with another analyzer's complexity. |
-| `duplication` | jscpd clone locations, aggregate duplicated tokens, total tokens and their ratio. The ratio counts vendor pair spans; it is not unique duplicated-source coverage. |
+| `duplication` | jscpd clone locations, duplicated and total lexical units and their ratio. The ratio counts vendor pair spans; it is not unique duplicated-source coverage. |
 | `source_bytes` | Sum of original byte lengths for selected product files. |
 | `physical_lines` | Product bytes split into physical lines, including a final unterminated line. This is not logical LOC. |
 | `compressed_source_bytes` | Gzip size of a sorted, length-delimited stream of relative UTF-8 paths and original bytes, with level 9 and mtime 0. Python/zlib versions remain part of provenance. |
@@ -123,16 +123,16 @@ validator. A valid source with no functions has count zero and null distribution
 values. A failed measurement has an unavailable status and reason, not a
 fabricated zero.
 
-jscpd uses Python format, weak mode, minimum 5 lines and 50 tokens, with case
-preserved. Weak mode omits comment tokens. Effective maximum input bounds are
+jscpd uses Python format, weak mode, minimum 5 lines and 50 lexical units, with case
+preserved. Weak mode omits comments. Effective maximum input bounds are
 derived from the selected manifest to avoid quietly dropping large files.
 Unknown or incompatible profile options fail preparation. Adapter reconciliation
-checks scanned paths and token inventories against the staged source. Suppression
+checks scanned paths and counts of lexical units against the staged source. Suppression
 markers that would hide measured source make the affected evidence unavailable.
 
 The pinned vendor's per-clone `tokens` field is zero, so the adapter reads
 `statistics.total.duplicatedTokens` and `statistics.total.tokens`. The known
-duplicate fixture yields 118 duplicated pair-span tokens out of 236 total,
+duplicate fixture yields 118 duplicated lexical units across pairs out of 236 total,
 ratio 0.5. Clone spans remain available for inspection.
 
 Every metric records its key, status, value, unit, definition, producer/version,
@@ -256,7 +256,7 @@ attempts from accepted-only results. Version 1 reports descriptive sample count,
 mean, median, min/max and sample standard deviation; standard deviation is null
 for fewer than two samples. It does not provide inferential confidence intervals.
 
-Observed tokens, provider cost and agent elapsed time retain source, timestamp
+Observed AI tokens, provider cost and agent elapsed time retain source, timestamp
 and units. Missing telemetry stays unavailable; currencies are not pooled.
 Evaluator elapsed time and supplied runtime workload/environment observations
 remain separate. Matching metadata alone does not establish causal control.

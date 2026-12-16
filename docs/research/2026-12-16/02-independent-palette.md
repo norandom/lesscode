@@ -1,5 +1,10 @@
 # R291 · One Rust palette removed 532 production tokens
 
+> **Terminology update, 2026-12-16.** This trial tested the Rust library
+> `colored`. Its “RGB fallback” selects the nearest of 16 terminal colours
+> when the library does not detect full colour support. The original source
+> size figures below count [syntax tree leaves](../../ontology.md#source-size-and-ai-usage).
+
 **Accept the isolated reduction.** Pairing the foreground and background
 codes and searching one ordered RGB palette removed 38.78% of the rendering
 code and 6.94% of the library's production tokens. The ordinary step passed

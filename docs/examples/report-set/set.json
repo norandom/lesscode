@@ -3,13 +3,13 @@
   "kind": "lesscode report set",
   "tool": {
     "name": "lesscode-core",
-    "version": "2.2.0"
+    "version": "2.5.1"
   },
   "as_of": "2026-11-26T13:48:39.489Z",
   "author": "Marius Ciepluch",
   "vocabulary": {
     "file": ".kiro/vocabulary.toml",
-    "sha256": "29d914b32caf2ef32124a88640b93b35fa2239e140a8dc83865ec7c6ad30b650",
+    "sha256": "da8f1cd4dfcda207cf8ba4077cdb850d9c7a48696da920807008fc42adbf3390",
     "terms": {
       "anonymized-project": {
         "topic": "refactoring-report",
@@ -21,9 +21,9 @@
       },
       "ast-node-count": {
         "topic": "code-metric",
-        "label": "AST nodes",
+        "label": "Named syntax nodes",
         "kind": "int",
-        "definition": "Number of syntax-tree nodes in the files of the scope.",
+        "definition": "Number of nodes the grammar marks as named, including named leaves and enclosing constructs. Comments and their contents are excluded.",
         "broader": [
           "size"
         ],
@@ -59,7 +59,7 @@
         "topic": "code-metric",
         "label": "Call-graph edges",
         "kind": "int",
-        "definition": "Number of pairs of functions in the scope where one calls the other.",
+        "definition": "Distinct caller and possible callee pairs in scope. Lesscode matches a call to each file declaring that name and skips calls sharing the caller's name. Name matches can overstate dependencies.",
         "broader": [
           "call-graph"
         ],
@@ -205,7 +205,7 @@
         "topic": "refactoring-report",
         "label": "Metric",
         "kind": "entity",
-        "definition": "A property of the scope at one revision that can be counted or checked. Every metric belongs to one dimension.",
+        "definition": "A rule for quantifying or classifying a property of the scope. Each report metric belongs to one dimension.",
         "broader": [],
         "values": []
       },
@@ -463,9 +463,9 @@
       },
       "token-count": {
         "topic": "code-metric",
-        "label": "Tokens",
+        "label": "Syntax tree leaves",
         "kind": "int",
-        "definition": "Number of lexical tokens in the files of the scope.",
+        "definition": "Number of nonempty leaves in the parsed source, including names, operators and punctuation. Comments and their contents are excluded.",
         "broader": [
           "size"
         ],

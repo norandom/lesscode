@@ -44,7 +44,7 @@ selection does not vary.
 
 | Kind | What it is | Operators |
 | --- | --- | --- |
-| `branch_condition` | A condition that decides control flow, or a returned yes-or-no expression | negate; swap paired operator tokens |
+| `branch_condition` | A condition that decides control flow, or a returned yes-or-no expression | negate the condition or swap paired operators |
 | `failure_state` | A place that signals failure to the caller | remove or rewrite the signal; swap a returned literal |
 | `state_write` | An assignment, an in-place update, or a call that stands alone as a statement | drop the statement |
 | `error_order` | A check that is directly followed by another check | swap the two |

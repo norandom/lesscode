@@ -78,8 +78,8 @@ fn mixed_commits(context: &Context) -> Result<Vec<String>, String> {
     Ok(reasons)
 }
 
-/// Tokens and nodes of the scope before and after; a reason when the scope
-/// grows by more tokens than the declaration allows.
+/// Compare syntax tree leaves and named syntax nodes across the scope.
+/// Give a reason when the leaf count grows more than the declaration allows.
 fn size(context: &Context, pack: &Pack, verdict: &mut Verdict) -> Result<Vec<String>, String> {
     for (side, tree) in [&context.base_tree, &context.step_tree].iter().enumerate() {
         for file in &context.declaration.scope {
@@ -95,7 +95,7 @@ fn size(context: &Context, pack: &Pack, verdict: &mut Verdict) -> Result<Vec<Str
     let allowed = context.declaration.max_token_growth;
     let grows = after > before + allowed;
     let reason = format!(
-        "the scope grows from {before} to {after} tokens; the declaration allows {allowed} more"
+        "the scope grows from {before} to {after} syntax tree leaves but the declaration allows {allowed} more"
     );
     Ok(grows.then_some(reason).into_iter().collect())
 }

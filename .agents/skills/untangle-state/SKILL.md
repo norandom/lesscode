@@ -200,7 +200,7 @@ Report one table, before and after, with every row filled or marked as not measu
 
 | Lens | Measure | Expected direction |
 | --- | --- | --- |
-| Size | tokens of the scope, from the verdict | may rise a little, within what was declared |
+| Size | syntax tree leaves across the scope, from `size.tokens` | may rise a little, within what was declared |
 | Structure | functions and call edges, from `deconvolute measure-scope` | not judged for one type |
 | State | ways the type can be written; reached; seen by the tests; fields set and never read | falls |
 | Local complexity | routines that rose, from `kiro-cli` | none above its limit gets worse |
@@ -208,7 +208,7 @@ Report one table, before and after, with every row filled or marked as not measu
 | Protection | planted faults noticed and unnoticed, per function | no function worse |
 
 Claim a gain in size or decisions only if the table shows one. On the first run the state went from
-16 ways to 6, and the file grew by 57 tokens.
+16 ways to 6, and the file grew by 57 syntax tree leaves.
 
 ## When no test can come first: the cut
 

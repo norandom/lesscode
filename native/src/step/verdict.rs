@@ -38,7 +38,7 @@ pub struct FunctionRow {
     pub unnoticed_after: Vec<String>,
 }
 
-/// Tokens and nodes of the scope, before and after.
+/// Syntax tree leaves and named syntax nodes in scope, before and after.
 #[derive(Debug, Default, Serialize)]
 pub struct Size {
     pub tokens: [usize; 2],

@@ -4,6 +4,11 @@ Install [lesscode-core](https://github.com/norandom/lesscode#install) on the mac
 Check `lesscode-core --version` in the agent's terminal. The binary measures code and runs
 checks. The five skills tell the agent how to choose the work and interpret those checks.
 
+Use the [project vocabulary](ontology.md) when reporting a change. Name
+the system under test and the operation it provides before describing a
+test case. Report code size in syntax tree leaves and named syntax nodes.
+Reserve tokens for AI model usage.
+
 See the [skill and command index](https://github.com/norandom/lesscode/blob/main/docs/commands.md)
 for the phases, command outputs and next steps.
 
@@ -265,8 +270,8 @@ move complexity or change an important rule.
 
 | Goal | First move | Evidence worth reviewing |
 | --- | --- | --- |
-| Remove duplicate work | Compare the variants and inventory installed APIs once per revision. Separate policy from repeated mechanics. | Total production tokens and statements across the replacement, plus test and support costs. In the [proxy trial](https://github.com/norandom/lesscode/blob/main/docs/experiments/proxy-routing-trial/README.md), sharing parsing retained policy that a library substitution lost. |
-| Simplify state | Trace which combinations can be written, reached and observed. Look for independent flags that describe a single choice. | Count possible states, writes and tested transitions. [SharedFrame](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-23/10-shared-frame-rework.md) went from 16 writable combinations to 6 while growing by 57 tokens. Report that tradeoff explicitly. |
+| Remove duplicate work | Compare the variants and inventory installed APIs once per revision. Separate policy from repeated mechanics. | Syntax tree leaves and statements in production code across the replacement, plus test and support costs. In the [proxy trial](https://github.com/norandom/lesscode/blob/main/docs/experiments/proxy-routing-trial/README.md), sharing parsing retained policy that a library substitution lost. |
+| Simplify state | Trace which combinations can be written, reached and observed. Look for independent flags that describe a single choice. | Count possible states, writes and tested transitions. [SharedFrame](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-23/10-shared-frame-rework.md) went from 16 writable combinations to 6 while growing by 57 syntax tree leaves. Report that tradeoff explicitly. |
 | Protect a risky change | Run `step plan` on the selected responsibility. Inspect each missed fault for an observable consequence. | A test that passes on the original and fails on a specific fault. In [one TypeScript step](https://github.com/norandom/lesscode/blob/main/docs/research/2026-11-11/19-refused-pinned-accepted.md) all tests passed while missed faults rose from 1 to 7. Nine pins brought the count back to 1. |
 
 ### Spend the test budget where it changes a decision

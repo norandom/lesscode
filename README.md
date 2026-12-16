@@ -17,6 +17,10 @@ hiding it behind a wrapper or dropping a feature does not count. What a
 replacement brings with it counts too: its dependencies, its configuration and
 any difference in behaviour.
 
+The [software engineering vocabulary](docs/ontology.md) explains what
+Lesscode measures. Source size is counted in **syntax tree leaves**.
+**Tokens** refer to AI model usage.
+
 ## Quickstart
 
 ### Install the CLI
@@ -127,7 +131,7 @@ described in [docs/steps.md](docs/steps.md), the reasoning in
 All three moves are in the binary from release 1.2.0 (commands below). Letting
 a model do the rewriting exists as a research pipeline in this repository, not
 as a one-command workflow, and what it has delivered so far is modest: candidates that pass their tests and are 6%
-to 19% smaller in tokens ([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
+to 19% smaller by syntax tree leaf count ([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
 
 [openidea-kiro](https://github.com/norandom/openidea-kiro) has your back while
 you do this: it checks that the specification stays free of contradictions and
@@ -244,10 +248,10 @@ lesscode-core deconvolute density --lang python \
   --out receipts/density.json
 ```
 
-`--lang` is `python`, `typescript`, `java` or `rust`. The command measures both
-files by their syntax, so that layout cannot change the result: `tokens` are
-the names, literals, operators and punctuation outside comments, `nodes` the
-named syntax nodes. This repository keeps one complete pair you can run it on,
+`--lang` is `python`, `typescript`, `java` or `rust`. The command compares
+syntax tree leaves (`tokens` in JSON) and named syntax nodes (`nodes`).
+Both counts exclude comments. The [counting rules](docs/ontology.md#source-size-and-ai-usage)
+explain how the measures overlap. This repository keeps one complete pair you can run it on,
 a Rust one (`native/adapters/rust/baseline_lifecycle.rs` and
 `candidate_lifecycle.rs`, with `--lang rust`). Its receipt reads:
 
@@ -267,16 +271,17 @@ a Rust one (`native/adapters/rust/baseline_lifecycle.rs` and
 ```
 
 This pair is the reason the command works this way. The candidate has 40%
-fewer lines and 7% fewer tokens: most of what looked like a reduction was
-denser layout. Releases up to 1.1.0 counted lines and reported this pair as
+fewer lines and 7% fewer syntax tree leaves. Denser layout accounts for
+most of the difference. Releases up to 1.1.0 counted lines and reported this pair as
 `pass` ([R86](docs/research/2026-11-11/12-rust-candidate-built-and-measured.md)).
 The project's rewrites in the other languages measure the same way: 5.6%
-fewer tokens for the Java one, 7.5% and 9.8% for two Python ones and 18.8%
+fewer syntax tree leaves for the Java one, 7.5% and 9.8% for two Python ones and 18.8%
 for the TypeScript one, where 24% to 44% fewer lines had been reported
 ([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
 
-`pass` needs at least 20% fewer tokens, at least 400 tokens removed, and at
-least 10% fewer nodes. Anything less is reported as `marginal` with exit code
+`pass` requires a drop of at least 400 syntax tree leaves and at least 20%
+of the initial leaf count, plus at least 10% fewer named syntax nodes.
+Anything less is reported as `marginal` with exit code
 1. A marginal verdict says the change is small; it does not say the change is
 wrong. Lines are in the receipt for information and do not count. A file that
 does not parse is refused with exit code 3.
@@ -347,10 +352,10 @@ Write a budgets file that names every `.rs` file under the root you govern:
 lesscode-core budgets --config complexity-budgets.json --root src --out receipts/budgets.json
 ```
 
-Paths are relative to `--root`. Size is counted in tokens outside comments and
-test code, so reformatting cannot move a file over or under its ceiling. Each
-file defaults to 2,800 tokens, 300 syntax units and 560 tokens per function
-(about 400 and 80 lines); set `max_tokens`, `max_logical_units` or
+Paths are relative to `--root`. The size limits exclude comments and
+recognised test code. The defaults are 2,800 syntax tree leaves and 300
+logical units per file, with 560 leaves per function.
+Set `max_tokens`, `max_logical_units` or
 `max_fn_tokens` per file to change that. An entry written for release 1.1.1
 or earlier, with `max_physical_lines` or `max_fn_lines`, is still held to
 those ceilings in lines until you replace them. A `.rs` file that is not
@@ -478,7 +483,7 @@ attempts and the revisions to its hypotheses.
 - [Multi-language synthesis (R53)](docs/research/2026-11-09/11-multi-language-deconvolution-synthesis.md):
   four specimens in Python, TypeScript, Java and Rust, reported with 24% to 44%
   fewer lines. Measured by syntax the same candidates have 6% to 19% fewer
-  tokens (R87). Its behavioural figures (100 compared cases, all adverse controls
+  syntax tree leaves (R87). Its behavioural figures (100 compared cases, all adverse controls
   killed) are weaker than they read: see the next entry.
 - [The specimen controls rerun through the driver (R75)](docs/research/2026-11-11/01-specimen-controls-rerun-through-driver.md):
   what the earlier "4 of 4 killed" figures were, and what the project's own

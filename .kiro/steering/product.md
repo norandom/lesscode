@@ -1,5 +1,19 @@
 # Lesscode / Deconvolute
 
+## Project vocabulary · 2026-12-16
+
+Use the [software engineering ontology](../../docs/ontology.md) and
+[controlled vocabulary](../vocabulary.toml) in new reports, specifications
+and conversation. Name the system under test and the responsibility
+before using application-specific terms. Distinguish the behaviour of
+that system from Lesscode's checks. Describe the change in ordinary
+engineering language before giving experiment identifiers.
+
+Reserve **tokens** for AI model usage. Report native code size in
+**syntax tree leaves** and **named syntax nodes**. State the population,
+baseline, candidate and checks. Separate production, tests and tooling.
+Keep published identifiers, quoted evidence and historical receipts intact.
+
 ## Target-language scope amendment — 2026-12-13
 
 Include C and C++ as separate targets alongside the five below. Track

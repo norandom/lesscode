@@ -57,9 +57,9 @@ claim that every dependency has the same license.
 
 The real probe checks interpreter/analyzer versions, Lizard's function location,
 CCN 3 and NLOC 8, and fresh jscpd JSON with both LF-normalized source files, 124
-aggregate tokens, 62 duplicated tokens and one clone pair. Per-clone tokens remain the
-upstream zero field. This tiny probe uses 20 minimum tokens and 5 minimum lines;
-production evaluation profiles use 50 minimum tokens. Windows inputs/config/
+lexical units, 62 duplicated units and one clone pair. The per-clone count remains the
+upstream zero value. This probe requires at least 20 lexical units and 5 lines.
+Production evaluation profiles require at least 50 lexical units. Windows inputs/config/
 output paths use forward slashes. The JSON evidence includes resolved entry
 points, command, statistics and clone locations. Temporary inputs are removed
 after verification. Missing tools, unsuccessful commands and missing/incorrect

@@ -1,9 +1,9 @@
 //! What a step does to the functions of a file: which changed, which call
 //! the changed ones, and which function a planted fault belongs to.
 //!
-//! Everything is matched by name. A caller is a function whose tokens hold
-//! the name of a changed function directly before an opening parenthesis;
-//! that can name a function too many and cannot see calls through values.
+//! A function is a possible caller when a changed name occurs immediately
+//! before an opening parenthesis in its syntax tree leaves. This can match
+//! unrelated names and miss calls through values.
 
 use crate::adapters::driver::functions::{functions_of, Function};
 use crate::adapters::driver::measure::{tokens, Token};
@@ -15,7 +15,7 @@ pub const OUTSIDE: &str = "(outside any function)";
 
 type At = (usize, usize);
 
-/// The functions of one file at one revision, with the file's tokens.
+/// The functions of one file at one revision, with the file's syntax tree leaves.
 pub struct FileFunctions {
     pub functions: Vec<Function>,
     tokens: Vec<Token>,
@@ -49,9 +49,8 @@ impl FileFunctions {
         texts.map(|t| t.text.as_str()).collect()
     }
 
-    /// Per name, the token sequences of the functions that carry it, in
-    /// source order. Functions without a name are part of the function
-    /// around them and are not listed.
+    /// Group functions by name and record their leaf texts in source order.
+    /// Anonymous functions contribute to the enclosing function.
     pub fn bodies(&self) -> BTreeMap<&str, Vec<Vec<&str>>> {
         let mut bodies: BTreeMap<&str, Vec<Vec<&str>>> = BTreeMap::new();
         for f in self.functions.iter().filter(|f| !f.anonymous) {
@@ -60,7 +59,7 @@ impl FileFunctions {
         bodies
     }
 
-    /// Tokens of each named function, summed over functions of one name.
+    /// Syntax tree leaves per named function, summed over functions of one name.
     pub fn sizes(&self) -> BTreeMap<&str, usize> {
         let mut sizes = BTreeMap::new();
         for (name, bodies) in self.bodies() {
@@ -122,7 +121,7 @@ impl FileFunctions {
     }
 }
 
-/// The names of the functions whose tokens differ between the two
+/// The names of the functions whose leaf texts differ between the two
 /// revisions, or that exist in one of them only.
 pub fn changed(base: &FileFunctions, step: &FileFunctions) -> BTreeSet<String> {
     let (before, after) = (base.bodies(), step.bodies());

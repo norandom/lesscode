@@ -44,7 +44,7 @@ The plan lists every function of the configured files, ranked by unnoticed fault
 | --- | --- |
 | noticed | planted faults the tests caught |
 | unnoticed | planted faults the tests let through; each is a behaviour a change could alter unseen |
-| tokens | size of the function, outside comments |
+| syntax tree leaves | Function size outside comments. The [counting rule](ontology.md#source-size-and-ai-usage) corresponds to `tokens` in the receipt. |
 | writes | state writes in it; with `--frame-spec`, the receipt also counts those the specification does not allow |
 | "no fault noticed" | faults were planted and the tests caught none: nothing in this function is protected |
 | "no fault planted" | the pack offers no change for this function; the plan says nothing about it |
@@ -246,7 +246,7 @@ every write-off with its reason and its approval: the key's title and fingerprin
 signed commit and its date. An approval that does not count stands beside them with its reason (not
 signed, does not verify, key not in the signer list, key not on GitHub) and the repair; its fault
 waits. One line gives the account of the signer list and how many of its keys GitHub lists. GitHub
-is asked once per run, without a token, and only when a signed approval by a listed key needs it.
+is asked once per run, without authentication, and only when a signed approval by a listed key needs it.
 For a fault written off as not testable as it
 stands, it says what the function reaches out to: a reduction has to keep the behaviour there by other
 means. After the chosen functions it lists the reported ones with their number from the plan; their
@@ -359,7 +359,7 @@ Checks that need no run come first; the runs follow only if those pass.
 | --- | --- |
 | changes stay in scope | a changed file is neither in scope, nor under a test path, nor the step's own (its spec folder, its outputs) |
 | pins apart from the change | one commit changes a test file and a scope file together |
-| size | the scope grows by more tokens than `max_token_growth` |
+| size | the increase in syntax tree leaves across the scope exceeds `max_token_growth` |
 | state frame | a state write of the step is outside the declared frame specification |
 | tests and fault runs | the project's tests do not pass on the base or on the step |
 | planted faults | in a function, more faults go unnoticed after the step than before; the faults are named |
@@ -576,7 +576,7 @@ Three steps taken on 2026-11-11, all accepted, recorded and passed by the guard
 ([R92](research/2026-11-11/18-three-real-steps.md); declarations, verdicts, evidence and ledgers in
 `docs/experiments/gradual-steps/steps/`). The numbers are noticed / unnoticed faults in the function.
 
-| Step | Change | Function before | after | Tokens of the file | Time |
+| Step | Change | Function before | after | Syntax tree leaves in the file | Time |
 | --- | --- | --- | --- | --- | --- |
 | `slug-separator`, OpenUltraCode, TypeScript | `slugify` drops a condition that is always true | 9 / 1 | 8 / 0 | 1,283 to 1,277 | 4 min |
 | `comment-start`, commons-csv, Java | `printComment` starts every comment line through one private method | 19 / 2 | 17 / 2, new method 2 / 0 | 1,420 to 1,415 | 25 min |
@@ -608,7 +608,7 @@ step shape-checks: accepted
 ```
 
 Noticed / unnoticed in the function: 3 / 1 before, 11 / 1 after. The one that remains swaps two checks that
-can stand in either order. The file grew by 25 tokens, inside the 30 the step had declared.
+can stand in either order. The file gained 25 syntax tree leaves, within the declared limit of 30.
 
 A fifth step, in a Python project, shows why the pins come first
 ([R94](research/2026-11-12/01-first-python-step.md)). In x_likes_scraper, `_escape_html` replaced five

@@ -63,15 +63,15 @@ Take the scope back every time. An agent working on your machine can use the sam
 While the scope is there, it could add a key of its own to your account, and that key would then
 pass the forge's half of the check.
 
-Check both. The forge lists signing keys to anyone, without a token:
+Check the public signing keys and your current permissions with these commands.
 
 ```powershell
 curl.exe -s https://api.github.com/users/<account>/ssh_signing_keys
 gh auth status
 ```
 
-The first shows the key under the title "lesscode approvals". In the second, the token scopes no
-longer name `admin:ssh_signing_key`. (On Linux and macOS, write `curl` for `curl.exe`.)
+The first shows the key under the title "lesscode approvals". In the second, the granted scopes no
+longer include `admin:ssh_signing_key`. (On Linux and macOS, write `curl` for `curl.exe`.)
 
 ## 3. The signer list in the project
 
@@ -158,7 +158,7 @@ A later unsigned change of an approved entry, a new reason for example, takes th
 The entry waits until you approve it again.
 
 The result asks GitHub only when a signed approval by a listed key needs it, once per run and
-without a token. If GitHub cannot be reached, the result is "not judged" (exit 2), never a pass.
+without authentication. If GitHub cannot be reached, the result is "not judged" (exit 2), never a pass.
 
 Git may print "gpg.ssh.allowedSignersFile needs to be configured", or show the commit as `N` in
 `git log --format=%G?`. That is Git's own view and depends on its settings. lesscode does not ask

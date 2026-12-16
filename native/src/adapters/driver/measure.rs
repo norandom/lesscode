@@ -1,6 +1,5 @@
-//! The size of a source text by its syntax, so that layout cannot change
-//! it: tokens and named nodes outside comments. Lines are counted too, for
-//! information only; they do depend on layout.
+//! Count nonempty syntax tree leaves and named syntax nodes outside comments.
+//! The line count depends on layout and is for information only.
 
 use super::pack::Pack;
 use super::tree::{ancestors, first_error, grammar, parse, position, walk};
@@ -14,11 +13,11 @@ pub struct Size {
     pub tokens: usize,
     /// Named syntax nodes outside comments.
     pub nodes: usize,
-    /// Lines on which at least one token starts. Depends on layout.
+    /// Lines on which at least one counted leaf starts. Depends on layout.
     pub lines: usize,
 }
 
-/// A token outside comments.
+/// A nonempty syntax tree leaf outside comments.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Token {
     /// Where it starts: 1-based line, 0-based character column.
@@ -28,14 +27,14 @@ pub struct Token {
     pub named: bool,
 }
 
-/// Where each token outside comments starts: 1-based line, 0-based
+/// Where each leaf outside comments starts: 1-based line, 0-based
 /// character column, in source order. For measures of a part of a file.
 pub fn token_starts(pack: &Pack, label: &str, text: &str) -> Result<Vec<(usize, usize)>, String> {
     let tokens = tokens(pack, label, text)?;
     Ok(tokens.into_iter().map(|token| token.at).collect())
 }
 
-/// Each token outside comments with where it starts, in source order.
+/// Each leaf outside comments with where it starts, in source order.
 pub fn tokens(pack: &Pack, label: &str, text: &str) -> Result<Vec<Token>, String> {
     let root = parse(text, grammar(&pack.language)?)?;
     if let Some((line, column)) = first_error(&root.root()) {

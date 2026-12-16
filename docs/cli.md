@@ -106,7 +106,7 @@ The Python adapters implement Lizard `language="python"`, `extensions=false`
 and jscpd `format="python"`, `mode="weak"`, `minTokens=50`, `minLines=5`,
 `ignoreCase=false`. Omitted option keys mean these defaults. Preparation rejects
 unknown options and incompatible values before probing tools. jscpd weak mode
-excludes comment tokens; `skipComments` is not an option of the pinned vendor.
+excludes comments. `skipComments` is not an option of the pinned vendor.
 `maxLines` and `maxSize` are derived from the actual selected input manifest and
 cannot be overridden in the profile.
 
@@ -180,7 +180,7 @@ Correctness uses its disclosed eligible-attempt denominator, independently of
 acceptance among planned attempts. All-attempt and accepted-only structural
 distributions remain separate; paired statistics exclude confounded comparisons.
 Statistics are descriptive with sample counts and no inferential confidence
-interval. Observed tokens, provider cost and agent time retain individual source,
+interval. Observed AI tokens, provider cost and agent time retain individual source,
 unit and timestamp; currencies are not pooled and absent observations remain
 unavailable. Evaluator elapsed time is separate, as are runtime workloads and
 environment identities. Corpus source/license and generation provenance remain

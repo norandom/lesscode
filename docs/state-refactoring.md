@@ -189,7 +189,7 @@ It took 14 minutes here. What the verdict says:
 | Check | Result |
 | --- | --- |
 | Changes stay in scope | pass |
-| Size | 2,761 tokens before, 2,757 after; allowed growth was 80 |
+| Size | 2,761 syntax tree leaves before and 2,757 after, with 80 allowed for growth |
 | Tests on the base and on the step | pass |
 | Planted faults | in no function are more faults unnoticed after the step than before |
 | Commands tied to the spec's criteria | pass |
@@ -209,7 +209,7 @@ move a function out of reach to get past it; that is the owner's decision, not t
 
 ## Step 8: check that no routine got worse
 
-`step check` counts the tokens of the file. It does not look at single routines. For that, this
+`step check` counts syntax tree leaves across the scope. It does not look at single routines. For that, this
 repository uses `kiro-cli` from [OpenIDEA Kiro](https://github.com/norandom/openidea-kiro), with the
 limits declared in `.kiro/code-rules.toml`:
 

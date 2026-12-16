@@ -1,10 +1,17 @@
 # Research log
 
+**Terminology update, 2026-12-16.** Use the [project ontology](../ontology.md)
+to read older results. In native code-size measurements, the historical
+field `tokens` counts syntax tree leaves. New prose reserves tokens for
+AI usage. The original reports and receipts retain their wording.
+
 ## Latest · R291 Independent Rust palette (2026-12-16)
 
-The [colored trial](2026-12-16/02-independent-palette.md) removed
-532 production tokens across six modules. Both versions matched every
-RGB fallback input. A new test caught two errors that the original suite
+The [Rust library trial](2026-12-16/02-independent-palette.md) simplified
+how `colored` chooses a colour for terminals with a limited palette.
+Production code shrank by 532 syntax tree leaves across six modules.
+Both versions matched the expected conversion for every RGB input in
+that mode. A new test caught two errors that the original suite
 missed. Including the test and its registration, the crate grew by 49
 physical lines. The ordinary guard passed. Solver transfer remains open.
 

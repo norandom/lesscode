@@ -97,7 +97,7 @@ Run native AST analysis to verify that the candidate does not leak side effects 
 4. Faults the pack has no operator for (a changed argument, a changed literal inside a call, the order of a list, what a process prints) are not covered. If one of them matters, write the test for it by hand and say so in the review.
 
 ### Phase 6: Mechanical Density Gate
-Evaluate structural reduction using `lesscode-core` (from release 1.1.1 by syntax: at least 20% fewer tokens, at least 400 tokens removed and at least 10% fewer named nodes; lines do not count, because layout changes them). The line-based rule below describes releases up to 1.1.0 and overstated reductions (R87):
+Evaluate structural reduction using `lesscode-core` (from release 1.1.1 by syntax: at least 20% fewer syntax tree leaves, at least 400 leaves removed and at least 10% fewer named syntax nodes; lines do not count, because layout changes them). The line-based rule below describes releases up to 1.1.0 and overstated reductions (R87):
 - $\text{LineReduction} \ge 20\%$ and $\Delta \text{Lines} \ge 50$ canonical lines.
 - $\text{StmtReduction} \ge 10\%$ and $\Delta \text{Stmts} \ge 10$ AST statements.
 - Any change below these absolute or relative thresholds is rejected as marginal.
@@ -253,7 +253,7 @@ Candidate deconvolution branches must pass full team / CI review:
 - Full test suite passes across all platforms.
 - The `deconvolute run` receipt is not void, and every surviving mutant has a recorded reason (missing test added, or the change makes no difference).
 - Density receipt proves non-marginal complexity reduction.
-- All complexity budgets ($\le 2{,}800$ tokens, $\le 300$ syntax units, $\le 560$ tokens/fn) are met.
+- All complexity budgets ($\le 2{,}800$ syntax tree leaves, $\le 300$ logical units, $\le 560$ leaves/fn) are met.
 
 ---
 
@@ -261,5 +261,5 @@ Candidate deconvolution branches must pass full team / CI review:
 
 - **Never invent fake equivalence:** passing existing tests does not establish equivalence without adverse controls and bounded domain coverage.
 - **Preserve public interfaces:** public caller contracts, exceptions, and observable behavior must remain intact.
-- **Maintain complexity ceilings:** new adapters and commands must conform to the $\le 2{,}800$ tokens, $\le 300$ syntax units, $\le 560$ tokens per function complexity budget.
+- **Maintain complexity ceilings:** new adapters and commands must conform to the $\le 2{,}800$ syntax tree leaves, $\le 300$ logical units, $\le 560$ leaves per function complexity budget.
 - **Fail-safe path validation:** tools must validate paths safely without rejecting legitimate sibling specimen directories.

@@ -18,6 +18,12 @@ reads it with the full check.
 
 ## The vocabulary
 
+The [software engineering ontology](ontology.md) relates a refactoring
+to its scope, revisions, measurements and checks. Use **syntax tree leaves**
+for `token-count` and **named syntax nodes** for `ast-node-count`.
+Existing sets retain the wording they carry. New sets resolve earlier
+labels to the same metric identifiers.
+
 Every word of a report is a term of the vocabulary, [.kiro/vocabulary.toml](../.kiro/vocabulary.toml),
 which is built into the tool. A set carries the terms it uses, with their definitions. The page
 links each label to its definition and lists them in a glossary.
