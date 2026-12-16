@@ -1,0 +1,8 @@
+warm matched accepted 40 4 20 0 58.0
+silent matched accepted 8 4 0 20 18.03
+stale matched accepted 8 4 0 20 18.08
+added matched refused 8 4 0 0 17.37
+fixed matched accepted 24 4 20 0 39.6
+old No fresh emit dist/src/test/failure.test.js refused 8 4 0 20 16.89
+missing Missing output dist/src/test/failure.test.js refused 7 3 0 20 14.68
+early Changed output dist/src/test/failure.test.js refused 8 4 0 0 17.33
