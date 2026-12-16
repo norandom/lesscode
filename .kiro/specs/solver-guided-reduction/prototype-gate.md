@@ -786,3 +786,18 @@ changes. Seven new tests caught all seven errors. Out-of-alphabet
 diagnostics earned no credit. Keep the integer rule for research here.
 A smaller test covering the entire alphabet could be evaluated against
 fresh changes. No general ranking or production approval follows.
+
+### SG62 · QR alphabet test · 2026-12-16
+
+**Proceed with research on pair coverage.** The
+[protocol](../../../docs/research/2026-12-16/sg62/protocol.md) required
+no lost detections, a new one and fewer bytes and syntax tree leaves
+than the seven archived examples. In
+[R296](../../../docs/research/2026-12-16/07-qr-alphabet-test.md) the
+alphabet test caught all 23 of the 45 fresh swaps that escaped the
+original suite. The seven examples and a compact equivalent caught
+seven of those 23 each. The new test removed 199 leaves from the
+archived file, below the native 400-leaf minimum. It cost 12 more
+bytes than the compact loop. Every added suite missed a change limited
+to the pair `00`. Keep this as evidence about single-symbol mappings.
+No production adoption or solver qualification follows.
