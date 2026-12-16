@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R291 Independent Rust palette (2026-12-16)
+## Latest · R292 Terminal colour faults (2026-12-16)
+
+The [follow-up on the Rust library `colored`](2026-12-16/03-terminal-colour-faults.md)
+found that ordinary planning missed two known errors in terminal colour
+selection. The original tests caught every generated fault yet the
+ordinary check accepted both faulty edits. With R291's regression test
+it refused both and accepted the clean refactoring. Keep the test.
+
+## R291 Independent Rust palette (2026-12-16)
 
 The [Rust library trial](2026-12-16/02-independent-palette.md) simplified
 how `colored` chooses a colour for terminals with a limited palette.

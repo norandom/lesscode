@@ -733,3 +733,15 @@ was added. Direct fallback observations covered all RGB triples. The
 test and its registration cost 142 lines against 93 production lines
 removed. This evidence supports neither an automatic solver comparison
 nor adoption. No phase approval changes.
+
+### SG58 · Terminal colour faults · 2026-12-16
+
+**Revise.** The [protocol](../../../docs/research/2026-12-16/sg58/protocol.md)
+required a surviving generated change that reproduced either known
+wrong foreground colour in the Rust library `colored`. Neither ordinary
+plan exposed one. [R292](../../../docs/research/2026-12-16/03-terminal-colour-faults.md)
+replayed both errors after sealing the plans. With the original tests
+the ordinary step accepted each faulty refactoring. With the shared
+test it refused both and accepted the clean change. Keep the protected
+SG57 reduction. The controls were disclosed. No input generation,
+solver transfer, production change or phase approval follows.
