@@ -2,8 +2,10 @@
 
 **Revise · 2026-12-16.** After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
-found six pre-error differences and five divergent dispatches. Native
-qualification remains open in all five rows. Groups C and D remain unrun.
+found six pre-error differences and five divergent dispatches. The
+[consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
+identified a reusable comparison and lost gap details. Native qualification
+remains open in all five rows. Groups C and D remain unrun.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 is the baseline inventory, indexed in the [research log](../../../docs/research/README.md).
 It does not qualify the proposed mechanism. This is a proposed review
@@ -88,6 +90,28 @@ five alternate providers. Reject a design that promotes name edges or
 observed calls to proof, drops a required event or accepts a substituted
 arm. Freeze that revised question and costs before a new trial. No
 production design, dependency or task approval follows.
+
+## Revised Group B · 2026-12-16
+
+[R301](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
+reproduced 56 comparisons. The existing JSON difference function
+distinguished all supplied ordered changes. Byte streams lost event
+boundaries. Passing a richer gap through CoverageGap lost the providers
+and affected outcome. The existing step declaration and threshold
+decoder rejected the proposed input. Keep their compatibility checks.
+Python selected the aliased import after seed disambiguation and left
+the rebound call unresolved. TypeScript emitted identical JS for two
+type import forms. These are bounded observations under the recorded
+configuration. The five sites still require manual evidence.
+
+Close the comparator question. Before moving to C, challenge the
+decision that consumes the evidence. Freeze two cases with the same
+unresolved choice. Equal samples must leave the dependent conclusion
+open. A demonstrated difference on an independent observation must
+remain visible alongside that gap. Require the exact provider set,
+affected outcome and an independent source and run identity. Reject
+lost providers and substituted equal-output runs. Preserve the existing
+step contract. Do not generate production tasks from this result.
 
 ## Evidence to freeze before execution
 

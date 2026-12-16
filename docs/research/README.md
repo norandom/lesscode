@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R300 Binding and effects before errors (2026-12-16)
+## Latest · R301 Native observation consumers (2026-12-16)
+
+The [revised Group B study](2026-12-16/12-native-observation-consumers.md)
+reproduced 56 comparisons. The native JSON comparison retained event
+boundaries. The existing gap record dropped the possible providers and
+the affected outcome. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md)
+remains at revise.
+
+## R300 Binding and effects before errors (2026-12-16)
 
 The [five-language study](2026-12-16/11-bindings-and-effects.md)
 found six edits that preserved an error and changed the state a caller
