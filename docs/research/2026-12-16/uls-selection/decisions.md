@@ -26,3 +26,35 @@ Both list workers still had the extra file in each seeded scenario.
 Neither executed it. Both policies ran the regression once it was
 in source. The repaired revision passed eleven tests on each worker.
 Proceed to the frozen omission control.
+
+## Direct omission · 20:26
+
+Both builds succeeded. With failure.test.js withheld, the clean
+glob passed ten tests and returned zero. It has no expected list to
+compare against the remaining outputs. Disqualify it for completeness.
+The list exited 2 naming the missing file. The scheduled worker
+checks can independently test the consequence for an ordinary verdict.
+
+## Worker omission · 20:27
+
+The clean verdict is byte-identical to the eleven-pass verdict.
+All four candidate baseline launches ran ten tests with the regression
+missing. List stopped three candidate calls before Node and refused
+the check. Both receipts still include 20 reused rows. The list
+diagnostic and exit 2 distinguish this from a failed assertion.
+Proceed only with restoration and the separate wrong-content control.
+
+## Restoration and clean substitution · 20:28
+
+Both workers under each policy passed eleven tests after restoration.
+The direct clean substitution then passed twenty on faulty source.
+Moving aside the old directory cannot protect the replacement
+between build and test. The regression path contained a second v4
+suite. Check the same control independently on list.
+
+## List substitution · 20:28
+
+List also passed twenty with the duplicate contents. Both paths
+exist and both name the same bytes. Disqualify path checks alone
+for content identity. End execution. These are direct controls only.
+No substitution was run through the native command.

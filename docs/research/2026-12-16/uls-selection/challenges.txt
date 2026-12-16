@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/study/audit.py", line 243, in <module>
+    native(policy, arm)
+  File "/study/audit.py", line 194, in native
+    calls = Counter(worker(p.parent, outer, policy, arm) for p in sorted(stage.glob("*/call.json")))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/collections/__init__.py", line 597, in __init__
+    self.update(iterable, **kwds)
+  File "/usr/lib/python3.11/collections/__init__.py", line 688, in update
+    _count_elements(self, iterable)
+  File "/study/audit.py", line 194, in <genexpr>
+    calls = Counter(worker(p.parent, outer, policy, arm) for p in sorted(stage.glob("*/call.json")))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/study/audit.py", line 161, in worker
+    executed = modules(path, call)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/study/audit.py", line 128, in modules
+    assert loaded and executed == set(loaded), (path, "load/coverage mismatch")
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (PosixPath('logs/list-added/1797452674092832625'), 'load/coverage mismatch')
+Traceback (most recent call last):
+  File "/study/audit.py", line 245, in <module>
+    plain(policy, "substitute")
+clean warm accepted matched 40 32 0 51.63
+clean silent accepted matched 8 0 20 16.08
+clean stale accepted matched 8 0 20 16.13
+clean added refused matched 7 0 0 14.83
+clean fixed accepted matched 24 16 0 34.27
+clean missing accepted omitted 8 0 20 17.48
+clean restore accepted matched 8 0 20 16.13
+  File "/study/audit.py", line 102, in plain
+    assert actual == target, (policy, arm, "unexpected file inventory or contents")
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('clean', 'substitute', 'unexpected file inventory or contents')
