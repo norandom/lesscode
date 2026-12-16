@@ -1,0 +1,8 @@
+1 agree       Both names, build, load digests and executions match.
+2 gap         One missing compiler root and no observed execution.
+3 agree       Both expected suites ran with the emitted digests.
+4 contradict  The extra retired test ran. Compiler evidence also missing.
+5 gap         Both tests emitted, no execution evidence.
+6 agree       Both paths and digests executed in the expected processes.
+7 contradict  The regression loaded the v4 suite digest and executed.
+8 gap         No build evidence and no regression execution in this call.

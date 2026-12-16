@@ -1,0 +1,62 @@
+1 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453613873 1797453625286 1797453625549
+ build 1797453624744 1797453625167 same worker True digest verified True
+ roots ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ emitted dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 216 dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ loaded 217 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 216 1797453625521 dist/src/test/failure.test.js {'startOffset': 0, 'endOffset': 346, 'count': 1}
+ V8 217 1797453625532 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+2 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453474262 1797453487421 1797453487518
+ build 1797453486878 1797453487316 same worker True digest verified True
+ roots ['src/test/v4.test.ts']
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+3 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453434576 1797453445492 1797453445823
+ build 1797453444978 1797453445399 same worker True digest verified True
+ roots ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ emitted dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 2378 dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ loaded 2379 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 2378 1797453445789 dist/src/test/failure.test.js {'startOffset': 0, 'endOffset': 346, 'count': 1}
+ V8 2379 1797453445805 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+4 ['src/test/v4.test.ts']
+ interval 1797451815594 1797451825770 1797451826101
+ loaded 202 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 201 dist/src/test/retired.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 201 1797451826081 dist/src/test/retired.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+ V8 202 1797451826081 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+5 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453506122 1797453519490 1797453519559
+ build 1797453518852 1797453519381 same worker True digest verified True
+ roots ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ emitted dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+6 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453417146 1797453428246 1797453428517
+ build 1797453427699 1797453428131 same worker True digest verified True
+ roots ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ emitted dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 2048 dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ loaded 2049 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 2048 1797453428471 dist/src/test/failure.test.js {'startOffset': 0, 'endOffset': 346, 'count': 1}
+ V8 2049 1797453428498 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+7 ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ interval 1797453552201 1797453563550 1797453563809
+ build 1797453562980 1797453563424 same worker True digest verified True
+ roots ['src/test/failure.test.ts', 'src/test/v4.test.ts']
+ emitted dist/src/test/failure.test.js 397872ef3828ed98f9befae52fb42f7cfadd7b497526a0b73bd8445187100dee
+ emitted dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 216 dist/src/test/failure.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ loaded 222 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 216 1797453563778 dist/src/test/failure.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+ V8 222 1797453563793 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+8 ['test/failure.test.ts', 'test/v4.test.ts']
+ interval 1797452778214 1797452789460 1797452789745
+ loaded 231 dist/src/test/v4.test.js 09cd9bf744e92ebaa64da4ff97af290823dbbbc76a995c5a69c505787144f4ee
+ V8 231 1797452789717 dist/src/test/v4.test.js {'startOffset': 0, 'endOffset': 3655, 'count': 1}
+Distinct files and bytes excluding sample selection 53 4000434
