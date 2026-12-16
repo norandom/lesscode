@@ -3,7 +3,7 @@
   "step": "surface-import-reduction",
   "spec": "surface-import-reduction",
   "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
-  "revision": "b8440a7687f003016d42bc5be6e8c2bf92a889cc",
+  "revision": "e4c86d358c8cd60b93479b27f144d33c58bb4d10",
   "hashes": {
     "scope": {
       "native/src/jsonval.rs": "5c31a8fd940c3fde0fa02d223a4d2738e5dcdbf3",
@@ -13,14 +13,14 @@
       "native/src/regenerator.rs": "e72623e3d80f5ef2fdf641a2c757913a86bc0140",
       "native/src/surface.rs": "a7602caacbe3e639384e44915e7bb83a721e5e27"
     },
-    "tests": "4e19c5f60be830c3705cfdd103e909181b78bccbd869dd31e5d2d390be3d2042",
+    "tests": "1ae81d777669fec43f3ed7008d43260e6fad81baf73e814bde6d30ea6184a9ef",
     "declaration": "2f591732edd6838837bb06c751e9a747530a727a"
   },
   "checks": [
     {
       "name": "declaration and revisions",
       "result": "pass",
-      "detail": "base df71629, step b8440a7"
+      "detail": "base df71629, step e4c86d3"
     },
     {
       "name": "changes stay in scope",

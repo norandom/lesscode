@@ -54,3 +54,63 @@ SHA-256 of the recheck receipts in `~/.cache/lesscode/import-reduction/g4-final/
 670a0342c1dff8a00fe0293d25eb1048352eba11ec69b5ff4ef482f1b8b1485f  base-run.json
 eb2645ad1731c4dd521b7d86bf76379d1bcd1916e0f384d977b3975e8a72d24f  step-run.json
 ```
+
+## Recheck after SG56 · 2026-12-16
+
+The [hosted guard](https://github.com/norandom/lesscode/actions/runs/49752458822/job/153266961352)
+refused `afb8783`. Twenty paths under `native/tests/` had changed since
+`b8440a7`. The two declared test binaries still cover the same scanner.
+The [declaration](step.json) binds the entire test directory.
+
+The original step permits changes only to the six sources, tests, its
+spec and outputs. A separate clone replayed the original reduction from
+`df71629` to `e4c86d3`. That candidate is `b8440a7` with the complete
+test tree from corrected main `d998456`. The other SG56 changes are
+outside that comparison. All six source blobs, all 113 test paths and
+the declaration matched `d998456` byte for byte.
+
+To reproduce the local candidate object in a disposable clone, run
+these commands from its root. They use a separate index and leave
+the branch untouched.
+
+```sh
+(
+set -eu
+export GIT_INDEX_FILE="$PWD/.git/import-replay-index"
+git read-tree b8440a7
+git restore --source=d998456 --staged -- native/tests/
+tree=$(git write-tree)
+export GIT_AUTHOR_NAME=Codex GIT_COMMITTER_NAME=Codex
+export GIT_AUTHOR_EMAIL=codex@localhost GIT_COMMITTER_EMAIL=codex@localhost
+export GIT_AUTHOR_DATE='1797411924 +0100' GIT_COMMITTER_DATE='1797411924 +0100'
+git commit-tree "$tree" -p b8440a7 -m "Replay the approved scanner reduction with the test tree of $(git rev-parse d998456)"
+)
+```
+
+The CLI built from `d998456` ran `step check` with the original declaration
+on the replay clone's main. Both sides ran fresh with Rust 1.98.1 and
+nextest 0.9.143. All eight closing baselines passed. Every fault number,
+site, operator, mutant digest and classification matched the December 13
+recheck. The table above still applies. The two traversal timeouts on
+each side remain unresolved.
+
+An additional `deconvolute run --no-reuse` used the same candidate
+configuration with only the source root changed to a full archive of
+`d998456`. The source and test digests matched, as did all 37 mutant
+identities and outcomes. All four closing baselines passed. The full
+checkout also passed 91 surface and regenerator tests, the separate
+event-order assertion and all 11 frozen CLI comparisons.
+
+The [verdict](verdict.json) identifies the replay revision. The
+[ledger](../../steps/ledger.jsonl) records its digest against `d998456`,
+where the CLI checked the declaration, source and test hashes again.
+Repeating `step record` left the ledger identical. This renews the same
+import reduction without an override or additional reduction credit.
+
+SHA-256 of local receipts in `~/.cache/lesscode/ci206-evidence/`
+
+```text
+41c3f18c97bed727583125c803d0dbf025b86dd85a1f55db47f53598edff7f74  base-run.json
+7601bd09edf4ec39877fb3abd2f841ea111b8c4606114cf381c9ce92b8fb366f  step-run.json
+122cd4edca30158b4d00b1f338df4677eefa6746d6e3fef359f91a3e456e5376  full-run.json
+```
