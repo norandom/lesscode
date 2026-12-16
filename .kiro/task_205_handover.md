@@ -92,3 +92,38 @@ The 42 unrelated paths retained their starting hashes. The local branch
 has four new commits. No push or hosted checks. This closes the approved
 Linux scope only. No cross-platform readiness, release approval or model
 adoption follows. Clear context before any new group and get owner direction.
+
+## Hosted verification · 2026-12-16
+
+The owner authorized pushing the 92 commits from `37a9478` through
+`afb8783` to `main`. GitHub confirmed the new tip. The push triggered
+[Native core correctness 49752458822](https://github.com/norandom/lesscode/actions/runs/49752458822).
+Four jobs passed and two failed. Linux x64 via Dagger passed in 19m 47s
+including evidence export and enforcement. Windows 2025 passed 689 tests.
+Both macOS 15 jobs passed 690 tests each. Each of those three native
+jobs skipped one test.
+
+- [Step guard](https://github.com/norandom/lesscode/actions/runs/49752458822/job/153266961352)
+  built the CLI and failed `step guard --branch main --revision HEAD`
+  with exit 1. No individual test failed in this job. The
+  [surface-import-reduction declaration](specs/surface-import-reduction/step.json#L69)
+  binds all of `native/tests/`. Its recorded digest matches `37a9478`
+  (`4e19c5f6…`). Twenty test paths changed by `afb8783` (`74f200f3…`).
+  The declared production scope and the two test files for `surface` and
+  `regenerator` were unchanged.
+- [Native core ubuntu-24.04-arm](https://github.com/norandom/lesscode/actions/runs/49752458822/job/153266961726)
+  ran 720 tests with 718 passes, two failures and four additional skips.
+  In `threshold_workflow`, both failures were in
+  [threshold_plan.rs](../native/tests/step_support/threshold_plan.rs#L362).
+  `threshold_plan::required_check_keeps_ordinary_refusal_and_blocks_stale_publication`
+  expected `obligation.json` at line 372.
+  `threshold_plan::check_recomputes_frozen_inputs_and_obligation_even_after_refusal`
+  expected `uncovered plan` at line 400. The log shows the Linux x64
+  requirement. The [comparison on other platforms](../native/src/step/reviewed_check.rs#L144)
+  discards the plan verification result and reports only that requirement.
+
+For follow-up, preserve the plan diagnostics alongside the platform
+refusal and verify both cases on ARM64. After any test edits, rerun
+the declared import check and record a fresh verdict for the final tree.
+Verify the committed guard and all hosted jobs. No override, release or
+follow-up implementation was part of this push.
