@@ -104,6 +104,12 @@ the wrong contents at a required path. This narrows the evidence to
 file selection in one compiler layout. Ordinary execution identity
 and all five language qualifications remain open.
 
+[R307](../../../docs/research/2026-12-16/18-build-and-execution.md)
+distinguished a fresh compiler output from an old file with identical
+contents. Both workers still accepted a changed suite after the last
+file comparison. The external audit required the intervention schedule.
+No ordinary execution check or shared mechanism is qualified.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

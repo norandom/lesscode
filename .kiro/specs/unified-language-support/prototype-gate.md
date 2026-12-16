@@ -15,7 +15,8 @@ found two differences at a real module boundary.
 found different test sets behind identical verdicts.
 [R306](../../../docs/research/2026-12-16/17-test-selection.md)
 found a missing test after a clean build and a content gap in both
-runners. The
+runners. [R307](../../../docs/research/2026-12-16/18-build-and-execution.md)
+identified test bytes that changed between comparison and loading. The
 [delivery review](alignment.md#review-after-the-four-feasibility-groups)
 keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
@@ -248,6 +249,30 @@ on the same workers. Include an old file at a required path and a
 change after the last preflight check. Report which claim survives
 each case. Stop if the inventory only restates the directory contents.
 Keep this a bounded study pending design review.
+
+## Build and execution · 2026-12-16
+
+The [compiler study](../../../docs/research/2026-12-16/18-build-and-execution.md)
+distinguished fresh output from an old file with identical bytes.
+Both workers refused missing or substituted contents before launch.
+After a later substitution they passed twenty tests and accepted
+the faulty revision. The loader and V8 reports exposed the mismatch.
+Removing the substitution restored the original refusal.
+
+Keep **revise**. Close this runner comparison. Limit the compiler
+claim to the particular build and the file comparison to its time.
+The [design](design.md#executed-files) keeps an execution disagreement
+visible even when tests pass. No permanent instrumentation is selected.
+
+Next, freeze an offline comparison using the archived attempts.
+Withhold stage names, intervention labels and expected outcomes from
+the reader. Test whether the evidence alone identifies a match, a
+contradiction or a missing execution claim. Separate the ordinary
+verdict from this finding. Retain a concrete test refusal, include
+reused classifications and withdraw or exchange evidence across
+attempts. Compare the minimum inputs and cost against direct review.
+Stop if the result depends on knowing the intervention. Do not
+reclassify historical verdicts or generate production tasks.
 
 ## Evidence to freeze before execution
 

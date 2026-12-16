@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R306 A clean build passed with a required test missing (2026-12-16)
+## Latest · R307 A checked test file changed before Node loaded it (2026-12-16)
+
+The [build and execution study](2026-12-16/18-build-and-execution.md)
+blocked three incomplete or changed outputs before launch. Both
+workers accepted a faulty revision when the regression changed after
+the last check. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#build-and-execution--2026-12-16)
+keeps build evidence separate from observed execution.
+
+## R306 A clean build passed with a required test missing (2026-12-16)
 
 The [test selection study](2026-12-16/17-test-selection.md) found
 that a source list stopped a missing output on both TypeScript
