@@ -1,0 +1,13 @@
+91 CLI calls, 14 Node calls
+admission 7/7, prior 20/20, four-language compatibility 16/16, clean repeats 20/20
+distinct JS/TS parsers, conflict and CommonJS silently passed, static import unrepresented
+version0 4 negate exception
+version1 5 drop:throw_statement assertion
+version2 5 arg_literal:string->empty@5:20 survived
+version3 8 arg_swap@8:18 assertion
+version4 8 arg_literal:1->0@8:34 assertion
+version5 8 arg_swap@8:30 assertion
+validate0 4 negate exception
+validate1 4 swap:===->!==@4:21 exception
+validate2 4 swap:&&->||@4:34 assertion
+message regression: pass, fail, pass
