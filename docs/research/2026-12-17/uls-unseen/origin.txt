@@ -1,0 +1,8 @@
+js.tgz https://registry.npmjs.org/yocto-queue/-/yocto-queue-1.1.1.tgz
+ts.tgz https://registry.npmjs.org/typescript-collections/-/typescript-collections-1.3.3.tgz
+java.zip https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4-sources.jar
+js-src.tgz https://codeload.github.com/sindresorhus/yocto-queue/tar.gz/refs/tags/v1.1.1
+py.tgz https://files.pythonhosted.org/packages/51/78/65922308c4248e0eb08ebcbe67c95d48615cc6f27854b6f2e57143e9178f/more-itertools-10.5.0.tar.gz
+ts-src.tgz https://codeload.github.com/basarat/typescript-collections/tar.gz/309bb1b6955b403b212309531607b8d17df152e5
+rs.tgz https://static.crates.io/crates/arrayvec/arrayvec-0.7.6.crate
+jtest.zip https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4-test-sources.jar
