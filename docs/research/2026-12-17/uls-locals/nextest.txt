@@ -1,0 +1,25 @@
+Thu Dec 17 20:46:21 UTC 2026
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `test` profile [unoptimized] target(s) in 19.15s
+────────────
+ Nextest run ID a3d78b6e-eb65-479b-aa26-bfeb52b71bc6 with nextest profile: default
+    Starting 17 tests across 2 binaries (232 tests skipped)
+        PASS [   0.007s] ( 1/17) lesscode-core adapters::driver::registry::tests::an_unknown_language_is_not_supported
+        PASS [   0.008s] ( 2/17) lesscode-core adapters::driver::registry::tests::a_directory_pack_must_name_its_language
+        PASS [   0.007s] ( 3/17) lesscode-core adapters::driver::registry::tests::every_shipped_pack_loads_and_names_a_distinct_language
+        PASS [   0.007s] ( 4/17) lesscode-core adapters::driver::tree::tests::a_chain_covers_wrappers_with_the_same_text
+        PASS [   0.005s] ( 5/17) lesscode-core adapters::driver::tree::tests::an_unknown_or_absent_grammar_is_an_error_not_a_panic
+        PASS [   0.007s] ( 6/17) lesscode-core adapters::driver::tree::tests::broken_text_reports_where_it_stops_parsing
+        PASS [   0.007s] ( 7/17) lesscode-core adapters::driver::tree::tests::columns_count_characters_and_lines_survive_crlf
+        PASS [   0.007s] ( 8/17) lesscode-core adapters::driver::tree::tests::every_shipped_pack_has_a_compiled_grammar
+        PASS [   0.048s] ( 9/17) lesscode-core step::attempt::evidence::tests::neither_linked_files_nor_redirected_parents_are_evidence
+        PASS [   0.014s] (10/17) lesscode-core step::attempt::manifest::tests::each_reviewed_location_gets_one_complete_ordered_domain
+        PASS [   1.611s] (11/17) lesscode-core step::attempt::tests::missing_selection_and_interrupted_retry_invalidate_a_sealed_result
+        PASS [   0.026s] (12/17) lesscode-core::driver_admission a_control_file_that_cannot_be_read_as_one_is_bad_input
+        PASS [   0.064s] (13/17) lesscode-core::driver_admission admit_pack_exit_codes_are_0_1_and_3
+        PASS [   0.016s] (14/17) lesscode-core::driver_admission details_name_what_is_wrong
+        PASS [   0.030s] (15/17) lesscode-core::driver_admission shipped_and_model_written_packs_are_admitted
+        PASS [   0.021s] (16/17) lesscode-core::driver_admission wrong_packs_are_rejected_for_the_recorded_reasons
+        PASS [   2.004s] (17/17) lesscode-core step::attempt::evidence::tests::only_complete_original_receipts_can_be_collected
+────────────
+     Summary [   2.034s] 17 tests run: 17 passed, 232 skipped
