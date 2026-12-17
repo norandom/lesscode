@@ -169,7 +169,7 @@ publication. The observer checked complete expressions and helper
 identities for 13 reviewed roles at 16 paths. Both R329 conflicts
 were refused before application. The trial is closed.
 
-**Next scope decision.** The remaining constraint is how the planner
+**Approved for an isolated transfer evaluation on 2026-12-17.** The remaining constraint is how the planner
 obtains the roles. More edits to the same templates cannot show
 transfer. Retain them as test oracles. A user-maintained list of
 project roles is cheaper to implement but leaves requirement 8.1
@@ -179,8 +179,7 @@ reviewed starting operation, project manifests, source, build and
 test evidence. Require supported bindings or located gaps, a
 changed path, a competing declaration, an independent state fault
 and a stale result. Carry eligible targets through publication and
-the real crossing in the same assignment. This changes the input
-scope beyond the approved observer trial. Keep the existing minimum,
+the real crossing in the same assignment. Use the [transfer protocol](../../../docs/research/2026-12-17/uls-unseen/protocol.md). Keep the existing minimum,
 dependency policy and approval gates.
 
 ## How to advance

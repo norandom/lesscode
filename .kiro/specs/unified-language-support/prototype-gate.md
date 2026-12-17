@@ -615,6 +615,12 @@ refused. Preserve the [controls](../../../docs/research/2026-12-17/uls-helpers/p
 The fixed inventory and trusted rerun cannot qualify independent
 selection or delivery.
 
+## Transfer without file labels
+
+Group 249 · Approved for isolated evaluation on 2026-12-17.
+The [protocol](../../../docs/research/2026-12-17/uls-unseen/protocol.md)
+separates structural selection, execution and native publication.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
