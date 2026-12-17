@@ -30,7 +30,7 @@ See [agent setup and example](docs/agents.md).
 ## Project Memory
 Project memory keeps persistent guidance (steering, specs notes, component docs) so Codex honors your standards each run. Treat it as the long-lived source of truth for patterns, conventions, and decisions.
 
-- Task-group handovers live in `.kiro/task_N_handover.md` (owner rule, 2026-11-07): written when a task group finishes, before asking the user to clear context. Start the next task group from the latest handover file.
+- At each completed group, increment N and write `.kiro/task_N_handover.md` with the outcome, evidence, remaining gaps, current state and next eligible work. Use it as an internal checkpoint. The [decision rule](#when-to-involve-the-owner) supersedes older handover requests to pause or clear context between groups.
 
 - Use `.kiro/steering/` for project-wide policies: architecture principles, naming schemes, security constraints, tech stack decisions, api standards, etc.
 - Use local `AGENTS.md` files for feature or library context (e.g. `src/lib/payments/AGENTS.md`): describe domain assumptions, API contracts, or testing conventions specific to that folder. Codex auto-loads these when working in the matching path.
@@ -105,9 +105,32 @@ Reconcile any conflicting handover against those records and the owner's
 instructions. A handover number, research entry or generic request to
 continue cannot grant phase approval.
 
-**Owner direction, 2026-12-17. Steer by task group.** Unless the owner
-specifies a narrower scope, “proceed” resumes the current group or,
-if complete, starts the next eligible group in the active phase.
+### When to involve the owner
+
+**Owner direction, 2026-12-17. Steer by decision.** Treat the requested
+assignment or bundle as the unit of work. Respect any narrower scope
+or explicit stopping point. “Proceed” resumes that assignment through
+all eligible groups in the authorized phase. Work in the foreground.
+
+- Treat groups as internal milestones. After verification and handover,
+  check dependencies and continue directly to the next eligible group.
+  Give brief progress updates without requesting routine confirmation.
+- Diagnose failures and retry within the applicable protocol and budget.
+  Honor stop conditions immediately for the affected work. Preserve
+  negative evidence and continue independent work within scope. Do not
+  reset a budget or weaken a check to keep going.
+- Involve the owner for a required Kiro approval, a material architecture,
+  dependency or scope decision, or a blocker that needs owner input.
+  Pause only the work that depends on the answer. Present the evidence,
+  trade-offs and recommendation together. Continuing never grants approval.
+- When context grows long, checkpoint the active assignment, verified
+  results, unfinished work and next step. Resume from that state after
+  compaction without asking the owner to clear context or repeat the
+  assignment. Recheck the phase record and current checkout on resume.
+- At the end of the assignment, report the combined outcome, verification
+  and unresolved gaps. Do not expand into unrelated work.
+
+### Group verification
 
 - During implementation, a group is one parent in the approved
   `tasks.md` and all its children. Check dependencies and select the
@@ -118,12 +141,10 @@ if complete, starts the next eligible group in the active phase.
   related controls. Identify the open criteria and limits before
   execution. Record evidence and disposition in the gate. Keep
   research results separate from implementation progress.
-- Verify the combined outcome against the group's criteria. Give one
-  group report and handover covering evidence, gaps and the next
-  decision. Return control to the owner before starting another group.
-  Pause earlier only for a required phase decision, a material scope
-  change, a stop condition or a blocker that needs owner input.
-  Continue independent work within the authorized group when possible.
+- Verify the combined outcome against the group's criteria. Complete the
+  storage checks, cleanup and [handover](#project-memory) for each group.
+
+### Kiro tools
 
 - Use the Kiro skills below when available. If a skill is missing, follow
   the local spec and retain its review and verification gates. Report the
@@ -155,7 +176,7 @@ Use a fresh context for each independent implementer or reviewer, passing the ta
 - Human review required each phase; use `-y` only for intentional fast-track
 - Keep steering current and verify alignment with `$kiro-spec-status`
 - Follow the user's instructions precisely, and within that scope act autonomously: gather the necessary context and complete the requested work end-to-end in this run, asking questions only when essential information is missing or the instructions are critically ambiguous.
-- Owner rules, 2026-11-07: (1) implementation tasks run in the foreground — no subagents unless the user states otherwise; (2) on Windows, run commands through PowerShell, never cmd.exe; (3) Rust tests run with cargo-nextest and Python tests with pytest-xdist, per [docs/testing.md](docs/testing.md); (4) one commit per completed task on main, and commit outstanding changes before starting an implementation run or the next task; (5) native CI and cross-platform verification run through the repository's existing Dagger configuration (`.dagger/`, `dagger.json`, `.github/workflows/native-core.yml` per [docs/ci-validation.md](docs/ci-validation.md)); locally, Dagger runs through the native Windows CLI against Podman and Linux-only runs use containers, preferably Docker Compose (owner update 2026-11-10, replacing WSL as the Dagger environment) — never execute development-task code in a WSL distribution; (6) once a task group is finished, write `.kiro/task_N_handover.md` (incrementing N; what was done, evidence pointers, current state, next steps) and ask the user to clear the conversation context before the next task group.
+- Owner rules, 2026-11-07: (1) implementation tasks run in the foreground — no subagents unless the user states otherwise; (2) on Windows, run commands through PowerShell, never cmd.exe; (3) Rust tests run with cargo-nextest and Python tests with pytest-xdist, per [docs/testing.md](docs/testing.md); (4) one commit per completed task on main, and commit outstanding changes before starting an implementation run or the next task; (5) native CI and cross-platform verification run through the repository's existing Dagger configuration (`.dagger/`, `dagger.json`, `.github/workflows/native-core.yml` per [docs/ci-validation.md](docs/ci-validation.md)); locally, Dagger runs through the native Windows CLI against Podman and Linux-only runs use containers, preferably Docker Compose (owner update 2026-11-10, replacing WSL as the Dagger environment) — never execute development-task code in a WSL distribution.
 - Owner rule, 2026-12-05 (from [R217](docs/research/2026-12-05/02-red-runners-and-release-2-3-0.md)): a task group counts as pushed only when the hosted run of `Native core correctness` on its last commit is green on every job, or its handover names the red jobs and their failing tests. The local Dagger run covers Linux only; it does not stand for the hosted macOS and Windows runners. Check with `gh run list --workflow "Native core correctness"` after the push.
 
 ## Steering Configuration

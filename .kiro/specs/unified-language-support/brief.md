@@ -79,12 +79,15 @@ gate for the proposed scope, reconcile contradictions and submit
 the revised design for owner approval. Only then generate production
 tasks. Obtain owner approval of the task plan before implementation.
 
-The owner steers one group at a time. Organize each parent around an
-observable outcome. Include its criterion IDs, dependencies, adverse
+Treat the [A–D bundle](remaining-work.md) as one assignment under the
+[owner's decision rule](../../../AGENTS.md#when-to-involve-the-owner).
+Organize each parent around an observable outcome.
+Include its criterion IDs, dependencies, adverse
 controls, repair and verification. Work through all numbered children
 without separate owner prompts. Commit each completed child on main.
 Review the combined result against the requirements and write one
-handover for the parent. A prototype run alone does not close a group.
+handover for the parent, then continue with the next eligible milestone.
+A prototype run alone does not close a group.
 If a required check cannot run, record the remaining work and its cause.
 Resume the deferred stream only after reviewing the five-language
 qualification and migration evidence against the approved scope.

@@ -92,11 +92,15 @@ behavioural evidence and [platform verification](design.md#testing-strategy).
 
 ## How to advance
 
-Use the [phase rules](agent-routing.md) to select one open decision
-and its controls per feasibility group. Freeze the changed hypothesis,
+Work through A–D as one assignment under the [phase rules](agent-routing.md).
+Use the dependencies above to select one open decision and its controls
+per feasibility milestone. Freeze the changed hypothesis,
 scope, oracle, limits, cost target and stop conditions [before execution](prototype-gate.md#evidence-to-freeze-before-execution).
-Record the result, gaps and disposition in one handover. This bundle
-does not schedule the historical studies for another run.
+Record the result, gaps and disposition in a handover and continue
+to the next eligible milestone. Keep progress updates informational.
+When an [owner decision](../../../AGENTS.md#when-to-involve-the-owner)
+is needed, summarize the combined evidence and recommend a choice.
+Historical studies remain closed.
 
 A successful gate for the proposed scope permits design review.
 Reconcile [contradictions](design.md#contradictions-and-disposition)
