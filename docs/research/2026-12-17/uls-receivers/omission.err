@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/kit/review.py", line 18, in <module>
+    assert all(r.get("gap") and r["test"] == "passed" for r in json.loads(result))
+AssertionError
