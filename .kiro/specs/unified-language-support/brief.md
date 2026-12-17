@@ -12,28 +12,20 @@ and where it ran out of evidence.
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Remaining work bundle](remaining-work.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
-· [Current evidence](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+· [Current evidence](remaining-work.md#bundle-disposition)
 
 ## Current decision
 
-The [phase record](spec.json) is at provisional design. The
-[prototype gate](prototype-gate.md#current-disposition) remains
-**revise**. The [command crossing](prototype-gate.md#compiler-and-crossing)
-exposed an argument change before the same error. The [isolated JavaScript trial](prototype-gate.md#independent-javascript)
-admitted the grammar and pack but missed a static import and a
-module conflict. The [entry check](prototype-gate.md#entry-selection)
-caught both, but narrowing the measurement root lost the package
-context. A default import also passed empty. Production adoption
-remains open. A [repeated check](validation-plan.md#selecting-a-repeated-check)
-displaced an earlier result on the same revision. A fresh clone
-needed the [selected run](design.md#selecting-a-repeated-check)
-supplied separately. Its delivery and the origin of the observation
-remain open. Retain the earlier
-[planning decision](design.md#reviewed-planning-decision).
-Follow the [phase rules](agent-routing.md)
-and review open design gaps before selecting further work.
-No production task group is available. The [language progress table](alignment.md#language-support-progress--2026-12-17)
-tracks gaps across all five languages.
+The [phase record](spec.json) remains at provisional design. The
+[gate](prototype-gate.md#current-disposition) requires revision.
+The reviewed package survived a narrower scope and a clean checkout
+established its own attempt. Static leads and a separate observer
+could still identify different paths through the same code.
+Review the [execution evidence decision](remaining-work.md#execution-evidence-decision)
+before introducing runtime instrumentation. Keep the
+[planning decision](design.md#reviewed-planning-decision),
+[language limits](alignment.md#language-support-progress--2026-12-17)
+and [phase rules](agent-routing.md). No production task is available.
 
 ## Order of work
 

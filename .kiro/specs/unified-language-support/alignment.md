@@ -131,9 +131,19 @@ assigning implementation tasks.
 | --- | --- | --- |
 | Python | Discovery resolved an import and retained an unresolved signer call. An added cursor assertion caught the fault. The reviewed planner classified all eight files as unsupported. | Connect the observed cursor and signer alternatives to the same attempt as the tests. Keep a missing observation open. |
 | TypeScript | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) linked compiler emit to handler bytes and 18 static test calls. A passing check could still run different test bytes. | Establish originating build and execution identity in the ordinary workflow and cover the rejected type export. |
-| JavaScript | [R319](../../../docs/research/2026-12-17/11-entry-selection.md) caught the original launcher and package conflict in three isolated commands. | Retain ancestor package evidence when the scope narrows and represent imports with bindings. Preserve the message survivor, four-pack test failure and pre-error observation. |
+| JavaScript | [R320](../../../docs/research/2026-12-17/12-shared-review.md) retained the parent package and located binding imports in an isolated build. | Require authoritative context, distinguish v4 from rng execution, and preserve the message survivor and original four-pack test failure. |
 | Java | A manual regression exposed the changed reader position. The unprotected check exceeded its budget. | Separate overloaded declarations from runtime dispatch and obtain a bounded judgment on the edit. |
 | Rust | A mutation warning and a separate regression exposed different aspects of the change. SG56 retains its reviewed scope. | Associate the partial write with its input and error. Verify that shared routing preserves the existing solver obligation. |
+
+**Five-target amendment · 2026-12-17.** [R324](../../../docs/research/2026-12-17/16-static-leads.md)
+preserved declaration alternatives in all five slices. Four focused test
+files had visible calls. The Rust assertion hid its call.
+[R322](../../../docs/research/2026-12-17/14-test-transfer.md)
+caught all five faults with focused regressions. Python reached an
+earlier initialization call, both UUID regressions bypassed rng,
+and Java exercised an alternative overload in a different test.
+The [execution decision](remaining-work.md#execution-evidence-decision)
+applies to the five rows together.
 
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier

@@ -1,8 +1,35 @@
 # Unified language support validation
 
-## Current design question
+## Execution evidence
 
-**Group 242 · 2026-12-17.** The [discovery comparison](../../../docs/research/2026-12-17/uls-discovery/protocol.md)
+**Proposed only.** The [owner decision](remaining-work.md#execution-evidence-decision)
+covers new runtime instrumentation. Keep R320–R324 closed. No new
+experiment or dependency is authorized by this plan.
+
+Test whether the worker can associate the reviewed snapshot, build,
+loaded bytes, actual test, relevant call and ordered observation in
+one attempt. Start with the R322 serializer and both UUID slices.
+Use the known early call, skipped rng path, pre-error write, same-byte
+different test path, changed emit and interrupted retry. Compare
+plain and observed executions independently. Keep the original
+project tests, focused regressions and provider alternatives separate.
+Do not promote a single sampled provider to complete dispatch.
+Check the [fresh checkout](prototype-gate.md#local-recheck) against
+a swapped observation. Require a located refusal on missing identity.
+
+Proposed ceiling per target is 20 minutes, two CPUs, 2 GiB memory,
+2 GiB scratch, 40 calls at 45 seconds each and 360 command seconds
+in total. Allow one diagnosed setup correction and no outcome retries.
+Before execution freeze versions, licences, inputs, observer changes,
+independent oracle, time and code costs. Stop a target on interference,
+inability to separate worker identities or substitution accepted as
+fresh. Retain the plain run. Extend only after evidence of transfer
+without extra dependencies. Include the Java overload and the Rust
+macro as adverse cases. SG56 and the installed minimum stay unchanged.
+
+## Static leads
+
+**Group 242 closed · revise · 2026-12-17.** The [discovery comparison](../../../docs/research/2026-12-17/uls-discovery/protocol.md)
 checks static leads and stale tests on R322 inputs.
 
 ## Compensating edits

@@ -1,0 +1,21 @@
+Thu Dec 17 20:03:37 UTC 2026
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `test` profile [unoptimized] target(s) in 20.63s
+────────────
+ Nextest run ID d4e34617-0fbf-44d3-9542-21d3c49ddbeb with nextest profile: default
+    Starting 13 tests across 2 binaries (236 tests skipped)
+        PASS [   0.008s] ( 1/13) lesscode-core adapters::driver::registry::tests::an_unknown_language_is_not_supported
+        PASS [   0.010s] ( 2/13) lesscode-core adapters::driver::registry::tests::a_directory_pack_must_name_its_language
+        PASS [   0.007s] ( 3/13) lesscode-core adapters::driver::registry::tests::every_shipped_pack_loads_and_names_a_distinct_language
+        PASS [   0.008s] ( 4/13) lesscode-core adapters::driver::tree::tests::a_chain_covers_wrappers_with_the_same_text
+        PASS [   0.007s] ( 5/13) lesscode-core adapters::driver::tree::tests::an_unknown_or_absent_grammar_is_an_error_not_a_panic
+        PASS [   0.008s] ( 6/13) lesscode-core adapters::driver::tree::tests::broken_text_reports_where_it_stops_parsing
+        PASS [   0.008s] ( 7/13) lesscode-core adapters::driver::tree::tests::columns_count_characters_and_lines_survive_crlf
+        PASS [   0.008s] ( 8/13) lesscode-core adapters::driver::tree::tests::every_shipped_pack_has_a_compiled_grammar
+        PASS [   0.011s] ( 9/13) lesscode-core::driver_admission a_control_file_that_cannot_be_read_as_one_is_bad_input
+        PASS [   0.011s] (10/13) lesscode-core::driver_admission details_name_what_is_wrong
+        PASS [   0.032s] (11/13) lesscode-core::driver_admission admit_pack_exit_codes_are_0_1_and_3
+        PASS [   0.012s] (12/13) lesscode-core::driver_admission shipped_and_model_written_packs_are_admitted
+        PASS [   0.010s] (13/13) lesscode-core::driver_admission wrong_packs_are_rejected_for_the_recorded_reasons
+────────────
+     Summary [   0.076s] 13 tests run: 13 passed, 236 skipped

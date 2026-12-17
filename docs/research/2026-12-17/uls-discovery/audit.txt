@@ -1,0 +1,6 @@
+calls 30 seconds 2.746799378
+py 13 1046 [['observer/observe.py', [6, 0, 7, 46]], ['src/itsdangerous/encoding.py', [11, 0, 17, 12]]] test leads [[11, 8, 11, 42]]
+ts 18 224 [['src/rng-browser.ts', [9, 15, 22, 1]], ['src/rng.ts', [6, 15, 12, 1]]] test leads [[7, 22, 7, 56]]
+js 15 141 [['src/rng-browser.js', [9, 15, 29, 1]], ['src/rng.js', [6, 15, 12, 1]]] test leads [[7, 22, 7, 55]]
+java 17 2213 [['src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java', [142, 4, 152, 5]], ['src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java', [154, 4, 177, 5]]] test leads [[12, 12, 12, 40], [14, 67, 14, 95]]
+rs 13 810 [['observer/observe.rs', [10, 4, 12, 5]], ['src/types.rs', [217, 4, 245, 5]]] test leads []

@@ -5,25 +5,18 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [compiler and crossing](#compiler-and-crossing) study linked
-the authored handler to the observed bytes and exposed an argument
-change before the same error. The [JavaScript experiment](#independent-javascript)
-admitted a separate pack in isolation. The [entry check](#entry-selection)
-lost the applicable manifest when measurement started in a child
-directory. Component selection remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
-closed the [bounded question](validation-plan.md#selecting-a-repeated-check).
-The [disposable build](#repeated-checks) distinguished two successful
-checks of the same revision. Delivery of the current selection and
-the origin of the observation remain open. No language qualification follows.
-Use the [phase rules](agent-routing.md) when resuming. Dated entries
-below record prior decisions. They do not form a queue.
+The [bundle decision](remaining-work.md#execution-evidence-decision)
+concerns instrumentation of the actual test run. The available
+static, perturbation, fresh-checkout and crossing comparisons have
+reached their limits. No installed path is qualified. Preserve the
+[phase rules](agent-routing.md) and the earlier adverse evidence.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
-| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). [Isolated JS admission](#independent-javascript) worked. [The selection check](#entry-selection) missed a parent package and a default import. Discovery beyond Python remains open. |
-| B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
-| C · Ordinary changes | The [criterion](#ordinary-criterion) caught the fault. The [prototype](#observation-publication) checked the pair and [selected a local run](#repeated-checks). Establish the selection independently in a new checkout and bind the actual execution and inputs. |
-| D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
+| A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
+| B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. Retain all unresolved alternatives. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. The observation still needs evidence of origin in the selected attempt. |
+| D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Replace the exact-text probe before claiming transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
 Matching calls alone cannot justify `proceed`. Do not
@@ -551,6 +544,14 @@ The real launcher and handler concealed four altered requests behind
 matching calls and responses. Keep separate boundary observations.
 The reviewed snapshot detected stale emit and a missing handler.
 Structural checks retained a located gap without Node.
+
+## Static leads
+
+[R324](../../../docs/research/2026-12-17/16-static-leads.md) closed group 242 at **revise**.
+Five pairs of declarations and four focused test leads survived.
+The Rust call inside assert_eq! was absent. All five stale inputs,
+parse errors and traversal limits were refused. Keep gaps explicit
+and require independent evidence for executed tests.
 
 ## Evidence to freeze before execution
 

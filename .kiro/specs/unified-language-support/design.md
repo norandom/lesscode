@@ -17,6 +17,11 @@ The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
 keeps every qualification open. This proposal has
 no design, dependency, implementation or release approval.
 
+The [current comparison](remaining-work.md#bundle-disposition)
+retains five incomplete paths. The isolated grammar evaluation does
+not extend to production. The [execution proposal](remaining-work.md#execution-evidence-decision)
+awaits an owner decision.
+
 ## Overview
 
 Keep one Rust workflow for a developer who wants to change an observable
@@ -334,6 +339,12 @@ earlier outcome needs its own execution evidence before it can support
 the stronger claim. Preserve a gap when the originating attempt cannot
 be identified. The Node observations are external feasibility evidence.
 No production instrumentation or new receipt format is selected.
+[R322](../../../docs/research/2026-12-17/14-test-transfer.md) exposed
+different calls in the observer, suite and focused regression.
+[R323](../../../docs/research/2026-12-17/15-compensating-edits.md)
+showed the same response can conceal a changed handoff. Preserve
+each event at its own boundary and qualify only the participating
+test and call. A name match or suite failure cannot establish either.
 
 Derive the expected tests independently of the files left in a worker.
 If a required output is absent, stop before invoking the test command
@@ -469,14 +480,12 @@ Require the selected run, candidate, step and exact accepted verdict
 to agree at record and guard. Keep the reviewed solver manifest and
 its acceptance conditions separate.
 
-A clone can contain two intact pairs for one candidate and no
-selection. Require the workflow to supply the current selection
-independently or leave the obligation open. The trial copied a
-file manually. It established neither authority nor freshness of
-that transfer. Distinguish the identity of the selected Lesscode
-check from evidence that the observer loaded the intended code.
-Concurrent changes and publication outside the local workflow
-remain unverified.
+[R321](../../../docs/research/2026-12-17/13-local-recheck.md)
+established a local selection in a fresh clone without copying a file.
+When no trusted selection is available, check the exact candidate
+again and require the newly selected result. Refuse publication if
+the check cannot run. A local recheck cannot authenticate a previous
+remote result. Concurrent publication and observation origin remain open.
 
 ## Data Models
 

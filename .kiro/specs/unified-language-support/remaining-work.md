@@ -2,22 +2,13 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-After [group 237](../../task_237_handover.md), the [prototype gate](prototype-gate.md#current-disposition)
-remains at **revise**. The [phase record](spec.json) authorizes feasibility
-work. The item labels below organize the remaining evidence. Production
-task numbers follow design approval.
-
-**Start with [A.1 and A.2](#a--scope-and-selection) together.** Test
-whether a reviewed repository inventory can preserve the applicable
-package when a measurement root narrows and identify imports even
-when a file has no mutation sites. Use the same files across analysis,
-measurement and mutation. [R319](../../../docs/research/2026-12-17/11-entry-selection.md)
-showed that looking up package context separately in each command
-can change the answer.
-
-**Continue across the bundle.** After that comparison, apply the
-[continuation checks](#how-to-advance) in the same turn. The owner
-does not need to prompt each transition.
+**Decision required after [group 242](../../task_242_handover.md).**
+The [gate](prototype-gate.md#current-disposition) remains at **revise**.
+The five studies below tested the open decisions across A–D.
+[Review the combined results](#bundle-disposition) and
+[proposed instrumentation boundary](#execution-evidence-decision).
+The item labels organize evidence. The [phase record](spec.json)
+permits feasibility only. Production task numbers follow design approval.
 
 ## One bundle, four decisions
 
@@ -124,12 +115,39 @@ defer adopting the copied rule set.
 
 ## Bundle disposition
 
-| Group | Reuse this evidence | Remaining decision |
+| Items | Result under the frozen limits | Remaining dependency |
 | --- | --- | --- |
-| A | [R318](prototype-gate.md#independent-javascript) admitted the isolated grammar. [R319](prototype-gate.md#entry-selection) preserved all 20 earlier CLI results. | Can all three commands use one reviewed package context and retain imports without mutation sites? |
-| B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | Can each adapter produce the same quality of evidence without assuming exact launcher or emitted source text? |
-| C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | Can a fresh checkout establish the current attempt independently? Prefer a new local check when the selection is absent. Transferring one requires an agreed source and freshness check. |
-| D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | Do all five installed paths and the integrated path meet the minimum with compatible migration and explicit costs? |
+| `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
+| `A.3` | [R324](prototype-gate.md#static-leads) retained five ambiguous starts and refused all changed tests. It missed the call in the Rust assertion macro. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
+| `B.1–3` | [R322](prototype-gate.md#test-transfer) distinguished all five state faults. Affected suites included earlier calls, bypassed calls and another overload. | Associate the relevant test, call and ordered state with the same execution. Keep all five divergent provider cases open even after witnessing one choice. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the local repair and rejected the earlier submission in a fresh checkout. | Recheck when selection is absent. A fresh attempt can still consume an external observation of unknown origin. Preserve SG56 obligations. |
+| `D.1` | [R323](prototype-gate.md#compensating-edits) captured four changed handoffs behind equal responses. | The probe depends on exact emitted text. A reusable observation needs the loaded caller and handler attached to the attempt. |
+| `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
+| `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
+
+## Execution evidence decision
+
+**Recommendation. Authorize a bounded, isolated trial of runtime
+instrumentation controlled by the test runner.** This is a
+[repository dependency decision](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
+Start with Python and Node using the project runtimes already present.
+Use the same criteria for Java and Rust if the approach transfers with
+existing tools. No new third-party package, production dependency,
+installed change or phase approval is part of this proposal.
+
+The alternative keeps observations supplied by the project and marks
+execution identity unknown. It has lower integration cost, but R322
+and R323 show why a passing suite, matching response or a separately
+generated report cannot establish the required association. Repeating
+those controls cannot decide which evidence the runner may collect.
+
+Keep observation off during discovery. During a check, associate the
+reviewed input digest, build outputs, loaded paths, selected test,
+actual call and effects with the same worker and attempt. Compare
+against an unobserved run to measure interference. Withhold affected
+claims on missing evidence. The [validation plan](validation-plan.md#execution-evidence)
+sets the proposed bounds. The experimental JavaScript grammar remains
+isolated under its existing decision.
 
 ## How to advance
 
