@@ -92,7 +92,7 @@ behavioural evidence and [platform verification](design.md#testing-strategy).
 
 ## JavaScript dependency decision
 
-**Recommend an isolated evaluation only.** The [manifest](../../../native/Cargo.toml)
+**Owner approved an isolated evaluation only on 2026-12-17.** The [manifest](../../../native/Cargo.toml)
 pins ast-grep-language 0.51.0 with four grammars. Its published
 Cargo manifest offers tree-sitter-javascript 0.25.0 as an optional
 dependency. The 2026-12-17 source review checked the [crate](https://static.crates.io/crates/tree-sitter-javascript/tree-sitter-javascript-0.25.0.crate)

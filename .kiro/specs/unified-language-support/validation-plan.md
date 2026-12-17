@@ -2,6 +2,10 @@
 
 ## Current design question
 
+**Group 236 · 2026-12-17.** The owner approved the [isolated grammar evaluation](../../../docs/research/2026-12-17/uls-grammar/protocol.md) only.
+
+## Compiler and crossing
+
 The [remaining work bundle](remaining-work.md) groups the open
 decisions by dependency and maps them to the approved criteria.
 
