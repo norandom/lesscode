@@ -99,6 +99,32 @@ Start in this checkout's `.kiro/` directory. Read the latest task handover,
 the applicable steering and the approved feature spec. Use the feature's
 `agent-routing.md` when present. Keep the workflow local to this checkout.
 
+Before continuing, identify the feature, current phase, approved scope
+and next permitted action from `spec.json` and the linked spec documents.
+Reconcile any conflicting handover against those records and the owner's
+instructions. A handover number, research entry or generic request to
+continue cannot grant phase approval.
+
+**Owner direction, 2026-12-17. Steer by task group.** Unless the owner
+specifies a narrower scope, “proceed” resumes the current group or,
+if complete, starts the next eligible group in the active phase.
+
+- During implementation, a group is one parent in the approved
+  `tasks.md` and all its children. Check dependencies and select the
+  explicit child IDs internally for foreground execution. Carry out
+  each task, review, test, update its checkbox and commit it without
+  asking the owner to advance individual tasks.
+- During feasibility, a group is one bounded design decision and its
+  related controls. Identify the open criteria and limits before
+  execution. Record evidence and disposition in the gate. Keep
+  research results separate from implementation progress.
+- Verify the combined outcome against the group's criteria. Give one
+  group report and handover covering evidence, gaps and the next
+  decision. Return control to the owner before starting another group.
+  Pause earlier only for a required phase decision, a material scope
+  change, a stop condition or a blocker that needs owner input.
+  Continue independent work within the authorized group when possible.
+
 - Use the Kiro skills below when available. If a skill is missing, follow
   the local spec and retain its review and verification gates. Report the
   missing skill and the checks performed.

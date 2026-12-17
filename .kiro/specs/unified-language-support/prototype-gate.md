@@ -1,6 +1,33 @@
 # Feasibility gate for unified language support
 
-**Revise · 2026-12-17.** After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
+## Current disposition
+
+**Revise · 2026-12-17.** The [phase record](spec.json) permits
+provisional design work. Only the [requirements](requirements.md)
+have owner approval. No production tasks have been generated.
+The [next validation question](validation-plan.md#current-design-question)
+is limited to observation provider selection and effective mutation
+scope before execution. It has not run. Use the [phase rules](agent-routing.md)
+when resuming. Dated entries below describe prior decisions, including
+what was proposed at the time. They do not form a queue.
+
+| Original gate question | Evidence and remaining condition |
+| --- | --- |
+| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
+| B · Binding and effects | [Python caller state](#python-caller-state--2026-12-17) shows the difference externally. The native path still needs to connect a resolved call or dispatch gap to the affected observations. |
+| C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
+| D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
+
+Conclude the current question by updating this disposition and the
+affected design decision against the [decision rules](#decision-rules).
+A successful selection check alone cannot justify `proceed`. Do not
+start another study solely because the preceding one ended. A further
+prototype needs a changed hypothesis or scope tied to a remaining
+decision. A change to the approved minimum goes back to the owner.
+
+## Evidence history
+
+After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
 found six pre-error differences and five divergent dispatches. The
 [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
@@ -319,17 +346,10 @@ limit and left a void receipt. The two paths selected different
 mutation scopes from the same focus map. No reviewed verdict exists.
 
 Keep **revise**. See [language progress](alignment.md#language-support-progress--2026-12-17)
-and the [design](design.md#python-caller-state). Before another full
-run, test whether the existing planning boundary can identify the
-applicable observation provider and the exact missing coverage.
-Use the frozen Python request alongside a covered Rust control and
-an unsupported or partial Rust control. Compare omitted and empty
-per-file function entries. Require the reviewed files, obligations
-and solver restrictions to survive. Keep unsupported checks separate
-from ordinary test results. Stop on a changed Rust decision, lost
-gap or reliance on an invented Python provider. Record the cost of
-selection independently of running mutations. This is a feasibility
-question pending design review.
+and the [design](design.md#python-caller-state). The
+[current validation question](validation-plan.md#current-design-question)
+retains the Python and Rust controls and separates the selection
+decision from the mutation run.
 
 ## Evidence to freeze before execution
 

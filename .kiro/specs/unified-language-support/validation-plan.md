@@ -1,4 +1,40 @@
-# Group A · Existing command paths and gaps
+# Unified language support validation
+
+## Current design question
+
+**Proposed · unrun · 2026-12-17.** Can the
+[reviewed planning decision](design.md#reviewed-planning-decision)
+identify unsupported observations and unequal mutation scopes before
+project execution? This narrows [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
+to the point where the planner already has the reviewed inputs.
+It tests criteria 1.3, 3.4, 4.2, 6.3–6.5 and 8.1–8.5. It does not
+test delivery of an observation provider.
+
+| Control | Expected evidence |
+| --- | --- |
+| [Python request](../../../docs/research/2026-12-17/uls-cursor/README.md) | Retain all eight reviewed locations, the unavailable cursor and signer observations, and the independent test outcome. No Python implementation may be assumed. |
+| [Covered Rust case](../../../docs/research/2026-12-16/01-installed-thresholds.md) | Preserve the SG56 provider, reviewed inputs, domain, required solver and existing decision. |
+| [Partial crossing and missing solver](../../../native/src/step/obligation.rs) | Keep the missing crossing and mandatory obligation visible. Distinguish unavailable tooling from an ineligible provider. |
+| [Per-file selection](../../../native/src/adapters/driver/functions.rs) | Compare the sparse R309 map with the explicit empty lists from the ordinary check on the same files. Expose the difference and preserve both legacy interpretations. |
+
+Use the smallest isolated comparison of the existing selection path.
+Before execution freeze input revisions and hashes, commands, oracle,
+numeric limits and whole-support costs under the
+[gate](prototype-gate.md#evidence-to-freeze-before-execution).
+The useful outcome is a reproducible decision before any project
+command or mutation launch, with all controls preserved. Compare
+selection cost with the point at which R309 exposed the same gap.
+R309 already wrote the obligation before the timeout. Reading that
+file again cannot demonstrate a new capability or a time saving.
+
+Stop on a lost observation, changed Rust decision, invented provider,
+unexplained scope change or exhausted budget. Record the result in
+the research log and [gate](prototype-gate.md#current-disposition).
+State which design choice the evidence changes. No full mutation
+rerun, new dependency, production edit or automatic follow-up belongs
+to this question.
+
+## Group A · Existing command paths and gaps
 
 **Executed 2026-12-16.** This is the first feasibility group in the
 [gate](prototype-gate.md#sequence-for-review). The question is whether

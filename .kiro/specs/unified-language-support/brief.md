@@ -9,9 +9,20 @@ and where it ran out of evidence.
 
 [Requirements](requirements.md) · [Baseline](alignment.md)
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
-· [First validation group](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
+· [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
 · [Current evidence](../../../docs/research/2026-12-17/01-python-cursor.md)
+
+## Current decision
+
+The [phase record](spec.json) is at provisional design. The
+[prototype gate](prototype-gate.md#current-disposition) remains
+**revise**. The next decision is whether the reviewed planner can
+identify missing observation support before running mutations.
+Follow the [phase rules](agent-routing.md) and the
+[bounded validation plan](validation-plan.md#current-design-question).
+No production task group is available. The [language progress table](alignment.md#language-support-progress--2026-12-17)
+tracks gaps across all five languages.
 
 ## Order of work
 
@@ -58,13 +69,15 @@ universal type inference are outside the claim.
 
 The [SG56 plan](../solver-guided-reduction/tasks.md#what-remains-outside-the-plan)
 ends at installed Linux qualification. This is a separate specification.
-The requirements review is complete. The bounded
-prototype and a review of contradictions precede production task
-generation. Implementation needs separately approved tasks.
+The requirements review is complete. After a successful prototype
+gate for the proposed scope, reconcile contradictions and submit
+the revised design for owner approval. Only then generate production
+tasks. Obtain owner approval of the task plan before implementation.
 
-When tasks are generated, organize each parent around an observable
-outcome. Iterate through its numbered children, including adverse
-controls, repair and verification. Commit each completed child on main.
+The owner steers one group at a time. Organize each parent around an
+observable outcome. Include its criterion IDs, dependencies, adverse
+controls, repair and verification. Work through all numbered children
+without separate owner prompts. Commit each completed child on main.
 Review the combined result against the requirements and write one
 handover for the parent. A prototype run alone does not close a group.
 If a required check cannot run, record the remaining work and its cause.

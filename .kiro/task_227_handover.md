@@ -1,5 +1,12 @@
 # Task 227 · Python caller state · 2026-12-17
 
+**Process amendment · 2026-12-17.** This number identifies a
+feasibility handover. The [phase record](specs/unified-language-support/spec.json)
+still has design approval pending and no production tasks. Resume
+from the [current disposition](specs/unified-language-support/prototype-gate.md#current-disposition)
+and [phase rules](specs/unified-language-support/agent-routing.md).
+The question below is historical context for that decision.
+
 The owner continued from [226](task_226_handover.md) and asked for
 [language progress](specs/unified-language-support/alignment.md#language-support-progress--2026-12-17).
 I1–I6 finish the bounded study at the first unsupported reviewed

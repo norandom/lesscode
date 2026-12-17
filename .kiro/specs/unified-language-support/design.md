@@ -206,7 +206,8 @@ are internal contracts. The ordinary CLI remains the user interface.
    reviewed source population as `step plan`. Partition by component
    and language. Include all related files for each analysis. Keep
    tests and supporting inputs separate. Recheck snapshot identity
-   before executing any configured project command.
+   before executing any configured project command. Apply the
+   [reviewed planning decision](#reviewed-planning-decision).
 3. **Protect and check.** Use `step protect` or `step pin` on the
    original reference. Preserve confirmed failures and perform a fresh
    plan when tests change. In `step check` start a new attempt before
@@ -222,6 +223,35 @@ are internal contracts. The ordinary CLI remains the user interface.
    trusted selection and commit rules. Verify current evidence before
    appending. Repeating the same successful record is idempotent.
    Guard reads committed objects without invoking the project.
+
+### Reviewed planning decision
+
+**Proposed, pending [validation](validation-plan.md#current-design-question).**
+For requirements 1.3, 3.4, 4.2, 6.3–6.5 and 8.1–8.5, the workflow
+must answer two questions before dispatching project commands.
+
+1. **Which observations can be checked?** Derive required observations
+   from the trusted review and snapshot. For each component, location
+   and crossing, match the language, dialect, observation and applicable
+   bounds to an eligible provider. Retain the provider identity and
+   prerequisites or the exact missing capability and affected observations.
+   A structural pack, requested observer name or available solver cannot
+   establish eligibility. Keep an existing solver obligation required
+   even when its model, executable or coverage is unavailable.
+2. **Which sites will be tested?** Compare planning and checking on
+   the same reviewed files. Derive and report the effective selection
+   for each file before comparing costs or results. The
+   [current selector](../../../native/src/adapters/driver/functions.rs)
+   keeps every site of an omitted file and none for an explicit empty
+   list. Preserve those meanings. Explain any intentional expansion
+   and withhold a claim of equal scope if the selections differ.
+
+If a required observation lacks support, expose that gap before
+spending the mutation budget. Keep independent checks available and
+retain their outcomes. Never substitute another language's provider,
+publish an incomplete attempt or erase a confirmed difference. Keep
+legacy receipt semantics and the [SG56 controls](#compatibility).
+Recheck applicability when the reviewed inputs change.
 
 ### Mixed components
 
@@ -438,9 +468,11 @@ the selection state machine unless the gate demonstrates a need.
 
 ## Testing Strategy
 
-Use the [gate groups](prototype-gate.md#sequence-for-review) in order.
-The [first validation protocol](validation-plan.md) separates existing
-command evidence from any later development of the proposed mechanism.
+Use the [current gate disposition](prototype-gate.md#current-disposition)
+to select the bounded check. The [original groups](prototype-gate.md#sequence-for-review)
+describe the evidence needed for the design. Keep the
+[inventory](validation-plan.md#group-review--2026-12-16) separate
+from evidence of the proposed mechanism.
 The release matrix requires installed binaries. Test-only adapters or
 manual annotations must be reported and cannot satisfy an ordinary
 command requirement.
