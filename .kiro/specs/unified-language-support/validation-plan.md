@@ -2,10 +2,10 @@
 
 ## Generated instrumentation
 
-**Proposed only.** The [architecture choice](remaining-work.md#probe-generation-decision)
+**Owner approved isolated evaluation on 2026-12-17.** The [architecture choice](remaining-work.md#probe-generation-decision)
 covers automatic, runner-controlled instrumentation in disposable
 builds. Prior approvals cover the isolated grammar and completed
-manual worker evaluation. Neither approval changes the phase.
+manual worker evaluation. The [R328 protocol](../../../docs/research/2026-12-17/uls-native/protocol.md) preserves the phase.
 
 Use one coordinated feasibility bundle. Start with the JS-only
 project without a TypeScript installation. Compare native placement
@@ -20,7 +20,7 @@ behaviour, setup and skipped calls, state before failure, ambiguity
 and missing observations. Challenge earlier evidence at local check,
 record and guard. Keep SG56 separate.
 
-Proposed limits per target are 20 minutes, two CPUs, 2 GiB memory,
+Approved limits per target are 20 minutes, two CPUs, 2 GiB memory,
 2 GiB scratch and 40 measured calls at 45 seconds each, 360 seconds
 summed. Share at most one isolated native build and one diagnosed
 build correction at 420 seconds apiece. Freeze input, cost, oracle

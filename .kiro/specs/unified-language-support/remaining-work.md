@@ -138,8 +138,7 @@ only. No new package, installed change or phase approval followed.
 
 ## Probe generation decision
 
-**Recommend generating observation sites in the native engine for
-isolated test builds.** This would let Lesscode choose and insert probes
+**Approved on 2026-12-17 for an isolated feasibility bundle.** This would let Lesscode choose and insert probes
 from reviewed syntax and build artifacts during a check. It changes
 who writes the probes and which code can be rewritten. Keep discovery
 read-only and work only on disposable copies. This is a new form of
@@ -151,9 +150,9 @@ read-only and work only on disposable copies. This is a new form of
 | Supply a TypeScript compiler to the Node observer | Reuse the R325 hook for both Node dialects. | Adds a tool outside the JS project's manifest. The probe still assumes specific names and shapes. A separate dependency decision would be required. |
 | Retain the five manual probes as research fixtures | No new instrumentation or dependency. | Cannot establish the ordinary workflow without per-edit translation under 8.1. |
 
-A decision for native generation would cover **one feasibility bundle**
+The native generation decision covers **one feasibility bundle**
 across the five targets, the real crossing and local check, record
-and guard controls under the [proposed limits](validation-plan.md#generated-instrumentation).
+and guard controls under the [approved limits](validation-plan.md#generated-instrumentation).
 It would not adopt a production dependency, approve a design or
 change the minimum. The existing studies are closed.
 
