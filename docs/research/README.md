@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R317 A command changed an argument before the same error (2026-12-17)
+## Latest · R318 A separate JavaScript grammar passed an empty launcher (2026-12-17)
+
+The [isolated build](2026-12-17/10-independent-javascript.md)
+preserved all 16 earlier four-language CLI answers. The pack missed a
+static import and a module conflict. A focused assertion caught the
+one surviving mutation. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#independent-javascript)
+retains the failing four-pack test and withholds production adoption.
+
+## R317 A command changed an argument before the same error (2026-12-17)
 
 The [compiler and launcher study](2026-12-17/09-binding-the-command.md)
 linked 18 test calls to the selected implementation. The actual

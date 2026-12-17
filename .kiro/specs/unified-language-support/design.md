@@ -56,10 +56,10 @@ platforms is implied. See the [priority decision](brief.md#order-of-work).
 ### Allowed Dependencies
 
 Use the existing Rust binary, ast-grep, Tree-sitter, admitted JSON packs,
-serde, existing hashes and isolated project runner. Evaluate the matching
-JavaScript grammar feature under the repository dependency review before
-changing Cargo features or locks. Inspect the resolved grammar and version
-in the built executable. A name recognized by ast-grep can still lack a
+serde, existing hashes and isolated project runner. The [isolated evaluation](prototype-gate.md#independent-javascript)
+resolved tree-sitter-javascript 0.25.0 through ast-grep-language
+0.51.0. Production use requires a separate dependency decision.
+Verify the resolved grammar and version in each built executable. A name recognized by ast-grep can still lack a
 compiled grammar. No new resolver library, runtime bridge, hosted service
 or compiler invocation during discovery is approved.
 
@@ -121,6 +121,12 @@ unsupported. Keep the driver free of project identifiers and target rules.
   matrix. Link authored and emitted files by verified build evidence.
   Record transformations once and exclude duplicate generated copies
   from source measurements. Retain existing TSX comparison support.
+- For an extensionless entry, retain the bin mapping, source copy
+  or transformation, interpreter and nearest package scope. A shebang
+  alone cannot establish module mode. An import-only entry needs a
+  resolved crossing or an explicit gap even when it has zero mutation
+  sites. Keep syntax results available separately. Refuse component
+  coverage when evidence conflicts or an essential edge is missing.
 - Preserve the existing Python discovery form, its 100-file bound,
   deterministic ordering, ambiguity handling and stale snapshot check.
   In the extended form report the roots, per-component and total limits,
@@ -620,6 +626,7 @@ The following design-specific questions remain subject to the gate.
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
 | [Group A](validation-plan.md) found the four names repeated in CLI dispatch, a narrower discovery choice and exact stored pack names. | Derive the CLI name list and diagnostic from the registry. Keep aliases at the CLI boundary. Check operation eligibility separately and preserve stored identities. | CLI, configuration, steps, help and diagnostics |
+| [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) passed an empty launcher analysis and incompatible module context. The four-pack assertion failed. | Require entry and package evidence independently of syntax. Test the exact approved pack set and model fixtures when migrating. Preserve the error-message control. | Selection, integration and migration |
 | [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md) found a rejected TypeScript export and competing targets for a single mixed import. | Retain the full failing scope as a grammar control. Require module-aware binding evidence separate from name edges. Withhold JavaScript and dialect qualification. | Selection, adapters, review and reports |
 | [R300](../../../docs/research/2026-12-16/11-bindings-and-effects.md) reproduced six equal errors with different state. A single observed dispatch missed an alternative in each language. | Keep direct bindings, observed providers and unresolved choices separate. Require the caller-visible state after an error and evidence of the preceding write. Manual probes leave 9.6 and 9.7 open. | Resolution, observation, qualification |
 | [R301](../../../docs/research/2026-12-16/12-native-observation-consumers.md) distinguished ordered arrays but lost provider and consequence fields in a legacy gap. | Reuse structural comparison on supplied histories. Check the dependent gap and the expected run separately. Keep the existing declaration and threshold decoder strict. | Observation, workflow, qualification |
@@ -648,8 +655,8 @@ The following design-specific questions remain subject to the gate.
 See the [dependency review](remaining-work.md#javascript-dependency-decision)
 and [combined disposition](remaining-work.md#bundle-disposition).
 
-The common record format, JavaScript dependency delta, real target
-selection, available observers and added cost remain to be tested.
+The common record format, component selection, observers and full
+replacement cost remain open. The isolated dependency delta is known.
 Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks
 the affected scope. Complete the cross-spec review and obtain owner

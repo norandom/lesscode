@@ -7,8 +7,8 @@ provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
 The [compiler and crossing](#compiler-and-crossing) study linked
 the authored handler to the observed bytes and exposed an argument
-change before the same error. The [JavaScript dependency decision](remaining-work.md#javascript-dependency-decision)
-remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+change before the same error. The [JavaScript experiment](#independent-javascript)
+admitted a separate pack in isolation. Component selection remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 closed the [bounded question](validation-plan.md#selecting-a-repeated-check).
 The [disposable build](#repeated-checks) distinguished two successful
 checks of the same revision. Delivery of the current selection and
@@ -18,7 +18,7 @@ below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
-| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
+| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). [Isolated JS admission](#independent-javascript) worked. Module conflicts, static entry coverage and discovery beyond Python remain open. |
 | B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
 | C · Ordinary changes | The [criterion](#ordinary-criterion) caught the fault. The [prototype](#observation-publication) checked the pair and [selected a local run](#repeated-checks). Establish the selection independently in a new checkout and bind the actual execution and inputs. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
@@ -484,6 +484,23 @@ structural discovery, independent grammar admission and proof of
 the files the test runner executed. The external checker recognizes
 specific launcher text. Do not adopt it as an ordinary adapter.
 Retain the unresolved structural export and native publication gaps.
+
+## Independent JavaScript
+
+[R318](../../../docs/research/2026-12-17/10-independent-javascript.md)
+closed group 236 at **revise** on 2026-12-17. The owner authorized
+only the isolated evaluation. The optional grammar added one package.
+All seven pack checks passed. All 16 earlier CLI results for the
+other four languages matched. The test requiring four packs failed.
+Of nine JS mutants, one removed an exception message and survived.
+An independent assertion caught it.
+
+The extensionless launcher passed with no sites or gaps. Identical
+ES exports passed under conflicting module settings. Keep the
+[selection rules](design.md#selection-and-compatibility) and the
+[adoption decision](remaining-work.md#javascript-dependency-decision)
+separate from grammar availability. No new installed support, design
+approval or production dependency follows.
 
 ## Evidence to freeze before execution
 

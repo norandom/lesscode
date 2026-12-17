@@ -3,7 +3,9 @@
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 records the source revision, CLI probes and evidence limits. There is
-no approval yet for the [provisional design](design.md) or new dependencies.
+no approval yet for the [provisional design](design.md) or production
+dependencies. The [JavaScript evaluation](prototype-gate.md#independent-javascript)
+was authorized in isolation only.
 
 ## Starting point
 
@@ -129,7 +131,7 @@ assigning implementation tasks.
 | --- | --- | --- |
 | Python | Discovery resolved an import and retained an unresolved signer call. An added cursor assertion caught the fault. The reviewed planner classified all eight files as unsupported. | Connect the observed cursor and signer alternatives to the same attempt as the tests. Keep a missing observation open. |
 | TypeScript | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) linked compiler emit to handler bytes and 18 static test calls. A passing check could still run different test bytes. | Establish originating build and execution identity in the ordinary workflow and cover the rejected type export. |
-| JavaScript | The external launcher check caught a changed argument before an unchanged exception. Native pack selection refused. | Demonstrate an independent grammar and pack on JavaScript source and an extensionless entry before relying on a mixed check. |
+| JavaScript | [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) admitted a distinct grammar in isolation. Nine mutations parsed. The static launcher passed without sites. | Account for package conflicts and the entry import. Preserve the message survivor, the four-pack test failure and the external pre-error observation. |
 | Java | A manual regression exposed the changed reader position. The unprotected check exceeded its budget. | Separate overloaded declarations from runtime dispatch and obtain a bounded judgment on the edit. |
 | Rust | A mutation warning and a separate regression exposed different aspects of the change. SG56 retains its reviewed scope. | Associate the partial write with its input and error. Verify that shared routing preserves the existing solver obligation. |
 

@@ -2,7 +2,12 @@
 
 ## Current design question
 
-**Group 236 · 2026-12-17.** The owner approved the [isolated grammar evaluation](../../../docs/research/2026-12-17/uls-grammar/protocol.md) only.
+**Group 236 closed · revise · 2026-12-17.** The owner approved the
+[isolated grammar evaluation](../../../docs/research/2026-12-17/uls-grammar/protocol.md)
+only. [R318](../../../docs/research/2026-12-17/10-independent-javascript.md)
+verified grammar and pack identity. Retain the launcher, conflicting
+package types, identical text, exception message, negative admission,
+legacy CLI and failing pack count as separate controls.
 
 ## Compiler and crossing
 
@@ -13,8 +18,8 @@ decisions by dependency and maps them to the approved criteria.
 completed the [compiler and crossing protocol](../../../docs/research/2026-12-17/uls-admission/protocol.md).
 Retain the same-named implementation, test detachment, type-only
 export, changed argument before the same error and substituted
-handler with the same output. Verify the [dependency decision](remaining-work.md#javascript-dependency-decision)
-before attempting independent JavaScript admission.
+handler with the same output. The [dependency review](remaining-work.md#javascript-dependency-decision)
+records the subsequent isolated trial.
 
 ## Selecting a repeated check
 

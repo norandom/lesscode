@@ -19,9 +19,9 @@ and where it ran out of evidence.
 The [phase record](spec.json) is at provisional design. The
 [prototype gate](prototype-gate.md#current-disposition) remains
 **revise**. The [command crossing](prototype-gate.md#compiler-and-crossing)
-exposed an argument change before the same error. The [JavaScript
-dependency decision](remaining-work.md#javascript-dependency-decision)
-is still open. A [repeated check](validation-plan.md#selecting-a-repeated-check)
+exposed an argument change before the same error. The [isolated JavaScript trial](prototype-gate.md#independent-javascript)
+admitted the grammar and pack but missed a static import and a
+module conflict. Production adoption remains open. A [repeated check](validation-plan.md#selecting-a-repeated-check)
 displaced an earlier result on the same revision. A fresh clone
 needed the [selected run](design.md#selecting-a-repeated-check)
 supplied separately. Its delivery and the origin of the observation

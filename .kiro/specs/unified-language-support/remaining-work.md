@@ -1,17 +1,16 @@
 # Unified language support · Remaining work bundle
 
-**After [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) · 2026-12-17 · Revise.**
-The [phase record](spec.json) shows approval for the requirements alone.
-The [gate](prototype-gate.md#current-disposition) still has four open
-questions. No language has demonstrated the full installed workflow.
+**After [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) · 2026-12-17 · Revise.**
+Only the [requirements](spec.json) have phase approval. The owner
+authorized the isolated parser evaluation. All four [gate questions](prototype-gate.md#current-disposition)
+retain open conditions. No language has demonstrated the full installed workflow.
 
-**Recommended next decision — A, independent JavaScript admission.**
-Can the existing driver select a distinct JavaScript grammar and pack
-for real source and an extensionless launcher, while refusing ambiguous
-input and preserving TypeScript results? This blocks the JavaScript
-row and the mixed launcher check. Start with the [dependency review](design.md#allowed-dependencies)
-and [existing inventory](prototype-gate.md#group-a-disposition--2026-12-16).
-The other languages can advance independently on their supported scopes.
+**A · The parser is viable. Component selection still needs evidence.**
+The existing driver can use a separate JavaScript grammar without
+changing the other four sampled CLI paths. It silently accepted an
+unrepresented static import and a nested package conflict. Retain
+these as negative controls. Withhold adoption while those conditions
+can yield an unsupported coverage claim.
 
 ## One bundle, four decisions
 
@@ -102,24 +101,22 @@ The MIT distribution includes the C parser and scanner. Its Rust
 build script uses cc with C11. The normal tree-sitter-language 0.1
 and build cc 1.2 requirements admit the [locked](../../../native/Cargo.lock)
 0.1.9 and 1.10.0 respectively. The tree-sitter 0.25.8 dependency
-is for the grammar's own development. Expect one additional package.
-Resolution, compilation, size, grammar identity and behaviour remain
-unverified. No feature or lock changed.
+is for the grammar's own development.
 
-The [dependency rule](../../steering/tech.md#language-support--2026-12-16)
-requires a decision before enabling the parser. If authorized,
-compare a disposable export against the four-pack baseline on the
-existing JavaScript package, the extensionless bin and identical
-JS and TS text. Include conflicting evidence, unavailable grammar,
-unchanged four-language results and the rejected TS export. Review
-the actual dependency delta and pack separately before adoption.
-Deferral leaves 2.2 and mixed qualification open.
+[R318](../../../docs/research/2026-12-17/10-independent-javascript.md) resolved one
+additional package and no upgrades. The prototype grew by 1.14%
+in the tested dev profile. JavaScript and TypeScript selected distinct
+grammars and pack hashes. The unchanged admission integration test
+still expects four shipped packs. The production manifest and lock
+are unchanged. The [dependency rule](../../steering/tech.md#language-support--2026-12-16)
+still applies to adoption. Retain the grammar as a candidate and
+defer adopting the copied rule set.
 
 ## Bundle disposition
 
 | Decision | Evidence sufficient for design | Why the full gate stays open |
 | --- | --- | --- |
-| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | The parser choice is pending. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
+| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | The trial missed an essential import and a package conflict. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
 | B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | The observer assumes the exact launcher and emitted statement. Static test leads cannot prove execution. The other targets still need the controls above. |
 | C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | A fresh checkout needs an independent source of the current attempt. Recommend a new local check when that selection is absent. Accepting a transferred selection requires agreement on who supplies it and how to verify freshness. |
 | D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | The installed paths, execution identity, migration and platform evidence depend on the unresolved A–C contracts. |
