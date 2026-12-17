@@ -5,17 +5,17 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [bundle decision](remaining-work.md#execution-evidence-decision)
-concerns instrumentation of the actual test run. The available
-static, perturbation, fresh-checkout and crossing comparisons have
-reached their limits. No installed path is qualified. Preserve the
-[phase rules](agent-routing.md) and the earlier adverse evidence.
+[Worker evidence](#worker-evidence) and [label-free comparison](#unlabeled-comparison)
+now agree across the five selected cases. The [position review](#probe-positions)
+rules out direct reuse of the archived offsets. The [next decision](remaining-work.md#probe-generation-decision)
+concerns automatic instrumentation of disposable builds. No installed
+path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
-| B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. Retain all unresolved alternatives. |
-| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. The observation still needs evidence of origin in the selected attempt. |
+| B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. The focused worker distinguished the faults. Retain all unresolved alternatives. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. Bind the research worker evidence to the native attempt before publication. |
 | D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Replace the exact-text probe before claiming transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -567,6 +567,14 @@ the remaining dispatch, automatic derivation and publication gaps.
 One comparison found all five state differences, matched the five
 restorations and withheld substituted loads. The reader depends on
 a trusted projection and manually selected observation sites.
+
+## Probe positions
+
+[R327](../../../docs/research/2026-12-17/19-static-sites.md) closed group 245 at **revise**.
+The original JS package lacks TypeScript. Only one of seven
+insertion positions aligned with a recorded native boundary.
+Revisit placement on the full syntax tree before requiring another
+runtime tool. The TypeScript emit needs its own mapping.
 
 ## Evidence to freeze before execution
 

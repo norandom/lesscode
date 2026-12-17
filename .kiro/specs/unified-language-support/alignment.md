@@ -142,8 +142,13 @@ files had visible calls. The Rust assertion hid its call.
 caught all five faults with focused regressions. Python reached an
 earlier initialization call, both UUID regressions bypassed rng,
 and Java exercised an alternative overload in a different test.
-The [execution decision](remaining-work.md#execution-evidence-decision)
-applies to the five rows together.
+The [worker trial](prototype-gate.md#worker-evidence)
+observed Python's intended call after setup, both UUID bypasses, the
+Java overload and the Rust call within the assertion. This closes
+only the question of observing those selected executions. The
+[shared comparison](prototype-gate.md#unlabeled-comparison)
+requires trusted, correctly placed probes. Retain the
+[JS dependency finding](prototype-gate.md#probe-positions).
 
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier

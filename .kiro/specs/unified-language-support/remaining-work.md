@@ -2,11 +2,10 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Isolated instrumentation trial approved after [group 242](../../task_242_handover.md).**
-The [gate](prototype-gate.md#current-disposition) remains at **revise**.
-The five studies below tested the open decisions across A–D.
-[Review the combined results](#bundle-disposition) and
-[proposed instrumentation boundary](#execution-evidence-decision).
+**The approved instrumentation trial and independent checks are complete.**
+After [group 245](../../task_245_handover.md), the [gate](prototype-gate.md#current-disposition)
+remains at **revise**. See the [combined results](#bundle-disposition)
+and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
@@ -119,35 +118,44 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R324](prototype-gate.md#static-leads) retained five ambiguous starts and refused all changed tests. It missed the call in the Rust assertion macro. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R322](prototype-gate.md#test-transfer) distinguished all five state faults. Affected suites included earlier calls, bypassed calls and another overload. | Associate the relevant test, call and ordered state with the same execution. Keep all five divergent provider cases open even after witnessing one choice. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the local repair and rejected the earlier submission in a fresh checkout. | Recheck when selection is absent. A fresh attempt can still consume an external observation of unknown origin. Preserve SG56 obligations. |
+| `B.1–3` | [R322](prototype-gate.md#test-transfer) distinguished all five state faults. Affected suites included earlier calls, bypassed calls and another overload. | [R325](prototype-gate.md#worker-evidence) associated these in five selected tests. Derive observations without project-specific probes. Keep all five divergent provider cases open even after witnessing one choice. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the local repair and rejected the earlier submission in a fresh checkout. | Recheck when selection is absent. The worker trial rejected a swap in the research judge. Bind the execution to the native attempt at publication. Preserve SG56 obligations. |
 | `D.1` | [R323](prototype-gate.md#compensating-edits) captured four changed handoffs behind equal responses. | The probe depends on exact emitted text. A reusable observation needs the loaded caller and handler attached to the attempt. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
 ## Execution evidence decision
 
-**Owner approved the bounded, isolated runtime instrumentation trial
-on 2026-12-17.** This is a
-[repository dependency decision](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
-Start with Python and Node using the project runtimes already present.
-Use the same criteria for Java and Rust if the approach transfers with
-existing tools. No new third-party package, production dependency,
-installed change or phase approval is part of this approval.
+**Approved and exercised in isolation on 2026-12-17.** The
+[worker trial](prototype-gate.md#worker-evidence) associated real
+regression events with an attempt on all five targets. It rejected
+alternate paths, changed emit and swapped observations. A separate
+[comparison](prototype-gate.md#unlabeled-comparison) found all five
+differences with the candidate labels and exits withheld. Keep this
+separate from native publication. Manually written probes supplied
+the observations. The owner decision covered this bounded evaluation
+only. No new package, installed change or phase approval followed.
 
-The alternative keeps observations supplied by the project and marks
-execution identity unknown. It has lower integration cost, but R322
-and R323 show why a passing suite, matching response or a separately
-generated report cannot establish the required association. Repeating
-those controls cannot decide which evidence the runner may collect.
+## Probe generation decision
 
-Keep observation off during discovery. During a check, associate the
-reviewed input digest, build outputs, loaded paths, selected test,
-actual call and effects with the same worker and attempt. Compare
-against an unobserved run to measure interference. Withhold affected
-claims on missing evidence. The [validation plan](validation-plan.md#execution-evidence)
-sets the approved bounds. The experimental JavaScript grammar remains
-isolated under its existing decision.
+**Recommend generating observation sites in the native engine for
+isolated test builds.** This would let Lesscode choose and insert probes
+from reviewed syntax and build artifacts during a check. It changes
+who writes the probes and which code can be rewritten. Keep discovery
+read-only and work only on disposable copies. This is a new form of
+[runtime instrumentation](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
+
+| Option | Benefit | Cost or limitation |
+| --- | --- | --- |
+| Native generation in isolated builds | Keep JavaScript independent of a TypeScript installation. Tie placements to the reviewed snapshot. | Requires full syntax nodes, mapping to actual emit, explicit handling of opaque macros and checks for changed behaviour. Only one of seven JS positions was present in the earlier report. |
+| Supply a TypeScript compiler to the Node observer | Reuse the R325 hook for both Node dialects. | Adds a tool outside the JS project's manifest. The probe still assumes specific names and shapes. A separate dependency decision would be required. |
+| Retain the five manual probes as research fixtures | No new instrumentation or dependency. | Cannot establish the ordinary workflow without per-edit translation under 8.1. |
+
+A decision for native generation would cover **one feasibility bundle**
+across the five targets, the real crossing and local check, record
+and guard controls under the [proposed limits](validation-plan.md#generated-instrumentation).
+It would not adopt a production dependency, approve a design or
+change the minimum. The existing studies are closed.
 
 ## How to advance
 

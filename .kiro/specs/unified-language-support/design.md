@@ -15,12 +15,12 @@ the [offline reader](../../../docs/research/2026-12-16/19-reading-execution-evid
 and the [Python cursor study](../../../docs/research/2026-12-17/01-python-cursor.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
 keeps every qualification open. This proposal has
-no design, dependency, implementation or release approval.
+no design, production dependency, implementation or release approval.
 
 The [current comparison](remaining-work.md#bundle-disposition)
-retains five incomplete paths. The isolated grammar evaluation does
-not extend to production. The [execution proposal](remaining-work.md#execution-evidence-decision)
-awaits an owner decision.
+retains five incomplete paths. Both grammar and worker evaluations
+were isolated. The [next decision](remaining-work.md#probe-generation-decision)
+concerns generated observation sites in disposable builds.
 
 ## Overview
 
@@ -170,6 +170,19 @@ Use binding evidence separately from runtime observations. Seeing one
 receiver at runtime is compatible with several possible targets. Keep
 both the static alternatives and the observed call. Preserve historical
 name-based call counts even when the new resolver finds a unique target.
+
+### Evidence from the selected worker
+
+[R325](../../../docs/research/2026-12-17/17-worker-evidence.md)
+distinguished collection from actual test entry, a loaded module
+from a call, and a class or executable from its source. Preserve
+each distinction. Keep observed transforms separate from the
+unaltered artifacts. Refuse mismatched paths or attempts even when
+the tests pass. [R326](../../../docs/research/2026-12-17/18-unlabeled-comparison.md)
+compared exact event sequences independently of test status. Withhold
+a complete claim when event structure changes. Preserve any concrete
+failure separately. Neither study established automated selection
+or publication from the ordinary workflow.
 
 ### Shared observations
 
@@ -644,6 +657,8 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R327](../../../docs/research/2026-12-17/19-static-sites.md) found the Node hook depended on TypeScript absent from the JS project. Only one insertion coincided with a reported boundary. | Keep 2.2 and 8.4 independent of that experiment. Resolve probe ownership before introducing a runtime requirement. | Discovery, build, worker and installation |
+| R325 used manual probes. Requirement 8.1 rules out per-edit translation. | Retain fixtures as controls only. Evaluate generation and prevent changes to the reviewed source. | Observation, comparison and publication |
 | [Group A](validation-plan.md) found the four names repeated in CLI dispatch, a narrower discovery choice and exact stored pack names. | Derive the CLI name list and diagnostic from the registry. Keep aliases at the CLI boundary. Check operation eligibility separately and preserve stored identities. | CLI, configuration, steps, help and diagnostics |
 | [R319](../../../docs/research/2026-12-17/11-entry-selection.md) lost a parent manifest when the scope narrowed. A default import passed empty. | Carry reviewed package context into every command. Derive module edges separately from site counts. | Selection, inventory and integration |
 | [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) passed an empty launcher analysis and incompatible module context. The four-pack assertion failed. | Require entry and package evidence independently of syntax. Test the exact approved pack set and model fixtures when migrating. Preserve the error-message control. | Selection, integration and migration |

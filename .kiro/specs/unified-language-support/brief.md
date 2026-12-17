@@ -18,11 +18,11 @@ and where it ran out of evidence.
 
 The [phase record](spec.json) remains at provisional design. The
 [gate](prototype-gate.md#current-disposition) requires revision.
-The reviewed package survived a narrower scope and a clean checkout
-established its own attempt. Static leads and a separate observer
-could still identify different paths through the same code.
-Review the [execution evidence decision](remaining-work.md#execution-evidence-decision)
-before introducing runtime instrumentation. Keep the
+The [worker trial](prototype-gate.md#worker-evidence) distinguished
+the five state faults. Automatic placement and publication are open.
+The [next decision](remaining-work.md#probe-generation-decision)
+is whether to evaluate generated instrumentation inside disposable
+builds. Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.

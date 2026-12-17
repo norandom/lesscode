@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R326 Five differences survived removal of the expected outcomes (2026-12-17)
+## Latest · R327 Only one JS probe aligned with the archived positions (2026-12-17)
+
+The [probe positions](2026-12-17/19-static-sites.md) inform the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#probe-positions).
+
+## R326 Five differences survived removal of the expected outcomes (2026-12-17)
 
 The [unlabeled comparison](2026-12-17/18-unlabeled-comparison.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#unlabeled-comparison).
@@ -17,12 +22,12 @@ The [worker evidence](2026-12-17/17-worker-evidence.md) informs the
 
 ## R324 A macro concealed a test that caught the fault (2026-12-17)
 
-The [static leads](2026-12-17/16-static-leads.md) informs the
+The [static leads](2026-12-17/16-static-leads.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#static-leads).
 
 ## R323 Equal responses concealed a changed request (2026-12-17)
 
-The [compensating edits](2026-12-17/15-compensating-edits.md) informs the
+The [compensating edits](2026-12-17/15-compensating-edits.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#compensating-edits).
 
 ## R322 Two focused tests bypassed the selected declaration (2026-12-17)

@@ -1,8 +1,36 @@
 # Unified language support validation
 
-## Current design question
+## Generated instrumentation
 
-**Group 245 · 2026-12-17.** The [site review](../../../docs/research/2026-12-17/uls-sites/protocol.md)
+**Proposed only.** The [architecture choice](remaining-work.md#probe-generation-decision)
+covers automatic, runner-controlled instrumentation in disposable
+builds. Prior approvals cover the isolated grammar and completed
+manual worker evaluation. Neither approval changes the phase.
+
+Use one coordinated feasibility bundle. Start with the JS-only
+project without a TypeScript installation. Compare native placement
+on full syntax nodes against R325's seven insertion points. Recheck
+changed names, reordered statements, absent tools and transformed
+bytes. Verify TypeScript emission independently. Extend across
+the Python stream, overloaded Java read, Rust assertion and real
+launcher only where a placement is justified. Retain partial results.
+Include a previously unobserved edit per supported path. No
+candidate-specific probe edits or outcome labels. Preserve plain
+behaviour, setup and skipped calls, state before failure, ambiguity
+and missing observations. Challenge earlier evidence at local check,
+record and guard. Keep SG56 separate.
+
+Proposed limits per target are 20 minutes, two CPUs, 2 GiB memory,
+2 GiB scratch and 40 measured calls at 45 seconds each, 360 seconds
+summed. Share at most one isolated native build and one diagnosed
+build correction at 420 seconds apiece. Freeze input, cost, oracle
+and stop rules before execution. Stop affected claims on interference,
+incorrect placement, new dependencies or a false acceptance. No
+production or installed change.
+
+## Probe positions
+
+**Group 245 closed · revise · 2026-12-17.** The [site review](../../../docs/research/2026-12-17/uls-sites/protocol.md)
 checks direct reuse of the archived static positions.
 
 ## Unlabeled comparison
@@ -12,7 +40,7 @@ withholds prior outcome labels.
 
 ## Execution evidence
 
-**Approved for isolated evaluation only · 2026-12-17.** The [owner decision](remaining-work.md#execution-evidence-decision)
+**Group 243 closed · revise · 2026-12-17.** [Results](prototype-gate.md#worker-evidence). The [owner decision](remaining-work.md#execution-evidence-decision)
 covers new runtime instrumentation. Keep R320–R324 closed. Use the [R325 protocol](../../../docs/research/2026-12-17/uls-witness/protocol.md).
 Production and new dependencies remain outside the decision.
 

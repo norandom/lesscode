@@ -1,0 +1,30 @@
+py 12 test [11]
+load [('src/itsdangerous/serializer.py', 347)]
+want_bytes [('observer/observe.py', 6), ('src/itsdangerous/encoding.py', 11)]
+write candidates []
+ts 18 test [7]
+v4 [('src/v4.ts', 8)]
+rng [('src/rng-browser.ts', 9), ('src/rng.ts', 6)]
+write candidates [(21, 'rnds[6] = (rnds[6] & 0x0f) | 0x40'), (22, 'rnds[8] = (rnds[8] & 0x3f) | 0x80'), (32, 'buf[offset + i] = rnds[i]')]
+typescript dependency ['devDependencies']
+dist/src/test/failure.test.js src/test/failure.test.ts 2 same bytes False
+dist/src/v4.js src/v4.ts 4 same bytes False
+dist/src/rng.js src/rng.ts 1 same bytes False
+directly aligned 0 of 7
+js 15 test [7]
+v4 [('src/v4.js', 4)]
+rng [('src/rng-browser.js', 9), ('src/rng.js', 6)]
+write candidates [(10, 'rnds[6] = (rnds[6] & 0x0f) | 0x40'), (11, 'rnds[8] = (rnds[8] & 0x3f) | 0x80'), (18, 'buf[offset + i] = rnds[i]')]
+typescript dependency []
+test/unit/failure.test.js hits [287] missing [178]
+src/v4.js hits [] missing [534, 331, 294, 104]
+src/rng.js hits [] missing [171]
+directly aligned 1 of 7
+java 17 test [12, 14]
+nextToken [('src/main/java/org/apache/commons/csv/Lexer.java', 223)]
+read [('src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java', 142), ('src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java', 154)]
+write candidates [(150, 'position++')]
+rs 12 test []
+push_alphanumeric_data [('src/bits.rs', 446)]
+length_bits_count [('observer/observe.rs', 10), ('src/types.rs', 217)]
+write candidates [(59, 'self.bit_offset = b & 7'), (737, 'self.bit_offset = 0')]
