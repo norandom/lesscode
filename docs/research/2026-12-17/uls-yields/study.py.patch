@@ -1,0 +1,18 @@
+--- study.py
++++ study.py
+@@ -1,0 +2 @@
++import verify_flow
+@@ -47 +48 @@
+-        Path("/kit", f).read_bytes() for f in ("witness.py", "test_choices.py", "study.py", "binary.sha256")))
++        Path("/kit", f).read_bytes() for f in ("witness.py", "test_choices.py", "study.py", "producer.py", "verify_flow.py", "binary.sha256")))
+@@ -71,0 +73 @@
++    verify_flow.compare_tests(key, separate)
+@@ -120,0 +123 @@
++        source = verify_flow.producer(row, trial)
+@@ -123 +126 @@
+-        packets[slot] = dict(worker=row, node=row["node"], test=row["reported"], attempt=trial, names=names,
++        packets[slot] = dict(worker=row, producer=source, node=row["node"], test=row["reported"], attempt=trial, names=names,
+@@ -131,0 +135 @@
++        verify_flow.controls(packets, read)
+@@ -132,0 +137 @@
++    verify_flow.compare_rows(key, results, packets)

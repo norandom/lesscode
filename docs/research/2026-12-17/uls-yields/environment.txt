@@ -1,0 +1,8 @@
+Thu Dec 17 14:41:17 UTC 2026
+Python 3.11.2
+rustc 1.98.1 (48a229cea 2026-09-01)
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+git version 2.39.5
+Linux x86_64
+6d972cf21be56fe3c947ab6ba257ff8d08c342dd2714442986791bd9a6dfabfe  /usr/bin/python3
+03d12da0be2881104acf9b1be071b4de959efe6a9434d29dfff4ed903c78cab1  -

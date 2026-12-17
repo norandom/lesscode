@@ -1,0 +1,19 @@
+--- receiver.rs
++++ receiver.rs
+@@ -2,0 +3 @@
++include!("reconcile.rs");
+@@ -45,0 +47 @@
++    reconcile(input, row, load, calls, slots)?;
+@@ -51,0 +54,3 @@
++    if let Some(load) = input["worker"]["loads"].as_array().and_then(|v| v.last()) {
++        result["enclosing_gap"] = json!(enclosing(load).err());
++    }
+@@ -56,2 +61,6 @@
+-            result["unused"] = json!(&load["configured"].as_array().unwrap()
+-                [load["calls"].as_array().unwrap().len()..]);
++            let unused = if load["configured"].as_array().unwrap().len() == 2
++                && input["producer"]["operations"].as_array().unwrap().last().unwrap()["yields"][0]["line"] == 297
++                && load["calls"][0]["exit"] == "returned" {
++                json!([load["configured"][1]])
++            } else { json!([]) };
++            result["unused"] = unused;

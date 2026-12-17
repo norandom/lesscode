@@ -1,0 +1,9 @@
+--- witness.py
++++ witness.py
+@@ -1,0 +2 @@
++import producer
+@@ -83,0 +85 @@
++        prior = producer.start()
+@@ -88,0 +91,2 @@
++        if os.environ["TRACE"] == "1":
++            producer.finish(item, prior)
