@@ -1,0 +1,14 @@
+java fault different 5 ['single', '-1', '5'] ['single', '-1', '4']
+py fault different 4 ['loads', 3, "b'bad'"] ['loads', 0, "b'bad'"]
+ts fresh same
+ts alias open loaded dist/src/test/other.test.js
+rs fresh same
+ts fault different 4 ['error', 'RangeError', 64, 128] ['error', 'RangeError', 0, 0]
+js fault different 4 ['error', 'TypeError', 64, 128] ['error', 'TypeError', 0, 0]
+py fresh same
+ts emit open loaded dist/src/v4.js
+java fresh same
+js fresh same
+js alias open loaded test/unit/other.test.js
+rs fault different 3 ['overflow', '3', '8', '1'] ['overflow', '3', '8', '0']
+57 [('different', 14), ('open', 38), ('same', 5)]

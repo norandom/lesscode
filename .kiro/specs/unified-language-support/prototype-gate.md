@@ -561,6 +561,13 @@ Worker observations rejected mixed attempts, alternate paths and
 changed emit. Expected outcomes were given to the trial judge. Keep
 the remaining dispatch, automatic derivation and publication gaps.
 
+## Unlabeled comparison
+
+[R326](../../../docs/research/2026-12-17/18-unlabeled-comparison.md) closed group 244 at **revise**.
+One comparison found all five state differences, matched the five
+restorations and withheld substituted loads. The reader depends on
+a trusted projection and manually selected observation sites.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

@@ -2,7 +2,12 @@
 
 ## Current design question
 
-**Group 244 · 2026-12-17.** The [comparison protocol](../../../docs/research/2026-12-17/uls-compare/protocol.md)
+**Group 245 · 2026-12-17.** The [site review](../../../docs/research/2026-12-17/uls-sites/protocol.md)
+checks direct reuse of the archived static positions.
+
+## Unlabeled comparison
+
+**Group 244 closed · revise · 2026-12-17.** The [comparison protocol](../../../docs/research/2026-12-17/uls-compare/protocol.md)
 withholds prior outcome labels.
 
 ## Execution evidence

@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R325 One test worker observed each state fault (2026-12-17)
+## Latest · R326 Five differences survived removal of the expected outcomes (2026-12-17)
+
+The [unlabeled comparison](2026-12-17/18-unlabeled-comparison.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#unlabeled-comparison).
+
+## R325 One test worker observed each state fault (2026-12-17)
 
 The [worker evidence](2026-12-17/17-worker-evidence.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#worker-evidence).
