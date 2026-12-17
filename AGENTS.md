@@ -107,10 +107,13 @@ continue cannot grant phase approval.
 
 ### When to involve the owner
 
-**Owner direction, 2026-12-17. Steer by decision.** Treat the requested
-assignment or bundle as the unit of work. Respect any narrower scope
-or explicit stopping point. “Proceed” resumes that assignment through
-all eligible groups in the authorized phase. Work in the foreground.
+**Owner direction, 2026-12-17. Steer by decision.** Carry the active
+assignment or bundle through all eligible work in the authorized phase
+in the same turn. Work in the foreground. In an active bundle, “proceed”
+and “proceed with the group” resume the bundle. A named starting item
+sets priority. Respect an explicit narrower request or stopping point.
+After the owner answers a pending decision, apply the answer only to
+that decision and resume the rest of the authorized assignment.
 
 - Treat groups as internal milestones. After verification and handover,
   check dependencies and continue directly to the next eligible group.
@@ -127,8 +130,26 @@ all eligible groups in the authorized phase. Work in the foreground.
   results, unfinished work and next step. Resume from that state after
   compaction without asking the owner to clear context or repeat the
   assignment. Recheck the phase record and current checkout on resume.
-- At the end of the assignment, report the combined outcome, verification
-  and unresolved gaps. Do not expand into unrelated work.
+
+### Before ending an execution turn
+
+After each checkpoint and before a final response, check the **whole
+assignment** against the spec and the owner's scope.
+
+1. Identify what can advance now, including independent targets and
+   work that can use evidence already collected. If anything is eligible,
+   start it in this turn. A task, commit, test run, handover or local
+   `revise` or `stop` result alone never ends the assignment.
+2. If the owner could simply reply “proceed” and work could continue
+   without new information or authority, continue immediately. Use a
+   progress update for intermediate results. Do not ask for a routine
+   decision or turn an internal design question into an approval.
+3. End when the requested outcome or explicit stopping point is reached,
+   or when no authorized work can advance. Give one combined report.
+   If work remains, identify what prevents it, which alternatives were
+   considered, and the precise decision or external change needed.
+   Recommend a choice when the owner has one. Preserve all phase gates,
+   trial limits and scope boundaries.
 
 ### Group verification
 

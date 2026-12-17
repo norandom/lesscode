@@ -18,12 +18,19 @@ under the [repository instructions](../../../AGENTS.md).
 | Approved design with applicable gate evidence | Generate tasks traceable to criteria, design components, dependencies and acceptance checks. | Owner approval of the task plan and readiness recorded in the phase record. |
 | Approved task plan and ready for implementation | Execute eligible parents in dependency order with their children in the foreground. | Verify each parent and record its evidence, remaining gaps and handover. |
 
-Apply the [decision rule](../../../AGENTS.md#when-to-involve-the-owner).
-Treat A–D as one assignment unless the owner narrows it. Resume the
-current milestone, verify it and checkpoint the result. Continue to
-the next eligible decision without waiting for another “proceed”.
-If one target is blocked, advance independent targets where the
-phase and dependencies permit. Keep deferred research outside A–D.
+Apply the [decision rule](../../../AGENTS.md#when-to-involve-the-owner)
+and [check before ending the turn](../../../AGENTS.md#before-ending-an-execution-turn).
+The active assignment spans A–D. The twelve items organize evidence.
+Keep the assignment active across commits, handovers and context
+compaction. A single study may answer only part of an item or supply
+evidence for several.
+
+At each handover, record the remaining bundle scope and the next
+eligible action or the precise reason none is available. Use the
+[dependencies](remaining-work.md#one-bundle-four-decisions) to choose
+the next action and take it immediately. Check other languages and
+independent controls before treating a blocked path as a bundle stop.
+Keep deferred research outside A–D.
 
 For each prototype, include its controls, analysis and gate decision
 in the same milestone. For implementation, select child IDs, review,
@@ -46,7 +53,8 @@ bundle decision. On `stop`, retire the approach. Neither outcome
 extends the original budget or authorizes a new workstream. Continue
 other eligible work under the [gate rules](prototype-gate.md#decision-rules).
 
-Before reporting progress, run the following from the repository root.
+Before reporting progress, run the following
+from the repository root. Continue working after the checks.
 
 ```bash
 kiro-cli status unified-language-support

@@ -1,5 +1,14 @@
 # Project Structure
 
+## Assignment continuity
+
+Use the [owner's decision rule](../../AGENTS.md#when-to-involve-the-owner)
+and [end-of-turn check](../../AGENTS.md#before-ending-an-execution-turn).
+The active assignment survives a task handover. Record what can advance
+next in the handover and continue in the same turn. During feasibility
+the prototype budget constrains the individual trial. A stopped trial
+leaves independent work in the assignment eligible.
+
 ## Research records
 
 Owner instruction, 2026-11-02: organize narrative lab reports by date under

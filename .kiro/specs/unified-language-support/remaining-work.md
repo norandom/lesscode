@@ -15,6 +15,10 @@ measurement and mutation. [R319](../../../docs/research/2026-12-17/11-entry-sele
 showed that looking up package context separately in each command
 can change the answer.
 
+**Continue across the bundle.** After that comparison, apply the
+[continuation checks](#how-to-advance) in the same turn. The owner
+does not need to prompt each transition.
+
 ## One bundle, four decisions
 
 Follow **A → B → C** for each target with a reviewed scope. Carry the
@@ -133,9 +137,17 @@ Treat the twelve items as **one assignment** under the
 [phase rules](agent-routing.md). Group related controls around one
 bounded decision. Freeze the changed hypothesis, scope, oracle,
 limits, cost target and [stop conditions](prototype-gate.md#evidence-to-freeze-before-execution)
-before each trial. Record the disposition and handover, then continue
-to the next eligible item without routine confirmation. Keep closed
-studies closed. If one path stops, continue independent work.
+before each trial. Keep closed studies closed.
+
+Use the [end-of-turn check](../../../AGENTS.md#before-ending-an-execution-turn)
+at each handover. Record the result internally and act on it.
+
+| Situation | Action in the same turn |
+| --- | --- |
+| A study answers one question or rejects an approach | Keep the result. Check the remaining criteria for a distinct, permitted way to advance. A revised hypothesis needs its own bounded protocol. |
+| A language lacks essential scope or tooling | Preserve its gaps. Check A.3 and B for targets with reviewed inputs, then C.2 and C.3 for controls supported by existing evidence. |
+| One decision requires the owner | Identify the affected work. Continue independent checks and D.1 or D.2 planning where justified. Collect related decisions in one report. |
+| Only work beyond a phase gate remains | Present the evidence and exact approval needed. Keep D.3 for delivery. |
 
 Involve the [owner](../../../AGENTS.md#when-to-involve-the-owner)
 for a material dependency, architecture or scope decision, a blocker
