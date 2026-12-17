@@ -601,6 +601,12 @@ Python and Java resolved the local correctly but lost the helper.
 JS and TS refused. Rust preserved the qualified call. Stop the
 affected paths and require every injected name to resolve in scope.
 
+## Observer references
+
+Group 248 · Approved for isolated evaluation on 2026-12-17.
+The [protocol](../../../docs/research/2026-12-17/uls-helpers/protocol.md)
+includes all five targets, the real crossing and local publication.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

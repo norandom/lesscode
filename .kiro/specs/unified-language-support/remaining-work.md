@@ -163,7 +163,8 @@ five renames. Python and Java accepted plans that would call a
 shadowed observer. Stop before application. The trial allocation
 is closed. The build succeeded and both audits agreed.
 
-**Remaining decision.** A follow-up would require a new allocation.
+**Approved 2026-12-17 for a coordinated isolated follow-up.**
+Use the [observer protocol](../../../docs/research/2026-12-17/uls-helpers/protocol.md).
 Prefer checking the names introduced by the whole observer, with
 qualified calls where their meaning is demonstrable and refusal
 everywhere else. Include helper collisions, missing and substituted
