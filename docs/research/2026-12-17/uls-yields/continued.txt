@@ -1,0 +1,8 @@
+loss controls ['receiver sequence', 'enclosing exit', 'yield count', 'yield site', 'missing producer', 'producer identity', 'yield settings', 'yield site', 'operation outcome', 'configuration bounds']
+original 44 11 [29, 3, 3]
+repeat 44 11 [29, 3, 3]
+equivalent 44 11 [29, 3, 3]
+fault 44 11 [0, 0, 0]
+protected 45 11 [0, 0, 0]
+repair 45 11 [29, 3, 3]
+command ns [1907086120, 1637077009, 1656363, 2802093, 5628107, 6343732, 1643829816, 7212821, 1651249567, 6798428, 1708370515, 6660811, 1662301455, 6236568, 1675694440, 6203276]
