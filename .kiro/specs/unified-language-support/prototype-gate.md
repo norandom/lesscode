@@ -5,12 +5,11 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [generator comparison](../../../docs/research/2026-12-17/05-signer-yields.md)
+The [ordinary criterion study](../../../docs/research/2026-12-17/06-ordinary-criterion.md)
 closed the [bounded question](validation-plan.md#current-design-question).
-Keep the [producer and caller evidence](design.md#python-signer-attempts)
-for the reviewed Python loop. Both hooks share the worker. They
-cannot establish completeness on their own. No ordinary provider
-or new language qualification follows.
+The manually supplied comparison changed the verdict as expected.
+The [publication control](#ordinary-criterion) failed. No automatic
+provider or new language qualification follows.
 Use the [phase rules](agent-routing.md) when resuming. Dated entries
 below record prior decisions. They do not form a queue.
 
@@ -18,7 +17,7 @@ below record prior decisions. They do not form a queue.
 | --- | --- |
 | A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
 | B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
-| C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
+| C · Ordinary changes | The [declared criterion](#ordinary-criterion) caught a state change missed by [ordinary checks](#ordinary-steps--2026-12-16). Establish how observations are derived and reject substituted evidence at record and guard. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -411,6 +410,24 @@ on reviewed source positions and a known retry rule. A separate
 hook provides a check on method tracing within this worker. It
 cannot rule out common failures, establish which other receivers
 are reachable or qualify ordinary integration.
+
+## Ordinary criterion
+
+[R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md)
+closed group 232 on 2026-12-17 at **revise**. The same five
+histories as R309 with a supplied stream comparison gave three
+acceptances and two refusals. Tests and mutations still passed on
+the unprotected fault. The criterion alone refused it. The regression
+stopped the protected fault earlier. Each check took under 25 seconds.
+
+Both publication commands rejected a changed reference. Both accepted
+the repair after the fault's failed provisional evidence replaced
+its own. The ledger still referenced the correct verdict. A separate
+audit can detect this discrepancy. To meet 8.2, demonstrate that
+the [ordinary path](design.md#ordinary-criterion) itself rejects
+missing or substituted observation evidence while preserving 8.3.
+The chosen reference and observer were manual. Automatic comparison,
+installed support and the remaining qualification controls stay open.
 
 ## Evidence to freeze before execution
 

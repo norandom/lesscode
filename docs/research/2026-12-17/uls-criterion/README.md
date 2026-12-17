@@ -61,7 +61,7 @@ through frozen.sha256 verification with the verified binary present.
 Use uv with the pinned packages already cached.
 
 ```bash
-bash "$P/packages.sh"
+B="$PWD/docs/research/2026-12-17/uls-binding" bash "$P/packages.sh"
 bash "$K/live.sh"
 ```
 

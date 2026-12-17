@@ -166,6 +166,13 @@ trace loss. The Python study covers one reviewed retry loop in
 research. Ordinary observation, wider receiver coverage, other
 languages and installed qualification remain open.
 
+**Ordinary criterion · 2026-12-17.** [R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md)
+exercised the existing command with a hand-written Python comparison.
+It refused the unread stream. A changed reference blocked publication,
+but another attempt's provisional evidence accompanied an accepted
+repair. This leaves 8.2 open. All five language qualifications remain
+open, including installed verification, migration and the crossing.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

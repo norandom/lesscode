@@ -2,9 +2,14 @@
 
 ## Current design question
 
-**Group 232 · 2026-12-17.** Test an ordinary criterion through
-refusal, repair, recording and committed guard under the
-[bounded protocol](../../../docs/research/2026-12-17/uls-criterion/protocol.md).
+**Group 232 closed · revise · 2026-12-17.** [R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md)
+completed the [bounded protocol](../../../docs/research/2026-12-17/uls-criterion/protocol.md).
+A manually declared criterion caught the cursor fault and allowed
+the repair. Recording and committed guard rejected a changed test
+input but accepted the repair with the fault's provisional evidence.
+Retain both controls in any review of [publication](design.md#ordinary-criterion).
+Reassess the [remaining decisions](prototype-gate.md#current-disposition)
+before proposing another trial.
 
 ## Signer generator comparison
 

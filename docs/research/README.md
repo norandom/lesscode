@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R313 A generator yield identified the successful fallback (2026-12-17)
+## Latest · R314 A step refused the fault but accepted evidence from another run (2026-12-17)
+
+The [ordinary criterion](2026-12-17/06-ordinary-criterion.md)
+caught the unread stream. Record and guard rejected a changed
+reference but accepted the repair with the failed run's provisional
+evidence. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#ordinary-criterion)
+keeps publication under requirement 8.2 open.
+
+## R313 A generator yield identified the successful fallback (2026-12-17)
 
 The [signer generator study](2026-12-17/05-signer-yields.md)
 detected the missing first call even after the enclosing error
