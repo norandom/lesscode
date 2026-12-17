@@ -10,6 +10,7 @@ and where it ran out of evidence.
 [Requirements](requirements.md) · [Baseline](alignment.md)
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
+· [Remaining work bundle](remaining-work.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
 · [Current evidence](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 

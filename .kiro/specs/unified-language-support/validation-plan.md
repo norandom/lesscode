@@ -2,6 +2,9 @@
 
 ## Current design question
 
+The [remaining work bundle](remaining-work.md) groups the open
+decisions by dependency and maps them to the approved criteria.
+
 **Group 234 closed · revise · 2026-12-17.** [R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 tested the [selection protocol](../../../docs/research/2026-12-17/uls-selection/protocol.md).
 Keep the two successful checks on the same commit, a failed retry,
