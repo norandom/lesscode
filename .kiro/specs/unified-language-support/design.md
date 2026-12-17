@@ -367,6 +367,26 @@ file. An absent function entry and an empty list have different
 meanings in the current driver. Preserve those distinctions when
 comparing the work performed by planning and checking.
 
+### Python signer attempts
+
+[R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
+found two instances of the same class calling the same declaration
+with different settings and outcomes. Keep the receiver class,
+logical instance, relevant settings and exit of each invocation
+in order. Associate each with its use, enclosing operation and test.
+An exception caught before a retry remains observable evidence even
+when the enclosing operation succeeds.
+
+Distinguish configured choices, observed attempts and justified
+exclusions. An ordinal assigned during capture can identify the
+first object observed without establishing which object ran first.
+Before reporting that a fallback was unused, check the selection
+and stopping condition against independent evidence. Reconcile
+errors in the enclosing operation with the proposed history.
+When a missing attempt could change the explanation, retain the
+observed calls, mark the affected receiver choice unverified and
+keep the independent test result.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -538,6 +558,7 @@ The following design-specific questions remain subject to the gate.
 | [R309](../../../docs/research/2026-12-17/01-python-cursor.md) found unsupported Python effects and different mutation workloads for the same focus request. | Verify provider applicability and compare effective per-file selections. Preserve both the independent test result and missing effects. | Discovery, planning and checking |
 | [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md) preserved the solver obligation but three complete previews missed the time target. | Release coverage independently. Require exact job identities before claiming equal scope. | Planning and checking |
 | [R311](../../../docs/research/2026-12-17/03-python-call-sites.md) observed a different helper with equal public results and four signer definitions with one sampled receiver. | Keep the exact use, static target, observed target and unresolved receiver choices separate. Require a diagnostic on incomplete evidence. | Resolution, observation and checking |
+| [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md) lost a failed call and misidentified the successful fallback. | Retain ordered exits and settings. Withhold an exclusion based solely on the observed count. | Observation, checking and reporting |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

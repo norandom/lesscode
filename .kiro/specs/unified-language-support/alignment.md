@@ -153,6 +153,13 @@ receiver reachability, explicit diagnostics for missing evidence
 and binding the observations and tests to an ordinary checked attempt.
 Other language rows and platform evidence are unchanged.
 
+**Worker evidence · 2026-12-17.** [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
+associated Python observations with actual pytest calls. The same
+method handled two receiver configurations. A shortened history
+defeated the reader's explanation of which succeeded. Receiver
+coverage and ordinary integration remain open. No other language
+or platform gained evidence.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

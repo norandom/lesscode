@@ -11,16 +11,16 @@ and where it ran out of evidence.
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
-· [Current evidence](../../../docs/research/2026-12-17/03-python-call-sites.md)
+· [Current evidence](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
 
 ## Current decision
 
 The [phase record](spec.json) is at provisional design. The
 [prototype gate](prototype-gate.md#current-disposition) remains
-**revise**. The [Python comparison](validation-plan.md#current-design-question)
-linked calls to the cursor a caller could read after an error.
-The research observer still required a manual selection of calls.
-Which signers the caller can reach remains open. Preserve the earlier
+**revise**. The [worker comparison](validation-plan.md#current-design-question)
+showed two signers using the same method with different outcomes.
+A missing call made the successful fallback look unused. Preserve
+uncertainty when the attempt history cannot be checked. Retain the earlier
 [planning decision](design.md#reviewed-planning-decision).
 Follow the [phase rules](agent-routing.md)
 and review open design gaps before selecting further work.

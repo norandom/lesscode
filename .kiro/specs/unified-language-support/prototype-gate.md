@@ -5,20 +5,19 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [Python call comparison](../../../docs/research/2026-12-17/03-python-call-sites.md)
+The [Python signer comparison](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
 closed the [bounded question](validation-plan.md#current-design-question).
-Retain the [use positions and observed targets](design.md#python-caller-state)
-for this subset. The probe met its cost limits and refused the lost
-cursor movement. A manual collector selected the observations. Six
-adverse packets stopped without structured diagnostics. No ordinary
-provider or new language qualification follows.
+Keep the [observed order and receiver settings](design.md#python-signer-attempts).
+A shortened trace made the reader describe a successful fallback
+as unused. Reject that inference. No ordinary provider or new
+language qualification follows.
 Use the [phase rules](agent-routing.md) when resuming. Dated entries
 below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
-| B · Binding and effects | [Call positions](#python-call-positions) connected a static import and observed signer to an ordered effect in research. Establish which receiver choices can affect the outcome and carry their uncertainty through the ordinary path. |
+| B · Binding and effects | [Call positions](#python-call-positions) and [worker evidence](#python-signer-attempts) distinguish observed choices. A missing call can still hide which receiver succeeded. Establish the attempted choices or report the affected gap through the ordinary path. |
 | C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
@@ -377,6 +376,23 @@ choice and an executed call. Require an explicit gap with affected
 observations when evidence is missing. The single-sample refusal was
 fixed by the probe's policy. It cannot demonstrate automatic detection
 of an unresolved choice or qualification in any of the five targets.
+
+## Python signer attempts
+
+[R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
+tested criteria 4.1–4.3, 5.1–5.4, 6.3, 8.2 and 9.5–9.7. The
+same method served an inherited receiver and two instances with
+different settings. A sampled success left a configured fallback
+visible. Two matching audits reproduced the controlled refusals and
+six structured diagnostics. An additional [omission control](../../../docs/research/2026-12-17/uls-receivers/omission.json)
+exposed a false claim when the successful fallback became the first
+recorded receiver. Stop this comparison at **revise**.
+
+Keep the attempt order, including errors caught by the caller.
+Require evidence independent of the recorded count before identifying
+an unused choice. A passing test and an open overall decision cannot
+justify a claim about a missing call. The external collector and
+fixture expectations leave the ordinary workflow unqualified.
 
 ## Evidence to freeze before execution
 

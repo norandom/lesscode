@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R311 Python call positions exposed a lost stream read (2026-12-17)
+## Latest · R312 The successful fallback looked unused (2026-12-17)
+
+The [signer comparison](2026-12-17/04-python-signer-attempts.md)
+found two differently configured receivers calling the same method
+in the upstream tests. A shortened trace misidentified the successful
+fallback. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition)
+requires independent evidence before ruling out a configured choice.
+
+## R311 Python call positions exposed a lost stream read (2026-12-17)
 
 The [Python call comparison](2026-12-17/03-python-call-sites.md)
 linked 112 observations to source calls. It caught the cursor change

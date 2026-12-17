@@ -2,9 +2,13 @@
 
 ## Current design question
 
-**Group 230 · 2026-12-17.** Compare a method location with the
-ordered signer attempts observed inside the actual Python tests.
-Use the [bounded protocol](../../../docs/research/2026-12-17/uls-receivers/protocol.md).
+**Group 230 closed · revise · 2026-12-17.** [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
+compared the method location with ordered signer attempts from pytest
+workers. The [bounded comparison](../../../docs/research/2026-12-17/uls-receivers/protocol.md)
+met its cost limits. The [same-class control](../../../docs/research/2026-12-17/uls-receivers/review.md)
+disproved the inference that an unobserved configured choice went
+unused. See the [decision](prototype-gate.md#python-signer-attempts).
+No further run is scheduled.
 
 ## Python call comparison
 
