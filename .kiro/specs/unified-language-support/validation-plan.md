@@ -2,6 +2,12 @@
 
 ## Current design question
 
+**Group 230 · 2026-12-17.** Compare a method location with the
+ordered signer attempts observed inside the actual Python tests.
+Use the [bounded protocol](../../../docs/research/2026-12-17/uls-receivers/protocol.md).
+
+## Python call comparison
+
 **Group 229 closed · revise · 2026-12-17.** [R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
 joined two Python discovery records to runtime calls and the stream
 position before an error. The [protocol](../../../docs/research/2026-12-17/uls-binding/protocol.md)

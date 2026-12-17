@@ -1,0 +1,8 @@
+f7fdd0d434d65e732422d4bd88a157ed5aaf14d9998e70dfb61e42b6e7d8301a  docs/research/2026-12-17/uls-binding/SHA256SUMS
+1100f63588705531b18e958caa562d4b07f65ad33f5505d573acc37e3f5036e4  docs/research/2026-12-17/uls-binding/results.tar.xz
+24cdebfe244462e6c164f64d61289e6f22fc0b745e81666324dbfb846c7c64cf  docs/research/2026-12-17/uls-binding/providers.py
+9428c88245afdfa20aa074eae045ee3b015a9a8fbcee52a562e25f633492a682  docs/research/2026-12-17/uls-binding/manifest.toml
+26470a2471974d60aed3deb752961ea0aa0b5805d155d17e9b976e4847a18182  docs/research/2026-12-17/uls-binding/lock.txt
+3d6c164e4f3297edf79a6b0584f0c96dd681b0da569b73c8bffa6c8b1a8e4c27  docs/research/2026-12-17/uls-binding/run.sh
+66658f9dcbd9700930dfbc7f53ab475231d1e0f6554e05613649173b2648f36d  docs/research/2026-12-17/uls-cursor/results.tar.xz
+1a97b2bce855afd4efd5a3613a8a6a242b65275523d2b77dc82788bff6527b9a  native/Cargo.lock
