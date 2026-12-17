@@ -553,6 +553,14 @@ The Rust call inside assert_eq! was absent. All five stale inputs,
 parse errors and traversal limits were refused. Keep gaps explicit
 and require independent evidence for executed tests.
 
+## Worker evidence
+
+[R325](../../../docs/research/2026-12-17/17-worker-evidence.md) closed group 243 at **revise**.
+The instrumented and plain regressions agreed across five languages.
+Worker observations rejected mixed attempts, alternate paths and
+changed emit. Expected outcomes were given to the trial judge. Keep
+the remaining dispatch, automatic derivation and publication gaps.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
