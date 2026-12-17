@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R328 Native placement survived two renames and broke three tests (2026-12-17)
+## Latest · R329 Five renames worked but two locals captured observer helpers (2026-12-17)
+
+The [local reference trial](2026-12-17/21-local-references.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#local-references).
+
+## R328 Native placement survived two renames and broke three tests (2026-12-17)
 
 The [native instrumentation](2026-12-17/20-native-probes.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#native-instrumentation).

@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved native instrumentation trial and both audits are complete.**
-After [group 246](../../task_246_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The approved local reference trial and both audits are complete.**
+After [group 247](../../task_247_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
@@ -118,7 +118,7 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R324](prototype-gate.md#static-leads) retained five ambiguous starts and refused all changed tests. It missed the call in the Rust assertion macro. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R328](prototype-gate.md#native-instrumentation) preserved 19 plain outcomes and exposed five state faults. Renames broke three generated probes. | Require valid bindings or refuse. Keep the five divergent provider cases open even after witnessing one choice. |
+| `B.1–3` | [R329](prototype-gate.md#local-references) matched 22 outcomes including five renames. Two additional names captured observer helpers in accepted plans. | Verify every generated name or refuse. Keep the five divergent provider cases open even after witnessing one choice. |
 | `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R328 distinguished repeated attempts and rejected older, incomplete and revoked Python results at record and guard. | A trusted adapter reruns one selected regression. Verify the actual artifacts independently, preserve SG56 and require a new check without selection. |
 | `D.1` | [R323](prototype-gate.md#compensating-edits) exposed altered handoffs. R328 generated placements for the real launcher and emitted handler and retained execution order. | Bind both loaded components to one attempt and verify the source to emit mapping without hand-selected roles. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
@@ -157,14 +157,22 @@ both audits ran. The build succeeded on its first attempt. The
 compile-fix allowance cannot be used to change a working generator
 after it interferes with a specimen.
 
-**Approved on 2026-12-17 for one separate trial.** Keep the five-language minimum. Test
-whether each probe can obtain its local references from declarations
-in scope, refusing ambiguous or missing bindings before application.
-Require the original, renamed and shadowed cases and preserve the
-existing fault controls. Avoid adding language servers or accepting
-a per-edit template. Use the [local reference protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)
-with a separate allocation. No dependency adoption, design approval
-or implementation follows from this evaluation.
+**Approved and completed on 2026-12-17.** The separate [local
+reference trial](prototype-gate.md#local-references) recovered all
+five renames. Python and Java accepted plans that would call a
+shadowed observer. Stop before application. The trial allocation
+is closed. The build succeeded and both audits agreed.
+
+**Remaining decision.** A follow-up would require a new allocation.
+Prefer checking the names introduced by the whole observer, with
+qualified calls where their meaning is demonstrable and refusal
+everywhere else. Include helper collisions, missing and substituted
+helpers and scope changes in one evaluation across all five targets.
+Retain the original fault and publication controls. This costs
+coverage when a name cannot be established. Inventing a fresh alias
+would require separate evidence that the alias reaches the intended
+helper. Reject a patch limited to two special spellings. No new
+dependency or change to the minimum is proposed.
 
 ## How to advance
 

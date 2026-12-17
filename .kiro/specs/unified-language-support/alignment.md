@@ -157,6 +157,13 @@ at runtime and Java and Rust failed at compile time after the other
 three renames. Local publication worked for the original Python
 binding only. Keep all installed paths open.
 
+[R329](prototype-gate.md#local-references) recovered all five
+renames. The extra helper collision test passed with a qualified
+Rust call and triggered refusal in both Node cases. Python and
+Java emitted unsafe plans. The controller stopped before application.
+The TS evidence concerns compiled output. Auxiliary references still
+depend on reviewed bytes.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

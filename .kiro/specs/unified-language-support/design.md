@@ -20,8 +20,8 @@ no design, production dependency, implementation or release approval.
 The [current comparison](remaining-work.md#bundle-disposition)
 retains five incomplete paths. Both grammar and worker evaluations
 were isolated. [Native instrumentation](prototype-gate.md#native-instrumentation)
-also ran in isolation. Three renames exposed stale references in
-generated expressions. Keep the [scope boundary](remaining-work.md#probe-generation-decision).
+also ran in isolation. [Local binding checks](prototype-gate.md#local-references)
+recovered the three failures but exposed two unsafe helper calls. Keep the [scope boundary](remaining-work.md#probe-generation-decision).
 
 ## Overview
 
@@ -194,6 +194,15 @@ preserve the plain test result. Include the unresolved name and
 location in the gap. A parse and a matching site count cannot
 establish binding. Keep a generated test failure separate from a
 failure of the unmodified candidate.
+
+[R329](../../../docs/research/2026-12-17/21-local-references.md)
+shows why the observer itself needs a binding check. Include every
+helper and qualifier the generated expression adds. Identify its
+expected provider and verify visibility at the insertion site.
+If a local captures a helper, withhold the plan before changing
+any bytes. Record the collision and affected site. A qualified
+path needs evidence that its provider is present. Checking the
+observed variable alone leaves the helper call unresolved.
 
 ### Shared observations
 
@@ -668,6 +677,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R329](../../../docs/research/2026-12-17/21-local-references.md) recovered the original renames but two new locals hid observer helpers. | Extend the 4.1 binding check to injected references. Keep 5.3 and 8.1 open. | Generator, worker and evidence consumers |
 | [R328](../../../docs/research/2026-12-17/20-native-probes.md) recovered JS sites without TypeScript. Three other targets broke on valid renames. | Keep 8.1 open. Resolve each reference or refuse before modifying a copy. Preserve the stale-report refusal separately. | Planner, observer, comparison and publication |
 | [R327](../../../docs/research/2026-12-17/19-static-sites.md) found the Node hook depended on TypeScript absent from the JS project. Only one insertion coincided with a reported boundary. | Keep 2.2 and 8.4 independent of that experiment. Resolve probe ownership before introducing a runtime requirement. | Discovery, build, worker and installation |
 | R325 used manual probes. Requirement 8.1 rules out per-edit translation. | Retain fixtures as controls only. Evaluate generation and prevent changes to the reviewed source. | Observation, comparison and publication |

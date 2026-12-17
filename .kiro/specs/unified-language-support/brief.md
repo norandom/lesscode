@@ -20,8 +20,10 @@ The [phase record](spec.json) remains at provisional design. The
 [gate](prototype-gate.md#current-disposition) requires revision.
 [Generated probes](prototype-gate.md#native-instrumentation) exposed
 five state faults and supported one local Python publication.
-Three name-only changes broke the observer. The [remaining question](remaining-work.md#probe-generation-decision)
-is how to establish each local binding before inserting probes.
+[Local binding checks](prototype-gate.md#local-references) recovered
+all five renames. Python and Java still accepted plans in which a
+local variable hid the observer helper. The [remaining question](remaining-work.md#probe-generation-decision)
+is how to establish the meaning of every inserted reference.
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

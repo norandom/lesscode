@@ -1,0 +1,9 @@
+js 29 2.732 seconds
+ts 37 15.23 seconds
+py 22 15.071 seconds
+py unsafe plan retained before application _uls
+java 33 23.325 seconds
+java unsafe plan retained before application Witness
+rs 28 8.984 seconds
+22 matched pairs including 5 renames, 30 refusals, 10 passing plain shadow and decoy controls
+helper collisions: 2 refusals, 1 preserved Rust observation, 2 unsafe plans

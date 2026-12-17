@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Local references
+
+**Group 247 closed · revise · 2026-12-17.** The [bounded protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)
+and [helper shadow check](../../../docs/research/2026-12-17/uls-locals/capture.md)
+used one shared build. [R329](prototype-gate.md#local-references)
+preserves both accepted unsafe plans. Withhold the affected
+observations. Verify generated dependencies before any application.
+
 ## Generated instrumentation
 
 **Group 246 closed · revise · 2026-12-17.** [R328](prototype-gate.md#native-instrumentation)

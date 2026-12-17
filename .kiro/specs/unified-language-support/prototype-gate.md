@@ -9,7 +9,8 @@ have owner approval. No production tasks have been generated.
 now agree across the five selected cases. The [position review](#probe-positions)
 rules out direct reuse of the archived offsets. [Native placement](#native-instrumentation)
 recovered all seven JS positions but interfered with three renamed
-targets. See the [remaining scope](remaining-work.md#probe-generation-decision).
+targets. [Local reference checks](#local-references) recovered those
+cases but accepted two unsafe helper calls. See the [remaining scope](remaining-work.md#probe-generation-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -590,10 +591,15 @@ report a gap before application. The approved trial is closed.
 
 ## Local references
 
-Group 247 · Owner approved a separate bounded evaluation on 2026-12-17.
-The [protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)
-fixes the five declaration roles, controls, costs and stop conditions.
-The preceding study remains closed.
+[R329](../../../docs/research/2026-12-17/21-local-references.md)
+closed group 247 at **revise**. The owner approved this separate
+[trial](../../../docs/research/2026-12-17/uls-locals/protocol.md)
+on 2026-12-17. All five original renames retained the observations.
+All 30 initial challenges withheld the plan. A further helper name
+collision exposed two false acceptances before instrumentation.
+Python and Java resolved the local correctly but lost the helper.
+JS and TS refused. Rust preserved the qualified call. Stop the
+affected paths and require every injected name to resolve in scope.
 
 ## Evidence to freeze before execution
 
