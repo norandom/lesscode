@@ -2,10 +2,10 @@
 +++ study.py
 @@ -92 +92,4 @@
 -    assert rc==0 and 0<result["selection_us"]<=result["elapsed_us"]<=5000000 and end-start<=5e9
-+    controls(name,root,work,result,obligation,baseline)
++    controls(name,root,work,result,obligation,baseline,start,end)
 +    assert rc==0 and 0<result["selection_us"]<=result["elapsed_us"]<=5000000 and end-start<=5e9, "cost"
 +
-+def controls(name,root,work,result,obligation,baseline):
++def controls(name,root,work,result,obligation,baseline,start,end):
 --- account.py
 +++ account.py
 @@ -14 +14 @@

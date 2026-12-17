@@ -1,0 +1,23 @@
+python 71186 7416931 7479.942745 327 207
+src/itsdangerous/__init__.py 7 6 0 0 False
+src/itsdangerous/_json.py 8 8 0 0 False
+src/itsdangerous/encoding.py 31 21 0 0 False
+src/itsdangerous/exc.py 28 13 0 0 False
+src/itsdangerous/serializer.py 3 1 3 1 True
+src/itsdangerous/signer.py 118 72 0 0 False
+src/itsdangerous/timed.py 95 60 0 0 False
+src/itsdangerous/url_safe.py 37 26 0 0 False
+FAIL 5s target 71186 7416931 7479.942745
+src/itsdangerous/__init__.py 7 6 0 0 False
+src/itsdangerous/_json.py 8 8 0 0 False
+src/itsdangerous/encoding.py 31 21 0 0 False
+src/itsdangerous/exc.py 28 13 0 0 False
+src/itsdangerous/serializer.py 3 1 3 1 True
+src/itsdangerous/signer.py 118 72 0 0 False
+src/itsdangerous/timed.py 95 60 0 0 False
+src/itsdangerous/url_safe.py 37 26 0 0 False
+reviewed 207 jobs
+ordinary 1 jobs
+rejected false provider
+rejected job
+rejected solver
