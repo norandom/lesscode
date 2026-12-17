@@ -1,0 +1,7 @@
+js 50 3.395 seconds
+ts 54 24.67 seconds
+py 42 111.884 seconds
+java 37 24.112 seconds
+rs 32 7.854 seconds
+22 matched pairs, 30 withheld plans, 4 helper refusals, one qualified Rust call, 20 further refusals
+13 roles, four crossings, eight mutation receipts, one committed record

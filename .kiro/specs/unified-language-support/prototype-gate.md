@@ -10,14 +10,15 @@ now agree across the five selected cases. The [position review](#probe-positions
 rules out direct reuse of the archived offsets. [Native placement](#native-instrumentation)
 recovered all seven JS positions but interfered with three renamed
 targets. [Local reference checks](#local-references) recovered those
-cases but accepted two unsafe helper calls. See the [remaining scope](remaining-work.md#probe-generation-decision).
+cases but accepted two unsafe helper calls. [Observer checks](#observer-references)
+refused both on a fixed set of inputs. See the [remaining scope](remaining-work.md#probe-generation-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
 | B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. The focused worker distinguished the faults. Retain all unresolved alternatives. |
-| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R328 tied a trusted Python rerun to local publication. Verify worker artifacts independently. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R330 also refused a changed helper identity in a current Python report. Verify worker artifacts independently. |
 | D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Generated placements preserved order. The reviewed roles and source to emit mapping still limit transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -603,9 +604,16 @@ affected paths and require every injected name to resolve in scope.
 
 ## Observer references
 
-Group 248 · Approved for isolated evaluation on 2026-12-17.
-The [protocol](../../../docs/research/2026-12-17/uls-helpers/protocol.md)
-includes all five targets, the real crossing and local publication.
+[R330](../../../docs/research/2026-12-17/22-observer-references.md)
+closed group 248 at **revise**. The owner authorized one coordinated
+isolated evaluation on 2026-12-17. All five targets withheld plans
+on missing or changed helper code. Both R329 false acceptances are
+resolved for the reviewed inputs. The qualified Rust call still ran.
+The original observations, crossing and local publication controls
+held. A current Python report with one changed provider digest was
+refused. Preserve the [controls](../../../docs/research/2026-12-17/uls-helpers/protocol.md).
+The fixed inventory and trusted rerun cannot qualify independent
+selection or delivery.
 
 ## Evidence to freeze before execution
 

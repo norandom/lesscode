@@ -164,6 +164,13 @@ Java emitted unsafe plans. The controller stopped before application.
 The TS evidence concerns compiled output. Auxiliary references still
 depend on reviewed bytes.
 
+[R330](prototype-gate.md#observer-references) refused both captured
+helper calls and retained the qualified Rust call. All five targets
+refused changed or missing helper code before application. The
+[reference inventory](../../../docs/research/2026-12-17/uls-helpers/references.md)
+identifies the dependencies outside each check. No installed
+capability changes on this evidence.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

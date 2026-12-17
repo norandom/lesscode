@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Observer references
+
+**Group 248 closed · revise · 2026-12-17.** [R330](prototype-gate.md#observer-references)
+completed the [coordinated evaluation](../../../docs/research/2026-12-17/uls-helpers/protocol.md).
+The [inventory](../../../docs/research/2026-12-17/uls-helpers/references.md)
+records the role assumptions. Reuse the two captured helpers, the
+qualified Rust call, substituted provider, unchanged-response crossing
+and changed current report as controls. Record the specific reason
+when an identity is missing or mismatched.
+
 ## Local references
 
 **Group 247 closed · revise · 2026-12-17.** The [bounded protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)

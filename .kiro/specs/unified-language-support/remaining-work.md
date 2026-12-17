@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved local reference trial and both audits are complete.**
-After [group 247](../../task_247_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The approved observer trial and both audits are complete.**
+After [group 248](../../task_248_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
@@ -118,9 +118,9 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R324](prototype-gate.md#static-leads) retained five ambiguous starts and refused all changed tests. It missed the call in the Rust assertion macro. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R329](prototype-gate.md#local-references) matched 22 outcomes including five renames. Two additional names captured observer helpers in accepted plans. | Verify every generated name or refuse. Keep the five divergent provider cases open even after witnessing one choice. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R328 distinguished repeated attempts and rejected older, incomplete and revoked Python results at record and guard. | A trusted adapter reruns one selected regression. Verify the actual artifacts independently, preserve SG56 and require a new check without selection. |
-| `D.1` | [R323](prototype-gate.md#compensating-edits) exposed altered handoffs. R328 generated placements for the real launcher and emitted handler and retained execution order. | Bind both loaded components to one attempt and verify the source to emit mapping without hand-selected roles. |
+| `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | Derive roles on new inputs without fixed expressions. Retain the five divergent dispatch cases and the limits of each runtime. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. One committed entry survived repeat record. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The Python criterion still trusts a focused rerun. |
+| `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. Equal UUIDs still exposed different received names. | Bind both loaded components to one publication attempt and verify the source to emit mapping without hand-selected roles. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
@@ -163,17 +163,25 @@ five renames. Python and Java accepted plans that would call a
 shadowed observer. Stop before application. The trial allocation
 is closed. The build succeeded and both audits agreed.
 
-**Approved 2026-12-17 for a coordinated isolated follow-up.**
-Use the [observer protocol](../../../docs/research/2026-12-17/uls-helpers/protocol.md).
-Prefer checking the names introduced by the whole observer, with
-qualified calls where their meaning is demonstrable and refusal
-everywhere else. Include helper collisions, missing and substituted
-helpers and scope changes in one evaluation across all five targets.
-Retain the original fault and publication controls. This costs
-coverage when a name cannot be established. Inventing a fresh alias
-would require separate evidence that the alias reaches the intended
-helper. Reject a patch limited to two special spellings. No new
-dependency or change to the minimum is proposed.
+**Approved and completed on 2026-12-17.** The [observer trial](prototype-gate.md#observer-references)
+covered all five targets, the launcher and handler, and local Python
+publication. The observer checked complete expressions and helper
+identities for 13 reviewed roles at 16 paths. Both R329 conflicts
+were refused before application. The trial is closed.
+
+**Next scope decision.** The remaining constraint is how the planner
+obtains the roles. More edits to the same templates cannot show
+transfer. Retain them as test oracles. A user-maintained list of
+project roles is cheaper to implement but leaves requirement 8.1
+unresolved. Prefer evaluating automatic selection on a separate set
+of real responsibilities with the role labels withheld. Permit a
+reviewed starting operation, project manifests, source, build and
+test evidence. Require supported bindings or located gaps, a
+changed path, a competing declaration, an independent state fault
+and a stale result. Carry eligible targets through publication and
+the real crossing in the same assignment. This changes the input
+scope beyond the approved observer trial. Keep the existing minimum,
+dependency policy and approval gates.
 
 ## How to advance
 
