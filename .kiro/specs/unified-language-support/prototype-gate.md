@@ -544,6 +544,14 @@ two UUID regressions bypassed rng, Java exercised a second overload,
 and Python stopped during setup. Require evidence for each call
 and test on the relevant input. Suite failure alone is ambiguous.
 
+## Compensating edits
+
+[R323](../../../docs/research/2026-12-17/15-compensating-edits.md) closed group 241 at **revise**.
+The real launcher and handler concealed four altered requests behind
+matching calls and responses. Keep separate boundary observations.
+The reviewed snapshot detected stale emit and a missing handler.
+Structural checks retained a located gap without Node.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

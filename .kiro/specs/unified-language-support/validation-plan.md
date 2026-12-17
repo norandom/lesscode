@@ -2,7 +2,12 @@
 
 ## Current design question
 
-**Group 241 · 2026-12-17.** The [compensation controls](../../../docs/research/2026-12-17/uls-crossing/protocol.md)
+**Group 242 · 2026-12-17.** The [discovery comparison](../../../docs/research/2026-12-17/uls-discovery/protocol.md)
+checks static leads and stale tests on R322 inputs.
+
+## Compensating edits
+
+**Group 241 closed · revise · 2026-12-17.** The [compensation controls](../../../docs/research/2026-12-17/uls-crossing/protocol.md)
 compare the actual caller and handler.
 
 ## Test transfer
