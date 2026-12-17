@@ -416,8 +416,23 @@ artifacts, their digests, attempt identities and agreement with the
 decision without rerunning the candidate. Keep the ledger tied to
 that verdict. Refuse missing, changed or contradictory evidence even
 when the declared tests are unchanged. Retain historical meaning
-under 8.3 and require a new check for stronger claims. These checks
-remain provisional until demonstrated through the ordinary path.
+under 8.3 and require a new check for stronger claims.
+
+[R315](../../../docs/research/2026-12-17/07-observation-publication.md)
+demonstrated a shared check for one declared text comparison in a
+disposable native build. Preserve the difference between checking the
+working pair at record and checking only the named commit at guard.
+Never fill gaps in committed evidence from disk. Check the criterion
+identity, result and observations even when the digest matches.
+Report command exit separately from the availability and outcome
+of the observation. Exit zero with no required report leaves that
+obligation open.
+
+The prototype compares revision fields and trusts the supplied
+report. Repeated checks of one revision can produce different
+observations. Establish which invocation produced each result and
+connect it to the actual build, tool and test identities before
+claiming coverage of 8.2. The trial format remains provisional.
 
 ## Data Models
 
@@ -593,6 +608,7 @@ The following design-specific questions remain subject to the gate.
 | [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md) lost a failed call and misidentified the successful fallback. | Retain ordered exits and settings. Withhold an exclusion based solely on the observed count. | Observation, checking and reporting |
 | [R313](../../../docs/research/2026-12-17/05-signer-yields.md) identified a surviving fallback yield after the caller lost both a call and its error. | Check the origin of the receiver and the stopping condition within the reviewed loop. Preserve shared worker limitations. | Observation and checking |
 | [R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md) paired a valid repair verdict with another attempt's failed provisional evidence. | Bind the exact observation evidence to any new claim and verify it at both publication commands. | Checking, recording and guard |
+| [R315](../../../docs/research/2026-12-17/07-observation-publication.md) rejected substituted reports but described a missing observation as command failure after exit zero. | Retain separate process and observation outcomes. Tie the report to the actual invocation. | Checking, publication and reporting |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

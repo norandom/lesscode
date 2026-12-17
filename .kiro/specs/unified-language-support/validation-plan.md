@@ -2,9 +2,13 @@
 
 ## Current design question
 
-**Group 233 · 2026-12-17.** Test a versioned observation through
-ordinary check, record and committed guard under the
-[bounded protocol](../../../docs/research/2026-12-17/uls-receipt/protocol.md).
+**Group 233 closed · revise · 2026-12-17.** [R315](../../../docs/research/2026-12-17/07-observation-publication.md)
+completed the [bounded protocol](../../../docs/research/2026-12-17/uls-receipt/protocol.md).
+The isolated versioned comparison rejected substituted evidence.
+Keep the committed and working-copy controls separate. Require a
+distinct account of command exit and missing observation. Review
+the [remaining decisions](prototype-gate.md#current-disposition)
+before choosing another question.
 
 ## Ordinary criterion comparison
 

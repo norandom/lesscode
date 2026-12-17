@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R314 A step refused the fault but accepted evidence from another run (2026-12-17)
+## Latest · R315 Record and guard rejected substituted observations (2026-12-17)
+
+The [disposable native build](2026-12-17/07-observation-publication.md)
+rejected all 11 committed changes to the repair and preserved the
+legacy answers. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#observation-publication)
+keeps the identity of the execution that produced the report open.
+
+## R314 A step refused the fault but accepted evidence from another run (2026-12-17)
 
 The [ordinary criterion](2026-12-17/06-ordinary-criterion.md)
 caught the unread stream. Record and guard rejected a changed

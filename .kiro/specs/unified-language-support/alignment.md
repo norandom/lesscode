@@ -173,6 +173,13 @@ but another attempt's provisional evidence accompanied an accepted
 repair. This leaves 8.2 open. All five language qualifications remain
 open, including installed verification, migration and the crossing.
 
+**Publication amendment · 2026-12-17.** [R315](../../../docs/research/2026-12-17/07-observation-publication.md)
+rejected a substituted report with an opt-in declaration in a
+disposable build. Legacy answers stayed unchanged. Record checked
+working evidence and guard checked committed evidence. A stable
+revision alone cannot identify the run. The ordinary installed
+path and the five qualification rows remain open.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |
