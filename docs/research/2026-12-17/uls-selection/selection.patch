@@ -1,0 +1,235 @@
+--- a/native/src/step/attempt.rs
++++ b/native/src/step/attempt.rs
+@@ -16,6 +16,8 @@
+ pub(super) mod evidence;
+ #[path = "manifest.rs"]
+ mod manifest;
++#[path = "selection.rs"]
++pub(super) mod selection;
+
+ #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+ struct Expected {
+@@ -45,6 +47,9 @@
+ #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+ #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
+ enum Status {
++    Observed {
++        verdict_sha256: String,
++    },
+     Incomplete {
+         reasons: Vec<String>,
+     },
+--- a/native/src/step/check.rs
++++ b/native/src/step/check.rs
+@@ -3,6 +3,7 @@
+ //! pass. Every check is in the verdict with its result.
+
+ use super::attempt::Attempt;
++use super::attempt::selection;
+ use super::check_page::CheckWatch;
+ use super::check_runs::judge_by_runs;
+ use super::check_show::begin;
+@@ -125,7 +126,9 @@
+ /// Exit 0 accepted, 1 refused, 2 not judged. Bad input, including work on
+ /// disk that is not committed, is an error (exit 3) and writes no verdict.
+ pub fn run_check(args: CheckArgs) -> Result<u8, String> {
++    let retry = selection::retry(&args)?;
+     let (context, attempt) = Attempt::prepare(&args)?;
++    let selected = selection::bind(&context, retry)?;
+     if args
+         .retain_reason
+         .as_ref()
+@@ -139,7 +142,7 @@
+     let pack = embedded(&context.declaration.language).map_err(|e| e.to_string())?;
+     let showing = begin(&args, &context, pack)?;
+     let watch = showing.as_ref().map(Showing::watch);
+-    let ran = check(&args, &context, pack, watch.as_ref(), attempt);
++    let ran = check(&args, &context, pack, watch.as_ref(), attempt, selected);
+     if let (Err(why), Some(watch)) = (&ran, &watch) {
+         watch.failed(why);
+     }
+@@ -154,8 +157,10 @@
+     pack: &Pack,
+     watch: Option<&Arc<CheckWatch>>,
+     attempt: Option<Attempt>,
++    selected: Option<Attempt>,
+ ) -> Result<u8, String> {
+     let mut verdict = Verdict::new(context);
++    verdict.run = selected.as_ref().map(|a| a.run().to_owned());
+     let (base, step) = (&context.revisions.base, &context.revisions.step);
+     verdict.pass(
+         "declaration and revisions",
+@@ -187,6 +192,9 @@
+             judge_by_runs(context, pack, args, &mut verdict, watch)?;
+         }
+         verdict.write(context)?;
++        if let Some(active) = &selected {
++            selection::finish(active, &verdict)?;
++        }
+     }
+     if let Some(watch) = watch {
+         watch.close(context, &verdict);
+--- a/native/src/step/check_runs.rs
++++ b/native/src/step/check_runs.rs
+@@ -217,7 +217,7 @@
+                 false
+             }
+         };
+-        if !passed {
++        if !passed && (!done.passed() || observation.is_some()) {
+             reasons.push(format!(
+                 "the command for criterion {} does not pass",
+                 criterion.id
+@@ -231,11 +231,13 @@
+             passed,
+         });
+     }
+-    verdict.settle(
+-        "evidence for criteria",
+-        reasons,
+-        "every tied command passes",
+-    );
++    if verdict.judged() || !reasons.is_empty() {
++        verdict.settle(
++            "evidence for criteria",
++            reasons,
++            "every tied command passes",
++        );
++    }
+     verdict.write_evidence(context, rows)
+ }
+
+--- a/native/src/step/guard.rs
++++ b/native/src/step/guard.rs
+@@ -159,7 +159,13 @@
+             let invalid = || declaration.observation_v1.as_ref()?.verify(
+                 &declaration, repo, tree, on_disk, &verdict,
+             ).err();
+-            match stale(&verdict, &now, &base).or_else(invalid) {
++            let other_run = || {
++                if !declaration.observation_v1.as_ref()?.select_run {
++                    return None;
++                }
++                super::attempt::selection::verify(repo, &path, &verdict, &bytes).err()
++            };
++            match stale(&verdict, &now, &base).or_else(invalid).or_else(other_run) {
+                 None => return Ok((Standing::Accepted, spec)),
+                 Some(why) => why,
+             }
+--- a/native/src/step/observation.rs
++++ b/native/src/step/observation.rs
+@@ -12,6 +12,8 @@
+ #[derive(Debug, Clone, serde::Deserialize)]
+ #[serde(deny_unknown_fields)]
+ pub struct Contract {
++    #[serde(default)]
++    pub select_run: bool,
+     pub reference: String,
+     pub report: String,
+ }
+@@ -61,6 +63,7 @@
+         }
+         let e: Value = serde_json::from_slice(&bytes).map_err(|_| "invalid observation")?;
+         if e["receipt"] != EVIDENCE || e["step"] != d.step || e["spec"] != d.spec
++            || (self.select_run && e["run"] != v["run"])
+             || !v["revision"].is_string()
+             || ["revision", "base", "hashes", "step", "spec"].iter().any(|&k| e[k] != v[k])
+         {
+--- a/native/src/step/verdict.rs
++++ b/native/src/step/verdict.rs
+@@ -52,6 +52,8 @@
+     pub receipt: &'static str,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub observation_sha256: Option<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub run: Option<String>,
+     pub step: String,
+     pub spec: String,
+     pub base: String,
+@@ -76,6 +78,7 @@
+             generated: BTreeMap::new(),
+             receipt: "step-verdict-v1",
+             observation_sha256: None,
++            run: None,
+             step: context.declaration.step.clone(),
+             spec: context.declaration.spec.clone(),
+             base: context.revisions.base.clone(),
+@@ -162,6 +165,8 @@
+ /// specification tools yet and says so.
+ #[derive(Debug, Serialize)]
+ pub struct Evidence<'a> {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub run: Option<&'a str>,
+     pub receipt: &'static str,
+     pub provisional: bool,
+     pub step: &'a str,
+@@ -180,6 +185,7 @@
+     ) -> Result<(), String> {
+         let bound = context.declaration.observation_v1.is_some();
+         let evidence = Evidence {
++            run: self.run.as_deref(),
+             receipt: if bound { super::observation::EVIDENCE } else { "step-evidence-provisional-v0" },
+             provisional: true,
+             step: &self.step,
+--- /dev/null
++++ b/native/src/step/selection.rs
+@@ -0,0 +1,59 @@
++use super::{key, Attempt, Expected, Status};
++use crate::specimen_runner::sha256_hex_bytes;
++use crate::step::{check::CheckArgs, context::Context, revisions, verdict::Verdict};
++use serde_json::Value;
++use std::path::{Path, PathBuf};
++
++fn directory(repo: &Path, path: &str) -> Result<PathBuf, String> {
++    Ok(revisions::common_dir(repo)?
++        .join("lesscode/observations")
++        .join(key(repo, path)))
++}
++
++fn start(dir: &Path) -> Result<Attempt, String> {
++    Attempt::start(dir).map_err(|e| e.to_string())
++}
++
++pub(crate) fn retry(args: &CheckArgs) -> Result<Option<Attempt>, String> {
++    let dir = directory(&args.repo, &args.declaration)?;
++    dir.try_exists().map_err(|e| e.to_string())?.then(|| start(&dir)).transpose()
++}
++
++pub(crate) fn bind(c: &Context, retry: Option<Attempt>) -> Result<Option<Attempt>, String> {
++    if !c.declaration.observation_v1.as_ref().is_some_and(|o| o.select_run) {
++        return Ok(None);
++    }
++    let mut selected = match retry {
++        Some(active) => active,
++        None => start(&directory(&c.repo, &c.path)?)?,
++    };
++    selected.bind(&c.declaration.step, &c.revisions.step, None)
++        .map_err(|e| e.to_string())?;
++    Ok(Some(selected))
++}
++
++pub(crate) fn finish(attempt: &Attempt, v: &Verdict) -> Result<(), String> {
++    if v.result != crate::step::verdict::ACCEPTED {
++        return attempt.finish(v.result, &v.reasons, None, None);
++    }
++    let bytes = serde_json::to_vec_pretty(v).map_err(|e| e.to_string())?;
++    let verdict_sha256 = sha256_hex_bytes(&bytes);
++    attempt.close(Status::Observed { verdict_sha256 }, None).map_err(|e| e.to_string())
++}
++
++pub(crate) fn verify(repo: &Path, path: &str, v: &Value, bytes: &[u8]) -> Result<(), String> {
++    let file = directory(repo, path)?.join("expected.json");
++    let state = std::fs::read(file).map_err(|_| "missing selected observation")?;
++    let selected: Expected = serde_json::from_slice(&state).map_err(|e| e.to_string())?;
++    let Status::Observed { verdict_sha256 } = selected.status else {
++        return Err("selected check did not complete successfully".into());
++    };
++    if selected.run.len() != 64 || v["run"] != selected.run
++        || selected.step.as_deref() != v["step"].as_str()
++        || selected.candidate.as_deref() != v["revision"].as_str()
++        || sha256_hex_bytes(bytes) != verdict_sha256
++    {
++        return Err("verdict differs from the selected check".into());
++    }
++    Ok(())
++}
