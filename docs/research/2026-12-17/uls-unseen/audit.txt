@@ -1,0 +1,22 @@
+py candidate effects 4 calls 34 seconds 141.501
+ native [('badcheck', 1), ('goodcheck', 0), ('record', 0), ('guard', 0), ('stale-record', 1), ('stale-guard', 1)]
+  base 6 2 {'killed': 4, 'survived': 1}
+  step 6 2 {'killed': 4, 'survived': 1}
+js candidate effects 5 calls 45 seconds 9.771
+ native [('badcheck', 1), ('goodcheck', 0), ('record', 0), ('guard', 0), ('stale-record', 1), ('stale-guard', 1)]
+  base 7 1 {'killed': 5, 'survived': 1}
+  step 7 1 {'killed': 5, 'survived': 1}
+ts ambiguous effects 5 calls 62 seconds 101.829
+ native [('badcheck', 1), ('goodcheck', 0), ('record', 0), ('guard', 0), ('stale-record', 1), ('stale-guard', 1)]
+  base 7 4 {'killed': 3}
+  step 7 4 {'killed': 3}
+java no direct test effects 8 calls 49 seconds 117.507
+ native [('badcheck', 1), ('goodcheck', 0), ('record', 0), ('guard', 0), ('stale-record', 1), ('stale-guard', 1)]
+  base 16 3 {'killed': 10, 'survived': 4}
+  step 16 3 {'killed': 12, 'survived': 2}
+rs candidate effects 15 calls 33 seconds 106.313
+ native [('badcheck', 1), ('goodcheck', 0), ('record', 0), ('guard', 0), ('stale-record', 1), ('stale-guard', 1)]
+  base 20 17 {'killed': 4}
+  step 20 17 {'killed': 4}
+crossing matched, commands 223
+2026-12-17T21:37:29.268491+00:00 2026-12-17T21:47:56.545713+00:00

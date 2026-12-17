@@ -21,11 +21,12 @@ The [phase record](spec.json) remains at provisional design. The
 [Generated probes](prototype-gate.md#native-instrumentation) exposed
 five state faults and supported one local Python publication.
 [Observer checks](prototype-gate.md#observer-references) recovered
-the five renames and refused the two unsafe helper calls. The
-[remaining issue](remaining-work.md#probe-generation-decision) is
-selection on a new operation without a supplied list of file roles
-and templates.
-Keep the
+the five renames and refused the two unsafe helper calls.
+[Transfer](prototype-gate.md#transfer-without-file-labels) found a
+single candidate and test lead in three of five original slices.
+The [remaining decision](remaining-work.md#probe-generation-decision)
+concerns how to obtain independent state observations without
+writing a client for every operation. Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.

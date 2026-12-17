@@ -11,7 +11,10 @@ rules out direct reuse of the archived offsets. [Native placement](#native-instr
 recovered all seven JS positions but interfered with three renamed
 targets. [Local reference checks](#local-references) recovered those
 cases but accepted two unsafe helper calls. [Observer checks](#observer-references)
-refused both on a fixed set of inputs. See the [remaining scope](remaining-work.md#probe-generation-decision).
+refused both on a fixed set of inputs. [New inputs](#transfer-without-file-labels)
+yielded a single candidate and test lead in three of five original
+slices. Five adapted paths reached local publication with supplied
+state assertions. See the [remaining scope](remaining-work.md#probe-generation-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -617,9 +620,25 @@ selection or delivery.
 
 ## Transfer without file labels
 
-Group 249 · Approved for isolated evaluation on 2026-12-17.
-The [protocol](../../../docs/research/2026-12-17/uls-unseen/protocol.md)
-separates structural selection, execution and native publication.
+Group 249 · Revise · 2026-12-17. [R331](../../../docs/research/2026-12-17/23-unseen-selection.md)
+completed the approved [protocol](../../../docs/research/2026-12-17/uls-unseen/protocol.md).
+Python, JS and Rust each yielded a single declaration and a test lead.
+TS had competing queues. Java lacked a recognized test. All five
+runnable slices detected moved tests and rejected stale snapshots.
+Entry markers survived the four arms. The selected tests missed all
+five state faults. Added public clients exposed them. Protected
+native checks refused each fault, accepted each repair and refused
+both stale publication commands. The uuid v3 handoff revealed a
+changed name behind equal results. Both audits agreed.
+
+Retain the structural leads. Do not equate method entry with
+resolution or derive an effect from the exit alone. Keep the
+manual clients outside planning, the mixed Rust file visible and
+the TS type export gap open. The provisional receipt trusts a
+separate rerun and lacks a bound discovery plan. No complete path,
+installed adoption or smaller replacement was demonstrated.
+The [scope decision](remaining-work.md#probe-generation-decision)
+governs any expansion.
 
 ## Evidence to freeze before execution
 

@@ -1,5 +1,18 @@
 # Unified language support validation
 
+## Transfer without file labels
+
+**Group 249 closed · revise · 2026-12-17.** Preserve both populations
+from the [protocol](../../../docs/research/2026-12-17/uls-unseen/protocol.md).
+[R331](prototype-gate.md#transfer-without-file-labels) separates the
+original discovery rate from execution on adapted tests. Retain the
+legacy Java convention, competing queue, mixed Rust file, stale test,
+TypeScript parse error and compensating boundary edits as controls.
+Keep the five public assertions independent of the planner. Compare
+any derived observations before revealing the oracle. Distinguish
+a missing observation from a matching state. A marker alone can only
+confirm entry.
+
 ## Observer references
 
 **Group 248 closed · revise · 2026-12-17.** [R330](prototype-gate.md#observer-references)

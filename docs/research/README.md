@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R330 The observer refused both captured helpers (2026-12-17)
+## Latest · R331 Three of five original slices yielded one declaration and a test lead (2026-12-17)
+
+The [held-out evaluation](2026-12-17/23-unseen-selection.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#transfer-without-file-labels).
+
+## R330 The observer refused both captured helpers (2026-12-17)
 
 The [observer reference trial](2026-12-17/22-observer-references.md)
 informs the [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#observer-references).

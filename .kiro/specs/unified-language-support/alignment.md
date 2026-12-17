@@ -171,6 +171,14 @@ refused changed or missing helper code before application. The
 identifies the dependencies outside each check. No installed
 capability changes on this evidence.
 
+[R331](prototype-gate.md#transfer-without-file-labels) found one
+candidate and a lead in Python, JS and Rust. TypeScript required a
+narrower Queue scope and Java required a new test convention. Rust
+combined source and tests in one file. Entry events on all five
+selected baseline suites establish reachability. Independent clients
+exposed the missed states. Keep this evidence separate from the
+original five dispatch controls, worker identity and installed results.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

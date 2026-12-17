@@ -23,7 +23,9 @@ were isolated. [Native instrumentation](prototype-gate.md#native-instrumentation
 also ran in isolation. [Local binding checks](prototype-gate.md#local-references)
 recovered the three failures but exposed two unsafe helper calls.
 [Observer checks](prototype-gate.md#observer-references) refused both
-for the reviewed inputs. Keep the [scope boundary](remaining-work.md#probe-generation-decision).
+for the reviewed inputs. [New inputs](prototype-gate.md#transfer-without-file-labels)
+exposed an ambiguous declaration and an unrecognized test convention.
+Keep the [scope boundary](remaining-work.md#probe-generation-decision).
 
 ## Overview
 
@@ -216,6 +218,17 @@ Check the whole set before installing any edits. If a selected helper
 is missing or its identity changes, withhold the plan for the affected
 operation. Preserve plain test results and unrelated components.
 A byte match does not establish dispatch or rule out runtime rebinding.
+
+[R331](../../../docs/research/2026-12-17/23-unseen-selection.md)
+separates three claims. A name match locates a possible call. A
+marker at method entry shows that the suite reached the declaration.
+A state assertion establishes a property of that client on those
+inputs. Preserve each claim with its own evidence. Do not infer the
+caller's identity from an entry event or a state contract from a
+matching return. Preserve co-located tests and source as overlapping
+roles. If the selected declaration needs disambiguation, keep the
+other candidates and the basis for narrowing the scope. A changed
+test framework or narrowed import closure is a new selection.
 
 ### Shared observations
 
@@ -690,6 +703,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R331](../../../docs/research/2026-12-17/23-unseen-selection.md) reached five methods after narrowing or adapting inputs. Each state check required an extra client. | Preserve leads and actual calls separately under 3.1–4.2. A manually selected assertion cannot close 8.1. Bind the input snapshot to execution under 8.2. | Inventory, discovery, worker, publication |
 | [R330](../../../docs/research/2026-12-17/22-observer-references.md) refused captured helpers but used fixed file roles and expression templates. | Retain the controls for 4.1 and 8.2. Require independent role selection and transfer before claiming 8.1. | Discovery, planning, worker, publication |
 | [R329](../../../docs/research/2026-12-17/21-local-references.md) recovered the original renames but two new locals hid observer helpers. | Extend the 4.1 binding check to injected references. Keep 5.3 and 8.1 open. | Generator, worker and evidence consumers |
 | [R328](../../../docs/research/2026-12-17/20-native-probes.md) recovered JS sites without TypeScript. Three other targets broke on valid renames. | Keep 8.1 open. Resolve each reference or refuse before modifying a copy. Preserve the stale-report refusal separately. | Planner, observer, comparison and publication |
