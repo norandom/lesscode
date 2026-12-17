@@ -18,3 +18,25 @@ the actual shapes. No project command was repeated. Continue with
 the frozen independent legacy checks. The external projection keeps
 the withdrawn cursor open and preserves differences on both other
 inputs. The product has received none of those observations.
+
+## Ordinary fault accepted · 07:27
+
+Original, equivalent and fault all returned 0. The fault verdict
+had the same size counts as the original and a passing state frame
+row with no frame specified. Both sides freshly killed their one
+argument swap. The ordinary comparison saw passing suites and no
+increase in unnoticed faults. It had no request for a cursor
+comparison or signer resolution. The sampled difference disqualifies
+the edit. Preserve the verdict and stop this route without recording.
+Continue with the independent protected history and repair, then
+the reviewed planning boundary.
+
+## Protected fault and repair · 07:28
+
+Both workers failed the manually added cursor assertion. The
+candidate run stopped before mutations. The repaired revision
+restored original source, kept the additional test and passed.
+The [ordinary audit](ordinary.txt) verifies the five histories,
+fresh classifications and baseline results. This establishes
+manual protection for one input. Check the reviewed planner on
+the separate policy fixture. Do not advance it on missing coverage.

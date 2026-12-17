@@ -84,3 +84,68 @@ def structural():
 
 observations()
 structural()
+
+
+def sha(data):
+    return sha256(data).hexdigest()
+
+
+def bundle(case):
+    heads = read("heads.json")
+    with tempfile.TemporaryDirectory(dir=".") as scratch:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=scratch)
+
+        git("init", "-qb", "main")
+        git("fetch", "-q", str((logs / (case + ".bundle")).resolve()), "main")
+        assert git("rev-parse", "FETCH_HEAD").decode().strip() == heads[case]
+        declaration = json.loads(git("show", "FETCH_HEAD:.kiro/specs/trial/step.json"))
+        base = declaration["base"]
+        git("merge-base", "--is-ancestor", base, "FETCH_HEAD")
+        source = Path("frozen/py/base")
+        assert sorted(declaration["scope"]) == sorted(str(p.relative_to(source)) for p in source.glob("src/**/*.py"))
+        for path in source.rglob("*"):
+            if not path.is_file():
+                continue
+            rel = str(path.relative_to(source))
+            assert git("show", base + ":" + rel) == path.read_bytes()
+            expected = path
+            if rel == site:
+                if case in {"fault", "protected"}:
+                    expected = Path("frozen/py/fault")
+                elif case == "equivalent":
+                    expected = Path("frozen/py/equivalent")
+            assert git("show", "FETCH_HEAD:" + rel) == expected.read_bytes()
+        if case in {"protected", "repair"}:
+            assert git("show", "FETCH_HEAD:tests/test_cursor.py") == Path("frozen/py/regression").read_bytes()
+        if case == "review":
+            assert git("show", base + ":review/observe.py") == Path("cases/py/src/observe.py").read_bytes()
+            assert git("show", base + ":review/project.py") == Path("/study/project.py").read_bytes()
+        return declaration, sha(git("show", "FETCH_HEAD:" + site))
+
+
+def ordinary(case):
+    failed = case == "protected"
+    cmd("check-" + case, int(failed), 240)
+    declaration, digest = bundle(case)
+    path = Path(case)
+    verdict = read(path / "specs/trial/verdict.json")
+    assert verdict["revision"] == read("heads.json")[case] and verdict["base"] == declaration["base"]
+    assert verdict["result"] == ("refused" if failed else "accepted")
+    assert not declaration.get("frame_spec") and not declaration.get("observer")
+    assert not {"observations", "effects", "pairs", "obligation"}.intersection(verdict)
+    for side in ["base", "step"]:
+        run = read(path / (side + "-run.json"))
+        wanted = digest if side == "step" else sha(Path("frozen/py/base", site).read_bytes())
+        assert run["source_files_sha256"][site] == wanted
+        assert len(run["workers"]) == 2
+        if failed and side == "step":
+            assert run["void"] and not run["mutants"]
+            assert all("assert 0 == 3" in w["stopped"] for w in run["workers"])
+        else:
+            assert not run["void"] and all(w["closing_baseline_passed"] for w in run["workers"])
+            mutation, = run["mutants"]
+            assert mutation["class"] == "killed" and not mutation["reused_from"]
+            assert sum(w["mutants_run"] for w in run["workers"]) == 1
+    print(case, verdict["result"], "fresh candidate kills", len(run["mutants"]))
+for case in cases: ordinary(case)
