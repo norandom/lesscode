@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 235 · 2026-12-17.** The [compiler and crossing protocol](../../../docs/research/2026-12-17/uls-admission/protocol.md)
+checks the handler binding and a write preceding an unchanged error.
+
+## Selecting a repeated check
+
 The [remaining work bundle](remaining-work.md) groups the open
 decisions by dependency and maps them to the approved criteria.
 
