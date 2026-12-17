@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R320 The parent package survived a narrower measurement (2026-12-17)
+## Latest · R321 A clean checkout chose a new attempt (2026-12-17)
+
+The [local recheck](2026-12-17/13-local-recheck.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#local-recheck).
+
+## R320 The parent package survived a narrower measurement (2026-12-17)
 
 The [shared review](2026-12-17/12-shared-review.md) retained the conflict
 and refused stale manifests. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-review)

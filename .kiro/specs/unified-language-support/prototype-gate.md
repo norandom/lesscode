@@ -529,6 +529,13 @@ exact pack membership in the disposable build. Keep the opt-in
 snapshot separate from an independently established plan. The
 review does not prove complete discovery or binding.
 
+## Local recheck
+
+[R321](../../../docs/research/2026-12-17/13-local-recheck.md) closed group 239 at **revise**.
+The local clone refused the submitted pair and selected its own
+check at the same candidate in 24.768 seconds. Keep the local recheck
+as a fallback. It leaves loaded inputs and observer origin open.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

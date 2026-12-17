@@ -1,8 +1,8 @@
 # Unified language support validation
 
-## Current design question
+## Local recheck
 
-**Group 239 · 2026-12-17.** The [local recheck protocol](../../../docs/research/2026-12-17/uls-recheck/protocol.md)
+**Group 239 closed · revise · 2026-12-17.** The [local recheck protocol](../../../docs/research/2026-12-17/uls-recheck/protocol.md)
 checks whether a fresh checkout can establish the current attempt.
 
 ## Shared review

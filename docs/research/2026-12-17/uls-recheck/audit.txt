@@ -1,0 +1,36 @@
+tools/core: OK
+original accepted 23.602 True
+equivalent accepted 23.839 True
+fault refused 23.446 True
+protected refused 24.02 True
+first accepted 25.125 True
+missing not_judged 24.314 True
+repair accepted 24.757 True
+five ns 120032668028 True
+old-fault 1 1
+old-protected 1 1
+old-repair 0 0
+old-stale 1 1
+old-substitute 0 0
+prev-repair 0 0
+prev-substitute 1 1
+fault 1 1
+protected 1 1
+missing 1 1
+first 0 0
+older 1 1
+mixed 1 1
+rehashed 1 1
+absent 1 1
+stale 1 1
+disk 1 0
+rescue 0 1
+current 0 0
+none 1 1
+revoked 1 1
+fresh 0 0
+commands 59 total ns 198003176364
+publication max ns 155778102
+rejected output
+rejected run
+rejected verdict digest
