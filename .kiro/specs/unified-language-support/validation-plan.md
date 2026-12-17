@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 234 · 2026-12-17.** Test repeated checks of one candidate
+under the [selection protocol](../../../docs/research/2026-12-17/uls-selection/protocol.md).
+
+## Observation publication
+
 **Group 233 closed · revise · 2026-12-17.** [R315](../../../docs/research/2026-12-17/07-observation-publication.md)
 completed the [bounded protocol](../../../docs/research/2026-12-17/uls-receipt/protocol.md).
 The isolated versioned comparison rejected substituted evidence.
