@@ -1,0 +1,14 @@
+Thu Dec 17 13:12:59 UTC 2026
+Python 3.11.2
+rustc 1.98.1 (48a229cea 2026-09-01)
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+git version 2.39.5
+Linux x86_64
+62675881c02a3301cae5e2512b5a8acb1615534785b4c9d88d0d0e8b389dee52  tools/core
+6d972cf21be56fe3c947ab6ba257ff8d08c342dd2714442986791bd9a6dfabfe  /usr/bin/python3
+binding v0.0.0 (/trial/probe)
+└── serde_json v1.0.154
+    ├── itoa v1.0.18
+    ├── memchr v2.8.3
+    ├── serde_core v1.0.229
+    └── zmij v1.0.23

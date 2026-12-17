@@ -2,6 +2,13 @@
 
 ## Current design question
 
+**Group 229 · 2026-12-17.** Test whether the two Python discovery
+records can be joined to the exact runtime call sites and ordered
+stream effects while preserving alternative signers. Follow the
+[frozen comparison](../../../docs/research/2026-12-17/uls-binding/protocol.md).
+
+## Planning comparison
+
 **Closed · revise · 2026-12-17.** [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md)
 preserved the Python and Rust controls and identified 207 versus
 one proposed Python mutation. Three of four complete previews
