@@ -1,0 +1,7 @@
+1a97b2bce855afd4efd5a3613a8a6a242b65275523d2b77dc82788bff6527b9a  native/Cargo.lock
+560656838a3fad209308cd54f0cfca41cc4f461f970ee01478a8c0b60773ed22  native/Cargo.toml
+da8f1cd4dfcda207cf8ba4077cdb850d9c7a48696da920807008fc42adbf3390  .kiro/vocabulary.toml
+0ac4e8d9f9b11780d134b66a5717167ffd6bd86a22e8a3fb0dda89cfa70f3db3  docs/research/2026-12-17/uls-criterion/SHA256SUMS
+66658f9dcbd9700930dfbc7f53ab475231d1e0f6554e05613649173b2648f36d  docs/research/2026-12-17/uls-cursor/results.tar.xz
+3d6c164e4f3297edf79a6b0584f0c96dd681b0da569b73c8bffa6c8b1a8e4c27  docs/research/2026-12-17/uls-receivers/run.sh
+c33d75cf883382b261bc9d30fe39bf99decf86b9946842521d792e3de388d7fd  docs/research/2026-12-17/uls-receivers/packages.sh

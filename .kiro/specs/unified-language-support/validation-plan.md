@@ -2,6 +2,12 @@
 
 ## Current design question
 
+**Group 233 · 2026-12-17.** Test a versioned observation through
+ordinary check, record and committed guard under the
+[bounded protocol](../../../docs/research/2026-12-17/uls-receipt/protocol.md).
+
+## Ordinary criterion comparison
+
 **Group 232 closed · revise · 2026-12-17.** [R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md)
 completed the [bounded protocol](../../../docs/research/2026-12-17/uls-criterion/protocol.md).
 A manually declared criterion caught the cursor fault and allowed
