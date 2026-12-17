@@ -536,6 +536,14 @@ The local clone refused the submitted pair and selected its own
 check at the same candidate in 24.768 seconds. Keep the local recheck
 as a fallback. It leaves loaded inputs and observer origin open.
 
+## Test transfer
+
+[R322](../../../docs/research/2026-12-17/14-test-transfer.md) closed group 240 at **revise**.
+The five fault controls reproduced their state differences. The
+two UUID regressions bypassed rng, Java exercised a second overload,
+and Python stopped during setup. Require evidence for each call
+and test on the relevant input. Suite failure alone is ambiguous.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

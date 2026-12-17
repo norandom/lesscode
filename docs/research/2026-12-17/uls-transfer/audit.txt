@@ -1,0 +1,26 @@
+calls 86 seconds 62.928417204
+py base 0 0 0
+py chosen 1 1 1 src/itsdangerous/encoding.py
+py other 0 0 0 observer/observe.py
+py fault 0 1 0 src/itsdangerous/serializer.py
+py restored 0 0 0
+ts base 0 0 0
+ts chosen 1 0 1 src/rng.ts
+ts other 0 0 0 src/rng-browser.ts
+ts fault 0 1 0 src/v4.ts
+ts restored 0 0 0
+js base 0 0 0
+js chosen 1 0 1 src/rng.js
+js other 0 0 0 src/rng-browser.js
+js fault 0 1 0 src/v4.js
+js restored 0 0 0
+java base 0 0 0
+java chosen 1 1 1 src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java
+java other 1 0 0 src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java
+java fault 0 1 0 src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java
+java restored 0 0 0
+rs base 0 0 0
+rs chosen 100 100 101 src/types.rs
+rs other 0 0 0 observer/observe.rs
+rs fault 0 100 0 src/bits.rs
+rs restored 0 0 0

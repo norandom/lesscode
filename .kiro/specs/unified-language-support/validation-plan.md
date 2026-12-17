@@ -2,7 +2,12 @@
 
 ## Current design question
 
-**Group 240 · 2026-12-17.** The [test comparison](../../../docs/research/2026-12-17/uls-transfer/protocol.md)
+**Group 241 · 2026-12-17.** The [compensation controls](../../../docs/research/2026-12-17/uls-crossing/protocol.md)
+compare the actual caller and handler.
+
+## Test transfer
+
+**Group 240 closed · revise · 2026-12-17.** The [test comparison](../../../docs/research/2026-12-17/uls-transfer/protocol.md)
 checks whether observer evidence transfers to tests.
 
 ## Local recheck
