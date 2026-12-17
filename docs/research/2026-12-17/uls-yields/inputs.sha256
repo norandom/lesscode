@@ -1,0 +1,7 @@
+b102abfb2ecc8a80d650c785428817f9b1e986254a67c75fa2d295659e505f28  docs/research/2026-12-17/uls-receivers/SHA256SUMS
+6cc228ea7b51ea09217cb45db182c8e109a4097f8ac57a319a920db8886be7c1  docs/research/2026-12-17/uls-receivers/records.tar.xz
+e962f8053fa2ef1c99ea4c1c5162b0a4bcd42993c4328f9e4c71aff8eca0bced  docs/research/2026-12-17/uls-receivers/omission.json
+a14ce0b42833f7e47b9e4d736acd9a1167fe8f4f33cdd8ce12bf091a1c11ef71  docs/research/2026-12-17/uls-receivers/review.py
+5b2035f5761685cf2c4a0e6c1cda0eddad709e875bcc756c39a41a7f56d852d8  docs/research/2026-12-17/uls-receivers/protocol.md
+f7fdd0d434d65e732422d4bd88a157ed5aaf14d9998e70dfb61e42b6e7d8301a  docs/research/2026-12-17/uls-binding/SHA256SUMS
+1a97b2bce855afd4efd5a3613a8a6a242b65275523d2b77dc82788bff6527b9a  native/Cargo.lock

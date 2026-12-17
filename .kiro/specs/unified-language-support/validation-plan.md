@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 231 · 2026-12-17.** Compare an enclosing error with separate
+evidence from the signer generator under the [bounded protocol](../../../docs/research/2026-12-17/uls-yields/protocol.md).
+
+## Python signer comparison
+
 **Group 230 closed · revise · 2026-12-17.** [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
 compared the method location with ordered signer attempts from pytest
 workers. The [bounded comparison](../../../docs/research/2026-12-17/uls-receivers/protocol.md)
