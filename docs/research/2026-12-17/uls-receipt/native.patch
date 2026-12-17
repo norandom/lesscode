@@ -1,0 +1,222 @@
+--- a/native/src/step/check_runs.rs
++++ b/native/src/step/check_runs.rs
+@@ -205,8 +205,18 @@
+     let limit = Duration::from_secs(config.timeout_ceiling_s);
+     let (mut rows, mut reasons) = (Vec::new(), Vec::new());
+     for criterion in &declaration.criteria {
++        let contract = declaration.observation_v1.as_ref();
++        let fresh = contract.is_none_or(|c| !tree.join(&c.report).exists());
+         let done = process::run(&criterion.command, tree, &declaration.env, limit);
+-        let passed = done.exit_code == Some(0) && !done.timed_out;
++        let observation = contract.and_then(|c| c.capture(context, tree, fresh));
++        let passed = match (contract, &observation) {
++            (None, _) => done.passed(),
++            (Some(_), Some(pair)) => done.passed() && pair["expected"] == pair["actual"],
++            _ => {
++                verdict.not_judged("observation", "missing or incomplete observation");
++                false
++            }
++        };
+         if !passed {
+             reasons.push(format!(
+                 "the command for criterion {} does not pass",
+@@ -214,6 +224,7 @@
+             ));
+         }
+         rows.push(CriterionEvidence {
++            observation,
+             id: criterion.id.clone(),
+             command: criterion.command.clone(),
+             exit_code: done.exit_code,
+--- a/native/src/step/declaration.rs
++++ b/native/src/step/declaration.rs
+@@ -37,6 +37,7 @@
+ #[derive(Debug, Clone, Deserialize)]
+ #[serde(deny_unknown_fields)]
+ pub struct Declaration {
++    pub observation_v1: Option<super::observation::Contract>,
+     pub step: String,
+     /// The identifier of the step's spec.
+     pub spec: String,
+@@ -110,6 +111,9 @@
+     }
+
+     fn check(&self) -> Result<(), String> {
++        if let Some(contract) = &self.observation_v1 {
++            contract.validate(self)?;
++        }
+         let named = [
+             ("step", &self.step),
+             ("spec", &self.spec),
+--- a/native/src/step/guard.rs
++++ b/native/src/step/guard.rs
+@@ -142,16 +142,24 @@
+         ));
+     }
+     let written = std::fs::read(repo.join(&declaration.outputs.verdict)).ok();
+-    let verdict = match written.filter(|_| on_disk) {
+-        Some(bytes) => Some(bytes),
+-        None => committed_or_on_disk(repo, tree, &declaration.outputs.verdict)?,
++    let verdict = match (on_disk, declaration.observation_v1.is_some()) {
++        (true, true) => written,
++        (false, true) => tree.get(&declaration.outputs.verdict)
++            .map(|hash| blob(repo, hash)).transpose()?,
++        (_, false) => match written.filter(|_| on_disk) {
++            Some(bytes) => Some(bytes),
++            None => committed_or_on_disk(repo, tree, &declaration.outputs.verdict)?,
++        },
+     };
+     let refusal = match verdict {
+         None => "there is no verdict; run step check".to_owned(),
+         Some(bytes) => {
+             let verdict: Value = serde_json::from_slice(&bytes)
+                 .map_err(|e| format!("{} is not JSON: {e}", declaration.outputs.verdict))?;
+-            match stale(&verdict, &now, &base) {
++            let invalid = || declaration.observation_v1.as_ref()?.verify(
++                &declaration, repo, tree, on_disk, &verdict,
++            ).err();
++            match stale(&verdict, &now, &base).or_else(invalid) {
+                 None => return Ok((Standing::Accepted, spec)),
+                 Some(why) => why,
+             }
+--- a/native/src/step/mod.rs
++++ b/native/src/step/mod.rs
+@@ -24,6 +24,7 @@
+ pub mod hook;
+ pub mod ledger;
+ mod obligation;
++mod observation;
+ pub mod pin;
+ pub mod plan;
+ pub mod plan_page;
+--- a/native/src/step/verdict.rs
++++ b/native/src/step/verdict.rs
+@@ -50,6 +50,8 @@
+     #[serde(skip)]
+     pub(super) generated: BTreeMap<String, String>,
+     pub receipt: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub observation_sha256: Option<String>,
+     pub step: String,
+     pub spec: String,
+     pub base: String,
+@@ -73,6 +75,7 @@
+         Verdict {
+             generated: BTreeMap::new(),
+             receipt: "step-verdict-v1",
++            observation_sha256: None,
+             step: context.declaration.step.clone(),
+             spec: context.declaration.spec.clone(),
+             base: context.revisions.base.clone(),
+@@ -147,6 +150,8 @@
+ /// What ran for one acceptance criterion of the step's spec.
+ #[derive(Debug, Serialize)]
+ pub struct CriterionEvidence {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub observation: Option<serde_json::Value>,
+     pub id: String,
+     pub command: Vec<String>,
+     pub exit_code: Option<i32>,
+@@ -173,8 +178,9 @@
+         context: &Context,
+         criteria: Vec<CriterionEvidence>,
+     ) -> Result<(), String> {
++        let bound = context.declaration.observation_v1.is_some();
+         let evidence = Evidence {
+-            receipt: "step-evidence-provisional-v0",
++            receipt: if bound { super::observation::EVIDENCE } else { "step-evidence-provisional-v0" },
+             provisional: true,
+             step: &self.step,
+             spec: &self.spec,
+@@ -185,6 +191,10 @@
+         };
+         let path = context.repo.join(&context.declaration.outputs.evidence);
+         let bytes = serde_json::to_vec_pretty(&evidence).map_err(|e| e.to_string())?;
++        if bound {
++            self.receipt = super::observation::VERDICT;
++            self.observation_sha256 = Some(crate::specimen_runner::sha256_hex_bytes(&bytes));
++        }
+         self.generated.insert(
+             "criteria.json".into(),
+             crate::specimen_runner::sha256_hex_bytes(&bytes),
+--- /dev/null
++++ b/native/src/step/observation.rs
+@@ -0,0 +1,78 @@
++use super::context::Context;
++use super::declaration::{inside, Declaration};
++use super::revisions::blob;
++use super::trees::Tree;
++use crate::specimen_runner::sha256_hex_bytes;
++use serde_json::{json, Value};
++use std::path::Path;
++
++pub const VERDICT: &str = "trial-observed-verdict-v1";
++pub const EVIDENCE: &str = "trial-observation-v1";
++
++#[derive(Debug, Clone, serde::Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Contract {
++    pub reference: String,
++    pub report: String,
++}
++
++impl Contract {
++    pub fn validate(&self, d: &Declaration) -> Result<(), String> {
++        if d.criteria.len() != 1 || d.observer.is_some()
++            || !inside(&self.reference) || !d.is_test_path(&self.reference)
++            || !inside(&self.report) || self.report.contains('/')
++        {
++            return Err("one ordinary criterion, a test reference and a local report required".into());
++        }
++        Ok(())
++    }
++
++    fn expected(&self, repo: &Path, tree: &Tree) -> Option<String> {
++        let data = blob(repo, tree.get(&self.reference)?).ok()?;
++        String::from_utf8(data).ok().filter(|s| !s.is_empty())
++    }
++
++    pub fn capture(&self, c: &Context, dir: &Path, fresh: bool) -> Option<Value> {
++        let path = dir.join(&self.report);
++        let meta = path.symlink_metadata().ok()?;
++        if !fresh || !meta.is_file() || meta.len() > 65536 {
++            return None;
++        }
++        let data = std::fs::read(path).ok()?;
++        let report: Value = serde_json::from_slice(&data).ok()?;
++        if report["exit"] != 0 || report["error"] != "" {
++            return None;
++        }
++        let expected = self.expected(&c.repo, &c.step_tree)?;
++        let actual = report["output"].as_str()?;
++        Some(json!({"expected": expected, "actual": actual}))
++    }
++
++    pub fn verify(&self, d: &Declaration, repo: &Path, tree: &Tree,
++                  disk: bool, v: &Value) -> Result<(), String> {
++        let path = &d.outputs.evidence;
++        let bytes = if disk {
++            std::fs::read(repo.join(path)).map_err(|_| "missing working evidence")?
++        } else {
++            blob(repo, tree.get(path).ok_or("missing committed evidence")?)?
++        };
++        if v["receipt"] != VERDICT || v["observation_sha256"] != sha256_hex_bytes(&bytes) {
++            return Err("observation receipt or digest mismatch".into());
++        }
++        let e: Value = serde_json::from_slice(&bytes).map_err(|_| "invalid observation")?;
++        if e["receipt"] != EVIDENCE || e["step"] != d.step || e["spec"] != d.spec
++            || !v["revision"].is_string()
++            || ["revision", "base", "hashes", "step", "spec"].iter().any(|&k| e[k] != v[k])
++        {
++            return Err("observation attempt mismatch".into());
++        }
++        let c = &d.criteria[0];
++        let expected = self.expected(repo, tree).ok_or("missing reference")?;
++        let rows = json!([{"id": c.id, "command": c.command, "exit_code": 0, "passed": true,
++                           "observation": {"expected": expected, "actual": expected}}]);
++        if e["criteria"] != rows {
++            return Err("observation contradicts acceptance".into());
++        }
++        Ok(())
++    }
++}
