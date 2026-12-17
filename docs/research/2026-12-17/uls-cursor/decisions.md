@@ -40,3 +40,38 @@ The [ordinary audit](ordinary.txt) verifies the five histories,
 fresh classifications and baseline results. This establishes
 manual protection for one input. Check the reviewed planner on
 the separate policy fixture. Do not advance it on missing coverage.
+
+## Reviewed planning boundary · 07:30
+
+The [planner](../../../../native/src/step/obligation.rs) durably
+wrote the baseline and required obligation before finishing its
+ordinary fault run. Thirteen selected inputs matched their hashes.
+All eight pairs had the reason "outside the reviewed threshold
+adapter". No effects were available. The [adapter](../../../../native/src/adapters/rust/mod.rs)
+is rust-trial-thresholds-v1. The recorded Z3 version and digest
+matched the pin. This is the first unsupported step. Do not start
+a reviewed check or retry under another language.
+
+The frozen declaration focused load in serializer.py and omitted
+entries for the seven remaining files. The reviewed planner passed
+that sparse map through. The ordinary check supplied empty lists
+for the other files. [Function selection](../../../../native/src/adapters/driver/functions.rs)
+keeps all sites of omitted files and no sites of files with empty
+lists. The two paths therefore have different mutation workloads.
+Keep the predeclared wall limit and report their costs separately.
+Do not narrow the plan for this run.
+
+## Limit and replay · 07:33
+
+The reviewed command reached the frozen 240-second limit and
+returned 124. It left a void run with 60 killed and 55 surviving
+rows. Both worker source trees matched the frozen source after
+shutdown. No final plan or submission was written. Preserve the
+unsupported obligation separately. Do not retry the broader run.
+
+The first replay shell snippet pointed one directory too shallow
+for the previous date and stopped at realpath. Corrected the
+relative paths in the replay instructions and links only. No
+schedule, evidence or test changed. Fresh extraction reproduced
+the audit twice. Exchanging a trace or verdict and changing one
+coverage row each failed the expected assertion in separate copies.

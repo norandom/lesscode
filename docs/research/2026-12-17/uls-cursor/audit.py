@@ -149,3 +149,61 @@ def ordinary(case):
             assert sum(w["mutants_run"] for w in run["workers"]) == 1
     print(case, verdict["result"], "fresh candidate kills", len(run["mutants"]))
 for case in cases: ordinary(case)
+
+
+def boundary():
+    review = Path("review-work")
+    obligation = json.loads((review / "obligation.json").read_bytes())
+    raw = (review / "baseline.json").read_bytes()
+    base = json.loads(raw)
+    declaration, _ = bundle("review")
+    assert base["base"] == declaration["base"]
+    assert base["step_commit"] == read("heads.json")["review"]
+    assert base["review"]["observer"] == declaration["observer"] == "python-cursor-study"
+    assert sha(raw) == obligation["baseline_sha256"]
+    assert len(base["inputs"]) == 13
+    for name, entry in base["inputs"].items():
+        assert sha((review / "source" / name).read_bytes()) == entry["sha256"]
+    assert base["run"]["functions"] == {site: ["load"]}
+    check = read("original/step-config.json")["functions"]
+    assert {k: v for k, v in check.items() if v} == base["run"]["functions"] and len(check) == 8
+    assert obligation["required"] and obligation["effects"] is None
+    assert obligation["adapter"] == "rust-trial-thresholds-v1"
+    pairs = obligation["pairs"]
+    assert sorted(p["location"] for p in pairs) == sorted(declaration["scope"])
+    for row in pairs:
+        assert row["language"] == "python" and row["coverage"] == "unsupported"
+        assert row["reason"] == "outside the reviewed threshold adapter"
+        assert row["observations"] == ["return or error", "stream cursor", "signer selection"]
+    solver = json.loads((review / "solver/solver-version.command.json").read_bytes())
+    assert solver["exit"] == 0 and solver["sha256"] == obligation["solver"]["sha256"]
+    assert (review / "solver/solver-version.txt").read_text().strip() == obligation["solver"]["version"]
+    print("review", obligation["adapter"], len(pairs), "unsupported, no effects, verified solver version")
+    return obligation
+
+
+boundary()
+assert len(commands) == len(set(r[0] for r in commands)) == 27
+for item in Path("frozen/py/base").rglob("*"):
+    if item.is_file():
+        assert item.read_bytes() == (Path("cases/py") / item.relative_to("frozen/py/base")).read_bytes()
+assert Path("cases/py/src/observe.py").is_file()
+assert all(line.startswith("encoding.py 11 ") for line in
+           (logs / "original-trace.err").read_text().splitlines() if " want_bytes " in line)
+assert "encoding.py 11 want_bytes" in (logs / "original-trace.err").read_text()
+row, = [r for r in commands if r[0] == "review-plan"]
+assert row[1] == 124 and 240 <= (row[3] - row[2]) / 1e9 < 251
+assert not (logs / "plan.json").exists() and not Path("review-work/submission.json").exists()
+assert (logs / "review-plan.err").read_text().count("outside the reviewed threshold adapter") == 8
+run = json.loads(Path("review-work/faults/plan-run.json").read_bytes())
+assert "stopped from outside" in run["void"] and "planted files were restored" in run["void"]
+assert run["counts_by_class"] == {"killed": 60, "survived": 55}
+assert sum(w["mutants_run"] for w in run["workers"]) == len(run["mutants"]) == 115
+assert all(not m["reused_from"] for m in run["mutants"])
+assert sum(m["site"]["file"] == site for m in run["mutants"]) == 1
+assert all(w["closing_baseline_passed"] is None for w in run["workers"])
+for worker in (1, 2):
+    tree = Path(f"review-work/faults/w{worker}/tree")
+    for p in Path("review-work/source/src").rglob("*.py"):
+        assert (tree / p.relative_to("review-work/source")).read_bytes() == p.read_bytes()
+print("review-plan timeout, void after 115 mutations, restored both worker trees, no final plan")

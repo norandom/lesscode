@@ -1,6 +1,6 @@
 # I2 · Freeze the Python comparison · 2026-12-17 UTC
 
-Use the [limits](limits.md), [R303](../2026-12-16/14-ordinary-checked-steps.md),
+Use the [limits](limits.md), [R303](../../2026-12-16/14-ordinary-checked-steps.md),
 [27 inputs](inputs.sha256), [runtime pins](tools.sha256) and
 [installed Python source digest](python.sha256). No source or test
 change inside the retained histories. The equivalent control commits
@@ -11,7 +11,7 @@ and the actual revision for each receipt. Use fresh work per check.
 ## Independent observations
 
 The [controller](study.py) runs the unchanged test command with
-pytest-xdist and the [R300 observer](../2026-12-16/uls-b/sources.tar.xz)
+pytest-xdist and the [R300 observer](../../2026-12-16/uls-b/sources.tar.xz)
 with and without profiling. For each case compare both outputs.
 Record start, size, result or exception and cursor in order. Verify
 the profiling trace at entry to unsign. Demand the same BadSignature

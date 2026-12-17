@@ -1,7 +1,7 @@
 # I1 · Python caller state · 2026-12-17 UTC
 
 Begin setup at 07:20 UTC. End execution by 07:50 UTC. Follow
-[R303](../2026-12-16/14-ordinary-checked-steps.md) and the
+[R303](../../2026-12-16/14-ordinary-checked-steps.md) and the
 [gate](../../../../.kiro/specs/unified-language-support/prototype-gate.md#reading-execution-evidence--2026-12-16).
 Test the existing Python workflow on itsdangerous Serializer.load.
 Can an ordinary attempt retain the project test outcome, caller
