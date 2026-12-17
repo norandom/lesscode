@@ -1,0 +1,4 @@
+ed5690a1b60ce7b83e176ce692793cff603d50f4dd95d1ebec288bbd049af6b3  source/native/src/entry.rs
+7cb63fbfd00e92bf849368028bd3c6953a31eba02f9f8df36303b068ccb8f5df  source/native/src/cli_deconvolute.rs
+64583cd0e436894b21daff9cc306a113b15d759610a9606a7abae2c7ddde35f7  source/native/Cargo.lock
+2a49dd0a544eeb3665fb6a2f3cc8169cd8854176b74b2c86a2735b4586d769b1  source/native/packs/javascript.json
