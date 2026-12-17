@@ -1,16 +1,19 @@
 # Unified language support · Remaining work bundle
 
-**After [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) · 2026-12-17 · Revise.**
-Only the [requirements](spec.json) have phase approval. The owner
-authorized the isolated parser evaluation. All four [gate questions](prototype-gate.md#current-disposition)
-retain open conditions. No language has demonstrated the full installed workflow.
+**After [R319](../../../docs/research/2026-12-17/11-entry-selection.md) · 2026-12-17 · Revise.**
+Only the [requirements](spec.json) have phase approval. The isolated
+parser and selection trials changed no production files. All four
+[gate questions](prototype-gate.md#current-disposition) retain open
+conditions. No language has demonstrated the full installed workflow.
 
-**A · The parser is viable. Component selection still needs evidence.**
-The existing driver can use a separate JavaScript grammar without
-changing the other four sampled CLI paths. It silently accepted an
-unrepresented static import and a nested package conflict. Retain
-these as negative controls. Withhold adoption while those conditions
-can yield an unsupported coverage claim.
+**A · Preserve package ownership when a scope narrows.**
+The disposable check caught the original launcher and conflict.
+It lost the parent manifest when measurement started in a child
+directory. It also missed a default import with no other sites.
+The [selection decision](design.md#selection-and-compatibility)
+requires a reviewed repository context shared by the commands,
+with module dependencies recorded separately from mutation sites.
+Retain both failures alongside the passing R318 controls.
 
 ## One bundle, four decisions
 
@@ -116,7 +119,7 @@ defer adopting the copied rule set.
 
 | Decision | Evidence sufficient for design | Why the full gate stays open |
 | --- | --- | --- |
-| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | The trial missed an essential import and a package conflict. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
+| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | A narrower measurement lost the manifest and a default import passed empty. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
 | B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | The observer assumes the exact launcher and emitted statement. Static test leads cannot prove execution. The other targets still need the controls above. |
 | C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | A fresh checkout needs an independent source of the current attempt. Recommend a new local check when that selection is absent. Accepting a transferred selection requires agreement on who supplies it and how to verify freshness. |
 | D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | The installed paths, execution identity, migration and platform evidence depend on the unresolved A–C contracts. |

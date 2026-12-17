@@ -2,8 +2,14 @@
 
 ## Current design question
 
-**Group 237 · 2026-12-17.** The [entry selection protocol](../../../docs/research/2026-12-17/uls-entry/protocol.md)
-checks the R318 omissions across three native commands.
+**Group 237 closed · revise · 2026-12-17.** [R319](../../../docs/research/2026-12-17/11-entry-selection.md)
+completed the [entry selection protocol](../../../docs/research/2026-12-17/uls-entry/protocol.md).
+Keep the original static launcher, emitted and missing copies, nearest
+manifest, extension overrides and the three command checks. Preserve
+the [additional challenges](../../../docs/research/2026-12-17/uls-entry/challenge.md).
+Require the same package evidence after narrowing a measured scope.
+Exercise imports both with and without a binding independently of the
+number of mutation sites.
 
 ## Independent JavaScript
 

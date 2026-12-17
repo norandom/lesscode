@@ -116,6 +116,12 @@ unsupported. Keep the driver free of project identifiers and target rules.
   targets and source roles as data. Use explicit language selection with
   the nearest applicable configuration. Surface contradictory evidence
   with file locations. A successful parse cannot break a tie.
+- Derive package ownership within the reviewed repository once.
+  A narrower file list or measurement root must retain the applicable
+  ancestor manifest. Bind its path, content and nested overrides to
+  the reviewed snapshot. If that context is unavailable, report the
+  affected files and withhold the dependent result. Do not search
+  beyond the authorized repository to fill the gap.
 - For `.js`, consider package boundaries and module mode. Keep `.mjs`,
   `.cjs`, `.jsx`, `.mts`, `.cts`, `.tsx` and `.pyi` distinct in the
   matrix. Link authored and emitted files by verified build evidence.
@@ -127,6 +133,10 @@ unsupported. Keep the driver free of project identifiers and target rules.
   resolved crossing or an explicit gap even when it has zero mutation
   sites. Keep syntax results available separately. Refuse component
   coverage when evidence conflicts or an essential edge is missing.
+- Track side-effect, default, namespace and named imports as module
+  dependencies. Record their locations and unresolved targets even
+  when no function calls or mutation sites exist. Keep a computed
+  target open. Matching bin bytes alone do not prove execution.
 - Preserve the existing Python discovery form, its 100-file bound,
   deterministic ordering, ambiguity handling and stale snapshot check.
   In the extended form report the roots, per-component and total limits,
@@ -626,6 +636,7 @@ The following design-specific questions remain subject to the gate.
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
 | [Group A](validation-plan.md) found the four names repeated in CLI dispatch, a narrower discovery choice and exact stored pack names. | Derive the CLI name list and diagnostic from the registry. Keep aliases at the CLI boundary. Check operation eligibility separately and preserve stored identities. | CLI, configuration, steps, help and diagnostics |
+| [R319](../../../docs/research/2026-12-17/11-entry-selection.md) lost a parent manifest when the scope narrowed. A default import passed empty. | Carry reviewed package context into every command. Derive module edges separately from site counts. | Selection, inventory and integration |
 | [R318](../../../docs/research/2026-12-17/10-independent-javascript.md) passed an empty launcher analysis and incompatible module context. The four-pack assertion failed. | Require entry and package evidence independently of syntax. Test the exact approved pack set and model fixtures when migrating. Preserve the error-message control. | Selection, integration and migration |
 | [R299](../../../docs/research/2026-12-16/10-language-alignment-inventory.md) found a rejected TypeScript export and competing targets for a single mixed import. | Retain the full failing scope as a grammar control. Require module-aware binding evidence separate from name edges. Withhold JavaScript and dialect qualification. | Selection, adapters, review and reports |
 | [R300](../../../docs/research/2026-12-16/11-bindings-and-effects.md) reproduced six equal errors with different state. A single observed dispatch missed an alternative in each language. | Keep direct bindings, observed providers and unresolved choices separate. Require the caller-visible state after an error and evidence of the preceding write. Manual probes leave 9.6 and 9.7 open. | Resolution, observation, qualification |

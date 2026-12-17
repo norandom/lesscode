@@ -8,7 +8,9 @@ have owner approval. No production tasks have been generated.
 The [compiler and crossing](#compiler-and-crossing) study linked
 the authored handler to the observed bytes and exposed an argument
 change before the same error. The [JavaScript experiment](#independent-javascript)
-admitted a separate pack in isolation. Component selection remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+admitted a separate pack in isolation. The [entry check](#entry-selection)
+lost the applicable manifest when measurement started in a child
+directory. Component selection remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 closed the [bounded question](validation-plan.md#selecting-a-repeated-check).
 The [disposable build](#repeated-checks) distinguished two successful
 checks of the same revision. Delivery of the current selection and
@@ -18,7 +20,7 @@ below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
-| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). [Isolated JS admission](#independent-javascript) worked. Module conflicts, static entry coverage and discovery beyond Python remain open. |
+| A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). [Isolated JS admission](#independent-javascript) worked. [The selection check](#entry-selection) missed a parent package and a default import. Discovery beyond Python remains open. |
 | B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
 | C · Ordinary changes | The [criterion](#ordinary-criterion) caught the fault. The [prototype](#observation-publication) checked the pair and [selected a local run](#repeated-checks). Establish the selection independently in a new checkout and bind the actual execution and inputs. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
@@ -501,6 +503,22 @@ ES exports passed under conflicting module settings. Keep the
 [adoption decision](remaining-work.md#javascript-dependency-decision)
 separate from grammar availability. No new installed support, design
 approval or production dependency follows.
+
+## Entry selection
+
+[R319](../../../docs/research/2026-12-17/11-entry-selection.md)
+closed group 237 at **revise** on 2026-12-17. One check in the
+disposable CLI reported the static launcher and package conflict
+before analysis, measurement or mutation. All 20 R318 command
+results matched. All 36 new cases repeated. The original pack-count
+test still failed. Costs fit the trial limits.
+
+Two additional cases rule out adoption. Starting measurement below
+the manifest changed a conflict into success. An isolated default
+import passed with no sites or gaps. Retire lookup bounded by each
+command's input directory. Require [reviewed package context](design.md#selection-and-compatibility)
+and explicit module dependencies for imports with or without bindings.
+No installed support or phase change follows.
 
 ## Evidence to freeze before execution
 

@@ -21,7 +21,10 @@ The [phase record](spec.json) is at provisional design. The
 **revise**. The [command crossing](prototype-gate.md#compiler-and-crossing)
 exposed an argument change before the same error. The [isolated JavaScript trial](prototype-gate.md#independent-javascript)
 admitted the grammar and pack but missed a static import and a
-module conflict. Production adoption remains open. A [repeated check](validation-plan.md#selecting-a-repeated-check)
+module conflict. The [entry check](prototype-gate.md#entry-selection)
+caught both, but narrowing the measurement root lost the package
+context. A default import also passed empty. Production adoption
+remains open. A [repeated check](validation-plan.md#selecting-a-repeated-check)
 displaced an earlier result on the same revision. A fresh clone
 needed the [selected run](design.md#selecting-a-repeated-check)
 supplied separately. Its delivery and the origin of the observation

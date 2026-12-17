@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R318 A separate JavaScript grammar passed an empty launcher (2026-12-17)
+## Latest · R319 Narrowing a measurement hid the package conflict (2026-12-17)
+
+The [entry selection trial](2026-12-17/11-entry-selection.md)
+caught both earlier failures. Measuring below the parent manifest
+changed the answer. A default import also passed with zero sites.
+The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#entry-selection)
+retains both cases and rejects package lookup bounded by each command.
+
+## R318 A separate JavaScript grammar passed an empty launcher (2026-12-17)
 
 The [isolated build](2026-12-17/10-independent-javascript.md)
 preserved all 16 earlier four-language CLI answers. The pack missed a
