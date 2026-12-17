@@ -157,13 +157,13 @@ both audits ran. The build succeeded on its first attempt. The
 compile-fix allowance cannot be used to change a working generator
 after it interferes with a specimen.
 
-**Recommended next scope.** Keep the five-language minimum. Test
+**Approved on 2026-12-17 for one separate trial.** Keep the five-language minimum. Test
 whether each probe can obtain its local references from declarations
 in scope, refusing ambiguous or missing bindings before application.
 Require the original, renamed and shadowed cases and preserve the
 existing fault controls. Avoid adding language servers or accepting
-a per-edit template. This requires a separate bounded build and trial
-beyond the closed allocation. No dependency adoption, design approval
+a per-edit template. Use the [local reference protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)
+with a separate allocation. No dependency adoption, design approval
 or implementation follows from this evaluation.
 
 ## How to advance

@@ -588,6 +588,13 @@ tests but broke the generated Python, Java and Rust probes. Stop those
 paths. Require a declaration in scope for every inserted reference or
 report a gap before application. The approved trial is closed.
 
+## Local references
+
+Group 247 · Owner approved a separate bounded evaluation on 2026-12-17.
+The [protocol](../../../docs/research/2026-12-17/uls-locals/protocol.md)
+fixes the five declaration roles, controls, costs and stop conditions.
+The preceding study remains closed.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
