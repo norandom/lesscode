@@ -2,8 +2,13 @@
 
 ## Current design question
 
-**Group 231 · 2026-12-17.** Compare an enclosing error with separate
-evidence from the signer generator under the [bounded protocol](../../../docs/research/2026-12-17/uls-yields/protocol.md).
+**Group 231 closed · revise · 2026-12-17.** [R313](../../../docs/research/2026-12-17/05-signer-yields.md)
+compared the enclosing error with separate evidence from the signer
+generator. The [bounded comparison](../../../docs/research/2026-12-17/uls-yields/protocol.md)
+preserved the earlier histories and caught two additional omissions.
+[Manual setup](../../../docs/research/2026-12-17/uls-yields/continuation.md)
+was required. See the [decision](prototype-gate.md#signer-generator).
+No further run is scheduled.
 
 ## Python signer comparison
 

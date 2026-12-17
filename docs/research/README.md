@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R312 The successful fallback looked unused (2026-12-17)
+## Latest · R313 A generator yield identified the successful fallback (2026-12-17)
+
+The [signer generator study](2026-12-17/05-signer-yields.md)
+detected the missing first call even after the enclosing error
+and first yield disappeared. The surviving yield came from the
+fallback site. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition)
+limits the finding to the reviewed Python loop.
+
+## R312 The successful fallback looked unused (2026-12-17)
 
 The [signer comparison](2026-12-17/04-python-signer-attempts.md)
 found two differently configured receivers calling the same method

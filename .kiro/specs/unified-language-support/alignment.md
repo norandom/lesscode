@@ -160,6 +160,12 @@ defeated the reader's explanation of which succeeded. Receiver
 coverage and ordinary integration remain open. No other language
 or platform gained evidence.
 
+**Generator evidence · 2026-12-17.** [R313](../../../docs/research/2026-12-17/05-signer-yields.md)
+distinguished the primary and fallback yield sites under controlled
+trace loss. The Python study covers one reviewed retry loop in
+research. Ordinary observation, wider receiver coverage, other
+languages and installed qualification remain open.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

@@ -5,19 +5,19 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [Python signer comparison](../../../docs/research/2026-12-17/04-python-signer-attempts.md)
+The [generator comparison](../../../docs/research/2026-12-17/05-signer-yields.md)
 closed the [bounded question](validation-plan.md#current-design-question).
-Keep the [observed order and receiver settings](design.md#python-signer-attempts).
-A shortened trace made the reader describe a successful fallback
-as unused. Reject that inference. No ordinary provider or new
-language qualification follows.
+Keep the [producer and caller evidence](design.md#python-signer-attempts)
+for the reviewed Python loop. Both hooks share the worker. They
+cannot establish completeness on their own. No ordinary provider
+or new language qualification follows.
 Use the [phase rules](agent-routing.md) when resuming. Dated entries
 below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
-| B · Binding and effects | [Call positions](#python-call-positions) and [worker evidence](#python-signer-attempts) distinguish observed choices. A missing call can still hide which receiver succeeded. Establish the attempted choices or report the affected gap through the ordinary path. |
+| B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
 | C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
@@ -393,6 +393,24 @@ Require evidence independent of the recorded count before identifying
 an unused choice. A passing test and an open overall decision cannot
 justify a claim about a missing call. The external collector and
 fixture expectations leave the ordinary workflow unqualified.
+
+## Signer generator
+
+[R313](../../../docs/research/2026-12-17/05-signer-yields.md)
+tested criteria 4.1–4.3, 5.1–5.4, 6.3, 8.2 and 9.5–9.7. The
+enclosing error contradicted R312's shortened history. After the
+error was also lost, the generator's separate yield count exposed
+the omission. When the primary yield disappeared too, the surviving
+yield still identified the fallback. All 66 intact comparisons and
+the earlier adverse controls held. Ten new controls returned gaps
+with the test outcome preserved. Two audits agreed. Build and input
+staging required intervention.
+
+Keep **revise**. The single-key, single-fallback comparison relies
+on reviewed source positions and a known retry rule. A separate
+hook provides a check on method tracing within this worker. It
+cannot rule out common failures, establish which other receivers
+are reachable or qualify ordinary integration.
 
 ## Evidence to freeze before execution
 

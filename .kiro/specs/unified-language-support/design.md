@@ -387,6 +387,18 @@ When a missing attempt could change the explanation, retain the
 observed calls, mark the affected receiver choice unverified and
 keep the independent test result.
 
+[R313](../../../docs/research/2026-12-17/05-signer-yields.md)
+identified two different yields in the reviewed retry loop. Check
+the enclosing error against observed failed attempts first. When
+an exclusion depends on which attempt ran, retain the source of
+the selected receiver as well as the method it entered. For this
+one-key case, match the producer's yield site and receiver settings
+to the observed call and check the enclosing return. Only a
+demonstrated early success justifies excluding the fallback.
+Bind the positions and retry conditions to the reviewed version.
+If the evidence is absent, inconsistent or outside those conditions,
+keep the choice open and retain the independent test result.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -559,6 +571,7 @@ The following design-specific questions remain subject to the gate.
 | [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md) preserved the solver obligation but three complete previews missed the time target. | Release coverage independently. Require exact job identities before claiming equal scope. | Planning and checking |
 | [R311](../../../docs/research/2026-12-17/03-python-call-sites.md) observed a different helper with equal public results and four signer definitions with one sampled receiver. | Keep the exact use, static target, observed target and unresolved receiver choices separate. Require a diagnostic on incomplete evidence. | Resolution, observation and checking |
 | [R312](../../../docs/research/2026-12-17/04-python-signer-attempts.md) lost a failed call and misidentified the successful fallback. | Retain ordered exits and settings. Withhold an exclusion based solely on the observed count. | Observation, checking and reporting |
+| [R313](../../../docs/research/2026-12-17/05-signer-yields.md) identified a surviving fallback yield after the caller lost both a call and its error. | Check the origin of the receiver and the stopping condition within the reviewed loop. Preserve shared worker limitations. | Observation and checking |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
