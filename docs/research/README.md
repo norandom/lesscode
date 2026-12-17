@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R319 Narrowing a measurement hid the package conflict (2026-12-17)
+## Latest · R320 The parent package survived a narrower measurement (2026-12-17)
+
+The [shared review](2026-12-17/12-shared-review.md) retained the conflict
+and refused stale manifests. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-review)
+keeps the authority of the review open.
+
+## R319 Narrowing a measurement hid the package conflict (2026-12-17)
 
 The [entry selection trial](2026-12-17/11-entry-selection.md)
 caught both earlier failures. Measuring below the parent manifest

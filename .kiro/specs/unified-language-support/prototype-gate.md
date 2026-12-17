@@ -520,6 +520,15 @@ command's input directory. Require [reviewed package context](design.md#selectio
 and explicit module dependencies for imports with or without bindings.
 No installed support or phase change follows.
 
+## Shared review
+
+[R320](../../../docs/research/2026-12-17/12-shared-review.md) closed
+group 238 at **revise**. A stable repository boundary and import
+locations caught both R319 misses. The 13 focused tests passed with
+exact pack membership in the disposable build. Keep the opt-in
+snapshot separate from an independently established plan. The
+review does not prove complete discovery or binding.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
