@@ -1,0 +1,6 @@
+     Locking 1 package to latest compatible version
+      Adding tree-sitter-javascript v0.25.0
+exactly one new package, existing versions unchanged
+tree-sitter-javascript v0.25.0
+└── ast-grep-language v0.51.0
+    └── lesscode-core v2.5.1 (/trial/source/native)
