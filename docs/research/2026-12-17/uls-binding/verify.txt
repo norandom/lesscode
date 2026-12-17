@@ -1,0 +1,8 @@
+original ['f.read()', 'self.loads(f.read(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+repeat ['f.read()', 'self.loads(f.read(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+equivalent ['f.read()', 'self.loads(f.read(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+fault ['f.getvalue()', 'self.loads(f.getvalue(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+protected ['f.getvalue()', 'self.loads(f.getvalue(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+repair ['f.read()', 'self.loads(f.read(), salt)', 'want_bytes(s)', 'signer.unsign(s)'] 4
+alias ['f.read()', 'self.loads(f.read(), salt)', 'convert(s)', 'signer.unsign(s)'] 4
+42 commands, 14743485494 ns

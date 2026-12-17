@@ -1,0 +1,19 @@
+original [29, 3, 3, 3] ['reference only', 'reference only', 'reference only', 'reference only']
+stale-snapshot blocked stale snapshot
+stale-attempt blocked stale attempt
+use-span blocked use span
+order blocked order
+missing-state blocked missing state
+missing-runtime blocked missing runtime
+repeat [29, 3, 3, 3] ['open dispatch', 'open dispatch', 'open dispatch', 'binding conflict']
+repeat non-test ns 490952589
+equivalent [29, 3, 3, 3] ['open dispatch', 'open dispatch', 'open dispatch', 'binding conflict']
+equivalent non-test ns 580527535
+fault [0, 0, 0, 0] ['refuse difference', 'refuse difference', 'refuse difference', 'refuse difference']
+fault non-test ns 514452903
+protected [0, 0, 0, 0] ['refuse difference', 'refuse difference', 'refuse difference', 'refuse difference']
+protected non-test ns 564751626
+repair [29, 3, 3, 3] ['open dispatch', 'open dispatch', 'open dispatch', 'binding conflict']
+repair non-test ns 530969953
+alias [29, 3, 3, 3] ['open dispatch', 'open dispatch', 'open dispatch', 'binding conflict']
+alias non-test ns 560266521
