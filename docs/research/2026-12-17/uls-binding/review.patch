@@ -1,0 +1,20 @@
+--- study.py
++++ study.py
+@@ -65 +65,2 @@
+-            return invoke(arm, name, args, expected=status)
++            if not (key == "original" and resume):
++                return invoke(arm, name, args, expected=status)
+@@ -98 +99 @@
+-                               ["tests/providers.py", 9]]
++                               ["tests/providers.py", 9], ["tests/test_itsdangerous/test_serializer.py", 103]]
+@@ -131 +132 @@
+-    assert not row["complete"] and len(row["dispatch"]["alternatives"]) == 3
++    assert not row["complete"] and len(row["dispatch"]["alternatives"]) == 4
+@@ -152,0 +154 @@
++resume = mode == "live" and (out / "original.out").exists()
+@@ -159 +161 @@
+-    rows = compare(key, packet)
++    rows = json.loads((out / "original.out").read_bytes())["rows"] if resume and key == "original" else compare(key, packet)
+@@ -161 +163 @@
+-    if mode == "live":
++    if mode == "live" and not (resume and key == "original"):

@@ -1,0 +1,8 @@
+Thu Dec 17 13:16:04 UTC 2026
+Traceback (most recent call last):
+  File "/kit/study.py", line 160, in <module>
+    check(key, arm, packet, rows)
+  File "/kit/study.py", line 97, in check
+    assert names["unsign"] == [["src/itsdangerous/signer.py", 244], ["src/itsdangerous/timed.py", 72],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
