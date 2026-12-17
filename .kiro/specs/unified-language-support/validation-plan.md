@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 239 · 2026-12-17.** The [local recheck protocol](../../../docs/research/2026-12-17/uls-recheck/protocol.md)
+checks whether a fresh checkout can establish the current attempt.
+
+## Shared review
+
 **Group 238 closed · revise · 2026-12-17.** The [reviewed inventory protocol](../../../docs/research/2026-12-17/uls-snapshot/protocol.md)
 checks package context, imports and compatibility across commands.
 
