@@ -1,0 +1,6 @@
+Python 3.11.2
+git version 2.39.5
+Linux x86_64
+62675881c02a3301cae5e2512b5a8acb1615534785b4c9d88d0d0e8b389dee52  tools/core
+6d972cf21be56fe3c947ab6ba257ff8d08c342dd2714442986791bd9a6dfabfe  /usr/bin/python3
+03d12da0be2881104acf9b1be071b4de959efe6a9434d29dfff4ed903c78cab1  -
