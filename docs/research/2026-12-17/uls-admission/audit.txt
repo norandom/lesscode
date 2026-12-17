@@ -1,0 +1,6 @@
+base related calls 18 differences []
+equivalent related calls 18 differences []
+fault related calls 18 differences [[2, 'public'], [3, 'public'], [4, 'public']]
+name related calls 18 differences [[2, 'public'], [4, 'state only']]
+repair related calls 18 differences []
+rebound detached, missing refused, same-output substitution detected

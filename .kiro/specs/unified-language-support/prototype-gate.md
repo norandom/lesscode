@@ -5,8 +5,11 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
-closed the [bounded question](validation-plan.md#current-design-question).
+The [compiler and crossing](#compiler-and-crossing) study linked
+the authored handler to the observed bytes and exposed an argument
+change before the same error. The [JavaScript dependency decision](remaining-work.md#javascript-dependency-decision)
+remains open. The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+closed the [bounded question](validation-plan.md#selecting-a-repeated-check).
 The [disposable build](#repeated-checks) distinguished two successful
 checks of the same revision. Delivery of the current selection and
 the origin of the observation remain open. No language qualification follows.
@@ -463,6 +466,24 @@ The controller needed two interventions. The new support measured
 431 lines against 440, or 447 when counting copied continuation lines
 as additions. Keep the delivery, execution identity and unattended
 cost questions open. No production path or platform qualified.
+
+## Compiler and crossing
+
+[R317](../../../docs/research/2026-12-17/09-binding-the-command.md) closed
+group 235 on 2026-12-17 at **revise**. The project compiler
+distinguished two implementations and associated 18 test calls
+with the selected body. The command delivered a changed argument
+before the same exception. A changed handler produced the same
+nominal output. Both differences were observable. The five builds
+passed the same upstream suite. The 160 new executable lines including edits
+fit the 180-line budget. Counting 21 replay lines gives 181.
+The combined harness grew. Do not claim a cost improvement.
+
+Keep the [crossing checks](design.md#mixed-components) separate from
+structural discovery, independent grammar admission and proof of
+the files the test runner executed. The external checker recognizes
+specific launcher text. Do not adopt it as an ordinary adapter.
+Retain the unresolved structural export and native publication gaps.
 
 ## Evidence to freeze before execution
 

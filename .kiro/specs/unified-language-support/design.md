@@ -295,7 +295,15 @@ process state and the response uses stdout and exit. Record caller
 intent before any normalization and the received values before handler
 conversion. Associate the source with the executable bytes and record
 any observer changes separately. Check the uninstrumented outcome too.
-These are proposed checks. The research hook needed known source text.
+[R317](../../../docs/research/2026-12-17/09-binding-the-command.md) linked
+the command's call to its authored implementation and test leads
+using the project compiler at test time. Preserve three distinct
+facts. A test refers to the same body, the runner loaded particular
+bytes, and a call actually occurred. Rebinding can invalidate the
+first, and an output-preserving substitution can invalidate the
+second. Compare the received arguments even when exceptions match.
+The research hook needed known source text. The structural driver
+still needs its own answer for the type-only export.
 
 ### Executed files
 
@@ -636,6 +644,9 @@ The following design-specific questions remain subject to the gate.
 | A collection of single-language checks cannot prove a crossing. A real project might lack independent observability. | Require an actual witness across both endpoints. Keep the crossing open when either side is missing. | Qualification and release claims |
 
 ## Readiness and outstanding decisions
+
+See the [dependency review](remaining-work.md#javascript-dependency-decision)
+and [combined disposition](remaining-work.md#bundle-disposition).
 
 The common record format, JavaScript dependency delta, real target
 selection, available observers and added cost remain to be tested.

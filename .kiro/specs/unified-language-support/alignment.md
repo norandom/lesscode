@@ -128,8 +128,8 @@ assigning implementation tasks.
 | Target | Demonstrated in the selected projects | Next evidence needed |
 | --- | --- | --- |
 | Python | Discovery resolved an import and retained an unresolved signer call. An added cursor assertion caught the fault. The reviewed planner classified all eight files as unsupported. | Connect the observed cursor and signer alternatives to the same attempt as the tests. Keep a missing observation open. |
-| TypeScript | Worker experiments distinguished compiler output and actual execution. A passing check could still run different test bytes. | Establish originating build and execution identity in the ordinary workflow and cover the rejected type export. |
-| JavaScript | External checks observed a real launcher crossing. Native pack selection refused. | Demonstrate an independent grammar and pack on JavaScript source and an extensionless entry before relying on a mixed check. |
+| TypeScript | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) linked compiler emit to handler bytes and 18 static test calls. A passing check could still run different test bytes. | Establish originating build and execution identity in the ordinary workflow and cover the rejected type export. |
+| JavaScript | The external launcher check caught a changed argument before an unchanged exception. Native pack selection refused. | Demonstrate an independent grammar and pack on JavaScript source and an extensionless entry before relying on a mixed check. |
 | Java | A manual regression exposed the changed reader position. The unprotected check exceeded its budget. | Separate overloaded declarations from runtime dispatch and obtain a bounded judgment on the edit. |
 | Rust | A mutation warning and a separate regression exposed different aspects of the change. SG56 retains its reviewed scope. | Associate the partial write with its input and error. Verify that shared routing preserves the existing solver obligation. |
 

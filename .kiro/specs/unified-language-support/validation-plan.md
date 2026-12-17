@@ -2,13 +2,17 @@
 
 ## Current design question
 
-**Group 235 · 2026-12-17.** The [compiler and crossing protocol](../../../docs/research/2026-12-17/uls-admission/protocol.md)
-checks the handler binding and a write preceding an unchanged error.
-
-## Selecting a repeated check
-
 The [remaining work bundle](remaining-work.md) groups the open
 decisions by dependency and maps them to the approved criteria.
+
+**Group 235 closed · revise · 2026-12-17.** [R317](../../../docs/research/2026-12-17/09-binding-the-command.md)
+completed the [compiler and crossing protocol](../../../docs/research/2026-12-17/uls-admission/protocol.md).
+Retain the same-named implementation, test detachment, type-only
+export, changed argument before the same error and substituted
+handler with the same output. Verify the [dependency decision](remaining-work.md#javascript-dependency-decision)
+before attempting independent JavaScript admission.
+
+## Selecting a repeated check
 
 **Group 234 closed · revise · 2026-12-17.** [R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 tested the [selection protocol](../../../docs/research/2026-12-17/uls-selection/protocol.md).

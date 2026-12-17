@@ -1,6 +1,6 @@
 # Unified language support · Remaining work bundle
 
-**After [group 234](../../task_234_handover.md) · 2026-12-17 · Revise.**
+**After [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) · 2026-12-17 · Revise.**
 The [phase record](spec.json) shows approval for the requirements alone.
 The [gate](prototype-gate.md#current-disposition) still has four open
 questions. No language has demonstrated the full installed workflow.
@@ -89,6 +89,45 @@ and SG56. Show that structural operations work without project runtimes
 and that a missing toolchain blocks only dependent checks. Report whole
 replacement cost, dependency changes and regressions separately from
 behavioural evidence and [platform verification](design.md#testing-strategy).
+
+## JavaScript dependency decision
+
+**Recommend an isolated evaluation only.** The [manifest](../../../native/Cargo.toml)
+pins ast-grep-language 0.51.0 with four grammars. Its published
+Cargo manifest offers tree-sitter-javascript 0.25.0 as an optional
+dependency. The 2026-12-17 source review checked the [crate](https://static.crates.io/crates/tree-sitter-javascript/tree-sitter-javascript-0.25.0.crate)
+against the [registry index](https://index.crates.io/tr/ee/tree-sitter-javascript).
+Its SHA-256 is `68204f2abc0627a90bdf06e605f5c470aa26fdcb2081ea553a04bdad756693f5`.
+The MIT distribution includes the C parser and scanner. Its Rust
+build script uses cc with C11. The normal tree-sitter-language 0.1
+and build cc 1.2 requirements admit the [locked](../../../native/Cargo.lock)
+0.1.9 and 1.10.0 respectively. The tree-sitter 0.25.8 dependency
+is for the grammar's own development. Expect one additional package.
+Resolution, compilation, size, grammar identity and behaviour remain
+unverified. No feature or lock changed.
+
+The [dependency rule](../../steering/tech.md#language-support--2026-12-16)
+requires a decision before enabling the parser. If authorized,
+compare a disposable export against the four-pack baseline on the
+existing JavaScript package, the extensionless bin and identical
+JS and TS text. Include conflicting evidence, unavailable grammar,
+unchanged four-language results and the rejected TS export. Review
+the actual dependency delta and pack separately before adoption.
+Deferral leaves 2.2 and mixed qualification open.
+
+## Bundle disposition
+
+| Decision | Evidence sufficient for design | Why the full gate stays open |
+| --- | --- | --- |
+| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | The parser choice is pending. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
+| B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | The observer assumes the exact launcher and emitted statement. Static test leads cannot prove execution. The other targets still need the controls above. |
+| C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | A fresh checkout needs an independent source of the current attempt. Recommend a new local check when that selection is absent. Accepting a transferred selection requires agreement on who supplies it and how to verify freshness. |
+| D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | The installed paths, execution identity, migration and platform evidence depend on the unresolved A–C contracts. |
+
+Retain the five-language minimum. The external probes inform the
+design but cannot support its approval. Repeating the same controls
+would leave the open questions unchanged. No production task plan
+or change to the approved scope follows from this review.
 
 ## How to advance
 

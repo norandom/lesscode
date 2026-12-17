@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R316 A second check displaced the first on the same commit (2026-12-17)
+## Latest · R317 A command changed an argument before the same error (2026-12-17)
+
+The [compiler and launcher study](2026-12-17/09-binding-the-command.md)
+linked 18 test calls to the selected implementation. The actual
+argument changed despite matching exceptions. A substituted handler
+also kept the same nominal output. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#compiler-and-crossing)
+retains both controls and leaves installed coverage open.
+
+## R316 A second check displaced the first on the same commit (2026-12-17)
 
 The [repeated repair](2026-12-17/08-selecting-a-check.md) produced
 two valid pairs. Both publication commands rejected the older one.
