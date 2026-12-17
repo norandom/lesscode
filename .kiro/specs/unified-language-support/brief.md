@@ -11,16 +11,17 @@ and where it ran out of evidence.
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
-· [Current evidence](../../../docs/research/2026-12-17/07-observation-publication.md)
+· [Current evidence](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 
 ## Current decision
 
 The [phase record](spec.json) is at provisional design. The
 [prototype gate](prototype-gate.md#current-disposition) remains
-**revise**. A [disposable build](validation-plan.md#current-design-question)
-rejected substituted observations at record and guard. The
-[publication design](design.md#ordinary-criterion) still needs to
-identify the execution that produced the report. Retain the earlier
+**revise**. A [repeated check](validation-plan.md#current-design-question)
+displaced an earlier result on the same revision. A fresh clone
+needed the [selected run](design.md#selecting-a-repeated-check)
+supplied separately. Its delivery and the origin of the observation
+remain open. Retain the earlier
 [planning decision](design.md#reviewed-planning-decision).
 Follow the [phase rules](agent-routing.md)
 and review open design gaps before selecting further work.

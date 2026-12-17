@@ -2,8 +2,13 @@
 
 ## Current design question
 
-**Group 234 · 2026-12-17.** Test repeated checks of one candidate
-under the [selection protocol](../../../docs/research/2026-12-17/uls-selection/protocol.md).
+**Group 234 closed · revise · 2026-12-17.** [R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+tested the [selection protocol](../../../docs/research/2026-12-17/uls-selection/protocol.md).
+Keep the two successful checks on the same commit, a failed retry,
+the independent clone and missing or stale selections as controls.
+Both local decisions held. Transfer was explicit and the controller
+needed two interventions. Review the [remaining decisions](prototype-gate.md#current-disposition)
+before choosing another question.
 
 ## Observation publication
 

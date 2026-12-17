@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R315 Record and guard rejected substituted observations (2026-12-17)
+## Latest · R316 A second check displaced the first on the same commit (2026-12-17)
+
+The [repeated repair](2026-12-17/08-selecting-a-check.md) produced
+two valid pairs. Both publication commands rejected the older one.
+A new clone needed a separate selection. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#repeated-checks)
+keeps delivery of that selection and the origin of the observation open.
+
+## R315 Record and guard rejected substituted observations (2026-12-17)
 
 The [disposable native build](2026-12-17/07-observation-publication.md)
 rejected all 11 committed changes to the repair and preserved the

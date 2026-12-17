@@ -5,11 +5,11 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [publication study](../../../docs/research/2026-12-17/07-observation-publication.md)
+The [repeated repair](../../../docs/research/2026-12-17/08-selecting-a-check.md)
 closed the [bounded question](validation-plan.md#current-design-question).
-The [disposable build](#observation-publication) rejected substituted
-evidence for the declared comparison. The origin of the observation
-and identity of the run remain open. No language qualification follows.
+The [disposable build](#repeated-checks) distinguished two successful
+checks of the same revision. Delivery of the current selection and
+the origin of the observation remain open. No language qualification follows.
 Use the [phase rules](agent-routing.md) when resuming. Dated entries
 below record prior decisions. They do not form a queue.
 
@@ -17,7 +17,7 @@ below record prior decisions. They do not form a queue.
 | --- | --- |
 | A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
 | B · Binding and effects | [The generator](#signer-generator) distinguished attempts missed by the [earlier worker check](#python-signer-attempts). Establish the supported scope and carry the observed choices or affected gap through the ordinary path. |
-| C · Ordinary changes | The [declared criterion](#ordinary-criterion) caught the fault. The [prototype](#observation-publication) checked the evidence against the verdict. Establish which execution produced the observations and bind all required inputs to it. |
+| C · Ordinary changes | The [criterion](#ordinary-criterion) caught the fault. The [prototype](#observation-publication) checked the pair and [selected a local run](#repeated-checks). Establish the selection independently in a new checkout and bind the actual execution and inputs. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -446,6 +446,23 @@ revision cannot identify a particular execution. Requirement 8.2
 still needs the actual build, pack, grammar, adapter, tests and
 observations tied to that attempt. These controls do not establish
 full migration under 8.3, transfer or an installed path.
+
+## Repeated checks
+
+[R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+closed group 234 on 2026-12-17 at **revise**. Two checks of one
+repair produced the same observations. Both publication commands
+rejected the older intact pair under the second selection. Even a
+retry stopped at setup invalidated the earlier success. A missing
+report now left the obligation open without blaming a command
+that exited zero. Seven historical publication pairs stayed unchanged.
+
+The [selection rule](design.md#selecting-a-repeated-check) worked
+locally with serial writers. A clean clone required explicit transfer.
+The controller needed two interventions. The new support measured
+431 lines against 440, or 447 when counting copied continuation lines
+as additions. Keep the delivery, execution identity and unattended
+cost questions open. No production path or platform qualified.
 
 ## Evidence to freeze before execution
 

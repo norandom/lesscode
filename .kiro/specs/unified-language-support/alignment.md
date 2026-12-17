@@ -180,6 +180,13 @@ working evidence and guard checked committed evidence. A stable
 revision alone cannot identify the run. The ordinary installed
 path and the five qualification rows remain open.
 
+**Repeated checks · 2026-12-17.** [R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+distinguished two accepted checks of one Python repair and revoked
+the second when the next check failed during setup. A clone needed
+the selected run supplied manually. This leaves 8.2 open alongside
+the identity of the actual code executed by the observer. The five
+qualification rows remain unchanged.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

@@ -434,6 +434,26 @@ observations. Establish which invocation produced each result and
 connect it to the actual build, tool and test identities before
 claiming coverage of 8.2. The trial format remains provisional.
 
+### Selecting a repeated check
+
+[R316](../../../docs/research/2026-12-17/08-selecting-a-check.md)
+used the existing [attempt writer](../../../native/src/step/attempt.rs)
+in a separate directory for an opt-in ordinary comparison. Keep a
+selection independent of submitted outputs. Invalidate the previous
+selection at the start of a retry, including one stopped at setup.
+Require the selected run, candidate, step and exact accepted verdict
+to agree at record and guard. Keep the reviewed solver manifest and
+its acceptance conditions separate.
+
+A clone can contain two intact pairs for one candidate and no
+selection. Require the workflow to supply the current selection
+independently or leave the obligation open. The trial copied a
+file manually. It established neither authority nor freshness of
+that transfer. Distinguish the identity of the selected Lesscode
+check from evidence that the observer loaded the intended code.
+Concurrent changes and publication outside the local workflow
+remain unverified.
+
 ## Data Models
 
 | Record | Required identity and payload |
@@ -609,6 +629,7 @@ The following design-specific questions remain subject to the gate.
 | [R313](../../../docs/research/2026-12-17/05-signer-yields.md) identified a surviving fallback yield after the caller lost both a call and its error. | Check the origin of the receiver and the stopping condition within the reviewed loop. Preserve shared worker limitations. | Observation and checking |
 | [R314](../../../docs/research/2026-12-17/06-ordinary-criterion.md) paired a valid repair verdict with another attempt's failed provisional evidence. | Bind the exact observation evidence to any new claim and verify it at both publication commands. | Checking, recording and guard |
 | [R315](../../../docs/research/2026-12-17/07-observation-publication.md) rejected substituted reports but described a missing observation as command failure after exit zero. | Retain separate process and observation outcomes. Tie the report to the actual invocation. | Checking, publication and reporting |
+| [R316](../../../docs/research/2026-12-17/08-selecting-a-check.md) distinguished two local runs but the clone lacked the selection. | Withhold acceptance without a current independent selection. Verify delivery and the origin of observations separately. | Attempt selection, recording and guard |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
