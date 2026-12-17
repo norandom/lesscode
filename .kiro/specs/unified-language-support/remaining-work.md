@@ -1,52 +1,65 @@
 # Unified language support · Remaining work bundle
 
-**After [R319](../../../docs/research/2026-12-17/11-entry-selection.md) · 2026-12-17 · Revise.**
-Only the [requirements](spec.json) have phase approval. The isolated
-parser and selection trials changed no production files. All four
-[gate questions](prototype-gate.md#current-disposition) retain open
-conditions. No language has demonstrated the full installed workflow.
+**One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**A · Preserve package ownership when a scope narrows.**
-The disposable check caught the original launcher and conflict.
-It lost the parent manifest when measurement started in a child
-directory. It also missed a default import with no other sites.
-The [selection decision](design.md#selection-and-compatibility)
-requires a reviewed repository context shared by the commands,
-with module dependencies recorded separately from mutation sites.
-Retain both failures alongside the passing R318 controls.
+After [group 237](../../task_237_handover.md), the [prototype gate](prototype-gate.md#current-disposition)
+remains at **revise**. The [phase record](spec.json) authorizes feasibility
+work. The item labels below organize the remaining evidence. Production
+task numbers follow design approval.
+
+**Start with [A.1 and A.2](#a--scope-and-selection) together.** Test
+whether a reviewed repository inventory can preserve the applicable
+package when a measurement root narrows and identify imports even
+when a file has no mutation sites. Use the same files across analysis,
+measurement and mutation. [R319](../../../docs/research/2026-12-17/11-entry-selection.md)
+showed that looking up package context separately in each command
+can change the answer.
 
 ## One bundle, four decisions
 
-Each [approved criterion](requirements.md) has one primary group below.
-The [design](design.md#requirements-traceability) identifies the
-responsible components. Carry the same real responsibility, reference
-and evidence through the applicable groups for each language.
+Follow **A → B → C** for each target with a reviewed scope. Carry the
+same real responsibility, reference and evidence through all three.
+Advance eligible targets independently. **D** combines the actual
+endpoints, checks migration and verifies delivery across all five.
+An open JavaScript question need not hold up the other four targets.
 
-| Group and outcome | Primary criteria | Depends on | Evidence needed to close the gap |
+Each [approved criterion](requirements.md) has one primary item
+below. Some checks need evidence from several items. The [design](design.md#requirements-traceability) identifies
+the responsible components.
+
+| Group and outcome | Criteria | Depends on | Evidence needed to close the gap |
 | --- | --- | --- | --- |
-| **A · Select and discover the complete scope** | 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4 | Existing inventory and dependency review | Reproduce component and dialect selection, discovery, measurement and mutation coverage on one snapshot. Expose ambiguous, incomplete and unsupported cases. |
-| **B · Resolve calls and observe effects** | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.4, 9.6, 9.7 | A's reviewed scope and test leads | Select the correct cross-file declaration among namesakes, identify its test and distinguish a write before an error from the same error without the write. Keep divergent unresolved dispatch open. |
-| **C · Refuse, repair and publish a change** | 6.1, 6.2, 6.3, 6.4, 6.5, 8.1, 8.2 | A's snapshot and B's observations | Reproduce a fault missed by the project suite, protect and repair it against the original reference, and refuse stale or substituted evidence through ordinary commands. |
-| **D · Verify integration, migration and delivery** | 7.1, 7.2, 7.3, 8.3, 8.4, 8.5, 9.1, 9.2, 9.3, 9.4, 9.5 | A–C evidence per target and both actual endpoints for the crossing | Demonstrate five independent installed paths, a boundary fault missed by isolated checks, compatible migration and a complete cost and platform report. |
+| **A · Select and discover the complete scope** | 13 | Existing inventory and dependency review | Reproduce component and dialect selection, discovery, measurement and mutation coverage on one snapshot. Expose ambiguous, incomplete and unsupported cases. |
+| **B · Resolve calls and observe effects** | 13 | A's reviewed scope and test leads | Select the correct cross-file declaration among namesakes, identify its test and distinguish a write before an error from the same error without the write. Keep divergent unresolved dispatch open. |
+| **C · Refuse, repair and publish a change** | 7 | A's snapshot and B's observations | Reproduce a fault missed by the project suite, protect and repair it against the original reference, and refuse stale or substituted evidence through ordinary commands. |
+| **D · Verify integration, migration and delivery** | 11 | A–C evidence per target and both actual endpoints for the crossing | Demonstrate five independent installed paths, a boundary fault missed by isolated checks, compatible migration and a complete cost and platform report. |
 
 ## Remaining evidence
 
 ### A · Scope and selection
 
-Reuse the [capability matrix](validation-plan.md#group-review--2026-12-16).
-Extend read-only discovery beyond Python. Include nested packages,
-build targets, entry points, generated output, tests and tooling.
-Report dialect conflicts, omissions, traversal limits and parse failures.
-Keep planning and whole-scope measurement on the same reviewed inputs.
-Classify each mutation with its source and test evidence. Preserve the
-[planning cost finding](validation-plan.md#planning-comparison) when
-assessing how early to report missing coverage.
+| Item | Primary criteria | Work that remains | Evidence to collect |
+| --- | --- | --- | --- |
+| A.1 | 1.1, 1.2, 1.3, 1.4 | Establish one reviewed inventory of source, generated files, tooling, tests, build targets, entry points and nested packages. | The same ES export retains its parent CommonJS conflict from both measurement roots. Missing context stays explicit. A manifest change invalidates the plan. |
+| A.2 | 2.1, 2.2, 2.4 | Use that inventory to select the grammar, pack and dialect. Track module dependencies separately from mutation sites. | The real launcher and a default import each yield a located dependency or an explicit gap. Retain the missing copy, changed copy, unavailable grammar, malformed file and TypeScript export controls. |
+| A.3 | 2.3, 2.5, 3.1, 3.2, 3.3, 3.4 | Extend read-only discovery beyond Python. Use one snapshot for discovery, planning, whole-scope measurement and mutation. | Show competing declarations, test leads, omissions and traversal limits in stable order. Tie each mutation outcome to its operator, source, digest and test evidence. |
+
+Reuse the [capability matrix](validation-plan.md#group-review--2026-12-16)
+and [selection rules](design.md#selection-and-compatibility). Preserve
+the [planning cost finding](validation-plan.md#planning-comparison).
+A.3 can advance for any target whose inputs have already been reviewed.
 
 ### B · Language evidence
 
-Apply the common controls in B to every row. The [progress table](alignment.md#language-support-progress--2026-12-17)
-records the evidence already collected. These are the remaining
-language-specific questions.
+| Item | Primary criteria | Work that remains | Evidence to collect |
+| --- | --- | --- | --- |
+| B.1 | 4.1 | Resolve a cross-file call in the reviewed scope and locate its test. | Distinguish the correct declaration from a same-named alternative. Keep static resolution, test leads and observed calls separate. |
+| B.2 | 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.4, 9.6 | Derive the reference and candidate independently under the same observation contract. | Record source locations, inputs, initial state, conditions, ordered effects and termination. Use the call and test from B.1 to distinguish a write followed by an error from the same error without that write. |
+| B.3 | 4.2, 5.3, 9.7 | Challenge unresolved dispatch and missing observations. | When two possible targets can produce different effects, preserve both alternatives and withhold the affected verdict even if only one ran. Record precise limits for each language. |
+
+Apply all three items to each row in the [progress table](alignment.md#language-support-progress--2026-12-17).
+An unsupported minimum case keeps that target open. A shared mechanism
+needs evidence from distinct targets.
 
 | Target | What still needs to be established |
 | --- | --- |
@@ -56,41 +69,31 @@ language-specific questions.
 | Java | Separate overload choice from runtime dispatch and obtain a bounded verdict on the reader position after failure. |
 | Rust | Relate the partial write to its input and error. Preserve the existing SG56 solver obligation and refusal cases. |
 
-Derive both versions independently. Retain ordered public effects,
-source locations and gaps. An unsupported minimum case keeps that
-target open. A shared mechanism needs evidence from distinct targets.
-
 ### C · Ordinary checks and publication
 
-Use the [R316 controls](prototype-gate.md#repeated-checks) as the
-starting evidence. Keep three questions separate.
+| Item | Primary criteria | Work that remains | Evidence to collect |
+| --- | --- | --- | --- |
+| C.1 | 6.1, 6.3 | Connect the reviewed scope and observations to the actual execution in isolated copies. | Identify the loaded code and tests, build inputs, grammar, pack, adapter and verdict for the same attempt. Reject substituted evidence and preserve independent results when an obligation is open. |
+| C.2 | 6.2, 6.4, 6.5 | Demonstrate a missed fault and protected repair through ordinary commands. | Retain a concrete input, refuse the change, add a regression and repair against the original reference. Enforce applicable SG56 obligations. State bounds where no solver applies. |
+| C.3 | 8.1, 8.2 | Bind the C.1 execution to the current attempt in a fresh checkout. Verify record and guard without manual transfer. | Distinguish two successful checks of one commit. Refuse an interrupted retry and missing, stale or mixed evidence. Repeat the full sequence without controller intervention or per-edit translation. |
 
-- **Execution.** Can the check associate the actual loaded code and
-  tests with the build inputs, grammar, pack, adapter, observations
-  and verdict? Preserve missing or contradictory evidence and enforce
-  applicable solver obligations.
-- **Selection.** Can a fresh checkout establish the current selection
-  independently of submitted results, without manually copying a file?
-  Retain the two successful checks of one commit, the interrupted
-  retry and the missing, older and mixed evidence controls.
-- **Ordinary use.** Can the workflow reproduce the refusal, regression,
-  repair, record and committed guard without per-edit translation
-  or controller intervention? Verify the corrected uninterrupted
-  sequence and account for all support and changed callers.
+Reuse the [R316 controls](prototype-gate.md#repeated-checks).
+C.2 and C.3 can be examined independently with existing evidence.
+The combined result requires C.1 to associate the actual execution
+with the selected attempt.
 
 ### D · Qualification and delivery
 
-For each installed language path, verify unchanged and equivalent
-cases, a missed fault, a protected repair, ambiguity and stale evidence.
-Exercise the [real crossing](prototype-gate.md#transfer-and-integration--2026-12-16)
-with both endpoints, transformations, order, state and errors. Keep
-partial results when an endpoint is missing.
+| Item | Primary criteria | Work that remains | Evidence to collect |
+| --- | --- | --- | --- |
+| D.1 | 7.1, 7.2, 7.3, 9.3 | Exercise the [real crossing](prototype-gate.md#transfer-and-integration--2026-12-16) with both components from one revision. | Detect a boundary fault missed by isolated checks. Compare requests, transformations, order, state, errors and responses. Withhold the integrated verdict when an endpoint is missing. |
+| D.2 | 8.3, 8.4, 8.5, 9.4 | Reconcile legacy configurations, receipts, CLI, reports, installed guidance, capability matrix and SG56. | Retain earlier outcomes or document migration and recheck. Account for the four-pack assertion. Verify structural commands without project runtimes and isolate failures from a missing toolchain. |
+| D.3 | 9.1, 9.2, 9.5 | Qualify all five installed paths and report whole replacement cost. | For each language show unchanged and equivalent cases, a missed fault, a protected repair, ambiguity and stale evidence. Count shared code, adapters, callers, tests, tooling and dependencies. Report regressions and platform results separately. |
 
-Recheck legacy receipts, CLI, reports, guidance, the capability matrix
-and SG56. Show that structural operations work without project runtimes
-and that a missing toolchain blocks only dependent checks. Report whole
-replacement cost, dependency changes and regressions separately from
-behavioural evidence and [platform verification](design.md#testing-strategy).
+Plan D.1 and D.2 controls during feasibility. D.3 is a delivery check
+after implementation. Apply the [testing strategy](design.md#testing-strategy)
+and [delivery review](prototype-gate.md#delivery-review). No installed
+path has yet demonstrated the complete minimum.
 
 ## JavaScript dependency decision
 
@@ -117,33 +120,31 @@ defer adopting the copied rule set.
 
 ## Bundle disposition
 
-| Decision | Evidence sufficient for design | Why the full gate stays open |
+| Group | Reuse this evidence | Remaining decision |
 | --- | --- | --- |
-| A | The [inventory](prototype-gate.md#group-a-disposition--2026-12-16) separates operation coverage from a recognized language name. | A narrower measurement lost the manifest and a default import passed empty. Only Python has bounded discovery. The project compiler cannot stand in for read-only native discovery. |
-| B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | The observer assumes the exact launcher and emitted statement. Static test leads cannot prove execution. The other targets still need the controls above. |
-| C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | A fresh checkout needs an independent source of the current attempt. Recommend a new local check when that selection is absent. Accepting a transferred selection requires agreement on who supplies it and how to verify freshness. |
-| D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | The installed paths, execution identity, migration and platform evidence depend on the unresolved A–C contracts. |
-
-Retain the five-language minimum. The external probes inform the
-design but cannot support its approval. Repeating the same controls
-would leave the open questions unchanged. No production task plan
-or change to the approved scope follows from this review.
+| A | [R318](prototype-gate.md#independent-javascript) admitted the isolated grammar. [R319](prototype-gate.md#entry-selection) preserved all 20 earlier CLI results. | Can all three commands use one reviewed package context and retain imports without mutation sites? |
+| B | [R317](../../../docs/research/2026-12-17/09-binding-the-command.md) distinguished a namesake and observed a pre-error argument change. | Can each adapter produce the same quality of evidence without assuming exact launcher or emitted source text? |
+| C | [R316](prototype-gate.md#repeated-checks) rejected older, interrupted and mismatched local runs. | Can a fresh checkout establish the current attempt independently? Prefer a new local check when the selection is absent. Transferring one requires an agreed source and freshness check. |
+| D | The real crossing exposed a fault despite isolated passes. Historical receipt checks retained seven prior decisions. | Do all five installed paths and the integrated path meet the minimum with compatible migration and explicit costs? |
 
 ## How to advance
 
-Work through A–D as one assignment under the [phase rules](agent-routing.md).
-Use the dependencies above to select one open decision and its controls
-per feasibility milestone. Freeze the changed hypothesis,
-scope, oracle, limits, cost target and stop conditions [before execution](prototype-gate.md#evidence-to-freeze-before-execution).
-Record the result, gaps and disposition in a handover and continue
-to the next eligible milestone. Keep progress updates informational.
-When an [owner decision](../../../AGENTS.md#when-to-involve-the-owner)
-is needed, summarize the combined evidence and recommend a choice.
-Historical studies remain closed.
+Treat the twelve items as **one assignment** under the
+[phase rules](agent-routing.md). Group related controls around one
+bounded decision. Freeze the changed hypothesis, scope, oracle,
+limits, cost target and [stop conditions](prototype-gate.md#evidence-to-freeze-before-execution)
+before each trial. Record the disposition and handover, then continue
+to the next eligible item without routine confirmation. Keep closed
+studies closed. If one path stops, continue independent work.
 
-A successful gate for the proposed scope permits design review.
-Reconcile [contradictions](design.md#contradictions-and-disposition)
-and obtain owner approval before generating production tasks. Task
-approval and readiness precede implementation. Keep the installed
-checks in D as delivery conditions. The [deferred research and C/C++
-extension](brief.md#order-of-work) stay outside this bundle.
+Involve the [owner](../../../AGENTS.md#when-to-involve-the-owner)
+for a material dependency, architecture or scope decision, a blocker
+requiring input or a phase approval. The isolated JavaScript evaluation
+does not authorize production adoption.
+
+After a successful gate for the proposed scope, reconcile
+[contradictions](design.md#contradictions-and-disposition) and submit
+the revised design for owner approval. Generate production tasks only
+after that approval. Task approval and readiness precede implementation.
+Keep the [deferred research and C/C++ extension](brief.md#order-of-work)
+outside this bundle.
