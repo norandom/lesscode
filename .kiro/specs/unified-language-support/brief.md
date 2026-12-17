@@ -18,11 +18,11 @@ and where it ran out of evidence.
 
 The [phase record](spec.json) remains at provisional design. The
 [gate](prototype-gate.md#current-disposition) requires revision.
-The [worker trial](prototype-gate.md#worker-evidence) distinguished
-the five state faults. Automatic placement and publication are open.
-The [next decision](remaining-work.md#probe-generation-decision)
-is whether to evaluate generated instrumentation inside disposable
-builds. Keep the
+[Generated probes](prototype-gate.md#native-instrumentation) exposed
+five state faults and supported one local Python publication.
+Three name-only changes broke the observer. The [remaining question](remaining-work.md#probe-generation-decision)
+is how to establish each local binding before inserting probes.
+Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.

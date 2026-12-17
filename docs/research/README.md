@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R327 Only one JS probe aligned with the archived positions (2026-12-17)
+## Latest · R328 Native placement survived two renames and broke three tests (2026-12-17)
+
+The [native instrumentation](2026-12-17/20-native-probes.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#native-instrumentation).
+
+## R327 Only one JS probe aligned with the archived positions (2026-12-17)
 
 The [probe positions](2026-12-17/19-static-sites.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#probe-positions).

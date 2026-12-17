@@ -2,7 +2,12 @@
 
 ## Generated instrumentation
 
-**Owner approved isolated evaluation on 2026-12-17.** The [architecture choice](remaining-work.md#probe-generation-decision)
+**Group 246 closed · revise · 2026-12-17.** [R328](prototype-gate.md#native-instrumentation)
+completed the crossing, local publication and both audits. Three
+rename controls triggered the interference stop. The following
+approved plan is retained for comparison.
+
+The [architecture choice](remaining-work.md#probe-generation-decision)
 covers automatic, runner-controlled instrumentation in disposable
 builds. Prior approvals cover the isolated grammar and completed
 manual worker evaluation. The [R328 protocol](../../../docs/research/2026-12-17/uls-native/protocol.md) preserves the phase.

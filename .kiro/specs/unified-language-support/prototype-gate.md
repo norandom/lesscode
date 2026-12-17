@@ -7,16 +7,17 @@ provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
 [Worker evidence](#worker-evidence) and [label-free comparison](#unlabeled-comparison)
 now agree across the five selected cases. The [position review](#probe-positions)
-rules out direct reuse of the archived offsets. The [next decision](remaining-work.md#probe-generation-decision)
-concerns automatic instrumentation of disposable builds. No installed
-path is qualified. Preserve the [phase rules](agent-routing.md).
+rules out direct reuse of the archived offsets. [Native placement](#native-instrumentation)
+recovered all seven JS positions but interfered with three renamed
+targets. See the [remaining scope](remaining-work.md#probe-generation-decision).
+No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
 | B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. The focused worker distinguished the faults. Retain all unresolved alternatives. |
-| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. Bind the research worker evidence to the native attempt before publication. |
-| D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Replace the exact-text probe before claiming transfer. Installed qualification and migration remain open. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R328 tied a trusted Python rerun to local publication. Verify worker artifacts independently. |
+| D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Generated placements preserved order. The reviewed roles and source to emit mapping still limit transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
 Matching calls alone cannot justify `proceed`. Do not
@@ -575,6 +576,17 @@ The original JS package lacks TypeScript. Only one of seven
 insertion positions aligned with a recorded native boundary.
 Revisit placement on the full syntax tree before requiring another
 runtime tool. The TypeScript emit needs its own mapping.
+
+## Native instrumentation
+
+[R328](../../../docs/research/2026-12-17/20-native-probes.md) closed group 246 at **revise**.
+The native generator reproduced all seven JS positions without
+TypeScript. Nineteen comparisons preserved the plain outcome. A
+changed handoff remained visible behind an equal UUID. Local Python
+publication refused stale results. Three more renames passed plain
+tests but broke the generated Python, Java and Rust probes. Stop those
+paths. Require a declaration in scope for every inserted reference or
+report a gap before application. The approved trial is closed.
 
 ## Evidence to freeze before execution
 

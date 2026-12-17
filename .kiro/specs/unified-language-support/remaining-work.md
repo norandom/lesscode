@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved instrumentation trial and independent checks are complete.**
-After [group 245](../../task_245_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The approved native instrumentation trial and both audits are complete.**
+After [group 246](../../task_246_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
@@ -118,9 +118,9 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R324](prototype-gate.md#static-leads) retained five ambiguous starts and refused all changed tests. It missed the call in the Rust assertion macro. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R322](prototype-gate.md#test-transfer) distinguished all five state faults. Affected suites included earlier calls, bypassed calls and another overload. | [R325](prototype-gate.md#worker-evidence) associated these in five selected tests. Derive observations without project-specific probes. Keep all five divergent provider cases open even after witnessing one choice. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the local repair and rejected the earlier submission in a fresh checkout. | Recheck when selection is absent. The worker trial rejected a swap in the research judge. Bind the execution to the native attempt at publication. Preserve SG56 obligations. |
-| `D.1` | [R323](prototype-gate.md#compensating-edits) captured four changed handoffs behind equal responses. | The probe depends on exact emitted text. A reusable observation needs the loaded caller and handler attached to the attempt. |
+| `B.1–3` | [R328](prototype-gate.md#native-instrumentation) preserved 19 plain outcomes and exposed five state faults. Renames broke three generated probes. | Require valid bindings or refuse. Keep the five divergent provider cases open even after witnessing one choice. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R328 distinguished repeated attempts and rejected older, incomplete and revoked Python results at record and guard. | A trusted adapter reruns one selected regression. Verify the actual artifacts independently, preserve SG56 and require a new check without selection. |
+| `D.1` | [R323](prototype-gate.md#compensating-edits) exposed altered handoffs. R328 generated placements for the real launcher and emitted handler and retained execution order. | Bind both loaded components to one attempt and verify the source to emit mapping without hand-selected roles. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
@@ -138,11 +138,12 @@ only. No new package, installed change or phase approval followed.
 
 ## Probe generation decision
 
-**Approved on 2026-12-17 for an isolated feasibility bundle.** This would let Lesscode choose and insert probes
-from reviewed syntax and build artifacts during a check. It changes
-who writes the probes and which code can be rewritten. Keep discovery
-read-only and work only on disposable copies. This is a new form of
-[runtime instrumentation](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
+**Approved and exercised on 2026-12-17 in disposable builds.**
+The owner selected native generation with no new dependency under
+the [instrumentation rule](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
+The [result](prototype-gate.md#native-instrumentation) supersedes the
+placement question. Syntax gave seven JS offsets without TypeScript.
+Three valid renames left references to names that no longer existed.
 
 | Option | Benefit | Cost or limitation |
 | --- | --- | --- |
@@ -150,11 +151,20 @@ read-only and work only on disposable copies. This is a new form of
 | Supply a TypeScript compiler to the Node observer | Reuse the R325 hook for both Node dialects. | Adds a tool outside the JS project's manifest. The probe still assumes specific names and shapes. A separate dependency decision would be required. |
 | Retain the five manual probes as research fixtures | No new instrumentation or dependency. | Cannot establish the ordinary workflow without per-edit translation under 8.1. |
 
-The native generation decision covers **one feasibility bundle**
-across the five targets, the real crossing and local check, record
-and guard controls under the [approved limits](validation-plan.md#generated-instrumentation).
-It would not adopt a production dependency, approve a design or
-change the minimum. The existing studies are closed.
+The [approved limits](validation-plan.md#generated-instrumentation)
+covered one bundle. All five targets, the crossing, publication and
+both audits ran. The build succeeded on its first attempt. The
+compile-fix allowance cannot be used to change a working generator
+after it interferes with a specimen.
+
+**Recommended next scope.** Keep the five-language minimum. Test
+whether each probe can obtain its local references from declarations
+in scope, refusing ambiguous or missing bindings before application.
+Require the original, renamed and shadowed cases and preserve the
+existing fault controls. Avoid adding language servers or accepting
+a per-edit template. This requires a separate bounded build and trial
+beyond the closed allocation. No dependency adoption, design approval
+or implementation follows from this evaluation.
 
 ## How to advance
 

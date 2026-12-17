@@ -150,6 +150,13 @@ only the question of observing those selected executions. The
 requires trusted, correctly placed probes. Retain the
 [JS dependency finding](prototype-gate.md#probe-positions).
 
+[R328](prototype-gate.md#native-instrumentation) found seven JS
+positions without a TypeScript installation and separately handled
+emitted JS. Both UUID cases tolerated a local rename. Python failed
+at runtime and Java and Rust failed at compile time after the other
+three renames. Local publication worked for the original Python
+binding only. Keep all installed paths open.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

@@ -19,8 +19,9 @@ no design, production dependency, implementation or release approval.
 
 The [current comparison](remaining-work.md#bundle-disposition)
 retains five incomplete paths. Both grammar and worker evaluations
-were isolated. The [next decision](remaining-work.md#probe-generation-decision)
-concerns generated observation sites in disposable builds.
+were isolated. [Native instrumentation](prototype-gate.md#native-instrumentation)
+also ran in isolation. Three renames exposed stale references in
+generated expressions. Keep the [scope boundary](remaining-work.md#probe-generation-decision).
 
 ## Overview
 
@@ -183,6 +184,16 @@ compared exact event sequences independently of test status. Withhold
 a complete claim when event structure changes. Preserve any concrete
 failure separately. Neither study established automated selection
 or publication from the ordinary workflow.
+
+[R328](../../../docs/research/2026-12-17/20-native-probes.md)
+demonstrated local publication for a trusted Python rerun. Require
+each generated reference to identify its declaration and its scope
+at the insertion site. Check caller lookups separately. Reject a
+missing, shadowed or ambiguous reference before application and
+preserve the plain test result. Include the unresolved name and
+location in the gap. A parse and a matching site count cannot
+establish binding. Keep a generated test failure separate from a
+failure of the unmodified candidate.
 
 ### Shared observations
 
@@ -657,6 +668,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R328](../../../docs/research/2026-12-17/20-native-probes.md) recovered JS sites without TypeScript. Three other targets broke on valid renames. | Keep 8.1 open. Resolve each reference or refuse before modifying a copy. Preserve the stale-report refusal separately. | Planner, observer, comparison and publication |
 | [R327](../../../docs/research/2026-12-17/19-static-sites.md) found the Node hook depended on TypeScript absent from the JS project. Only one insertion coincided with a reported boundary. | Keep 2.2 and 8.4 independent of that experiment. Resolve probe ownership before introducing a runtime requirement. | Discovery, build, worker and installation |
 | R325 used manual probes. Requirement 8.1 rules out per-edit translation. | Retain fixtures as controls only. Evaluate generation and prevent changes to the reviewed source. | Observation, comparison and publication |
 | [Group A](validation-plan.md) found the four names repeated in CLI dispatch, a narrower discovery choice and exact stored pack names. | Derive the CLI name list and diagnostic from the registry. Keep aliases at the CLI boundary. Check operation eligibility separately and preserve stored identities. | CLI, configuration, steps, help and diagnostics |
