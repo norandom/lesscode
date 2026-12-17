@@ -116,6 +116,31 @@ original native outcomes. The reader needed trusted archive input
 and failed its adoption target. Close this comparison. All five
 language rows remain open, including the Python cursor observation.
 
+## Language support progress · 2026-12-17
+
+Four targets have a structural pack. Python has bounded discovery.
+None of the five has demonstrated the [common minimum](brief.md#what-alignment-means)
+through installed commands. The [requirements](requirements.md) are
+approved. Design review, production tasks and platform qualification
+remain open. The next evidence below identifies gaps to test, without
+assigning implementation tasks.
+
+| Target | Demonstrated in the selected projects | Next evidence needed |
+| --- | --- | --- |
+| Python | Discovery resolved an import and retained an unresolved signer call. An added cursor assertion caught the fault. The reviewed planner classified all eight files as unsupported. | Connect the observed cursor and signer alternatives to the same attempt as the tests. Keep a missing observation open. |
+| TypeScript | Worker experiments distinguished compiler output and actual execution. A passing check could still run different test bytes. | Establish originating build and execution identity in the ordinary workflow and cover the rejected type export. |
+| JavaScript | External checks observed a real launcher crossing. Native pack selection refused. | Demonstrate an independent grammar and pack on JavaScript source and an extensionless entry before relying on a mixed check. |
+| Java | A manual regression exposed the changed reader position. The unprotected check exceeded its budget. | Separate overloaded declarations from runtime dispatch and obtain a bounded judgment on the edit. |
+| Rust | A mutation warning and a separate regression exposed different aspects of the change. SG56 retains its reviewed scope. | Associate the partial write with its input and error. Verify that shared routing preserves the existing solver obligation. |
+
+[R309](../../../docs/research/2026-12-17/01-python-cursor.md)
+adds Python evidence only. The remaining rows retain the earlier
+[delivery review](#review-after-the-four-feasibility-groups) and
+[execution findings](#follow-up-on-execution-evidence). The next
+shared question is whether planning can select the right observation
+provider or preserve a precise gap before spending the mutation
+budget. A result on one language cannot qualify the other four.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |

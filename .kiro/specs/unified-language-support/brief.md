@@ -10,7 +10,8 @@ and where it ran out of evidence.
 [Requirements](requirements.md) · [Baseline](alignment.md)
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [First validation group](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
-· [Current evidence](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
+· [Language progress](alignment.md#language-support-progress--2026-12-17)
+· [Current evidence](../../../docs/research/2026-12-17/01-python-cursor.md)
 
 ## Order of work
 

@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R308 Execution disagreements survived removal of the case labels (2026-12-16)
+## Latest · R309 Python tests passed while the caller lost the stream position (2026-12-17)
+
+The [Python cursor study](2026-12-17/01-python-cursor.md) reproduced
+an accepted fault and a protected repair. The reviewed planner
+recorded eight unsupported Python entries before the mutation run
+timed out. The [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-caller-state--2026-12-17)
+keeps the [five language targets](../../.kiro/specs/unified-language-support/alignment.md#language-support-progress--2026-12-17)
+open.
+
+## R308 Execution disagreements survived removal of the case labels (2026-12-16)
 
 The [offline reader](2026-12-16/19-reading-execution-evidence.md)
 found 28 contradictions in 421 archived worker calls. It preserved

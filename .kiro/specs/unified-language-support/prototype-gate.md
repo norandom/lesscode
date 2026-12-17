@@ -1,6 +1,6 @@
 # Feasibility gate for unified language support
 
-**Revise · 2026-12-16.** After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
+**Revise · 2026-12-17.** After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
 found six pre-error differences and five divergent dispatches. The
 [consumer study](../../../docs/research/2026-12-16/12-native-observation-consumers.md)
@@ -19,7 +19,8 @@ runners. [R307](../../../docs/research/2026-12-16/18-build-and-execution.md)
 identified test bytes that changed between comparison and loading.
 [R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
 recovered execution disagreements without case labels but missed
-the adoption target. The
+the adoption target. [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
+found unsupported Python observations in the reviewed plan. The
 [delivery review](alignment.md#review-after-the-four-feasibility-groups)
 keeps native qualification open in all five rows.
 [R298](../../../docs/research/2026-12-16/09-language-support-inventory.md)
@@ -302,6 +303,33 @@ any unresolved source binding together. Freeze the original,
 equivalent, faulty and repaired cases and a missing observation.
 Keep manual observations distinct from ordinary evidence. Stop at
 the first unsupported step and record cost before proposing changes.
+
+## Python caller state · 2026-12-17
+
+The [Python study](../../../docs/research/2026-12-17/01-python-cursor.md)
+reproduced the accepted loss of cursor movement on success and
+failure. A manual assertion caught the fault. The repair passed.
+Discovery resolved the encoding import and left the signer choice
+open. The missing cursor control required an external projection.
+
+The reviewed planner preserved the request and marked every Python
+entry unsupported by the Rust threshold adapter. The solver version
+matched. The subsequent ordinary mutation run reached the 240-second
+limit and left a void receipt. The two paths selected different
+mutation scopes from the same focus map. No reviewed verdict exists.
+
+Keep **revise**. See [language progress](alignment.md#language-support-progress--2026-12-17)
+and the [design](design.md#python-caller-state). Before another full
+run, test whether the existing planning boundary can identify the
+applicable observation provider and the exact missing coverage.
+Use the frozen Python request alongside a covered Rust control and
+an unsupported or partial Rust control. Compare omitted and empty
+per-file function entries. Require the reviewed files, obligations
+and solver restrictions to survive. Keep unsupported checks separate
+from ordinary test results. Stop on a changed Rust decision, lost
+gap or reliance on an invented Python provider. Record the cost of
+selection independently of running mutations. This is a feasibility
+question pending design review.
 
 ## Evidence to freeze before execution
 
