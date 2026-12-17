@@ -5,11 +5,14 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [next validation question](validation-plan.md#current-design-question)
-is limited to observation provider selection and effective mutation
-scope before execution. It has not run. Use the [phase rules](agent-routing.md)
-when resuming. Dated entries below describe prior decisions, including
-what was proposed at the time. They do not form a queue.
+The [planning comparison](../../../docs/research/2026-12-17/02-reviewed-planning.md) closed the
+[bounded question](validation-plan.md#current-design-question).
+All four functional controls held. Three full previews missed the
+five-second target. Reject the combined preview as the prerequisite
+for reporting coverage. Retain the [two decisions](design.md#reviewed-planning-decision)
+and the existing solver obligations. No missing provider was supplied.
+Use the [phase rules](agent-routing.md) when resuming. Dated entries
+below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
@@ -18,9 +21,8 @@ what was proposed at the time. They do not form a queue.
 | C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
-Conclude the current question by updating this disposition and the
-affected design decision against the [decision rules](#decision-rules).
-A successful selection check alone cannot justify `proceed`. Do not
+Review remaining gaps against the [decision rules](#decision-rules).
+Selection alone cannot justify `proceed`. Do not
 start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.

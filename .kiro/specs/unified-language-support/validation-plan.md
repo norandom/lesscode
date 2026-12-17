@@ -2,7 +2,15 @@
 
 ## Current design question
 
-**Proposed · unrun · 2026-12-17.** Can the
+**Closed · revise · 2026-12-17.** [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md)
+preserved the Python and Rust controls and identified 207 versus
+one proposed Python mutation. Three of four complete previews
+exceeded five seconds. Keep early coverage independent of job
+enumeration. This concludes the comparison. No rerun is scheduled.
+
+### Original question · 2026-12-17
+
+Can the
 [reviewed planning decision](design.md#reviewed-planning-decision)
 identify unsupported observations and unequal mutation scopes before
 project execution? This narrows [R309](../../../docs/research/2026-12-17/01-python-cursor.md)

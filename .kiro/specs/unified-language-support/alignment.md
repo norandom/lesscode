@@ -136,10 +136,14 @@ assigning implementation tasks.
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and
-[execution findings](#follow-up-on-execution-evidence). The next
-shared question is whether planning can select the right observation
-provider or preserve a precise gap before spending the mutation
-budget. A result on one language cannot qualify the other four.
+[execution findings](#follow-up-on-execution-evidence).
+
+**Planning amendment · 2026-12-17.** [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md)
+distinguished missing Python coverage from unavailable Rust tooling
+and an unverified crossing before running either project. Seven
+omitted files added 206 proposed Python mutations. Three complete
+previews missed their time target. These results concern planning
+only. They leave the five qualification decisions unchanged.
 
 ## Proposed separation of responsibilities
 

@@ -226,7 +226,21 @@ are internal contracts. The ordinary CLI remains the user interface.
 
 ### Reviewed planning decision
 
-**Proposed, pending [validation](validation-plan.md#current-design-question).**
+**Provisional revision · 2026-12-17.** [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md)
+exercised the [selection controls](validation-plan.md#current-design-question).
+Report the coverage decision when the reviewed inputs establish it.
+Do not wait for an entire mutation inventory to communicate a gap.
+The probe computed eligibility early but held its output until the
+full preview finished. Three previews missed their cost target.
+
+Keep provider eligibility distinct from tool availability. The
+legacy obligation can require a solver without a qualifying model.
+Where an independent check will run, derive its selection once on
+the reviewed snapshot and use that same selection for execution.
+Preserve the distinction between an early configuration difference
+and a verified difference in sites or jobs. Early reporting and
+reuse during execution remain unverified.
+
 For requirements 1.3, 3.4, 4.2, 6.3–6.5 and 8.1–8.5, the workflow
 must answer two questions before dispatching project commands.
 
@@ -506,6 +520,7 @@ The following design-specific questions remain subject to the gate.
 | [R307](../../../docs/research/2026-12-16/18-build-and-execution.md) found an accepted revision with different test bytes at preflight and execution. | Limit comparisons to their invocation and time. Preserve execution gaps and contradictions independently of the test result. | Build, execution and replay |
 | [R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md) found the same worker, process ID and test path with different loaded bytes. | Preserve invocation identity and retain independent gaps alongside contradictions. Do not adopt the offline reader. | Replay and review |
 | [R309](../../../docs/research/2026-12-17/01-python-cursor.md) found unsupported Python effects and different mutation workloads for the same focus request. | Verify provider applicability and compare effective per-file selections. Preserve both the independent test result and missing effects. | Discovery, planning and checking |
+| [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md) preserved the solver obligation but three complete previews missed the time target. | Release coverage independently. Require exact job identities before claiming equal scope. | Planning and checking |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R309 Python tests passed while the caller lost the stream position (2026-12-17)
+## Latest · R310 Three full planning previews missed the cost target (2026-12-17)
+
+The [reviewed planning comparison](2026-12-17/02-reviewed-planning.md)
+identified 207 versus one Python mutation and preserved the required
+Rust obligation when Z3 was absent. The
+[gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition)
+keeps the early coverage decision separate from job enumeration.
+
+## R309 Python tests passed while the caller lost the stream position (2026-12-17)
 
 The [Python cursor study](2026-12-17/01-python-cursor.md) reproduced
 an accepted fault and a protected repair. The reviewed planner
