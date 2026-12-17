@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 237 · 2026-12-17.** The [entry selection protocol](../../../docs/research/2026-12-17/uls-entry/protocol.md)
+checks the R318 omissions across three native commands.
+
+## Independent JavaScript
+
 **Group 236 closed · revise · 2026-12-17.** The owner approved the
 [isolated grammar evaluation](../../../docs/research/2026-12-17/uls-grammar/protocol.md)
 only. [R318](../../../docs/research/2026-12-17/10-independent-javascript.md)
