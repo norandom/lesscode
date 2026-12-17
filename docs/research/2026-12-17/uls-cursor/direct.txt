@@ -1,0 +1,10 @@
+original 41 passes cursor 29 3 3
+equivalent 41 passes cursor 29 3 3
+fault 41 passes cursor 0 0 0
+protected 41 passes cursor 0 0 0
+repair 42 passes cursor 29 3 3
+withheld vs original equal gap equal
+withheld vs fault different gap different
+want_bytes src/itsdangerous/encoding.py src/observe.py
+unsign src/itsdangerous/signer.py src/itsdangerous/timed.py src/observe.py tests/test_itsdangerous/test_serializer.py
+unchanged scope edges 185 unchanged write sites 35
