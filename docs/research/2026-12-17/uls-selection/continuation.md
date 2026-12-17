@@ -19,3 +19,15 @@ frozen live.py loop from "for arm in controls" through the end,
 dedented four spaces, with only repair and missing left in the loop.
 The [hashes](continuation.sha256) identify the assembled files.
 Fresh trials use the corrected comparison from the start.
+
+## Committed stale reference · 15:55 UTC
+
+The controller tried to commit the stale control twice. Its first
+commit ae3cdd0 already contained the reference change and both
+outputs. Record refused without a ledger, so Git correctly declined
+an empty second commit. The resumed.txt transcript preserves this
+interruption. Continue with the next planned invocation on the same
+commit after checking its parent and clean status. [Finish](finish.py)
+does not change setup, retry any command or add a case. Count this
+manual continuation separately. For a fresh uninterrupted replay
+omit the redundant commit in branch() when key is stale.
