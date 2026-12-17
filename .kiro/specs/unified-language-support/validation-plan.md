@@ -2,6 +2,11 @@
 
 ## Current design question
 
+**Group 238 · 2026-12-17.** The [reviewed inventory protocol](../../../docs/research/2026-12-17/uls-snapshot/protocol.md)
+checks package context, imports and compatibility across commands.
+
+## Entry selection
+
 **Group 237 closed · revise · 2026-12-17.** [R319](../../../docs/research/2026-12-17/11-entry-selection.md)
 completed the [entry selection protocol](../../../docs/research/2026-12-17/uls-entry/protocol.md).
 Keep the original static launcher, emitted and missing copies, nearest
