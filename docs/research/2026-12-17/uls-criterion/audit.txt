@@ -1,0 +1,14 @@
+original accepted evidence for criteria 23.671 within cost True
+equivalent accepted evidence for criteria 24.144 within cost True
+fault refused evidence for criteria 23.703 within cost True
+protected refused tests and fault runs 22.09 within cost True
+repair accepted evidence for criteria 23.256 within cost True
+fault record 1 guard 1
+protected record 1 guard 1
+repair record 0 guard 0
+stale record 1 guard 1
+substitute record 0 guard 0
+duration ns 117526152085
+rejected output
+rejected counts_by_class
+rejected verdict digest
