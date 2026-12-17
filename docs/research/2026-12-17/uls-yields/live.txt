@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/kit/study.py", line 175, in <module>
+    results = compare(key, arm, trial, rows, use)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/study.py", line 135, in compare
+    verify_flow.controls(packets, read)
+  File "/kit/verify_flow.py", line 54, in controls
+    earlier = json.loads(Path("prior/omission.json").read_bytes())[1]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'prior/omission.json'
