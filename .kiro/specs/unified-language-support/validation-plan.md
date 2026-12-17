@@ -1,5 +1,10 @@
 # Unified language support validation
 
+## Current design question
+
+**Group 240 · 2026-12-17.** The [test comparison](../../../docs/research/2026-12-17/uls-transfer/protocol.md)
+checks whether observer evidence transfers to tests.
+
 ## Local recheck
 
 **Group 239 closed · revise · 2026-12-17.** The [local recheck protocol](../../../docs/research/2026-12-17/uls-recheck/protocol.md)
