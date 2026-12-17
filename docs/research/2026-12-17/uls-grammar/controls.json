@@ -1,0 +1,10 @@
+{
+  "language": "javascript",
+  "files": ["src/version.js", "src/validate.js", "src/regex.js", "src/index.js", "src/nil.js"],
+  "test_paths": ["test/"],
+  "cases": [
+    {"label": "guard", "annotations": [{"file":"src/version.js","start_line":4,"end_line":4,"kind":"branch_condition","anchor":"!validate(uuid)","reason":"invalid input chooses failure"}], "expected":["ok"]},
+    {"label": "throw", "annotations": [{"file":"src/version.js","start_line":5,"end_line":5,"kind":"failure_state","anchor":"throw TypeError('Invalid UUID');","reason":"reject an invalid value"}], "expected":["ok"]},
+    {"label": "not a guard", "annotations": [{"file":"src/version.js","start_line":5,"end_line":5,"kind":"branch_condition","anchor":"throw TypeError('Invalid UUID');","reason":"throw is a consequence"}], "expected":["kind_mismatch"]}
+  ]
+}
