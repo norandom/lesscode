@@ -2,6 +2,12 @@
 
 ## Current design question
 
+**Group 232 · 2026-12-17.** Test an ordinary criterion through
+refusal, repair, recording and committed guard under the
+[bounded protocol](../../../docs/research/2026-12-17/uls-criterion/protocol.md).
+
+## Signer generator comparison
+
 **Group 231 closed · revise · 2026-12-17.** [R313](../../../docs/research/2026-12-17/05-signer-yields.md)
 compared the enclosing error with separate evidence from the signer
 generator. The [bounded comparison](../../../docs/research/2026-12-17/uls-yields/protocol.md)

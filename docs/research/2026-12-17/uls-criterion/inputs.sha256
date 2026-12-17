@@ -1,0 +1,8 @@
+66658f9dcbd9700930dfbc7f53ab475231d1e0f6554e05613649173b2648f36d  docs/research/2026-12-17/uls-cursor/results.tar.xz
+c08b3746957683ec278a3176d7a7215ee4d5e028b296790e2fcf96e58a2de4ad  docs/research/2026-12-17/uls-cursor/tools.sha256
+97edacd0e86bc6a7ba9dd509625ffc19c72e01376c89a9b9adb89ad1fb6c1edd  docs/research/2026-12-17/uls-cursor/python.sha256
+22305c9c23e9d3c898384b61c4639214b0fa1189c5120b1a666c6ed0ef347442  docs/research/2026-12-16/uls-c/runner.sh
+c33d75cf883382b261bc9d30fe39bf99decf86b9946842521d792e3de388d7fd  docs/research/2026-12-17/uls-receivers/packages.sh
+3d6c164e4f3297edf79a6b0584f0c96dd681b0da569b73c8bffa6c8b1a8e4c27  docs/research/2026-12-17/uls-receivers/run.sh
+1a97b2bce855afd4efd5a3613a8a6a242b65275523d2b77dc82788bff6527b9a  native/Cargo.lock
+10ac1f6870b7b68e58ecfb0d77f2a692b84afca334aceb866eb52b2e562e4efe  docs/research/2026-12-16/uls-b/observe.py
