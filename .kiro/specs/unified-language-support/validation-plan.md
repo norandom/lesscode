@@ -1,5 +1,10 @@
 # Unified language support validation
 
+## Current design question
+
+**Group 244 · 2026-12-17.** The [comparison protocol](../../../docs/research/2026-12-17/uls-compare/protocol.md)
+withholds prior outcome labels.
+
 ## Execution evidence
 
 **Approved for isolated evaluation only · 2026-12-17.** The [owner decision](remaining-work.md#execution-evidence-decision)
