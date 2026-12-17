@@ -2,9 +2,9 @@
 
 ## Execution evidence
 
-**Proposed only.** The [owner decision](remaining-work.md#execution-evidence-decision)
-covers new runtime instrumentation. Keep R320–R324 closed. No new
-experiment or dependency is authorized by this plan.
+**Approved for isolated evaluation only · 2026-12-17.** The [owner decision](remaining-work.md#execution-evidence-decision)
+covers new runtime instrumentation. Keep R320–R324 closed. Use the [R325 protocol](../../../docs/research/2026-12-17/uls-witness/protocol.md).
+Production and new dependencies remain outside the decision.
 
 Test whether the worker can associate the reviewed snapshot, build,
 loaded bytes, actual test, relevant call and ordered observation in
@@ -17,7 +17,7 @@ Do not promote a single sampled provider to complete dispatch.
 Check the [fresh checkout](prototype-gate.md#local-recheck) against
 a swapped observation. Require a located refusal on missing identity.
 
-Proposed ceiling per target is 20 minutes, two CPUs, 2 GiB memory,
+The approved ceiling per target is 20 minutes, two CPUs, 2 GiB memory,
 2 GiB scratch, 40 calls at 45 seconds each and 360 command seconds
 in total. Allow one diagnosed setup correction and no outcome retries.
 Before execution freeze versions, licences, inputs, observer changes,

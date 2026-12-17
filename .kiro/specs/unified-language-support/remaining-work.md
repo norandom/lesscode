@@ -2,7 +2,7 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Decision required after [group 242](../../task_242_handover.md).**
+**Isolated instrumentation trial approved after [group 242](../../task_242_handover.md).**
 The [gate](prototype-gate.md#current-disposition) remains at **revise**.
 The five studies below tested the open decisions across A–D.
 [Review the combined results](#bundle-disposition) and
@@ -127,13 +127,13 @@ defer adopting the copied rule set.
 
 ## Execution evidence decision
 
-**Recommendation. Authorize a bounded, isolated trial of runtime
-instrumentation controlled by the test runner.** This is a
+**Owner approved the bounded, isolated runtime instrumentation trial
+on 2026-12-17.** This is a
 [repository dependency decision](../../steering/tech.md#historical-adapter-boundary--2026-11-09).
 Start with Python and Node using the project runtimes already present.
 Use the same criteria for Java and Rust if the approach transfers with
 existing tools. No new third-party package, production dependency,
-installed change or phase approval is part of this proposal.
+installed change or phase approval is part of this approval.
 
 The alternative keeps observations supplied by the project and marks
 execution identity unknown. It has lower integration cost, but R322
@@ -146,7 +146,7 @@ reviewed input digest, build outputs, loaded paths, selected test,
 actual call and effects with the same worker and attempt. Compare
 against an unobserved run to measure interference. Withhold affected
 claims on missing evidence. The [validation plan](validation-plan.md#execution-evidence)
-sets the proposed bounds. The experimental JavaScript grammar remains
+sets the approved bounds. The experimental JavaScript grammar remains
 isolated under its existing decision.
 
 ## How to advance
