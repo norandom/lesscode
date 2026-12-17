@@ -1,6 +1,6 @@
 # Unified language support design
 
-**Provisional · 2026-12-17.** The owner approved the [44 requirements](requirements.md).
+**Provisional · 2026-12-17.** The owner approved all [44 acceptance criteria](requirements.md).
 The [feasibility gate](prototype-gate.md) requires revision after
 [Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
@@ -227,7 +227,7 @@ are internal contracts. The ordinary CLI remains the user interface.
 ### Reviewed planning decision
 
 **Provisional revision · 2026-12-17.** [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md)
-exercised the [selection controls](validation-plan.md#current-design-question).
+exercised the [selection controls](validation-plan.md#planning-comparison).
 Report the coverage decision when the reviewed inputs establish it.
 Do not wait for an entire mutation inventory to communicate a gap.
 The probe computed eligibility early but held its output until the
@@ -336,6 +336,22 @@ record for replay. The archived checksum depended on trusted extraction.
 The reader missed its adoption target.
 
 ### Python caller state
+
+[R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
+distinguished the stream access from its enclosing call on the same
+line. For CPython 3.11 retain the caller's file and full instruction
+span within the reviewed snapshot. Match it to exactly one use and
+record the observed declaration separately. If positions are absent,
+ambiguous or incompatible, keep the affected observation open.
+A different runtime target can produce an identical public result.
+Report that conflict separately from a concrete behaviour difference.
+
+Keep name matches distinct from viable receiver choices. A definition
+inside a test can appear in the inventory even if a different test is
+the relevant caller. Retain the evidence for including or excluding
+each choice. If reachability remains uncertain, identify the affected
+outcomes and withhold a complete verdict. Preserve independent results
+when a trace is missing or malformed.
 
 Link the cursor read to the caller's stream, the selected signer
 and the observed return or exception. Preserve an unresolved receiver
@@ -521,6 +537,7 @@ The following design-specific questions remain subject to the gate.
 | [R308](../../../docs/research/2026-12-16/19-reading-execution-evidence.md) found the same worker, process ID and test path with different loaded bytes. | Preserve invocation identity and retain independent gaps alongside contradictions. Do not adopt the offline reader. | Replay and review |
 | [R309](../../../docs/research/2026-12-17/01-python-cursor.md) found unsupported Python effects and different mutation workloads for the same focus request. | Verify provider applicability and compare effective per-file selections. Preserve both the independent test result and missing effects. | Discovery, planning and checking |
 | [R310](../../../docs/research/2026-12-17/02-reviewed-planning.md) preserved the solver obligation but three complete previews missed the time target. | Release coverage independently. Require exact job identities before claiming equal scope. | Planning and checking |
+| [R311](../../../docs/research/2026-12-17/03-python-call-sites.md) observed a different helper with equal public results and four signer definitions with one sampled receiver. | Keep the exact use, static target, observed target and unresolved receiver choices separate. Require a diagnostic on incomplete evidence. | Resolution, observation and checking |
 | Current step declarations reject unknown fields. Requirements 8.2–8.3 need additional identities without reinterpreting older decisions. | Dispatch explicit versions before decoding. Verify rejection of unknown versions and retention of historical semantics. | CLI, recording and guard |
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |

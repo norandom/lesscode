@@ -5,29 +5,35 @@
 **Revise · 2026-12-17.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
-The [planning comparison](../../../docs/research/2026-12-17/02-reviewed-planning.md) closed the
-[bounded question](validation-plan.md#current-design-question).
-All four functional controls held. Three full previews missed the
-five-second target. Reject the combined preview as the prerequisite
-for reporting coverage. Retain the [two decisions](design.md#reviewed-planning-decision)
-and the existing solver obligations. No missing provider was supplied.
+The [Python call comparison](../../../docs/research/2026-12-17/03-python-call-sites.md)
+closed the [bounded question](validation-plan.md#current-design-question).
+Retain the [use positions and observed targets](design.md#python-caller-state)
+for this subset. The probe met its cost limits and refused the lost
+cursor movement. A manual collector selected the observations. Six
+adverse packets stopped without structured diagnostics. No ordinary
+provider or new language qualification follows.
 Use the [phase rules](agent-routing.md) when resuming. Dated entries
 below record prior decisions. They do not form a queue.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Inventory completed](validation-plan.md#group-review--2026-12-16). Independent JavaScript admission and discovery beyond Python remain open. |
-| B · Binding and effects | [Python caller state](#python-caller-state--2026-12-17) shows the difference externally. The native path still needs to connect a resolved call or dispatch gap to the affected observations. |
+| B · Binding and effects | [Call positions](#python-call-positions) connected a static import and observed signer to an ordered effect in research. Establish which receiver choices can affect the outcome and carry their uncertainty through the ordinary path. |
 | C · Ordinary changes | [Ordinary checks](#ordinary-steps--2026-12-16) missed real state changes. [Execution review](#reading-execution-evidence--2026-12-16) closed without adoption. A supported end-to-end refusal, repair and stale check remain necessary. |
 | D · Transfer and integration | [The real crossing](#transfer-and-integration--2026-12-16) required external observations. The five installed paths, crossing and migration checks remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
-Selection alone cannot justify `proceed`. Do not
+Matching calls alone cannot justify `proceed`. Do not
 start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.
 
 ## Evidence history
+
+The [planning comparison](../../../docs/research/2026-12-17/02-reviewed-planning.md)
+preserved all four functional controls. Three full previews missed
+five seconds. Retain the [separate planning decisions](design.md#reviewed-planning-decision)
+and existing solver obligations.
 
 After the [Group A inventory](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md)
@@ -349,9 +355,28 @@ mutation scopes from the same focus map. No reviewed verdict exists.
 
 Keep **revise**. See [language progress](alignment.md#language-support-progress--2026-12-17)
 and the [design](design.md#python-caller-state). The
-[current validation question](validation-plan.md#current-design-question)
+[planning comparison](validation-plan.md#planning-comparison)
 retains the Python and Rust controls and separates the selection
 decision from the mutation run.
+
+## Python call positions
+
+[R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
+tested criteria 4.1–4.3, 5.1–5.4 and 9.5–9.7. Discovery and CPython
+agreed on four use spans in each of 28 loads, including the alias.
+Changing the imported helper at runtime contradicted the static
+binding with equal public history. The cursor regression failed on
+the fault and passed after repair. The frozen observer and controller
+remain external. A single observed signer left four name matches.
+The [correction](../../../docs/research/2026-12-17/uls-binding/amendment.md)
+preserves the test-local fourth match. These findings do not establish
+reachability, ordinary refusal or a protected publication.
+
+Keep **revise**. Distinguish a source candidate, a justified receiver
+choice and an executed call. Require an explicit gap with affected
+observations when evidence is missing. The single-sample refusal was
+fixed by the probe's policy. It cannot demonstrate automatic detection
+of an unresolved choice or qualification in any of the five targets.
 
 ## Evidence to freeze before execution
 

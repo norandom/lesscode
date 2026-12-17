@@ -11,16 +11,18 @@ and where it ran out of evidence.
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
-· [Current evidence](../../../docs/research/2026-12-17/02-reviewed-planning.md)
+· [Current evidence](../../../docs/research/2026-12-17/03-python-call-sites.md)
 
 ## Current decision
 
 The [phase record](spec.json) is at provisional design. The
 [prototype gate](prototype-gate.md#current-disposition) remains
-**revise**. The [planning comparison](validation-plan.md#current-design-question)
-identified missing coverage before project execution. Three full
-previews missed the cost target. Keep the early decision separate
-from exact job enumeration. Follow the [phase rules](agent-routing.md)
+**revise**. The [Python comparison](validation-plan.md#current-design-question)
+linked calls to the cursor a caller could read after an error.
+The research observer still required a manual selection of calls.
+Which signers the caller can reach remains open. Preserve the earlier
+[planning decision](design.md#reviewed-planning-decision).
+Follow the [phase rules](agent-routing.md)
 and review open design gaps before selecting further work.
 No production task group is available. The [language progress table](alignment.md#language-support-progress--2026-12-17)
 tracks gaps across all five languages.

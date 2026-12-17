@@ -2,10 +2,14 @@
 
 ## Current design question
 
-**Group 229 · 2026-12-17.** Test whether the two Python discovery
-records can be joined to the exact runtime call sites and ordered
-stream effects while preserving alternative signers. Follow the
-[frozen comparison](../../../docs/research/2026-12-17/uls-binding/protocol.md).
+**Group 229 closed · revise · 2026-12-17.** [R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
+joined two Python discovery records to runtime calls and the stream
+position before an error. The [protocol](../../../docs/research/2026-12-17/uls-binding/protocol.md)
+met its cost limits. The [amendment](../../../docs/research/2026-12-17/uls-binding/amendment.md)
+retains a fourth signer definition missed by the initial prediction.
+The candidate names leave dispatch open. Review the
+[remaining decisions](prototype-gate.md#current-disposition) before
+selecting further work. No repeat is scheduled.
 
 ## Planning comparison
 

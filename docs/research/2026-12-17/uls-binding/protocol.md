@@ -30,7 +30,7 @@ solver coverage, compression or approval.
 
 Use [these archives](inputs.sha256), [environment](environment.txt)
 and [lock](lock.txt) at Lesscode 72e1c04. Reuse the frozen
-[Group A](../../../2026-12-16/uls-a/protocol.md) core, pack and grammar.
+[Group A](../../2026-12-16/uls-a/protocol.md) core, pack and grammar.
 Pallets itsdangerous 2.2.0 at 096c8d42545d3b68ea21a4f890fb2b2d8979c0bd
 under [BSD-3-Clause](../uls-planning/itsdangerous-LICENSE.txt).
 Use the five R309 Git bundles, eight product files, serializer suite

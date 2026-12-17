@@ -145,6 +145,14 @@ omitted files added 206 proposed Python mutations. Three complete
 previews missed their time target. These results concern planning
 only. They leave the five qualification decisions unchanged.
 
+**Python amendment · 2026-12-17.** [R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
+matched runtime calls to source spans and detected lost cursor
+movement on the same source copies used by the tests. The research
+adapter selected calls by hand. The remaining Python gap includes
+receiver reachability, explicit diagnostics for missing evidence
+and binding the observations and tests to an ordinary checked attempt.
+Other language rows and platform evidence are unchanged.
+
 ## Proposed separation of responsibilities
 
 | Layer | Reuse or extend | Evidence passed on |
