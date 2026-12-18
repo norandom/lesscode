@@ -4,6 +4,12 @@
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. All four production groups are blocked.
+The [post-approval matrix](prototype-gate.md#evidence-after-plan-approval)
+collects the original-project, compatibility and repair checks together.
+All 740 executed native tests passed on the revised candidate. The
+[Linux lane](../../../docs/research/2026-12-18/76-selection-budgets.md#linux-evidence-and-cobesy-check)
+ran out of time during the installed SG56 repair check. The separate
+hosted platform and ordinary publication requirements remain open.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
 individual research results and task children are internal. The owner
 reviews the whole architecture, then the whole grouped task plan.

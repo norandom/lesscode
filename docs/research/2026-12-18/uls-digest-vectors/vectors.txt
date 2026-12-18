@@ -1,0 +1,3 @@
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `dev` profile [unoptimized] target(s) in 0.47s
+89 matched including 15 refusals

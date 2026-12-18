@@ -5,7 +5,20 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R404 Original-target integration preflight (2026-12-18)
+## Latest · R405–R410 Original calls, repairs and crossing (2026-12-18)
+
+The [combined gate](../../.kiro/specs/unified-language-support/prototype-gate.md#evidence-after-plan-approval)
+keeps production blocked. [R405](2026-12-18/74-required-js-review.md)
+exercised required JavaScript review and exposed two budget breaches.
+[R407](2026-12-18/76-selection-budgets.md) corrected both without changing
+the 60 CLI results. [R406](2026-12-18/75-original-worker-selection.md)
+captured original worker calls. [R408](2026-12-18/77-compact-digest-vectors.md)
+matched 89 encoding vectors. [R409](2026-12-18/78-missed-input-repair.md)
+verified two regressions and repairs in the research harness.
+[R410](2026-12-18/79-reviewed-crossing.md) caught four changed requests
+but failed the earlier missing-handler diagnostic comparison.
+
+## R404 Original-target integration preflight (2026-12-18)
 
 The [combined input preflight](2026-12-18/73-integrated-capability-preflight.md)
 keeps the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition)

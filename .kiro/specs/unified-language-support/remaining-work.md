@@ -10,7 +10,8 @@ The approved [task plan](tasks.md) maps these twelve items to four blocked
 parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
-entry decisions.
+entry decisions. See [R405–R410](prototype-gate.md#evidence-after-plan-approval)
+for the combined findings and unresolved production boundaries.
 
 **Earlier evidence.** The [replacement bundle](next-gate-bundle.md)
 stopped at its read-only replacement preflight. [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
@@ -287,6 +288,13 @@ still expects four shipped packs. The production manifest and lock
 are unchanged. The [dependency rule](../../steering/tech.md#language-support--2026-12-16)
 still applies to adoption. Retain the grammar as a candidate and
 defer adopting the copied rule set.
+
+**2026-12-18 update.** [The revised candidate](../../../docs/research/2026-12-18/76-selection-budgets.md)
+keeps the same grammar pin. It verifies the five shipped identities
+and both written fixtures and exercises independent JS admission.
+The [crossing comparison](../../../docs/research/2026-12-18/79-reviewed-crossing.md)
+retains an explicit negative for the earlier prototype diagnostic.
+Keep the production dependency decision subject to platform evidence.
 
 ## Bundle disposition
 
