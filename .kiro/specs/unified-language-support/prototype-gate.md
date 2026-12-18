@@ -19,7 +19,9 @@ distinguished four faults. In Java the setup list hid the intended
 queue call. [Receiver selection](#receiver-selection) recovered it
 in both orders. The Java repair left two mutation timeouts.
 [Earlier results](#receiver-evidence-in-earlier-results) cannot establish
-the receiver analysis. See the [open decision](remaining-work.md#publication-evidence-decision).
+the receiver analysis. [Native collection](#native-worker-collection)
+linked five plans and withheld the incomplete Java result.
+See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -698,10 +700,15 @@ before connecting worker observations to publication.
 
 ## Native worker collection
 
-Group 253 · Approved for disposable evaluation on 2026-12-18.
-The [protocol](../../../docs/research/2026-12-18/uls-collection/protocol.md)
-covers the five runnable paths, real crossing and publication
-controls under the [owner decision](remaining-work.md#publication-evidence-decision).
+Group 253 · Revise · 2026-12-18. [R335](../../../docs/research/2026-12-18/04-worker-collection.md)
+completed the [approved trial](../../../docs/research/2026-12-18/uls-collection/protocol.md).
+All five generated checks detected the fault. Four local repairs
+passed record and guard. Java stayed open on two timed-out mutations.
+The JS worker caught a changed handoff even with the original reply.
+The native engine compared a traced replay to a closing test in the
+same worker. It did not capture every load during the ordinary test.
+Preserve the mismatched branch as a harness failure and the distinct
+meaning of prior refusals. Compare readers on historical results.
 
 ## Evidence to freeze before execution
 

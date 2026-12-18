@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Native worker collection
+
+**Group 253 · Revise · 2026-12-18.** [R335](prototype-gate.md#native-worker-collection)
+retained the closing result and replay in each worker. Preserve
+the compensating request, wrong-branch harness control, interrupted
+selection, different refusal histories, substituted bytes, missing
+events, runner and plan mismatch. Require both working and committed
+publication to reject mixed or absent evidence. Retain the two
+timed-out Java mutations and test migration separately.
+
 ## Receiver evidence in earlier results
 
 **Group 252 · Revise · 2026-12-18.** [R334](prototype-gate.md#receiver-evidence-in-earlier-results)

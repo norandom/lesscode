@@ -460,6 +460,14 @@ Require evidence of the originating invocation before using a load
 record for replay. The archived checksum depended on trusted extraction.
 The reader missed its adoption target.
 
+The [native worker study](prototype-gate.md#native-worker-collection)
+compared each successful closing test with a separately instrumented
+execution in the same worker. Preserve those invocation identities
+separately. Verify the reviewed plan, observer and actual execution
+inputs against an independent reference. The latest refusal may
+concern a different crossing or fault. Attach a protected repair to
+its specific counterexample and original observations.
+
 ### Python caller state
 
 [R311](../../../docs/research/2026-12-17/03-python-call-sites.md)
@@ -742,6 +750,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R335](../../../docs/research/2026-12-18/04-worker-collection.md) linked each worker but the replay had its own loads. The same candidate followed two different refusals. | For 6.1–3 and 8.2 preserve the exact invocation and identified counterexample. An open mutation blocks the affected acceptance. | Worker, check, record, guard |
 | [R334](../../../docs/research/2026-12-18/03-receiver-history.md) found four matching test and observation pairs with different plans. | Under 8.2–3 keep the 14 local acceptances distinct. Require a new attempt for any missing receiver evidence. Choose the producer before evaluating the new contract. | Worker, check, record, guard, migration |
 | [R333](../../../docs/research/2026-12-18/02-receiver-selection.md) reached five methods but the Java step accepted two unresolved timeouts as other. | Keep 4.1 bounded to observed executions. Preserve the local verdict and withhold the stronger claim under 6.3. Never infer a resolved binding from a legacy receipt under 8.3. | Discovery, checking, evidence consumers |
 | [R332](../../../docs/research/2026-12-18/01-generated-checks.md) derived four useful checks but selected the Java fixture list and rejected an ordinary Rust import. | Keep 4.1 and 8.1 open. Establish the receiver and observation together, preserve competing calls and recheck helper scope. | Discovery, resolution, generation, publication |

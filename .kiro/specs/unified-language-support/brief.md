@@ -31,9 +31,10 @@ Java match belonged to a list used to prepare a queue.
 that call in both orders. Five generated checks now catch the
 selected faults. Two Java mutation timeouts remain unresolved.
 The [archive review](prototype-gate.md#receiver-evidence-in-earlier-results)
-found four matching pairs with different plans. The [remaining
-decision](remaining-work.md#publication-evidence-decision) concerns
-which component collects execution evidence for publication. Keep the
+found four matching pairs with different plans. [Native collection](prototype-gate.md#native-worker-collection)
+passed four repairs and withheld the Java result. The traced replay
+still has its own loads. See the [follow-up bundles](remaining-work.md#follow-up-bundles).
+Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.

@@ -1,0 +1,17 @@
+java timeouts ['00d9e318a05920a5f73ce38d69a42fb61ad62974098edc13ee84b67297218be0', 'e154dd1b9bab1c65de2aa41012c8b8986d87094e898e76a84c3e614ad3948e09']
+java 7 181.42 not_judged {'killed': 10, 'survived': 2, 'timeout': 2}
+ts 13 51.781 accepted {'killed': 3}
+py 13 107.162 accepted {'killed': 4, 'survived': 1}
+rs 13 99.989 accepted {'killed': 4}
+launcher [['v3', 'example.com', 'URL'], ['v3', '!example.com', 'URL'], 'a0473a67-27a1-3c05-a2d1-5c134639347f\n', '35ae3447-2775-3399-bb8f-d81a13fe679d\n']
+pair [['v3', 'example.com', 'URL'], ['v3', '!example.com', 'URL'], 'a0473a67-27a1-3c05-a2d1-5c134639347f\n', 'a0473a67-27a1-3c05-a2d1-5c134639347f\n']
+events 2 step trial: not_judged
+  worker plan, loaded artifacts or calls disagree
+loaded 2 step trial: not_judged
+  missing or inconsistent closing execution
+missing-tool 2 step trial: not_judged
+  the run on the base is void: no working copy could run the unmutated t
+changed-plan 3 error: changed worker plan
+js 28 73.219 accepted {'killed': 5, 'survived': 1}
+logged commands 74
+2026-12-18T08:38:38.508955+00:00 2026-12-18T08:46:22.984012+00:00
