@@ -453,3 +453,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) represented those native and worker identities as partial Python records with five altered-copy refusals. No ordinary reader or installed path was exercised, so qualification is unchanged.
 
 [R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) recorded an `enqueue` pause on unchanged original ESM bytes and distinct size/iteration for `undefined` occupancy. The direct script is not an AVA worker or installed adapter, so qualification is unchanged.
+
+[R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) recorded fourteen `enqueue` pauses in the passing original AVA worker with pinned script bytes. Private effects and ordinary native publication remain unverified, so installed qualification is unchanged.

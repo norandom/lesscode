@@ -1157,6 +1157,16 @@ and iteration difference. The direct script is not the AVA test worker and
 does not record all ordered writes or enter a native receipt. The feature
 gate remains revise.
 
+## JavaScript AVA Inspector witness
+
+Group 293 · Bounded actual AVA worker method binding supported · 2026-12-18.
+[R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md)
+ran the original six AVA tests with an Inspector preload. The worker
+parsed the pinned `index.js` bytes and paused fourteen times in
+`enqueue`; all six tests passed. This is executed source-to-worker
+binding, not ordered private writes, a native receipt or ordinary
+publication. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

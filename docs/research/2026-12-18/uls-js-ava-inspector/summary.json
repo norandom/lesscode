@@ -1,0 +1,18 @@
+{
+  "six_tests_passed": true,
+  "parsed": [
+    {
+      "pid": 18,
+      "kind": "parsed",
+      "scriptId": "573",
+      "url": "file:///trial/yocto-queue-1.1.1/index.js",
+      "sha256": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1",
+      "error": null
+    }
+  ],
+  "pause_count": 14,
+  "pause_processes": [
+    18
+  ],
+  "all_pauses_target": true
+}

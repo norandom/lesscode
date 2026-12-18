@@ -128,6 +128,10 @@ needs evidence from distinct targets.
 `enqueue` entry through Node Inspector on unchanged source bytes, with
 size and iteration distinguishing `undefined` occupancy. AVA test-worker
 binding and ordered effect capture remain open.
+[R375](prototype-gate.md#javascript-ava-inspector-witness) bound fourteen
+`enqueue` entries to the original AVA worker with unchanged script bytes and
+six passing tests. Private write order, native receipt and current-attempt
+publication remain open.
 
 ### C · Ordinary checks and publication
 
