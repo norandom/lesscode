@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R369 Native Python edge attempt (2026-12-18)
+## Latest · R370 Corrected native Python edge (2026-12-18)
+
+The [bounded native proposal trial](2026-12-18/39-corrected-native-python-edge.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#corrected-native-python-edge).
+
+## R369 Native Python edge attempt (2026-12-18)
 
 The [stopped native overlay](2026-12-18/38-native-python-edge-attempt.md)
 informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-python-edge-attempt).

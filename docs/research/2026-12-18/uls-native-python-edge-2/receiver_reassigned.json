@@ -1,0 +1,218 @@
+{
+  "receipt": "responsibility-discovery-v1",
+  "snapshot": "5263cd5faf4d69890052933fcce411aa013956e4a9fefb645809fada9160e0d0",
+  "inventory": {
+    "roots": {
+      "more_itertools": "source",
+      "tests": "test"
+    },
+    "files": {
+      "more_itertools/__init__.py": {
+        "role": "source",
+        "module_path": "__init__.py",
+        "sha256": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018"
+      },
+      "more_itertools/more.py": {
+        "role": "source",
+        "module_path": "more.py",
+        "sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+      },
+      "more_itertools/recipes.py": {
+        "role": "source",
+        "module_path": "recipes.py",
+        "sha256": "dc33e9349626dda80a2c4b8a7bee422a7fb016be13ee2353cba0b9a74ce3bb28"
+      },
+      "tests/__init__.py": {
+        "role": "test",
+        "module_path": "tests/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests/test_more.py": {
+        "role": "test",
+        "module_path": "tests/test_more.py",
+        "sha256": "8d7c786582d2ba7003f4843c36672ff544445397cbd6e286ef7051731809b27e"
+      },
+      "tests/test_recipes.py": {
+        "role": "test",
+        "module_path": "tests/test_recipes.py",
+        "sha256": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+      }
+    },
+    "excluded": [
+      "more_itertools/__init__.pyi",
+      "more_itertools/more.pyi",
+      "more_itertools/py.typed",
+      "more_itertools/recipes.pyi"
+    ],
+    "references": {
+      "pyproject.toml": "06a9b1d2175c5de7cf7c6771b50612dc20e512152883845b1a7cb886ddcd3cc8"
+    },
+    "pack_sha256": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7"
+  },
+  "visited": 6,
+  "file_limit": 100,
+  "direct_hops": 1,
+  "seed": {
+    "file": "more_itertools/more.py",
+    "line": 2941,
+    "column": 4,
+    "end_line": 2945,
+    "end_column": 46,
+    "owner": "seekable",
+    "owner_line": 2787,
+    "spelling": "relative_seek",
+    "offset": 90848
+  },
+  "calls": {
+    "incoming": [],
+    "outgoing": [
+      {
+        "call": {
+          "file": "more_itertools/more.py",
+          "line": 2943,
+          "column": 26,
+          "end_line": 2943,
+          "end_column": 42,
+          "owner": "seekable.relative_seek",
+          "owner_line": 2941,
+          "spelling": "len",
+          "offset": 90938
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "more_itertools/more.py",
+          "line": 2945,
+          "column": 8,
+          "end_line": 2945,
+          "end_column": 46,
+          "owner": "seekable.relative_seek",
+          "owner_line": 2941,
+          "spelling": "self.seek",
+          "offset": 90964
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "more_itertools/more.py",
+          "line": 2945,
+          "column": 18,
+          "end_line": 2945,
+          "end_column": 45,
+          "owner": "seekable.relative_seek",
+          "owner_line": 2941,
+          "spelling": "max",
+          "offset": 90974
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      }
+    ],
+    "direct_tests": [],
+    "alternatives": [
+      {
+        "call": {
+          "file": "tests/test_more.py",
+          "line": 3371,
+          "column": 8,
+          "end_line": 3371,
+          "end_column": 26,
+          "owner": "SeekableTest.test_relative_seek",
+          "owner_line": 3367,
+          "spelling": "s.relative_seek",
+          "offset": 113539
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "tests/test_more.py",
+          "line": 3373,
+          "column": 8,
+          "end_line": 3373,
+          "end_column": 27,
+          "owner": "SeekableTest.test_relative_seek",
+          "owner_line": 3367,
+          "spelling": "s.relative_seek",
+          "offset": 113605
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "tests/test_more.py",
+          "line": 3375,
+          "column": 8,
+          "end_line": 3375,
+          "end_column": 27,
+          "owner": "SeekableTest.test_relative_seek",
+          "owner_line": 3367,
+          "spelling": "s.relative_seek",
+          "offset": 113672
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "tests/test_more.py",
+          "line": 3379,
+          "column": 8,
+          "end_line": 3379,
+          "end_column": 28,
+          "owner": "SeekableTest.test_relative_seek",
+          "owner_line": 3367,
+          "spelling": "s.relative_seek",
+          "offset": 113815
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      },
+      {
+        "call": {
+          "file": "tests/test_more.py",
+          "line": 3381,
+          "column": 8,
+          "end_line": 3381,
+          "end_column": 27,
+          "owner": "SeekableTest.test_relative_seek",
+          "owner_line": 3367,
+          "spelling": "s.relative_seek",
+          "offset": 113898
+        },
+        "target": null,
+        "resolver": "unresolved",
+        "evidence": []
+      }
+    ]
+  },
+  "exports": [],
+  "leads": {
+    "assignments": [],
+    "field_mentions": [],
+    "other_receivers": [],
+    "indirect_tests": [],
+    "receiver_tests": []
+  },
+  "review_required": true,
+  "complete": false,
+  "limitations": [
+    "One direct hop. Indirect tests are name matches, not coverage.",
+    "Import suggestions are static and may miss rebinding or dynamic dispatch.",
+    "Matching field names do not establish receiver identity or execution order.",
+    "External calls and unobserved files require review."
+  ]
+}

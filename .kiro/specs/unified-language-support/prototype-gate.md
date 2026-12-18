@@ -1100,6 +1100,18 @@ The one apparatus correction had been used for a missing compile-time
 include, so adverse controls were not run. No native edge was qualified;
 the feature gate remains revise.
 
+## Corrected native Python edge
+
+Group 288 · Native proposal controls passed, focused tests stopped · 2026-12-18.
+[R370](../../../docs/research/2026-12-18/39-corrected-native-python-edge.md)
+proposed five actual Python test calls on the pinned original distribution,
+zero under four adverse variants, and refused two stale inputs. All prior
+discovery fields matched R367. Focused nextest did not execute because the
+disposable source tree lacked two compile-time project files, and compatible
+target growth exceeded the trial's 2 GiB cap. Runtime identity, full native
+verification, four other languages and replacement cost remain open. The
+feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

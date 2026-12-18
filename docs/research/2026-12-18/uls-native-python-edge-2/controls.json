@@ -1,0 +1,55 @@
+{
+  "other_constructor": {
+    "exit": 0,
+    "seconds": 2.783,
+    "stderr": "",
+    "proposals": 0,
+    "complete": false,
+    "review_required": true
+  },
+  "receiver_reassigned": {
+    "exit": 0,
+    "seconds": 2.833,
+    "stderr": "",
+    "proposals": 0,
+    "complete": false,
+    "review_required": true
+  },
+  "import_shadowed": {
+    "exit": 0,
+    "seconds": 2.795,
+    "stderr": "",
+    "proposals": 0,
+    "complete": false,
+    "review_required": true
+  },
+  "export_removed": {
+    "exit": 0,
+    "seconds": 2.612,
+    "stderr": "",
+    "proposals": 0,
+    "complete": false,
+    "review_required": true
+  },
+  "source_stale": {
+    "exit": 3,
+    "seconds": 0.044,
+    "stderr": "error: stale discovery snapshot\n",
+    "proposals": 0,
+    "complete": null,
+    "review_required": null
+  },
+  "manifest_stale": {
+    "exit": 3,
+    "seconds": 0.053,
+    "stderr": "error: stale discovery snapshot\n",
+    "proposals": 0,
+    "complete": null,
+    "review_required": null
+  },
+  "legacy": {
+    "snapshot_equal": true,
+    "old_fields_equal": true,
+    "old_leads_equal": true
+  }
+}

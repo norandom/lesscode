@@ -84,6 +84,11 @@ remain open.
 [R369](prototype-gate.md#native-python-edge-attempt) stopped the first native
 overlay at zero proposed calls because it misread the seed owner representation;
 the adverse controls were not run. The old discovery fields matched R367.
+[R370](prototype-gate.md#corrected-native-python-edge) recovered the five
+actual Python calls in a native scratch overlay with four adverse refusals,
+stale checks and unchanged legacy fields. Focused nextest did not run after
+missing compile-time files and target-growth budget exhaustion, so the
+proposal is not qualified for integration.
 [R350](prototype-gate.md#typescript-emitted-binding) compiled the actual Queue test and exposed a clean-build control gap. [R351](prototype-gate.md#typescript-clean-binding) then resolved the tested CommonJS Queue export with two clean builds and a changed-export control. [R349](prototype-gate.md#full-root-alternatives) retained both TypeScript alternatives. The Queue test and barrel export favor one static source; runtime binding remains open. Java full-root analysis stopped at the native 256-file cap on 728 files and still lacks a project build root. [R352](prototype-gate.md#java-component-selection) fit a 114-file component but missed the actual queue test lead. [R353](prototype-gate.md#java-release-identity) found the 4.4 build root but stopped on CRLF versus LF source bytes before execution. [R354](prototype-gate.md#java-normalized-build) mapped all 543 texts and ran 52 passing target tests, while the native test lead remains missed. [R355](prototype-gate.md#java-receiver-edge) linked one test method through compiled direct calls and showed the exact native edge still missing. [R359](prototype-gate.md#java-ast-receiver) tested an AST local-receiver rule and a type-change control, with native integration still open. Filename-only role selection missed Rust tests. [R361](prototype-gate.md#rust-dual-role) prototyped a dual-role AST result for `src/char.rs`, with native integration open.
 
 ### B · Language evidence

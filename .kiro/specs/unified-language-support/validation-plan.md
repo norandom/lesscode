@@ -640,3 +640,5 @@ regressions to check before migration.
 [R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) recovered that Python test edge in an 81-line scratch syntax rule and withheld it under four adverse variants. Native integration, dynamic rebinding and whole replacement cost remain open.
 
 [R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md) compiled a native overlay but stopped at zero required Python test proposals after the sole apparatus correction. Preserve the owner-form failure and rerun adverse controls only under a new bounded protocol.
+
+[R370](../../../docs/research/2026-12-18/39-corrected-native-python-edge.md) passed five native Python proposals, four adverse variants, two stale checks and legacy equality, but focused nextest never executed because the disposable tree lacked required compile-time files and target growth exceeded the frozen cap. Keep integration open.

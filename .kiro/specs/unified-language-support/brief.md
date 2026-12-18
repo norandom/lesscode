@@ -128,3 +128,5 @@ qualification and migration evidence against the approved scope.
 [R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) supplied a bounded static rule for the five Python calls and refused four adverse variants. It remains scratch evidence, with native integration and dynamic gaps open.
 
 [R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md) stopped the first native overlay after it missed all five baseline proposals; legacy fields remained stable. The owner-form error and unrun controls are preserved.
+
+[R370](../../../docs/research/2026-12-18/39-corrected-native-python-edge.md) passed bounded native Python proposal and adverse controls but stopped before focused nextest after missing compile-time files and target-growth exhaustion. The gate remains revise.
