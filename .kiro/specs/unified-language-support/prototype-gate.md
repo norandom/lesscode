@@ -40,6 +40,13 @@ The new reader gives a recovery action for both policy failures.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
+[R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
+reconciles R364–R388 across all five languages, the actual crossing,
+reader migration and measured costs. No original-distribution path
+reaches native selection, checked observation and ordinary publication
+together. R386 found incompatible research records under one v2 marker.
+The canonical wire-shape choice is pending; the gate remains revise.
+
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [R347](#full-distribution-inventory) found three unique declarations, two ambiguous targets and a missing Java build root. Bind the plan to independently selected inputs and preserve dual file roles. |

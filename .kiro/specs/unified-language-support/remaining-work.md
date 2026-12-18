@@ -10,6 +10,12 @@ next decision concerns full-distribution [scope selection](#follow-up-bundles).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
+[R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
+reconciles the five target paths and real crossing. None meets the
+prototype proceed rule or installed qualification. The canonical
+[wire-shape choice](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
+precedes the next shared-reader integration trial.
+
 ## One bundle, four decisions
 
 Follow **A → B → C** for each target with a reviewed scope. Carry the
