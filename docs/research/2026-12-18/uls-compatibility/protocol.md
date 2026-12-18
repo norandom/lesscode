@@ -37,3 +37,13 @@ pair to be classified in at most 130 new support lines and no new
 dependency. Retain disagreement and stop the affected claim on a
 false acceptance or limit. One diagnosed harness correction allowed.
 No installed, remote trust, performance or compression claim.
+
+## Harness correction at 08:49 UTC
+
+Command 225 returned the predicted exit 3 and named the unknown
+worker field. The reader check accidentally matched the words
+“not a step” inside the parse error. Exclude the exact “not a
+step branch” bypass message and still require the predicted code
+and reason. Validate the saved event and resume the remaining 63
+commands in fresh clones. Compare the entire sequence to the
+independent repeat. No changed expectations or retried command.

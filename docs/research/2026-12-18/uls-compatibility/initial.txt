@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/kit/matrix.py", line 60, in <module>
+    assert result.returncode==expected and 'not a step' not in out,records[-1]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [335, 'py', 'old', 'fresh', 'guard', 3, 'error: .kiro/specs/trial/step.json: not a step declaration: unknown field `worker`, expected one of `select_run`, `reference`, `report` at line 1 column 412']

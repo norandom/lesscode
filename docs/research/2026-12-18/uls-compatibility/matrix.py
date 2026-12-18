@@ -57,7 +57,7 @@ for n,l,d,selection in cases:
                 records.append([n,l,reader,control,verb,result.returncode,out])
                 (root/'progress.json').write_text(json.dumps(records))
                 assert len(records)<=320 and ledger.read_bytes()==original
-                assert result.returncode==expected and 'not a step' not in out,records[-1]
+                assert result.returncode==expected and 'not a step branch' not in out,records[-1]
                 if not expected:assert ('accepted' if verb=='guard' else 'recorded already') in out
                 if expected==3:assert 'worker' in out and 'unknown field' in out
                 if expected==1:
