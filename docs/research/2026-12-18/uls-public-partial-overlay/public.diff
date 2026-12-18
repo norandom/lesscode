@@ -1,0 +1,15 @@
+--- R397/check.rs
++++ R401/check.rs
+@@ -196,6 +196,12 @@
+             if verdict.result != ACCEPTED && selected.is_some() {
+                 let partial = partial_receipt(context,args,&verdict);
+                 verdict.partial = partial;
++                if let Some(shared)=&verdict.partial {
++                    let doc=serde_json::json!({"receipt":"step-partial-evidence-v1",
++                        "run":verdict.run,"status":"partial","shared":shared});
++                    let path=context.repo.join(&context.declaration.outputs.evidence);
++                    crate::adapters::driver::cli::emit_json(&doc,Some(&path))?;
++                }
+             }
+         }
+         verdict.write(context)?;

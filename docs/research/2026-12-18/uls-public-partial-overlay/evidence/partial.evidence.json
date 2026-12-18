@@ -1,0 +1,71 @@
+{
+  "receipt": "step-partial-evidence-v1",
+  "run": "ef812a5c2bf450df9bbcd75761a554c1fa5f1221e64f714f129e71ff16fe878d",
+  "shared": {
+    "language": "python",
+    "open": [
+      {
+        "kind": "calls-unavailable",
+        "side": "base"
+      },
+      {
+        "kind": "loaded-artifacts-missing",
+        "side": "base"
+      },
+      {
+        "kind": "ordered-effects-missing",
+        "side": "base"
+      },
+      {
+        "kind": "mutation-incomplete",
+        "side": "base"
+      },
+      {
+        "kind": "calls-unavailable",
+        "side": "step"
+      },
+      {
+        "kind": "loaded-artifacts-missing",
+        "side": "step"
+      },
+      {
+        "kind": "ordered-effects-missing",
+        "side": "step"
+      },
+      {
+        "kind": "mutation-incomplete",
+        "side": "step"
+      },
+      {
+        "kind": "failed-public-test",
+        "side": "step"
+      },
+      {
+        "kind": "protected-repair-missing",
+        "side": "step"
+      }
+    ],
+    "run": "ef812a5c2bf450df9bbcd75761a554c1fa5f1221e64f714f129e71ff16fe878d",
+    "schema": "uls-shared-v2",
+    "sides": {
+      "base": {
+        "calls": null,
+        "references": [],
+        "source": {
+          "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+        },
+        "test": "9e005e22878cfbf5425b7925f52a2682fc7f2744aa7a30a6894dd74267ead05d"
+      },
+      "step": {
+        "calls": null,
+        "references": [],
+        "source": {
+          "more_itertools/more.py": "4f4bafdf469a04faf54862e6cc7e0911fb551b37f603d75157c2bde95d7aa889"
+        },
+        "test": "9e005e22878cfbf5425b7925f52a2682fc7f2744aa7a30a6894dd74267ead05d"
+      }
+    },
+    "status": "partial"
+  },
+  "status": "partial"
+}

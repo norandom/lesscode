@@ -1,0 +1,28 @@
+{
+  "docs/research/2026-12-18/uls-public-partial-overlay/evidence/session.bundle": {
+    "bytes": 100306,
+    "sha256": "c649208fe4639d6318c39afafe29dd929a5bce9a912ab7608ef6316747341942"
+  },
+  "docs/research/2026-12-18/uls-public-partial-overlay/evidence/private.tar.xz": {
+    "bytes": 4640,
+    "sha256": "dbb9113f8e6ce5bb0141a7dadcd88517c8ceec1383378b65e2f68b99c719566f"
+  },
+  "docs/research/2026-12-18/uls-public-partial-overlay/evidence/jobs.tar.xz": {
+    "bytes": 90624,
+    "sha256": "5b9f912f3a2914fe1e60843661aa51e0017255b26d57ef2c1796aa8add33e625"
+  },
+  "docs/research/2026-12-18/uls-public-partial-overlay/evidence/partial.evidence.json": {
+    "bytes": 1753,
+    "sha256": "e82ced23ce3387ab01a36d95b9be3e1d30ccaa73aeddf4fe2d430a1da0d15f32"
+  },
+  "/home/mc/.cache/lesscode/uls-public-partial-324-evidence/core": {
+    "bytes": 39102800,
+    "sha256": "5d449b6f93cba7c5833a6ee734a5e6f5bb5b81f7822a9a82c88067238498fefb"
+  },
+  "commits": {
+    "main": "92449a702272780e1a848e1a5bfe44f7099ba103",
+    "complete": "d89c5d45b60dbfd1ddb858fedd4d0245200d4908"
+  },
+  "review_sha256": "e141bdc0cd068706b784cb20c51b339ce537a5c7fa14f1aa887e8a4d939e77f8",
+  "ledger_after_record_exists": false
+}

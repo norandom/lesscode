@@ -1,0 +1,11 @@
+{
+  "run": "ef812a5c2bf450df9bbcd75761a554c1fa5f1221e64f714f129e71ff16fe878d",
+  "status": "partial",
+  "open": 10,
+  "sides": [
+    "base",
+    "step"
+  ],
+  "private_public_equal": true,
+  "run_receipts_equal": true
+}

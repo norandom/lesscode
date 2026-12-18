@@ -1,0 +1,99 @@
+Fri Dec 18 17:08:33 UTC 2026
+rustc 1.98.1 (48a229cea 2026-09-01)
+binary: rustc
+commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+commit-date: 2026-09-01
+host: x86_64-unknown-linux-gnu
+release: 1.98.1
+LLVM version: 22.1.8
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+cargo-nextest 0.9.152 (26ebeda79 2026-11-13)
+release: 0.9.152
+commit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239
+commit-date: 2026-11-13
+host: x86_64-unknown-linux-gnu
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.10.0
+   Compiling tree-sitter-language v0.1.9
+   Compiling unicode-ident v1.0.27
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling memchr v2.8.3
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.1
+   Compiling serde_core v1.0.229
+   Compiling aho-corasick v1.1.5
+   Compiling serde_json v1.0.154
+   Compiling regex-syntax v0.8.11
+   Compiling itoa v1.0.18
+   Compiling regex-automata v0.4.18
+   Compiling indexmap v2.14.2
+   Compiling syn v3.0.9
+   Compiling foldhash v0.2.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling typenum v1.20.1
+   Compiling crossbeam-epoch v0.9.21
+   Compiling tree-sitter v0.27.1
+   Compiling thiserror v2.0.21
+   Compiling hybrid-array v0.4.15
+   Compiling utf8parse v0.2.2
+   Compiling crossbeam-deque v0.8.8
+   Compiling anstyle-parse v1.0.0
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.1
+   Compiling bstr v1.13.1
+   Compiling tree-sitter-typescript v0.23.2
+   Compiling tree-sitter-rust v0.24.2
+   Compiling tree-sitter-python v0.25.0
+   Compiling tree-sitter-java v0.23.5
+   Compiling tree-sitter-javascript v0.25.0
+   Compiling bit-vec v0.10.1
+   Compiling anstyle-query v1.1.5
+   Compiling streaming-iterator v0.1.9
+   Compiling log v0.4.35
+   Compiling anstyle v1.0.14
+   Compiling serde v1.0.229
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling same-file v1.0.6
+   Compiling colorchoice v1.0.5
+   Compiling anstream v1.0.0
+   Compiling walkdir v2.5.0
+   Compiling globset v0.4.21
+   Compiling bit-set v0.11.1
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling serde_derive v1.0.229
+   Compiling syn v2.0.119
+   Compiling heck v0.5.0
+   Compiling const-oid v0.10.2
+   Compiling strsim v0.11.1
+   Compiling winnow v1.0.4
+   Compiling clap_lex v1.1.1
+   Compiling clap_builder v4.6.0
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling clap_derive v4.6.0
+   Compiling digest v0.11.3
+   Compiling ignore v0.4.34
+   Compiling ast-grep-core v0.51.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.11.0
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling ast-grep-language v0.51.0
+   Compiling clap v4.6.0
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `dev` profile [unoptimized] target(s) in 59.97s
+Fri Dec 18 17:09:33 UTC 2026
+5d449b6f93cba7c5833a6ee734a5e6f5bb5b81f7822a9a82c88067238498fefb  tools/core
+62675881c02a3301cae5e2512b5a8acb1615534785b4c9d88d0d0e8b389dee52  tools/prior
+39102800 tools/core
+37726184 tools/prior
+76828984 total
+00000000015f0b28 T tree_sitter_java
+00000000015ea888 T tree_sitter_javascript
+00000000015e2b16 T tree_sitter_python
+00000000015dcf3e T tree_sitter_rust
+00000000015cd6c3 T tree_sitter_typescript

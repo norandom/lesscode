@@ -1,0 +1,1 @@
+2026-12-18 17:08 UTC: setup reconstructed pinned source and kit, then uls-automatic/wire.py stopped before build: KeyError: K. Correction 1 sets K to uls-automatic directory and resumes from scratch source.

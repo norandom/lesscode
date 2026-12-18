@@ -1345,6 +1345,20 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Public partial check evidence
+
+[R401](../../../docs/research/2026-12-18/70-public-partial-check-stop.md)
+made a refused adapted Python `step check` write a versioned partial
+object to declared `evidence.json`. It matched the selected private
+partial and both generated run receipts, with ten open obligations.
+The complete check, record and committed guard passed; the refused
+record call exited 1 with no ledger file, but stopped at missing
+ordinary verdict before evaluating partial status. The ledger-hash
+verification script failed because it assumed a ledger existed, and
+the sole apparatus correction was already spent. No status-specific
+ordinary reader proof, original-distribution integration or protected
+repair follows. The gate remains revise.
+
 ## Wide compact reader replay
 
 [R400](../../../docs/research/2026-12-18/69-wide-compact-reader-replay.md)
