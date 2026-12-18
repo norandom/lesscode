@@ -115,14 +115,20 @@ matrix and all material choices with recommendations. Resolve routine
 design details internally. Do not ask the owner to approve individual
 research results, receipt fields, files, tests or implementation tasks.
 Run bounded feasibility work and report its combined gate result in the
-architecture package. Required Kiro design approval is one review of
-that package, after the applicable prototype gate passes.
+architecture package. For an additive multi-component feature, a
+representative real-code prototype may support owner approval of the
+whole architecture while later group gates remain explicitly blocked.
+Record the demonstrated scope, unpassed gates and reapproval triggers.
+Architecture approval never converts an unpassed group gate to `proceed`.
 
 After design approval, prepare one `tasks.md` organized by outcome-level
 parent groups with all child tasks, dependencies, criterion coverage,
 verification and release checks visible together. Required Kiro task
-approval is one review of that complete plan. Execute approved groups
-in the foreground without per-task owner prompts. Group handovers and
+approval is one review of that complete plan. A parent whose empirical
+gate remains `revise`, `stop` or `not-run` is listed as blocked and
+cannot execute production tasks; prototype work to clear that gate
+remains eligible. Execute unlocked approved groups in the foreground
+without per-task owner prompts. Group handovers and
 research entries are internal evidence, not owner review requests.
 Present a combined release decision only after qualification. If a
 material choice or blocker genuinely needs the owner sooner, batch all

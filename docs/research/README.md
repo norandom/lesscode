@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R403 Whole-replacement preflight stop (2026-12-18)
+## Latest · R404 Original-target integration preflight (2026-12-18)
+
+The [combined input preflight](2026-12-18/73-integrated-capability-preflight.md)
+keeps the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition)
+at revise: original source identities match the adapted kit, while the
+test and ordinary producer identities do not.
+
+## R403 Whole-replacement preflight stop (2026-12-18)
 
 The [read-only replacement inventory](2026-12-18/72-replacement-preflight.md)
 stops the [finite gate candidate](../../.kiro/specs/unified-language-support/next-gate-bundle.md)

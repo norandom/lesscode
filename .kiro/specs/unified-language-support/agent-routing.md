@@ -19,10 +19,9 @@ under the [repository instructions](../../../AGENTS.md).
 | Condition | Permitted work | Exit evidence |
 | --- | --- | --- |
 | Requirements under review | Reconcile the requested change with the five-language scope. | Record the owner's approval and exact reviewed revision before designing against it. |
-| Approved requirements and provisional design | Review the design against the criteria. For a research question use only the applicable [prototype gate](prototype-gate.md) and its bounded protocol. | Record the result, cost, gaps and decision. A negative result can end a study without closing a criterion. |
-| Gate proceeds for a demonstrated scope | Revise the design for that scope, including exclusions, compatibility, dependencies and [contradictions](design.md#contradictions-and-disposition). | Obtain owner approval of the design before generating production tasks. |
-| Approved design with applicable gate evidence | Generate tasks traceable to criteria, design components, dependencies and acceptance checks. | Owner approval of the task plan and readiness recorded in the phase record. |
-| Approved task plan and ready for implementation | Execute eligible parents in dependency order with their children in the foreground. | Verify each parent and record its evidence, remaining gaps and handover. |
+| Approved requirements and provisional design | Review the whole architecture against the criteria and the representative real-code result. Keep unpassed A–D gates explicit. | Obtain one owner approval of the full architecture; no blocked parent unlocks from that approval. |
+| Approved architecture with blocked group gates | Generate one tasks.md with A–D parents, every child and the gate condition for each parent. | Obtain one owner approval of the whole task plan; retain blocked status until empirical proceed. |
+| Approved task plan and a parent gate at proceed | Execute that parent and its children in the foreground. Other parents remain blocked. | Verify the parent and record its evidence, remaining gaps and handover. |
 
 Apply the [decision rule](../../../AGENTS.md#when-to-involve-the-owner)
 and [check before ending the turn](../../../AGENTS.md#before-ending-an-execution-turn).

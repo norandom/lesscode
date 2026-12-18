@@ -11,6 +11,16 @@ four installed paths preserved and full added cost reported. R403's
 whole-replacement stop does not impose a code-deletion target on this
 extension. Combine bounded results into one architecture gate review;
 do not request owner approval for each research result.
+The [frozen integrated protocol](../../../docs/research/2026-12-18/uls-capability-gate/protocol.md)
+tests original Python and distinct original JavaScript paths as one
+feasibility decision. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+stopped at its input preflight before a native build: the retained
+original and adapted source bytes match, but the selected tests and
+ordinary producer records do not. No combined gate result is accepted.
+Under the [blocked-parent Kiro sequence](../../steering/prototype-first.md#usefulness-for-an-extension--owner-direction-2026-12-18),
+R365's representative real-code receipt result may support one
+whole-architecture review while A–D empirical gates remain blocked.
+No production parent or release claim is unlocked by that review.
 
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)

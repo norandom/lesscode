@@ -105,31 +105,66 @@ acceptance map, not a claim that the current code passes it.
 | 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | Adapted compact Python publication exists; original complete and five-target migration are open |
 | 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | No complete installed new path qualifies; release gate remains open |
 
+## Architecture review package · current decision
+
+The architecture is ready for **one whole-spec owner review under the
+blocked-parent Kiro sequence**. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
+is the representative real-code feasibility result for the compact
+receipt: an adapted Python responsibility passed ordinary check, record
+and committed guard, four tampered records were refused and six legacy
+reader decisions agreed. Its observer and selection were supplied,
+and [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+shows the original Python and JavaScript attempts cannot be spliced
+into that result. Architecture approval would accept the selected
+component, adapter, observation and versioned-receipt boundaries,
+**not** claim that the original targets or release gate have passed.
+
+| Parent gate after architecture approval | Current evidence | Production task status |
+| --- | --- | --- |
+| A · Selection | Four installed packs, bounded Python discovery, isolated JS grammar candidate and original target inventories | **Blocked** until independent JS admission and reviewed mixed component selection pass their bounded real-code controls |
+| B · Binding and effects | Isolated Python/JS/TS/Java/Rust worker and binding trials, with R393 and R377 original witnesses | **Blocked** until a common selected producer binds real callers, loads and ordered effects on distinct targets, with adverse alternatives |
+| C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
+| D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
+
+The selected compact shape, complete-only publication and full
+five-language scope are prior owner decisions. The JavaScript grammar
+dependency remains a proposed production addition, with its isolated
+cost and license recorded in [the dependency review](remaining-work.md#javascript-dependency-decision).
+**Recommendation for this whole-architecture review:** retain those
+prior decisions; admit the pinned independent JavaScript grammar only
+after A's platform and legacy-pack controls pass; keep the versioned
+compact receipt with explicit partial obligations and complete-only
+ledger entries. C's gate must define and test exact canonical digest
+bytes before any production reader executes. The design keeps old
+reader meanings and SG56 behavior. Reapproval is
+required if an empirical group gate forces a change to the shared
+receipt meaning, publication authority, target scope, dependency class
+or these architecture boundaries. Ordinary adapter details and
+individual evidence fields are internal.
+
 ## Gates in dependency order
 
-1. **Feasibility of the shared contract.** Freeze one original-distribution
-   Python responsibility and a distinct original JavaScript responsibility,
-   their callers, independent references, clean/fault/repair inputs and
-   adverse controls. Prove an actual selected producer, ordered effects,
-   partial refusal, complete `step check`/`record`/committed `guard`,
-   legacy-reader agreement and reuse of the same receipt mechanism on
-   both. Include the real JS/TS boundary when claiming crossing support.
-   Report all new code, helpers, callers, tooling, dependencies, manual
-   steps and evidence bytes against the four-language baseline. The
-   usefulness target is **new qualified capability with no regression**,
-   not deletion of a working pack. If a mandatory case fails, retain
-   `revise` or `stop` for the candidate. R403 stopped only the previous
-   whole-replacement candidate before execution.
-2. **Design approval.** Reconcile the demonstrated subset, unsupported
-   semantics, canonical receipt encoding, reader versions, dependency
-   pins, authority boundaries and contradictions in `design.md`. Obtain
-   owner approval of that full design. A feasibility result alone cannot
-   approve it.
-3. **Task approval and implementation.** Generate one criterion-traceable
-   `tasks.md` grouped by A selection, B binding/effects, C ordinary
-   checks/publication and D integration/qualification. Obtain owner
-   task-plan approval. Implement explicit child tasks in the foreground,
-   one commit per completed task, with group review and handover.
+1. **Representative feasibility already collected.** R365 exercised
+   the compact receipt through check, record and committed guard on
+   adapted real Python source, with adverse and legacy-reader controls.
+   It supports review of the proposed receipt boundary, while its
+   supplied observer and R404's original-target input gap remain
+   explicit. The four blocked parent gates above retain the original
+   Python, distinct JavaScript, protected repair, crossing and
+   five-language obligations. No partial result is promoted into an
+   installed capability or release claim.
+2. **Architecture approval.** Review this whole-spec package and the
+   provisional `design.md` once, with the demonstrated R365 scope and
+   A–D empirical gates stated above. Record owner approval or requested
+   revisions. Approval cannot unlock a blocked parent or close the
+   feature gate.
+3. **Task approval and group execution.** After design approval,
+   generate one criterion-traceable `tasks.md` grouped by A selection,
+   B binding/effects, C ordinary checks/publication and D
+   integration/qualification. Mark the unpassed parents blocked and
+   obtain one owner task-plan approval. Run bounded gate work to unlock
+   each parent; implement its child tasks in the foreground, one commit
+   per completed task, with group review and handover.
 4. **Release qualification.** Run the common minimum on all five installed
    paths and the actual crossing. Recheck old CLI/receipt/report/guidance
    behavior and SG56 refusals, unavailable-toolchain isolation, platform
@@ -140,7 +175,7 @@ acceptance map, not a claim that the current code passes it.
 ## Task-group plan for the complete spec
 
 The following are **outcome-level groups**, not executable `tasks.md`.
-After the feasibility gate and design approval, generate child tasks
+After architecture approval with the blocked gates recorded, generate child tasks
 under these four parents in one plan. The owner reviews that plan once;
 implementation, reviews, commits and handovers then proceed internally
 by eligible parent, without per-child prompts.
@@ -161,7 +196,7 @@ those groups, while final D qualification follows them.
 
 | Review point | One package presented | What the owner decides |
 | --- | --- | --- |
-| Architecture approval, after feasibility `proceed` | This whole-spec view, revised `design.md`, combined prototype disposition, dependency and compatibility decision, all contradictions and remaining bounded risks | Approve or revise the complete five-language design, including the selected compact receipt and partial-publication meaning |
+| Architecture approval, with R365 representative result and A–D parents blocked | This whole-spec view, `design.md`, R365 and R404 dispositions, dependency and compatibility decision, all contradictions and remaining bounded risks | Approve or revise the complete five-language architecture while retaining the empirical group gates |
 | Task-plan approval | One `tasks.md` with A–D parents, every child, dependencies, criterion traceability and group verification | Approve or revise the complete implementation plan |
 | Release decision | Installed five-language and crossing matrix, migration and SG56 parity, whole cost, platform runs and any red jobs | Accept or defer the next major release |
 

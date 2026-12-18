@@ -851,6 +851,7 @@ The following design-specific questions remain subject to the gate.
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
 | A collection of single-language checks cannot prove a crossing. A real project might lack independent observability. | Require an actual witness across both endpoints. Keep the crossing open when either side is missing. | Qualification and release claims |
 | [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md) stopped a compact-receipt whole-replacement candidate because it removed no old code. The approved feature extends four existing language paths with independent JavaScript and a common workflow. | Keep the R403 stop for that candidate. Assess the extension by new qualified capability, legacy parity and full reported cost under 9.5; do not require deletion of a working pack to describe support. The [release matrix](release-closure.md) governs the whole-spec claim. | Feasibility gate, design review, task plan and release qualification |
+| [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md) found that original Python and JavaScript source bytes match the adapted kit but selected test and observer bytes differ; no current complete two-target receipt was produced. | Keep A–D production parents blocked under the [whole-spec architecture](release-closure.md#architecture-review-package--current-decision). R365 supports the compact receipt boundary only on its demonstrated adapted Python path. Require a new generic producer and original-target controls before group execution and release credit. | Selection, worker, publication, group gates and owner architecture review |
 
 ## Readiness and outstanding decisions
 
@@ -863,5 +864,9 @@ The owner selected a [versioned shared receipt with explicit partial obligations
 replacement cost remain open. The isolated dependency delta is known.
 Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks
-the affected scope. Complete the cross-spec review and obtain owner
-design approval before generating any production task plan.
+the affected production parent. The [whole-spec review](release-closure.md#architecture-review-package--current-decision)
+is now the one architecture approval package with R365's demonstrated
+boundary and A–D group gates explicit. Owner design approval permits
+one grouped task-plan review, not production execution of a blocked
+parent. A material change to the approved boundaries returns as one
+whole-architecture revision.

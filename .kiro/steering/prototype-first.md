@@ -33,6 +33,19 @@ input only for a material architecture, dependency or scope decision,
 not for each apparatus correction or field-level result. The ordinary
 design and task approvals still apply after the gate.
 
+For an additive multi-component feature, a representative real-code
+end-to-end result may support architecture approval while explicitly
+unproved target or integration mechanisms remain blocked. A complete
+grouped task plan may then be reviewed once with those parents marked
+blocked. A blocked parent cannot run production tasks until its own
+bounded real-code gate returns `proceed` for the mechanism it uses.
+The feature and release gate remain `revise` until the common minimum,
+crossing and qualification pass. A material change to the approved
+architecture returns to the owner as one architecture-level revision.
+This sequencing changes review granularity and task-plan timing; it
+does not promote a partial result, waive an empirical check or let an
+unproven group execute.
+
 ## Kiro sequence
 
 1. Establish requirements and a provisional design proposal. Identify its riskiest
@@ -52,8 +65,10 @@ design and task approvals still apply after the gate.
    Assess the gate as `proceed`, `revise`, `stop` or `not-run`. A successful
    extraction or synthetic fixture alone cannot qualify as `proceed` for a
    real-code compression mechanism.
-5. Only after `proceed`, revise the design around the demonstrated subset and
-   seek normal design approval before generating production implementation tasks.
+5. For a single-mechanism feature, only after `proceed` revise the design
+   around the demonstrated subset and seek normal design approval before
+   generating production implementation tasks. For an additive
+   multi-component feature, use the blocked-parent sequence above.
    Retain unsupported cases as exclusions and bounded follow-up experiments.
 
 ## Required evidence for proceed
@@ -76,11 +91,15 @@ the gate remains inconclusive and its decision is `revise` or `stop`.
 ## Enforce before task execution
 
 `kiro-spec-design` may produce a provisional design and prototype plan before
-the gate passes, but must label it as such and leave design approval pending.
-`kiro-spec-tasks` must check the applicable gate before creating production tasks.
-`kiro-impl` must check it before executing dependent production tasks, even if a
-stale task list exists. The `-y` flag can fast-track a human phase approval; it
-cannot create missing empirical evidence or convert a failed gate to proceed.
+the gate passes. For an additive multi-component feature, the owner may
+approve the whole architecture after a representative real-code result
+only when remaining group gates and reapproval triggers are explicit.
+`kiro-spec-tasks` must mark every unpassed parent blocked in the one
+grouped plan. `kiro-impl` must check that parent's gate before executing
+dependent production tasks, even if the task plan is approved. A global
+readiness flag does not unlock a blocked parent. The `-y` flag can
+fast-track a human phase approval; it cannot create missing empirical
+evidence or convert a failed gate to proceed.
 
 On `revise` or `stop`, retain the results and change the hypothesis or scope
 before another bounded attempt. Do not expand infrastructure, silently lower
