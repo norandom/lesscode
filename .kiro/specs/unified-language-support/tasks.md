@@ -1,9 +1,9 @@
 # Unified language support · implementation plan
 
-**One plan for owner review · 2026-12-18.** The owner approved the
+**Plan approved at `85261a25` · 2026-12-18.** The owner approved the
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
-Task approval is pending. All four production groups are **blocked**.
+All four production groups are **blocked** by their entry checks.
 
 ## Decision and dependencies
 

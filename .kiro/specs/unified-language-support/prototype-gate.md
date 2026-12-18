@@ -21,8 +21,8 @@ Under the [blocked-parent Kiro sequence](../../steering/prototype-first.md#usefu
 R365 supported the architecture decision for the demonstrated scope.
 
 **Revise · 2026-12-18.** The [phase record](spec.json) records owner
-approval of the requirements and architecture. The [grouped plan](tasks.md)
-awaits owner approval. All [production groups](#production-group-gates)
+approval of requirements, architecture and the [grouped plan](tasks.md).
+All [production groups](#production-group-gates)
 remain blocked.
 The installed baseline already has structural packs and ordinary
 measurement, mutation and configured test execution for **Python,

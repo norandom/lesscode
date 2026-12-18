@@ -6,7 +6,7 @@ architecture, baseline and acceptance matrix for these A–D items.
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Current work, 2026-12-18.** The owner approved the architecture.
-The [task plan](tasks.md) maps these twelve items to four blocked
+The approved [task plan](tasks.md) maps these twelve items to four blocked
 parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for

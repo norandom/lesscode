@@ -28,8 +28,8 @@ the [compiler study](../../../docs/research/2026-12-16/18-build-and-execution.md
 the [offline reader](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
 and the [Python cursor study](../../../docs/research/2026-12-17/01-python-cursor.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
-keeps every qualification open. The [grouped plan](tasks.md) awaits
-owner approval. Production adoption and release remain pending.
+keeps every qualification open. The owner approved the [grouped plan](tasks.md).
+Production adoption and release remain pending.
 
 The [current comparison](remaining-work.md#bundle-disposition)
 retains five incomplete paths. Both grammar and worker evaluations
@@ -868,6 +868,6 @@ Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks
 the affected production parent. The [whole-spec review](release-closure.md#architecture-review-package--current-decision)
 records the approved boundaries, R365's demonstrated scope and A–D
-group gates. The [task plan](tasks.md) is ready for one review.
+group gates. The owner approved the [task plan](tasks.md).
 A material change to the approved boundaries returns as one
 whole-architecture revision.

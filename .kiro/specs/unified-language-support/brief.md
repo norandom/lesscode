@@ -45,7 +45,7 @@ and where it ran out of evidence.
 ## Current decision
 
 The owner approved the complete architecture on 2026-12-18. The
-[phase record](spec.json) shows the [task plan](tasks.md) awaiting review.
+[phase record](spec.json) records [task plan](tasks.md) approval.
 The [gate](prototype-gate.md#current-disposition) remains at `revise`.
 [Generated probes](prototype-gate.md#native-instrumentation) exposed
 five state faults and supported one local Python publication.
@@ -124,8 +124,8 @@ universal type inference are outside the claim.
 
 The [SG56 plan](../solver-guided-reduction/tasks.md#what-remains-outside-the-plan)
 ends at installed Linux qualification. This is a separate specification.
-The owner approved requirements and architecture. Review the [task plan](tasks.md)
-once. Production requires task approval, satisfied dependencies and a
+The owner approved requirements, architecture and the [task plan](tasks.md).
+Production requires satisfied dependencies and a
 recorded `proceed` for the relevant [group gate](prototype-gate.md#production-group-gates).
 
 Treat the [A–D bundle](remaining-work.md) as one assignment under the

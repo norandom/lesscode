@@ -5,8 +5,8 @@ Read [spec.json](spec.json), the [brief](brief.md), the
 [A–D assignment](remaining-work.md) and the
 [current gate decision](prototype-gate.md#current-disposition).
 Use the [whole-spec release view](release-closure.md#owner-review-contract)
-for owner review granularity. The [grouped plan](tasks.md) awaits one
-task-plan approval. Check [each production gate](prototype-gate.md#production-group-gates)
+for owner review granularity. The owner approved the [grouped plan](tasks.md).
+Check [each production gate](prototype-gate.md#production-group-gates)
 and dependencies independently of that approval. The earlier
 [whole-replacement bundle](next-gate-bundle.md) stopped at Stage 1;
 do not treat it as the active feasibility protocol or reopen its
@@ -23,6 +23,7 @@ under the [repository instructions](../../../AGENTS.md).
 | Requirements under review | Reconcile the requested change with the five-language scope. | Record the owner's approval and exact reviewed revision before designing against it. |
 | Approved requirements and provisional design | Review the whole architecture against the criteria and the representative real-code result. Keep unpassed A–D gates explicit. | Obtain one owner approval of the full architecture; no blocked parent unlocks from that approval. |
 | Approved architecture with blocked group gates | Generate one tasks.md with A–D parents, every child and the gate condition for each parent. | Obtain one owner approval of the whole task plan; retain blocked status until empirical proceed. |
+| Approved plan with an unpassed parent | Carry out its bounded feasibility checks and independent controls in disposable copies. | Update the parent gate and evidence. Keep its tasks unchecked until production verification. |
 | Approved task plan and a parent gate at proceed | Execute that parent and its children in the foreground. Other parents remain blocked. | Verify the parent and record its evidence, remaining gaps and handover. |
 
 Apply the [decision rule](../../../AGENTS.md#when-to-involve-the-owner)

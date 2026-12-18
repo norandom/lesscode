@@ -1,7 +1,7 @@
 # Unified language support · architecture and release closure
 
-**Architecture approved · 2026-12-18.** The [grouped task plan](tasks.md)
-is ready for one owner review. It covers the [44 criteria](requirements.md)
+**Architecture and [grouped task plan](tasks.md) approved · 2026-12-18.**
+The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. All four production groups are blocked.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
@@ -152,8 +152,7 @@ individual evidence fields are internal.
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
    the reviewed package and scope. No production group has passed.
-3. **Task approval and group execution.** Review the [complete plan](tasks.md)
-   once. After approval, implement each eligible group in the foreground
+3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.
 4. **Release qualification.** Run the common minimum on all five installed
