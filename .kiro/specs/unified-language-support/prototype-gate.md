@@ -852,6 +852,18 @@ selected unrelated test paths in its change controls. Preserve these
 as A.1–3 gaps. Advance reviewed Python, JavaScript and Rust slices
 in B independently while designing component-aware selection.
 
+## Full-distribution bindings
+
+Group 266 · Revise · 2026-12-18.
+[R348](../../../docs/research/2026-12-18/17-full-distribution-bindings.md)
+found one candidate and test lead for Python, JavaScript and Rust
+in full distributions. Six stale and duplicate controls behaved as
+predicted. All three native results retained incomplete status.
+Python included tooling in scope, Rust included benches and a
+dual-role file was classified only as test. Preserve these source
+role and binding gaps. Carry TypeScript and Java alternatives
+forward under reviewed scope.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

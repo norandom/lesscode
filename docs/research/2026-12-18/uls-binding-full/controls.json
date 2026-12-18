@@ -1,0 +1,35 @@
+{
+  "py-stale": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "source": "tests/test_more.py"
+  },
+  "py-duplicate": {
+    "exit": 0,
+    "status": "ambiguous",
+    "candidates": 2,
+    "complete": false
+  },
+  "js-stale": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "source": "test.js"
+  },
+  "js-duplicate": {
+    "exit": 0,
+    "status": "ambiguous",
+    "candidates": 2,
+    "complete": false
+  },
+  "rs-stale": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "source": "tests/tests.rs"
+  },
+  "rs-duplicate": {
+    "exit": 0,
+    "status": "ambiguous",
+    "candidates": 2,
+    "complete": false
+  }
+}

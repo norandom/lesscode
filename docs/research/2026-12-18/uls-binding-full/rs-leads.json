@@ -1,0 +1,1256 @@
+{
+  "exit": 0,
+  "seconds": 0.206,
+  "stderr": "",
+  "output": {
+    "complete": false,
+    "declarations": [
+      [
+        "src/array_string.rs",
+        [
+          284,
+          4,
+          296,
+          5
+        ],
+        "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f"
+      ]
+    ],
+    "effects": [
+      [
+        "src/array_string.rs",
+        [
+          285,
+          11,
+          285,
+          18
+        ],
+        "call_expression",
+        "s.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          285,
+          21,
+          285,
+          36
+        ],
+        "call_expression",
+        "self.capacity()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          285,
+          39,
+          285,
+          49
+        ],
+        "call_expression",
+        "self.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          286,
+          19,
+          286,
+          45
+        ],
+        "call_expression",
+        "Err(CapacityError::new(s))"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          286,
+          23,
+          286,
+          44
+        ],
+        "call_expression",
+        "CapacityError::new(s)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          289,
+          22,
+          289,
+          55
+        ],
+        "call_expression",
+        "self.as_mut_ptr().add(self.len())"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          289,
+          22,
+          289,
+          39
+        ],
+        "call_expression",
+        "self.as_mut_ptr()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          289,
+          44,
+          289,
+          54
+        ],
+        "call_expression",
+        "self.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          290,
+          22,
+          290,
+          32
+        ],
+        "call_expression",
+        "s.as_ptr()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          291,
+          12,
+          291,
+          55
+        ],
+        "call_expression",
+        "ptr::copy_nonoverlapping(src, dst, s.len())"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          291,
+          47,
+          291,
+          54
+        ],
+        "call_expression",
+        "s.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          292,
+          23,
+          292,
+          33
+        ],
+        "call_expression",
+        "self.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          292,
+          36,
+          292,
+          43
+        ],
+        "call_expression",
+        "s.len()"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          293,
+          12,
+          293,
+          30
+        ],
+        "call_expression",
+        "self.set_len(newl)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          295,
+          8,
+          295,
+          14
+        ],
+        "call_expression",
+        "Ok(())"
+      ]
+    ],
+    "entry": {
+      "after": "eb9f4e47ce45df9fa291d86377b2b4fbfbc4d36d08ae4ac690ce6e0df3c3977b",
+      "insert": "::std::eprintln!(\"ULS-9840c5b95af99758-284-4\");",
+      "marker": "ULS-9840c5b95af99758-284-4",
+      "offset": 8436
+    },
+    "files": {
+      ".cargo_vcs_info.json": "1ef8308fb4d0d339fa4af5def4c223fd1448028393815c87fbb1bf894ffa263d",
+      ".github/workflows/ci.yml": "df50bd3ef1d26b528d59387b33da8a2ec2dc709ca3c64d773052088cff7a6378",
+      ".gitignore": "21ab52f3fe1064584a10bcee17321b0e7c6beb933b8aa426fd5aebbfb3f77c8e",
+      "CHANGELOG.md": "b6cd865fb2685cf241e61f216686c87fd78e7d4b8ba4faf03857c8a2b920eee6",
+      "Cargo.toml": "ed90cef00235d8e2b9a3027e11baed38b66a2cf6003bccd805c056c1ec70c722",
+      "Cargo.toml.orig": "005452a286b000b817a3b0671af8d450894eea0f58e5563477844b70081752fc",
+      "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "LICENSE-MIT": "4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871",
+      "README.md": "2264c34c62ea4c617d72047b00749b4786dfb9dff2fac24e0320170ee0cd19c8",
+      "benches/arraystring.rs": "fad1cecef71c290375befc77c75a868988b8d74135e8f8732bc5b58c85a8ab46",
+      "benches/extend.rs": "c38ecedbc88217a7e9fe1a73f916b168a96e48010a7ccd3dba5c3f8dea030d5d",
+      "src/array_string.rs": "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f",
+      "src/arrayvec.rs": "42923c20659346e48fd551529cb58b8e646c404637818ba466455665cb037dc4",
+      "src/arrayvec_impl.rs": "e2642ae566c83ef37ad9aec6af7e3c50af310ba304553f38b2a787666b507580",
+      "src/char.rs": "1de50e1d6045af2b3496426492315ba774986f9bc8301ffa391de861a08cc9cb",
+      "src/errors.rs": "7fa2ff2350f811d52a210a7346c526d6715cacefd38a46e2d3b57ab7dc62b1ab",
+      "src/lib.rs": "8919a7e0c20890b1f094996147a1486d20578579aef03692315cd509e1745222",
+      "src/utils.rs": "d1cdc508dfca385e63f1f57bc8b53ed4a7f515e4ac1ebaa97b1d543fc8369432",
+      "tests/borsh.rs": "4ea4d21cc311d68d8f234cd77699a88158af26cbc3a69ae1f25c0052663f861d",
+      "tests/serde.rs": "117eb2961b5954d13c577edf60bbb07cb7481685cc9d6c49760a981d71465849",
+      "tests/tests.rs": "19a9bce4b55506be9ffb7584f47dbfb1d59c66dbfaab55b7a28d827cc0411e78"
+    },
+    "gaps": [
+      [
+        "tests/tests.rs",
+        [
+          540,
+          4,
+          540,
+          42
+        ],
+        "macro token only"
+      ]
+    ],
+    "hits": [
+      [
+        "src/array_string.rs",
+        [
+          110,
+          8,
+          110,
+          32
+        ],
+        "arraystr.try_push_str(s)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          261,
+          8,
+          261,
+          28
+        ],
+        "self.try_push_str(s)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          526,
+          8,
+          526,
+          28
+        ],
+        "self.try_push_str(s)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          538,
+          8,
+          538,
+          30
+        ],
+        "self.try_push_str(rhs)"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          677,
+          8,
+          677,
+          25
+        ],
+        "v.try_push_str(f)"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          530,
+          4,
+          530,
+          24
+        ],
+        "s.try_push_str(text)"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          551,
+          8,
+          551,
+          28
+        ],
+        "t.try_push_str(text)"
+      ]
+    ],
+    "lang": "rust",
+    "leads": [
+      "tests/tests.rs"
+    ],
+    "links": [
+      [
+        "benches/arraystring.rs",
+        [
+          5,
+          0,
+          5,
+          26
+        ],
+        "use arrayvec::ArrayString;"
+      ],
+      [
+        "benches/arraystring.rs",
+        [
+          7,
+          0,
+          7,
+          21
+        ],
+        "use bencher::Bencher;"
+      ],
+      [
+        "benches/extend.rs",
+        [
+          5,
+          0,
+          5,
+          19
+        ],
+        "use std::io::Write;"
+      ],
+      [
+        "benches/extend.rs",
+        [
+          7,
+          0,
+          7,
+          23
+        ],
+        "use arrayvec::ArrayVec;"
+      ],
+      [
+        "benches/extend.rs",
+        [
+          9,
+          0,
+          9,
+          21
+        ],
+        "use bencher::Bencher;"
+      ],
+      [
+        "benches/extend.rs",
+        [
+          10,
+          0,
+          10,
+          23
+        ],
+        "use bencher::black_box;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          1,
+          0,
+          1,
+          37
+        ],
+        "use std::borrow::{Borrow, BorrowMut};"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          2,
+          0,
+          2,
+          13
+        ],
+        "use std::cmp;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          3,
+          0,
+          3,
+          26
+        ],
+        "use std::convert::TryFrom;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          4,
+          0,
+          4,
+          13
+        ],
+        "use std::fmt;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          5,
+          0,
+          5,
+          30
+        ],
+        "use std::hash::{Hash, Hasher};"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          6,
+          0,
+          6,
+          26
+        ],
+        "use std::mem::MaybeUninit;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          7,
+          0,
+          7,
+          32
+        ],
+        "use std::ops::{Deref, DerefMut};"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          9,
+          0,
+          9,
+          20
+        ],
+        "use std::path::Path;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          10,
+          0,
+          10,
+          13
+        ],
+        "use std::ptr;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          11,
+          0,
+          11,
+          15
+        ],
+        "use std::slice;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          12,
+          0,
+          12,
+          13
+        ],
+        "use std::str;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          13,
+          0,
+          13,
+          22
+        ],
+        "use std::str::FromStr;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          14,
+          0,
+          14,
+          24
+        ],
+        "use std::str::Utf8Error;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          16,
+          0,
+          16,
+          25
+        ],
+        "use crate::CapacityError;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          17,
+          0,
+          17,
+          19
+        ],
+        "use crate::LenUint;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          18,
+          0,
+          18,
+          29
+        ],
+        "use crate::char::encode_utf8;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          19,
+          0,
+          19,
+          34
+        ],
+        "use crate::utils::MakeMaybeUninit;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          22,
+          0,
+          22,
+          62
+        ],
+        "use serde::{Serialize, Deserialize, Serializer, Deserializer};"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          609,
+          8,
+          609,
+          39
+        ],
+        "use serde::de::{self, Visitor};"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          610,
+          8,
+          610,
+          37
+        ],
+        "use std::marker::PhantomData;"
+      ],
+      [
+        "src/array_string.rs",
+        [
+          687,
+          8,
+          687,
+          23
+        ],
+        "use fmt::Write;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          2,
+          0,
+          2,
+          13
+        ],
+        "use std::cmp;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          3,
+          0,
+          3,
+          14
+        ],
+        "use std::iter;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          4,
+          0,
+          4,
+          13
+        ],
+        "use std::mem;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          5,
+          0,
+          5,
+          52
+        ],
+        "use std::ops::{Bound, Deref, DerefMut, RangeBounds};"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          6,
+          0,
+          6,
+          13
+        ],
+        "use std::ptr;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          7,
+          0,
+          7,
+          15
+        ],
+        "use std::slice;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          10,
+          0,
+          10,
+          37
+        ],
+        "use std::borrow::{Borrow, BorrowMut};"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          11,
+          0,
+          11,
+          30
+        ],
+        "use std::hash::{Hash, Hasher};"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          12,
+          0,
+          12,
+          13
+        ],
+        "use std::fmt;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          15,
+          0,
+          15,
+          12
+        ],
+        "use std::io;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          17,
+          0,
+          17,
+          27
+        ],
+        "use std::mem::ManuallyDrop;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          18,
+          0,
+          18,
+          26
+        ],
+        "use std::mem::MaybeUninit;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          21,
+          0,
+          21,
+          62
+        ],
+        "use serde::{Serialize, Deserialize, Serializer, Deserializer};"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          23,
+          0,
+          23,
+          19
+        ],
+        "use crate::LenUint;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          24,
+          0,
+          24,
+          33
+        ],
+        "use crate::errors::CapacityError;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          25,
+          0,
+          25,
+          39
+        ],
+        "use crate::arrayvec_impl::ArrayVecImpl;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          26,
+          0,
+          26,
+          34
+        ],
+        "use crate::utils::MakeMaybeUninit;"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          1285,
+          8,
+          1285,
+          51
+        ],
+        "use serde::de::{Visitor, SeqAccess, Error};"
+      ],
+      [
+        "src/arrayvec.rs",
+        [
+          1286,
+          8,
+          1286,
+          37
+        ],
+        "use std::marker::PhantomData;"
+      ],
+      [
+        "src/arrayvec_impl.rs",
+        [
+          1,
+          0,
+          1,
+          13
+        ],
+        "use std::ptr;"
+      ],
+      [
+        "src/arrayvec_impl.rs",
+        [
+          2,
+          0,
+          2,
+          15
+        ],
+        "use std::slice;"
+      ],
+      [
+        "src/arrayvec_impl.rs",
+        [
+          4,
+          0,
+          4,
+          25
+        ],
+        "use crate::CapacityError;"
+      ],
+      [
+        "src/errors.rs",
+        [
+          1,
+          0,
+          1,
+          13
+        ],
+        "use std::fmt;"
+      ],
+      [
+        "src/errors.rs",
+        [
+          3,
+          0,
+          3,
+          18
+        ],
+        "use std::any::Any;"
+      ],
+      [
+        "src/errors.rs",
+        [
+          5,
+          0,
+          5,
+          22
+        ],
+        "use std::error::Error;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          53,
+          0,
+          53,
+          18
+        ],
+        "mod arrayvec_impl;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          54,
+          0,
+          54,
+          13
+        ],
+        "mod arrayvec;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          55,
+          0,
+          55,
+          17
+        ],
+        "mod array_string;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          56,
+          0,
+          56,
+          9
+        ],
+        "mod char;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          57,
+          0,
+          57,
+          11
+        ],
+        "mod errors;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          58,
+          0,
+          58,
+          10
+        ],
+        "mod utils;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          60,
+          0,
+          60,
+          41
+        ],
+        "pub use crate::array_string::ArrayString;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          61,
+          0,
+          61,
+          37
+        ],
+        "pub use crate::errors::CapacityError;"
+      ],
+      [
+        "src/lib.rs",
+        [
+          63,
+          0,
+          63,
+          53
+        ],
+        "pub use crate::arrayvec::{ArrayVec, IntoIter, Drain};"
+      ],
+      [
+        "src/utils.rs",
+        [
+          1,
+          0,
+          1,
+          29
+        ],
+        "use std::marker::PhantomData;"
+      ],
+      [
+        "src/utils.rs",
+        [
+          2,
+          0,
+          2,
+          26
+        ],
+        "use std::mem::MaybeUninit;"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          2,
+          0,
+          2,
+          13
+        ],
+        "use std::fmt;"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          19,
+          0,
+          47,
+          1
+        ],
+        "mod array_vec {\n    use arrayvec::ArrayVec;\n    use super::{assert_ser, assert_roundtrip};\n\n    #[test]\n    fn test_empty() {\n        let vec = ArrayVec::<u32, "
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          20,
+          4,
+          20,
+          27
+        ],
+        "use arrayvec::ArrayVec;"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          21,
+          4,
+          21,
+          46
+        ],
+        "use super::{assert_ser, assert_roundtrip};"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          49,
+          0,
+          73,
+          1
+        ],
+        "mod array_string {\n    use arrayvec::ArrayString;\n    use super::{assert_ser, assert_roundtrip};\n\n    #[test]\n    fn test_empty() {\n        let string = ArraySt"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          50,
+          4,
+          50,
+          30
+        ],
+        "use arrayvec::ArrayString;"
+      ],
+      [
+        "tests/borsh.rs",
+        [
+          51,
+          4,
+          51,
+          46
+        ],
+        "use super::{assert_ser, assert_roundtrip};"
+      ],
+      [
+        "tests/serde.rs",
+        [
+          5,
+          0,
+          46,
+          1
+        ],
+        "mod array_vec {\n    use arrayvec::ArrayVec;\n\n    use serde_test::{Token, assert_tokens, assert_de_tokens_error};\n\n    #[test]\n    fn test_ser_de_empty() {\n     "
+      ],
+      [
+        "tests/serde.rs",
+        [
+          6,
+          4,
+          6,
+          27
+        ],
+        "use arrayvec::ArrayVec;"
+      ],
+      [
+        "tests/serde.rs",
+        [
+          8,
+          4,
+          8,
+          67
+        ],
+        "use serde_test::{Token, assert_tokens, assert_de_tokens_error};"
+      ],
+      [
+        "tests/serde.rs",
+        [
+          48,
+          0,
+          79,
+          1
+        ],
+        "mod array_string {\n    use arrayvec::ArrayString;\n\n    use serde_test::{Token, assert_tokens, assert_de_tokens_error};\n\n    #[test]\n    fn test_ser_de_empty() {"
+      ],
+      [
+        "tests/serde.rs",
+        [
+          49,
+          4,
+          49,
+          30
+        ],
+        "use arrayvec::ArrayString;"
+      ],
+      [
+        "tests/serde.rs",
+        [
+          51,
+          4,
+          51,
+          67
+        ],
+        "use serde_test::{Token, assert_tokens, assert_de_tokens_error};"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          4,
+          0,
+          4,
+          23
+        ],
+        "use arrayvec::ArrayVec;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          5,
+          0,
+          5,
+          26
+        ],
+        "use arrayvec::ArrayString;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          6,
+          0,
+          6,
+          13
+        ],
+        "use std::mem;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          7,
+          0,
+          7,
+          28
+        ],
+        "use arrayvec::CapacityError;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          9,
+          0,
+          9,
+          30
+        ],
+        "use std::collections::HashMap;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          14,
+          4,
+          14,
+          22
+        ],
+        "use std::ops::Add;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          70,
+          4,
+          70,
+          27
+        ],
+        "use arrayvec::ArrayVec;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          71,
+          4,
+          71,
+          35
+        ],
+        "use std::convert::TryInto as _;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          101,
+          4,
+          101,
+          24
+        ],
+        "use std::cell::Cell;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          193,
+          4,
+          193,
+          24
+        ],
+        "use std::cell::Cell;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          194,
+          4,
+          194,
+          33
+        ],
+        "use std::panic::catch_unwind;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          195,
+          4,
+          195,
+          37
+        ],
+        "use std::panic::AssertUnwindSafe;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          491,
+          4,
+          491,
+          23
+        ],
+        "use std::io::Write;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          526,
+          4,
+          526,
+          26
+        ],
+        "use std::error::Error;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          637,
+          4,
+          637,
+          24
+        ],
+        "use std::cell::Cell;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          690,
+          4,
+          690,
+          17
+        ],
+        "use std::net;"
+      ],
+      [
+        "tests/tests.rs",
+        [
+          720,
+          4,
+          720,
+          31
+        ],
+        "use core::convert::TryFrom;"
+      ]
+    ],
+    "pack": "944004b91ad8125947f580212d0d44f03344791e3cd4598daf52baee42cb148d",
+    "query": "try_push_str",
+    "scope": [
+      "benches/arraystring.rs",
+      "benches/extend.rs",
+      "src/array_string.rs",
+      "src/arrayvec.rs",
+      "src/arrayvec_impl.rs",
+      "src/errors.rs",
+      "src/lib.rs",
+      "src/utils.rs"
+    ],
+    "snapshot": "9c3edb1718368e1632d560e5a4bd30cca45780d17476f8b2e661c2288ed7f0a6",
+    "status": "candidate",
+    "tests": [
+      "src/char.rs",
+      "tests/borsh.rs",
+      "tests/serde.rs",
+      "tests/tests.rs"
+    ]
+  }
+}

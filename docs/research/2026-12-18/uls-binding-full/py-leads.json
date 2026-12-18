@@ -1,0 +1,837 @@
+{
+  "exit": 0,
+  "seconds": 0.817,
+  "stderr": "",
+  "output": {
+    "complete": false,
+    "declarations": [
+      [
+        "more_itertools/more.py",
+        [
+          2941,
+          4,
+          2945,
+          46
+        ],
+        "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+      ]
+    ],
+    "effects": [
+      [
+        "more_itertools/more.py",
+        [
+          2943,
+          12,
+          2943,
+          42
+        ],
+        "assignment",
+        "self._index = len(self._cache)"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          2943,
+          26,
+          2943,
+          42
+        ],
+        "call",
+        "len(self._cache)"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          2945,
+          8,
+          2945,
+          46
+        ],
+        "call",
+        "self.seek(max(self._index + count, 0))"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          2945,
+          18,
+          2945,
+          45
+        ],
+        "call",
+        "max(self._index + count, 0)"
+      ]
+    ],
+    "entry": {
+      "after": "397bca5874bc7f3b5fe38bf38b08f46e26243ba7ad2bc7d2f1761f02320ed0f5",
+      "insert": "__import__('sys').stderr.write('ULS-4933aa2a6d31d4b0-2941-4\\n')\n        ",
+      "marker": "ULS-4933aa2a6d31d4b0-2941-4",
+      "offset": 90888
+    },
+    "files": {
+      ".gitattributes": "8e0056260cb5f4479f0ab03770e7b8d43e3403462a12d665641ff5b99e3d6de4",
+      ".github/ISSUE_TEMPLATE/other-issues.md": "e21f2c602f76e451b79a728e394e5195ada112c0555ded517f5f758d5009f41e",
+      ".github/ISSUE_TEMPLATE/propose-a-new-itertool.md": "6f0f79660cbd5ef98afe03f80e4c281e5016e71ec4d65aed68b3cbe4009a78d3",
+      ".github/PULL_REQUEST_TEMPLATE.md": "98664fcd8d87b4192f59820cb18e7dd2e9502d889d675b965770741c6be61b84",
+      ".github/workflows/python-app.yml": "d4bd9ff1909aad9ff04f37f79a787c7822f031bab6e6fc339da160100096f3e6",
+      ".gitignore": "a487916bea39987a88683c1c394637bbefde534474d21a95cedaaa12241c8e7d",
+      ".readthedocs.yaml": "be2dcc979be7c63332099030cc3053b656162d1278bd4910e09ead172b39d8ed",
+      "LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "MANIFEST.in": "ca56ed2ec43dc7f30b79b3ab3b4d84d7ef33ae23688facfa7dd40de417cba88f",
+      "Makefile": "331d3b52c4c1e38bdb52243a662c47ae25200a932566914f674a76e04b65ee0a",
+      "PKG-INFO": "f2c679ae75a1361aa994ea50d5d734ef7c8e36bf1b4897582281ab113f7d43ca",
+      "README.rst": "716edfe91eef8c8256de79ef3270beb22bff5c69554e9847fb7dcab5d33671a6",
+      "docs/Makefile": "95f4fa50d01692b423c545d9fad53fc977ce116433c67f627d003fc441486a28",
+      "docs/_static/theme_overrides.css": "b78b73585650d7960a0552c33c2d3220fd65217e8223c7701f35f1f778b1f6b0",
+      "docs/api.rst": "b9b645039d5fa1b051337e3a9dc4c55251a03faf39d55f604f8036d6110cbfa5",
+      "docs/conf.py": "ba072ce2c8f54ebda07592c70102fdf91133b2bc216c652d9ca97a3cd29bbdaa",
+      "docs/index.rst": "9c4321710f0df7cb20f9a4f5d598e86309a82224fc166eb25b9b3fafebe85908",
+      "docs/license.rst": "f4a8d4c0f47ec36904fba4fb1f7be3fcaa045cc3fdd4766200ba755d892f0d18",
+      "docs/make.bat": "1e37476b6c285fb58fae433c13361f82f1720e43fcb499b42b9c718a7ae1d5d7",
+      "docs/requirements.txt": "a947c16a92eb802d9f309daa0f97ae23f4c0c65624a2bda0d9ebed32efc99aa7",
+      "docs/testing.rst": "d6bce97abf158183c0f853a64b68b170a567474331f02b20bcd9797ae6f8a80c",
+      "docs/toctree.rst": "278cb4e971ef7920c9fff534c75eb847fd7ae2ee424e70347d1cef2fce367cd7",
+      "docs/versions.rst": "1744b65007a4d1b5d5144ee24ffc8c21f858bb2585f009b67af2c7216f0ab463",
+      "more_itertools/__init__.py": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018",
+      "more_itertools/__init__.pyi": "e41dde4f338dd4106e38ba1bd6f09f97211bda549deaeb17410f82bfe85791e0",
+      "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+      "more_itertools/more.pyi": "edb3435d355f705e7ea5b5c806339f294b6cf13f5dccbc83a9be579883d1e655",
+      "more_itertools/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "more_itertools/recipes.py": "dc33e9349626dda80a2c4b8a7bee422a7fb016be13ee2353cba0b9a74ce3bb28",
+      "more_itertools/recipes.pyi": "4ff99d1a970575facfdc94966f0cd83fd272355f86a3eed13dfa717dfb405a50",
+      "pyproject.toml": "06a9b1d2175c5de7cf7c6771b50612dc20e512152883845b1a7cb886ddcd3cc8",
+      "requirements/development.txt": "b52385c6af6d6a822c24f2f9e6e9e38ad93a5fd1a126f46422e06e70fb60aabd",
+      "setup.cfg": "dce0ea6ac71db5597f5e917ccfe3165755ec3f6b25232b5f2e1b2defff1cc930",
+      "setup.py": "843ac26c38a41abae578250bc0f9419194b320a0f67327d941037a4268f6cfe7",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d",
+      "tox.ini": "6a16f19a423373fbac1481f0273cf862ffd0c58f9280bd877be1fe8228ad5306"
+    },
+    "gaps": [],
+    "hits": [
+      [
+        "tests/test_more.py",
+        [
+          3370,
+          8,
+          3370,
+          26
+        ],
+        "s.relative_seek(2)"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          3372,
+          8,
+          3372,
+          27
+        ],
+        "s.relative_seek(-2)"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          3374,
+          8,
+          3374,
+          27
+        ],
+        "s.relative_seek(-2)"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          3378,
+          8,
+          3378,
+          28
+        ],
+        "s.relative_seek(-10)"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          3380,
+          8,
+          3380,
+          27
+        ],
+        "s.relative_seek(10)"
+      ]
+    ],
+    "lang": "python",
+    "leads": [
+      "tests/test_more.py"
+    ],
+    "links": [
+      [
+        "docs/conf.py",
+        [
+          13,
+          0,
+          13,
+          14
+        ],
+        "import sys, os"
+      ],
+      [
+        "docs/conf.py",
+        [
+          15,
+          0,
+          15,
+          23
+        ],
+        "import sphinx_rtd_theme"
+      ],
+      [
+        "docs/conf.py",
+        [
+          22,
+          0,
+          22,
+          21
+        ],
+        "import more_itertools"
+      ],
+      [
+        "more_itertools/__init__.py",
+        [
+          3,
+          0,
+          3,
+          19
+        ],
+        "from .more import *"
+      ],
+      [
+        "more_itertools/__init__.py",
+        [
+          4,
+          0,
+          4,
+          22
+        ],
+        "from .recipes import *"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          1,
+          0,
+          1,
+          11
+        ],
+        "import math"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          2,
+          0,
+          2,
+          15
+        ],
+        "import warnings"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          4,
+          0,
+          4,
+          56
+        ],
+        "from collections import Counter, defaultdict, deque, abc"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          5,
+          0,
+          5,
+          36
+        ],
+        "from collections.abc import Sequence"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          6,
+          0,
+          6,
+          31
+        ],
+        "from contextlib import suppress"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          7,
+          0,
+          7,
+          61
+        ],
+        "from functools import cached_property, partial, reduce, wraps"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          8,
+          0,
+          8,
+          38
+        ],
+        "from heapq import heapify, heapreplace"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          9,
+          0,
+          24,
+          1
+        ],
+        "from itertools import (\n    chain,\n    combinations,\n    compress,\n    count,\n    cycle,\n    dropwhile,\n    groupby,\n    islice,\n    repeat,\n    starmap,\n    ta"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          25,
+          0,
+          25,
+          76
+        ],
+        "from math import comb, e, exp, factorial, floor, fsum, log, log1p, perm, tau"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          26,
+          0,
+          26,
+          30
+        ],
+        "from queue import Empty, Queue"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          27,
+          0,
+          27,
+          54
+        ],
+        "from random import random, randrange, shuffle, uniform"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          28,
+          0,
+          28,
+          53
+        ],
+        "from operator import itemgetter, mul, sub, gt, lt, le"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          29,
+          0,
+          29,
+          35
+        ],
+        "from sys import hexversion, maxsize"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          30,
+          0,
+          30,
+          26
+        ],
+        "from time import monotonic"
+      ],
+      [
+        "more_itertools/more.py",
+        [
+          32,
+          0,
+          43,
+          1
+        ],
+        "from .recipes import (\n    _marker,\n    _zip_equal,\n    UnequalIterablesError,\n    consume,\n    flatten,\n    powerset,\n    take,\n    unique_everseen,\n    all_eq"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          11,
+          0,
+          11,
+          11
+        ],
+        "import math"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          12,
+          0,
+          12,
+          15
+        ],
+        "import operator"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          14,
+          0,
+          14,
+          29
+        ],
+        "from collections import deque"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          15,
+          0,
+          15,
+          33
+        ],
+        "from collections.abc import Sized"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          16,
+          0,
+          16,
+          37
+        ],
+        "from functools import partial, reduce"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          17,
+          0,
+          30,
+          1
+        ],
+        "from itertools import (\n    chain,\n    combinations,\n    compress,\n    count,\n    cycle,\n    groupby,\n    islice,\n    product,\n    repeat,\n    starmap,\n    tee,"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          31,
+          0,
+          31,
+          44
+        ],
+        "from random import randrange, sample, choice"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          32,
+          0,
+          32,
+          26
+        ],
+        "from sys import hexversion"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          330,
+          4,
+          330,
+          56
+        ],
+        "from itertools import pairwise as itertools_pairwise"
+      ],
+      [
+        "more_itertools/recipes.py",
+        [
+          961,
+          4,
+          961,
+          54
+        ],
+        "from itertools import batched as itertools_batched"
+      ],
+      [
+        "setup.py",
+        [
+          1,
+          0,
+          1,
+          28
+        ],
+        "from setuptools import setup"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          1,
+          0,
+          1,
+          12
+        ],
+        "import cmath"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          2,
+          0,
+          2,
+          15
+        ],
+        "import warnings"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          4,
+          0,
+          4,
+          36
+        ],
+        "from collections import Counter, abc"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          5,
+          0,
+          5,
+          31
+        ],
+        "from collections.abc import Set"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          6,
+          0,
+          6,
+          40
+        ],
+        "from datetime import datetime, timedelta"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          7,
+          0,
+          7,
+          27
+        ],
+        "from decimal import Decimal"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          8,
+          0,
+          8,
+          32
+        ],
+        "from doctest import DocTestSuite"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          9,
+          0,
+          9,
+          30
+        ],
+        "from fractions import Fraction"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          10,
+          0,
+          10,
+          37
+        ],
+        "from functools import partial, reduce"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          11,
+          0,
+          11,
+          23
+        ],
+        "from io import StringIO"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          12,
+          0,
+          24,
+          1
+        ],
+        "from itertools import (\n    accumulate,\n    chain,\n    combinations,\n    combinations_with_replacement,\n    count,\n    cycle,\n    groupby,\n    islice,\n    permu"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          25,
+          0,
+          25,
+          41
+        ],
+        "from operator import add, mul, itemgetter"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          26,
+          0,
+          26,
+          31
+        ],
+        "from pickle import loads, dumps"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          27,
+          0,
+          27,
+          50
+        ],
+        "from random import Random, random, randrange, seed"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          28,
+          0,
+          28,
+          27
+        ],
+        "from statistics import mean"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          29,
+          0,
+          29,
+          32
+        ],
+        "from string import ascii_letters"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          30,
+          0,
+          30,
+          28
+        ],
+        "from sys import version_info"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          31,
+          0,
+          31,
+          22
+        ],
+        "from time import sleep"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          32,
+          0,
+          32,
+          32
+        ],
+        "from traceback import format_exc"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          33,
+          0,
+          33,
+          37
+        ],
+        "from unittest import skipIf, TestCase"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          35,
+          0,
+          35,
+          27
+        ],
+        "import more_itertools as mi"
+      ],
+      [
+        "tests/test_more.py",
+        [
+          5099,
+          8,
+          5099,
+          22
+        ],
+        "import logging"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          1,
+          0,
+          1,
+          27
+        ],
+        "from decimal import Decimal"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          2,
+          0,
+          2,
+          32
+        ],
+        "from doctest import DocTestSuite"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          3,
+          0,
+          3,
+          30
+        ],
+        "from fractions import Fraction"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "from functools import reduce"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          5,
+          0,
+          5,
+          64
+        ],
+        "from itertools import combinations, count, groupby, permutations"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          6,
+          0,
+          6,
+          24
+        ],
+        "from operator import mul"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          7,
+          0,
+          7,
+          26
+        ],
+        "from math import factorial"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          8,
+          0,
+          8,
+          28
+        ],
+        "from sys import version_info"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          9,
+          0,
+          9,
+          37
+        ],
+        "from unittest import TestCase, skipIf"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          10,
+          0,
+          10,
+          31
+        ],
+        "from unittest.mock import patch"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          12,
+          0,
+          12,
+          27
+        ],
+        "import more_itertools as mi"
+      ],
+      [
+        "tests/test_recipes.py",
+        [
+          286,
+          8,
+          286,
+          42
+        ],
+        "from more_itertools import recipes"
+      ]
+    ],
+    "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+    "query": "relative_seek",
+    "scope": [
+      "docs/conf.py",
+      "more_itertools/__init__.py",
+      "more_itertools/more.py",
+      "more_itertools/recipes.py",
+      "setup.py",
+      "tests/__init__.py"
+    ],
+    "snapshot": "b1a1a1145197865e10271d42c85404e490cde995b43e85197ee18de4cb19fc02",
+    "status": "candidate",
+    "tests": [
+      "tests/test_more.py",
+      "tests/test_recipes.py"
+    ]
+  }
+}

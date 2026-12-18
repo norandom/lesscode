@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Full-distribution bindings · 2026-12-18.** [R348](prototype-gate.md#full-distribution-bindings)
+found unique Python, JavaScript and Rust candidates and test leads
+with incomplete binding and role evidence. Changed inputs became
+stale and copied declarations became ambiguous.
+
 **Full-distribution selection · 2026-12-18.** [R347](prototype-gate.md#full-distribution-inventory)
 found three unique textual declarations, TypeScript and Java
 ambiguity, a missing Java build root and a Rust dual-role file.

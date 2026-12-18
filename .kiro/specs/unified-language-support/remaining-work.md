@@ -66,6 +66,9 @@ the [planning cost finding](validation-plan.md#planning-comparison).
 A.3 can advance for any target whose inputs have already been reviewed.
 [R347](prototype-gate.md#full-distribution-inventory) found unique textual
 declarations for Python, JavaScript and Rust on full distributions.
+[R348](prototype-gate.md#full-distribution-bindings) found one native
+candidate and test lead in each but retained incomplete binding and
+file-role evidence.
 TypeScript and Java require explicit alternatives. Java lacks a
 project build root. Filename-only role selection missed Rust tests.
 

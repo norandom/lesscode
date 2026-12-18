@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Full-distribution bindings
+
+**Group 266 · Revise · 2026-12-18.** [R348](prototype-gate.md#full-distribution-bindings)
+ran native read-only leads on full Python, JavaScript and Rust
+distributions. One candidate and test lead appeared in each.
+Three changed snapshots were stale and three copied declarations
+were ambiguous. All results kept incomplete status. Tooling,
+benches, dual file roles and macro token uncertainty remain explicit.
+
 ## Full-distribution inventory
 
 **Group 265 · Revise · 2026-12-18.** [R347](prototype-gate.md#full-distribution-inventory)

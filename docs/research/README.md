@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R347 Full-distribution scope reconstruction (2026-12-18)
+## Latest · R348 Full-distribution binding leads (2026-12-18)
+
+The [binding trial](2026-12-18/17-full-distribution-bindings.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#full-distribution-bindings).
+
+## R347 Full-distribution scope reconstruction (2026-12-18)
 
 The [inventory trial](2026-12-18/16-full-distribution-inventory.md)
 informs the [A-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#full-distribution-inventory).
