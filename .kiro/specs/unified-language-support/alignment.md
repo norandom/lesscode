@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Five-language record · 2026-12-18.** [R360](prototype-gate.md#five-language-record)
+represented five partial results and refused five altered records.
+This was a hand-coded schema trial. It does not qualify automatic
+extraction, ordinary commands or installed language paths.
+
 **Java AST receiver · 2026-12-18.** [R359](prototype-gate.md#java-ast-receiver)
 proposed five direct Java queue test edges using syntax-tree local
 type and constructor evidence. A changed-type control removed them.

@@ -1,0 +1,7 @@
+{
+  "false-native-complete": "refused",
+  "erase-java-missed-lead": "refused",
+  "typescript-name-only": "refused",
+  "javascript-changed-load": "refused",
+  "erase-rust-macro-gap": "refused"
+}

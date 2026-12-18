@@ -1,0 +1,170 @@
+{
+  "schema": "uls-common-proto-1",
+  "status": "partial",
+  "languages": {
+    "python": {
+      "native_artifact": "uls-binding-full/py-leads.json",
+      "native_artifact_sha256": "3e451f6ffe8b701e1d6cb258636bffa26cc36ec6358eb5e60a624423bcb8b165",
+      "native_snapshot": "b1a1a1145197865e10271d42c85404e490cde995b43e85197ee18de4cb19fc02",
+      "native_complete": false,
+      "native_candidate_count": 1,
+      "native_leads": [
+        "tests/test_more.py"
+      ],
+      "source": {
+        "path": "more_itertools/more.py",
+        "sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+      },
+      "test": {
+        "path": "tests/test_more.py",
+        "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+      },
+      "binding_basis": "worker-source",
+      "loaded_identity": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+      "effect": {
+        "baseline": "uls-python-original/evidence/base-test.log",
+        "baseline_sha256": "4707b7c85f947a3e1132c464fddb839e98337ad055766f4e3f037646e8d52b5a",
+        "control": "uls-python-original/evidence/control-test.log",
+        "control_sha256": "538bb7fb0354fdd47080a0a64feda4255acae6e8533219224afd488f1cb26128",
+        "kind": "source-mutation-detected"
+      },
+      "gaps": [
+        "native-incomplete",
+        "tooling-in-scope"
+      ],
+      "status": "partial"
+    },
+    "javascript": {
+      "native_artifact": "uls-binding-full/js-leads.json",
+      "native_artifact_sha256": "2dd901eadc4aced646d87668d1ba23790c34c6715857293904a5a90c10dce671",
+      "native_snapshot": "eb6e48aa2ee98c7b664175799cf9bda7fde7a7d37b41d08c7c6dc85c4b8911b4",
+      "native_complete": false,
+      "native_candidate_count": 1,
+      "native_leads": [
+        "test.js"
+      ],
+      "source": {
+        "path": "index.js",
+        "sha256": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+      },
+      "test": {
+        "path": "test.js",
+        "sha256": "6ef1d97191d2faf3e7cf8f54bbe935d665c0d2f7dd0a21d0fc7fb2278ed4f5b6"
+      },
+      "binding_basis": "esm-worker-load",
+      "loaded_identity": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1",
+      "effect": {
+        "baseline": "uls-js-original/evidence/base-test.log",
+        "baseline_sha256": "0715dc9521f0c15eb8c946615d5952f351618513a1c0269b92115c57088a4d02",
+        "control": "uls-js-original/evidence/control-test.log",
+        "control_sha256": "b8f51d652b69d224d417002155968db440e579bce90e4778a380ee06265d4e7a",
+        "kind": "source-mutation-detected"
+      },
+      "gaps": [
+        "native-incomplete",
+        "undefined-unchecked"
+      ],
+      "status": "partial"
+    },
+    "typescript": {
+      "native_artifact": "uls-alternatives/ts-leads.json",
+      "native_artifact_sha256": "b4c2e31c54fd086e1227e58afde3abff473055c6ccb579a83910f48f53431e64",
+      "native_snapshot": "11693346c56edfef13452fcc304b59d22f3dc5690e650e3ee4b1c14af694ef4c",
+      "native_complete": false,
+      "native_candidate_count": 2,
+      "native_leads": [
+        "src/test/priorityQueueTest.ts",
+        "src/test/queueTest.ts"
+      ],
+      "source": {
+        "path": "src/lib/Queue.ts",
+        "sha256": "d648a4f053e27f189b55a1ae92415dd7f389de868baedc128dc6817ffd4d6976"
+      },
+      "test": {
+        "path": "src/test/queueTest.ts",
+        "sha256": "65c48c1f98cb561f8aadbd2183fa10cb7a06698583b10f81df4c985ceab7f107"
+      },
+      "binding_basis": "emitted-export-and-test",
+      "loaded_identity": "b561c21151bad8866b202ecf2df45b7349d3ef147aecf210d19bb310da02686d",
+      "effect": {
+        "baseline": "uls-ts-clean/evidence/baseline-test.log",
+        "baseline_sha256": "5c57e6c62d063f28b230f7c82d53c31167decd926fa68d01668ce3317b8c552f",
+        "control": "uls-ts-clean/evidence/control-test.log",
+        "control_sha256": "e91619563785448382f5ce622c48cee97e2342ecda54fb1256bc4f3a0a3eced7",
+        "kind": "export-swap-detected"
+      },
+      "gaps": [
+        "alternative-priority-queue",
+        "native-incomplete"
+      ],
+      "status": "partial"
+    },
+    "java": {
+      "native_artifact": "uls-java-component/leads.json",
+      "native_artifact_sha256": "fea679770bb66797ad1b1a0a34aa48dd4c6b49b12c689abc5e33d69a1ab9e413",
+      "native_snapshot": "52d827b44851b82c5a43deecaa1a5271661abd4ada0aaa39c29c1ec5b6acdf57",
+      "native_complete": false,
+      "native_candidate_count": 30,
+      "native_leads": [
+        "org/apache/commons/collections4/CollectionUtilsTest.java"
+      ],
+      "source": {
+        "path": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "sha256": "a88cc569200f084efcaae7a10ab49103ab7be2940d8f04b6a4bb18b3defee2ff"
+      },
+      "test": {
+        "path": "org/apache/commons/collections4/queue/CircularFifoQueueTest.java",
+        "sha256": "63667b309df559f37d5ffe16cbb441284fe07ef32ca53d0f2e74f7a49ff43a8a"
+      },
+      "binding_basis": "reviewed-ast-and-bytecode",
+      "loaded_identity": "ff4bd6cec599a9676d0cd835a5888fa16367452a694b5761494b25ecee89d9e1",
+      "effect": {
+        "baseline": "uls-java-normalized/evidence/org.apache.commons.collections4.queue.CircularFifoQueueTest.txt",
+        "baseline_sha256": "0178146447e01713bbe40c182bfd0fe11c04ef7645ae1943395f2195b10296d3",
+        "control": null,
+        "control_sha256": null,
+        "kind": "not-run-original"
+      },
+      "gaps": [
+        "full-root-inventory-limit",
+        "native-incomplete",
+        "native-test-lead-missing",
+        "original-change-control-unrun"
+      ],
+      "status": "partial"
+    },
+    "rust": {
+      "native_artifact": "uls-binding-full/rs-leads.json",
+      "native_artifact_sha256": "825117f5533a948a4bb89dd2fe028e327dc723e5200927a8329e42a982551d6a",
+      "native_snapshot": "9c3edb1718368e1632d560e5a4bd30cca45780d17476f8b2e661c2288ed7f0a6",
+      "native_complete": false,
+      "native_candidate_count": 1,
+      "native_leads": [
+        "tests/tests.rs"
+      ],
+      "source": {
+        "path": "src/array_string.rs",
+        "sha256": "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f"
+      },
+      "test": {
+        "path": "tests/tests.rs",
+        "sha256": "19a9bce4b55506be9ffb7584f47dbfb1d59c66dbfaab55b7a28d827cc0411e78"
+      },
+      "binding_basis": "changed-test-executable",
+      "loaded_identity": "d2e2e3480332bbb600077a3290fbaca89425125ac4da8fd35dafb97eb0dcbaef",
+      "effect": {
+        "baseline": "uls-rust-original/evidence/base-test.log",
+        "baseline_sha256": "fbdbf85434d261ce80e863eee86720712a15ff299d5da91867eeb88f38317a23",
+        "control": "uls-rust-original/evidence/control-test.log",
+        "control_sha256": "9faa1e6362240f8bf3430644697e039915784cc29c79f65824bc64edf0f60c77",
+        "kind": "source-mutation-detected"
+      },
+      "gaps": [
+        "dual-role-source",
+        "macro-token-gap",
+        "native-incomplete"
+      ],
+      "status": "partial"
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Five-language record
+
+**Group 278 · Representation supported, integration open · 2026-12-18.**
+[R360](prototype-gate.md#five-language-record) represented all five
+original-distribution results as partial and refused five adverse
+status, gap and identity changes. The rows were hand-coded. Producer,
+consumer and whole replacement cost remain unverified.
+
 ## Java AST receiver
 
 **Group 277 · Bounded receiver prototype supported · 2026-12-18.**

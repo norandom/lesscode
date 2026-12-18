@@ -990,6 +990,17 @@ to Queue removed all direct proposals. Finality, reassignment,
 overloads, installed integration and the native missed test lead
 remain open. The feature gate remains revise.
 
+## Five-language record
+
+Group 278 · Representation supported, integration open · 2026-12-18.
+[R360](../../../docs/research/2026-12-18/29-five-language-record.md)
+represented five original-distribution results as partial, retaining
+the native candidate counts, reviewed binding bases, test identities,
+observed outcomes and gaps. Five adverse copies were refused. The
+record and required gaps were hand-coded, and no existing code was
+removed. Automatic extraction, ordinary command integration and a
+whole replacement cost remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
