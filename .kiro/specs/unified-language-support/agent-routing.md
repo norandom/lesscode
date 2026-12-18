@@ -1,6 +1,7 @@
 # Continuing unified language support
 
 Read [spec.json](spec.json), the [brief](brief.md), the
+[whole-spec release view](release-closure.md), the
 [A–D assignment](remaining-work.md) and the
 [current gate decision](prototype-gate.md#current-disposition).
 Use the [next gate bundle](next-gate-bundle.md) for the current

@@ -1,5 +1,10 @@
 # Unified language support
 
+**Whole-spec review:** [architecture, existing four-language baseline and
+release acceptance matrix](release-closure.md). Use that view to judge
+the five-language outcome; the dated results below are evidence for its
+individual rows.
+
 [R379](../../../docs/research/2026-12-18/48-typescript-inspector.md) binds one clean emitted TypeScript Queue test path; the five-language gate remains revise.
 [R380](../../../docs/research/2026-12-18/49-python-present-reader.md) checks present Python files against archived receipts and keeps current execution open.
 [R381](../../../docs/research/2026-12-18/50-python-current-run.md) captures fresh native and worker receipts on one tree, while reader process identity stays open.
@@ -33,6 +38,7 @@ and where it ran out of evidence.
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Remaining work bundle](remaining-work.md)
 · [Next gate bundle](next-gate-bundle.md)
+· [Release closure](release-closure.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
 · [Current evidence](remaining-work.md#bundle-disposition) · [Shared-record decision](record-contract-decision.md)
 

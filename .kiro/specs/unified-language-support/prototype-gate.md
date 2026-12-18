@@ -2,6 +2,9 @@
 
 ## Current disposition
 
+Review the [whole-spec architecture and release matrix](release-closure.md)
+before treating an individual prototype as language or release support.
+
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.

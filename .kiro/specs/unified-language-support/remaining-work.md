@@ -1,5 +1,8 @@
 # Unified language support · Remaining work bundle
 
+The [whole-spec release view](release-closure.md) is the consolidated
+architecture, baseline and acceptance matrix for these A–D items.
+
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Current work, 2026-12-18.** The [next gate bundle](next-gate-bundle.md)

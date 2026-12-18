@@ -44,6 +44,12 @@ the [selection and coverage limits](remaining-work.md#ordinary-test-observation)
 
 ## Overview
 
+The [whole-spec architecture and release matrix](release-closure.md)
+are the current review surface. The four installed structural packs
+remain part of the baseline. This provisional design describes the
+shared additions needed to qualify one consistent five-language
+workflow; it does not reclassify the four existing paths as unsupported.
+
 Keep one Rust workflow for a developer who wants to change an observable
 operation. For example, a failed debit can still update the attempt count.
 The developer needs to know which helper the caller reaches, whether a
@@ -661,8 +667,11 @@ result. Store execution outcomes separately from these classifications.
 | No applicable solver model | Limit the conclusion to the executed checks and declared bounds. Retain any independent reduction conditions. |
 | Stale or substituted evidence | Reject publication before any ledger change. A new attempt supersedes an interrupted selection. |
 
-A behavioural success cannot, by itself, establish a smaller replacement,
-release qualification or general language support.
+A behavioural success cannot, by itself, establish release
+qualification or general language support. Report the full cost of an
+additive capability against the installed baseline; a code-deletion
+target belongs only to a candidate that actually proposes to replace
+existing implementation.
 
 ## File Structure Plan
 
@@ -841,11 +850,14 @@ The following design-specific questions remain subject to the gate.
 | The shared driver enforces language independence. Requirement 4 needs target-specific resolution. | Keep site rules in admitted packs and binding logic in target adapters. Extend parity checks to any new shared code. | Driver, discovery and step checks |
 | SG56 uses direct Rust-specific hooks. Requirement 6.4 preserves required solver checks. | Prove provider routing against existing positive and negative outcomes before replacing any hook. Keep the existing path if behaviour differs. | Solver planning and publication |
 | A collection of single-language checks cannot prove a crossing. A real project might lack independent observability. | Require an actual witness across both endpoints. Keep the crossing open when either side is missing. | Qualification and release claims |
+| [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md) stopped a compact-receipt whole-replacement candidate because it removed no old code. The approved feature extends four existing language paths with independent JavaScript and a common workflow. | Keep the R403 stop for that candidate. Assess the extension by new qualified capability, legacy parity and full reported cost under 9.5; do not require deletion of a working pack to describe support. The [release matrix](release-closure.md) governs the whole-spec claim. | Feasibility gate, design review, task plan and release qualification |
 
 ## Readiness and outstanding decisions
 
 See the [dependency review](remaining-work.md#javascript-dependency-decision)
 and [combined disposition](remaining-work.md#bundle-disposition).
+Use the [whole-spec release closure](release-closure.md) for the
+architecture, all nine requirements and the five-language exit rule.
 
 The owner selected a [versioned shared receipt with explicit partial obligations](record-contract-decision.md#owner-decision--2026-12-18) for the next bounded prototype. The common record's verified implementation, component selection, observers and full
 replacement cost remain open. The isolated dependency delta is known.
