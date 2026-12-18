@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R382 TypeScript ordered-effect stop (2026-12-18)
+## Latest · R383 TypeScript script-ID effects (2026-12-18)
+
+The [corrected ordered trace](2026-12-18/52-typescript-scriptid-effects.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-scriptid-effects).
+
+## R382 TypeScript ordered-effect stop (2026-12-18)
 
 The [stopped Inspector trial](2026-12-18/51-typescript-ordered-effects-stop.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-ordered-effects-stop).

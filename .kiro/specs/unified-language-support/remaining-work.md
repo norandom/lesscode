@@ -69,6 +69,10 @@ TypeScript state trace when the Inspector preload discarded every pause
 for an empty frame URL. The six passing tests and breakpoint counts do
 not establish ordered effects.
 
+[R383](prototype-gate.md#typescript-scriptid-effects) recovered ordered
+Queue/LinkedList state from the original compiled TypeScript worker.
+Its native receipt and fault consequence remain open.
+
 ## Remaining evidence
 
 ### A · Scope and selection

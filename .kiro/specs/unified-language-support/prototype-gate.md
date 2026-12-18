@@ -1241,6 +1241,16 @@ five post-removal lines, but `frame.url` was empty and the observer
 discarded every pause before state evaluation. No ordered-effect claim
 passed. The gate remains revise.
 
+## TypeScript script-ID effects
+
+Group 301 · One emitted effect path supported · 2026-12-18.
+[R383](../../../docs/research/2026-12-18/52-typescript-scriptid-effects.md)
+corrected R382 by classifying paused frames through parsed script IDs.
+The original six-test Mocha worker showed six Queue entries, five
+LinkedList removals and paired after states, each reducing list size by
+one; the empty path called no helper. Native receipt and fault checks
+remain open. The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
