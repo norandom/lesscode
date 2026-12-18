@@ -107,6 +107,29 @@ continue cannot grant phase approval.
 
 ### When to involve the owner
 
+**Owner direction, 2026-12-18. Review at architecture and task-group
+level.** For a multi-component feature, prepare one whole-spec
+architecture review that includes the existing baseline, proposed
+interfaces, migration, dependencies, contradictions, release acceptance
+matrix and all material choices with recommendations. Resolve routine
+design details internally. Do not ask the owner to approve individual
+research results, receipt fields, files, tests or implementation tasks.
+Run bounded feasibility work and report its combined gate result in the
+architecture package. Required Kiro design approval is one review of
+that package, after the applicable prototype gate passes.
+
+After design approval, prepare one `tasks.md` organized by outcome-level
+parent groups with all child tasks, dependencies, criterion coverage,
+verification and release checks visible together. Required Kiro task
+approval is one review of that complete plan. Execute approved groups
+in the foreground without per-task owner prompts. Group handovers and
+research entries are internal evidence, not owner review requests.
+Present a combined release decision only after qualification. If a
+material choice or blocker genuinely needs the owner sooner, batch all
+currently known choices in one architecture-level decision package and
+keep independent work moving. Never infer phase approval from a request
+to proceed or from the absence of objections.
+
 **Owner direction, 2026-12-17. Steer by decision.** Carry the active
 assignment or bundle through all eligible work in the authorized phase
 in the same turn. Work in the foreground. In an active bundle, “proceed”

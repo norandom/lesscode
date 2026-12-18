@@ -14,15 +14,36 @@ A plausible architecture or successful parser/database setup is insufficient.
 This rule applies to new compression mechanisms and material changes to their
 analysis/modeling assumptions, not routine fixes or documentation changes.
 
+## Usefulness for an extension · owner direction 2026-12-18
+
+Choose the usefulness target from the feature being built. An additive
+capability such as a new language or common workflow must demonstrate a
+new qualified behavior on real code, preserve installed behavior and
+account for the entire added implementation and manual work. It does
+not have to delete working code to justify the capability. A reduction
+claim still needs a measured smaller-and-simpler complete replacement
+under the reduction workflow below. State which kind of claim the gate
+tests before running it. Do not reuse a failed replacement candidate as
+evidence that an additive extension passed.
+
+For a multi-component feature, combine bounded prototype results into
+one gate disposition and one owner-facing architecture review. Keep
+failed experiments and their limits in the research log. Seek owner
+input only for a material architecture, dependency or scope decision,
+not for each apparatus correction or field-level result. The ordinary
+design and task approvals still apply after the gate.
+
 ## Kiro sequence
 
 1. Establish requirements and a provisional design proposal. Identify its riskiest
-   assumptions, candidate real-world scope and expected net compression mechanism.
+   assumptions, candidate real-world scope and declared usefulness mechanism.
 2. Write `prototype-gate.md` in the spec: frozen inputs, observable behaviors,
    target-specific usefulness criteria, absolute and relative measurements, budget,
-   adverse controls and stop conditions. Explain why the expected savings are
-   plausible by naming the implementation that could disappear and the support
-   that must replace it. An estimate is not a measured result.
+   adverse controls and stop conditions. For a reduction claim, explain why
+   expected savings are plausible by naming the implementation that could
+   disappear and the support that must replace it. For an extension, name the
+   missing capability, installed paths to preserve and total cost to report.
+   An estimate is not a measured result.
 3. Run the smallest isolated research spike needed to challenge those assumptions.
    Prototype scripts, fixtures and a bounded experiment checklist may precede
    production tasks; this gate must not require a completed product to test it.

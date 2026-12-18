@@ -4,6 +4,13 @@
 
 Review the [whole-spec architecture and release matrix](release-closure.md)
 before treating an individual prototype as language or release support.
+The next candidate is an additive five-language capability under
+[prototype-first steering](../../steering/prototype-first.md#usefulness-for-an-extension--owner-direction-2026-12-18):
+its usefulness target is a newly qualified shared workflow with the
+four installed paths preserved and full added cost reported. R403's
+whole-replacement stop does not impose a code-deletion target on this
+extension. Combine bounded results into one architecture gate review;
+do not request owner approval for each research result.
 
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
