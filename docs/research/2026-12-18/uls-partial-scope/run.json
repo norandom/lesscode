@@ -1,0 +1,67 @@
+{
+  "status": "partial",
+  "components": {
+    "python": {
+      "candidates": 1,
+      "test_leads": 1,
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved"
+      ]
+    },
+    "javascript": {
+      "candidates": 1,
+      "test_leads": 1,
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved"
+      ]
+    },
+    "typescript": {
+      "candidates": 2,
+      "test_leads": 2,
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "declarations-ambiguous",
+        "test-leads-ambiguous"
+      ]
+    },
+    "java": {
+      "candidates": 30,
+      "test_leads": 1,
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "declarations-ambiguous",
+        "native-parser-gaps"
+      ]
+    },
+    "rust": {
+      "candidates": 1,
+      "test_leads": 1,
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "native-parser-gaps"
+      ]
+    }
+  },
+  "controls": {
+    "false-complete": "refused",
+    "erase-typescript-alternative": "refused",
+    "erase-java-gap": "refused",
+    "change-javascript-source": "refused",
+    "fabricate-java-test": "refused"
+  }
+}

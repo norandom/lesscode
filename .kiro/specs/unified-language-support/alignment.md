@@ -435,3 +435,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R364](../../../docs/research/2026-12-18/33-python-versioned-receipt.md) passed one adapted Python v4 producer and ordinary publication path with four altered-record refusals and six preserved v3 decisions. Evidence grew by 13,978 bytes; full-distribution and four-language transfer remain open.
 
 [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md) reduced the adapted Python shared receipt by 11,382 bytes with four refusals and six v3 reader decisions preserved. It still adds 2,596 bytes and 50 Rust lines without replacing existing code. Original-distribution and four-language transfer remain open.
+
+[R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) represented five native lead receipts as partial scope records and retained alternatives and gaps. It did not supply reviewed role, actual test binding or runtime effects, so no support row advances to installed qualification.

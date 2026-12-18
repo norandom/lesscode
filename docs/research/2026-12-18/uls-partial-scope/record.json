@@ -1,0 +1,620 @@
+{
+  "schema": "uls-scope-proto-v1",
+  "status": "partial",
+  "components": {
+    "python": {
+      "artifact": "uls-binding-full/py-leads.json",
+      "artifact_sha256": "3e451f6ffe8b701e1d6cb258636bffa26cc36ec6358eb5e60a624423bcb8b165",
+      "snapshot": "b1a1a1145197865e10271d42c85404e490cde995b43e85197ee18de4cb19fc02",
+      "native_status": "candidate",
+      "native_complete": false,
+      "native_file_count": 38,
+      "candidates": [
+        {
+          "path": "more_itertools/more.py",
+          "span": [
+            2941,
+            4,
+            2945,
+            46
+          ],
+          "sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+        }
+      ],
+      "test_leads": [
+        {
+          "path": "tests/test_more.py",
+          "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+        }
+      ],
+      "native_tests": [
+        "tests/test_more.py",
+        "tests/test_recipes.py"
+      ],
+      "native_gaps": [],
+      "provisional_pair": {
+        "source": {
+          "path": "more_itertools/more.py",
+          "span": [
+            2941,
+            4,
+            2945,
+            46
+          ],
+          "sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+        },
+        "test": {
+          "path": "tests/test_more.py",
+          "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+        }
+      },
+      "status": "partial",
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved"
+      ]
+    },
+    "javascript": {
+      "artifact": "uls-binding-full/js-leads.json",
+      "artifact_sha256": "2dd901eadc4aced646d87668d1ba23790c34c6715857293904a5a90c10dce671",
+      "snapshot": "eb6e48aa2ee98c7b664175799cf9bda7fde7a7d37b41d08c7c6dc85c4b8911b4",
+      "native_status": "candidate",
+      "native_complete": false,
+      "native_file_count": 13,
+      "candidates": [
+        {
+          "path": "index.js",
+          "span": [
+            24,
+            1,
+            36,
+            2
+          ],
+          "sha256": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+        }
+      ],
+      "test_leads": [
+        {
+          "path": "test.js",
+          "sha256": "6ef1d97191d2faf3e7cf8f54bbe935d665c0d2f7dd0a21d0fc7fb2278ed4f5b6"
+        }
+      ],
+      "native_tests": [
+        "test.js"
+      ],
+      "native_gaps": [],
+      "provisional_pair": {
+        "source": {
+          "path": "index.js",
+          "span": [
+            24,
+            1,
+            36,
+            2
+          ],
+          "sha256": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+        },
+        "test": {
+          "path": "test.js",
+          "sha256": "6ef1d97191d2faf3e7cf8f54bbe935d665c0d2f7dd0a21d0fc7fb2278ed4f5b6"
+        }
+      },
+      "status": "partial",
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved"
+      ]
+    },
+    "typescript": {
+      "artifact": "uls-alternatives/ts-leads.json",
+      "artifact_sha256": "b4c2e31c54fd086e1227e58afde3abff473055c6ccb579a83910f48f53431e64",
+      "snapshot": "11693346c56edfef13452fcc304b59d22f3dc5690e650e3ee4b1c14af694ef4c",
+      "native_status": "ambiguous",
+      "native_complete": false,
+      "native_file_count": 63,
+      "candidates": [
+        {
+          "path": "src/lib/PriorityQueue.ts",
+          "span": [
+            58,
+            4,
+            65,
+            5
+          ],
+          "sha256": "62bcf790e323014f457300bd06b190d477241ac62af611820951b98fef3cd777"
+        },
+        {
+          "path": "src/lib/Queue.ts",
+          "span": [
+            45,
+            4,
+            52,
+            5
+          ],
+          "sha256": "d648a4f053e27f189b55a1ae92415dd7f389de868baedc128dc6817ffd4d6976"
+        }
+      ],
+      "test_leads": [
+        {
+          "path": "src/test/priorityQueueTest.ts",
+          "sha256": "2acd5b1c8801b35064fa35a0e60ecf0bde91df4c36eff5589a43f437eff311f9"
+        },
+        {
+          "path": "src/test/queueTest.ts",
+          "sha256": "65c48c1f98cb561f8aadbd2183fa10cb7a06698583b10f81df4c985ceab7f107"
+        }
+      ],
+      "native_tests": [
+        "src/test/arraysTest.ts",
+        "src/test/bagTest.ts",
+        "src/test/bsTreeKVTest.ts",
+        "src/test/bsTreeTest.ts",
+        "src/test/dictionaryTest.ts",
+        "src/test/factoryDictionaryTest.ts",
+        "src/test/heapTest.ts",
+        "src/test/linkedListTest.ts",
+        "src/test/multiDictionaryTest.ts",
+        "src/test/multiRootTreeTest.ts",
+        "src/test/priorityQueueTest.ts",
+        "src/test/queueTest.ts",
+        "src/test/setTest.ts",
+        "src/test/stackTest.ts",
+        "src/test/utilTest.ts"
+      ],
+      "native_gaps": [],
+      "provisional_pair": null,
+      "status": "partial",
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "declarations-ambiguous",
+        "test-leads-ambiguous"
+      ]
+    },
+    "java": {
+      "artifact": "uls-java-component/leads.json",
+      "artifact_sha256": "fea679770bb66797ad1b1a0a34aa48dd4c6b49b12c689abc5e33d69a1ab9e413",
+      "snapshot": "52d827b44851b82c5a43deecaa1a5271661abd4ada0aaa39c29c1ec5b6acdf57",
+      "native_status": "ambiguous",
+      "native_complete": false,
+      "native_file_count": 114,
+      "candidates": [
+        {
+          "path": "org/apache/commons/collections4/bag/AbstractMapBag.java",
+          "span": [
+            250,
+            4,
+            253,
+            5
+          ],
+          "sha256": "8ee70f4de14fccfa888d4cfdbc8b600be92e0a6a4a2978e20685ebc0d8ddfc3e"
+        },
+        {
+          "path": "org/apache/commons/collections4/bag/AbstractMapBag.java",
+          "span": [
+            262,
+            4,
+            276,
+            5
+          ],
+          "sha256": "8ee70f4de14fccfa888d4cfdbc8b600be92e0a6a4a2978e20685ebc0d8ddfc3e"
+        },
+        {
+          "path": "org/apache/commons/collections4/bag/PredicatedBag.java",
+          "span": [
+            107,
+            4,
+            111,
+            5
+          ],
+          "sha256": "94d15661c118ac6483e34a80fcc9d4366c4f63c98b3e85d8f43f9f05438e8ae4"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/AbstractCollectionDecorator.java",
+          "span": [
+            111,
+            4,
+            114,
+            5
+          ],
+          "sha256": "5ee38a8e1476576d2c0942ec8988ff3f80d83ef9451ad9f6f3c648df34fe99a6"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/PredicatedCollection.java",
+          "span": [
+            159,
+            4,
+            163,
+            5
+          ],
+          "sha256": "2f9d7719f2d0af76a9a4decace140ba3a81b67e5c4f78b1687f5d8cd6daec9b9"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/PredicatedCollection.java",
+          "span": [
+            242,
+            8,
+            249,
+            9
+          ],
+          "sha256": "2f9d7719f2d0af76a9a4decace140ba3a81b67e5c4f78b1687f5d8cd6daec9b9"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/SynchronizedCollection.java",
+          "span": [
+            110,
+            4,
+            115,
+            5
+          ],
+          "sha256": "d2ace738e81dc46d3b68602b62e975f3b447e6f8313610ed5bf809fa15e04592"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/TransformedCollection.java",
+          "span": [
+            146,
+            4,
+            149,
+            5
+          ],
+          "sha256": "47afcdb19aa430037ee2bdb3f98bd86a46304e3f07139ff56f86339e109748b4"
+        },
+        {
+          "path": "org/apache/commons/collections4/collection/UnmodifiableCollection.java",
+          "span": [
+            83,
+            4,
+            86,
+            5
+          ],
+          "sha256": "327d3b3d958a878d2d2ba1ea3ba0ae952b80ef0766e63ab71a1bc773b2114744"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/AbstractEmptyIterator.java",
+          "span": [
+            59,
+            4,
+            61,
+            5
+          ],
+          "sha256": "d608d04684e84c89b4437461013ab869da12e05f4453ae035acbc5b23097fd27"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/AbstractListIteratorDecorator.java",
+          "span": [
+            108,
+            4,
+            111,
+            5
+          ],
+          "sha256": "3bbd56060af986c07b79ff8eda1f5fe73d73602e981862a918f3241c7796764e"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/ArrayListIterator.java",
+          "span": [
+            168,
+            4,
+            171,
+            5
+          ],
+          "sha256": "7bc0e14f31029f7f1c648e77c2e7bd61baa0f4e3472177591d1004986da085cb"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/FilterListIterator.java",
+          "span": [
+            118,
+            4,
+            121,
+            5
+          ],
+          "sha256": "32eaa8b01aee2b23187698f9c9096ffd7a6c469e4be5c8622b16a1a51065708e"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/ListIteratorWrapper.java",
+          "span": [
+            95,
+            4,
+            104,
+            5
+          ],
+          "sha256": "b05d3f23cf3b1f0144443c7109b3e8234798e9687f526d1991511aa4ec91bc96"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/LoopingListIterator.java",
+          "span": [
+            220,
+            4,
+            223,
+            5
+          ],
+          "sha256": "90aa167abc051cd0d3af90ff76d54d105b8caf8623ae8f4b5deeffec323704bd"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/ObjectArrayListIterator.java",
+          "span": [
+            159,
+            4,
+            162,
+            5
+          ],
+          "sha256": "31399cd4bdf33dab044a0f25014e7892970c75e2da7a99cef84c43bf48412812"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/SingletonListIterator.java",
+          "span": [
+            152,
+            4,
+            155,
+            5
+          ],
+          "sha256": "547a74f5f529785048b71aace37e4944aa4eef5c168c325df2518c2a71a6ee8f"
+        },
+        {
+          "path": "org/apache/commons/collections4/iterators/UnmodifiableListIterator.java",
+          "span": [
+            109,
+            4,
+            112,
+            5
+          ],
+          "sha256": "366bf4e583b4e225cd03a31aea2ef6a0c9f4f4dc9129c06dff05baf5ad160deb"
+        },
+        {
+          "path": "org/apache/commons/collections4/list/AbstractListDecorator.java",
+          "span": [
+            80,
+            4,
+            83,
+            5
+          ],
+          "sha256": "496fa895bf8948b7843db6e509c92c2f0a03fb0b60981668aa9ffb2f3b7f39ef"
+        },
+        {
+          "path": "org/apache/commons/collections4/list/PredicatedList.java",
+          "span": [
+            133,
+            4,
+            137,
+            5
+          ],
+          "sha256": "3c4c8a2035d7c9fa2f05b2d6b4b7641c32afa0d7aba2867e06518c98eb234d8b"
+        },
+        {
+          "path": "org/apache/commons/collections4/list/PredicatedList.java",
+          "span": [
+            183,
+            8,
+            187,
+            9
+          ],
+          "sha256": "3c4c8a2035d7c9fa2f05b2d6b4b7641c32afa0d7aba2867e06518c98eb234d8b"
+        },
+        {
+          "path": "org/apache/commons/collections4/list/UnmodifiableList.java",
+          "span": [
+            83,
+            4,
+            86,
+            5
+          ],
+          "sha256": "a226181cbb27277f494c933617295eb7b52feb0b50035a8118d4daa56e2d71c7"
+        },
+        {
+          "path": "org/apache/commons/collections4/list/UnmodifiableList.java",
+          "span": [
+            132,
+            4,
+            135,
+            5
+          ],
+          "sha256": "a226181cbb27277f494c933617295eb7b52feb0b50035a8118d4daa56e2d71c7"
+        },
+        {
+          "path": "org/apache/commons/collections4/multiset/AbstractMapMultiSet.java",
+          "span": [
+            218,
+            4,
+            237,
+            5
+          ],
+          "sha256": "81038fc59de2908ce3d2a115ad89e171ed04041af3d383613c075860f9137f20"
+        },
+        {
+          "path": "org/apache/commons/collections4/multiset/AbstractMultiSet.java",
+          "span": [
+            183,
+            4,
+            187,
+            5
+          ],
+          "sha256": "daae90889643486dc27e3572d6a0bcb742ef2b5b9e38d442d7a33d7f0e289a0f"
+        },
+        {
+          "path": "org/apache/commons/collections4/multiset/AbstractMultiSet.java",
+          "span": [
+            189,
+            4,
+            192,
+            5
+          ],
+          "sha256": "daae90889643486dc27e3572d6a0bcb742ef2b5b9e38d442d7a33d7f0e289a0f"
+        },
+        {
+          "path": "org/apache/commons/collections4/multiset/PredicatedMultiSet.java",
+          "span": [
+            107,
+            4,
+            111,
+            5
+          ],
+          "sha256": "caf8e8cfc08d33969bdf63b4885a79e48292620f525f54adb04f05c5b2e53bc5"
+        },
+        {
+          "path": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+          "span": [
+            236,
+            4,
+            257,
+            5
+          ],
+          "sha256": "a88cc569200f084efcaae7a10ab49103ab7be2940d8f04b6a4bb18b3defee2ff"
+        },
+        {
+          "path": "org/apache/commons/collections4/queue/UnmodifiableQueue.java",
+          "span": [
+            108,
+            4,
+            111,
+            5
+          ],
+          "sha256": "75305e854b19dd24a4c5cbe16f703a4a5b9cbc665a37f550a4040226b42544f2"
+        },
+        {
+          "path": "org/apache/commons/collections4/set/UnmodifiableSet.java",
+          "span": [
+            82,
+            4,
+            85,
+            5
+          ],
+          "sha256": "7d0157b94bf088a8ee5905315d2d41d40d39125277f6cf7ef1d519b022d9ac4a"
+        }
+      ],
+      "test_leads": [
+        {
+          "path": "org/apache/commons/collections4/CollectionUtilsTest.java",
+          "sha256": "f67685ba48d0d90b3237177bee06427936abf748d486282a609db7d54bcbc4b9"
+        }
+      ],
+      "native_tests": [
+        "org/apache/commons/collections4/CollectionUtilsTest.java"
+      ],
+      "native_gaps": [
+        [
+          "org/apache/commons/collections4/Bag.java",
+          [
+            77,
+            4,
+            78,
+            26
+          ],
+          "signature"
+        ],
+        [
+          "org/apache/commons/collections4/Bag.java",
+          [
+            92,
+            4,
+            92,
+            39
+          ],
+          "signature"
+        ],
+        [
+          "org/apache/commons/collections4/MultiSet.java",
+          [
+            73,
+            4,
+            74,
+            26
+          ],
+          "signature"
+        ],
+        [
+          "org/apache/commons/collections4/MultiSet.java",
+          [
+            90,
+            4,
+            90,
+            39
+          ],
+          "signature"
+        ]
+      ],
+      "provisional_pair": null,
+      "status": "partial",
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "declarations-ambiguous",
+        "native-parser-gaps"
+      ]
+    },
+    "rust": {
+      "artifact": "uls-binding-full/rs-leads.json",
+      "artifact_sha256": "825117f5533a948a4bb89dd2fe028e327dc723e5200927a8329e42a982551d6a",
+      "snapshot": "9c3edb1718368e1632d560e5a4bd30cca45780d17476f8b2e661c2288ed7f0a6",
+      "native_status": "candidate",
+      "native_complete": false,
+      "native_file_count": 21,
+      "candidates": [
+        {
+          "path": "src/array_string.rs",
+          "span": [
+            284,
+            4,
+            296,
+            5
+          ],
+          "sha256": "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f"
+        }
+      ],
+      "test_leads": [
+        {
+          "path": "tests/tests.rs",
+          "sha256": "19a9bce4b55506be9ffb7584f47dbfb1d59c66dbfaab55b7a28d827cc0411e78"
+        }
+      ],
+      "native_tests": [
+        "src/char.rs",
+        "tests/borsh.rs",
+        "tests/serde.rs",
+        "tests/tests.rs"
+      ],
+      "native_gaps": [
+        [
+          "tests/tests.rs",
+          [
+            540,
+            4,
+            540,
+            42
+          ],
+          "macro token only"
+        ]
+      ],
+      "provisional_pair": {
+        "source": {
+          "path": "src/array_string.rs",
+          "span": [
+            284,
+            4,
+            296,
+            5
+          ],
+          "sha256": "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f"
+        },
+        "test": {
+          "path": "tests/tests.rs",
+          "sha256": "19a9bce4b55506be9ffb7584f47dbfb1d59c66dbfaab55b7a28d827cc0411e78"
+        }
+      },
+      "status": "partial",
+      "open": [
+        "native-incomplete",
+        "roles-unreviewed",
+        "binding-unverified",
+        "effects-unobserved",
+        "native-parser-gaps"
+      ]
+    }
+  }
+}

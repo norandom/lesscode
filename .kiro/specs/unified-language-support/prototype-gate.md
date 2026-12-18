@@ -1055,6 +1055,18 @@ decisions. It remains 2,596 bytes above v3 and adds 50 Rust lines while
 removing no prior code. Original full-distribution scope, four-language
 transfer and net replacement remain open. The feature gate remains revise.
 
+## Automatic partial scope
+
+Group 284 · Bounded five-language representation supported · 2026-12-18.
+[R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md)
+derived partial source and test records from five pinned native lead receipts
+without source or test paths in its configuration. It retained the two
+TypeScript declarations, thirty Java alternatives, native parser gaps and
+five explicit open obligations. Five altered records were refused. Java's
+input was the 114-file selected component and its actual test was not a
+native lead. The producer did not verify binding, observe effects or integrate
+with an ordinary invocation. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
