@@ -1,0 +1,22 @@
+{
+  "changed-source": {
+    "exit": 3,
+    "stderr": "refused: present file differs: more_itertools/more.py"
+  },
+  "changed-test": {
+    "exit": 3,
+    "stderr": "refused: present file differs: tests/test_more.py"
+  },
+  "changed-worker": {
+    "exit": 3,
+    "stderr": "refused: worker source differs"
+  },
+  "false-complete": {
+    "exit": 3,
+    "stderr": "refused: record differs from present evidence"
+  },
+  "erased-obligation": {
+    "exit": 3,
+    "stderr": "refused: record differs from present evidence"
+  }
+}

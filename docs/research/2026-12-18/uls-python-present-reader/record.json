@@ -1,0 +1,132 @@
+{
+  "executed_calls": [
+    {
+      "code_file": "/trial/base/more_itertools/more.py",
+      "code_first_line": 2941,
+      "count": 2,
+      "entry_cache_len": 0,
+      "entry_index": null,
+      "receiver_type": "more_itertools.more.seekable",
+      "return_cache_len": 2,
+      "return_index": null
+    },
+    {
+      "code_file": "/trial/base/more_itertools/more.py",
+      "code_first_line": 2941,
+      "count": -2,
+      "entry_cache_len": 3,
+      "entry_index": null,
+      "receiver_type": "more_itertools.more.seekable",
+      "return_cache_len": 3,
+      "return_index": 1
+    },
+    {
+      "code_file": "/trial/base/more_itertools/more.py",
+      "code_first_line": 2941,
+      "count": -2,
+      "entry_cache_len": 3,
+      "entry_index": 2,
+      "receiver_type": "more_itertools.more.seekable",
+      "return_cache_len": 3,
+      "return_index": 0
+    },
+    {
+      "code_file": "/trial/base/more_itertools/more.py",
+      "code_first_line": 2941,
+      "count": -10,
+      "entry_cache_len": 3,
+      "entry_index": 1,
+      "receiver_type": "more_itertools.more.seekable",
+      "return_cache_len": 3,
+      "return_index": 0
+    },
+    {
+      "code_file": "/trial/base/more_itertools/more.py",
+      "code_first_line": 2941,
+      "count": 10,
+      "entry_cache_len": 3,
+      "entry_index": 1,
+      "receiver_type": "more_itertools.more.seekable",
+      "return_cache_len": 5,
+      "return_index": null
+    }
+  ],
+  "language": "python",
+  "native_sha256": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+  "open": [
+    "native-incomplete",
+    "observer-scope-incomplete",
+    "execution-not-current"
+  ],
+  "schema": "uls-shared-v2",
+  "snapshot": "dc78c4c6231ff05dbce6cef8218940695f0177e0eb9195fa37d7e1f7eaedb89c",
+  "source": {
+    "path": "more_itertools/more.py",
+    "sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c"
+  },
+  "static_proposals": [
+    {
+      "column": 8,
+      "end_column": 26,
+      "end_line": 3370,
+      "file": "tests/test_more.py",
+      "line": 3370,
+      "offset": 113518,
+      "owner": "SeekableTest.test_relative_seek",
+      "owner_line": 3367,
+      "spelling": "s.relative_seek"
+    },
+    {
+      "column": 8,
+      "end_column": 27,
+      "end_line": 3372,
+      "file": "tests/test_more.py",
+      "line": 3372,
+      "offset": 113584,
+      "owner": "SeekableTest.test_relative_seek",
+      "owner_line": 3367,
+      "spelling": "s.relative_seek"
+    },
+    {
+      "column": 8,
+      "end_column": 27,
+      "end_line": 3374,
+      "file": "tests/test_more.py",
+      "line": 3374,
+      "offset": 113651,
+      "owner": "SeekableTest.test_relative_seek",
+      "owner_line": 3367,
+      "spelling": "s.relative_seek"
+    },
+    {
+      "column": 8,
+      "end_column": 28,
+      "end_line": 3378,
+      "file": "tests/test_more.py",
+      "line": 3378,
+      "offset": 113794,
+      "owner": "SeekableTest.test_relative_seek",
+      "owner_line": 3367,
+      "spelling": "s.relative_seek"
+    },
+    {
+      "column": 8,
+      "end_column": 27,
+      "end_line": 3380,
+      "file": "tests/test_more.py",
+      "line": 3380,
+      "offset": 113877,
+      "owner": "SeekableTest.test_relative_seek",
+      "owner_line": 3367,
+      "spelling": "s.relative_seek"
+    }
+  ],
+  "status": "partial",
+  "test": {
+    "path": "tests/test_more.py",
+    "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+  },
+  "test_log_sha256": "f51307d7cf1fbbafb81bfc26a08931eeab14351cc116b1bbdf93d01a20b43fb9",
+  "test_result": "passed",
+  "worker_sha256": "4fb92ea648ce4bf4867edcef376e2413a797f943d62afb0af5e834a3c16ea041"
+}

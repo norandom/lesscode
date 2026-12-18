@@ -1,6 +1,7 @@
 # Unified language support validation
 
 [R379](../../../docs/research/2026-12-18/48-typescript-inspector.md) binds one clean emitted TypeScript Queue test path; the five-language gate remains revise.
+[R380](../../../docs/research/2026-12-18/49-python-present-reader.md) checks present Python files against archived receipts and keeps current execution open.
 
 ## Rust dual role
 

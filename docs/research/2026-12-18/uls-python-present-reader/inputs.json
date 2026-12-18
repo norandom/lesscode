@@ -1,0 +1,7 @@
+{
+  "uls-inventory/dist/py.tgz": "5482bfef7849c25dc3c6dd53a6173ae4795da2a41a80faea6700d9f5846c5da6",
+  "uls-native-python-edge-2/baseline.json": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+  "uls-python-runtime-witness/witness-base.json": "4fb92ea648ce4bf4867edcef376e2413a797f943d62afb0af5e834a3c16ea041",
+  "uls-python-runtime-witness/base.log": "f51307d7cf1fbbafb81bfc26a08931eeab14351cc116b1bbdf93d01a20b43fb9",
+  "uls-python-present-reader/read.py": "fd371a0cc105f39fb28837d305c9cc6dad2a5f9751727d680631bc4b1f74e729"
+}

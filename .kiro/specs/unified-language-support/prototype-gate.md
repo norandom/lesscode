@@ -1211,6 +1211,16 @@ was the Queue constructor only. This binds one actual emitted test path;
 ordered effects, ordinary native receipt transfer and other paths remain
 open. The feature gate remains revise.
 
+## Python present-tree reader
+
+Group 298 · Bounded partial read supported · 2026-12-18.
+[R380](../../../docs/research/2026-12-18/49-python-present-reader.md)
+matched every inventoried file in a newly extracted more-itertools tree to
+R370 native scope and R372 archived worker evidence. Its versioned record
+kept five static and five executed calls with `execution-not-current` open.
+Five source, test, worker and record changes were refused. Installed
+current-attempt check, record and guard remain open; the gate is revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

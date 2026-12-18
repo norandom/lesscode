@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R379 TypeScript Inspector binding (2026-12-18)
+## Latest · R380 Python present-tree reader (2026-12-18)
+
+The [bounded partial reader](2026-12-18/49-python-present-reader.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-present-tree-reader).
+
+## R379 TypeScript Inspector binding (2026-12-18)
 
 The [real compiled Queue test trace](2026-12-18/48-typescript-inspector.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-inspector-binding).
