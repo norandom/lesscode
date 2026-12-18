@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Rust original ArrayString · 2026-12-18.** [R358](prototype-gate.md#rust-original-arraystring)
+passed one actual nextest case and rejected a length-update fault
+with a changed executable hash. Error-before-write, macro parsing,
+dual-role files and installed qualification remain open.
+
 **JavaScript original queue · 2026-12-18.** [R357](prototype-gate.md#javascript-original-queue)
 passed six actual AVA tests and rejected a missing head write in
 five cases, with both ESM source hashes recorded by the worker.

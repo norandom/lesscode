@@ -968,6 +968,17 @@ correction retained the resolved lock. Native binding, undefined
 semantics and broader effects remain open. The feature gate remains
 revise.
 
+## Rust original ArrayString
+
+Group 276 · Bounded effect path supported · 2026-12-18.
+[R358](../../../docs/research/2026-12-18/27-rust-original-arraystring.md)
+ran the pinned crate's actual `test_string` with cargo-nextest.
+The baseline passed. A post-copy length-update fault rebuilt the
+test executable and failed the visible string assertion. The
+capacity guard stayed intact. The native macro token gap, dual-role
+file classification, error path and broader unsafe semantics remain
+open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

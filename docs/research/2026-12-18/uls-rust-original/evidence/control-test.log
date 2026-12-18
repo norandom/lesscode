@@ -1,0 +1,67 @@
+   Compiling arrayvec v0.7.6 (/home/mc/.cache/lesscode/uls-rust-original-276/source)
+warning: unused variable: `newl`
+   --> src/array_string.rs:292:17
+    |
+292 |             let newl = self.len() + s.len();
+    |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_newl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/arrayvec.rs:605:21
+    |
+605 |     pub fn drain<R>(&mut self, range: R) -> Drain<T, CAP>
+    |                     ^^^^^^^^^               ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                     |
+    |                     the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+605 |     pub fn drain<R>(&mut self, range: R) -> Drain<'_, T, CAP>
+    |                                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/arrayvec.rs:632:20
+    |
+632 |     fn drain_range(&mut self, start: usize, end: usize) -> Drain<T, CAP>
+    |                    ^^^^^^^^^ the lifetime is elided here   ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+632 |     fn drain_range(&mut self, start: usize, end: usize) -> Drain<'_, T, CAP>
+    |                                                                  +++
+
+warning: `arrayvec` (lib) generated 3 warnings (run `cargo fix --lib -p arrayvec` to apply 3 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+────────────
+ Nextest run ID 56ea8b6a-44a2-43db-8a02-6c06ed7e5148 with nextest profile: default
+    Starting 1 test across 1 binary (48 tests skipped)
+        FAIL [   0.005s] (1/1) arrayvec::tests test_string
+  stdout ───
+
+    running 1 test
+    test test_string ... FAILED
+
+    failures:
+
+    failures:
+        test_string
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'test_string' (143014) panicked at tests/tests.rs:531:5:
+    assertion `left == right` failed
+      left: ""
+     right: "hello world"
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.006s] 1 test run: 0 passed, 1 failed, 48 skipped
+        FAIL [   0.005s] (1/1) arrayvec::tests test_string
+error: test run failed

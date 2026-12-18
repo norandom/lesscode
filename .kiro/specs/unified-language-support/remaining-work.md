@@ -89,7 +89,7 @@ needs evidence from distinct targets.
 | TypeScript | Resolve the rejected type export and distinguish authored source, compiler output and the modules and tests actually executed. |
 | JavaScript | [R357](prototype-gate.md#javascript-original-queue) bound actual AVA tests to ESM source hashes and rejected a head-write fault. Verify remaining receiver and property semantics, coercion and asynchronous order with independent JavaScript evidence. |
 | Java | Separate overload choice from runtime dispatch and obtain a bounded verdict on the reader position after failure. |
-| Rust | Relate the partial write to its input and error. Preserve the existing SG56 solver obligation and refusal cases. |
+| Rust | [R358](prototype-gate.md#rust-original-arraystring) bound the actual test to a changed executable and rejected a length-update fault. Relate the partial write to its input and error. Preserve the existing SG56 solver obligation and refusal cases. |
 
 ### C · Ordinary checks and publication
 

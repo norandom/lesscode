@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Rust original ArrayString
+
+**Group 276 · Bounded effect path supported · 2026-12-18.**
+[R358](prototype-gate.md#rust-original-arraystring) ran the actual
+`test_string` with cargo-nextest. A post-copy length fault changed
+the test executable and failed the visible string assertion. The
+capacity guard stayed intact. The error branch, macro token and
+dual-role source remain open.
+
 ## JavaScript original queue
 
 **Group 275 · Bounded effect path supported · 2026-12-18.**

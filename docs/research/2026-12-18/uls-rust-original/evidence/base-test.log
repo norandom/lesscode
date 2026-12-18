@@ -1,0 +1,47 @@
+    Updating crates.io index
+     Locking 13 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded bencher v0.1.5
+  Downloaded serde_test v1.0.177
+  Downloaded borsh v1.9.0
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling arrayvec v0.7.6 (/home/mc/.cache/lesscode/uls-rust-original-276/source)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/arrayvec.rs:605:21
+    |
+605 |     pub fn drain<R>(&mut self, range: R) -> Drain<T, CAP>
+    |                     ^^^^^^^^^               ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                     |
+    |                     the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+605 |     pub fn drain<R>(&mut self, range: R) -> Drain<'_, T, CAP>
+    |                                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/arrayvec.rs:632:20
+    |
+632 |     fn drain_range(&mut self, start: usize, end: usize) -> Drain<T, CAP>
+    |                    ^^^^^^^^^ the lifetime is elided here   ^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+632 |     fn drain_range(&mut self, start: usize, end: usize) -> Drain<'_, T, CAP>
+    |                                                                  +++
+
+warning: `arrayvec` (lib) generated 2 warnings (run `cargo fix --lib -p arrayvec` to apply 2 suggestions)
+   Compiling bencher v0.1.5
+   Compiling matches v0.1.10
+   Compiling serde_test v1.0.177
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.52s
+────────────
+ Nextest run ID 05f4589d-e57d-4916-b222-1d76ac242d09 with nextest profile: default
+    Starting 1 test across 1 binary (48 tests skipped)
+        PASS [   0.005s] (1/1) arrayvec::tests test_string
+────────────
+     Summary [   0.005s] 1 test run: 1 passed, 48 skipped

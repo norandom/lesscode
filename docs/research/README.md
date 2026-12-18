@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R357 JavaScript original queue (2026-12-18)
+## Latest · R358 Rust original ArrayString (2026-12-18)
+
+The [actual nextest control](2026-12-18/27-rust-original-arraystring.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-original-arraystring).
+
+## R357 JavaScript original queue (2026-12-18)
 
 The [actual AVA control](2026-12-18/26-javascript-original-queue.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-original-queue).
