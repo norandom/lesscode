@@ -1,0 +1,22 @@
+{
+  "changed-present-source": {
+    "exit": 3,
+    "stderr": "refused: present file differs: more_itertools/more.py"
+  },
+  "changed-worker-attempt": {
+    "exit": 3,
+    "stderr": "refused: worker attempt differs"
+  },
+  "missing-executed-frame": {
+    "exit": 3,
+    "stderr": "refused: worker frames differ"
+  },
+  "changed-manifest-digest": {
+    "exit": 3,
+    "stderr": "refused: artifact digest differs: native.json"
+  },
+  "false-complete-record": {
+    "exit": 3,
+    "stderr": "refused: record differs from verified attempt"
+  }
+}

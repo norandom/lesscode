@@ -1,0 +1,62 @@
+{
+  "nodeid": "tests/test_more.py::SeekableTest::test_relative_seek",
+  "root": "/trial/source",
+  "source": "/trial/source/more_itertools/more.py",
+  "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+  "test": "/trial/source/tests/test_more.py",
+  "test_sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+  "calls": [
+    {
+      "code_file": "/trial/source/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": 2,
+      "entry_index": null,
+      "entry_cache_len": 0,
+      "return_index": null,
+      "return_cache_len": 2
+    },
+    {
+      "code_file": "/trial/source/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": -2,
+      "entry_index": null,
+      "entry_cache_len": 3,
+      "return_index": 1,
+      "return_cache_len": 3
+    },
+    {
+      "code_file": "/trial/source/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": -2,
+      "entry_index": 2,
+      "entry_cache_len": 3,
+      "return_index": 0,
+      "return_cache_len": 3
+    },
+    {
+      "code_file": "/trial/source/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": -10,
+      "entry_index": 1,
+      "entry_cache_len": 3,
+      "return_index": 0,
+      "return_cache_len": 3
+    },
+    {
+      "code_file": "/trial/source/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": 10,
+      "entry_index": 1,
+      "entry_cache_len": 3,
+      "return_index": null,
+      "return_cache_len": 5
+    }
+  ],
+  "attempt_id": "cdfa8cba4e8578cf887a2e36b087a499",
+  "worker_pid": 11
+}

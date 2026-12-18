@@ -77,6 +77,11 @@ Its native receipt and fault consequence remain open.
 TypeScript Queue removal fails the project size test with equal entry
 and after state. It has not been refused through ordinary step commands.
 
+[R385](prototype-gate.md#python-attempt-reader) captured and
+verified one process-bound Python attempt with five adverse refusals.
+Its native result remains incomplete, and its added-code cost has no
+measured product replacement. Ordinary publication remains open.
+
 ## Remaining evidence
 
 ### A · Scope and selection

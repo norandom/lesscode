@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R384 TypeScript removal fault (2026-12-18)
+## Latest · R385 Python process-bound receipt (2026-12-18)
+
+The [integrated partial attempt](2026-12-18/54-python-attempt-reader.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-attempt-reader).
+
+## R384 TypeScript removal fault (2026-12-18)
 
 The [project-test fault control](2026-12-18/53-typescript-removal-fault.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-removal-fault).

@@ -1262,6 +1262,18 @@ removal pause. Emitted and loaded Queue bytes differed from R383, while
 test and other classes remained fixed. Ordinary step refusal remains
 open. The gate remains revise.
 
+## Python attempt reader
+
+Group 303 · One integrated partial attempt supported · 2026-12-18.
+[R385](../../../docs/research/2026-12-18/54-python-attempt-reader.md)
+ran native discovery and an xdist worker under one research runner and
+attempt ID. The verifier matched five static and five executed calls,
+retained native/observer gaps and refused five changed source, worker,
+manifest and record controls. The capture/reader path adds 11,759 bytes
+of research code and removes no product code or manual review. Installed
+publication, other languages and whole replacement cost remain open.
+The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
