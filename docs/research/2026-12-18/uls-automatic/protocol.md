@@ -59,3 +59,14 @@ evidence files and their raw receipt pairs. Also count historical
 runs, private state, support and changed callers. Maximum 350 added
 native lines and 750 new Python and shell lines, no new dependencies.
 No inference of general performance or compression.
+
+## Historical input control at 10:02 UTC
+
+JS stopped on an earlier refusal. Restoring worker.json and changing
+index.js in one commit triggered the established mixed-change rule
+before replay. The controller had predicted a later review error.
+Keep the actual refusal, mixed path names, unchanged checkout, absent
+execution directory and partial history. This case cannot establish
+which historical inputs the later review would refuse. Verify those
+facts before running the unstarted cases on the same clone, clock
+and budget. Do not retry the refusal.
