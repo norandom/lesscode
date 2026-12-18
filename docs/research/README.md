@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R412 Corrected candidate passes hosted checks (2026-12-18)
+## Latest · R413 Original workers under native selection (2026-12-18)
+
+[R413](2026-12-18/82-native-attempts.md) verified both native mutation
+plans, 18 actual calls and 36 evidence refusals. [Group B](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+still requires the protected change and selection evidence together.
+
+## R412 Corrected candidate passes hosted checks (2026-12-18)
 
 [R412](2026-12-18/81-hosted-locks.md) passed all six jobs, including
 the seven Cargo checks blocked in R411. The only changes were two

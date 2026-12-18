@@ -27,14 +27,17 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-342](../../../docs/research/2026-12-18/uls-native-attempts/protocol.md)
-freezes the native mutation and original worker check for B. It keeps
-production blocked pending the combined evidence.
+[R413](../../../docs/research/2026-12-18/82-native-attempts.md)
+verified [H-ULS-342](../../../docs/research/2026-12-18/uls-native-attempts/protocol.md)
+on acdc445b. Two ordinary native plans selected the mutants, original
+tests ran in their working copies, and the offline audit observed 18
+calls and refused 36 substitutions. The observer and candidate sets
+remain supplied. A cleanup run cannot stand in for protected repair.
 
 | Group | Verified scope | Remaining boundary |
 | --- | --- | --- |
 | A | [R405](../../../docs/research/2026-12-18/74-required-js-review.md) required review, preserved 16 legacy outcomes and passed 35 focused tests. [R407](../../../docs/research/2026-12-18/76-selection-budgets.md) brought both oversized functions under the original limits with identical CLI results. [R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed native suites on five runners and installed SG56. Linux Dagger failed seven checks on stale locks. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) corrected both locks and passed all six jobs. | The candidate passes platform checks. The owner approved the pinned grammar for A. Keep the environment-supplied review distinct from a native plan. |
-| B | [R406](../../../docs/research/2026-12-18/75-original-worker-selection.md) collected actual original-test frames for 28 calls. [R409](../../../docs/research/2026-12-18/78-missed-input-repair.md) measured divergent implementations under one caller in each language. | The research harness supplies the observer and possible targets. Bind the producer to ordinary native selection and preserve unresolved alternatives. |
+| B | [R406](../../../docs/research/2026-12-18/75-original-worker-selection.md) collected actual original-test frames for 28 calls. [R409](../../../docs/research/2026-12-18/78-missed-input-repair.md) measured divergent implementations under one caller in each language. R413 tied both mutation plans to fresh events. | Carry the actual alternatives and protected input through the selected attempts. The research harness still supplies the observer and possible targets. |
 | C | [R408](../../../docs/research/2026-12-18/77-compact-digest-vectors.md) checked digest bytes across languages. R409 caught two missed faults and matched repairs after an intervening failure. | Prove complete and partial current attempts through ordinary check, record and committed guard. No harness history authorizes publication. |
 | D | [R410](../../../docs/research/2026-12-18/79-reviewed-crossing.md) caught all four changed requests behind matching responses. The missing handler was refused with a changed reason, failing the historical audit. | Keep the installed five-language, integrated crossing, SG56, migration, platform and total cost obligations open. |
 
