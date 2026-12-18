@@ -1,0 +1,11 @@
+launcher [['v3', 'example.com', 'URL'], ['v3', '!example.com', 'URL'], 'a0473a67-27a1-3c05-a2d1-5c134639347f\n', '35ae3447-2775-3399-bb8f-d81a13fe679d\n']
+pair [['v3', 'example.com', 'URL'], ['v3', '!example.com', 'URL'], 'a0473a67-27a1-3c05-a2d1-5c134639347f\n', 'a0473a67-27a1-3c05-a2d1-5c134639347f\n']
+js 32 159.806 accepted {'killed': 5, 'survived': 1} [31585, 53327, 27815, 54883] [0.724, 15.319, 15.928]
+java timeouts ['00d9e318a05920a5f73ce38d69a42fb61ad62974098edc13ee84b67297218be0', 'e154dd1b9bab1c65de2aa41012c8b8986d87094e898e76a84c3e614ad3948e09']
+java 7 244.55 not_judged {'killed': 10, 'survived': 2, 'timeout': 2} [31852, 14662, 27543, 32398] [8.729, 10.314, 10.915]
+ts 14 105.565 accepted {'killed': 3} [15277, 13448, 12432, 16892] [10.084, 10.011, 10.578]
+py 14 179.766 accepted {'killed': 4, 'survived': 1} [16258, 11849, 13337, 17021] [6.988, 7.209, 7.738]
+rs 13 133.221 accepted {'killed': 4} [22591, 11038, 18653, 21952] [3.134, 2.913, 3.662]
+logged commands 80
+unique invocations checked 52 bytes [117563, 104324, 99780, 143146]
+2026-12-18T08:58:57.706887+00:00 2026-12-18T09:06:53.139825+00:00

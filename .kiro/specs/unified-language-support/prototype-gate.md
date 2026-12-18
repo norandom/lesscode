@@ -23,6 +23,9 @@ the receiver analysis. [Native collection](#native-worker-collection)
 linked five plans and withheld the incomplete Java result.
 [Reader compatibility](#native-receipt-compatibility) held for
 earlier results. New declarations need a capable reader.
+[Ordinary invocation](#ordinary-test-invocation) tied observed calls
+to the test process and the repair to its original refusal. Individual
+mutant loads and independent selection remain open.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -725,10 +728,13 @@ No remote trust or installed qualification follows.
 
 ## Ordinary test invocation
 
-Group 255 · Approved for disposable evaluation on 2026-12-18.
-The [bounded trial](../../../docs/research/2026-12-18/uls-invocation/protocol.md)
-addresses invocation identity, repair history and observation cost
-under the [approved scope](remaining-work.md#ordinary-test-observation).
+Group 255 · Revise · 2026-12-18. [R337](../../../docs/research/2026-12-18/06-ordinary-invocations.md)
+verified 52 tagged invocations across five slices. Four repairs
+passed locally. Java retained both timeouts. A selected refusal
+survived unrelated failures. Changed observation, missing events
+and substituted emitted bytes blocked judgment. The smaller
+publication still cost more with raw receipts. Review and repair
+selection remain supplied. Preserve the [limits](remaining-work.md#ordinary-test-observation).
 
 ## Evidence to freeze before execution
 

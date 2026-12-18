@@ -200,7 +200,14 @@ slice. Four repairs passed both publication commands. Java retained
 two timeouts. The integrated worker detected both changed requests.
 [R336](prototype-gate.md#native-receipt-compatibility) confirmed that
 earlier outcomes survive under their original terms. No installed
-row changes. Keep actual ordinary loads and repair identity open.
+row changes.
+
+**Invocation evidence · 2026-12-18.** [R337](prototype-gate.md#ordinary-test-invocation)
+matched method hits to the test process on all five runnable slices.
+Node compared loader bytes, Python read source files, Java checked
+class resources and Rust identified the executable. Four exact
+restorations passed locally. Java retained both timeouts. Keep
+individual mutation loads, broader dispatch and review authority open.
 
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier

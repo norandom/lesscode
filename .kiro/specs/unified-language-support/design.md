@@ -26,9 +26,9 @@ recovered the three failures but exposed two unsafe helper calls.
 for the reviewed inputs. [New inputs](prototype-gate.md#transfer-without-file-labels)
 exposed an ambiguous declaration and an unrecognized test convention.
 [Receiver selection](prototype-gate.md#receiver-selection) recovered
-five generated cases. [Native collection](prototype-gate.md#native-worker-collection)
-and the [reader comparison](prototype-gate.md#native-receipt-compatibility)
-leave the [ordinary invocation](remaining-work.md#ordinary-test-observation) open.
+five generated cases. [Ordinary invocation](prototype-gate.md#ordinary-test-invocation)
+verified observed tests and explicit repairs on known inputs. Keep
+the [selection and coverage limits](remaining-work.md#ordinary-test-observation).
 
 ## Overview
 
@@ -751,6 +751,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R337](../../../docs/research/2026-12-18/06-ordinary-invocations.md) linked the fault across intervening refusals. Compact evidence increased combined storage. | Under 6.1–5 and 8.2 separate chronology from the selected counterexample, scope load claims to observed commands and count raw receipts. | Worker, review, record, guard |
 | [R336](../../../docs/research/2026-12-18/05-receipt-compatibility.md) preserved earlier decisions but older readers rejected the worker field. | Under 8.3 verify consumer capability first. Require a new check when selection is missing. Never infer new runtime evidence for a legacy acceptance. | CLI, reports, installed guidance, guard |
 | [R335](../../../docs/research/2026-12-18/04-worker-collection.md) linked each worker but the replay had its own loads. The same candidate followed two different refusals. | For 6.1–3 and 8.2 preserve the exact invocation and identified counterexample. An open mutation blocks the affected acceptance. | Worker, check, record, guard |
 | [R334](../../../docs/research/2026-12-18/03-receiver-history.md) found four matching test and observation pairs with different plans. | Under 8.2–3 keep the 14 local acceptances distinct. Require a new attempt for any missing receiver evidence. Choose the producer before evaluating the new contract. | Worker, check, record, guard, migration |

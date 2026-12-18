@@ -1,5 +1,16 @@
 # Unified language support validation
 
+## Ordinary test invocation
+
+**Group 255 · Revise · 2026-12-18.** [R337](prototype-gate.md#ordinary-test-invocation)
+requires matching exit, state, tagged events, plan and available
+artifact identity for the observed opening and closing tests. Keep
+the echoed pytest source, changed emit, competing writer, interrupted
+selection and compensated UUID request as regression cases. Require
+the specific refusal even when another failure intervenes. Compare
+mutation digests and outcomes separately. Include raw evidence and
+crossing work when assessing costs.
+
 ## Native receipt compatibility
 
 **Group 254 · Revise · 2026-12-18.** [R336](prototype-gate.md#native-receipt-compatibility)

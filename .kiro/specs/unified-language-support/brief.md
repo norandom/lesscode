@@ -35,7 +35,9 @@ found four matching pairs with different plans. [Native collection](prototype-ga
 passed four repairs and withheld the Java result. The traced replay
 still has its own loads. [Both readers](prototype-gate.md#native-receipt-compatibility)
 agreed on the earlier histories. Older readers cannot use worker
-declarations. See the [follow-up bundles](remaining-work.md#follow-up-bundles)
+declarations. [In-process tests](prototype-gate.md#ordinary-test-invocation)
+linked the four publishable repairs to their actual refusals.
+Including raw receipts increased storage. See the [follow-up bundles](remaining-work.md#follow-up-bundles)
 and [observation scope](remaining-work.md#ordinary-test-observation).
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
