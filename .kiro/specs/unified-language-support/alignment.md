@@ -451,3 +451,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) observed five selected calls in the original Python xdist worker and zero in both rebinding failures, with loaded source and test hashes. Native observer integration and ordinary publication remain open, so installed qualification is unchanged.
 
 [R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) represented those native and worker identities as partial Python records with five altered-copy refusals. No ordinary reader or installed path was exercised, so qualification is unchanged.
+
+[R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) recorded an `enqueue` pause on unchanged original ESM bytes and distinct size/iteration for `undefined` occupancy. The direct script is not an AVA worker or installed adapter, so qualification is unchanged.

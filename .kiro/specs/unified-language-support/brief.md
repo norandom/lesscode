@@ -136,3 +136,5 @@ qualification and migration evidence against the approved scope.
 [R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) observed the original five Python method calls in a real xdist worker and none in two rebinding failures. The static proposal remains only a lead; loaded execution can distinguish the cases.
 
 [R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) joined original Python native scope and worker hashes into partial records, preserving five static proposals in each attempt but zero executed calls in both rebinding failures. Ordinary publication remains open.
+
+[R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) witnessed one original JavaScript `enqueue` entry on unchanged ESM bytes. Size and iteration distinguished `undefined` occupancy, while `peek` agreed. Actual AVA binding remains open.

@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R373 Python evidence join (2026-12-18)
+## Latest · R374 JavaScript Inspector witness (2026-12-18)
+
+The [unmodified-source queue trace](2026-12-18/43-javascript-inspector-witness.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-inspector-witness).
+
+## R373 Python evidence join (2026-12-18)
 
 The [partial native-worker join](2026-12-18/42-python-evidence-join.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-evidence-join).

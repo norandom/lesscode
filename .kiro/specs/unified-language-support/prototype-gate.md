@@ -1146,6 +1146,17 @@ executed calls and explicit missing-binding obligations. Five altered
 records were refused. This scratch join did not run through ordinary
 check, record or guard and removed no code; the feature gate remains revise.
 
+## JavaScript Inspector witness
+
+Group 292 · Bounded original JavaScript runtime witness supported · 2026-12-18.
+[R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md)
+used Node Inspector on unchanged pinned yocto-queue ESM bytes. It paused
+once in `enqueue` for one `undefined` input and not for an empty queue;
+Inspector and file hashes matched. Equal `peek` results concealed a size
+and iteration difference. The direct script is not the AVA test worker and
+does not record all ordered writes or enter a native receipt. The feature
+gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
