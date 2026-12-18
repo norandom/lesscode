@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**TypeScript emitted binding · 2026-12-18.** [R350](prototype-gate.md#typescript-emitted-binding)
+observed a passing compiled Queue test and emitted Queue export. The
+swapped-export control failed compilation before four tests failed.
+Runtime binding remains provisional until a clean control passes.
+
 **Full-root alternatives · 2026-12-18.** [R349](prototype-gate.md#full-root-alternatives)
 kept both TypeScript declarations, proposed Queue from the test import
 and export, and invalidated source and test changes. Java full-root

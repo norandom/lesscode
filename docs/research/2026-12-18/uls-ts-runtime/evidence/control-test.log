@@ -1,0 +1,76 @@
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/index.js 5785050197e35a3b2ab8f153fa974b7a5689fd9b290a8bd03697c6b99c78a8fb
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/Queue.js 62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/PriorityQueue.js f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/PriorityQueue.js f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3
+EXPORT_BINDING queue=false priority=true
+
+
+  Queue
+    ✓ Gives the right size
+    1) Enqueues
+    2) Peeks
+    3) For each gives the right ordering
+    4) For each can be interrupted
+    ✓ Contains previously added items
+
+
+  2 passing (11ms)
+  4 failing
+
+  1) Queue Enqueues:
+
+      AssertionError: expected 'c' to equal 'a'
+      + expected - actual
+
+      -c
+      +a
+      
+      at Context.<anonymous> (dist/test/queueTest.js:29:29)
+      at process.processImmediate (node:internal/timers:574:21)
+
+  2) Queue Peeks:
+
+      AssertionError: expected 'c' to equal 'a'
+      + expected - actual
+
+      -c
+      +a
+      
+      at Context.<anonymous> (dist/test/queueTest.js:40:29)
+      at process.processImmediate (node:internal/timers:574:21)
+
+  3) Queue For each gives the right ordering:
+
+      AssertionError: expected 9 to equal 0
+      + expected - actual
+
+      -9
+      +0
+      
+      at dist/test/queueTest.js:58:30
+      at Object.forEach (dist/lib/arrays.js:163:13)
+      at Heap.forEach (dist/lib/Heap.js:222:16)
+      at PriorityQueue.forEach (dist/lib/PriorityQueue.js:107:19)
+      at Context.<anonymous> (dist/test/queueTest.js:57:15)
+      at process.processImmediate (node:internal/timers:574:21)
+
+  4) Queue For each can be interrupted:
+
+      AssertionError: expected [ 0, 1, 2, 3 ] to deeply equal [ 4, 3 ]
+      + expected - actual
+
+       [
+      -  0
+      -  1
+      -  2
+      +  4
+         3
+       ]
+      
+      at Proxy.assertEqual (node_modules/chai/lib/chai/core/assertions.js:1020:19)
+      at Proxy.methodWrapper (node_modules/chai/lib/chai/utils/addMethod.js:57:25)
+      at Context.<anonymous> (dist/test/queueTest.js:74:45)
+      at process.processImmediate (node:internal/timers:574:21)
+
+
+

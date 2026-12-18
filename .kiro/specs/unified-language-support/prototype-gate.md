@@ -875,6 +875,17 @@ Java command stopped at the 256-file limit on a 728-file combined root.
 The jars lack a build root. Neither result qualifies runtime binding
 or a complete five-language selection path.
 
+## TypeScript emitted binding
+
+Group 268 · Revise · 2026-12-18.
+[R350](../../../docs/research/2026-12-18/19-typescript-emitted-binding.md)
+compiled the pinned project and ran its actual Queue test with six
+passes. The emitted barrel selected Queue, and the loader recorded
+both Queue and PriorityQueue modules. The changed-barrel control
+produced four test failures, but its compile exited nonzero with
+TS5055 after reusing `dist`. Treat the control as inconclusive.
+A clean rebuild is required before qualifying this runtime binding.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

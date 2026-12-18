@@ -1,0 +1,17 @@
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/index.js b561c21151bad8866b202ecf2df45b7349d3ef147aecf210d19bb310da02686d
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/Queue.js 62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/Queue.js 62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0
+LOAD /home/mc/.cache/lesscode/uls-ts-runtime-268/source/dist/lib/PriorityQueue.js f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3
+
+
+  Queue
+    ✓ Gives the right size
+    ✓ Enqueues
+    ✓ Peeks
+    ✓ For each gives the right ordering
+    ✓ For each can be interrupted
+    ✓ Contains previously added items
+
+
+  6 passing (7ms)
+

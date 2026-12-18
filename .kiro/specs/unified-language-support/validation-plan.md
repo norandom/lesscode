@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## TypeScript emitted binding
+
+**Group 268 · Revise · 2026-12-18.** [R350](prototype-gate.md#typescript-emitted-binding)
+compiled the pinned TypeScript project. Six actual Queue tests passed;
+the emitted barrel selected Queue. The swapped-export control changed
+behavior but its second compile exited nonzero. Repeat from a clean
+output directory before accepting the control.
+
 ## Full-root alternatives
 
 **Group 267 · Revise · 2026-12-18.** [R349](prototype-gate.md#full-root-alternatives)
