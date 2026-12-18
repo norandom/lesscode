@@ -457,3 +457,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) recorded fourteen `enqueue` pauses in the passing original AVA worker with pinned script bytes. Private effects and ordinary native publication remain unverified, so installed qualification is unchanged.
 
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) observed ordered private head/tail states in seven original AVA empty-branch calls. The suite did not exercise `undefined`, and the trace did not enter the native current-attempt workflow, so installed qualification is unchanged.
+
+[R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) observed `undefined` occupancy in an added disposable AVA test and rejected the head-write fault through iteration. The regression and Inspector observer remain outside the installed workflow, so qualification is unchanged.

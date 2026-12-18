@@ -142,3 +142,5 @@ qualification and migration evidence against the approved scope.
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) traced fourteen `enqueue` entries in the original passing AVA worker on unchanged source bytes. Ordered private writes and native publication remain open.
 
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) recorded head and tail transitions in the original passing AVA worker, while retaining the missing `undefined` input and current-attempt reader as open obligations.
+
+[R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) added the missing `undefined` input in a disposable AVA regression. Original source passed and the head-write mutant failed with divergent worker states; installation and native publication remain open.

@@ -654,3 +654,5 @@ regressions to check before migration.
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) bound fourteen `enqueue` pauses to the original passing AVA worker and inspected source digest. Ordered private writes, native receipt and current-attempt validation remain open.
 
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) captured 56 private-state samples and seven ordered empty-branch sequences in that original AVA worker. Its inputs did not include `undefined`, and no native current-attempt reader consumed the trace.
+
+[R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) added a disposable AVA `undefined` occupancy regression: the original seven tests passed, while the known head-write mutant failed on public iteration with divergent Inspector head/tail states. The test and observer remain uninstalled.

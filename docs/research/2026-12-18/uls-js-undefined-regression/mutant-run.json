@@ -1,0 +1,23 @@
+{
+  "exit": 1,
+  "seconds": 3.014,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--cpus=2",
+    "--memory=2g",
+    "-v",
+    "/home/mc/.cache/lesscode/uls-js-undefined-regression-295:/trial",
+    "-w",
+    "/trial/mutant",
+    "-e",
+    "NODE_OPTIONS=--require=/trial/observer.cjs",
+    "-e",
+    "LESSCODE_SOURCE=/trial/mutant/index.js",
+    "node@sha256:503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+    "./node_modules/.bin/ava",
+    "test.js",
+    "--match=undefined occupancy"
+  ]
+}

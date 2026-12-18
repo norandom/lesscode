@@ -1,0 +1,2 @@
+this.#head = node;
+=> this.#head = undefined;

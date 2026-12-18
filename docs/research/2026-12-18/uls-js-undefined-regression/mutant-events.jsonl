@@ -1,0 +1,17 @@
+{"pid":1,"kind":"armed","lineNumber":24,"breakpointId":"1:24:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":1,"kind":"armed","lineNumber":27,"breakpointId":"1:27:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":1,"kind":"armed","lineNumber":28,"breakpointId":"1:28:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":1,"kind":"armed","lineNumber":30,"breakpointId":"1:30:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":1,"kind":"armed","lineNumber":31,"breakpointId":"1:31:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":1,"kind":"armed","lineNumber":34,"breakpointId":"1:34:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":24,"breakpointId":"1:24:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":27,"breakpointId":"1:27:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":28,"breakpointId":"1:28:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":30,"breakpointId":"1:30:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":31,"breakpointId":"1:31:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"armed","lineNumber":34,"breakpointId":"1:34:0:file:///trial/mutant/index.js","url":"file:///trial/mutant/index.js","fileSha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"}
+{"pid":18,"kind":"parsed","scriptId":"573","url":"file:///trial/mutant/index.js","sha256":"d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116","error":null}
+{"pid":18,"kind":"state","scriptId":"573","functionName":"enqueue","lineNumber":24,"columnNumber":15,"state":{"size":0,"head":false,"tail":false,"inputType":"undefined"}}
+{"pid":18,"kind":"state","scriptId":"573","functionName":"enqueue","lineNumber":30,"columnNumber":3,"state":{"size":0,"head":false,"tail":false,"inputType":"undefined"}}
+{"pid":18,"kind":"state","scriptId":"573","functionName":"enqueue","lineNumber":31,"columnNumber":3,"state":{"size":0,"head":false,"tail":false,"inputType":"undefined"}}
+{"pid":18,"kind":"state","scriptId":"573","functionName":"enqueue","lineNumber":34,"columnNumber":2,"state":{"size":0,"head":false,"tail":true,"inputType":"undefined"}}

@@ -1,0 +1,11 @@
+
+  ✔ .enqueue() (107ms)
+  ✔ .dequeue()
+  ✔ .peek()
+  ✔ .clear()
+  ✔ .size
+  ✔ iterable
+  ✔ undefined occupancy
+  ─
+
+  7 tests passed

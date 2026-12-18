@@ -136,6 +136,10 @@ publication remain open.
 samples and seven ordered empty-branch sequences in that original worker.
 The AVA suite did not supply `undefined`; native receipt and guard transfer
 remain open.
+[R377](prototype-gate.md#javascript-undefined-regression) added that input
+in a disposable AVA regression: seven original tests passed and the known
+head-write fault failed on public iteration, with different private states
+in the two workers. The regression and observer are not installed.
 
 ### C · Ordinary checks and publication
 

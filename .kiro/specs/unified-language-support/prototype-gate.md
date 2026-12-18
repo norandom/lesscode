@@ -1178,6 +1178,17 @@ worker's script bytes matched the pinned source. AVA inputs were strings
 and numbers, so `undefined` occupancy is still separate; no native receipt
 or current-attempt guard used these effects. The feature gate remains revise.
 
+## JavaScript undefined regression
+
+Group 295 · Bounded actual AVA occupancy fault supported · 2026-12-18.
+[R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md)
+added one disposable AVA test for `undefined` occupancy. The original
+source passed seven tests; the missing-head-write mutant failed that
+test's public iteration assertion. Inspector observed one `undefined`
+entry in each worker and different head/tail states on distinct loaded
+source hashes. The added test and observer are not installed; native
+receipt and current-attempt guard remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

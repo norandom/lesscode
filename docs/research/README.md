@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R376 JavaScript ordered effects (2026-12-18)
+## Latest · R377 JavaScript undefined regression (2026-12-18)
+
+The [actual AVA occupancy control](2026-12-18/46-javascript-undefined-regression.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-undefined-regression).
+
+## R376 JavaScript ordered effects (2026-12-18)
 
 The [AVA worker state trace](2026-12-18/45-javascript-ordered-effects.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-ordered-effects).
