@@ -441,3 +441,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) showed that current installed Python discovery misses the actual test edge on the full pinned distribution despite stale-input protection. Installed selection remains open for all five languages.
 
 [R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) found the five actual Python test calls through a scratch import/reexport/local receiver rule with four adverse controls. The installed command remains unchanged, so qualification is unchanged.
+
+[R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md) stopped a native receiver-edge overlay at a missing baseline due to a seed-owner mismatch. It preserved older discovery fields but qualified no new path.

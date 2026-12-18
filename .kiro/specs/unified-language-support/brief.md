@@ -126,3 +126,5 @@ qualification and migration evidence against the approved scope.
 [R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped installed Python selection on the original distribution at a missing actual test edge; source and manifest stale controls passed. The five-language gate remains revise.
 
 [R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) supplied a bounded static rule for the five Python calls and refused four adverse variants. It remains scratch evidence, with native integration and dynamic gaps open.
+
+[R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md) stopped the first native overlay after it missed all five baseline proposals; legacy fields remained stable. The owner-form error and unrun controls are preserved.

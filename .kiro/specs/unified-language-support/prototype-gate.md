@@ -1089,6 +1089,17 @@ does not handle dynamic rebinding or run through native discovery, so the
 installed test edge, runtime identity and whole feature gate remain open.
 The disposition stays revise.
 
+## Native Python edge attempt
+
+Group 287 · Baseline integration claim stopped · 2026-12-18.
+[R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md)
+compiled a scratch native receiver-test field and preserved the old baseline
+discovery fields, but produced zero of the five required proposals. The
+overlay expected a dotted seed owner while the actual owner is `seekable`.
+The one apparatus correction had been used for a missing compile-time
+include, so adverse controls were not run. No native edge was qualified;
+the feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

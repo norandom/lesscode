@@ -638,3 +638,5 @@ regressions to check before migration.
 [R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped the installed Python full-distribution discovery claim: source and test were inventoried and stale inputs refused, but the actual `test_relative_seek` edge was missed. A native binding prototype must close this before a complete plan.
 
 [R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) recovered that Python test edge in an 81-line scratch syntax rule and withheld it under four adverse variants. Native integration, dynamic rebinding and whole replacement cost remain open.
+
+[R369](../../../docs/research/2026-12-18/38-native-python-edge-attempt.md) compiled a native overlay but stopped at zero required Python test proposals after the sole apparatus correction. Preserve the owner-form failure and rerun adverse controls only under a new bounded protocol.

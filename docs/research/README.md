@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R368 Python receiver chain (2026-12-18)
+## Latest · R369 Native Python edge attempt (2026-12-18)
+
+The [stopped native overlay](2026-12-18/38-native-python-edge-attempt.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-python-edge-attempt).
+
+## R368 Python receiver chain (2026-12-18)
 
 The [static binding trial](2026-12-18/37-python-receiver-chain.md)
 informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-receiver-chain).
