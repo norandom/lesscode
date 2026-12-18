@@ -1,0 +1,35 @@
+{
+  "manifest_changed": {
+    "exit": 3,
+    "seconds": 0.038,
+    "stderr": "error: stale discovery snapshot\n",
+    "snapshot": null,
+    "complete": null,
+    "review_required": null,
+    "files": 0,
+    "direct_tests": 0,
+    "indirect_tests": 0
+  },
+  "source_changed": {
+    "exit": 3,
+    "seconds": 0.039,
+    "stderr": "error: stale discovery snapshot\n",
+    "snapshot": null,
+    "complete": null,
+    "review_required": null,
+    "files": 0,
+    "direct_tests": 0,
+    "indirect_tests": 0
+  },
+  "without_tests": {
+    "exit": 0,
+    "seconds": 0.568,
+    "stderr": "",
+    "snapshot": "12cc50ee48f170a59d6b12d8bef4fe22ca901acf00d47d3d21c5a869667fe42b",
+    "complete": false,
+    "review_required": true,
+    "files": 3,
+    "direct_tests": 0,
+    "indirect_tests": 0
+  }
+}

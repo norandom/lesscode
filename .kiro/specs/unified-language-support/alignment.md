@@ -437,3 +437,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md) reduced the adapted Python shared receipt by 11,382 bytes with four refusals and six v3 reader decisions preserved. It still adds 2,596 bytes and 50 Rust lines without replacing existing code. Original-distribution and four-language transfer remain open.
 
 [R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) represented five native lead receipts as partial scope records and retained alternatives and gaps. It did not supply reviewed role, actual test binding or runtime effects, so no support row advances to installed qualification.
+
+[R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) showed that current installed Python discovery misses the actual test edge on the full pinned distribution despite stale-input protection. Installed selection remains open for all five languages.

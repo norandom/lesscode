@@ -122,3 +122,5 @@ qualification and migration evidence against the approved scope.
 [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md) reduced the adapted Python shared receipt by 11,382 bytes with four refusals and six v3 reader decisions preserved. It still adds 2,596 bytes and 50 Rust lines without replacing existing code. Original-distribution and four-language transfer remain open.
 
 [R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) derived five partial structural scope records from pinned native receipts, preserving ambiguity and gaps. Reviewed binding, effects and integration remain open.
+
+[R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped installed Python selection on the original distribution at a missing actual test edge; source and manifest stale controls passed. The five-language gate remains revise.

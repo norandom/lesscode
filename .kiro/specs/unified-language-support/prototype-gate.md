@@ -1067,6 +1067,17 @@ input was the 114-file selected component and its actual test was not a
 native lead. The producer did not verify binding, observe effects or integrate
 with an ordinary invocation. The feature gate remains revise.
 
+## Installed Python discovery
+
+Group 285 · Full-distribution native selection stopped · 2026-12-18.
+[R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md)
+ran the current native Python `discover` command on the pinned original
+more-itertools distribution. It inventoried the actual source and test,
+refused changed source and pyproject snapshots and remained incomplete
+without the test root. It produced no direct or indirect lead for the
+actual `test_relative_seek` call, and the missing test had no located
+obligation. The frozen test-binding claim failed; the gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

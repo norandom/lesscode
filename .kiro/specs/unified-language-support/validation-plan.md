@@ -634,3 +634,5 @@ regressions to check before migration.
 [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md) reduced the adapted Python shared receipt by 11,382 bytes with four refusals and six v3 reader decisions preserved. It still adds 2,596 bytes and 50 Rust lines without replacing existing code. Original-distribution and four-language transfer remain open.
 
 [R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) derived a partial five-language scope record from pinned native receipts and refused five alterations. The Java input remains a 114-file selected component; all role, binding and effect obligations remain open.
+
+[R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped the installed Python full-distribution discovery claim: source and test were inventoried and stale inputs refused, but the actual `test_relative_seek` edge was missed. A native binding prototype must close this before a complete plan.

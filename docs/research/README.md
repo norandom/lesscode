@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R366 Automatic partial scope (2026-12-18)
+## Latest · R367 Installed Python discovery (2026-12-18)
+
+The [full-distribution negative control](2026-12-18/36-installed-python-discovery.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#installed-python-discovery).
+
+## R366 Automatic partial scope (2026-12-18)
 
 The [five-language structural record](2026-12-18/35-automatic-partial-scope.md)
 informs the [A-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#automatic-partial-scope).

@@ -73,6 +73,10 @@ file-role evidence.
 across the five pinned native receipts without preselected source or test
 paths; it retained alternatives and gaps but did not review roles or bind
 actual tests.
+[R367](prototype-gate.md#installed-python-discovery) ran the installed Python
+discovery command on the full pinned distribution. It found the actual test
+file and refused stale inputs, but missed the `test_relative_seek` call edge;
+native test binding remains open even for Python.
 [R350](prototype-gate.md#typescript-emitted-binding) compiled the actual Queue test and exposed a clean-build control gap. [R351](prototype-gate.md#typescript-clean-binding) then resolved the tested CommonJS Queue export with two clean builds and a changed-export control. [R349](prototype-gate.md#full-root-alternatives) retained both TypeScript alternatives. The Queue test and barrel export favor one static source; runtime binding remains open. Java full-root analysis stopped at the native 256-file cap on 728 files and still lacks a project build root. [R352](prototype-gate.md#java-component-selection) fit a 114-file component but missed the actual queue test lead. [R353](prototype-gate.md#java-release-identity) found the 4.4 build root but stopped on CRLF versus LF source bytes before execution. [R354](prototype-gate.md#java-normalized-build) mapped all 543 texts and ran 52 passing target tests, while the native test lead remains missed. [R355](prototype-gate.md#java-receiver-edge) linked one test method through compiled direct calls and showed the exact native edge still missing. [R359](prototype-gate.md#java-ast-receiver) tested an AST local-receiver rule and a type-change control, with native integration still open. Filename-only role selection missed Rust tests. [R361](prototype-gate.md#rust-dual-role) prototyped a dual-role AST result for `src/char.rs`, with native integration open.
 
 ### B · Language evidence
