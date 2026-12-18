@@ -60,13 +60,13 @@ The real-browser test in `native/tests/report_set_pdf.rs` prints `set.json` wher
 
 Each row of a step file names its source. Three numbers differ from the progress report's table:
 
-- The progress report gives "7.5% and 9.8% fewer tokens" for the two Python subsystems without
+- The progress report reports 7.5% and 9.8% fewer syntax tree leaves for the two Python subsystems without
   saying which is which. Research entry R87 and its receipts
   (`docs/experiments/annotation-driver/results/density-v2/`) say it: the lifecycle monitors go from
-  11,241 to 10,400 tokens (7.5%), the report envelope from 11,132 to 10,036 (9.8%). Both steps carry
+  11,241 to 10,400 syntax tree leaves (7.5%), the report envelope from 11,132 to 10,036 (9.8%). Both steps carry
   their size here.
 - SharedFrame has 12 calls after the refactoring, where R173 and the progress report say 11. They
   counted the first commit, which the tool refused. The accepted commit `e02154e` changed `publish`
   to call `version()`, and `measure-scope` counts 12 there.
-- SharedFrame's size is given in tokens, 4,495 before and 4,552 after, as R173 has them. The
+- SharedFrame's size is given in syntax tree leaves, 4,495 before and 4,552 after, as R173 has them. The
   prototype had only the difference, 57, as a custom metric.

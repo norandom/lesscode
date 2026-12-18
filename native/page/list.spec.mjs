@@ -50,6 +50,8 @@ for (const size of SIZES) {
       // Short first: one tile per lens; the rows of the measures are closed until they are opened.
       await expect(card.locator('.tile b')).toHaveText(['Size', 'Structure', 'State', 'Local complexity', 'Behaviour kept', 'Protection']);
       await expect(card.locator('.tile').first()).toContainText('How much code there is');
+      await expect(card.locator('.tile').first()).toContainText('Syntax tree leaves');
+      await expect(card.locator('tbody')).toContainText('Named syntax nodes');
       expect(await card.locator('details').evaluate((d) => d.open)).toBe(false);
       await expect(card.locator('table')).toBeHidden();
       // The outcome has a mark and a word, not a colour alone.

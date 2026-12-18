@@ -77,7 +77,7 @@ fn decision(args: &CheckArgs, v: &Verdict) -> Value {
         return json!({"action":"repair", "reason":"The edit was refused."});
     }
     if v.size.tokens[1] >= v.size.tokens[0] && v.size.nodes[1] >= v.size.nodes[0] {
-        return json!({"action":"retain","reason":"No reduction in whole-scope tokens or nodes."});
+        return json!({"action":"retain","reason":"Neither syntax tree leaves nor named syntax nodes decreased across the scope."});
     }
     json!({"action":"review", "reason":"Check structural benefit and remaining evidence before adoption."})
 }

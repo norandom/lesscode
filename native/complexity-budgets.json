@@ -1,6 +1,20 @@
 {
  "files": [
   {
+   "path": "entry.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Isolated JavaScript package selection",
+   "disposition": null
+  },
+  {
+   "path": "inventory.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Isolated reviewed inventory",
+   "disposition": null
+  },
+  {
    "path": "scope/paths.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

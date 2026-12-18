@@ -126,7 +126,7 @@ th { color: var(--quiet); font-weight: 500; } td.num { font-variant-numeric: tab
 .tile b, .tile span { display: block; } .tile span { color: var(--quiet); } .tile .verd { color: var(--ink); font-weight: 600; } .tile .num { color: var(--ink); }
 .foot { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 3px 10px; background: var(--panel); border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
 .big { padding: 40px 20px; max-width: 70ch; margin: 0 auto; }
-@media (max-width: 640px) { .main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 38%) minmax(0, 1fr); } .tree { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 640px) { .main { min-height: max(360px, 55vh); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(120px, 38%) minmax(0, 1fr); } .tree { border-right: 0; border-bottom: 1px solid var(--line); } }
 /* A report set: several steps on one page that scrolls as a whole, and lays itself out for paper. */
 :root[data-mode="set"], :root[data-mode="set"] body, :root[data-mode="set"] #app { height: auto; }
 :root[data-mode="set"] #app { display: block; }
@@ -351,6 +351,12 @@ const set = /*SET*/null;
   // A list of records. What is not a record is left out, so that drawing never meets one.
   function things(x) { return list(x).filter(function (y) { return y !== null && typeof y === 'object'; }); }
   function text(x, otherwise) { return typeof x === 'string' && x ? x : (otherwise || 'not known'); }
+  // Keep the original measure strings in saved run data for older readers.
+  function measureLabel(row) {
+    if (row.lens === 'Size' && row.measure === 'tokens of the files in scope') return 'Syntax tree leaves';
+    if (row.lens === 'Size' && row.measure === 'syntax nodes of the files in scope') return 'Named syntax nodes';
+    return text(row.measure);
+  }
   function span(seconds) {
     if (n(seconds) === null) return 'not known';
     var s = Math.round(seconds), m = Math.floor(s / 60), h = Math.floor(m / 60);
@@ -588,7 +594,7 @@ const set = /*SET*/null;
       var kind = !had.length ? 'off' : no ? 'warn' : yes ? 'ok' : 'off', of_all = had.length > 1 ? ' in ' : '';
       var said = !had.length ? '– not measured' : no ? '! did not move as expected' + (of_all && of_all + no + ' of ' + had.length + ' measures') : yes ? '✓ moved as expected' + (yes < had.length ? of_all + yes + ' of ' + had.length + ' measures' : '') : same ? '= unchanged' : 'not judged';
       return html`<li class=${'tile ' + kind}><b>${name}</b><span>${gloss(name)}</span><span class="verd">${said}</span>
-        ${first ? html`<span class="num">${value(first.before)} to ${value(first.after)}</span><span>${text(first.measure)}</span>` : ''}</li>`; })}</ul>`;
+        ${first ? html`<span class="num">${value(first.before)} to ${value(first.after)}</span><span>${measureLabel(first)}</span>` : ''}</li>`; })}</ul>`;
   }
   // A number or a text of a lens; a side that was not run has neither.
   function value(x) { return n(x) !== null ? show(x) : typeof x === 'string' && x ? x : 'not run'; }
@@ -597,7 +603,7 @@ const set = /*SET*/null;
     return html`<h3>Before and after</h3><div class="wide"><table><thead><tr><th scope="col">Lens</th><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Expected</th><th scope="col">Moved that way</th><th scope="col">Measured by</th></tr></thead><tbody>
       ${p.lenses.map(function (l) {
         var none = l.measured !== true, by = typeof l.command === 'string' && l.command ? l.command : null, note = typeof l.note === 'string' ? l.note : '';
-        return html`<tr><td>${text(l.lens)}</td><td>${text(l.measure)}</td><td class="num">${none ? 'not measured' : value(l.before)}</td><td class="num">${none ? 'not measured' : value(l.after)}</td><td>${text(l.expected)}</td>
+        return html`<tr><td>${text(l.lens)}</td><td>${measureLabel(l)}</td><td class="num">${none ? 'not measured' : value(l.before)}</td><td class="num">${none ? 'not measured' : value(l.after)}</td><td>${text(l.expected)}</td>
           <td>${none ? 'not measured' : l.moved === true ? 'yes' : l.moved === false ? 'no' : 'not judged'}</td>
           <td>${by ? html`<code>${by}</code>` : ''}${l.handed_in === true ? ' handed in, not measured by this run' : ''}${by && note ? '. ' : ''}${note}</td></tr>`; })}
       </tbody></table></div>`;

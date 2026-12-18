@@ -6,6 +6,7 @@ use std::sync::OnceLock;
 
 const SHIPPED: &[&str] = &[
     include_str!("../../../packs/java.json"),
+    include_str!("../../../packs/javascript.json"),
     include_str!("../../../packs/python.json"),
     include_str!("../../../packs/rust.json"),
     include_str!("../../../packs/typescript.json"),

@@ -193,8 +193,8 @@ fn reaching(row: &Row) -> Option<(&str, &str, &[String])> {
 
 fn print(plan: &Plan) {
     println!(
-        "{:<44} {:>8} {:>10} {:>7} {:>7}",
-        "function", "noticed", "unnoticed", "tokens", "writes"
+        "{:<44} {:>8} {:>10} {:>18} {:>7}",
+        "function", "noticed", "unnoticed", "syntax tree leaves", "writes"
     );
     for row in &plan.functions {
         let planted = row.faults.noticed + row.faults.unnoticed + row.faults.other;
@@ -205,7 +205,7 @@ fn print(plan: &Plan) {
         };
         let name = format!("{}: {}", row.file, row.function);
         println!(
-            "{:<44} {:>8} {:>10} {:>7} {:>7}{mark}",
+            "{:<44} {:>8} {:>10} {:>18} {:>7}{mark}",
             name, row.faults.noticed, row.faults.unnoticed, row.tokens, row.state_writes
         );
     }

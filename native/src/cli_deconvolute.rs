@@ -19,6 +19,10 @@ pub mod cli_hook;
 
 #[derive(Subcommand, Debug, Clone)]
 pub enum DeconvoluteCommand {
+    ReviewJavascript {
+        #[arg(long)]
+        root: PathBuf,
+    },
     /// Suggest a reviewable Python scope from one function. Reads up to 100 Python files.
     Discover {
         #[arg(long, value_parser = ["python"])]
@@ -125,7 +129,7 @@ pub struct DensityReceipt {
     pub lang: String,
     pub baseline: String,
     pub candidate: String,
-    /// Syntax measures of both files; the verdict rests on tokens and nodes.
+    /// Compare syntax tree leaves and named syntax nodes in both files.
     pub baseline_size: Size,
     pub candidate_size: Size,
     pub token_reduction_pct: f64,
@@ -139,7 +143,7 @@ pub struct DensityReceipt {
 }
 
 /// What `pass` needs. The percentages are those of the earlier line and
-/// statement rule; 400 tokens stand for its 50 lines.
+/// statement rule. The minimum reduction went from 50 lines to 400 syntax tree leaves.
 #[derive(Serialize)]
 pub struct DensityThresholds {
     pub min_token_reduction_pct: f64,
@@ -168,16 +172,28 @@ fn normalize_lang(lang: &str) -> Result<&'static str, String> {
     match lang.to_lowercase().as_str() {
         "rust" | "rs" => Ok("rust"),
         "java" => Ok("java"),
+        "javascript" | "js" => Ok("javascript"),
         "typescript" | "ts" => Ok("typescript"),
         "python" | "py" => Ok("python"),
         _ => Err(format!(
-            "Unsupported language '{lang}'. Supported: rust, java, typescript, python"
+            "Unsupported language '{lang}'. Supported: rust, java, javascript, typescript, python"
         )),
     }
 }
 
+#[path = "entry.rs"]
+mod entry;
+
 pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
+    if let DeconvoluteCommand::ReviewJavascript { root } = &cmd {
+        emit_json(&entry::inventory::inventory(root)?, None)?;
+        return Ok(0);
+    }
+    if entry::check(&cmd)? {
+        return Ok(1);
+    }
     match cmd {
+        DeconvoluteCommand::ReviewJavascript { .. } => unreachable!(),
         DeconvoluteCommand::Discover {
             root,
             source_root,

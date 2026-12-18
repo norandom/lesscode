@@ -64,7 +64,7 @@ pub struct Declaration {
     /// when the step does not change them (a step that only adds pins).
     #[serde(default)]
     pub focus: BTreeMap<String, Vec<String>>,
-    /// Tokens the scope may grow by.
+    /// Maximum increase in syntax tree leaves across the scope.
     #[serde(default)]
     pub max_token_growth: usize,
     #[serde(default)]

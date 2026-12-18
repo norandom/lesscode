@@ -129,9 +129,9 @@ function refused() {
   Object.assign(one, { command: 'step check', outcome: 'Refused', outcome_detail: 'The step is not accepted as it stands.', exit_code: 1 });
   one.report = {
     lenses: [
-      { lens: 'Size', measure: 'tokens of the file', before: 4495, after: 4567, expected: 'may rise by 60', moved: false, measured: true },
+      { lens: 'Size', measure: 'Syntax tree leaves', before: 4495, after: 4567, expected: 'may rise by 60', moved: false, measured: true },
       { lens: 'Protection', measure: 'planted faults unnoticed', before: '', after: '', expected: 'does not rise', measured: false }],
-    refusal: { reasons: ['the scope grows from 4495 to 4567 tokens; the declaration allows 60 more'] } };
+    refusal: { reasons: ['the scope grows from 4495 to 4567 syntax tree leaves but the declaration allows 60 more'] } };
   return one;
 }
 // A run of `step check` (tasks 6.1 and 6.2) in the shape the tool writes: accepted, refused by
@@ -139,7 +139,7 @@ function refused() {
 const BASE = 'e4d3b2c0aa11bb22cc33dd44ee55ff6677889900';
 function checked(kind) {
   const one = run(true, 5), early = kind === 'refused-early', accepted = kind === 'accepted';
-  const reasons = early ? ['the scope grows from 4495 to 4567 tokens; the declaration allows 60 more']
+  const reasons = early ? ['the scope grows from 4495 to 4567 syntax tree leaves but the declaration allows 60 more']
     : ['src/frame.rs: take_damage: unnoticed faults rise from 1 to 3: #7 line 41 negate, #9 line 44 drop_statement'];
   Object.assign(one, { command: 'step check', outcome: accepted ? 'Accepted' : 'Refused', exit_code: accepted ? 0 : 1,
     outcome_detail: accepted ? 'Every check passed. In no function are more faults unnoticed after the step than before. No test noticed any fault before the step in: mark_all. There the acceptance means only that nothing got worse; nothing was protected before.' : reasons.join('; '),
@@ -165,6 +165,7 @@ function checked(kind) {
   one.report = {
     lenses: [
       lens('Size', 'tokens of the files in scope', 4495, early ? 4567 : 4452, 'falls', !early, 'lesscode-core step check'),
+      lens('Size', 'syntax nodes of the files in scope', 3000, early ? 3050 : 2950, 'falls', !early, 'lesscode-core step check'),
       lens('Structure', 'functions', 15, 17, 'falls', false, 'lesscode-core deconvolute measure-scope'),
       accepted ? { ...lens('State', 'ways SharedFrame can be written', 16, 6, 'falls', true, 'state-holders --type SharedFrame'), handed_in: true }
         : none('State', 'ways the state can be written, is reached and is seen by the tests', 'falls', handIn),
@@ -264,11 +265,11 @@ const SITUATIONS = [
   // The report of a judged step (task 6.2): each lens or "not measured", what was compared and by
   // which command; the faults of each side under the stage of that side.
   { name: 'check-accepted', state: 'ended', data: () => checked('accepted'), folds: true,
-    shows: ['Accepted', 'Does this change keep what your tests protect?', 'How much code there is', '✓ moved as expected', '! did not move as expected', '4,495 to 4,452', 'The change that is judged is on branch step/shared-frame-pending', 'nothing was protected before', ...LENSES, 'not measured',
+    shows: ['Accepted', 'Syntax tree leaves', 'Named syntax nodes', 'Does this change keep what your tests protect?', 'How much code there is', '✓ moved as expected', '! did not move as expected', '4,495 to 4,452', 'The change that is judged is on branch step/shared-frame-pending', 'nothing was protected before', ...LENSES, 'not measured',
       'lesscode-core deconvolute measure-scope', 'cargo test --lib', 'state-holders --type SharedFrame handed in, not measured by this run', 'named with --measures',
       BASE, 'lesscode-core 2.1.0', 'Nothing was protected before. Left unprotected on purpose: needs a window to be tested', 'not there',
       'Unprotected functions after the change', '1 of 2 (50%)', 'Faults planted, on both sides'],
-    hides: ['Refused', 'Fix the step', 'this is the main branch', 'compared nothing', 'Did not build'],
+    hides: ['tokens of the files in scope', 'syntax nodes of the files in scope', 'Refused', 'Fix the step', 'this is the main branch', 'compared nothing', 'Did not build'],
     order: ['Accepted', 'What to do next', 'In short', 'What was compared', 'Before and after', 'Planted faults per function', 'Unprotected functions after the change'],
     tabs: { 'Your code': { shows: ['Compared with commit', BASE, 'verdict.json', 'the only kind of file'], hides: ['main branch'] },
       'Planted faults': { shows: ['One from this run', 'src/frame.rs, line 41, in take_damage', 'left out', '--page-source'] },

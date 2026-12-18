@@ -1,10 +1,8 @@
 //! Size governance for Rust sources: the `rust-syntax-units-v2` metric.
 //!
-//! Enforces the ceilings in a budgets file. Size is counted in tokens
-//! outside comments, so that layout cannot change it: by default 2,800
-//! tokens per file, 300 logical units and 560 tokens per function (the
-//! earlier 400 and 80 lines at seven tokens a line). A file whose entry
-//! still gives a ceiling in lines is held to that ceiling, in lines.
+//! The default limits for production code are 2,800 syntax tree leaves and
+//! 300 logical units per file, with 560 leaves per function. Comments are
+//! excluded. Earlier entries that specify line limits still use lines.
 
 use std::{
     fs,
@@ -27,12 +25,12 @@ mod report;
 #[serde(deny_unknown_fields)]
 pub struct FileBudget {
     pub path: String,
-    /// Ceiling on production tokens; the default when no ceiling is given.
+    /// Maximum syntax tree leaves in production code per file.
     pub max_tokens: Option<usize>,
     /// Earlier form of the size ceiling, in lines; used when `max_tokens` is absent.
     pub max_physical_lines: Option<usize>,
     pub max_logical_units: Option<usize>,
-    /// Ceiling on the tokens of one function.
+    /// Maximum syntax tree leaves per function.
     pub max_fn_tokens: Option<usize>,
     /// Earlier form, in lines; used when `max_fn_tokens` is absent.
     pub max_fn_lines: Option<usize>,
@@ -113,7 +111,7 @@ struct Counter {
     test_depth: usize,
     test_lines: usize,
     /// Start and end (line, column) of each `#[cfg(test)]` subtree and of
-    /// each production function with its name, for counting tokens.
+    /// each production function with its name, for counting syntax tree leaves.
     test_spans: Vec<Range>,
     fn_spans: Vec<(String, Range)>,
 }

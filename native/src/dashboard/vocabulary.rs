@@ -307,6 +307,15 @@ mod tests {
         assert!(v.terms().len() >= 50);
         assert_eq!(v.named("  Lens "), Some("dimension"));
         assert!(v.under("mutants-killed", "test-strength"));
+        for (old, current, id) in [
+            ("Tokens", "Syntax tree leaves", "token-count"),
+            ("AST nodes", "Named syntax nodes", "ast-node-count"),
+        ] {
+            assert_eq!(v.named(old), Some(id));
+            assert_eq!(v.named(current), Some(id));
+            assert_eq!(v.term(id).unwrap().label, current);
+            assert!(v.under(id, "size"));
+        }
     }
 
     /// Requirement 10.8 and decision D14: no definition may be printed before it is checked
