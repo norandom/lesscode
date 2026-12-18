@@ -710,6 +710,12 @@ same worker. It did not capture every load during the ordinary test.
 Preserve the mismatched branch as a harness failure and the distinct
 meaning of prior refusals. Compare readers on historical results.
 
+## Native receipt compatibility
+
+Group 254 · Compatibility review · 2026-12-18. Compare the native
+readers on earlier and current histories under the [bounded protocol](../../../docs/research/2026-12-18/uls-compatibility/protocol.md).
+Use only archived selections in disposable fixtures.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
