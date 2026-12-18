@@ -323,7 +323,12 @@ impl DiscoverArgs {
             return Ok(0);
         }
         if self.lang != "python" {
-            return Err("select --reviewed for extended discovery".into());
+            // Discovery v1 used a Python-only clap value parser. Its diagnostic
+            // is part of the compatibility fixtures, including both newlines.
+            return Err(format!(
+                "invalid value '{}' for '--lang <LANG>'\n  [possible values: python]\n\nFor more information, try '--help'.",
+                self.lang
+            ));
         }
         let inventory = crate::scope::discovery::Inventory::read(
             &self.root,

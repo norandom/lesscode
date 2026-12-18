@@ -252,7 +252,14 @@ fn discovery_command_is_read_only_stable_and_rejects_stale_scans() {
     assert_eq!(report["complete"], false);
     assert_eq!(report["visited"], 2);
     assert!(!String::from_utf8_lossy(&first.stdout).contains("not executed"));
-    assert!(!invoke("rust", &[]).status.success());
+    for language in ["rust", "java", "typescript"] {
+        let output = invoke(language, &[]);
+        assert_eq!(output.status.code(), Some(3));
+        assert!(output.stdout.is_empty());
+        assert_eq!(String::from_utf8(output.stderr).unwrap(),format!(
+            "error: invalid value '{language}' for '--lang <LANG>'\n  [possible values: python]\n\nFor more information, try '--help'.\n"
+        ));
+    }
     a.write("tests/check.py", "pass # changed");
     let stale = invoke(
         "python",
