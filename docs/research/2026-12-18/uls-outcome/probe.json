@@ -1,0 +1,23 @@
+[
+  {
+    "case": "original",
+    "returncode": 0,
+    "output": "MATCH 0 ok/false\nMATCH 1 ok/false\nMATCH 2 java.lang.NullPointerException/true\nMATCH 3 ok/false\nEXPECTED_WITH_PRIOR_WRITE java.lang.NullPointerException/false\n",
+    "stderr": "",
+    "seconds": 0.988
+  },
+  {
+    "case": "branch",
+    "returncode": 0,
+    "output": "CONFIRMED 0 java.lang.ArrayIndexOutOfBoundsException expected ok\n",
+    "stderr": "",
+    "seconds": 1.01
+  },
+  {
+    "case": "reset",
+    "returncode": 0,
+    "output": "CONFIRMED 0 java.lang.ArrayIndexOutOfBoundsException expected ok\n",
+    "stderr": "",
+    "seconds": 1.051
+  }
+]

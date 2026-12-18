@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R342 Automatic replay preserved older publication decisions (2026-12-18)
+## Latest · R343 Java outcome comparison (2026-12-18)
+
+The [bounded probe](2026-12-18/12-post-error-observation.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#post-error-observation).
+
+## R342 Automatic replay preserved older publication decisions (2026-12-18)
 
 The [reader comparison](2026-12-18/11-replay-readers.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#replay-readers).

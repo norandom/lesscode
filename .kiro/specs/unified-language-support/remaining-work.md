@@ -301,7 +301,7 @@ is provisional. The two timeouts remain open.
 
 ## Post-error observation
 
-**Proposed scope decision · 2026-12-18.** The current generated test
+**Approved feasibility scope · 2026-12-18.** The current generated test
 reads the queue after catching an exception. A damaged iterator can
 prevent the test from reporting a public difference it already saw.
 The two R341 deadlines alone cannot establish that sequence.
@@ -323,7 +323,13 @@ It adds an intermediate comparison and requires separating a confirmed
 difference from unobserved state. Retaining the final assertion alone
 keeps the generator simpler and leaves the Java diagnosis unresolved.
 Longer deadlines would change the comparison and may still encounter
-an unbounded read. Freeze a separate protocol after the scope decision.
+an unbounded read. The [first bounded protocol](../../../docs/research/2026-12-18/uls-outcome/protocol.md)
+and [R343 probe](prototype-gate.md#post-error-observation) found two
+early Java exception differences. Native mutation hashes did not
+match, so those two timeouts and the publication claim stay open.
+Advance only with exact mutant bytes and a newly bound observer
+policy. Keep the four other languages and crossing as transfer
+controls in the same assignment.
 
 ## How to advance
 

@@ -793,6 +793,17 @@ to recheck. Keep the receipt format for this trial. Five excluded
 Java cases and installed migration remain open. See the
 [observation decision](remaining-work.md#post-error-observation).
 
+## Post-error observation
+
+Group 261 · Revise · 2026-12-18. [R343](../../../docs/research/2026-12-18/12-post-error-observation.md)
+confirmed an unexpected exception before the queue read for two
+source edits at the archived Java timeout sites. The original source
+matched four reference outcomes and two expected null errors retained
+state checks. The edit bytes did not match the archived native
+mutation receipts. Keep both R341 timeouts and the native
+publication claim open. The next comparison needs exact generated
+mutants and a bound observer policy.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

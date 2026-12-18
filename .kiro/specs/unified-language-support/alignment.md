@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Post-error observation · 2026-12-18.** [R343](prototype-gate.md#post-error-observation)
+confirmed an early Java exception in two direct source edits.
+Their bytes differed from archived native mutants. Preserve both
+timeouts and require native evidence before any publication claim.
+
 **Replay readers · 2026-12-18.** [R342](prototype-gate.md#replay-readers)
 preserved all 312 paired decisions with active policy. Both readers
 refused publication when policy changed or disappeared. R341 gave

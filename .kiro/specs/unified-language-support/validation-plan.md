@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Post-error observation
+
+**Group 261 · Revise · 2026-12-18.** The [R343 probe](prototype-gate.md#post-error-observation)
+used the archived Java reference and pinned JDK. Two wraparound
+edits yielded an unexpected exception before state read. Expected
+null errors still required state after zero and one prior write.
+The edit bytes differed from archived native mutation hashes.
+Native reclassification, a no-difference stall and publication
+remain unverified.
+
 ## Replay readers
 
 **Group 260 · Revise · 2026-12-18.** [R342](prototype-gate.md#replay-readers)
