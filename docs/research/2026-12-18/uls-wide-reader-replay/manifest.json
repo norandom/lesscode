@@ -1,0 +1,18 @@
+{
+  "matrix.json": {
+    "bytes": 124071,
+    "sha256": "a1442319fd03504400b04470459bae04b6123c72141150f1e41f86bd084424a1"
+  },
+  "progress.json": {
+    "bytes": 92244,
+    "sha256": "4ddf0863e7eabc961e4cb9ae3ca6c2c04e7a0fdf7f24da581fbd118e26d517e8"
+  },
+  "run.log": {
+    "bytes": 692,
+    "sha256": "0a86135e153a53848b687c26a1a5470a5100bf4c19daad2c11aa18a0edf1c571"
+  },
+  "decisions.json": {
+    "bytes": 153,
+    "sha256": "0e77c3f07b8c360b7ed1844082a4d3ae2b2c1c990163669093681c448b5896a6"
+  }
+}

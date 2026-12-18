@@ -3,7 +3,7 @@
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Release-readiness reconciliation, 2026-12-18.** After
-[group 322](../../task_322_handover.md), the
+[group 323](../../task_323_handover.md), the
 [gate](prototype-gate.md#current-disposition) remains at **revise**.
 The [collective review](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
 assesses A–D together against the gate. The [R399 input check](../../../docs/research/2026-12-18/68-existing-python-bridge.md)

@@ -1345,6 +1345,17 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Wide compact reader replay
+
+[R400](../../../docs/research/2026-12-18/69-wide-compact-reader-replay.md)
+replayed the frozen R397 compact reader against R342's 30 archived
+publications under active policy. All 312 paired record and committed
+guard decisions and output texts matched the R341 reader; ledger bytes
+and checkout state were unchanged. This broadens historical D.2
+compatibility beyond R365's six v3 cases. New compact partial/complete
+migration, original-distribution current attempts and installed
+qualification remain open. The feature gate remains revise.
+
 ## Existing Python bridge
 
 [R399](../../../docs/research/2026-12-18/68-existing-python-bridge.md)
