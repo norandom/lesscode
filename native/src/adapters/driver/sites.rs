@@ -60,8 +60,11 @@ impl Site {
 }
 
 fn only_named_child(parent: &SgNode<'_>, node: &SgNode<'_>) -> bool {
-    let named: Vec<_> = parent.children().filter(|c| c.is_named()).collect();
-    named.len() == 1 && named[0].kind() == node.kind() && named[0].range() == node.range()
+    // Stop at the second named child even for very wide lists.
+    let mut named = parent.children().filter(|c| c.is_named());
+    named.next().is_some_and(|first| {
+        first.kind() == node.kind() && first.range() == node.range() && named.next().is_none()
+    })
 }
 
 /// A returned expression of a listed kind with one of its own operator

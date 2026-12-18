@@ -568,10 +568,7 @@ fn a_late_test_call_displaces_a_possible_read_without_hiding_truncation() {
     repo.put("a.py", "def target(): return 42");
     repo.put(
         "test.py",
-        &format!(
-            "def check():\n{}    target()\n",
-            format!("    [{}]\n", "x,".repeat(41)).repeat(100)
-        ),
+        &format!("def check():\n    [{}]\n    target()\n", "x,".repeat(4100)),
     );
     let report = repo.ok(&[
         "discover",
