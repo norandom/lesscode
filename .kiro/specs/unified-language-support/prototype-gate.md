@@ -12,6 +12,8 @@ without an identified old implementation removed, and no original
 distribution has completed the required checked path. The full feature
 gate remains revise. A revised candidate must name the whole
 replacement and a finite stop/go prototype before another build.
+The [next gate bundle](next-gate-bundle.md) defines that one decision,
+its replacement preflight, combined A–D evidence, limits and stop rule.
 [R398](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
 reconciles all twelve A–D items through R397 as one feasibility
 assignment. It retains R365's complete adapted Python path, R393's

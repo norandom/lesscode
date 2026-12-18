@@ -3,6 +3,9 @@
 Read [spec.json](spec.json), the [brief](brief.md), the
 [A–D assignment](remaining-work.md) and the
 [current gate decision](prototype-gate.md#current-disposition).
+Use the [next gate bundle](next-gate-bundle.md) for the current
+feasibility sequence; it supersedes per-result follow-up suggestions
+from older handovers without changing the approved requirements.
 Use the latest handover to locate evidence. Resolve discrepancies
 before acting on the affected scope. Keep the owner’s priority order
 in the [roadmap](../../steering/roadmap.md). Work in the foreground

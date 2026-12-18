@@ -2,8 +2,11 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Release-readiness reconciliation, 2026-12-18.** After
-[group 325](../../task_325_handover.md), the
+**Current work, 2026-12-18.** The [next gate bundle](next-gate-bundle.md)
+is one finite whole-replacement decision. It consolidates the eligible
+A–D feasibility work before design approval. The twelve items below
+remain the full requirements map; they are not approved production
+tasks. After [group 326](../../task_326_handover.md), the
 [gate](prototype-gate.md#current-disposition) remains at **revise**.
 The [R402 exit review](../../../docs/research/2026-12-18/71-additive-path-exit-review.md)
 stops additional additive compact-receipt overlays pending a revised
@@ -17,25 +20,20 @@ None of the five installed language paths has met the complete minimum;
 the 12 A–D items remain open. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
 already demonstrated an adapted Python check, record and committed guard.
 The [R393 original-distribution pair](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)
-already has native and worker receipts under one attempt. The latest
-[private partial producer](../../../docs/research/2026-12-18/66-native-partial-overlay.md)
-uses different reviewed test bytes and an attempt identity from R393;
-those records cannot simply be spliced into one receipt. The next C
-bundle should first test whether the retained original-distribution
-artifacts can be checked by the ordinary reader under an exact review,
-reuse the existing Python publication path and add only the missing
-partial-evidence boundary. Rerun Python only if the preserved identities
-or inputs cannot support that check. A and B gaps for the other four languages
-can advance independently. See the [combined results](#bundle-disposition)
-and [follow-up bundles](#follow-up-bundles).
+has native and worker receipts under one attempt; [R401](../../../docs/research/2026-12-18/70-public-partial-check-stop.md)
+produced public partial evidence on a different adapted run. Preserve
+their identities rather than combining them. The next gate bundle
+uses these as controls and requires a whole replacement before further
+producer work. See the [combined results](#bundle-disposition) and
+[follow-up bundles](#follow-up-bundles).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
-reconciles the five target paths and real crossing. None meets the
+reconciled the five target paths and real crossing. None met the
 prototype proceed rule or installed qualification. The canonical
 [wire-shape choice](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
-precedes the next shared-reader integration trial.
+was exercised in the bounded studies reviewed by R402.
 
 ## One bundle, four decisions
 

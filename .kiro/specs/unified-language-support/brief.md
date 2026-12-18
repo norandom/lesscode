@@ -32,6 +32,7 @@ and where it ran out of evidence.
 · [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Remaining work bundle](remaining-work.md)
+· [Next gate bundle](next-gate-bundle.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
 · [Current evidence](remaining-work.md#bundle-disposition) · [Shared-record decision](record-contract-decision.md)
 
