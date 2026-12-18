@@ -9,3 +9,7 @@ At most one live Python repair check and one record/guard pair, four altered-rec
 ## Apparatus correction 1 · 2026-12-18 13:15 UTC
 
 The first live attempt used the R341 `routed` kit for Python. Its six observer files hash to `1b167078…`, while the reviewed Python policy pins `44ee1e6a…`, the hash of the unmodified `kit` copy. All three checks refused before executing the target with `observer differs from review`; no v4 receipt was produced. The R341 runner explicitly selects `kit` for Python. Retain the failed attempt and rerun Python once with that pinned kit; keep the existing command and resource limits.
+
+## Apparatus correction 2 · 2026-12-18 13:18 UTC
+
+The first legacy matrix changed a working evidence file while guarding the already committed publication. Both readers accepted, because guard reads the committed evidence at that revision. This is the intended committed-only boundary; retain the result. For the altered legacy cases, commit each evidence, verdict, deletion or source change in a disposable copy and guard that new HEAD. Compare old and v4 reader decisions on those committed states. Do not treat a loose working change as a committed guard challenge.
