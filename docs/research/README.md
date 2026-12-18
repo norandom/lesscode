@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R397 Native partial producer overlay (2026-12-18)
+## Latest · R398 Collective A–D gate review (2026-12-18)
+
+The [bundled feasibility disposition](2026-12-18/67-collective-uls-gate-review.md)
+updates the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition).
+
+## R397 Native partial producer overlay (2026-12-18)
 
 The [bounded private producer result](2026-12-18/66-native-partial-overlay.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-partial-producer-overlay).

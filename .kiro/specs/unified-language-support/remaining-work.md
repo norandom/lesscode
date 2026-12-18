@@ -3,8 +3,10 @@
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Release-readiness reconciliation, 2026-12-18.** After
-[group 318](../../task_318_handover.md), the
+[group 321](../../task_321_handover.md), the
 [gate](prototype-gate.md#current-disposition) remains at **revise**.
+The [collective review](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
+assesses A–D together against the gate.
 None of the five installed language paths has met the complete minimum;
 the 12 A–D items remain open. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
 already demonstrated an adapted Python check, record and committed guard.

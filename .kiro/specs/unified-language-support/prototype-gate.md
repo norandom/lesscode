@@ -5,6 +5,11 @@
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
+[R398](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
+reconciles all twelve A–D items through R397 as one feasibility
+assignment. It retains R365's complete adapted Python path, R393's
+original-distribution paired witness and R397's private partial as
+separate evidence. No installed path meets the complete proceed rule.
 [Worker evidence](#worker-evidence) and [label-free comparison](#unlabeled-comparison)
 now agree across the five selected cases. The [position review](#probe-positions)
 rules out direct reuse of the archived offsets. [Native placement](#native-instrumentation)
