@@ -134,3 +134,5 @@ qualification and migration evidence against the approved scope.
 [R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md) falsified that native proposal rule under direct and indirect package-member rebinding. Both changed tests retained five incorrect edges; a located gap is required.
 
 [R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) observed the original five Python method calls in a real xdist worker and none in two rebinding failures. The static proposal remains only a lead; loaded execution can distinguish the cases.
+
+[R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) joined original Python native scope and worker hashes into partial records, preserving five static proposals in each attempt but zero executed calls in both rebinding failures. Ordinary publication remains open.

@@ -1,0 +1,43 @@
+{
+  "status": "partial",
+  "attempts": {
+    "base": {
+      "static": 5,
+      "executed": 5,
+      "result": "passed",
+      "open": [
+        "native-incomplete",
+        "observer-scope-incomplete"
+      ]
+    },
+    "direct": {
+      "static": 5,
+      "executed": 0,
+      "result": "failed",
+      "open": [
+        "native-incomplete",
+        "observer-scope-incomplete",
+        "test-failed",
+        "binding-not-observed"
+      ]
+    },
+    "setattr": {
+      "static": 5,
+      "executed": 0,
+      "result": "failed",
+      "open": [
+        "native-incomplete",
+        "observer-scope-incomplete",
+        "test-failed",
+        "binding-not-observed"
+      ]
+    }
+  },
+  "controls": {
+    "false-complete": "refused",
+    "worker-source-hash": "refused",
+    "worker-test-hash": "refused",
+    "fabricated-executed-call": "refused",
+    "erase-missing-binding": "refused"
+  }
+}

@@ -1135,6 +1135,17 @@ copy, so executed binding must stay separate. Original-distribution
 ordinary publication, native observer integration, four-language transfer
 and whole replacement cost remain open. The feature gate remains revise.
 
+## Python evidence join
+
+Group 291 · Bounded original-distribution partial record supported · 2026-12-18.
+[R373](../../../docs/research/2026-12-18/42-python-evidence-join.md)
+joined native and xdist worker source/test hashes for the original and two
+rebound Python attempts. All three kept five static proposals; only the
+passing original had five executed calls. The failed copies had zero
+executed calls and explicit missing-binding obligations. Five altered
+records were refused. This scratch join did not run through ordinary
+check, record or guard and removed no code; the feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

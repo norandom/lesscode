@@ -449,3 +449,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md) found five false native Python proposals under each of two package-member mutation controls. The binding claim is stopped and installed qualification remains open.
 
 [R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) observed five selected calls in the original Python xdist worker and zero in both rebinding failures, with loaded source and test hashes. Native observer integration and ordinary publication remain open, so installed qualification is unchanged.
+
+[R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) represented those native and worker identities as partial Python records with five altered-copy refusals. No ordinary reader or installed path was exercised, so qualification is unchanged.

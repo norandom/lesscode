@@ -1,0 +1,7 @@
+{
+  "false-complete": "refused",
+  "worker-source-hash": "refused",
+  "worker-test-hash": "refused",
+  "fabricated-executed-call": "refused",
+  "erase-missing-binding": "refused"
+}

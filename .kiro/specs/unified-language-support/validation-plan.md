@@ -646,3 +646,5 @@ regressions to check before migration.
 [R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md) stopped the conservative Python binding claim: direct package-member assignment and `setattr` each retained five incorrect native proposals. Require located rebinding gaps before any binding or coverage verdict.
 
 [R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) distinguished five loaded original Python method frames from zero in two rebinding failures using xdist worker source/test hashes. Carry ordered executed calls separately from static proposals; ordinary receipt and publication remain unproved.
+
+[R373](../../../docs/research/2026-12-18/42-python-evidence-join.md) bound native and worker bytes in three partial scratch receipts and refused five altered copies. The original had five executed calls; two rebound tests had none despite five static proposals each. Ordinary current-attempt validation remains open.
