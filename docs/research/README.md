@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R381 Fresh Python native and worker receipts (2026-12-18)
+## Latest · R382 TypeScript ordered-effect stop (2026-12-18)
+
+The [stopped Inspector trial](2026-12-18/51-typescript-ordered-effects-stop.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-ordered-effects-stop).
+
+## R381 Fresh Python native and worker receipts (2026-12-18)
 
 The [same-tree capture](2026-12-18/50-python-current-run.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-current-run).

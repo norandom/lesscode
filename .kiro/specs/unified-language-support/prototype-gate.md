@@ -1231,6 +1231,16 @@ executed frames with matching present bytes, but retains
 `execution-not-current` because it does not attest the Docker process.
 Ordinary check, record and guard remain open; the gate is revise.
 
+## TypeScript ordered effects stop
+
+Group 300 · State observation stopped · 2026-12-18.
+[R382](../../../docs/research/2026-12-18/51-typescript-ordered-effects-stop.md)
+ran six passing original Mocha tests and parsed the clean emitted scripts.
+Breakpoints fired at six Queue entries, five LinkedList helper entries and
+five post-removal lines, but `frame.url` was empty and the observer
+discarded every pause before state evaluation. No ordered-effect claim
+passed. The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

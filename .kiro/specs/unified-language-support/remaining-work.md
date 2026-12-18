@@ -64,6 +64,11 @@ refused five stale or overstated cases. It preserves an explicit
 xdist worker receipts on one extracted Python tree. The standalone reader
 matched them while keeping process identity and ordinary publication open.
 
+[R382](prototype-gate.md#typescript-ordered-effects-stop) stopped the
+TypeScript state trace when the Inspector preload discarded every pause
+for an empty frame URL. The six passing tests and breakpoint counts do
+not establish ordered effects.
+
 ## Remaining evidence
 
 ### A · Scope and selection

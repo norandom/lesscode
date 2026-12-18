@@ -3,6 +3,7 @@
 [R379](../../../docs/research/2026-12-18/48-typescript-inspector.md) binds one clean emitted TypeScript Queue test path; the five-language gate remains revise.
 [R380](../../../docs/research/2026-12-18/49-python-present-reader.md) checks present Python files against archived receipts and keeps current execution open.
 [R381](../../../docs/research/2026-12-18/50-python-current-run.md) captures fresh native and worker receipts on one tree, while reader process identity stays open.
+[R382](../../../docs/research/2026-12-18/51-typescript-ordered-effects-stop.md) stopped TypeScript state observation after an Inspector frame URL mismatch.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its

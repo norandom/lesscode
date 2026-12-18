@@ -1,0 +1,16 @@
+{
+  "classified_pauses": 0,
+  "disposition": "stop for this protocol",
+  "parsed": {
+    "LinkedList": "5754b714aca4067fcab9cc9d4744f18700c7ff2276a2443e072b7230962cbabb",
+    "PriorityQueue": "f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3",
+    "Queue": "62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0"
+  },
+  "reason": "paused frame.url was empty; observer discarded state before evaluation",
+  "test_passes": 6,
+  "unexpected_pauses": {
+    "LinkedList.removeElementAtIndex:259": 5,
+    "Queue.dequeue:35": 6,
+    "Queue.dequeue:38": 5
+  }
+}
