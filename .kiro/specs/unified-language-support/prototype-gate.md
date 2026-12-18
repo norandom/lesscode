@@ -5,6 +5,11 @@
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
+[R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
+stopped the finite bundle's candidate at the read-only Stage 1: the
+compact receipt had no named production path to remove, so no build ran.
+The candidate needs a material architecture decision before another trial;
+the feature gate remains revise.
 [R402](../../../docs/research/2026-12-18/71-additive-path-exit-review.md)
 stops further additive compact-receipt overlays as the current
 feasibility route: the sequential scratch delta is net +86 Rust lines

@@ -3,7 +3,10 @@
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Current work, 2026-12-18.** The [next gate bundle](next-gate-bundle.md)
-is one finite whole-replacement decision. It consolidates the eligible
+stopped at its read-only replacement preflight. [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
+found no production path the compact receipt candidate could remove.
+No build ran; a material architecture decision is now required. The bundle
+consolidated the eligible
 A–D feasibility work before design approval. The twelve items below
 remain the full requirements map; they are not approved production
 tasks. After [group 326](../../task_326_handover.md), the

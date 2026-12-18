@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R402 Additive receipt path exit review (2026-12-18)
+## Latest · R403 Whole-replacement preflight stop (2026-12-18)
+
+The [read-only replacement inventory](2026-12-18/72-replacement-preflight.md)
+stops the [finite gate candidate](../../.kiro/specs/unified-language-support/next-gate-bundle.md)
+at Stage 1 before a build.
+
+## R402 Additive receipt path exit review (2026-12-18)
 
 The [candidate stop decision](2026-12-18/71-additive-path-exit-review.md)
 informs the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition).

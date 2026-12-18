@@ -1,6 +1,9 @@
 # Next gate bundle · one whole-replacement decision
 
-**Status: planned feasibility work, 2026-12-18.** This is one internal
+**Status: stopped at Stage 1, 2026-12-18.** The [replacement preflight](../../../docs/research/2026-12-18/72-replacement-preflight.md)
+found no concrete old path to remove. No prototype build ran. Stages 2–4
+of this candidate are closed under the stop rule; an owner architecture
+decision is needed before a different candidate. This is one internal
 Kiro group under [unified-language-support](spec.json), not a new spec
 or `tasks.md`. Requirements 1–9 and the five-language release scope
 remain approved. The design is provisional and the [gate](prototype-gate.md#current-disposition)
