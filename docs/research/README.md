@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R390 Original Python attempt at compact boundary (2026-12-18)
+## Latest · R391 Native Python receiver edge test gate (2026-12-18)
+
+The [focused test and storage stop](2026-12-18/60-native-python-edge-test.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-python-edge-test-gate).
+
+## R390 Original Python attempt at compact boundary (2026-12-18)
 
 The [partial input bridge](2026-12-18/59-attempt-compact-boundary.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#attempt-to-compact-boundary).

@@ -1340,6 +1340,15 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Native Python edge test gate
+
+[R391](../../../docs/research/2026-12-18/60-native-python-edge-test.md)
+supplied the missing compile-time files for R370's unchanged receiver
+overlay and ran 9/9 focused nextest discovery tests successfully. The
+shared Cargo target grew by 6,679,872 KiB, over the trial's 3 GiB cap,
+so the bounded gate stopped. The R370 target controls were inspected,
+not rerun. Binding, publication and transfer remain unqualified.
+
 ## Attempt to compact boundary
 
 [R390](../../../docs/research/2026-12-18/59-attempt-compact-boundary.md)
