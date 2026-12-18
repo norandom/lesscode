@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R333 The generated Java check followed the queue in both call orders (2026-12-18)
+## Latest · R334 Identical tests can come from different receiver analyses (2026-12-18)
+
+The [receipt comparison](2026-12-18/03-receiver-history.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#receiver-evidence-in-earlier-results).
+
+## R333 The generated Java check followed the queue in both call orders (2026-12-18)
 
 The [receiver trial](2026-12-18/02-receiver-selection.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#receiver-selection).

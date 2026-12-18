@@ -2,10 +2,10 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved receiver trial is complete.**
-After [group 251](../../task_251_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The receiver trial and historical review are complete.**
+After [group 252](../../task_252_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
-and the [instrumentation architecture decision](#probe-generation-decision).
+and the [publication evidence decision](#publication-evidence-decision).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
@@ -121,7 +121,7 @@ defer adopting the copied rule set.
 | `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R333](prototype-gate.md#receiver-selection) generated all five checks on runnable slices. Establish module identity and distinguish aliases from reassignment. Retain the five divergent dispatch cases and the limits of each runtime. |
 | `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. R333 used five generated checks, with two Java mutation timeouts left open. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The trial criteria trust separate focused reruns. |
 | `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R332 located a changed request from the reference trace despite equal UUIDs. | Bind both loaded components to one publication attempt and verify the source to emit mapping without hand-selected roles. |
-| `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
+| `D.2` | [R334](prototype-gate.md#receiver-evidence-in-earlier-results) verified 14 local acceptances. None established the receiver plan for the selected attempt. Keep the earlier substitution finding. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
 ## Execution evidence decision
@@ -193,8 +193,40 @@ on the original and adapted slices. Both Java call orders now
 yield a distinguishing check. Five runnable slices yielded
 generated checks. All ten assignment challenges led to refusals.
 Keep the raw TS and Java gaps, unresolved dispatch and Java
-mutation timeouts visible. The next eligible review compares
-old and new receipts for evidence of the selected binding.
+mutation timeouts visible. The [archive comparison](prototype-gate.md#receiver-evidence-in-earlier-results)
+found four matching pairs despite different receiver analyses.
+
+## Publication evidence decision
+
+**Open · 2026-12-18.** Who should collect the evidence that a
+particular worker executed the reviewed plan? [R334](../../../docs/research/2026-12-18/03-receiver-history.md)
+rules out inferring this from matching tests and output. A separate
+criterion can remain useful as a developer assertion. The open
+choice is where the ordinary workflow obtains independent evidence
+for the stronger claim.
+
+| Feasibility option | Benefit | Cost |
+| --- | --- | --- |
+| The native check owns collection and starts the observers in its isolated workers | Reuses the selected attempt. The engine can check completeness before publication. | Needs an event format, worker integration and controls for observer interference. |
+| A separately trusted runner collects evidence and returns an authenticated report | Can span an external build farm and independently managed toolchains. | Adds a trust boundary, deployment and identity management. Requires a separate integration decision. |
+
+**Recommend a single disposable trial of native collection across
+A–D.** Compare all five languages and the real JS/TS crossing.
+Use distinct versioned evidence for the stronger claim. Carry the
+reviewed scope, plan, worker, loaded code and tests, actual calls,
+observations and required mutation outcomes through check, record
+and guard. Challenge stale, mixed, repeated and interrupted attempts.
+Preserve separate checks, earlier receipt semantics and SG56.
+Require a fresh check when the stronger evidence is missing. Keep
+timeouts open. No production format, dependency, service or phase
+approval is requested.
+
+The current budgets are closed. Another offline comparison cannot
+recover missing worker observations. New capture in the workers
+changes which component the workflow trusts. The original ambiguity,
+legacy test conventions and wider dispatch are outside the completed
+receiver controls. Carry those gaps into the proposed scope as
+negative cases. Production grammar adoption and D.3 remain separate.
 
 ## How to advance
 

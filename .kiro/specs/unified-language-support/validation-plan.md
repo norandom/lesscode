@@ -1,5 +1,17 @@
 # Unified language support validation
 
+## Receiver evidence in earlier results
+
+**Group 252 · Revise · 2026-12-18.** [R334](prototype-gate.md#receiver-evidence-in-earlier-results)
+compared all 14 accepted histories and the missing Java case.
+Retain four pairs with equal test content and observations but
+distinct plans as migration controls. A consumer must preserve each
+historical decision, refuse to attach a later trace and require a
+new check for stronger coverage. Verify this separately at record
+and committed guard after choosing the evidence producer. The
+read-only comparison exercised neither native migration nor a
+new publication path.
+
 ## Receiver selection
 
 **Group 251 · Revise · 2026-12-18.** [R333](prototype-gate.md#receiver-selection)

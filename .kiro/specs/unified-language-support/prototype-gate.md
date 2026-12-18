@@ -17,8 +17,9 @@ slices. Five adapted paths reached local publication with supplied
 state assertions. [Generated assertions](#generated-state-checks)
 distinguished four faults. In Java the setup list hid the intended
 queue call. [Receiver selection](#receiver-selection) recovered it
-in both orders. The Java repair left two mutation timeouts. See the
-[remaining scope](remaining-work.md#probe-generation-decision).
+in both orders. The Java repair left two mutation timeouts.
+[Earlier results](#receiver-evidence-in-earlier-results) cannot establish
+the receiver analysis. See the [open decision](remaining-work.md#publication-evidence-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -684,10 +685,16 @@ No installed or compression claim follows.
 
 ## Receiver evidence in earlier results
 
-Group 252 · Archive review · 2026-12-18. Compare the three studies
-under the [history protocol](../../../docs/research/2026-12-18/uls-history/protocol.md).
-Test whether prior acceptances can establish receiver selection
-under C.1, C.3 and D.2 without changing their meaning.
+Group 252 · Revise · 2026-12-18. [R334](../../../docs/research/2026-12-18/03-receiver-history.md)
+completed the [history protocol](../../../docs/research/2026-12-18/uls-history/protocol.md).
+The 14 accepted histories had distinct candidates and runs. Four
+pairs agreed on snapshot, scope, source, pack, tests, observations
+and result despite different generation plans. None of the 14
+selections bound the receiver plan. Preserve the Java gap and both
+timeouts. Keep all earlier decisions under their original terms.
+Require a fresh attempt for the stronger claim. Resolve the
+[evidence producer](remaining-work.md#publication-evidence-decision)
+before connecting worker observations to publication.
 
 ## Evidence to freeze before execution
 

@@ -25,7 +25,9 @@ recovered the three failures but exposed two unsafe helper calls.
 [Observer checks](prototype-gate.md#observer-references) refused both
 for the reviewed inputs. [New inputs](prototype-gate.md#transfer-without-file-labels)
 exposed an ambiguous declaration and an unrecognized test convention.
-Keep the [scope boundary](remaining-work.md#probe-generation-decision).
+[Receiver selection](prototype-gate.md#receiver-selection) recovered
+five generated cases. The [publication evidence decision](remaining-work.md#publication-evidence-decision)
+remains open.
 
 ## Overview
 
@@ -595,6 +597,14 @@ behavioural differences unless the operation exposes them to its caller.
 
 ### Compatibility
 
+[R334](../../../docs/research/2026-12-18/03-receiver-history.md)
+found four pairs with identical tested content and observations
+from different plans. Preserve the earlier assertion and the
+originating attempt. A later plan cannot supply missing constructor
+or dispatch evidence. For an upgraded claim require a new check
+that binds the plan to worker execution. Report incomplete mutation
+evidence separately from the outcome of the assertion.
+
 Keep the existing `responsibility-discovery-v1` response and legacy
 declarations readable under their current semantics. Provide the richer
 evidence under a distinct version, with an explicit request for migration
@@ -732,6 +742,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R334](../../../docs/research/2026-12-18/03-receiver-history.md) found four matching test and observation pairs with different plans. | Under 8.2–3 keep the 14 local acceptances distinct. Require a new attempt for any missing receiver evidence. Choose the producer before evaluating the new contract. | Worker, check, record, guard, migration |
 | [R333](../../../docs/research/2026-12-18/02-receiver-selection.md) reached five methods but the Java step accepted two unresolved timeouts as other. | Keep 4.1 bounded to observed executions. Preserve the local verdict and withhold the stronger claim under 6.3. Never infer a resolved binding from a legacy receipt under 8.3. | Discovery, checking, evidence consumers |
 | [R332](../../../docs/research/2026-12-18/01-generated-checks.md) derived four useful checks but selected the Java fixture list and rejected an ordinary Rust import. | Keep 4.1 and 8.1 open. Establish the receiver and observation together, preserve competing calls and recheck helper scope. | Discovery, resolution, generation, publication |
 | [R331](../../../docs/research/2026-12-17/23-unseen-selection.md) reached five methods after narrowing or adapting inputs. Each state check required an extra client. | Preserve leads and actual calls separately under 3.1–4.2. A manually selected assertion cannot close 8.1. Bind the input snapshot to execution under 8.2. | Inventory, discovery, worker, publication |

@@ -30,9 +30,10 @@ Java match belonged to a list used to prepare a queue.
 [Receiver selection](prototype-gate.md#receiver-selection) recovered
 that call in both orders. Five generated checks now catch the
 selected faults. Two Java mutation timeouts remain unresolved.
-The [remaining decision](remaining-work.md#probe-generation-decision)
-concerns which evidence may support a published binding.
-Keep the
+The [archive review](prototype-gate.md#receiver-evidence-in-earlier-results)
+found four matching pairs with different plans. The [remaining
+decision](remaining-work.md#publication-evidence-decision) concerns
+which component collects execution evidence for publication. Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.
