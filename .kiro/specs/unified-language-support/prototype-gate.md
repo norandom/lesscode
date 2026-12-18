@@ -696,6 +696,13 @@ Require a fresh attempt for the stronger claim. Resolve the
 [evidence producer](remaining-work.md#publication-evidence-decision)
 before connecting worker observations to publication.
 
+## Native worker collection
+
+Group 253 · Approved for disposable evaluation on 2026-12-18.
+The [protocol](../../../docs/research/2026-12-18/uls-collection/protocol.md)
+covers the five runnable paths, real crossing and publication
+controls under the [owner decision](remaining-work.md#publication-evidence-decision).
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

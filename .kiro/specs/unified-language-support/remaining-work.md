@@ -198,7 +198,7 @@ found four matching pairs despite different receiver analyses.
 
 ## Publication evidence decision
 
-**Open · 2026-12-18.** Who should collect the evidence that a
+**Approved for an isolated native trial · 2026-12-18.** Who should collect the evidence that a
 particular worker executed the reviewed plan? [R334](../../../docs/research/2026-12-18/03-receiver-history.md)
 rules out inferring this from matching tests and output. A separate
 criterion can remain useful as a developer assertion. The open
