@@ -7,6 +7,7 @@
 [R383](../../../docs/research/2026-12-18/52-typescript-scriptid-effects.md) recovered one emitted Queue/LinkedList ordered effect path by script ID.
 [R384](../../../docs/research/2026-12-18/53-typescript-removal-fault.md) found the project test rejects one absent Queue removal effect.
 [R385](../../../docs/research/2026-12-18/54-python-attempt-reader.md) verified one process-bound Python partial receipt with five refusals; integration cost and publication remain open.
+[R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md) found incompatible records under one shared schema marker; the canonical wire shape is open.
 
 **Provisional · 2026-12-18.** The owner approved all [44 acceptance criteria](requirements.md).
 The [feasibility gate](prototype-gate.md) requires revision after

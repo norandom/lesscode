@@ -22,3 +22,24 @@ Choose **A** for the next bounded prototype. Its explicit partial status fits th
 ## Owner decision · 2026-12-18
 
 The owner selected **A · Versioned shared receipt with explicit partial obligations** for the next bounded prototype. This is architecture direction for feasibility, not design approval or permission to create production tasks. Freeze an integrated producer and consumer protocol before execution. Preserve earlier reader decisions and require changed-source, missing-effect and mixed-attempt controls. The prototype gate remains **revise**.
+
+## Wire-shape follow-up · 2026-12-18
+
+[R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md)
+found six archived `uls-shared-v2` objects with incompatible shapes. Only
+R365's compact object was exercised through ordinary `step record` and
+`guard` with four altered-record refusals and six unchanged v3 decisions.
+R385's original-distribution process-bound object has a different,
+single-attempt shape; it cannot be called the same reader version. This
+does not undo the owner's choice of a versioned shared receipt, but the
+wire layout must be selected before the next integration prototype.
+
+| Choice | Next bounded prototype | Cost and evidence |
+| --- | --- | --- |
+| **A · Compact invocation shape** | Keep R365's `shared` object nested in the existing invocation receipt. Treat R385 as a separately named input witness. Adapt an actual current attempt into R365's base/step comparison and test partial obligations before publication. | Preserves the one ordinary reader, record/guard path and v3 controls already exercised. Requires a single-attempt to checked-side adapter and a defined canonical digest encoding. R365 is still 2,596 evidence bytes above v3 and added 50 Rust lines. |
+| **B · Attempt-first envelope** | Promote R385's `attempt_id`, native scope and executed calls into a new shared receipt version. Rewrite the ordinary reader to compare attempts and migrate earlier v3/v4 histories. | Represents current capture directly, but no ordinary reader has consumed this shape. It requires new migration and publication controls, plus a larger whole-replacement cost check. |
+
+**Recommendation:** A for the next feasibility prototype. Keep all
+historical artifacts unchanged and label the other v2-shaped research
+records as non-interoperable evidence models. This choice is not design,
+task or production approval; the feature gate remains **revise**.

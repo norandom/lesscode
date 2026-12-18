@@ -1274,6 +1274,17 @@ of research code and removes no product code or manual review. Installed
 publication, other languages and whole replacement cost remain open.
 The gate remains revise.
 
+## Shared receipt contract audit
+
+Group 304 · Same-marker incompatibility confirmed · 2026-12-18.
+[R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md)
+found six archived `uls-shared-v2` objects with incompatible shapes. Only
+R365's compact object matches the ordinary reader-tested format; R385's
+process-bound record is a separate evidence model. The
+[wire-shape choice](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
+is material. Preserve all artifacts and the revise gate; do not combine
+reader claims across shapes.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

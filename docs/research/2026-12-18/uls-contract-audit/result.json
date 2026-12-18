@@ -1,0 +1,136 @@
+{
+  "decision": "same-marker-incompatible",
+  "rows": {
+    "r364-full": {
+      "artifact": "uls-invocation-shared/evidence/repair.evidence.json",
+      "sha256": "9d2c4fd0ebc6c6236a83291fb4d4c7b59270b676c806ddd4b74ada32b8105059",
+      "keys": [
+        "language",
+        "open",
+        "run",
+        "schema",
+        "sides",
+        "status"
+      ],
+      "status": "complete",
+      "open_count": 0,
+      "issues_vs_r365_compact": [
+        "sides.base.calls:pointer absent",
+        "sides.base.references:list absent",
+        "sides.step.calls:pointer absent",
+        "sides.step.references:list absent"
+      ]
+    },
+    "r365-compact": {
+      "artifact": "uls-compact-receipt/evidence/repair.evidence.json",
+      "sha256": "f1d6cae72379e75abaaa51e8356e64090f469dea45d0b55403d1807c48c81c19",
+      "keys": [
+        "language",
+        "open",
+        "run",
+        "schema",
+        "sides",
+        "status"
+      ],
+      "status": "complete",
+      "open_count": 0,
+      "issues_vs_r365_compact": []
+    },
+    "r373-python-join": {
+      "artifact": "uls-python-evidence-join/record.json",
+      "sha256": "9349213b883c73c6cfa968a72a2ed1e00cbb4ec5e2c164b1216dec6e81193778",
+      "keys": [
+        "attempts",
+        "language",
+        "schema",
+        "status"
+      ],
+      "status": "partial",
+      "open_count": 0,
+      "issues_vs_r365_compact": [
+        "run:string absent",
+        "sides:object absent"
+      ]
+    },
+    "r378-javascript-join": {
+      "artifact": "uls-js-evidence-join/record.json",
+      "sha256": "3d2c8c7e3a7286b272f96898f78d2bf3e66b6093e4d16a2c4612b6facbf3e18b",
+      "keys": [
+        "declarations",
+        "language",
+        "native_gaps",
+        "native_output_sha256",
+        "native_snapshot",
+        "open",
+        "schema",
+        "sides",
+        "status",
+        "test_leads"
+      ],
+      "status": "partial",
+      "open_count": 5,
+      "issues_vs_r365_compact": [
+        "run:string absent",
+        "sides.base.calls:pointer absent",
+        "sides.base.references:list absent",
+        "sides.step:object absent"
+      ]
+    },
+    "r380-present-reader": {
+      "artifact": "uls-python-present-reader/record.json",
+      "sha256": "a5aee236722551a17657136a5ec8a50d7255fac8a7d6f120283c1ed6a7c66252",
+      "keys": [
+        "executed_calls",
+        "language",
+        "native_sha256",
+        "open",
+        "schema",
+        "snapshot",
+        "source",
+        "static_proposals",
+        "status",
+        "test",
+        "test_log_sha256",
+        "test_result",
+        "worker_sha256"
+      ],
+      "status": "partial",
+      "open_count": 3,
+      "issues_vs_r365_compact": [
+        "run:string absent",
+        "sides:object absent"
+      ]
+    },
+    "r385-process-reader": {
+      "artifact": "uls-python-attempt-reader/record.json",
+      "sha256": "c361f62d6faf1d427760bb21b365aa71f9725d04d6df9a753d444a973ce8e27b",
+      "keys": [
+        "attempt_id",
+        "container_image_id",
+        "executed_calls",
+        "language",
+        "native_sha256",
+        "open",
+        "schema",
+        "snapshot",
+        "source",
+        "source_mount",
+        "static_proposals",
+        "status",
+        "test",
+        "test_log_sha256",
+        "test_result",
+        "worker_pid",
+        "worker_sha256"
+      ],
+      "status": "partial",
+      "open_count": 2,
+      "issues_vs_r365_compact": [
+        "run:string absent",
+        "sides:object absent"
+      ]
+    }
+  },
+  "r365_v3_equal_decisions": 6,
+  "r365_adverse_refusals": 4
+}

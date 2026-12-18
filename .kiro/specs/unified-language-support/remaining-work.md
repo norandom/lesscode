@@ -82,6 +82,11 @@ verified one process-bound Python attempt with five adverse refusals.
 Its native result remains incomplete, and its added-code cost has no
 measured product replacement. Ordinary publication remains open.
 
+[R386](prototype-gate.md#shared-receipt-contract-audit) found that
+research records sharing the `uls-shared-v2` marker are not wire
+compatible. The [canonical shape decision](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
+precedes the next shared-reader integration trial.
+
 ## Remaining evidence
 
 ### A · Scope and selection

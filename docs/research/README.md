@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R385 Python process-bound receipt (2026-12-18)
+## Latest · R386 Shared receipt contract audit (2026-12-18)
+
+The [wire-shape audit](2026-12-18/55-shared-receipt-contract-audit.md)
+informs the [C/D gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-receipt-contract-audit) and [owner decision](../../.kiro/specs/unified-language-support/record-contract-decision.md#wire-shape-follow-up--2026-12-18).
+
+## R385 Python process-bound receipt (2026-12-18)
 
 The [integrated partial attempt](2026-12-18/54-python-attempt-reader.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-attempt-reader).
