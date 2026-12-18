@@ -1,0 +1,31 @@
+{
+  "changed-source": {
+    "exit": 1,
+    "stdout": "step trial: not recorded: partial or inconsistent shared receipt\n",
+    "stderr": "",
+    "ledger_written": false
+  },
+  "missing-effect": {
+    "exit": 1,
+    "stdout": "step trial: not recorded: invocation mismatch\n",
+    "stderr": "",
+    "ledger_written": false
+  },
+  "mixed-attempt": {
+    "exit": 1,
+    "stdout": "step trial: not recorded: partial or inconsistent shared receipt\n",
+    "stderr": "",
+    "ledger_written": false
+  },
+  "unknown-version": {
+    "exit": 1,
+    "stdout": "step trial: not recorded: missing invocation\n",
+    "stderr": "",
+    "ledger_written": false
+  },
+  "restored": {
+    "exit": 0,
+    "stdout": "step trial: recorded as accepted\n",
+    "stderr": ""
+  }
+}

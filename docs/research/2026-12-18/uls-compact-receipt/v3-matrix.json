@@ -1,0 +1,74 @@
+{
+  "record-clean": {
+    "legacy": {
+      "exit": 0,
+      "stdout": "step trial: recorded already\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 0,
+      "stdout": "step trial: recorded already\n",
+      "stderr": ""
+    }
+  },
+  "guard-clean": {
+    "legacy": {
+      "exit": 0,
+      "stdout": "main: accepted\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 0,
+      "stdout": "main: accepted\n",
+      "stderr": ""
+    }
+  },
+  "changed-evidence": {
+    "legacy": {
+      "exit": 1,
+      "stdout": "main: refused: observation receipt or digest mismatch\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 1,
+      "stdout": "main: refused: observation receipt or digest mismatch\n",
+      "stderr": ""
+    }
+  },
+  "missing-evidence": {
+    "legacy": {
+      "exit": 1,
+      "stdout": "main: refused: missing committed evidence\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 1,
+      "stdout": "main: refused: missing committed evidence\n",
+      "stderr": ""
+    }
+  },
+  "changed-verdict": {
+    "legacy": {
+      "exit": 1,
+      "stdout": "main: refused: verdict differs from the selected check\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 1,
+      "stdout": "main: refused: verdict differs from the selected check\n",
+      "stderr": ""
+    }
+  },
+  "changed-source": {
+    "legacy": {
+      "exit": 1,
+      "stdout": "main: refused: more_itertools/__init__.py changed after the verdict was written\n",
+      "stderr": ""
+    },
+    "core": {
+      "exit": 1,
+      "stdout": "main: refused: more_itertools/__init__.py changed after the verdict was written\n",
+      "stderr": ""
+    }
+  }
+}

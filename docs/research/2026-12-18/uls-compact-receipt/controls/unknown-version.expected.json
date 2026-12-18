@@ -1,0 +1,10 @@
+{
+  "run": "a621f002ed6adec710ac07262171ca84c2611fcfe15d68f68040315288c4ce27",
+  "checked_on": "2026-12-18",
+  "step": "trial",
+  "candidate": "bc58c51b8a819df84c81d839dccae88242f77afc",
+  "plan_sha256": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+  "prior_refusal": null,
+  "status": "observed",
+  "verdict_sha256": "e0b8716a50d5de4731cd63cd18cd4ae497ad0bf3ac0194d9055a8bdfaa8af2bf"
+}

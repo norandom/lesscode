@@ -1,0 +1,76 @@
+--- R341/invocation.rs
++++ R365/invocation.rs
+@@ -115,9 +115,38 @@
+     Ok(files)
+ }
+
+-pub fn validate(rule:&Value,run:&Value,obs:&Value,expected:&str,o:&Contract,files:&Value)->Result<(),String>{
++fn shared(rule:&Value, run:&Value, obs:&Value, files:&Value, language:&str)->Value {
++    let mut open=Vec::new();
++    let mut sides=serde_json::Map::new();
++    for side in ["base","step"] {
++        let x=&obs[side];
++        if x["complete"]!=true {open.push(json!({"side":side,"kind":"mutation-incomplete"}));}
++        let calls=&x["calls"];
++        let mut references=Vec::new();
++        for index in 0..2 {
++            let effects=&calls[index]["events"];
++            let loaded=&calls[index]["loaded"];
++            if !effects.is_array() || !loaded.as_object().is_some_and(|m|!m.is_empty()) {
++                open.push(json!({"side":side,"call":index,"kind":"effect-or-load-missing"}));
++            }
++            references.push(json!({
++                "effects":format!("/{side}/calls/{index}/events"),
++                "effects_sha256":sha(effects.to_string().as_bytes()),
++                "loaded":format!("/{side}/calls/{index}/loaded"),
++                "loaded_sha256":sha(loaded.to_string().as_bytes())
++            }));
++        }
++        sides.insert(side.into(),json!({"source":if side=="base"{&rule["files"]}else{files},
++            "test":x["tests"],"calls":format!("/{side}/calls"),"references":references}));
++    }
++    json!({"schema":"uls-shared-v2","language":language,"run":run,"sides":sides,
++        "status":if open.is_empty(){"complete"}else{"partial"},"open":open})
++}
++
++pub fn validate(rule:&Value,run:&Value,obs:&Value,expected:&str,o:&Contract,files:&Value,language:&str)->Result<(),String>{
+     require(obs["policy"]==json!(o.reviewed),"wrong policy")?;
+-    require(obs["receipt"]=="invocation-v3" && obs["plan"]==rule["plan"]
++    require(matches!(obs["receipt"].as_str(),Some("invocation-v3"|"invocation-v4"))
++        && obs["plan"]==rule["plan"]
+         && run.is_string() && obs["run"]==*run,"missing invocation")?;
+     let f=&obs["repair"];
+     require(f["plan"]==rule["plan"] && f["op"]==rule["op"] && f["expected"]==expected
+@@ -137,6 +166,21 @@
+             }
+         }
+         unresolved |= x["complete"]!=true;
++    }
++    if obs["receipt"]=="invocation-v4" {
++        let made=shared(rule,run,obs,files,language);
++        require(obs["shared"]==made && made["status"]=="complete" && made["open"]==json!([]),
++            "partial or inconsistent shared receipt")?;
++        for side in ["base","step"] {
++            for reference in made["sides"][side]["references"].as_array().ok_or("missing references")? {
++                for key in ["effects","loaded"] {
++                    let pointer=reference[key].as_str().ok_or("missing pointer")?;
++                    let value=obs.pointer(pointer).ok_or("missing referenced observation")?;
++                    require(reference[format!("{key}_sha256")]==sha(value.to_string().as_bytes()),
++                        "changed referenced observation")?;
++                }
++            }
++        }
+     }
+     require(!unresolved,"required mutation unresolved")
+ }
+@@ -162,7 +206,9 @@
+             "pack":r["pack_sha256"],"config":r["config_sha256"],"tests":r["test_files_sha256"],
+             "calls":w["collection"]});
+     }
+-    let result=validate(rule,&json!(v.run),&obs,&expected,contract,&files);
++    obs["receipt"]=json!("invocation-v4");
++    obs["shared"]=shared(rule,&json!(v.run),&obs,&files,&c.declaration.language);
++    let result=validate(rule,&json!(v.run),&obs,&expected,contract,&files,&c.declaration.language);
+     let passed=result.is_ok();
+     match result{
+         Ok(())=>v.pass("invocation","both invocations and repair verified"),

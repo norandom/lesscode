@@ -1045,6 +1045,16 @@ and duplicated events. Original-distribution scope, independent effect
 selection, partial-state transfer, four other languages and replacement
 cost remain open. The feature gate remains revise.
 
+## Compact shared receipt
+
+Group 283 · Bounded Python receipt compression supported · 2026-12-18.
+[R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
+reduced the adapted Python v4 evidence by 11,382 bytes while preserving
+ordinary record/guard, four altered-record refusals and six v3 reader
+decisions. It remains 2,596 bytes above v3 and adds 50 Rust lines while
+removing no prior code. Original full-distribution scope, four-language
+transfer and net replacement remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
