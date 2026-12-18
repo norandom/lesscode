@@ -36,3 +36,10 @@ One diagnosed apparatus correction. Stop the affected claim on a
 hash mismatch, missing package context, ambiguous role or changed
 snapshot. Retain all negative rows and continue independent targets.
 Report support lines, bytes, omitted files and cleanup.
+
+## Scanner correction at 11:58 UTC
+
+The first Rust declaration pattern required a parenthesis directly
+after the method name. The real try_push_str has a generic lifetime
+parameter. Preserve the empty first result. Correct only that pattern
+and rescan the already verified Rust files. No extraction retry.

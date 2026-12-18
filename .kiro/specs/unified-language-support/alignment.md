@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Full-distribution selection · 2026-12-18.** [R347](prototype-gate.md#full-distribution-inventory)
+found three unique textual declarations, TypeScript and Java
+ambiguity, a missing Java build root and a Rust dual-role file.
+The ordinary scope selector remains provisional.
+
 **Generated early observation · 2026-12-18.**
 [R346](prototype-gate.md#generated-early-observation) emitted and
 bound the Java outcome check. Two exact mutants failed early.

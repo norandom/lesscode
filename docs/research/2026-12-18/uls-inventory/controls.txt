@@ -1,0 +1,55 @@
+{
+  "py": {
+    "manifest": "pyproject.toml",
+    "test": "tests/__init__.py",
+    "manifest_change": true,
+    "test_change": true,
+    "missing_manifest": true,
+    "original_candidates": 1,
+    "copied_candidate_ambiguous": true
+  },
+  "js": {
+    "manifest": "package.json",
+    "test": "index.test-d.ts",
+    "manifest_change": true,
+    "test_change": true,
+    "missing_manifest": true,
+    "original_candidates": 1,
+    "copied_candidate_ambiguous": true
+  },
+  "ts": {
+    "manifest": "package.json",
+    "test": "src/test/arraysTest.ts",
+    "manifest_change": true,
+    "test_change": true,
+    "missing_manifest": true,
+    "original_candidates": 2,
+    "copied_candidate_ambiguous": false
+  },
+  "java-src": {
+    "manifest": "META-INF/maven/org.apache.commons/commons-collections4/pom.xml",
+    "test": null,
+    "manifest_change": true,
+    "test_change": false,
+    "missing_manifest": true,
+    "original_candidates": 77,
+    "copied_candidate_ambiguous": false
+  },
+  "rs": {
+    "manifest": "Cargo.toml",
+    "test": "tests/borsh.rs",
+    "manifest_change": true,
+    "test_change": true,
+    "missing_manifest": true,
+    "original_candidates": 1,
+    "copied_candidate_ambiguous": true
+  },
+  "nested_control": {
+    "manifests": [
+      "package.json",
+      "packages/inner/package.json"
+    ],
+    "distinct": true,
+    "synthetic": true
+  }
+}

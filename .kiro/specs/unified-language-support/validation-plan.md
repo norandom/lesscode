@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Full-distribution inventory
+
+**Group 265 · Revise · 2026-12-18.** [R347](prototype-gate.md#full-distribution-inventory)
+verified 869 files in six pinned distributions. Three languages
+had one requested declaration. TypeScript had two and Java had 77
+textual candidates. The Java jars lacked a build root. The role
+scanner missed Rust tests in a source file, and change controls
+selected unrelated tests. This is feasibility evidence, not an
+ordinary project selection path.
+
 ## Generated early observation
 
 **Group 264 · Bounded feasibility complete · 2026-12-18.**

@@ -1,0 +1,533 @@
+{
+  "java-src": {
+    "files": 332,
+    "bytes": 2571508,
+    "snapshot": "add7d40b345c1a4f575891694aa3b89a74d1b9fc461c77c5e9909db4e6790e57",
+    "manifests": [
+      "META-INF/maven/org.apache.commons/commons-collections4/pom.xml"
+    ],
+    "tests": 0,
+    "test_examples": [],
+    "generated": 0,
+    "tooling": 0,
+    "methods": [
+      [
+        "org/apache/commons/collections4/Bag.java",
+        78,
+        "boolean add(E object);"
+      ],
+      [
+        "org/apache/commons/collections4/Bag.java",
+        92,
+        "boolean add(E object, int nCopies);"
+      ],
+      [
+        "org/apache/commons/collections4/MultiSet.java",
+        74,
+        "boolean add(E object);"
+      ],
+      [
+        "org/apache/commons/collections4/bag/AbstractBagDecorator.java",
+        85,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/AbstractMapBag.java",
+        251,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/AbstractMapBag.java",
+        263,
+        "public boolean add(final E object, final int nCopies) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/CollectionBag.java",
+        132,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/CollectionBag.java",
+        237,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/CollectionSortedBag.java",
+        103,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/CollectionSortedBag.java",
+        161,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/PredicatedBag.java",
+        108,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/SynchronizedBag.java",
+        107,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/TransformedBag.java",
+        140,
+        "public boolean add(final E object, final int nCopies) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/TreeBag.java",
+        89,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/UnmodifiableBag.java",
+        115,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/UnmodifiableBag.java",
+        154,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/UnmodifiableSortedBag.java",
+        112,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/bag/UnmodifiableSortedBag.java",
+        151,
+        "public boolean add(final E object, final int count) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/AbstractCollectionDecorator.java",
+        112,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/CompositeCollection.java",
+        226,
+        "public boolean add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/CompositeCollection.java",
+        482,
+        "boolean add(CompositeCollection<E> composite, List<Collection<E>> collections, E obj);"
+      ],
+      [
+        "org/apache/commons/collections4/collection/IndexedCollection.java",
+        123,
+        "public boolean add(final C object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/PredicatedCollection.java",
+        160,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/SynchronizedCollection.java",
+        111,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/TransformedCollection.java",
+        147,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/UnmodifiableBoundedCollection.java",
+        126,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/collection/UnmodifiableCollection.java",
+        84,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/comparators/FixedOrderComparator.java",
+        185,
+        "public boolean add(final T obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/AbstractEmptyIterator.java",
+        59,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/AbstractListIteratorDecorator.java",
+        109,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/ArrayListIterator.java",
+        169,
+        "public void add(final Object o) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/FilterListIterator.java",
+        119,
+        "public void add(final E o) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/ListIteratorWrapper.java",
+        96,
+        "public void add(final E obj) throws UnsupportedOperationException {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/LoopingListIterator.java",
+        221,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/ObjectArrayListIterator.java",
+        160,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/ReverseListIterator.java",
+        166,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/SingletonListIterator.java",
+        153,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/iterators/UnmodifiableListIterator.java",
+        110,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractLinkedList.java",
+        219,
+        "public boolean add(final E value) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractLinkedList.java",
+        225,
+        "public void add(final int index, final E value) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractLinkedList.java",
+        912,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractLinkedList.java",
+        952,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractLinkedList.java",
+        1010,
+        "public void add(final int index, final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/AbstractListDecorator.java",
+        81,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/CursorableLinkedList.java",
+        463,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/CursorableLinkedList.java",
+        616,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/FixedSizeList.java",
+        81,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/FixedSizeList.java",
+        86,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/FixedSizeList.java",
+        186,
+        "public void add(final Object object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/GrowthList.java",
+        126,
+        "public void add(final int index, final E element) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/PredicatedList.java",
+        134,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/PredicatedList.java",
+        184,
+        "public void add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/SetUniqueList.java",
+        129,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/SetUniqueList.java",
+        152,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/SetUniqueList.java",
+        424,
+        "public void add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/TransformedList.java",
+        153,
+        "public void add(final int index, E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/TransformedList.java",
+        201,
+        "public void add(E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/TreeList.java",
+        204,
+        "public void add(final int index, final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/TreeList.java",
+        1123,
+        "public void add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/UnmodifiableList.java",
+        84,
+        "public boolean add(final Object object) {"
+      ],
+      [
+        "org/apache/commons/collections4/list/UnmodifiableList.java",
+        133,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/map/UnmodifiableEntrySet.java",
+        78,
+        "public boolean add(final Map.Entry<K, V> object) {"
+      ],
+      [
+        "org/apache/commons/collections4/multimap/AbstractListValuedMap.java",
+        122,
+        "public void add(final int index, final V value) {"
+      ],
+      [
+        "org/apache/commons/collections4/multimap/AbstractListValuedMap.java",
+        236,
+        "public void add(final V value) {"
+      ],
+      [
+        "org/apache/commons/collections4/multimap/AbstractMultiValuedMap.java",
+        418,
+        "public boolean add(final V value) {"
+      ],
+      [
+        "org/apache/commons/collections4/multiset/AbstractMultiSet.java",
+        184,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/multiset/UnmodifiableMultiSet.java",
+        111,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        237,
+        "public boolean add(final E element) {"
+      ],
+      [
+        "org/apache/commons/collections4/queue/UnmodifiableQueue.java",
+        109,
+        "public boolean add(final Object object) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/CompositeSet.java",
+        223,
+        "public boolean add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/CompositeSet.java",
+        502,
+        "boolean add(CompositeSet<E> composite, List<Set<E>> sets, E obj);"
+      ],
+      [
+        "org/apache/commons/collections4/set/ListOrderedSet.java",
+        199,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/ListOrderedSet.java",
+        323,
+        "public void add(final int index, final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/MapBackedSet.java",
+        126,
+        "public boolean add(final E obj) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/UnmodifiableNavigableSet.java",
+        80,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/UnmodifiableSet.java",
+        83,
+        "public boolean add(final E object) {"
+      ],
+      [
+        "org/apache/commons/collections4/set/UnmodifiableSortedSet.java",
+        83,
+        "public boolean add(final E object) {"
+      ]
+    ]
+  },
+  "java-test": {
+    "files": 402,
+    "bytes": 1987409,
+    "snapshot": "19ccc6d272a205c83069aa770d5abfad0bfdaefdd38cc84a060306affdb5a237",
+    "manifests": [
+      "META-INF/maven/org.apache.commons/commons-collections4/pom.xml"
+    ],
+    "tests": 212,
+    "test_examples": [
+      "org/apache/commons/collections4/AbstractArrayListTest.java",
+      "org/apache/commons/collections4/AbstractLinkedListTest.java",
+      "org/apache/commons/collections4/AbstractObjectTest.java",
+      "org/apache/commons/collections4/AbstractTreeMapTest.java",
+      "org/apache/commons/collections4/ArrayStackTest.java",
+      "org/apache/commons/collections4/BagUtilsTest.java",
+      "org/apache/commons/collections4/BulkTest.java",
+      "org/apache/commons/collections4/ClosureUtilsTest.java",
+      "org/apache/commons/collections4/CollectionUtilsTest.java",
+      "org/apache/commons/collections4/ComparatorUtilsTest.java",
+      "org/apache/commons/collections4/EnumerationUtilsTest.java",
+      "org/apache/commons/collections4/FactoryUtilsTest.java"
+    ],
+    "generated": 0,
+    "tooling": 0,
+    "methods": []
+  },
+  "js": {
+    "files": 13,
+    "bytes": 9365,
+    "snapshot": "d3320c26686b6c4b1693a71a0293e273c852115ef9be0159b6747f1ef5b12b45",
+    "manifests": [
+      "package.json"
+    ],
+    "tests": 2,
+    "test_examples": [
+      "index.test-d.ts",
+      "test.js"
+    ],
+    "generated": 0,
+    "tooling": 2,
+    "methods": [
+      [
+        "index.js",
+        24,
+        "enqueue(value) {"
+      ]
+    ]
+  },
+  "py": {
+    "files": 38,
+    "bytes": 589207,
+    "snapshot": "e7af726e75b60089689d82b767db24096e6d81c1168cd9ce17ecbaf8e79a3b44",
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "tests": 3,
+    "test_examples": [
+      "tests/__init__.py",
+      "tests/test_more.py",
+      "tests/test_recipes.py"
+    ],
+    "generated": 0,
+    "tooling": 4,
+    "methods": [
+      [
+        "more_itertools/more.py",
+        2941,
+        "def relative_seek(self, count):"
+      ]
+    ]
+  },
+  "rs": {
+    "files": 21,
+    "bytes": 126479,
+    "snapshot": "aba8568cbb8a899973c66f037a02f466cc88f36a6517606c88bb2a435897150b",
+    "manifests": [
+      "Cargo.toml"
+    ],
+    "tests": 3,
+    "test_examples": [
+      "tests/borsh.rs",
+      "tests/serde.rs",
+      "tests/tests.rs"
+    ],
+    "generated": 0,
+    "tooling": 1,
+    "methods": [
+      [
+        "src/array_string.rs",
+        284,
+        "pub fn try_push_str<'a>(&mut self, s: &'a str) -> Result<(), CapacityError<&'a str>> {"
+      ]
+    ]
+  },
+  "ts": {
+    "files": 63,
+    "bytes": 763288,
+    "snapshot": "d7a397d5cf133ad953b045e29b5c5d7067b979a2833c011dcff3d4f9131ca928",
+    "manifests": [
+      "package.json",
+      "tsconfig.json"
+    ],
+    "tests": 15,
+    "test_examples": [
+      "src/test/arraysTest.ts",
+      "src/test/bagTest.ts",
+      "src/test/bsTreeKVTest.ts",
+      "src/test/bsTreeTest.ts",
+      "src/test/dictionaryTest.ts",
+      "src/test/factoryDictionaryTest.ts",
+      "src/test/heapTest.ts",
+      "src/test/linkedListTest.ts",
+      "src/test/multiDictionaryTest.ts",
+      "src/test/multiRootTreeTest.ts",
+      "src/test/priorityQueueTest.ts",
+      "src/test/queueTest.ts"
+    ],
+    "generated": 0,
+    "tooling": 0,
+    "methods": [
+      [
+        "src/lib/PriorityQueue.ts",
+        58,
+        "dequeue(): T | undefined {"
+      ],
+      [
+        "src/lib/Queue.ts",
+        45,
+        "dequeue(): T | undefined {"
+      ]
+    ]
+  }
+}

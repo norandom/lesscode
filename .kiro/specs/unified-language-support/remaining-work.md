@@ -2,11 +2,11 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Native replay and reader checks are complete.**
-After [group 260](../../task_260_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The bounded post-error observation bundle is complete.**
+After [group 265](../../task_265_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [follow-up bundles](#follow-up-bundles). Their shared
-decision concerns [post-error observation](#post-error-observation).
+next decision concerns full-distribution [scope selection](#follow-up-bundles).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
@@ -64,6 +64,10 @@ Reuse the [capability matrix](validation-plan.md#group-review--2026-12-16)
 and [selection rules](design.md#selection-and-compatibility). Preserve
 the [planning cost finding](validation-plan.md#planning-comparison).
 A.3 can advance for any target whose inputs have already been reviewed.
+[R347](prototype-gate.md#full-distribution-inventory) found unique textual
+declarations for Python, JavaScript and Rust on full distributions.
+TypeScript and Java require explicit alternatives. Java lacks a
+project build root. Filename-only role selection missed Rust tests.
 
 ### B · Language evidence
 
