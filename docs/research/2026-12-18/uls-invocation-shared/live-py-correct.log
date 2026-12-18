@@ -1,0 +1,16 @@
+py missing 3 2.089
+b'error: missing protected predecessor, restore reviewed history and recheck\n'
+missing incomplete 307
+py ambiguous 3 2.06
+b'error: ambiguous predecessor, review a single repair parent\n'
+ambiguous incomplete 0
+py repair 0 133.989
+b' tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/py/repair/historical/step-run/first-run-w1-1.log); trying once more when no other copy is in its first run\n'
+repair observed 34000
+py 0 observed []
+py record 0 0.065
+py guard 0 0.034
+py fresh-record 1 0.061
+py fresh-guard 1 0.041
+py stale-record 1 0.061
+py stale-guard 1 0.023

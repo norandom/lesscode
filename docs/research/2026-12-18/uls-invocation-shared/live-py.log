@@ -1,0 +1,28 @@
+py missing 3 0.115
+b'error: observer differs from review\n'
+missing incomplete 204
+py ambiguous 3 0.105
+b'error: observer differs from review\n'
+ambiguous incomplete 0
+py repair 3 0.105
+b'error: observer differs from review\n'
+repair incomplete 0
+Traceback (most recent call last):
+  File "/kit/live.py", line 156, in <module>
+    try:main()
+        ^^^^^^
+  File "/kit/live.py", line 154, in main
+    publish()
+  File "/kit/live.py", line 117, in publish
+    r=read(d/'repair.verdict.json')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/common.py", line 8, in read
+    def read(p): return json.loads(p.read_bytes())
+                                   ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/trial/logs/py/repair.verdict.json'

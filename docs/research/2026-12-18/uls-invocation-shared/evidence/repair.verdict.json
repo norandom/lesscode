@@ -1,0 +1,133 @@
+{
+  "receipt": "trial-observed-verdict-v1",
+  "observation_sha256": "9d2c4fd0ebc6c6236a83291fb4d4c7b59270b676c806ddd4b74ada32b8105059",
+  "collection_plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+  "repair": {
+    "actual": "[\"'2'\", \"'4'\", \"'1'\", \"'1'\", \"'0'\"]",
+    "base": "8842614e64e8f9c1c30228203fe09c19aff9c1f0",
+    "candidate": "cb2539af32325d7964e3b3d77d87d378f9b16759",
+    "events": [
+      "SITE_IN_0",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "SITE_OUT_0",
+      "SITE_IN_1",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "SITE_OUT_1",
+      "SITE_IN_2",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "SITE_OUT_2",
+      "SITE_IN_3",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "SITE_OUT_3",
+      "SITE_IN_4",
+      "ULS-4933aa2a6d31d4b0-2941-4",
+      "SITE_OUT_4"
+    ],
+    "expected": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]\n",
+    "input": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+    "op": "more_itertools/more.py",
+    "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+    "receipt": "4e01f0aef9eb424418cacd6cf90e4720621d35383c2abb2a5b90222245686d10",
+    "run": "d7c8a487fa0d699e82a5e506883dc5ad9aabba0b5b01368cd5dca430e627f524",
+    "source": "cee16b8d8e819d6842f6fa46e59719de489fc64aabb44d0727376038dc3fdf92"
+  },
+  "run": "aacc8b02c7c11001112386910539b537b5c9add7a9ef209493a41042a40f71a2",
+  "step": "trial",
+  "spec": "trial",
+  "base": "8842614e64e8f9c1c30228203fe09c19aff9c1f0",
+  "revision": "bc58c51b8a819df84c81d839dccae88242f77afc",
+  "hashes": {
+    "scope": {
+      "more_itertools/__init__.py": "583fb5745782d6dafd394e9cd1907130f90746a1",
+      "more_itertools/more.py": "fac80a0977fd37ec6bfb7e99e146b90e64160c6d",
+      "more_itertools/recipes.py": "67f76fa899efd6a85f15c25a8f41cdfa47c3897e"
+    },
+    "tests": "dc929a28fb15898a7d1f1ed7a0c2d3808e45965192e8f5df6a0ab65292df6035",
+    "declaration": "24dff8cd4b1c0923287751232ccc8899567f43c3"
+  },
+  "checks": [
+    {
+      "name": "declaration and revisions",
+      "result": "pass",
+      "detail": "base 8842614, step bc58c51"
+    },
+    {
+      "name": "changes stay in scope",
+      "result": "pass",
+      "detail": "only scope, tests and the step's own files change"
+    },
+    {
+      "name": "pins apart from the change",
+      "result": "pass",
+      "detail": "no commit changes tests and code under test together"
+    },
+    {
+      "name": "size",
+      "result": "pass",
+      "detail": "within the declared growth"
+    },
+    {
+      "name": "state frame",
+      "result": "pass",
+      "detail": "no state write outside the declared frame, or none declared"
+    },
+    {
+      "name": "tests and fault runs",
+      "result": "pass",
+      "detail": "the project's tests pass on the base and on the step"
+    },
+    {
+      "name": "planted faults",
+      "result": "pass",
+      "detail": "in no function are more faults unnoticed after the step than before"
+    },
+    {
+      "name": "invocation",
+      "result": "pass",
+      "detail": "both invocations and repair verified"
+    }
+  ],
+  "functions_run": {
+    "more_itertools/__init__.py": [],
+    "more_itertools/more.py": [
+      "relative_seek"
+    ],
+    "more_itertools/recipes.py": []
+  },
+  "functions": [
+    {
+      "file": "more_itertools/more.py",
+      "function": "relative_seek",
+      "before": {
+        "noticed": 4,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "after": {
+        "noticed": 4,
+        "unnoticed": 1,
+        "other": 0
+      },
+      "unnoticed_before": [
+        "#5 line 2945 arg_swap@2945:22"
+      ],
+      "unnoticed_after": [
+        "#5 line 2945 arg_swap@2945:22"
+      ]
+    }
+  ],
+  "unmatched_functions": [],
+  "size": {
+    "tokens": [
+      15648,
+      15648
+    ],
+    "nodes": [
+      15320,
+      15320
+    ]
+  },
+  "result": "accepted",
+  "reasons": []
+}

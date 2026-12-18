@@ -1,0 +1,276 @@
+{
+  "run": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93",
+  "receipt": "trial-observation-v1",
+  "provisional": true,
+  "step": "trial",
+  "spec": "trial",
+  "base": "8842614e64e8f9c1c30228203fe09c19aff9c1f0",
+  "revision": "bc58c51b8a819df84c81d839dccae88242f77afc",
+  "hashes": {
+    "scope": {
+      "more_itertools/__init__.py": "583fb5745782d6dafd394e9cd1907130f90746a1",
+      "more_itertools/more.py": "fac80a0977fd37ec6bfb7e99e146b90e64160c6d",
+      "more_itertools/recipes.py": "67f76fa899efd6a85f15c25a8f41cdfa47c3897e"
+    },
+    "tests": "dc929a28fb15898a7d1f1ed7a0c2d3808e45965192e8f5df6a0ab65292df6035",
+    "declaration": "24dff8cd4b1c0923287751232ccc8899567f43c3"
+  },
+  "criteria": [
+    {
+      "observation": {
+        "base": {
+          "calls": [
+            {
+              "actual": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "events": [
+                "SITE_IN_0",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_0",
+                "SITE_IN_1",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_1",
+                "SITE_IN_2",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_2",
+                "SITE_IN_3",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_3",
+                "SITE_IN_4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_4"
+              ],
+              "exit": 0,
+              "files": {
+                "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+                "tests/test_more.py": "b71aaccd8a4992d8b1d7a39c1d8b88377148747f99567c68dcce0ea40adbd216"
+              },
+              "id": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93-base-open-0",
+              "loaded": {
+                "more_itertools/more.py": "b68642e3aaed5374b75b30c21e6e55234ec838deec73b13b9f21434d429b39b7",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "observed": {
+                "more_itertools/more.py": "b68642e3aaed5374b75b30c21e6e55234ec838deec73b13b9f21434d429b39b7",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "ok": true,
+              "output": "7f8939b4e7c4046e2e8779d30403ef52ca2777f5caacbae39e6a6655cfc0f011",
+              "phase": "open",
+              "pid": 1860,
+              "plain": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+              "seconds": [
+                1.848775408,
+                1.807469235,
+                1.969563488
+              ]
+            },
+            {
+              "actual": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "events": [
+                "SITE_IN_0",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_0",
+                "SITE_IN_1",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_1",
+                "SITE_IN_2",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_2",
+                "SITE_IN_3",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_3",
+                "SITE_IN_4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_4"
+              ],
+              "exit": 0,
+              "files": {
+                "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+                "tests/test_more.py": "b71aaccd8a4992d8b1d7a39c1d8b88377148747f99567c68dcce0ea40adbd216"
+              },
+              "id": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93-base-close-1",
+              "loaded": {
+                "more_itertools/more.py": "b68642e3aaed5374b75b30c21e6e55234ec838deec73b13b9f21434d429b39b7",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "observed": {
+                "more_itertools/more.py": "b68642e3aaed5374b75b30c21e6e55234ec838deec73b13b9f21434d429b39b7",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "ok": true,
+              "output": "a3f2261ef9e134dc244ad7398cc17f5d281370b5421826614f27ea178f68c0a5",
+              "phase": "close",
+              "pid": 1972,
+              "plain": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+              "seconds": [
+                1.807591351,
+                1.907764747,
+                2.049864964
+              ]
+            }
+          ],
+          "complete": true,
+          "config": "519d15615dce9f872122464eb8d421295333252817c8668c30fa42060b32c141",
+          "counts": {
+            "killed": 4,
+            "survived": 1
+          },
+          "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+          "sha256": "5c3cef6b143709143a0b16bb2065df16f18928b09d82be8778757dd18a70df0f",
+          "tests": "9e005e22878cfbf5425b7925f52a2682fc7f2744aa7a30a6894dd74267ead05d"
+        },
+        "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+        "policy": "60bfd62c5a1d591230eb75a85dc60a12184520d82afeb0636b39832fb4aed71e",
+        "receipt": "invocation-v3",
+        "repair": {
+          "actual": "[\"'2'\", \"'4'\", \"'1'\", \"'1'\", \"'0'\"]",
+          "base": "8842614e64e8f9c1c30228203fe09c19aff9c1f0",
+          "candidate": "cb2539af32325d7964e3b3d77d87d378f9b16759",
+          "events": [
+            "SITE_IN_0",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "SITE_OUT_0",
+            "SITE_IN_1",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "SITE_OUT_1",
+            "SITE_IN_2",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "SITE_OUT_2",
+            "SITE_IN_3",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "SITE_OUT_3",
+            "SITE_IN_4",
+            "ULS-4933aa2a6d31d4b0-2941-4",
+            "SITE_OUT_4"
+          ],
+          "expected": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]\n",
+          "input": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+          "op": "more_itertools/more.py",
+          "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+          "receipt": "c9acbbcb069b5bb3b8198833c32ca4544ccd9458a5b5380c64ac8a0817f466ff",
+          "run": "1190402adfb6d279b9afdb94f1ec94ec69b2bdc228da2325075e5f90914f780b",
+          "source": "cee16b8d8e819d6842f6fa46e59719de489fc64aabb44d0727376038dc3fdf92"
+        },
+        "run": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93",
+        "step": {
+          "calls": [
+            {
+              "actual": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "events": [
+                "SITE_IN_0",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_0",
+                "SITE_IN_1",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_1",
+                "SITE_IN_2",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_2",
+                "SITE_IN_3",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_3",
+                "SITE_IN_4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_4"
+              ],
+              "exit": 0,
+              "files": {
+                "more_itertools/more.py": "a933d666c49008b45c7ae9a221403e3fca5e424d24fe29bd93071e979c0952b8",
+                "tests/test_more.py": "b71aaccd8a4992d8b1d7a39c1d8b88377148747f99567c68dcce0ea40adbd216"
+              },
+              "id": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93-step-open-0",
+              "loaded": {
+                "more_itertools/more.py": "12fa16e5ff2c5b907c2a7425f10380f353b015bb42c80f1c01961626cf398d99",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "observed": {
+                "more_itertools/more.py": "12fa16e5ff2c5b907c2a7425f10380f353b015bb42c80f1c01961626cf398d99",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "ok": true,
+              "output": "f8b0d6a6bf41729cf581ae00ba88509307cf4bd803ad0a570f62eb70cbe14232",
+              "phase": "open",
+              "pid": 2013,
+              "plain": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+              "seconds": [
+                1.887671832,
+                1.847363988,
+                2.00950263
+              ]
+            },
+            {
+              "actual": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "events": [
+                "SITE_IN_0",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_0",
+                "SITE_IN_1",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_1",
+                "SITE_IN_2",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_2",
+                "SITE_IN_3",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_3",
+                "SITE_IN_4",
+                "ULS-4933aa2a6d31d4b0-2941-4",
+                "SITE_OUT_4"
+              ],
+              "exit": 0,
+              "files": {
+                "more_itertools/more.py": "a933d666c49008b45c7ae9a221403e3fca5e424d24fe29bd93071e979c0952b8",
+                "tests/test_more.py": "b71aaccd8a4992d8b1d7a39c1d8b88377148747f99567c68dcce0ea40adbd216"
+              },
+              "id": "c3a97b9ef735e8bd0cc212fb46374140bb72edba45c139d16123f01997a6db93-step-close-1",
+              "loaded": {
+                "more_itertools/more.py": "12fa16e5ff2c5b907c2a7425f10380f353b015bb42c80f1c01961626cf398d99",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "observed": {
+                "more_itertools/more.py": "12fa16e5ff2c5b907c2a7425f10380f353b015bb42c80f1c01961626cf398d99",
+                "tests/test_more.py": "7d6d0b73b5b65ef8cb35aa97494881e175a1e70b947778bf21031350806704f5"
+              },
+              "ok": true,
+              "output": "e0af74f9c923a6245c1d662b09926382193f567459a6dbeac45a03b95dea1da9",
+              "phase": "close",
+              "pid": 2128,
+              "plain": "[\"'2'\", \"'4'\", \"'0'\", \"'1'\", \"'0'\"]",
+              "plan": "48564700dc5905c8892f3172621ab12fc9becc24b8e1972368f790c138363833",
+              "seconds": [
+                1.807324562,
+                1.827558501,
+                1.969514114
+              ]
+            }
+          ],
+          "complete": true,
+          "config": "95397ef97a6dfc3217c1276a0b2497201769a6a53f71f99e4e6db93b0c40f4df",
+          "counts": {
+            "killed": 4,
+            "survived": 1
+          },
+          "pack": "5875c6ac8a24e219ce7e2a9f0887ac96183da3a7166ca378d140d7fe58116ed7",
+          "sha256": "c8cbad3d8abba5ef9bbfb92624517dab72c1239a0b2dd492f3d621f1129f4b53",
+          "tests": "9e005e22878cfbf5425b7925f52a2682fc7f2744aa7a30a6894dd74267ead05d"
+        }
+      },
+      "id": "state",
+      "command": [
+        "python3",
+        "-B",
+        "/kit/observe.py"
+      ],
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

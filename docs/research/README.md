@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R363 Shared receipt integration (2026-12-18)
+## Latest · R364 Python versioned receipt (2026-12-18)
+
+The [bounded invocation and reader prototype](2026-12-18/33-python-versioned-receipt.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-versioned-receipt).
+
+## R363 Shared receipt integration (2026-12-18)
 
 The [stopped integration trial](2026-12-18/32-shared-receipt-integration.md)
 informs the [A/B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-receipt-integration).

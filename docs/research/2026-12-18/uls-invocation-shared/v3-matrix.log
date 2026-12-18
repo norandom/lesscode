@@ -1,0 +1,8 @@
+record-clean {'legacy': {'exit': 0, 'stdout': 'step trial: recorded already\n', 'stderr': ''}, 'core': {'exit': 0, 'stdout': 'step trial: recorded already\n', 'stderr': ''}}
+guard-clean {'legacy': {'exit': 0, 'stdout': 'main: accepted\n', 'stderr': ''}, 'core': {'exit': 0, 'stdout': 'main: accepted\n', 'stderr': ''}}
+changed-evidence {'legacy': {'exit': 0, 'stdout': 'main: accepted\n', 'stderr': ''}, 'core': {'exit': 0, 'stdout': 'main: accepted\n', 'stderr': ''}}
+Traceback (most recent call last):
+  File "/trial/v3_matrix.py", line 25, in <module>
+    assert row['core']['exit']==(0 if case.endswith('clean') else 1),case
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: changed-evidence

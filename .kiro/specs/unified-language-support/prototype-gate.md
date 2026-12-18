@@ -1034,6 +1034,17 @@ lacked ordered effects and loaded artifact identity. Retain the owner's
 versioned receipt direction, revise the prototype inputs and contract,
 and keep the feature gate at revise.
 
+## Python versioned receipt
+
+Group 282 · Adapted Python invocation and reader path supported · 2026-12-18.
+[R364](../../../docs/research/2026-12-18/33-python-versioned-receipt.md)
+produced a v4 shared record from actual checked worker calls, passed
+ordinary record and committed guard, refused four rebased altered records,
+and preserved six v3 reader decisions. The new record grew by 13,978 bytes
+and duplicated events. Original-distribution scope, independent effect
+selection, partial-state transfer, four other languages and replacement
+cost remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

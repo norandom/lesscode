@@ -1,0 +1,11 @@
+--- R341/observation.rs
++++ R364/observation.rs
+@@ -89,7 +89,7 @@
+                 if let Some(policy)=&self.reviewed {
+                     super::invocation::current(&d.language,policy,&v["base"])?;
+                 }
+-                return super::invocation::validate(rule,&v["run"],&item["observation"],&expected,self,&files);
++                return super::invocation::validate(rule,&v["run"],&item["observation"],&expected,self,&files,&d.language);
+             }
+             return super::collection::validate(rule,&v["run"],&item["observation"],expected.trim_end_matches('\n'));
+         }

@@ -1,0 +1,11 @@
+# Group 282 · Python versioned shared receipt · 2026-12-18
+
+[R364](../docs/research/2026-12-18/33-python-versioned-receipt.md) passed a bounded v4 producer and ordinary reader path on the adapted, reviewed Python `relative_seek` responsibility. The repair check, `step record` and committed `step guard` accepted. Four altered records were refused after their outer hashes were rebound. Six archived v3 record/guard decisions matched the prior binary on exit and output. Focused nextest passed 17 tests. Both apparatus corrections and the initial failed results are retained.
+
+## Whole assignment review
+
+The owner requested completion of the full five-language spec with minimal interruptions. The [phase](specs/unified-language-support/spec.json) remains provisional design with requirements approved, design unapproved and tasks absent. The [gate](specs/unified-language-support/prototype-gate.md#python-versioned-receipt) remains revise. The v4 record used an adapted Python slice and supplied observer, duplicated 13,978 bytes of events and removed no existing product code. Continue A–D feasibility without per-task prompts: bind the same contract to original full-distribution scope and independent effects; remove duplication; then transfer to JavaScript, TypeScript, Java and Rust, preserving each language's known negative controls. A material new architecture choice is not pending because the owner selected the versioned shared receipt. Design and task approvals remain required after the gate. No production edit or push.
+
+## Verification and storage
+
+The pinned offline Rust binary built, live Python repair and publication passed, four v4 controls refused without ledger writes, six legacy decisions matched, and 17 focused nextest tests passed. Review was inline because Kiro skills are unavailable and subagents were not requested. Kiro CLI status/check reported zero errors and warnings. Home had 241 GiB free. Removed the verified inactive 1,330,056 KiB scratch under `~/.cache/lesscode/uls-invocation-shared-282`. Retained a 39,082,672-byte frozen binary at `~/.cache/lesscode/uls-invocation-shared-282-evidence/core` for replay and about 452 KiB of indexed research evidence, including the Git bundle and private attempt history. Lesscode cache is 1,262,380 KiB, below the 40 GiB limit. Shared `native/target` and other agents' files were preserved.
