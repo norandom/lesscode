@@ -65,3 +65,22 @@ seconds while the same count in smaller lists passed. The driver
 previously collected every named sibling for every node. Stopping at
 the second named child preserved the predicate and the original single
 expression passed in 4.177 seconds. No timeout or budget was raised.
+
+## Linux qualification
+
+[Four Linux exports](linux.json) retain the exit codes and revision
+identities. The first two exports overlapped later builds on the same
+Dagger Cargo target. At 9f35eaba and acdc445b both publication_matrix
+and cost_audit rejected the installed CLI after the build changed. The
+exports finished and their stale follow-up enforcement commands were
+cancelled. The failed jobs grant no verification credit.
+
+Dagger export and check passed on 4f8f4934. After every earlier job
+exited, the full workflow ran again with exclusive use of the target
+on 66784313. Both installed binaries have the same SHA-256. All 25
+checks and the aggregate exit passed. The native suite ran 754 tests
+with 31 skipped under its configuration. The model suite passed 124.
+The installed SG56 lane separately verified 39 file hashes, two
+committed guards, 12 record refusals and eight guard refusals.
+Both optimizer dry runs passed. No Linux result substitutes for
+hosted qualification of a release revision.

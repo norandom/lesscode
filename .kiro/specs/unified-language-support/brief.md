@@ -47,6 +47,8 @@ and where it ran out of evidence.
 The owner approved the complete architecture on 2026-12-18. The
 [phase record](spec.json) records [task plan](tasks.md) approval.
 The [gate](prototype-gate.md#current-disposition) remains at `revise`.
+[Group A](verification/group-a.md) is complete on local main. The
+[release view](release-closure.md) tracks the remaining three groups.
 [Generated probes](prototype-gate.md#native-instrumentation) exposed
 five state faults and supported one local Python publication.
 [Observer checks](prototype-gate.md#observer-references) recovered

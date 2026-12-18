@@ -22,7 +22,8 @@ R365 supported the architecture decision for the demonstrated scope.
 
 **Revise · 2026-12-18.** The [phase record](spec.json) records owner
 approval of requirements, architecture and the [grouped plan](tasks.md).
-The [production gates](#production-group-gates) allow A only.
+Group A passed [structural verification](verification/group-a.md).
+The [production gates](#production-group-gates) keep B–D blocked.
 The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
@@ -52,7 +53,7 @@ remain supplied. A cleanup run cannot stand in for protected repair.
 
 | Group | Verified scope | Remaining boundary |
 | --- | --- | --- |
-| A | [R405](../../../docs/research/2026-12-18/74-required-js-review.md) required review, preserved 16 legacy outcomes and passed 35 focused tests. [R407](../../../docs/research/2026-12-18/76-selection-budgets.md) brought both oversized functions under the original limits with identical CLI results. [R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed native suites on five runners and installed SG56. Linux Dagger failed seven checks on stale locks. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) corrected both locks and passed all six jobs. | The candidate passes platform checks. The owner approved the pinned grammar for A. Keep the environment-supplied review distinct from a native plan. |
+| A | [R405](../../../docs/research/2026-12-18/74-required-js-review.md) required review, preserved 16 legacy outcomes and passed 35 focused tests. [R407](../../../docs/research/2026-12-18/76-selection-budgets.md) brought both oversized functions under the original limits with identical CLI results. [R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed native suites on five runners and installed SG56. Linux Dagger failed seven checks on stale locks. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) corrected both locks and passed all six jobs. | The owner approved the pinned grammar. [A](verification/group-a.md) passed structural verification on local main. Hosted qualification of the eventual release revision belongs to D. |
 | B | [R406](../../../docs/research/2026-12-18/75-original-worker-selection.md) collected actual original-test frames for 28 calls. [R409](../../../docs/research/2026-12-18/78-missed-input-repair.md) measured divergent implementations under one caller in each language. R413 tied both mutation plans to fresh events. | Carry the actual alternatives and protected input through the selected attempts. The research harness still supplies the observer and possible targets. |
 | C | [R408](../../../docs/research/2026-12-18/77-compact-digest-vectors.md) checked digest bytes across languages. R409 caught two missed faults and matched repairs after an intervening failure. | Prove complete and partial current attempts through ordinary check, record and committed guard. No harness history authorizes publication. |
 | D | [R410](../../../docs/research/2026-12-18/79-reviewed-crossing.md) caught all four changed requests behind matching responses. The missing handler was refused with a changed reason, failing the historical audit. | Keep the installed five-language, integrated crossing, SG56, migration, platform and total cost obligations open. |
@@ -61,8 +62,8 @@ The installed baseline already has structural packs and ordinary
 measurement, mutation and configured test execution for **Python,
 TypeScript, Java and Rust**; Python also has bounded discovery. See the
 [capability inventory](alignment.md#starting-point). `Revise` applies
-to the proposed unified end-to-end workflow and independent JavaScript
-support. It does not withdraw those four existing language paths.
+to the proposed unified end-to-end workflow. Independent structural
+JavaScript support is implemented on local main. It does not withdraw those four existing language paths.
 [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
 stopped the finite bundle's **whole-replacement candidate** at the
 read-only Stage 1: the compact receipt had no named production path to
@@ -154,7 +155,7 @@ mechanism change. Keep the feature and release decisions separate.
 
 | Group | Current state | Required evidence to enter production |
 | --- | --- | --- |
-| A | Proceed | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
+| A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
 | B | Blocked | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
 | C | Blocked | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
 | D | Blocked | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |

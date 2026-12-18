@@ -1,0 +1,258 @@
+[
+  {
+    "exit_codes": {
+      "build": 0,
+      "cargo": 0,
+      "clippy": 0,
+      "doctest": 0,
+      "fmt": 0,
+      "help": 0,
+      "model-budgets": 0,
+      "model-clippy": 0,
+      "model-doctest": 0,
+      "model-fmt": 0,
+      "model-test": 0,
+      "nextest": 0,
+      "optimizer-clippy": 0,
+      "optimizer-dry-run-gepa": 0,
+      "optimizer-dry-run-mipro": 0,
+      "optimizer-fmt": 0,
+      "overall": 1,
+      "platform": 0,
+      "rustc": 0,
+      "separation-lock": 0,
+      "separation-model-source": 0,
+      "separation-suites": 0,
+      "sg56-budgets": 0,
+      "sg56-install": 0,
+      "sg56-project": 100,
+      "test": 0
+    },
+    "failed_tests": [
+      "threshold::matrix::publication_matrix",
+      "threshold::cost::cost_audit"
+    ],
+    "installed_binary": "922bb6aae7dadae918d73ae599069de2708b30158840eb4ef16739050900a083",
+    "revision": "9f35eaba453a7424192610fef932263cbf65076a",
+    "started": "2026-12-18T21:32:32+01:00",
+    "tests": {
+      "model-test.log": [
+        "Summary [  44.114s] 124 tests run: 124 passed, 0 skipped"
+      ],
+      "separation-model-source.log": [
+        "Summary [   0.009s] 1 test run: 1 passed, 9 skipped"
+      ],
+      "sg56-install.log": [
+        "Summary [   2.184s] 1 test run: 1 passed, 61 skipped"
+      ],
+      "sg56-project.log": [
+        "original      Summary [   1.160s] 18 tests run: 18 passed, 0 skipped",
+        "first      Summary [   1.144s] 18 tests run: 18 passed, 0 skipped",
+        "literal      Summary [   1.188s] 18 tests run: 18 passed, 0 skipped"
+      ],
+      "test.log": [
+        "Summary [ 113.621s] 752 tests run: 752 passed (1 slow), 31 skipped"
+      ]
+    }
+  },
+  {
+    "exit_codes": {
+      "build": 0,
+      "cargo": 0,
+      "clippy": 0,
+      "doctest": 0,
+      "fmt": 0,
+      "help": 0,
+      "model-budgets": 0,
+      "model-clippy": 0,
+      "model-doctest": 0,
+      "model-fmt": 0,
+      "model-test": 0,
+      "nextest": 0,
+      "optimizer-clippy": 0,
+      "optimizer-dry-run-gepa": 0,
+      "optimizer-dry-run-mipro": 0,
+      "optimizer-fmt": 0,
+      "overall": 1,
+      "platform": 0,
+      "rustc": 0,
+      "separation-lock": 0,
+      "separation-model-source": 0,
+      "separation-suites": 0,
+      "sg56-budgets": 0,
+      "sg56-install": 0,
+      "sg56-project": 100,
+      "test": 0
+    },
+    "failed_tests": [
+      "threshold::matrix::publication_matrix",
+      "threshold::cost::cost_audit"
+    ],
+    "installed_binary": "7e704790bbc64fd312ee1145c8bc1018bc7df8af82b29df0f7e535378cc65f5b",
+    "revision": "acdc445bc873ff2132e3bfc53243c50a11548553",
+    "started": "2026-12-18T21:41:58+01:00",
+    "tests": {
+      "model-test.log": [
+        "Summary [  48.363s] 124 tests run: 124 passed, 0 skipped"
+      ],
+      "separation-model-source.log": [
+        "Summary [   0.009s] 1 test run: 1 passed, 9 skipped"
+      ],
+      "sg56-install.log": [
+        "Summary [   2.318s] 1 test run: 1 passed, 61 skipped"
+      ],
+      "sg56-project.log": [
+        "original      Summary [   1.499s] 18 tests run: 18 passed, 0 skipped",
+        "first      Summary [   1.780s] 18 tests run: 18 passed, 0 skipped",
+        "literal      Summary [   1.764s] 18 tests run: 18 passed, 0 skipped"
+      ],
+      "test.log": [
+        "Summary [ 124.078s] 754 tests run: 754 passed (1 slow), 31 skipped"
+      ]
+    }
+  },
+  {
+    "enforced": "2026-12-18T22:19:59+01:00",
+    "exit_codes": {
+      "build": 0,
+      "cargo": 0,
+      "clippy": 0,
+      "doctest": 0,
+      "fmt": 0,
+      "help": 0,
+      "model-budgets": 0,
+      "model-clippy": 0,
+      "model-doctest": 0,
+      "model-fmt": 0,
+      "model-test": 0,
+      "nextest": 0,
+      "optimizer-clippy": 0,
+      "optimizer-dry-run-gepa": 0,
+      "optimizer-dry-run-mipro": 0,
+      "optimizer-fmt": 0,
+      "overall": 0,
+      "platform": 0,
+      "rustc": 0,
+      "separation-lock": 0,
+      "separation-model-source": 0,
+      "separation-suites": 0,
+      "sg56-budgets": 0,
+      "sg56-install": 0,
+      "sg56-project": 0,
+      "test": 0
+    },
+    "installed": {
+      "checksums": 39,
+      "committed_guards": [
+        [
+          "repair",
+          "7f58bcaccebd60a81e6c39c477d03982b0206ba0",
+          "4cae57ef81793b0be6a371ceb7b2a785bfc4d12d012566ef95f450aa972683e3"
+        ],
+        [
+          "repeat",
+          "bb682243a249f4ee1ff6a20738c5d72433ad9ca0",
+          "81b73402fa36799db40bf9568e6e67bccab6b8ff45c26e09d85ba8d9af2450ac"
+        ]
+      ],
+      "refusals": {
+        "guard": 8,
+        "record": 12
+      }
+    },
+    "installed_binary": "1c09a6fcbc6b68369e9572bbe2959e4d0be85e34f5b327e5e5ecbf1012f72cd5",
+    "revision": "4f8f49343d66546478da192682063244c9230f3b",
+    "started": "2026-12-18T21:47:30+01:00",
+    "tests": {
+      "model-test.log": [
+        "Summary [  43.839s] 124 tests run: 124 passed, 0 skipped"
+      ],
+      "separation-model-source.log": [
+        "Summary [   0.009s] 1 test run: 1 passed, 9 skipped"
+      ],
+      "sg56-install.log": [
+        "Summary [   2.964s] 1 test run: 1 passed, 61 skipped"
+      ],
+      "sg56-project.log": [
+        "original      Summary [   1.363s] 18 tests run: 18 passed, 0 skipped",
+        "first      Summary [   1.413s] 18 tests run: 18 passed, 0 skipped",
+        "literal      Summary [   1.495s] 18 tests run: 18 passed, 0 skipped"
+      ],
+      "test.log": [
+        "Summary [ 133.937s] 754 tests run: 754 passed (1 slow), 31 skipped"
+      ]
+    }
+  },
+  {
+    "enforced": "2026-12-18T22:46:02+01:00",
+    "exit_codes": {
+      "build": 0,
+      "cargo": 0,
+      "clippy": 0,
+      "doctest": 0,
+      "fmt": 0,
+      "help": 0,
+      "model-budgets": 0,
+      "model-clippy": 0,
+      "model-doctest": 0,
+      "model-fmt": 0,
+      "model-test": 0,
+      "nextest": 0,
+      "optimizer-clippy": 0,
+      "optimizer-dry-run-gepa": 0,
+      "optimizer-dry-run-mipro": 0,
+      "optimizer-fmt": 0,
+      "overall": 0,
+      "platform": 0,
+      "rustc": 0,
+      "separation-lock": 0,
+      "separation-model-source": 0,
+      "separation-suites": 0,
+      "sg56-budgets": 0,
+      "sg56-install": 0,
+      "sg56-project": 0,
+      "test": 0
+    },
+    "installed": {
+      "checksums": 39,
+      "committed_guards": [
+        [
+          "repair",
+          "d335ea1504c03ad3299d6fdeb6f9c1b8aa6eaa5d",
+          "d291408ee11be02fe252efbfe60ec3d5e4d926bca6451daca01e728102f82596"
+        ],
+        [
+          "repeat",
+          "0df119f7febe7a13443bf78c6b72769e8218d0d2",
+          "455f8dff023b5a5c9659adc679723f41eb4251ded2f770ddfe22f7e2a659f138"
+        ]
+      ],
+      "refusals": {
+        "guard": 8,
+        "record": 12
+      }
+    },
+    "installed_binary": "1c09a6fcbc6b68369e9572bbe2959e4d0be85e34f5b327e5e5ecbf1012f72cd5",
+    "revision": "667843137265c550a286faba12196b86e0a3a495",
+    "started": "2026-12-18T22:20:06+01:00",
+    "tests": {
+      "model-test.log": [
+        "Summary [  32.026s] 124 tests run: 124 passed, 0 skipped"
+      ],
+      "separation-model-source.log": [
+        "Summary [   0.008s] 1 test run: 1 passed, 9 skipped"
+      ],
+      "sg56-install.log": [
+        "Summary [   2.154s] 1 test run: 1 passed, 61 skipped"
+      ],
+      "sg56-project.log": [
+        "original      Summary [   1.107s] 18 tests run: 18 passed, 0 skipped",
+        "first      Summary [   1.128s] 18 tests run: 18 passed, 0 skipped",
+        "literal      Summary [   1.104s] 18 tests run: 18 passed, 0 skipped"
+      ],
+      "test.log": [
+        "Summary [ 145.369s] 754 tests run: 754 passed (1 slow), 31 skipped"
+      ]
+    }
+  }
+]

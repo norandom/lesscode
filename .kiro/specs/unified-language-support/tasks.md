@@ -3,14 +3,14 @@
 **Plan approved at `85261a25` · 2026-12-18.** The owner approved the
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
-Group A may proceed after R412 and owner approval of the pinned grammar.
+Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
 Groups B–D remain **blocked** by their entry checks.
 
 ## Decision and dependencies
 
 | Group | Entry evidence required in addition to plan approval | Outcome to verify together |
 | --- | --- | --- |
-| 1 · A · Proceed | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
+| 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
 | 2 · B · Blocked | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Blocked | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
 | 4 · D · Blocked | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
@@ -29,7 +29,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
 
 ## Tasks
 
-- [ ] 1. A · Select the complete reviewed scope · PROCEED
+- [x] 1. A · Select the complete reviewed scope · COMPLETE
   - [x] 1.1 Inventory components and report capabilities before selection
     - Start with the existing budget checker. Verify a missing inventory entry and an over-limit file fail. Reconcile the inventories and capture the four shipped packs, CLI aliases and Python discovery outputs for comparison.
     - In discovery, the registry and CLI, enumerate nested packages, builds, entry points, generated copies, references and overlapping source, test and tooling roles. Bind paths, bytes, ancestor configuration, limits and exclusions to a stable snapshot.

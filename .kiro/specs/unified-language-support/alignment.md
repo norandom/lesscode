@@ -14,9 +14,9 @@
 
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
-records the source revision, CLI probes and evidence limits. The
-[approved architecture](design.md) keeps JavaScript adoption conditional
-on [group A](prototype-gate.md#production-group-gates). The earlier
+records the source revision, CLI probes and evidence limits. The owner approved the pinned grammar for
+[Group A](verification/group-a.md), now complete on local main.
+The table below preserves the pre-implementation baseline. The earlier
 [JavaScript evaluation](prototype-gate.md#independent-javascript) was isolated.
 
 ## Starting point

@@ -3,11 +3,12 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · Twelve open work items · 44 approved criteria**
+**One assignment · Four groups · Nine open work items · 44 approved criteria**
 
 **Current work, 2026-12-18.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
-parents. A may proceed and B–D remain blocked. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+parents. [Group A](verification/group-a.md) is complete on local main.
+B–D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
 entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)
@@ -42,7 +43,7 @@ has native and worker receipts under one attempt; [R401](../../../docs/research/
 produced public partial evidence on a different adapted run. Preserve
 their identities separately. See the [combined results](#bundle-disposition)
 and [follow-up bundles](#follow-up-bundles). The [phase record](spec.json)
-now allows Group A only.
+records the current disposition.
 
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
 reconciled the five target paths and real crossing. None met the
@@ -307,13 +308,12 @@ the native, model and guide-optimizer locks. This adds one MIT parser
 with a compiled C scanner, no package upgrades and no new target
 runtime. It gives JS an independent identity on all tested platforms.
 The trade-off is maintaining the added grammar, its notices and all
-three locks. Deferring the dependency keeps the four installed paths
-and leaves A blocked. Substituting TypeScript would violate independent
-JS admission.
+three locks. The accepted implementation keeps JavaScript distinct
+from TypeScript.
 
 After hosted qualification the owner gave the separate [production approval](design.md#allowed-dependencies) for
-the grammar. Group A still has to implement reviewed native selection
-and verify the pack rules, snapshots and parity controls. Keep the
+the grammar. [Group A](verification/group-a.md) verified native selection,
+pack rules, snapshots and parity controls. Keep the
 trial environment variables and copied rules out of the acceptance
 criteria. No merge or release follows from the dependency decision.
 

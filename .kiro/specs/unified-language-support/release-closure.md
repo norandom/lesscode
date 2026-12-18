@@ -3,7 +3,25 @@
 **Architecture and [grouped task plan](tasks.md) approved · 2026-12-18.**
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
-remains at `revise`. Only Group A may proceed.
+remains at `revise`. [Group A](verification/group-a.md) is complete on
+local main. Three of twelve child tasks are complete. The other nine
+remain blocked by evidence gates. All five languages now have structural
+drivers in source. No installed path has passed the full release minimum.
+
+**Remaining decision.** No further task approval is pending. The next
+technical gate is B. Require the selected producer to preserve alternative
+providers and refuse a missing effect even when the test passes.
+[R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
+both ordinary mutation runs to fresh worker output.
+[R414](../../../docs/research/2026-12-18/83-native-protection.md) verified
+the two protected repairs externally. The native run cannot establish
+the refusal history. C requires ordinary check, record and committed
+guard on the same eligible evidence. D requires a capable reader,
+the integrated crossing and qualification of the exact release.
+[R415](../../../docs/research/2026-12-18/84-production-readers.md) found
+unchanged production behavior across 312 conditions. Both production
+readers rejected the research declaration before policy evaluation.
+
 The [post-approval matrix](prototype-gate.md#evidence-after-plan-approval)
 collects the original-project, compatibility and repair checks together.
 [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) passed
@@ -80,9 +98,9 @@ inputs to qualification and cannot be spliced across attempt IDs.
 
 | Target | Existing baseline | Most relevant retained evidence | Release gap |
 | --- | --- | --- | --- |
-| Python | Structural pack and bounded discovery | R365 adapted check/record/guard; R393 original-distribution partial pair | Original multi-file selection, independent ordered effects, protected repair and complete ordinary publication in one current attempt |
+| Python | Structural pack and bounded discovery | R365 adapted publication, R413 original native mutation and R414 protected attempts | Original multi-file selection, independent ordered effects, protected repair and complete ordinary publication in one current attempt |
 | TypeScript | Structural pack | R351 clean emitted Queue binding; R383 emitted ordered-effect path | Source-to-emit and test identity, type/value binding, same complete ordinary path |
-| JavaScript | No admitted independent pack | R357 original AVA fault; R377 `undefined` state regression and Inspector effects | Independent pack and grammar, actual worker-to-native receipt, same complete ordinary path |
+| JavaScript | Independent grammar and pack on local main | R413 original AVA mutation and R414 undefined occupancy | Verified worker observations and history in the same complete ordinary path |
 | Java | Structural pack | R354 normalized build and passing tests; R355 receiver edge; R387 public difference | Native test lead and dispatch, ordered pre-error state, bounded ordinary repair/publication |
 | Rust | Structural pack and bounded SG56 provider | R358 original ArrayString fault; R361 dual-role file | Feature/trait binding, pre-error write, same complete ordinary path while SG56 controls remain green |
 | JS/TS crossing | Separate component checks only | R304 actual boundary fault and R378 partial JS evidence join | One installed integrated check with both endpoints, transformations and refusal for missing or stale endpoint |
@@ -129,7 +147,7 @@ release qualification remain open.
 
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
-| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Proceed** with A after the owner approved the pinned grammar. Only the bounded selector has been demonstrated. The production plan and pack still require implementation and verification. |
+| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | Isolated Python/JS/TS/Java/Rust worker and binding trials, with R393 and R377 original witnesses | **Blocked** until a common selected producer binds real callers, loads and ordered effects on distinct targets, with adverse alternatives |
 | C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
@@ -156,7 +174,7 @@ individual evidence fields are internal.
    adapted real Python source, with adverse and legacy-reader controls.
    It supports review of the proposed receipt boundary, while its
    supplied observer and R404's original-target input gap remain
-   explicit. The four blocked parent gates above retain the original
+   explicit. The remaining parent gates above retain the original
    Python, distinct JavaScript, protected repair, crossing and
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
