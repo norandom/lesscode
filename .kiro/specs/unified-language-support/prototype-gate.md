@@ -27,9 +27,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-344](../../../docs/research/2026-12-18/uls-group-a-readers/protocol.md)
-freezes the pre-A and post-A production comparison on the 30 archived
-research publications. Compare active research policy separately.
+[R415](../../../docs/research/2026-12-18/84-production-readers.md)
+tested [H-ULS-344](../../../docs/research/2026-12-18/uls-group-a-readers/protocol.md)
+on all 30 archived research publications. Production before and after A
+agreed on 312 cases. Both rejected observation_v1 before applying any
+policy. R341's 60 successful operations and 252 policy refusals remain
+research results. Migration requires a capable reader.
 
 [R414](../../../docs/research/2026-12-18/83-native-protection.md)
 tested [H-ULS-343](../../../docs/research/2026-12-18/uls-native-protection/protocol.md)
