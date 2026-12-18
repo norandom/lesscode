@@ -1,0 +1,4 @@
+Corrupted STDOUT by directly writing to native stream in forked JVM 1. Stream '[Loaded org.apache.commons.collections4.queue.CircularFifoQueueTest from file:/trial/project/target/test-classes/]'.
+java.lang.IllegalArgumentException: Stream stdin corrupted. Expected comma after third character in command '[Loaded org.apache.commons.collections4.queue.CircularFifoQueueTest from file:/trial/project/target/test-classes/]'.
+Corrupted STDOUT by directly writing to native stream in forked JVM 1. Stream '[Loaded org.apache.commons.collections4.queue.CircularFifoQueue from file:/trial/project/target/classes/]'.
+java.lang.IllegalArgumentException: Stream stdin corrupted. Expected comma after third character in command '[Loaded org.apache.commons.collections4.queue.CircularFifoQueue from file:/trial/project/target/classes/]'.

@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Java normalized build · 2026-12-18.** [R354](prototype-gate.md#java-normalized-build)
+ran the 4.4 CircularFifoQueueTest with 52 passes after binding all
+543 source and test texts. Class paths identify this build. The
+native missed test edge and installed qualification remain open.
+
 **Java release identity · 2026-12-18.** [R353](prototype-gate.md#java-release-identity)
 found the 4.4 Maven root and a line-ending-only mapping across
 all 543 Java paths. The exact-byte protocol stopped before tests.

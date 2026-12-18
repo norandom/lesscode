@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Java normalized build
+
+**Group 272 · Bounded execution supported · 2026-12-18.**
+[R354](prototype-gate.md#java-normalized-build) bound all 543 Java
+texts through an explicit line-ending transform. Maven exited zero;
+Surefire reported 52 passing target tests. The loaded classes came
+from target/classes and target/test-classes. Verbose class output
+caused stream warnings. Native test selection and mutation remain open.
+
 ## Java release identity
 
 **Group 271 · Revise · 2026-12-18.**

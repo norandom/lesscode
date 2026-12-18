@@ -921,6 +921,19 @@ condition stopped the trial before execution. A new protocol must
 bind this line-ending mapping before any Java test claim. The native
 missed test lead remains open.
 
+## Java normalized build
+
+Group 272 · Bounded execution supported · 2026-12-18.
+[R354](../../../docs/research/2026-12-18/23-java-normalized-build.md)
+matched all 543 Java source and test paths after an explicit
+CRLF-to-LF transform, then ran the pinned release Maven build.
+CircularFifoQueueTest reported 52 passes and no failures. The
+loaded test and target classes came from that build's target paths.
+Verbose class tracing produced Surefire stream warnings, retained
+in the raw evidence. The native test lead remains missed, and no
+mutation control or installed Java path was qualified. The feature
+gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

@@ -1,0 +1,6 @@
+ff4bd6cec599a9676d0cd835a5888fa16367452a694b5761494b25ecee89d9e1  docs/research/2026-12-18/uls-java-normalized/evidence/CircularFifoQueue.class
+c47a4d7eaf75711edabdfdce3c0bd3d915f11b5e1b49e0b151e52d7d9481cc77  docs/research/2026-12-18/uls-java-normalized/evidence/CircularFifoQueueTest.class
+bf4668d04334cfe22a76aa0d596c23b55574c4a31f71a00c64d744bb399ccdd4  docs/research/2026-12-18/uls-java-normalized/evidence/TEST-org.apache.commons.collections4.queue.CircularFifoQueueTest.xml
+cca619d874f554ffd0ea9649256f39e2fe70433693b9f79ba5ef93db7a6da85f  docs/research/2026-12-18/uls-java-normalized/evidence/class-load-lines.txt
+0a56cf549b9c317a9bbd64e68669dc4c50f55ce3f58924f5ff29d6e7f681ff89  docs/research/2026-12-18/uls-java-normalized/evidence/image-digest.txt
+0178146447e01713bbe40c182bfd0fe11c04ef7645ae1943395f2195b10296d3  docs/research/2026-12-18/uls-java-normalized/evidence/org.apache.commons.collections4.queue.CircularFifoQueueTest.txt

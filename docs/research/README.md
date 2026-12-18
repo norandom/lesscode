@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R353 Java release identity (2026-12-18)
+## Latest · R354 Java normalized build (2026-12-18)
+
+The [actual test trial](2026-12-18/23-java-normalized-build.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-normalized-build).
+
+## R353 Java release identity (2026-12-18)
 
 The [identity check](2026-12-18/22-java-release-identity.md)
 informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-release-identity).
