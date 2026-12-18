@@ -1,0 +1,113 @@
+{
+  "archives": [
+    {
+      "exits": 14,
+      "id": 17261739999,
+      "name": "native-core-macos-15-1",
+      "nonzero_exits": {},
+      "sha256": "d65ce3cf0bcff7ff00316f00e78be7f4fe378f154dbc87ec426e2b10a892f625",
+      "size": 26281,
+      "summary": "Summary [ 100.485s] 690 tests run: 690 passed (1 slow), 1 skipped"
+    },
+    {
+      "exits": 14,
+      "id": 17262516971,
+      "name": "native-core-macos-15-intel-1",
+      "nonzero_exits": {},
+      "sha256": "46d0a6f843072c2f00c1dd099248674a9af59597a4063b151b56d3eca3b25181",
+      "size": 26551,
+      "summary": "Summary [ 127.772s] 690 tests run: 690 passed (1 slow), 1 skipped"
+    },
+    {
+      "exits": 26,
+      "id": 17263052079,
+      "installed": {
+        "checksums": 39,
+        "committed_guards": [
+          [
+            "repair",
+            "02503bcb9a62c77053de3fa6adbb527fc4f19e09",
+            "1458a10a4cb903ac103ebcd6ca4ff67a47881ffe82848e6174afe7bc472d5112"
+          ],
+          [
+            "repeat",
+            "8705bfa2c3cd15e46cdf8ed4771339721f4f24cb",
+            "2d9b256892753642402af3e4f89ad4bb53049c9a4b939a20e28460fa6d6bc513"
+          ]
+        ],
+        "refusals": {
+          "guard": 8,
+          "record": 12
+        }
+      },
+      "name": "native-core-ubuntu-24.04-1",
+      "nonzero_exits": {},
+      "sha256": "96264c6165834700f32221e7a49567cbb62fb68858bd0fcb4126337360f34fb5",
+      "size": 5575708,
+      "summary": "Summary [  57.479s] 740 tests run: 740 passed, 31 skipped"
+    },
+    {
+      "exits": 14,
+      "id": 17262631383,
+      "name": "native-core-ubuntu-24.04-arm-1",
+      "nonzero_exits": {},
+      "sha256": "278b8b338c8662f9ba31880413704e67772a68ab4ea08cc6febd8d38b441a099",
+      "size": 26719,
+      "summary": "Summary [  73.636s] 720 tests run: 720 passed (1 slow), 4 skipped"
+    },
+    {
+      "exits": 14,
+      "id": 17263130876,
+      "name": "native-core-windows-2025-1",
+      "nonzero_exits": {},
+      "sha256": "bb53aa1001429b183985f6ef8b66d5b7e17b93d9aa2b0cbe59ea9989431b8692",
+      "size": 26219,
+      "summary": "Summary [ 156.742s] 689 tests run: 689 passed (1 slow), 1 skipped"
+    }
+  ],
+  "downstream": {
+    "model-clippy": {
+      "current": 0,
+      "log_bytes": 6559,
+      "log_sha256": "982ae154f8a2b11a1f476ca7e8bc026a04419add6d057cf88cd40d7f293e84f9",
+      "previous": 101
+    },
+    "model-doctest": {
+      "current": 0,
+      "log_bytes": 484,
+      "log_sha256": "7cea3dcac4ff4faca02dae3499c8c3edb60cdd7c126eca9c2709e8c284fa90d1",
+      "previous": 101
+    },
+    "model-test": {
+      "current": 0,
+      "log_bytes": 20139,
+      "log_sha256": "ecd936e749426c4f90b5bc97312219df15a0149417520f28e87ec1e5ece667e2",
+      "previous": 102
+    },
+    "optimizer-clippy": {
+      "current": 0,
+      "log_bytes": 1039,
+      "log_sha256": "622e7f20620c2c12346de513b8d04743db51f90a2bf0cdfaef2e467ebcda111e",
+      "previous": 101
+    },
+    "optimizer-dry-run-gepa": {
+      "current": 0,
+      "log_bytes": 8313,
+      "log_sha256": "f5c3924ce993c87bbc037e5bf28789c10a9e4d27607d678e2a9ada23637ea71f",
+      "previous": 101
+    },
+    "optimizer-dry-run-mipro": {
+      "current": 0,
+      "log_bytes": 618,
+      "log_sha256": "a0fe7a2720fede9b4b564b556e0ece5d51f023c3ecf1b9f938c1d036f8baa723",
+      "previous": 101
+    },
+    "separation-model-source": {
+      "current": 0,
+      "log_bytes": 428,
+      "log_sha256": "f39fc41df1191a79d81f61b993c8bc40c4e823b5906bf6670acebde84cf08a92",
+      "previous": 102
+    }
+  },
+  "jobs_passed": true
+}

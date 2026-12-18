@@ -6,13 +6,14 @@ and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. All four production groups are blocked.
 The [post-approval matrix](prototype-gate.md#evidence-after-plan-approval)
 collects the original-project, compatibility and repair checks together.
-[Hosted R411](../../../docs/research/2026-12-18/80-hosted-selection.md)
-passed the native suite on all five runners and completed the installed
-SG56 repairs and publication checks that [local R407](../../../docs/research/2026-12-18/76-selection-budgets.md#linux-evidence-and-cobesy-check)
-could not finish. Linux Dagger failed seven checks on stale model and
-optimizer lockfiles. The two-file correction passed metadata validation
-only. Platform qualification and publication under the new shared
-contract remain open.
+[R412](../../../docs/research/2026-12-18/81-hosted-locks.md) passed
+all six hosted jobs after correcting the two downstream lockfiles
+that blocked [R411](../../../docs/research/2026-12-18/80-hosted-selection.md).
+The selector now has platform and installed SG56 evidence. The
+[production grammar decision](remaining-work.md#javascript-dependency-decision)
+remains open. The release still requires all five installed paths,
+the integrated crossing, ordinary publication under the new contract,
+migration, total cost and fresh CI on the release revision.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
 individual research results and task children are internal. The owner
 reviews the whole architecture, then the whole grouped task plan.
@@ -128,7 +129,7 @@ release qualification remain open.
 
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
-| A · Selection | Four installed packs, bounded Python discovery, isolated JS grammar candidate and original target inventories | **Blocked** until independent JS admission and reviewed mixed component selection pass their bounded real-code controls |
+| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Blocked** pending the production grammar decision. Only the bounded selector has been demonstrated. The production plan and pack still require implementation and verification. |
 | B · Binding and effects | Isolated Python/JS/TS/Java/Rust worker and binding trials, with R393 and R377 original witnesses | **Blocked** until a common selected producer binds real callers, loads and ordered effects on distinct targets, with adverse alternatives |
 | C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |

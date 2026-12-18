@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R411 Hosted selection and downstream locks (2026-12-18)
+## Latest · R412 Corrected candidate passes hosted checks (2026-12-18)
+
+[R412](2026-12-18/81-hosted-locks.md) passed all six jobs, including
+the seven Cargo checks blocked in R411. The only changes were two
+consumer locks. The [production decision](../../.kiro/specs/unified-language-support/remaining-work.md#javascript-dependency-decision)
+covers the independent JavaScript grammar. The final five-language
+workflow still needs implementation and qualification.
+
+## R411 Hosted selection and downstream locks (2026-12-18)
 
 [R411](2026-12-18/80-hosted-selection.md) passed five native suites
 and installed SG56 repair and publication. Linux Dagger failed seven

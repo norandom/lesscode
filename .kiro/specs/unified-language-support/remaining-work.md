@@ -10,7 +10,7 @@ The approved [task plan](tasks.md) maps these twelve items to four blocked
 parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
-entry decisions. See [R405–R411](prototype-gate.md#evidence-after-plan-approval)
+entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)
 for the combined findings and unresolved production boundaries.
 
 **Earlier evidence.** The [replacement bundle](next-gate-bundle.md)
@@ -296,9 +296,27 @@ The [crossing comparison](../../../docs/research/2026-12-18/79-reviewed-crossing
 retains an explicit negative for the earlier prototype diagnostic.
 [R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed
 the native suites and SG56 controls. Two downstream lockfiles blocked
-Linux qualification. Their proposed corrections passed locked metadata
-resolution only. Keep the production dependency decision subject to
-platform evidence.
+Linux qualification. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md)
+applied those two corrections to the isolated branch. All six jobs
+passed, including all seven previously blocked checks.
+
+**Decision for Group A.** Recommend enabling the existing optional
+tree-sitter-javascript 0.25.0 feature through ast-grep-language 0.51.0
+for the production implementation. Keep the same pin and checksum in
+the native, model and guide-optimizer locks. This adds one MIT parser
+with a compiled C scanner, no package upgrades and no new target
+runtime. It gives JS an independent identity on all tested platforms.
+The trade-off is maintaining the added grammar, its notices and all
+three locks. Deferring the dependency keeps the four installed paths
+and leaves A blocked. Substituting TypeScript would violate independent
+JS admission.
+
+The owner authorized hosted qualification only. The [design](design.md#allowed-dependencies)
+requires a separate decision for production use. The proposal covers
+the grammar. Group A still has to implement reviewed native selection
+and verify the pack rules, snapshots and parity controls. Keep the
+trial environment variables and copied rules out of the acceptance
+criteria. No merge or release follows from the dependency decision.
 
 ## Bundle disposition
 
