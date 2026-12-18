@@ -5,7 +5,11 @@
 **Current work, 2026-12-18.** The [next gate bundle](next-gate-bundle.md)
 stopped at its read-only replacement preflight. [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
 found no production path the compact receipt candidate could remove.
-No build ran; a material architecture decision is now required. The bundle
+No build ran. The four installed structural language paths remain
+available; [baseline details](alignment.md#starting-point) distinguish
+them from independent JavaScript and the unqualified unified workflow.
+The next provisional gate must test added capability without assuming
+that these four working paths disappear. The bundle
 consolidated the eligible
 A–D feasibility work before design approval. The twelve items below
 remain the full requirements map; they are not approved production

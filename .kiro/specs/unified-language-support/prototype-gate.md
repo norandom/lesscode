@@ -5,11 +5,18 @@
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
+The installed baseline already has structural packs and ordinary
+measurement, mutation and configured test execution for **Python,
+TypeScript, Java and Rust**; Python also has bounded discovery. See the
+[capability inventory](alignment.md#starting-point). `Revise` applies
+to the proposed unified end-to-end workflow and independent JavaScript
+support. It does not withdraw those four existing language paths.
 [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
-stopped the finite bundle's candidate at the read-only Stage 1: the
-compact receipt had no named production path to remove, so no build ran.
-The candidate needs a material architecture decision before another trial;
-the feature gate remains revise.
+stopped the finite bundle's **whole-replacement candidate** at the
+read-only Stage 1: the compact receipt had no named production path to
+remove, so no build ran. That stop does not block provisional work on
+a capability-extension gate grounded in the four installed paths. The
+feature gate remains revise.
 [R402](../../../docs/research/2026-12-18/71-additive-path-exit-review.md)
 stops further additive compact-receipt overlays as the current
 feasibility route: the sequential scratch delta is net +86 Rust lines

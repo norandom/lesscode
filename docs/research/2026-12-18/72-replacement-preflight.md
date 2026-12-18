@@ -66,11 +66,20 @@ is specified. No new disk output or evidence binary was retained.
 ## Tool/spec consequence and next gate
 
 Keep the gate at `revise`, design approval pending and `tasks.md` absent. A
-material architecture choice is required before another candidate: redesign
-around a named incumbent subsystem with a function-level replacement and
-compatibility plan, change the required usefulness mechanism through owner
-review, or stop the feature. Retain the selected compact shape as feasibility
-input only. Do not treat this preflight as approval of production work.
+different candidate needs a revised, bounded gate. Retain the selected compact
+shape as feasibility input only. Do not treat this preflight as approval of
+production work.
+
+### Clarification · 2026-12-18 UTC, after owner correction
+
+The project entered this spec with installed structural support for Python,
+TypeScript, Java and Rust. The Stage 1 stop applies only to the proposed
+whole-replacement candidate. It does not mean those four language paths are
+unsupported, and their continued operation is a compatibility requirement.
+The next provisional design may test the value of adding independent
+JavaScript and a unified workflow while accounting for all added code and
+manual work. This clarification does not reclassify R403 as a successful
+prototype or grant a phase approval.
 
 ## COBESY check
 
