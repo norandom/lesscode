@@ -747,6 +747,12 @@ inputs succeeded. The old reader reported an unknown field. Require
 an upgrade explanation and fresh evidence for stronger claims.
 Both passes agreed on all 400 outcomes. See the [remaining decision](remaining-work.md#review-authority).
 
+## Reviewed revision
+
+Group 257 · [R339 protocol](../../../docs/research/2026-12-18/uls-review/protocol.md)
+for independent baseline reconstruction and local fault replay.
+The owner approved this isolated [bundle](remaining-work.md#review-authority).
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

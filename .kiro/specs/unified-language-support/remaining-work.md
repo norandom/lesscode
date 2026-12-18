@@ -260,7 +260,7 @@ loaded by individual uninstrumented mutants.
 
 ## Review authority
 
-**Next scope decision.** Which input may establish the reviewed
+**Approved for isolated evaluation on 2026-12-18.** Which input may establish the reviewed
 reference when the developer starts from a clean checkout? R337
 used an external read-only fixture and a controller-supplied fault
 identifier. R338 showed exactly what disappears on a fresh clone.
