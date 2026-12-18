@@ -19,6 +19,6 @@ The approved five-language requirements need an ordinary command to bind a revie
 
 Choose **A** for the next bounded prototype. Its explicit partial status fits the approved rule to preserve useful results while withholding unsupported conclusions. Require one real responsibility to pass through the native producer, ordinary check, record and guard, with changed-source, missing-effect and mixed-attempt refusals. Compare all added code, dependencies, artifacts and changed callers with the current path. A successful prototype permits a gate review for its demonstrated subset, followed by separate owner design and task approvals. The approved five-language delivery scope stays in force.
 
-## Pending owner answer
+## Owner decision · 2026-12-18
 
-No selection recorded yet. Continue independent source-role, effect and compatibility checks while this architecture choice is pending.
+The owner selected **A · Versioned shared receipt with explicit partial obligations** for the next bounded prototype. This is architecture direction for feasibility, not design approval or permission to create production tasks. Freeze an integrated producer and consumer protocol before execution. Preserve earlier reader decisions and require changed-source, missing-effect and mixed-attempt controls. The prototype gate remains **revise**.

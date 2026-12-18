@@ -112,3 +112,5 @@ A prototype run alone does not close a group.
 If a required check cannot run, record the remaining work and its cause.
 Resume the deferred stream only after reviewing the five-language
 qualification and migration evidence against the approved scope.
+
+[R362](../../../docs/research/2026-12-18/31-javascript-undefined-state.md) bounds the JavaScript `undefined` queue observation: equal return values require retained size and iteration state. The [versioned shared receipt choice](record-contract-decision.md#owner-decision--2026-12-18) directs the next integrated prototype; the gate remains revise.

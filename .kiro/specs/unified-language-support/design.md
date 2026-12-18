@@ -751,6 +751,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R362](../../../docs/research/2026-12-18/31-javascript-undefined-state.md) found equal `peek` values for empty and `undefined`-occupied queues, while size and iteration differed; a dropped enqueue erased the difference. | Keep tagged values, collection size and iteration effects together in the shared receipt. Require a native producer and ordinary comparison before claiming support. | Observation, checking, publication |
 | [R361](../../../docs/research/2026-12-18/30-rust-dual-role.md) identified product and embedded-test syntax in one Rust source file and removed only the test role with an attribute control. | Represent file roles as sets derived from syntax and build context; invalidate both roles when the file changes. | Inventory, discovery, test selection |
 | [R360](../../../docs/research/2026-12-18/29-five-language-record.md) represented five partial results and refused five adverse records, but used hand-coded paths and removed no old code. | Prototype an automatic producer and ordinary consumer with stale and contradictory input controls; measure the entire replacement before approving the common record format. | Evidence contract, workflow, cost |
 | [R359](../../../docs/research/2026-12-18/28-java-ast-receiver.md) used pinned ast-grep/Tree-sitter to propose five typed local Java target edges and withhold them after a type change. | Integrate receiver, finality, reassignment and test role evidence into the native graph before claiming a resolved edge. Preserve interface and overload uncertainty. | Discovery, binding, test selection |
@@ -818,7 +819,7 @@ The following design-specific questions remain subject to the gate.
 See the [dependency review](remaining-work.md#javascript-dependency-decision)
 and [combined disposition](remaining-work.md#bundle-disposition).
 
-The [shared-record architecture choice](record-contract-decision.md) is pending owner input. The common record format, component selection, observers and full
+The owner selected a [versioned shared receipt with explicit partial obligations](record-contract-decision.md#owner-decision--2026-12-18) for the next bounded prototype. The common record's verified implementation, component selection, observers and full
 replacement cost remain open. The isolated dependency delta is known.
 Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks

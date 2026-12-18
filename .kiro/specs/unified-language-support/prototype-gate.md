@@ -1012,6 +1012,16 @@ The Miri ignore attribute remains a test-execution limit. Native
 scope integration and broader component selection remain open.
 The feature gate remains revise.
 
+## JavaScript undefined state
+
+Group 280 · Bounded public-state observation supported · 2026-12-18.
+[R362](../../../docs/research/2026-12-18/31-javascript-undefined-state.md)
+showed that empty and occupied-with-`undefined` queues return equal
+`peek()` and `dequeue()` values while size and iteration distinguish them.
+Dropping the enqueue erased the distinction. The observer was manual;
+native effect extraction and publication remain open. The feature gate
+remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

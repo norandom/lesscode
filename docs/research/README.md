@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R361 Rust dual-role source (2026-12-18)
+## Latest · R362 JavaScript undefined state (2026-12-18)
+
+The [state observation](2026-12-18/31-javascript-undefined-state.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-undefined-state).
+
+## R361 Rust dual-role source (2026-12-18)
 
 The [role prototype](2026-12-18/30-rust-dual-role.md)
 informs the [A-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-dual-role).

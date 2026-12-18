@@ -1,0 +1,26 @@
+{
+  "url": "file:///trial/control/index.js",
+  "sha256": "75ac8c6d065877a22dd0a6068f4ab4cb7e033ff2c0bf99c8b32453ab593bd33b",
+  "empty": {
+    "size_before": 0,
+    "peek": {
+      "kind": "undefined"
+    },
+    "iterable": [],
+    "dequeue": {
+      "kind": "undefined"
+    },
+    "size_after": 0
+  },
+  "with_undefined": {
+    "size_before": 0,
+    "peek": {
+      "kind": "undefined"
+    },
+    "iterable": [],
+    "dequeue": {
+      "kind": "undefined"
+    },
+    "size_after": 0
+  }
+}
