@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Python original seek
+
+**Group 274 · Bounded effect path supported · 2026-12-18.**
+[R356](prototype-gate.md#python-original-seek) ran the actual
+relative-seek test from the pinned source with pytest-xdist. The
+baseline passed and a lower-bound mutation failed at the first
+cursor assertion. In-worker paths and hashes bind both runs.
+Broader Python effects and native binding remain open.
+
 ## Java receiver edge
 
 **Group 273 · Bounded direct edge supported · 2026-12-18.**

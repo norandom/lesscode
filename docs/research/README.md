@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R355 Java receiver edge (2026-12-18)
+## Latest · R356 Python original seek (2026-12-18)
+
+The [actual test control](2026-12-18/25-python-original-seek.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-original-seek).
+
+## R355 Java receiver edge (2026-12-18)
 
 The [source and bytecode check](2026-12-18/24-java-receiver-edge.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-receiver-edge).

@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Python original seek · 2026-12-18.** [R356](prototype-gate.md#python-original-seek)
+passed one actual pinned test and rejected a cursor mutation with
+loaded module hashes recorded in each xdist worker. Broader
+seekable effects and installed qualification remain open.
+
 **Java receiver edge · 2026-12-18.** [R355](prototype-gate.md#java-receiver-edge)
 linked one actual test method's five direct target calls to bytecode.
 Native analysis exposed the calls but did not produce the test edge.

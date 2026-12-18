@@ -1,0 +1,4 @@
+4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c  /home/mc/.cache/lesscode/uls-python-original-274/base/more_itertools/more.py
+dfc2afbd49ab11ebe188087b45fd52c73eeea6da19d7e37fd6eee167a6d75c6e  /home/mc/.cache/lesscode/uls-python-original-274/control/more_itertools/more.py
+25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b  /home/mc/.cache/lesscode/uls-python-original-274/base/tests/test_more.py
+25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b  /home/mc/.cache/lesscode/uls-python-original-274/control/tests/test_more.py

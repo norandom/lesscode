@@ -945,6 +945,17 @@ the call sites but did not bind them as a test lead. Three setup
 This supports a reviewed edge and defines the missing native capability.
 The feature gate remains revise.
 
+## Python original seek
+
+Group 274 · Bounded effect path supported · 2026-12-18.
+[R356](../../../docs/research/2026-12-18/25-python-original-seek.md)
+ran the pinned source distribution's actual relative-seek test with
+pytest-xdist. The original passed. A one-expression lower-bound fault
+failed on the first visible cursor value. In-worker module paths and
+source hashes matched both reviewed roots. The native lead remains
+incomplete and this test does not cover every seekable effect. The
+feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

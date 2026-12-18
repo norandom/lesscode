@@ -1,0 +1,23 @@
+bringing up nodes...
+bringing up nodes...
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ SeekableTest.test_relative_seek ________________________
+[gw0] linux -- Python 3.12.16 /trial/venv/bin/python
+
+self = <tests.test_more.SeekableTest testMethod=test_relative_seek>
+
+    def test_relative_seek(self):
+        iterable = [str(x) for x in range(5)]
+        s = mi.seekable(iterable)
+        s.relative_seek(2)
+>       self.assertEqual(next(s), '2')
+E       AssertionError: '0' != '2'
+E       - 0
+E       + 2
+
+tests/test_more.py:3371: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_more.py::SeekableTest::test_relative_seek - AssertionError:...
+1 failed in 1.03s

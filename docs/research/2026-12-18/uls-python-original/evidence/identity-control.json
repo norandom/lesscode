@@ -1,0 +1,5 @@
+{
+  "nodeid": "tests/test_more.py::SeekableTest::test_relative_seek",
+  "module": "/trial/control/more_itertools/more.py",
+  "sha256": "dfc2afbd49ab11ebe188087b45fd52c73eeea6da19d7e37fd6eee167a6d75c6e"
+}

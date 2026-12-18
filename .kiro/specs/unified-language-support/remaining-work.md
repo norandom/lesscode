@@ -85,7 +85,7 @@ needs evidence from distinct targets.
 
 | Target | What still needs to be established |
 | --- | --- |
-| Python | Carry the stream position and ordered signer alternatives into the ordinary comparison. Retain uncertainty when a call, yield or error is missing. |
+| Python | [R356](prototype-gate.md#python-original-seek) bound the actual relative-seek test and rejected a cursor mutation. Carry the stream position and ordered signer alternatives into the ordinary comparison. Retain uncertainty when a call, yield or error is missing. |
 | TypeScript | Resolve the rejected type export and distinguish authored source, compiler output and the modules and tests actually executed. |
 | JavaScript | Verify module format, receiver and property semantics, coercion and asynchronous order with independent JavaScript evidence. |
 | Java | Separate overload choice from runtime dispatch and obtain a bounded verdict on the reader position after failure. |
