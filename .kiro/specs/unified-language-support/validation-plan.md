@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Java release identity
+
+**Group 271 · Revise · 2026-12-18.**
+[R353](prototype-gate.md#java-release-identity) found the 4.4 Maven
+build root, but 538 of 543 Java files differed by CRLF versus LF
+from the frozen jars. All 543 matched after normalization. The
+frozen exact-byte rule stopped execution; no Java test ran.
+
 ## Java component selection
 
 **Group 270 · Revise · 2026-12-18.**

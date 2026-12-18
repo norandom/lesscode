@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Java release identity · 2026-12-18.** [R353](prototype-gate.md#java-release-identity)
+found the 4.4 Maven root and a line-ending-only mapping across
+all 543 Java paths. The exact-byte protocol stopped before tests.
+Java execution and native binding remain open.
+
 **Java component selection · 2026-12-18.** [R352](prototype-gate.md#java-component-selection)
 fit a 114-file queue component under the native limit but missed
 the actual CircularFifoQueue test lead. Native ambiguity, signature

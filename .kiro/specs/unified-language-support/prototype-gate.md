@@ -910,6 +910,17 @@ CircularFifoQueueTest with direct calls. Source and actual test changes
 became stale; omitting the test jar removed all leads. The missing
 binding and build root keep Java coverage provisional.
 
+## Java release identity
+
+Group 271 · Revise · 2026-12-18.
+[R353](../../../docs/research/2026-12-18/22-java-release-identity.md)
+found the Maven 4.4 release root and all 543 Java source and test
+paths corresponding to the frozen jars. Five matched raw bytes;
+all 543 matched after CRLF-to-LF normalization. The frozen exact-byte
+condition stopped the trial before execution. A new protocol must
+bind this line-ending mapping before any Java test claim. The native
+missed test lead remains open.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
