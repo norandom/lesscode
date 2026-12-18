@@ -1,0 +1,74 @@
+[
+  {
+    "seed": "more_itertools/more.py",
+    "method": "relative_seek",
+    "test": "tests/test_more.py",
+    "call_lines": [
+      3370,
+      3372,
+      3374,
+      3378,
+      3380
+    ],
+    "snapshot": "54b4bd7a7cc427cf742aaf3a710bbb22b2fee082a46260b51776397e6a4e59e7",
+    "scope": null,
+    "truncated": true,
+    "unresolved": null
+  },
+  {
+    "seed": "index.js",
+    "method": "enqueue",
+    "test": "test.js",
+    "call_lines": [
+      6,
+      8,
+      9
+    ],
+    "snapshot": "df99f54d3cc612f5848336e689a7e40f35d6d59dbd86613a3132dcb34b8b7462",
+    "scope": "5d8c1124f8f6c68e6fcddfbed5d14b0ee0972991688b537bd5d170e6ee1a1591",
+    "truncated": false,
+    "unresolved": "test.js:1: unresolved default dependency ava"
+  },
+  {
+    "source": "dist/esm/version.js",
+    "mutants": 3,
+    "snapshot": "e929e8374fa0a77c1fe4224b39ddcf09c8168d0c763f3158ba63463939f89a89",
+    "launchers": {
+      "src/bin/uuid": {
+        "dependencies": [
+          {
+            "line": 2,
+            "column": 0,
+            "kind": "side-effect",
+            "request": "../uuid-bin.js",
+            "target": null
+          }
+        ],
+        "gaps": [
+          "src/bin/uuid:2: unresolved side-effect dependency ../uuid-bin.js",
+          "src/bin/uuid: no executable body beyond imports"
+        ],
+        "copies": [
+          "dist/esm/bin/uuid"
+        ]
+      },
+      "dist/esm/bin/uuid": {
+        "dependencies": [
+          {
+            "line": 2,
+            "column": 0,
+            "kind": "side-effect",
+            "request": "../uuid-bin.js",
+            "target": "dist/esm/uuid-bin.js"
+          }
+        ],
+        "gaps": [
+          "dist/esm/bin/uuid: no executable body beyond imports"
+        ],
+        "copies": [
+          "dist/esm/bin/uuid"
+        ]
+      }
+    }
+  }
+]
