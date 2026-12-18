@@ -723,6 +723,13 @@ local selection fixtures. Preserve legacy meaning. Recheck without
 selection and upgrade consumers before emitting a new declaration.
 No remote trust or installed qualification follows.
 
+## Ordinary test invocation
+
+Group 255 · Approved for disposable evaluation on 2026-12-18.
+The [bounded trial](../../../docs/research/2026-12-18/uls-invocation/protocol.md)
+addresses invocation identity, repair history and observation cost
+under the [approved scope](remaining-work.md#ordinary-test-observation).
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

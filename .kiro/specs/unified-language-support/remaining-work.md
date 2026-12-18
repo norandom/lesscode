@@ -241,7 +241,7 @@ still requires a fresh check.
 
 ## Ordinary test observation
 
-**Proposed scope for one coordinated follow-up.** The current worker
+**Approved for one isolated study on 2026-12-18.** The current worker
 collects output from the ordinary closing test and traces another
 execution. An equal result cannot identify which files the first
 process loaded. The archived reports cannot recover that information.
