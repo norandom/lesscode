@@ -1,0 +1,511 @@
+{
+  "receipt": "deconvolution-run-v1",
+  "driver": "2.5.1",
+  "language": "java",
+  "pack_sha256": "a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337",
+  "config_sha256": "8a6e4f40877520be08a3ee379d4d2c034157b81b84b266f0737bb1d19f6b24f3",
+  "test_files_sha256": "c8a2ba9982ad0e96de1785064f45f6516446b0c3dea79e9997e3a171a9194999",
+  "source_files_sha256": {
+    "org/apache/commons/collections4/queue/CircularFifoQueue.java": "a88cc569200f084efcaae7a10ab49103ab7be2940d8f04b6a4bb18b3defee2ff"
+  },
+  "sites": 18,
+  "sites_not_selected": 132,
+  "sites_without_operator": [
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 242,
+      "start_column": 28,
+      "end_line": 242,
+      "end_column": 30,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 243,
+      "start_column": 18,
+      "end_line": 243,
+      "end_column": 20,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "state_write",
+      "node_kind": "update_expression",
+      "start_line": 246,
+      "start_column": 17,
+      "end_line": 246,
+      "end_column": 22,
+      "text": "end++"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "failure_state",
+      "node_kind": "return_statement",
+      "start_line": 290,
+      "start_column": 8,
+      "end_line": 290,
+      "end_column": 28,
+      "text": "return add(element);"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 290,
+      "start_column": 18,
+      "end_line": 290,
+      "end_column": 27,
+      "text": "(element)"
+    }
+  ],
+  "invalid_before_run": 0,
+  "annotation_decisions": null,
+  "counts_by_class": {
+    "killed": 12,
+    "survived": 2
+  },
+  "counts_by_kind": {
+    "branch_condition": {
+      "killed": 5
+    },
+    "call_argument": {
+      "survived": 1
+    },
+    "error_order": {
+      "killed": 2
+    },
+    "failure_state": {
+      "killed": 1,
+      "survived": 1
+    },
+    "state_write": {
+      "killed": 4
+    }
+  },
+  "incomplete": false,
+  "mutants": [
+    {
+      "number": 1,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "error_order",
+        "node_kind": "if_statement",
+        "start_line": 238,
+        "start_column": 8,
+        "end_line": 240,
+        "end_column": 9,
+        "text": "if (null == element) {\r\n            throw new NullPointerException(\"Attempted to add null object to queue\");\r\n        }"
+      },
+      "operator": "swap_next",
+      "sha256": "a133e923967b92670af18917f795cf3b54caac69ad9a864afb69e72f2a02d0d6",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.4864084260000001,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 2,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "branch_condition",
+        "node_kind": "binary_expression",
+        "start_line": 238,
+        "start_column": 12,
+        "end_line": 238,
+        "end_column": 27,
+        "text": "null == element"
+      },
+      "operator": "negate",
+      "sha256": "88594cbee2e2d3335e43e8ac3d658ce64ffc0827bc7b289907265f54f80cc0b5",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.4460914420000002,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 3,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "failure_state",
+        "node_kind": "throw_statement",
+        "start_line": 239,
+        "start_column": 12,
+        "end_line": 239,
+        "end_column": 84,
+        "text": "throw new NullPointerException(\"Attempted to add null object to queue\");"
+      },
+      "operator": "drop:throw_statement",
+      "sha256": "afe6b602af8aff607fb78403e868ecc81de3612a01cc932296bb586617846410",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.466154903,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 4,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "call_argument",
+        "node_kind": "argument_list",
+        "start_line": 239,
+        "start_column": 42,
+        "end_line": 239,
+        "end_column": 83,
+        "text": "(\"Attempted to add null object to queue\")"
+      },
+      "operator": "arg_literal:string->empty@239:43",
+      "sha256": "51fca9aaba1cd3658f01167e303f40e6d6c27705dad936b849a3cc181b2d330c",
+      "class": "survived",
+      "reason": null,
+      "exit_code": 0,
+      "seconds": 1.5264687600000002,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 5,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "branch_condition",
+        "node_kind": "method_invocation",
+        "start_line": 242,
+        "start_column": 12,
+        "end_line": 242,
+        "end_column": 30,
+        "text": "isAtFullCapacity()"
+      },
+      "operator": "negate",
+      "sha256": "9875c82604b7076ad0bfc7fcb5607a30e1b82214ae1107e82e30b17d3f982f8f",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.446063442,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 6,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "state_write",
+        "node_kind": "method_invocation",
+        "start_line": 243,
+        "start_column": 12,
+        "end_line": 243,
+        "end_column": 20,
+        "text": "remove()"
+      },
+      "operator": "drop_statement",
+      "sha256": "98f61927268c71621038753cf1ffcc92a807c748159f2d78ceb334a184cee7ea",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.48613314,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 7,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "state_write",
+        "node_kind": "assignment_expression",
+        "start_line": 246,
+        "start_column": 8,
+        "end_line": 246,
+        "end_column": 33,
+        "text": "elements[end++] = element"
+      },
+      "operator": "drop_statement",
+      "sha256": "a950b56d57806988e657dc32db739137f2165816820edecdfbc80b6bf782f39a",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.486122873,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 8,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "error_order",
+        "node_kind": "if_statement",
+        "start_line": 248,
+        "start_column": 8,
+        "end_line": 250,
+        "end_column": 9,
+        "text": "if (end >= maxElements) {\r\n            end = 0;\r\n        }"
+      },
+      "operator": "swap_next",
+      "sha256": "c3a5176aefa0efe207ff927c31e176b44a11bc45c1eea717e12a20820342255c",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.486392268,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 9,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "branch_condition",
+        "node_kind": "binary_expression",
+        "start_line": 248,
+        "start_column": 12,
+        "end_line": 248,
+        "end_column": 30,
+        "text": "end >= maxElements"
+      },
+      "operator": "negate",
+      "sha256": "bfb188121a4460842a64596b0a3cdb30cc883adb1f9068e73ae5e044c6f2fd48",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.5063666,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 10,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "branch_condition",
+        "node_kind": "binary_expression",
+        "start_line": 248,
+        "start_column": 12,
+        "end_line": 248,
+        "end_column": 30,
+        "text": "end >= maxElements"
+      },
+      "operator": "swap:>=->>@248:16",
+      "sha256": "00d9e318a05920a5f73ce38d69a42fb61ad62974098edc13ee84b67297218be0",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.466267791,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 11,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "state_write",
+        "node_kind": "assignment_expression",
+        "start_line": 249,
+        "start_column": 12,
+        "end_line": 249,
+        "end_column": 19,
+        "text": "end = 0"
+      },
+      "operator": "drop_statement",
+      "sha256": "e154dd1b9bab1c65de2aa41012c8b8986d87094e898e76a84c3e614ad3948e09",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.6067476219999999,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 12,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "branch_condition",
+        "node_kind": "binary_expression",
+        "start_line": 252,
+        "start_column": 12,
+        "end_line": 252,
+        "end_column": 24,
+        "text": "end == start"
+      },
+      "operator": "negate",
+      "sha256": "663820aaa89ca9ec260926314fdd375c46fba3de40683d4c69dfedbe6e82bb55",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.5061728429999999,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 13,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "state_write",
+        "node_kind": "assignment_expression",
+        "start_line": 253,
+        "start_column": 12,
+        "end_line": 253,
+        "end_column": 23,
+        "text": "full = true"
+      },
+      "operator": "drop_statement",
+      "sha256": "483753c31dd7699883912bba5d4c24cb529d517e3ce4f8ce34b2a99145d1af52",
+      "class": "killed",
+      "reason": null,
+      "exit_code": 1,
+      "seconds": 1.4862074889999999,
+      "worker": 1,
+      "reused_from": null
+    },
+    {
+      "number": 14,
+      "site": {
+        "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "kind": "failure_state",
+        "node_kind": "return_statement",
+        "start_line": 256,
+        "start_column": 8,
+        "end_line": 256,
+        "end_column": 20,
+        "text": "return true;"
+      },
+      "operator": "literal:true->false",
+      "sha256": "f4f8a4d5d135348adb00600aa7e5317aa273eef6c89428356196f3bc74a92010",
+      "class": "survived",
+      "reason": null,
+      "exit_code": 0,
+      "seconds": 1.486280044,
+      "worker": 1,
+      "reused_from": null
+    }
+  ],
+  "workers": [
+    {
+      "collection": [
+        {
+          "actual": "ok/false|ok/false|java.lang.NullPointerException/true|ok/false|",
+          "events": [
+            "SITE_IN_0",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_0",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_2",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_2",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_3",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_3"
+          ],
+          "exit": 0,
+          "files": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "a88cc569200f084efcaae7a10ab49103ab7be2940d8f04b6a4bb18b3defee2ff",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "fe09dc8f526fd04f92759e7ca749e696e4b2fd0322653b52426c98e5b344ae9b"
+          },
+          "id": "6fbe5d226756b26db6f6a3ebf6888c3c7694d078168fb02a8913f79c5b80f17d-base-open-0",
+          "loaded": {
+            "classes/org/apache/commons/collections4/queue/AmplifiedTest.class": "2f97a9c226669158ede42e762eca3f1f73ba03dcea8912564372975b33e88025",
+            "classes/org/apache/commons/collections4/queue/CircularFifoQueue.class": "dba7a8e3b43ccb85c480dce9cf31e7e03b25874ee3fb563a0d4b468918b47fac"
+          },
+          "observed": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "db31baaa2e15c2c351161404ecbd586b14820d53efb56825d68d9161a370529e",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "66c0cb14e27dfc576ebfd9da952d97a05b213fc8f9678154e507689bcf91dbd9"
+          },
+          "ok": true,
+          "output": "6e0f8f0c2a90b73f1f6a3402b0944821d513f2e8a3b6c61be86f5533db9dc721",
+          "phase": "open",
+          "pid": 1132,
+          "plain": "ok/false|ok/false|java.lang.NullPointerException/true|ok/false|",
+          "plan": "df09cbda35191bcb877853a54a351ae9c53863d5084bb7489f8a51e60dc842e8",
+          "seconds": [
+            1.466091086,
+            1.6268524210000002,
+            1.748774523
+          ]
+        },
+        {
+          "actual": "ok/false|ok/false|java.lang.NullPointerException/true|ok/false|",
+          "events": [
+            "SITE_IN_0",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_0",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_2",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_2",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_3",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_3"
+          ],
+          "exit": 0,
+          "files": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "a88cc569200f084efcaae7a10ab49103ab7be2940d8f04b6a4bb18b3defee2ff",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "fe09dc8f526fd04f92759e7ca749e696e4b2fd0322653b52426c98e5b344ae9b"
+          },
+          "id": "6fbe5d226756b26db6f6a3ebf6888c3c7694d078168fb02a8913f79c5b80f17d-base-close-1",
+          "loaded": {
+            "classes/org/apache/commons/collections4/queue/AmplifiedTest.class": "2f97a9c226669158ede42e762eca3f1f73ba03dcea8912564372975b33e88025",
+            "classes/org/apache/commons/collections4/queue/CircularFifoQueue.class": "dba7a8e3b43ccb85c480dce9cf31e7e03b25874ee3fb563a0d4b468918b47fac"
+          },
+          "observed": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "db31baaa2e15c2c351161404ecbd586b14820d53efb56825d68d9161a370529e",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "66c0cb14e27dfc576ebfd9da952d97a05b213fc8f9678154e507689bcf91dbd9"
+          },
+          "ok": true,
+          "output": "fbd1746af243e664c48cf34753bb10be978658d5b79531e333844da39454d605",
+          "phase": "close",
+          "pid": 1843,
+          "plain": "ok/false|ok/false|java.lang.NullPointerException/true|ok/false|",
+          "plan": "df09cbda35191bcb877853a54a351ae9c53863d5084bb7489f8a51e60dc842e8",
+          "seconds": [
+            1.44608852,
+            1.506233413,
+            1.628216793
+          ]
+        }
+      ],
+      "worker": 1,
+      "recovered": null,
+      "baseline_s": [
+        0.963915917,
+        0.662936504
+      ],
+      "limits_s": [
+        15,
+        15
+      ],
+      "mutants_run": 14,
+      "closing_baseline_passed": true,
+      "closing_failure": null,
+      "stopped": null
+    }
+  ],
+  "void": null
+}

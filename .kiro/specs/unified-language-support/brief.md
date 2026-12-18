@@ -44,7 +44,7 @@ stopped when review changed. [Automatic replay](prototype-gate.md#automatic-repl
 preserved checkout contents for the five histories. The [four follow-up bundles](remaining-work.md#follow-up-bundles)
 retain the [limits on ordinary replay](remaining-work.md#ordinary-replay).
 [Reader checks](prototype-gate.md#replay-readers) preserved decisions on
-30 histories. The [observation probe](prototype-gate.md#post-error-observation) found two early Java differences. Exact mutation bytes are now verified. A bound Java observer and local publication passed. Generation from the product remains open.
+30 histories. The [observation probe](prototype-gate.md#post-error-observation) found two early Java differences. Exact mutation bytes are now verified. A generated Java check and local publication passed in isolated builds. Full feature adoption remains open.
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

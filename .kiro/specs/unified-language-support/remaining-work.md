@@ -301,38 +301,27 @@ is provisional. The two timeouts remain open.
 
 ## Post-error observation
 
-**Approved feasibility scope · 2026-12-18.** The current generated test
-reads the queue after catching an exception. A damaged iterator can
-prevent the test from reporting a public difference it already saw.
-The two R341 deadlines alone cannot establish that sequence.
+**Approved bundle completed in bounded feasibility · 2026-12-18.**
+[R343](prototype-gate.md#post-error-observation) observed an early
+Java exception. [R344](prototype-gate.md#exact-java-mutations)
+corrected CRLF handling and matched both archived source mutations.
+[R345](prototype-gate.md#native-early-observation) showed that
+an adapter-only assertion did not change the native timeout and
+that a revised committed test did. [R346](prototype-gate.md#generated-early-observation)
+then emitted that test from an isolated generator and bound its exact
+bytes to a fresh native check and local publication.
 
-Under 5.2 and 6.1–3, decide whether to test an earlier comparison
-with the independent reference in disposable builds. This changes
-which observations a generated check can retain before completing
-its state reads. Keep every missing required observation open.
+| Group | Verified bounded outcome | Remaining boundary |
+| --- | --- | --- |
+| A · Scope and reference | Five archived plans and Java's independent reference were reproduced. The Java snapshot matched after removing disposable class output. | Independent project selection and broader history remain open under A.1–3. |
+| B · Ordered observation | The generated Java test compared four operation outcomes before state reads. Both exact wraparound mutants failed early. Expected null errors still required state. A no-difference stall remained incomplete. | Broader effects, aliases and unobserved loads remain open under B.1–3. |
+| C · Replay and publication | A native check accepted the generated Java repair without changing the checkout. Record and guard accepted locally and refused fresh, stale and changed-policy fixtures. | The original R341 timeout receipts remain immutable. Broader dispatch, SG56 and installed adoption remain open under C.1–3. |
+| D · Transfer and compatibility | Four other generated plans were byte-identical. Archived four-language and equal-reply crossing evidence replayed. Both readers agreed on the new Java receipt. | The four languages were not rerun with the revised adapter. Installed platform and replacement costs remain open under D.1–3. |
 
-| One bounded assignment | Evidence and controls |
-| --- | --- |
-| A · Fix the comparison | Freeze the five reviewed slices, references, original inputs, mutants, workloads and existing deadlines. Keep a known stall and the two Java wraparound cases distinguishable. |
-| B · Observe the error in order | Compare the actual outcome to the independent reference before reading potentially damaged state. Retain the ordered prefix and any confirmed difference. Require state on expected errors, including the same error with and without a prior write. Use a stall with no confirmed difference to test incomplete evidence. |
-| C · Replay and publish | Carry the five checks through native replay. Require reproducible evidence for any changed mutation result. Refuse stale or substituted observations. Withhold acceptance when required evidence is missing. Preserve earlier timeouts unchanged. |
-| D · Check transfer and cost | Repeat the JS request and TS handler controls behind equal replies. Check reader compatibility on affected publications and report generation cost, time and evidence bytes. Keep D.3 for delivery. |
-
-**Recommendation.** Test the earlier comparison as one A–D bundle.
-It adds an intermediate comparison and requires separating a confirmed
-difference from unobserved state. Retaining the final assertion alone
-keeps the generator simpler and leaves the Java diagnosis unresolved.
-Longer deadlines would change the comparison and may still encounter
-an unbounded read. The [first bounded protocol](../../../docs/research/2026-12-18/uls-outcome/protocol.md)
-and [R343 probe](prototype-gate.md#post-error-observation) found two
-early Java exception differences. The first probe normalized CRLF. [R344](prototype-gate.md#exact-java-mutations)
-matched both archived mutation hashes. The native timeout classifications
-and publication claim still stay open.
-The [native trial](prototype-gate.md#native-early-observation)
-used exact mutant bytes and a new reviewed policy. It accepted the
-Java repair locally. Advance with a bounded generation check before
-claiming ordinary support. Keep the four other languages and crossing as transfer
-controls in the same assignment.
+The bundle ends with a [revise gate](prototype-gate.md#current-disposition)
+for the full feature. Keep the 12 criterion-owning items above as the
+single follow-up assignment. Do not treat this local Java result as
+design, task or production approval.
 
 ## How to advance
 

@@ -1,0 +1,27 @@
+Fri Dec 18 11:14:37 UTC 2026
+rustc 1.98.1 (48a229cea 2026-09-01)
+binary: rustc
+commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+commit-date: 2026-09-01
+host: x86_64-unknown-linux-gnu
+release: 1.98.1
+LLVM version: 22.1.8
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+cargo-nextest 0.9.152 (26ebeda79 2026-11-13)
+release: 0.9.152
+commit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239
+commit-date: 2026-11-13
+host: x86_64-unknown-linux-gnu
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `dev` profile [unoptimized] target(s) in 24.24s
+Fri Dec 18 11:15:01 UTC 2026
+d2b7e79759c9b9af9084ae7fa311e94cf6c92b6cbf0306ab4fee3a621dd77e8a  tools/core
+62675881c02a3301cae5e2512b5a8acb1615534785b4c9d88d0d0e8b389dee52  tools/prior
+39064256 tools/core
+37726184 tools/prior
+76790440 total
+00000000015e80c8 T tree_sitter_java
+00000000015e1e28 T tree_sitter_javascript
+00000000015da0b6 T tree_sitter_python
+00000000015d44de T tree_sitter_rust
+00000000015c4c63 T tree_sitter_typescript

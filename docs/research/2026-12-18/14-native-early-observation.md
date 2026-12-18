@@ -78,3 +78,11 @@ synthetic stall does not prove a native stalled state read will be
 reported as incomplete. Installed qualification, broad dispatch,
 per-mutant loads and SG56 remain open. The feature gate stays
 **revise**. No production edit or phase approval follows.
+
+## Dated amendment · 2026-12-18 at 11:20 UTC
+
+[R346](15-generated-early-observation.md) emitted the Java comparison
+from an isolated generator and bound its exact checked output to a
+fresh native review. That later check accepted and its publication
+controls passed. The R345 manual fixture and negative first check
+remain preserved as earlier evidence.

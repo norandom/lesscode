@@ -209,6 +209,12 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Generated early observation · 2026-12-18.**
+[R346](prototype-gate.md#generated-early-observation) emitted and
+bound the Java outcome check. Two exact mutants failed early.
+Four other generated plans were unchanged. The bounded A–D study
+is complete. Installed adoption and the full feature gate remain open.
+
 **Post-error observation · 2026-12-18.** [R343](prototype-gate.md#post-error-observation)
 confirmed an early Java exception in two direct source edits.
 The first probe normalized CRLF. [R344](prototype-gate.md#exact-java-mutations)

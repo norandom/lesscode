@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "seconds": 92.46,
+  "stdout": "step trial: accepted\n",
+  "stderr": "replaying protected predecessor d8eafa175456f318c0eb38c60a115cb8987f78c7\ncopy 1: the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/java/revised3/historical/step-run/first-run-w1-1.log); trying once more when no other copy is in its first run\n",
+  "checkout_equal": true
+}

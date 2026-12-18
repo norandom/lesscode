@@ -1,0 +1,155 @@
+{
+  "binding": {
+    "dispatch": "unverified",
+    "owner": {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "name": "CircularFifoQueue",
+      "span": [
+        52,
+        0,
+        433,
+        1
+      ]
+    },
+    "selected": {
+      "basis": "constructor name",
+      "call": "queue.add((E) \"D\")",
+      "constructors": [
+        "CircularFifoQueue"
+      ],
+      "receiver": "queue",
+      "site": [
+        35,
+        8,
+        35,
+        26
+      ],
+      "writes": [
+        [
+          29,
+          "queue",
+          "new CircularFifoQueue<>(list)"
+        ]
+      ]
+    },
+    "uses": [
+      {
+        "basis": "other constructor",
+        "call": "list.add((E) \"A\")",
+        "constructors": [
+          "ArrayList"
+        ],
+        "receiver": "list",
+        "site": [
+          26,
+          8,
+          26,
+          25
+        ],
+        "writes": [
+          [
+            25,
+            "list",
+            "new ArrayList<>()"
+          ]
+        ]
+      },
+      {
+        "basis": "other constructor",
+        "call": "list.add((E) \"B\")",
+        "constructors": [
+          "ArrayList"
+        ],
+        "receiver": "list",
+        "site": [
+          27,
+          8,
+          27,
+          25
+        ],
+        "writes": [
+          [
+            25,
+            "list",
+            "new ArrayList<>()"
+          ]
+        ]
+      },
+      {
+        "basis": "other constructor",
+        "call": "list.add((E) \"C\")",
+        "constructors": [
+          "ArrayList"
+        ],
+        "receiver": "list",
+        "site": [
+          28,
+          8,
+          28,
+          25
+        ],
+        "writes": [
+          [
+            25,
+            "list",
+            "new ArrayList<>()"
+          ]
+        ]
+      },
+      {
+        "basis": "constructor name",
+        "call": "queue.add((E) \"D\")",
+        "constructors": [
+          "CircularFifoQueue"
+        ],
+        "receiver": "queue",
+        "site": [
+          35,
+          8,
+          35,
+          26
+        ],
+        "writes": [
+          [
+            29,
+            "queue",
+            "new CircularFifoQueue<>(list)"
+          ]
+        ]
+      }
+    ]
+  },
+  "cases": [
+    [
+      "final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);",
+      "queue.add((E) \"D\")",
+      1
+    ],
+    [
+      "final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);",
+      "queue.add((E) \"D\")",
+      2
+    ],
+    [
+      "final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);",
+      "queue.add((E) null)",
+      1
+    ],
+    [
+      "final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);",
+      "queue.add((E) \"\")",
+      1
+    ]
+  ],
+  "check": "if (!__uls.equals(EXPECTED)) throw new java.lang.AssertionError();",
+  "code": "\nclass AmplifiedTest { @Test public <E> void amplified(){ String __uls = \"\";\n{\n    final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);\ntry {queue.add((E) \"D\");__uls+=\"ok/\";}catch(java.lang.RuntimeException __err){__uls+=__err.getClass().getName()+\"/\";}//OUTCOME_CHECK_0\n__uls+=java.lang.String.valueOf(queue.contains(\"A\"))+\"|\";\n}\n{\n    final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);\ntry {queue.add((E) \"D\");queue.add((E) \"D\");__uls+=\"ok/\";}catch(java.lang.RuntimeException __err){__uls+=__err.getClass().getName()+\"/\";}//OUTCOME_CHECK_1\n__uls+=java.lang.String.valueOf(queue.contains(\"A\"))+\"|\";\n}\n{\n    final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);\ntry {queue.add((E) null);__uls+=\"ok/\";}catch(java.lang.RuntimeException __err){__uls+=__err.getClass().getName()+\"/\";}//OUTCOME_CHECK_2\n__uls+=java.lang.String.valueOf(queue.contains(\"A\"))+\"|\";\n}\n{\n    final List<E> list = new ArrayList<>();\n    list.add((E) \"A\");\n    list.add((E) \"B\");\n    list.add((E) \"C\");\n    final Queue<E> queue = new CircularFifoQueue<>(list);\ntry {queue.add((E) \"\");__uls+=\"ok/\";}catch(java.lang.RuntimeException __err){__uls+=__err.getClass().getName()+\"/\";}//OUTCOME_CHECK_3\n__uls+=java.lang.String.valueOf(queue.contains(\"A\"))+\"|\";\n}\njava.lang.System.out.println(\"AMP>\"+__uls+\"<END\");\n//VERIFY\n}}\n",
+  "complete": false,
+  "read": "queue.contains(\"A\")",
+  "read_line": 37,
+  "receiver": "queue",
+  "site": [
+    "org/apache/commons/collections4/queue/CircularFifoQueueTest.java",
+    35
+  ],
+  "snapshot": "5ebc894c2814c2f4edf71c4d00092ff979307931a450242599e6afbf8405254b"
+}

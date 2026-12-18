@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R345 Native early observation (2026-12-18)
+## Latest · R346 Generated early observation (2026-12-18)
+
+The [generator trial](2026-12-18/15-generated-early-observation.md)
+closes the bounded [A–D observation bundle](../../.kiro/specs/unified-language-support/prototype-gate.md#generated-early-observation).
+
+## R345 Native early observation (2026-12-18)
 
 The [native trial](2026-12-18/14-native-early-observation.md) informs the
 [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-early-observation).
