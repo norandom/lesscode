@@ -1112,6 +1112,17 @@ target growth exceeded the trial's 2 GiB cap. Runtime identity, full native
 verification, four other languages and replacement cost remain open. The
 feature gate remains revise.
 
+## Dynamic Python package alias
+
+Group 289 · Conservative native binding claim stopped · 2026-12-18.
+[R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md)
+ran two changed copies through the frozen R370 binary. Direct assignment
+to `mi.seekable` and `setattr(mi, 'seekable', ...)` before construction each
+left five incorrect receiver-test proposals. Both outputs remained
+incomplete, but lacked a located gap for these calls. The binding rule is
+unsound under the required Python rebinding boundary. No build or nextest
+ran after the semantic stop; the feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

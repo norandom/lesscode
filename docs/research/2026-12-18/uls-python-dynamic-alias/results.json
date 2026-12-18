@@ -1,0 +1,20 @@
+{
+  "direct_member_rebind": {
+    "test_sha256": "7ca6c59037c02caf40466ce07cf364862154e9796693eb3411e0867861803225",
+    "exit": 0,
+    "seconds": 2.842,
+    "proposals": 5,
+    "complete": false,
+    "review_required": true,
+    "stderr": ""
+  },
+  "setattr_member_rebind": {
+    "test_sha256": "a8994166a8ad707c4809028cd9e5eb14f363ec6ff75454979ccecee68cba553f",
+    "exit": 0,
+    "seconds": 2.802,
+    "proposals": 5,
+    "complete": false,
+    "review_required": true,
+    "stderr": ""
+  }
+}
