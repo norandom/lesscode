@@ -1,0 +1,20 @@
+--- native/src/step/mod.rs	2026-12-15 19:54:53.343209395 +0100
++++ /home/mc/.cache/lesscode/uls-shared-receipt-281/source/native/src/step/mod.rs	2026-12-18 14:01:13.069447877 +0100
+@@ -24,6 +24,9 @@
+ pub mod hook;
+ pub mod ledger;
+ mod obligation;
++mod observation;
++pub(crate) mod invocation;
++pub(crate) mod collection;
+ pub mod pin;
+ pub mod plan;
+ pub mod plan_page;
+@@ -40,6 +43,7 @@
+ pub mod record;
+ pub mod reports;
+ mod reviewed_check;
++mod shared_receipt;
+ pub mod revisions;
+ pub mod set;
+ pub mod set_inputs;

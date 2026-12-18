@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R362 JavaScript undefined state (2026-12-18)
+## Latest · R363 Shared receipt integration (2026-12-18)
+
+The [stopped integration trial](2026-12-18/32-shared-receipt-integration.md)
+informs the [A/B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-receipt-integration).
+
+## R362 JavaScript undefined state (2026-12-18)
 
 The [state observation](2026-12-18/31-javascript-undefined-state.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-undefined-state).

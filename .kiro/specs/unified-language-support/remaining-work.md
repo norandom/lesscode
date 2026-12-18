@@ -102,7 +102,7 @@ needs evidence from distinct targets.
 Reuse the [R316 controls](prototype-gate.md#repeated-checks).
 C.2 and C.3 can be examined independently with existing evidence.
 The combined result requires C.1 to associate the actual execution
-with the selected attempt. [R360](prototype-gate.md#five-language-record) represented five partial results but did not integrate its producer or consumer into those attempts.
+with the selected attempt. [R363](prototype-gate.md#shared-receipt-integration) stopped an integrated v2 trial at an incompatible archived Python selection and absent current publication fixture; the overlay also lacked ordered effects and loaded identity. [R360](prototype-gate.md#five-language-record) represented five partial results but did not integrate its producer or consumer into those attempts.
 
 ### D · Qualification and delivery
 

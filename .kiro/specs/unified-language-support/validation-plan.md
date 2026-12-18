@@ -626,3 +626,5 @@ Keep the TypeScript export refusal and the two mixed candidates as
 regressions to check before migration.
 
 [R362](../../../docs/research/2026-12-18/31-javascript-undefined-state.md) bounds the JavaScript `undefined` queue observation: equal return values require retained size and iteration state. The [versioned shared receipt choice](record-contract-decision.md#owner-decision--2026-12-18) directs the next integrated prototype; the gate remains revise.
+
+[R363](../../../docs/research/2026-12-18/32-shared-receipt-integration.md) stopped the versioned shared receipt prototype before ordinary publication. A current complete fixture, ordered effects, loaded artifact identity and v1 migration controls remain required.

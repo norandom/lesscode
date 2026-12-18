@@ -1,0 +1,42 @@
+--- native/src/step/manifest.rs	2026-12-15 20:58:39.401307220 +0100
++++ /home/mc/.cache/lesscode/uls-shared-receipt-281/source/native/src/step/manifest.rs	2026-12-18 14:01:13.070980355 +0100
+@@ -148,7 +148,11 @@
+     expected: &Expected,
+     report: &Value,
+     files: &Files,
++    version: &str,
+ ) -> Result<Vec<u8>, String> {
++    if version != "step-manifest-v1" && version != "step-manifest-v2" {
++        return Err("unsupported manifest version".into());
++    }
+     let paths = names(
+         !report["protection"].is_null(),
+         !c.declaration.criteria.is_empty(),
+@@ -172,9 +176,17 @@
+     let required = plan(c, files, expected)?;
+     receipts(files, &required, report)?;
+     let rows = partitions(&required, &expected.run)?;
+-    let doc = json!({"schema":"step-manifest-v1","run":expected.run,"plan_sha256":expected.plan_sha256,
++    let mut doc = json!({"schema":version,"run":expected.run,"plan_sha256":expected.plan_sha256,
+         "step":expected.step,"base":c.revisions.base,"candidate":expected.candidate,
+         "prior_refusal":expected.prior_refusal,"receipts":rows,"artifacts":artifacts});
++    if version == "step-manifest-v2" {
++        let shared = crate::step::shared_receipt::produce(c, report);
++        if report["shared_receipt"] != shared || shared["status"] != "complete"
++            || shared["open"] != json!([]) || required["effects"].is_null() {
++            return Err("partial or inconsistent shared receipt".into());
++        }
++        doc["shared_receipt"] = shared;
++    }
+     serde_json::to_vec_pretty(&doc).map_err(|e| e.to_string())
+ }
+
+@@ -196,7 +208,7 @@
+             }
+             files.insert("criteria.json".into(), bytes);
+         }
+-        let doc = document(c, &self.expected, report, &files)?;
++        let doc = document(c, &self.expected, report, &files, "step-manifest-v2")?;
+         let manifest_sha256 = sha256_hex_bytes(&doc);
+         files.insert("manifest.json".into(), doc);
+         let root = evidence::root(c, id);

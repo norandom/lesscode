@@ -1,0 +1,27 @@
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+error: couldn't read `tests/../../.kiro/complexity-budgets.json`: No such file or directory (os error 2)
+ --> tests/threshold_workflow.rs:9:30
+  |
+9 |         serde_json::from_str(include_str!("../../.kiro/complexity-budgets.json")).unwrap();
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: there is a file with the same name in a different directory
+  |
+9 -         serde_json::from_str(include_str!("../../.kiro/complexity-budgets.json")).unwrap();
+9 +         serde_json::from_str(include_str!("../complexity-budgets.json")).unwrap();
+  |
+
+error: couldn't read `tests/step_support/../../../docs/research/2026-12-15/sg56/domain.rs`: No such file or directory (os error 2)
+   --> tests/step_support/threshold.rs:252:22
+    |
+252 |     let projection = include_bytes!("../../../docs/research/2026-12-15/sg56/domain.rs");
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `tests/../../docs/research/2026-12-15/sg56/domain.rs`: No such file or directory (os error 2)
+  --> tests/threshold_workflow.rs:85:5
+   |
+85 |     include!("../../docs/research/2026-12-15/sg56/domain.rs");
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `lesscode-core` (test "threshold_workflow") due to 3 previous errors
+error: command `/usr/local/rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test --no-run '--message-format=json-render-diagnostics' '--test=threshold_workflow' --locked --offline` exited with code 101

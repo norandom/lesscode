@@ -1,0 +1,9 @@
+   Compiling lesscode-core v2.5.1 (/trial/source/native)
+    Finished `test` profile [unoptimized] target(s) in 1.95s
+────────────
+ Nextest run ID 0dd9e52c-011f-4822-8583-96f217530f7f with nextest profile: default
+    Starting 0 tests across 1 binary (62 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 62 skipped
+error: no tests to run
+(hint: use `--no-tests` to customize)

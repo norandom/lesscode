@@ -1,0 +1,12 @@
+--- native/src/step/evidence.rs	2026-12-15 20:59:23.861832714 +0100
++++ /home/mc/.cache/lesscode/uls-shared-receipt-281/source/native/src/step/evidence.rs	2026-12-18 14:01:13.071165926 +0100
+@@ -187,7 +187,8 @@
+         if criteria && read(&out.evidence)? != files["criteria.json"] {
+             return Err("criterion evidence differs".into());
+         }
+-        if super::manifest::document(c, &self.expected, report, &files)? != doc {
++        let schema = json(&doc)?["schema"].as_str().ok_or("missing manifest version")?.to_owned();
++        if super::manifest::document(c, &self.expected, report, &files, &schema)? != doc {
+             return Err("manifest differs from required receipts".into());
+         }
+         Ok(v)

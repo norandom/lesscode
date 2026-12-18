@@ -1,0 +1,10 @@
+--- native/src/step/reviewed_check.rs	2026-12-16 10:03:57.525558360 +0100
++++ /home/mc/.cache/lesscode/uls-shared-receipt-281/source/native/src/step/reviewed_check.rs	2026-12-18 14:01:13.069692831 +0100
+@@ -71,6 +71,7 @@
+     verdict: &mut Verdict,
+     mut report: Value,
+ ) -> Result<(), String> {
++    report["shared_receipt"] = super::shared_receipt::produce(c, &report);
+     let mut verified = None;
+     if verdict.result == ACCEPTED {
+         match attempt.publish(c, &args.work, verdict, &report) {

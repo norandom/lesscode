@@ -1022,6 +1022,18 @@ Dropping the enqueue erased the distinction. The observer was manual;
 native effect extraction and publication remain open. The feature gate
 remains revise.
 
+## Shared receipt integration
+
+Group 281 · Integrated claim stopped · 2026-12-18.
+[R363](../../../docs/research/2026-12-18/32-shared-receipt-integration.md)
+compiled an isolated v2 producer/reader overlay, but the archived Python
+fixture uses the earlier `observed` selection, and the current Rust
+publication test needs an absent installed fixture. Two evidence unit tests
+passed; no v2 record reached ordinary record or guard. The overlay also
+lacked ordered effects and loaded artifact identity. Retain the owner's
+versioned receipt direction, revise the prototype inputs and contract,
+and keep the feature gate at revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

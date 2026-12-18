@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized] target(s) in 0.08s
+────────────
+ Nextest run ID 506472df-56f6-44de-939a-58b43b9c3491 with nextest profile: default
+    Starting 2 tests across 1 binary (242 tests skipped)
+        PASS [   0.044s] (1/2) lesscode-core step::attempt::evidence::tests::neither_linked_files_nor_redirected_parents_are_evidence
+        PASS [   0.933s] (2/2) lesscode-core step::attempt::evidence::tests::only_complete_original_receipts_can_be_collected
+────────────
+     Summary [   0.935s] 2 tests run: 2 passed, 242 skipped
