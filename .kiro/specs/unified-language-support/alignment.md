@@ -179,6 +179,14 @@ selected baseline suites establish reachability. Independent clients
 exposed the missed states. Keep this evidence separate from the
 original five dispatch controls, worker identity and installed results.
 
+**Generated checks · 2026-12-18.** [R332](prototype-gate.md#generated-state-checks)
+derived a distinguishing observation from each selected Python, JS,
+TS and Rust test. The original Rust file was refused for an ordinary
+extern crate declaration. The runnable Java slice stopped on the
+wrong receiver. Its independent client caught the fault. Only
+Python and JS produced templates on unadapted inputs. Keep the
+original five dispatch uncertainties and all installed rows open.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

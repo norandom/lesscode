@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R331 Three of five original slices yielded one declaration and a test lead (2026-12-17)
+## Latest · R332 Generated checks exposed four state faults and missed the Java receiver (2026-12-18)
+
+The [generated checks](2026-12-18/01-generated-checks.md) inform the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#generated-state-checks).
+
+## R331 Three of five original slices yielded one declaration and a test lead (2026-12-17)
 
 The [held-out evaluation](2026-12-17/23-unseen-selection.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#transfer-without-file-labels).

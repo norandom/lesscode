@@ -2,7 +2,7 @@
 
 ## Current disposition
 
-**Revise · 2026-12-17.** The [phase record](spec.json) permits
+**Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
 [Worker evidence](#worker-evidence) and [label-free comparison](#unlabeled-comparison)
@@ -14,7 +14,9 @@ cases but accepted two unsafe helper calls. [Observer checks](#observer-referenc
 refused both on a fixed set of inputs. [New inputs](#transfer-without-file-labels)
 yielded a single candidate and test lead in three of five original
 slices. Five adapted paths reached local publication with supplied
-state assertions. See the [remaining scope](remaining-work.md#probe-generation-decision).
+state assertions. [Generated assertions](#generated-state-checks)
+distinguished four faults. In Java the setup list hid the intended
+queue call. See the [remaining scope](remaining-work.md#probe-generation-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -642,9 +644,22 @@ governs any expansion.
 
 ## Generated state checks
 
-Group 250 · Approved for isolated evaluation on 2026-12-18.
-The [protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md)
-keeps reference generation separate from fault and oracle evaluation.
+Group 250 · Revise · 2026-12-18. [R332](../../../docs/research/2026-12-18/01-generated-checks.md)
+completed the [approved protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md).
+Only Python and JS produced templates on the original selections.
+On the runnable slices Python, JS, TS and Rust yielded 18 variants
+in four stable checks before revealing the faults and clients.
+All four caught the fault and passed the equivalent edit, rename
+and repair. Each protected repair reached local record and guard.
+Both publication commands rejected later source changes. The v3
+trace identified the changed request despite an equal response.
+
+Java matched a setup list and yielded no check. The independent
+client caught the fault. The original Rust guard overreached on an
+ordinary import. Retain the prior dispatch and helper counterexamples.
+The driver trusts separate runs. Generated code is larger than the
+corresponding four clients. Keep the [receiver decision](remaining-work.md#probe-generation-decision)
+open. Neither installed alignment nor compression follows.
 
 ## Evidence to freeze before execution
 

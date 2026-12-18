@@ -1,6 +1,6 @@
 # Unified language support design
 
-**Provisional · 2026-12-17.** The owner approved all [44 acceptance criteria](requirements.md).
+**Provisional · 2026-12-18.** The owner approved all [44 acceptance criteria](requirements.md).
 The [feasibility gate](prototype-gate.md) requires revision after
 [Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
@@ -229,6 +229,24 @@ matching return. Preserve co-located tests and source as overlapping
 roles. If the selected declaration needs disambiguation, keep the
 other candidates and the basis for narrowing the scope. A changed
 test framework or narrowed import closure is a new selection.
+
+[R332](../../../docs/research/2026-12-18/01-generated-checks.md)
+shows why generation must start with the use site and receiver.
+In one real test three calls built a list and a fourth used a queue.
+The method names matched. Keep all four locations and distinguish
+the receiver created by each constructor from the variable's declared
+interface. Follow the receiver into the assertion. Reject an
+unresolved choice that can change what the client observes. Choosing
+the last match instead would only reverse the ordering assumption.
+
+Keep the reference test, extracted setup and assertion, input
+variations, measured values and emitted check separately identifiable.
+Require repeated stable reference values before fixing the assertion.
+Preserve the observation order and isolate terminal reads that mutate
+the receiver. Colliding names require binding evidence. Missing or
+unsupported state is a gap even if the remaining comparisons pass.
+The retained traces are examples for regression. A test-derived
+assertion does not establish a general effect model.
 
 ### Shared observations
 
@@ -703,6 +721,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R332](../../../docs/research/2026-12-18/01-generated-checks.md) derived four useful checks but selected the Java fixture list and rejected an ordinary Rust import. | Keep 4.1 and 8.1 open. Establish the receiver and observation together, preserve competing calls and recheck helper scope. | Discovery, resolution, generation, publication |
 | [R331](../../../docs/research/2026-12-17/23-unseen-selection.md) reached five methods after narrowing or adapting inputs. Each state check required an extra client. | Preserve leads and actual calls separately under 3.1–4.2. A manually selected assertion cannot close 8.1. Bind the input snapshot to execution under 8.2. | Inventory, discovery, worker, publication |
 | [R330](../../../docs/research/2026-12-17/22-observer-references.md) refused captured helpers but used fixed file roles and expression templates. | Retain the controls for 4.1 and 8.2. Require independent role selection and transfer before claiming 8.1. | Discovery, planning, worker, publication |
 | [R329](../../../docs/research/2026-12-17/21-local-references.md) recovered the original renames but two new locals hid observer helpers. | Extend the 4.1 binding check to injected references. Keep 5.3 and 8.1 open. | Generator, worker and evidence consumers |

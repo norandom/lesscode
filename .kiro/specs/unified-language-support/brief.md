@@ -24,9 +24,12 @@ five state faults and supported one local Python publication.
 the five renames and refused the two unsafe helper calls.
 [Transfer](prototype-gate.md#transfer-without-file-labels) found a
 single candidate and test lead in three of five original slices.
+[Generated assertions](prototype-gate.md#generated-state-checks)
+exposed four state changes using the runnable slices. The first
+Java match belonged to a list used to prepare a queue.
 The [remaining decision](remaining-work.md#probe-generation-decision)
-concerns how to obtain independent state observations without
-writing a client for every operation. Keep the
+concerns the evidence needed to select the correct receiver.
+Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
 and [phase rules](agent-routing.md). No production task is available.

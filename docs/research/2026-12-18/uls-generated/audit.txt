@@ -1,0 +1,23 @@
+py proposed next(s) 27 142.256
+  5 variants ["'2'", "'4'", "'0'", "'1'", "'0'"] -> ["'2'", "'4'", "'1'", "'1'", "'0'"]
+  base 6 2 {'killed': 4, 'survived': 1}
+  step 6 2 {'killed': 4, 'survived': 1}
+js proposed queue.dequeue() 39 9.823
+  5 variants ["string","🦄"]|["string","🦄"]|["string",""]|["number",0]|["object",null]| -> ["string","🦄"]|["string","🦄"]|["undefined",null]|["number",0]|["object",null]|
+  base 7 1 {'killed': 5, 'survived': 1}
+  step 7 1 {'killed': 5, 'survived': 1}
+ts ambiguous queue.size() 50 101.969
+  5 variants ["number",3]|["number",2]|["number",3]|["number",3]|["number",3]| -> ["number",3]|["number",2]|["number",3]|["number",4]|["number",3]|
+  base 7 4 {'killed': 3}
+  step 7 4 {'killed': 3}
+java no direct test no terminal read 15 6.353
+rs observer collision &s 27 105.081
+  3 variants Ok(())/"hello world"|Err(CapacityError: insufficient capacity)/"hello world"|Ok(())/"" -> Ok(())/"hello world"|Err(CapacityError: insufficient capacity)/""|Ok(())/""
+  base 20 17 {'killed': 4}
+  step 20 17 {'killed': 4}
+base first changed request [] same reply True
+altered first changed request ['dist/esm/uuid-bin.js'] same reply False
+pair first changed request ['dist/esm/uuid-bin.js'] same reply True
+repair first changed request [] same reply True
+158 commands
+2026-12-18T06:53:32.362454+00:00 2026-12-18T07:00:20.797798+00:00

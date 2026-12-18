@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved transfer trial and both audits are complete.**
-After [group 249](../../task_249_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The approved state check trial and both audits are complete.**
+After [group 250](../../task_250_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
@@ -118,9 +118,9 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R331](prototype-gate.md#transfer-without-file-labels) preserved two competing queue declarations and missed the legacy Java test. A Rust source file with inline tests was classified as a test. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | R331 established entry on five runnable scopes. Derive observations without five supplied clients. Retain the five divergent dispatch cases and the limits of each runtime. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs and refused ten stale commands. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The trial criteria trust separate focused reruns. |
-| `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R331 also detected the changed v3 request at load time despite equal UUIDs. | Bind both loaded components to one publication attempt and verify the source to emit mapping without hand-selected roles. |
+| `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R332](prototype-gate.md#generated-state-checks) generated four distinguishing checks. Resolve the Java receiver before selecting observations. Retain the five divergent dispatch cases and the limits of each runtime. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. R332 repeated the path with four generated checks. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The trial criteria trust separate focused reruns. |
+| `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R332 located a changed request from the reference trace despite equal UUIDs. | Bind both loaded components to one publication attempt and verify the source to emit mapping without hand-selected roles. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
@@ -177,24 +177,33 @@ Three original scopes yielded one declaration and a lead. The
 other two needed a narrower scope or a changed test convention.
 All five protected repairs passed locally. No phase approval follows.
 
-**Approved for isolated evaluation on 2026-12-18.** How should the workflow obtain
-a state observation when a declaration and a test lead are known
-but the existing tests miss the effect? R331 supplied a client
-for each operation. More name rules address the discovery misses
-but cannot recover the state contract. A per-operation model
-leaves 8.1 unresolved. Adopting either as sufficient would change
-the approved minimum.
+**Approved and completed on 2026-12-18.** [R332](prototype-gate.md#generated-state-checks)
+ran the [bounded automatic generation trial](../../../docs/research/2026-12-18/uls-generated/protocol.md).
+Four runnable slices produced stable assertions before the independent
+clients and faults were available. All four distinguished the fault.
+The Java generator took the first call named add on a setup list.
+It reported a gap before reaching the queue call. The independent
+Java client still exposed the state change. Keep the four generated
+examples and the negative result. Do not select calls by their
+position or silently substitute a supplied assertion.
 
-Recommend evaluating automatic extraction of public observations
-from existing clients and tests in one isolated five-language
-bundle. This expands the experiment from identifying a method to
-selecting what to observe and generating a check. Keep the five
-independent clients hidden from generation. Require a located gap
-for missing evidence. Retain the ambiguous and mixed-role inputs,
-helper checks, dispatch alternatives, protected repairs, stale
-publication and crossing as controls. The [approved bounded
-protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md) requires no installed
-dependency or a change to the minimum.
+**Open decision on receiver selection.** A wider search for nearby
+assertions alone still leaves the object unspecified. Supplying a
+receiver manually would make success depend on knowledge of each
+test. Requiring a runtime trace for all discovery would compromise
+the read-only path in 3.1 and 8.4.
+
+Recommend evaluating a native pass that relates each receiver
+to its construction, assignments and uses before generating checks.
+Keep static leads available without runtimes. Use execution as a
+separate check on observed dispatch. Require explicit alternatives
+when the evidence differs. This expands the generator's input from a
+single name match to competing uses across all five languages.
+Include the Java list and queue in both orders, a reassigned
+receiver, the Rust import, all existing fault and publication
+controls and the real crossing in one bounded evaluation. The
+closed protocol excludes retuning against the observed outcomes.
+The approved minimum and dependency policy remain unchanged.
 
 ## How to advance
 

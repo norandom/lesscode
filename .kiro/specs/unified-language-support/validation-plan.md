@@ -1,5 +1,18 @@
 # Unified language support validation
 
+## Generated state checks
+
+**Group 250 · Revise · 2026-12-18.** [R332](prototype-gate.md#generated-state-checks)
+evaluates the [frozen protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md).
+Retain both original and runnable populations. Preserve the Java list
+and queue in one client. An ordering change must not change which
+receiver the checker selects. Require a located gap if an assignment
+or alternate implementation makes the binding uncertain. Keep the
+Rust import, helper collisions, missing read, renamed receiver and
+stale snapshot separate. Compare fault detection with independent
+clients only after freezing derived observations. Retain the real
+crossing and publication controls.
+
 ## Transfer without file labels
 
 **Group 249 closed · revise · 2026-12-17.** Preserve both populations
