@@ -1,0 +1,80 @@
+  public void testCircularFifoQueueCircular();
+    Code:
+       0: new           #11                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: ldc           #19                 // String A
+      11: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      16: pop
+      17: aload_1
+      18: ldc           #21                 // String B
+      20: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: aload_1
+      27: ldc           #22                 // String C
+      29: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      34: pop
+      35: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+      38: dup
+      39: aload_1
+      40: invokespecial #23                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(Ljava/util/Collection;)V
+      43: astore_2
+      44: iconst_1
+      45: aload_2
+      46: ldc           #19                 // String A
+      48: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      53: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      56: iconst_1
+      57: aload_2
+      58: ldc           #21                 // String B
+      60: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      65: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      68: iconst_1
+      69: aload_2
+      70: ldc           #22                 // String C
+      72: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      77: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      80: aload_2
+      81: ldc           #26                 // String D
+      83: invokeinterface #27,  2           // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+      88: pop
+      89: iconst_0
+      90: aload_2
+      91: ldc           #19                 // String A
+      93: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      98: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     101: iconst_1
+     102: aload_2
+     103: ldc           #21                 // String B
+     105: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     110: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     113: iconst_1
+     114: aload_2
+     115: ldc           #22                 // String C
+     117: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     122: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     125: iconst_1
+     126: aload_2
+     127: ldc           #26                 // String D
+     129: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     134: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     137: ldc           #21                 // String B
+     139: aload_2
+     140: invokeinterface #28,  1           // InterfaceMethod java/util/Queue.peek:()Ljava/lang/Object;
+     145: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     148: ldc           #21                 // String B
+     150: aload_2
+     151: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     156: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     159: ldc           #22                 // String C
+     161: aload_2
+     162: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     167: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     170: ldc           #26                 // String D
+     172: aload_2
+     173: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     178: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     181: return
+

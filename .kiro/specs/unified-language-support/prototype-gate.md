@@ -934,6 +934,17 @@ in the raw evidence. The native test lead remains missed, and no
 mutation control or installed Java path was qualified. The feature
 gate remains revise.
 
+## Java receiver edge
+
+Group 273 · Bounded direct edge supported · 2026-12-18.
+[R355](../../../docs/research/2026-12-18/24-java-receiver-edge.md)
+matched five direct `CircularFifoQueue.add` calls in one actual
+test method to compiled target invocations. Native analysis exposed
+the call sites but did not bind them as a test lead. Three setup
+`List.add` calls and one `Queue.add` interface call remain separate.
+This supports a reviewed edge and defines the missing native capability.
+The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Java receiver edge · 2026-12-18.** [R355](prototype-gate.md#java-receiver-edge)
+linked one actual test method's five direct target calls to bytecode.
+Native analysis exposed the calls but did not produce the test edge.
+General Java binding and installed qualification remain open.
+
 **Java normalized build · 2026-12-18.** [R354](prototype-gate.md#java-normalized-build)
 ran the 4.4 CircularFifoQueueTest with 52 passes after binding all
 543 source and test texts. Class paths identify this build. The

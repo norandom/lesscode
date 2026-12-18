@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Java receiver edge
+
+**Group 273 · Bounded direct edge supported · 2026-12-18.**
+[R355](prototype-gate.md#java-receiver-edge) matched five direct
+Java target calls in one actual test method to its compiled bytecode.
+Native analysis listed the calls but did not bind them to the target
+or report the test lead. Setup list and interface calls remain distinct.
+
 ## Java normalized build
 
 **Group 272 · Bounded execution supported · 2026-12-18.**

@@ -1,0 +1,47 @@
+{
+  "test_source_sha256": "63667b309df559f37d5ffe16cbb441284fe07ef32ca53d0f2e74f7a49ff43a8a",
+  "test_class_sha256": "c47a4d7eaf75711edabdfdce3c0bd3d915f11b5e1b49e0b151e52d7d9481cc77",
+  "target_class_sha256": "ff4bd6cec599a9676d0cd835a5888fa16367452a694b5761494b25ecee89d9e1",
+  "selected_method": "testRemoveError1",
+  "selected_direct_calls": 5,
+  "setup_list_calls": 3,
+  "setup_queue_interface_calls": 1,
+  "native_sites": [
+    {
+      "line": 118,
+      "text": "list.add((E) \"A\")"
+    },
+    {
+      "line": 119,
+      "text": "list.add((E) \"B\")"
+    },
+    {
+      "line": 120,
+      "text": "list.add((E) \"C\")"
+    },
+    {
+      "line": 127,
+      "text": "queue.add((E) \"D\")"
+    },
+    {
+      "line": 201,
+      "text": "fifo.add((E) \"1\")"
+    },
+    {
+      "line": 202,
+      "text": "fifo.add((E) \"2\")"
+    },
+    {
+      "line": 203,
+      "text": "fifo.add((E) \"3\")"
+    },
+    {
+      "line": 204,
+      "text": "fifo.add((E) \"4\")"
+    },
+    {
+      "line": 205,
+      "text": "fifo.add((E) \"5\")"
+    }
+  ]
+}

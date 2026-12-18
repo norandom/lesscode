@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R354 Java normalized build (2026-12-18)
+## Latest · R355 Java receiver edge (2026-12-18)
+
+The [source and bytecode check](2026-12-18/24-java-receiver-edge.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-receiver-edge).
+
+## R354 Java normalized build (2026-12-18)
 
 The [actual test trial](2026-12-18/23-java-normalized-build.md)
 informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-normalized-build).

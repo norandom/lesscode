@@ -1,0 +1,931 @@
+Compiled from "CircularFifoQueueTest.java"
+public class org.apache.commons.collections4.queue.CircularFifoQueueTest<E> extends org.apache.commons.collections4.queue.AbstractQueueTest<E> {
+  public org.apache.commons.collections4.queue.CircularFifoQueueTest(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method org/apache/commons/collections4/queue/AbstractQueueTest."<init>":(Ljava/lang/String;)V
+       5: return
+
+  public void verify();
+    Code:
+       0: aload_0
+       1: invokespecial #2                  // Method org/apache/commons/collections4/queue/AbstractQueueTest.verify:()V
+       4: aload_0
+       5: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+       8: invokevirtual #4                  // Method org/apache/commons/collections4/queue/CircularFifoQueue.iterator:()Ljava/util/Iterator;
+      11: astore_1
+      12: aload_0
+      13: invokevirtual #5                  // Method getConfirmed:()Ljava/util/Collection;
+      16: invokeinterface #6,  1            // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      21: astore_2
+      22: aload_2
+      23: invokeinterface #7,  1            // InterfaceMethod java/util/Iterator.hasNext:()Z
+      28: ifeq          68
+      31: aload_2
+      32: invokeinterface #8,  1            // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      37: astore_3
+      38: aload_1
+      39: invokeinterface #7,  1            // InterfaceMethod java/util/Iterator.hasNext:()Z
+      44: invokestatic  #9                  // Method assertTrue:(Z)V
+      47: aload_1
+      48: invokeinterface #8,  1            // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      53: astore        4
+      55: aload_3
+      56: astore        5
+      58: aload         4
+      60: aload         5
+      62: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+      65: goto          22
+      68: return
+
+  public boolean isNullSupported();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean isFailFastSupported();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public java.util.Collection<E> makeConfirmedCollection();
+    Code:
+       0: new           #11                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+       7: areturn
+
+  public java.util.Collection<E> makeConfirmedFullCollection();
+    Code:
+       0: aload_0
+       1: invokevirtual #13                 // Method makeConfirmedCollection:()Ljava/util/Collection;
+       4: astore_1
+       5: aload_1
+       6: aload_0
+       7: invokevirtual #14                 // Method getFullElements:()[Ljava/lang/Object;
+      10: invokestatic  #15                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      13: invokeinterface #16,  2           // InterfaceMethod java/util/Collection.addAll:(Ljava/util/Collection;)Z
+      18: pop
+      19: aload_1
+      20: areturn
+
+  public java.util.Queue<E> makeObject();
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: bipush        100
+       6: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       9: areturn
+
+  public void testCircularFifoQueueCircular();
+    Code:
+       0: new           #11                 // class java/util/ArrayList
+       3: dup
+       4: invokespecial #12                 // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: ldc           #19                 // String A
+      11: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      16: pop
+      17: aload_1
+      18: ldc           #21                 // String B
+      20: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: aload_1
+      27: ldc           #22                 // String C
+      29: invokeinterface #20,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      34: pop
+      35: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+      38: dup
+      39: aload_1
+      40: invokespecial #23                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(Ljava/util/Collection;)V
+      43: astore_2
+      44: iconst_1
+      45: aload_2
+      46: ldc           #19                 // String A
+      48: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      53: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      56: iconst_1
+      57: aload_2
+      58: ldc           #21                 // String B
+      60: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      65: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      68: iconst_1
+      69: aload_2
+      70: ldc           #22                 // String C
+      72: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      77: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      80: aload_2
+      81: ldc           #26                 // String D
+      83: invokeinterface #27,  2           // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+      88: pop
+      89: iconst_0
+      90: aload_2
+      91: ldc           #19                 // String A
+      93: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+      98: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     101: iconst_1
+     102: aload_2
+     103: ldc           #21                 // String B
+     105: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     110: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     113: iconst_1
+     114: aload_2
+     115: ldc           #22                 // String C
+     117: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     122: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     125: iconst_1
+     126: aload_2
+     127: ldc           #26                 // String D
+     129: invokeinterface #24,  2           // InterfaceMethod java/util/Queue.contains:(Ljava/lang/Object;)Z
+     134: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     137: ldc           #21                 // String B
+     139: aload_2
+     140: invokeinterface #28,  1           // InterfaceMethod java/util/Queue.peek:()Ljava/lang/Object;
+     145: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     148: ldc           #21                 // String B
+     150: aload_2
+     151: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     156: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     159: ldc           #22                 // String C
+     161: aload_2
+     162: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     167: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     170: ldc           #26                 // String D
+     172: aload_2
+     173: invokeinterface #29,  1           // InterfaceMethod java/util/Queue.remove:()Ljava/lang/Object;
+     178: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+     181: return
+
+  public void testCircularFifoQueueRemove();
+    Code:
+       0: aload_0
+       1: invokevirtual #30                 // Method resetFull:()V
+       4: aload_0
+       5: invokevirtual #5                  // Method getConfirmed:()Ljava/util/Collection;
+       8: invokeinterface #31,  1           // InterfaceMethod java/util/Collection.size:()I
+      13: istore_1
+      14: iconst_0
+      15: istore_2
+      16: iload_2
+      17: iload_1
+      18: if_icmpge     62
+      21: aload_0
+      22: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+      25: invokevirtual #32                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:()Ljava/lang/Object;
+      28: astore_3
+      29: aload_0
+      30: invokevirtual #5                  // Method getConfirmed:()Ljava/util/Collection;
+      33: checkcast     #33                 // class java/util/List
+      36: iconst_0
+      37: invokeinterface #34,  2           // InterfaceMethod java/util/List.remove:(I)Ljava/lang/Object;
+      42: astore        4
+      44: ldc           #35                 // String Removed objects should be equal
+      46: aload_3
+      47: aload         4
+      49: invokestatic  #36                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      52: aload_0
+      53: invokevirtual #37                 // Method verify:()V
+      56: iinc          2, 1
+      59: goto          16
+      62: aload_0
+      63: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+      66: invokevirtual #32                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:()Ljava/lang/Object;
+      69: pop
+      70: ldc           #38                 // String Empty queue should raise Underflow.
+      72: invokestatic  #39                 // Method fail:(Ljava/lang/String;)V
+      75: goto          79
+      78: astore_2
+      79: return
+    Exception table:
+       from    to  target type
+          62    75    78   Class java/util/NoSuchElementException
+
+  public void testConstructorException1();
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_0
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: pop
+       9: goto          14
+      12: astore_1
+      13: return
+      14: invokestatic  #42                 // Method fail:()V
+      17: return
+    Exception table:
+       from    to  target type
+           0     9    12   Class java/lang/IllegalArgumentException
+
+  public void testConstructorException2();
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: bipush        -20
+       6: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       9: pop
+      10: goto          15
+      13: astore_1
+      14: return
+      15: invokestatic  #42                 // Method fail:()V
+      18: return
+    Exception table:
+       from    to  target type
+           0    10    13   Class java/lang/IllegalArgumentException
+
+  public void testConstructorException3();
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: aconst_null
+       5: invokespecial #23                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(Ljava/util/Collection;)V
+       8: pop
+       9: goto          14
+      12: astore_1
+      13: return
+      14: invokestatic  #42                 // Method fail:()V
+      17: return
+    Exception table:
+       from    to  target type
+           0     9    12   Class java/lang/NullPointerException
+
+  public void testRemoveError1() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: ldc           #50                 // String [1, 2, 3, 4, 5]
+      46: aload_1
+      47: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      50: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      53: aload_1
+      54: ldc           #47                 // String 3
+      56: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      59: pop
+      60: ldc           #54                 // String [1, 2, 4, 5]
+      62: aload_1
+      63: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      66: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      69: aload_1
+      70: ldc           #48                 // String 4
+      72: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      75: pop
+      76: ldc           #55                 // String [1, 2, 5]
+      78: aload_1
+      79: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      82: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      85: return
+
+  public void testRemoveError2() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: iconst_5
+      52: aload_1
+      53: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+      56: invokestatic  #58                 // Method assertEquals:(II)V
+      59: ldc           #59                 // String [2, 3, 4, 5, 6]
+      61: aload_1
+      62: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      65: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      68: aload_1
+      69: ldc           #47                 // String 3
+      71: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      74: pop
+      75: ldc           #60                 // String [2, 4, 5, 6]
+      77: aload_1
+      78: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      81: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      84: aload_1
+      85: ldc           #48                 // String 4
+      87: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      90: pop
+      91: ldc           #61                 // String [2, 5, 6]
+      93: aload_1
+      94: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      97: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+     100: return
+
+  public void testRemoveError3() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: ldc           #50                 // String [1, 2, 3, 4, 5]
+      46: aload_1
+      47: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      50: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      53: aload_1
+      54: ldc           #47                 // String 3
+      56: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      59: pop
+      60: ldc           #54                 // String [1, 2, 4, 5]
+      62: aload_1
+      63: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      66: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      69: aload_1
+      70: ldc           #56                 // String 6
+      72: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      75: pop
+      76: aload_1
+      77: ldc           #62                 // String 7
+      79: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      82: pop
+      83: ldc           #63                 // String [2, 4, 5, 6, 7]
+      85: aload_1
+      86: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      89: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      92: aload_1
+      93: ldc           #48                 // String 4
+      95: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      98: pop
+      99: ldc           #64                 // String [2, 5, 6, 7]
+     101: aload_1
+     102: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+     105: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+     108: return
+
+  public void testRemoveError4() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: ldc           #65                 // String [3, 4, 5, 6, 7]
+      60: aload_1
+      61: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      64: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      67: aload_1
+      68: ldc           #48                 // String 4
+      70: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      73: pop
+      74: ldc           #66                 // String [3, 5, 6, 7]
+      76: aload_1
+      77: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      80: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      83: return
+
+  public void testRemoveError5() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: ldc           #65                 // String [3, 4, 5, 6, 7]
+      60: aload_1
+      61: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      64: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      67: aload_1
+      68: ldc           #49                 // String 5
+      70: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      73: pop
+      74: ldc           #67                 // String [3, 4, 6, 7]
+      76: aload_1
+      77: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      80: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      83: return
+
+  public void testRemoveError6() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: ldc           #65                 // String [3, 4, 5, 6, 7]
+      60: aload_1
+      61: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      64: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      67: aload_1
+      68: ldc           #56                 // String 6
+      70: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      73: pop
+      74: ldc           #68                 // String [3, 4, 5, 7]
+      76: aload_1
+      77: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      80: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      83: return
+
+  public void testRemoveError7() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: ldc           #65                 // String [3, 4, 5, 6, 7]
+      60: aload_1
+      61: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      64: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      67: aload_1
+      68: ldc           #62                 // String 7
+      70: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      73: pop
+      74: ldc           #69                 // String [3, 4, 5, 6]
+      76: aload_1
+      77: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      80: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      83: return
+
+  public void testRemoveError8() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: aload_1
+      59: ldc           #70                 // String 8
+      61: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      64: pop
+      65: ldc           #71                 // String [4, 5, 6, 7, 8]
+      67: aload_1
+      68: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      71: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      74: aload_1
+      75: ldc           #62                 // String 7
+      77: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      80: pop
+      81: ldc           #72                 // String [4, 5, 6, 8]
+      83: aload_1
+      84: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      87: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      90: return
+
+  public void testRemoveError9() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_5
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #44                 // String 1
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: ldc           #46                 // String 2
+      19: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: aload_1
+      24: ldc           #47                 // String 3
+      26: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: aload_1
+      31: ldc           #48                 // String 4
+      33: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      36: pop
+      37: aload_1
+      38: ldc           #49                 // String 5
+      40: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      43: pop
+      44: aload_1
+      45: ldc           #56                 // String 6
+      47: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      50: pop
+      51: aload_1
+      52: ldc           #62                 // String 7
+      54: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: aload_1
+      59: ldc           #70                 // String 8
+      61: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      64: pop
+      65: ldc           #71                 // String [4, 5, 6, 7, 8]
+      67: aload_1
+      68: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      71: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      74: aload_1
+      75: ldc           #70                 // String 8
+      77: invokevirtual #53                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:(Ljava/lang/Object;)Z
+      80: pop
+      81: ldc           #73                 // String [4, 5, 6, 7]
+      83: aload_1
+      84: invokevirtual #51                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.toString:()Ljava/lang/String;
+      87: invokestatic  #52                 // Method assertEquals:(Ljava/lang/String;Ljava/lang/String;)V
+      90: return
+
+  public void testRepeatedSerialization() throws java.lang.Exception;
+    Code:
+       0: new           #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       3: dup
+       4: iconst_2
+       5: invokespecial #18                 // Method org/apache/commons/collections4/queue/CircularFifoQueue."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: ldc           #74                 // String a
+      12: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: iconst_1
+      17: aload_1
+      18: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+      21: invokestatic  #58                 // Method assertEquals:(II)V
+      24: iconst_1
+      25: aload_1
+      26: ldc           #74                 // String a
+      28: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+      31: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      34: new           #76                 // class java/io/ByteArrayOutputStream
+      37: dup
+      38: invokespecial #77                 // Method java/io/ByteArrayOutputStream."<init>":()V
+      41: astore_2
+      42: new           #78                 // class java/io/ObjectOutputStream
+      45: dup
+      46: aload_2
+      47: invokespecial #79                 // Method java/io/ObjectOutputStream."<init>":(Ljava/io/OutputStream;)V
+      50: aload_1
+      51: invokevirtual #80                 // Method java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V
+      54: new           #81                 // class java/io/ObjectInputStream
+      57: dup
+      58: new           #82                 // class java/io/ByteArrayInputStream
+      61: dup
+      62: aload_2
+      63: invokevirtual #83                 // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+      66: invokespecial #84                 // Method java/io/ByteArrayInputStream."<init>":([B)V
+      69: invokespecial #85                 // Method java/io/ObjectInputStream."<init>":(Ljava/io/InputStream;)V
+      72: invokevirtual #86                 // Method java/io/ObjectInputStream.readObject:()Ljava/lang/Object;
+      75: checkcast     #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+      78: astore_3
+      79: iconst_1
+      80: aload_3
+      81: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+      84: invokestatic  #58                 // Method assertEquals:(II)V
+      87: iconst_1
+      88: aload_3
+      89: ldc           #74                 // String a
+      91: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+      94: invokestatic  #25                 // Method assertEquals:(ZZ)V
+      97: aload_3
+      98: ldc           #87                 // String b
+     100: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+     103: pop
+     104: iconst_2
+     105: aload_3
+     106: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+     109: invokestatic  #58                 // Method assertEquals:(II)V
+     112: iconst_1
+     113: aload_3
+     114: ldc           #74                 // String a
+     116: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     119: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     122: iconst_1
+     123: aload_3
+     124: ldc           #87                 // String b
+     126: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     129: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     132: new           #76                 // class java/io/ByteArrayOutputStream
+     135: dup
+     136: invokespecial #77                 // Method java/io/ByteArrayOutputStream."<init>":()V
+     139: astore_2
+     140: new           #78                 // class java/io/ObjectOutputStream
+     143: dup
+     144: aload_2
+     145: invokespecial #79                 // Method java/io/ObjectOutputStream."<init>":(Ljava/io/OutputStream;)V
+     148: aload_3
+     149: invokevirtual #80                 // Method java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V
+     152: new           #81                 // class java/io/ObjectInputStream
+     155: dup
+     156: new           #82                 // class java/io/ByteArrayInputStream
+     159: dup
+     160: aload_2
+     161: invokevirtual #83                 // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+     164: invokespecial #84                 // Method java/io/ByteArrayInputStream."<init>":([B)V
+     167: invokespecial #85                 // Method java/io/ObjectInputStream."<init>":(Ljava/io/InputStream;)V
+     170: invokevirtual #86                 // Method java/io/ObjectInputStream.readObject:()Ljava/lang/Object;
+     173: checkcast     #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+     176: astore        4
+     178: iconst_2
+     179: aload         4
+     181: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+     184: invokestatic  #58                 // Method assertEquals:(II)V
+     187: iconst_1
+     188: aload         4
+     190: ldc           #74                 // String a
+     192: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     195: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     198: iconst_1
+     199: aload         4
+     201: ldc           #87                 // String b
+     203: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     206: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     209: aload         4
+     211: ldc           #88                 // String c
+     213: invokevirtual #45                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.add:(Ljava/lang/Object;)Z
+     216: pop
+     217: iconst_2
+     218: aload         4
+     220: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+     223: invokestatic  #58                 // Method assertEquals:(II)V
+     226: iconst_1
+     227: aload         4
+     229: ldc           #87                 // String b
+     231: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     234: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     237: iconst_1
+     238: aload         4
+     240: ldc           #88                 // String c
+     242: invokevirtual #75                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.contains:(Ljava/lang/Object;)Z
+     245: invokestatic  #25                 // Method assertEquals:(ZZ)V
+     248: return
+
+  public void testGetIndex();
+    Code:
+       0: aload_0
+       1: invokevirtual #30                 // Method resetFull:()V
+       4: aload_0
+       5: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+       8: astore_1
+       9: aload_0
+      10: invokevirtual #5                  // Method getConfirmed:()Ljava/util/Collection;
+      13: checkcast     #33                 // class java/util/List
+      16: astore_2
+      17: iconst_0
+      18: istore_3
+      19: iload_3
+      20: aload_2
+      21: invokeinterface #89,  1           // InterfaceMethod java/util/List.size:()I
+      26: if_icmpge     50
+      29: aload_2
+      30: iload_3
+      31: invokeinterface #90,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      36: aload_1
+      37: iload_3
+      38: invokevirtual #91                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.get:(I)Ljava/lang/Object;
+      41: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+      44: iinc          3, 1
+      47: goto          19
+      50: aload_1
+      51: invokevirtual #32                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:()Ljava/lang/Object;
+      54: pop
+      55: aload_1
+      56: invokevirtual #32                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.remove:()Ljava/lang/Object;
+      59: pop
+      60: iconst_0
+      61: istore_3
+      62: iload_3
+      63: aload_1
+      64: invokevirtual #57                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.size:()I
+      67: if_icmpge     93
+      70: aload_2
+      71: iload_3
+      72: iconst_2
+      73: iadd
+      74: invokeinterface #90,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      79: aload_1
+      80: iload_3
+      81: invokevirtual #91                 // Method org/apache/commons/collections4/queue/CircularFifoQueue.get:(I)Ljava/lang/Object;
+      84: invokestatic  #10                 // Method assertEquals:(Ljava/lang/Object;Ljava/lang/Object;)V
+      87: iinc          3, 1
+      90: goto          62
+      93: return
+
+  public java.lang.String getCompatibilityVersion();
+    Code:
+       0: ldc           #48                 // String 4
+       2: areturn
+
+  public org.apache.commons.collections4.queue.CircularFifoQueue<E> getCollection();
+    Code:
+       0: aload_0
+       1: invokespecial #92                 // Method org/apache/commons/collections4/queue/AbstractQueueTest.getCollection:()Ljava/util/Queue;
+       4: checkcast     #17                 // class org/apache/commons/collections4/queue/CircularFifoQueue
+       7: areturn
+
+  public java.util.Queue getCollection();
+    Code:
+       0: aload_0
+       1: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+       4: areturn
+
+  public java.util.Collection getCollection();
+    Code:
+       0: aload_0
+       1: invokevirtual #3                  // Method getCollection:()Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+       4: areturn
+
+  public java.util.Collection makeObject();
+    Code:
+       0: aload_0
+       1: invokevirtual #93                 // Method makeObject:()Ljava/util/Queue;
+       4: areturn
+
+  public java.lang.Object makeObject();
+    Code:
+       0: aload_0
+       1: invokevirtual #93                 // Method makeObject:()Ljava/util/Queue;
+       4: areturn
+}
