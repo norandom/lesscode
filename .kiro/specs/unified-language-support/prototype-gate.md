@@ -736,6 +736,12 @@ and substituted emitted bytes blocked judgment. The smaller
 publication still cost more with raw receipts. Review and repair
 selection remain supplied. Preserve the [limits](remaining-work.md#ordinary-test-observation).
 
+## Invocation compatibility
+
+Group 256 · [Frozen comparison](../../../docs/research/2026-12-18/uls-upgrade/protocol.md)
+of earlier, worker and invocation receipts under the same approved
+[study](remaining-work.md#ordinary-test-observation).
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
