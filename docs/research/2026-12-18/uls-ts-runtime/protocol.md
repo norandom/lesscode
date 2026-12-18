@@ -1,0 +1,7 @@
+# R350 · TypeScript emitted binding
+
+H-ULS-268 · 2026-12-18 UTC · One B-group decision for criteria 4.1–2 and 4.4–6. R349's two `dequeue` declarations are the starting ambiguity. Test whether the pinned TypeScript distribution's own compiler and test command load Queue rather than PriorityQueue from its barrel. Use the complete SHA-verified R347 source archive in a disposable copy. Preserve the source test, compiler options, lockfile, emitted file identities, command output and any missing dependency.
+
+Run the package's compile and the actual queue test with the locked dependencies. Independently inspect the emitted barrel and test imports, then trace one observed Queue instance to the loaded `Queue` module digest. Change the barrel export to PriorityQueue in a separate disposable copy and require the loaded identity or test behavior to change. Keep the two original source declarations in the report. An install success alone is setup, and a passing test alone does not establish a loaded module identity.
+
+At most one install, two builds and two test commands, 8 minutes total, 2 CPUs, 2 GiB and 2 GiB scratch. No production edit or new project dependency. One apparatus correction. Stop the binding claim on unavailable locked dependencies, incompatible compiler, absent emitted source mapping, unchanged control, or a passed test with unobserved loads. Preserve failed attempts. Report absolute cost and remaining Java gap. The gate remains revise unless the actual boundary meets its criteria.
