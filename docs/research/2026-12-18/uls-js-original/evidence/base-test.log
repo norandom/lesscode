@@ -1,0 +1,14 @@
+(node:1) ExperimentalWarning: Custom ESM Loaders is an experimental feature. This feature could change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:18) ExperimentalWarning: Custom ESM Loaders is an experimental feature. This feature could change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ .enqueue()
+  ✔ .dequeue()
+  ✔ .peek()
+  ✔ .clear()
+  ✔ .size
+  ✔ iterable
+  ─
+
+  6 tests passed

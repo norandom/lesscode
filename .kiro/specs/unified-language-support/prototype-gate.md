@@ -956,6 +956,18 @@ source hashes matched both reviewed roots. The native lead remains
 incomplete and this test does not cover every seekable effect. The
 feature gate remains revise.
 
+## JavaScript original queue
+
+Group 275 · Bounded effect path supported · 2026-12-18.
+[R357](../../../docs/research/2026-12-18/26-javascript-original-queue.md)
+ran six passing AVA cases from the pinned ESM distribution. A
+one-expression empty-queue head fault failed five cases. The ESM
+loader recorded both source URLs and hashes in the AVA worker.
+The upstream package disabled lockfile writing; one offline
+correction retained the resolved lock. Native binding, undefined
+semantics and broader effects remain open. The feature gate remains
+revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

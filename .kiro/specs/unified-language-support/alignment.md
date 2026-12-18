@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**JavaScript original queue · 2026-12-18.** [R357](prototype-gate.md#javascript-original-queue)
+passed six actual AVA tests and rejected a missing head write in
+five cases, with both ESM source hashes recorded by the worker.
+Other property and module semantics and installed qualification remain open.
+
 **Python original seek · 2026-12-18.** [R356](prototype-gate.md#python-original-seek)
 passed one actual pinned test and rejected a cursor mutation with
 loaded module hashes recorded in each xdist worker. Broader

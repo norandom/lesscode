@@ -1,0 +1,71 @@
+(node:1) ExperimentalWarning: Custom ESM Loaders is an experimental feature. This feature could change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:18) ExperimentalWarning: Custom ESM Loaders is an experimental feature. This feature could change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ .enqueue() 
+  ✖ .dequeue() 
+  ✖ .peek() 
+  ✔ .clear()
+  ✖ .size 
+  ✖ iterable 
+  ─
+
+  .enqueue()
+
+  Difference:
+
+  - undefined
+  + '🦄'
+
+  › file://test.js:7:4
+
+
+
+  .dequeue()
+
+  Difference:
+
+  - undefined
+  + '🦄'
+
+  › file://test.js:19:4
+
+
+
+  .peek()
+
+  Difference:
+
+  - undefined
+  + '🦄'
+
+  › file://test.js:27:4
+
+
+
+  .size
+
+  Difference:
+
+  - 2
+  + 1
+
+  › file://test.js:59:4
+
+
+
+  iterable
+
+  Difference:
+
+    [
+  +   '🦄',
+  +   '🌈',
+    ]
+
+  › file://test.js:70:4
+
+  ─
+
+  5 tests failed

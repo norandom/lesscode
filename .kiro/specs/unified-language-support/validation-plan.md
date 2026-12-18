@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## JavaScript original queue
+
+**Group 275 · Bounded effect path supported · 2026-12-18.**
+[R357](prototype-gate.md#javascript-original-queue) ran six actual
+AVA cases from the pinned ESM source. A missing head assignment
+failed five cases. The in-worker loader recorded both source hashes.
+The generated dependency lock and its correction are retained.
+Broader JavaScript semantics remain open.
+
 ## Python original seek
 
 **Group 274 · Bounded effect path supported · 2026-12-18.**

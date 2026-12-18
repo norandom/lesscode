@@ -87,7 +87,7 @@ needs evidence from distinct targets.
 | --- | --- |
 | Python | [R356](prototype-gate.md#python-original-seek) bound the actual relative-seek test and rejected a cursor mutation. Carry the stream position and ordered signer alternatives into the ordinary comparison. Retain uncertainty when a call, yield or error is missing. |
 | TypeScript | Resolve the rejected type export and distinguish authored source, compiler output and the modules and tests actually executed. |
-| JavaScript | Verify module format, receiver and property semantics, coercion and asynchronous order with independent JavaScript evidence. |
+| JavaScript | [R357](prototype-gate.md#javascript-original-queue) bound actual AVA tests to ESM source hashes and rejected a head-write fault. Verify remaining receiver and property semantics, coercion and asynchronous order with independent JavaScript evidence. |
 | Java | Separate overload choice from runtime dispatch and obtain a bounded verdict on the reader position after failure. |
 | Rust | Relate the partial write to its input and error. Preserve the existing SG56 solver obligation and refusal cases. |
 
