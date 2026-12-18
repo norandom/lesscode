@@ -1,0 +1,10 @@
+
+  ✔ .enqueue()
+  ✔ .dequeue()
+  ✔ .peek()
+  ✔ .clear()
+  ✔ .size
+  ✔ iterable
+  ─
+
+  6 tests passed

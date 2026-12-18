@@ -140,3 +140,5 @@ qualification and migration evidence against the approved scope.
 [R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) witnessed one original JavaScript `enqueue` entry on unchanged ESM bytes. Size and iteration distinguished `undefined` occupancy, while `peek` agreed. Actual AVA binding remains open.
 
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) traced fourteen `enqueue` entries in the original passing AVA worker on unchanged source bytes. Ordered private writes and native publication remain open.
+
+[R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) recorded head and tail transitions in the original passing AVA worker, while retaining the missing `undefined` input and current-attempt reader as open obligations.

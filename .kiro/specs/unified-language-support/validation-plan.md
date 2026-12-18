@@ -652,3 +652,5 @@ regressions to check before migration.
 [R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) used Node Inspector to witness one `enqueue` entry on unchanged pinned ESM bytes and distinguish an empty queue from one containing `undefined` through size and iteration. AVA test-worker and native receipt integration remain open.
 
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) bound fourteen `enqueue` pauses to the original passing AVA worker and inspected source digest. Ordered private writes, native receipt and current-attempt validation remain open.
+
+[R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) captured 56 private-state samples and seven ordered empty-branch sequences in that original AVA worker. Its inputs did not include `undefined`, and no native current-attempt reader consumed the trace.

@@ -1167,6 +1167,17 @@ parsed the pinned `index.js` bytes and paused fourteen times in
 binding, not ordered private writes, a native receipt or ordinary
 publication. The feature gate remains revise.
 
+## JavaScript ordered effects
+
+Group 294 · Bounded original AVA worker state order supported · 2026-12-18.
+[R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md)
+recorded 56 private-state samples in fourteen `enqueue` calls during six
+passing original AVA tests. Seven empty-branch calls showed head and tail
+presence changing in the expected order before size increment. The
+worker's script bytes matched the pinned source. AVA inputs were strings
+and numbers, so `undefined` occupancy is still separate; no native receipt
+or current-attempt guard used these effects. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

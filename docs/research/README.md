@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R375 JavaScript AVA Inspector witness (2026-12-18)
+## Latest · R376 JavaScript ordered effects (2026-12-18)
+
+The [AVA worker state trace](2026-12-18/45-javascript-ordered-effects.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-ordered-effects).
+
+## R375 JavaScript AVA Inspector witness (2026-12-18)
 
 The [actual AVA worker trace](2026-12-18/44-javascript-ava-inspector.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-ava-inspector-witness).

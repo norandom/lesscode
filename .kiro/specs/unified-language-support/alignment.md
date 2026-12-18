@@ -455,3 +455,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R374](../../../docs/research/2026-12-18/43-javascript-inspector-witness.md) recorded an `enqueue` pause on unchanged original ESM bytes and distinct size/iteration for `undefined` occupancy. The direct script is not an AVA worker or installed adapter, so qualification is unchanged.
 
 [R375](../../../docs/research/2026-12-18/44-javascript-ava-inspector.md) recorded fourteen `enqueue` pauses in the passing original AVA worker with pinned script bytes. Private effects and ordinary native publication remain unverified, so installed qualification is unchanged.
+
+[R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) observed ordered private head/tail states in seven original AVA empty-branch calls. The suite did not exercise `undefined`, and the trace did not enter the native current-attempt workflow, so installed qualification is unchanged.

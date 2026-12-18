@@ -132,6 +132,10 @@ binding and ordered effect capture remain open.
 `enqueue` entries to the original AVA worker with unchanged script bytes and
 six passing tests. Private write order, native receipt and current-attempt
 publication remain open.
+[R376](prototype-gate.md#javascript-ordered-effects) added 56 private-state
+samples and seven ordered empty-branch sequences in that original worker.
+The AVA suite did not supply `undefined`; native receipt and guard transfer
+remain open.
 
 ### C · Ordinary checks and publication
 
