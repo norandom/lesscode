@@ -1,0 +1,12 @@
+{
+  "source": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "file": "src/lib/Queue.ts"
+  },
+  "test": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "file": "src/test/queueTest.ts"
+  }
+}

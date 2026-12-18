@@ -1,0 +1,6 @@
+{
+  "exit": 3,
+  "seconds": 0.004,
+  "stderr": "error: inventory exceeds 256 files\n",
+  "output": ""
+}

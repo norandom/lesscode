@@ -1,0 +1,1860 @@
+{
+  "exit": 0,
+  "seconds": 0.424,
+  "stderr": "",
+  "output": {
+    "complete": false,
+    "declarations": [
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          58,
+          4,
+          65,
+          5
+        ],
+        "62bcf790e323014f457300bd06b190d477241ac62af611820951b98fef3cd777"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          45,
+          4,
+          52,
+          5
+        ],
+        "d648a4f053e27f189b55a1ae92415dd7f389de868baedc128dc6817ffd4d6976"
+      ]
+    ],
+    "effects": [
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          59,
+          12,
+          59,
+          28
+        ],
+        "call_expression",
+        "this.heap.size()"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          60,
+          23,
+          60,
+          39
+        ],
+        "call_expression",
+        "this.heap.peek()"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          61,
+          12,
+          61,
+          34
+        ],
+        "call_expression",
+        "this.heap.removeRoot()"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          62,
+          12,
+          62,
+          22
+        ],
+        "return_statement",
+        "return el;"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          64,
+          8,
+          64,
+          25
+        ],
+        "return_statement",
+        "return undefined;"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          46,
+          12,
+          46,
+          28
+        ],
+        "call_expression",
+        "this.list.size()"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          47,
+          23,
+          47,
+          40
+        ],
+        "call_expression",
+        "this.list.first()"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          48,
+          12,
+          48,
+          45
+        ],
+        "call_expression",
+        "this.list.removeElementAtIndex(0)"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          49,
+          12,
+          49,
+          22
+        ],
+        "return_statement",
+        "return el;"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          51,
+          8,
+          51,
+          25
+        ],
+        "return_statement",
+        "return undefined;"
+      ]
+    ],
+    "entry": null,
+    "files": {
+      ".gitignore": "820770dee1eb785d63e1344a3db2e2272a6669a64227bde82839ab3ad9324709",
+      ".npmignore": "6451dba19c62a29fd140fce3de885d6c8dc7cc496ab619b6ec03641b1dcd08ed",
+      "LICENSE": "9de040587128bd3f50f89fd637c16dc47490546a02474c7c08e41d66418e481e",
+      "README.md": "ad309d6f643b71b4f91e9de9b8f93a53aff2c0ad1aa151e684ea9e6bc1dbcdd7",
+      "browserify-umd.js": "10c721125568741d49a930bd496c4259ceb0aabc6c51651fd5997f34a42322d6",
+      "examples/CollectionsDemo/CollectionsDemo.csproj": "c4e62d163c9063c5a431eedc54cc95a75ceda1525e1cd72a1b45b70c76371666",
+      "examples/CollectionsDemo/Content/bootstrap-responsive.min.css": "76a06227945b3f8215623543deed9aef209aad313f90eb1ab3b7ed367d0c238c",
+      "examples/CollectionsDemo/Content/bootstrap.min.css": "58d373b88f67e7d9f0f0d26c0f536550903e80dcf9660d10d3006efe2fc68a6a",
+      "examples/CollectionsDemo/Content/images/glyphicons-halflings-white.png": "f0e0d95a9c8abcdfabf46348e2d4285829bb0491f5f6af0e05af52bffb6324c4",
+      "examples/CollectionsDemo/Content/images/glyphicons-halflings.png": "d99e3fa32c641032f08149914b28c2dc6acf2ec62f70987f2259eabbfa7fc0de",
+      "examples/CollectionsDemo/Content/prettify.css": "1d2d628605d9eaa7d4712e414de849855f3511947e23943acf1e7219d12a6e9d",
+      "examples/CollectionsDemo/Scripts/bootstrap.min.js": "7470f9d78491838f5cc3ee51d4ed4d8a232f6c80ae80706dff96c062d3d663b6",
+      "examples/CollectionsDemo/Scripts/jquery-1.9.1.min.js": "f3caf06ee686c713aa725939396f473a5f1f1bde67558592043b32dbb3ecc156",
+      "examples/CollectionsDemo/Scripts/lang-basic.js": "ee95fdad69b9d47f8252987f7484d8bf2cde8550c38cbac9b60c99d30a563ebf",
+      "examples/CollectionsDemo/Scripts/prettify.js": "f48d85c6ea701e417a857cd9292de12c2c0ff795c5ba45f7127c51cc6a97cf3d",
+      "examples/CollectionsDemo/Scripts/run_prettify.js": "d5215d4d796cc3446443e88ed04f752c3b211a221b3e24d8a89b68d29c78c1db",
+      "examples/CollectionsDemo/app.css": "f9aebb153e54d9e19fb1906cd2b5a7f69f1c7ae0e5a98d13b418c20ac2c12f65",
+      "examples/CollectionsDemo/app.js": "85dd25a607184e54f420b5a2f5654ed371b95213b94bd90189e05e0c2a39a178",
+      "examples/CollectionsDemo/app.ts": "152a86386e6293a43523a0f4f2cb47f24b43566ed3065bb69237387f3a432a0d",
+      "examples/CollectionsDemo/index.htm": "e50c655168447993c51a6b04540da9e9b712d3bb115243c85d8f9f28a400e502",
+      "examples/CollectionsDemo/packages.config": "4af8a6b65e197483cca5e838109b5cfc1cbe0c51dd6c451e2f97edc35a2b1912",
+      "examples/CollectionsDemo/web.Debug.config": "c8bfee43b1da63e5c9bc574dac8c562557d138046aa0410e26319323d8b7ca3a",
+      "examples/CollectionsDemo/web.Release.config": "d12e3b67189b8d58ccdc83e1c98d0c051b5a037e50e7df5e8203219409c84976",
+      "examples/CollectionsDemo/web.config": "c7d2065077672e5a20b622afa9fecb710f9509f627f3f0e791c4659d7aa283b8",
+      "examples/SimpleDemo/index.ts": "a4855d06c1a71f54aa7633b4d2cb7a04276b16c83e3a51efa95618934dd59a72",
+      "minify-umd.js": "9bbd28b7758e6b62510e4058780dd5fb931f2d5906ba37318fa4c5fb1a52349c",
+      "package-lock.json": "7efe3e47bda3ef30a04af837a0b54fab5de670c9aa678cc7571c77f72f5c71ad",
+      "package.json": "36843cf512f23c733b6102cb219d5f4e77a4d1403aa733b0729e3169b174cb12",
+      "src/lib/BSTree.ts": "276704b52e0204cb140d4521dafab7943d2c8028c07f63add5d7b77b2ea096fb",
+      "src/lib/BSTreeKV.ts": "9805c51622b29901b1b7afc5eaf9ca84fbc1683b336dd349f0112bed7e525fad",
+      "src/lib/Bag.ts": "0172c3a7d081a5908e56bb61e67ae55dcbe292432e89ef486423247ad2b87e15",
+      "src/lib/Dictionary.ts": "dee29f057989769d605904f011dc289a802a158693c1d3249b89809af8b930b1",
+      "src/lib/FactoryDictionary.ts": "2c573094c56c86210a2980852d3cffed2c2ce5a5eb9e794b5f36030ec08bc9ac",
+      "src/lib/Heap.ts": "517213e786e234ddcc3b53ba4cb1b5f3ad23eac1ac6c171d601d110509f210c5",
+      "src/lib/LinkedDictionary.ts": "74fc83972e133b4a41b02e23396e9961ade0f9689ca287d00d16882de7a17c72",
+      "src/lib/LinkedList.ts": "67317855811fad66dade74d9114fc568642db017c44a3a36dff518d2ec0a1f53",
+      "src/lib/MultiDictionary.ts": "643746dc363eb406f53b49d74d79bf85a0b3cb0087c3c865bef36e0824f0f6f5",
+      "src/lib/MultiRootTree.ts": "58a3b9de82625023752b5c465543856ccc5aa19afd73926c066a114b5399f5c8",
+      "src/lib/PriorityQueue.ts": "62bcf790e323014f457300bd06b190d477241ac62af611820951b98fef3cd777",
+      "src/lib/Queue.ts": "d648a4f053e27f189b55a1ae92415dd7f389de868baedc128dc6817ffd4d6976",
+      "src/lib/Set.ts": "ffb999deb7ef76ba0d657d6fc60abce8b8adadf50b2ee587a509e71bb6d4817a",
+      "src/lib/Stack.ts": "4810c97ae2d14afbcdd4a7f21c7f4139b912b857bc46c040f35f3415e854807a",
+      "src/lib/arrays.ts": "d88eae90799b8c848a5bca86436e12cc9514720380995219e3417387b41ef8ec",
+      "src/lib/index.ts": "18f6c342ec3007caa01991bde554c8c8eeac262d0ac71b93301fea9e06efe372",
+      "src/lib/util.ts": "43c64ca479bc26962cc19c4983bb0c7da97aeffe5222306472bf3ad436128983",
+      "src/test/arraysTest.ts": "cfa9566a420dbb1410d347cfc6d4657ce88422b9b1d51d304e04b30269b7bcdf",
+      "src/test/bagTest.ts": "d1f718202742f5358b03f06d208c5fa106ff760b3899a453402bb41e0a4b12c4",
+      "src/test/bsTreeKVTest.ts": "b9ea0275c400d197ff61d41d8accbe03861af28765bb79b6a260b16682d60505",
+      "src/test/bsTreeTest.ts": "688898a9b58dcdb6d5b3bd73ae957538d933873708f6e2d32a5c2e039c7d52c5",
+      "src/test/dictionaryTest.ts": "f5e5f438fccdd87efb454276ac76f387133cedda647c01eb3ac82ac184dcf3b9",
+      "src/test/factoryDictionaryTest.ts": "121d15c4682a5244929184ba48aa9aa278a02b42dca988354b77bcc728e07cfa",
+      "src/test/heapTest.ts": "f9b2ad8865eceb0a38795295bd896e9e6e254c6e787d4289a3b0bec21954a31c",
+      "src/test/linkedListTest.ts": "fbd23d9de53e2411bd6e23870c1419a93a201530123383e3565ea31364a90dba",
+      "src/test/multiDictionaryTest.ts": "05b24e30f912323ec2ee460599edae91ea3e78f183068f98cbb02895f8288187",
+      "src/test/multiRootTreeTest.ts": "dab3ce196ab64eed126686f64e804032f4f166e33620e2d1bf27c34f26f09967",
+      "src/test/priorityQueueTest.ts": "2acd5b1c8801b35064fa35a0e60ecf0bde91df4c36eff5589a43f437eff311f9",
+      "src/test/queueTest.ts": "65c48c1f98cb561f8aadbd2183fa10cb7a06698583b10f81df4c985ceab7f107",
+      "src/test/runTests.html": "7d400a965e3399f7cfc2fdb4ce647f30ba4d43e8d55b71f89cb3b72f4142f1cb",
+      "src/test/setTest.ts": "f72b76f9108350087291d8363f4f9bd73128d4d20175520cb9faf6fadacfe92f",
+      "src/test/stackTest.ts": "79e829f924cf76164cf57f352ed9cfc056f7931b088c2d4a3deca1aee471467e",
+      "src/test/utilTest.ts": "266bb667ab2bece11f49a791452b293b74620dcfae6cd27045701650f5a8821b",
+      "tsconfig.json": "f0b662d9f52ac8af2e57c37f1eefbbb0003ed17cab64ce145f1cbf7219b56932",
+      "tslint.json": "f81a1cf338cccc5aaa6c8f291e83297855cb2db9ad3071fbbca59a663816f7d7"
+    },
+    "gaps": [],
+    "hits": [
+      [
+        "src/lib/BSTreeKV.ts",
+        [
+          327,
+          15,
+          327,
+          30
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/lib/BSTreeKV.ts",
+        [
+          338,
+          19,
+          338,
+          34
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          35,
+          16,
+          35,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          43,
+          16,
+          43,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          50,
+          16,
+          50,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          51,
+          16,
+          51,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          52,
+          16,
+          52,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          53,
+          16,
+          53,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          70,
+          16,
+          70,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          71,
+          16,
+          71,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          72,
+          16,
+          72,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          74,
+          16,
+          74,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          100,
+          23,
+          100,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          101,
+          23,
+          101,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          102,
+          23,
+          102,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          103,
+          23,
+          103,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          109,
+          23,
+          109,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          110,
+          23,
+          110,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          111,
+          23,
+          111,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          112,
+          23,
+          112,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          28,
+          16,
+          28,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          38,
+          27,
+          38,
+          42
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          40,
+          16,
+          40,
+          31
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          41,
+          23,
+          41,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          44,
+          23,
+          44,
+          38
+        ],
+        "queue.dequeue()"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          53,
+          28,
+          53,
+          43
+        ],
+        "queue.dequeue()"
+      ]
+    ],
+    "lang": "typescript",
+    "leads": [
+      "src/test/priorityQueueTest.ts",
+      "src/test/queueTest.ts"
+    ],
+    "links": [
+      [
+        "examples/SimpleDemo/index.ts",
+        [
+          1,
+          0,
+          1,
+          45
+        ],
+        "import * as Collections from '../../src/lib';"
+      ],
+      [
+        "src/lib/BSTree.ts",
+        [
+          1,
+          0,
+          1,
+          34
+        ],
+        "import BSTreeKV from './BSTreeKV';"
+      ],
+      [
+        "src/lib/BSTree.ts",
+        [
+          18,
+          0,
+          19,
+          1
+        ],
+        "export default class BSTree<T> extends BSTreeKV<T, T> {\n}"
+      ],
+      [
+        "src/lib/BSTreeKV.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/BSTreeKV.ts",
+        [
+          2,
+          0,
+          2,
+          28
+        ],
+        "import Queue from './Queue';"
+      ],
+      [
+        "src/lib/BSTreeKV.ts",
+        [
+          21,
+          0,
+          454,
+          1
+        ],
+        "export default class BSTreeKV<K, V extends K> {\n\n    private root: BSTreeNode<V> | null;\n    private compare: util.ICompareFunction<K>;\n    private nElements: n"
+      ],
+      [
+        "src/lib/Bag.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/Bag.ts",
+        [
+          2,
+          0,
+          2,
+          38
+        ],
+        "import Dictionary from './Dictionary';"
+      ],
+      [
+        "src/lib/Bag.ts",
+        [
+          3,
+          0,
+          3,
+          24
+        ],
+        "import Set from './Set';"
+      ],
+      [
+        "src/lib/Bag.ts",
+        [
+          5,
+          0,
+          194,
+          14
+        ],
+        "export default class Bag<T> {\n\n    private toStrF: (item: T) => string;\n    private dictionary: Dictionary<T, any>;\n    private nElements: number;\n\n    /**\n    "
+      ],
+      [
+        "src/lib/Dictionary.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/Dictionary.ts",
+        [
+          2,
+          0,
+          2,
+          35
+        ],
+        "import * as arrays from './arrays';"
+      ],
+      [
+        "src/lib/Dictionary.ts",
+        [
+          5,
+          0,
+          8,
+          1
+        ],
+        "export interface IDictionaryPair<K, V> {\n    key: K;\n    value: V;\n}"
+      ],
+      [
+        "src/lib/Dictionary.ts",
+        [
+          10,
+          0,
+          218,
+          22
+        ],
+        "export default class Dictionary<K, V> {\n\n    /**\n     * Object holding the key-value pairs.\n     * @type {Object}\n     * @private\n     */\n    protected table: {"
+      ],
+      [
+        "src/lib/FactoryDictionary.ts",
+        [
+          1,
+          0,
+          1,
+          38
+        ],
+        "import Dictionary from './Dictionary';"
+      ],
+      [
+        "src/lib/FactoryDictionary.ts",
+        [
+          2,
+          0,
+          2,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/FactoryDictionary.ts",
+        [
+          4,
+          0,
+          81,
+          1
+        ],
+        "export default class FactoryDictionary<K, V> extends Dictionary<K, V> {\n\n    /**\n     * Factory to create default values.\n     * @type {function(Object):string}"
+      ],
+      [
+        "src/lib/Heap.ts",
+        [
+          1,
+          0,
+          1,
+          38
+        ],
+        "import * as collections from './util';"
+      ],
+      [
+        "src/lib/Heap.ts",
+        [
+          2,
+          0,
+          2,
+          35
+        ],
+        "import * as arrays from './arrays';"
+      ],
+      [
+        "src/lib/Heap.ts",
+        [
+          4,
+          0,
+          237,
+          1
+        ],
+        "export default class Heap<T> {\n    /**\n     * Array used to store the elements of the heap.\n     * @type {Array.<Object>}\n     * @private\n     */\n    private da"
+      ],
+      [
+        "src/lib/LinkedDictionary.ts",
+        [
+          1,
+          0,
+          1,
+          68
+        ],
+        "import {IDictionaryPair, default as Dictionary} from './Dictionary';"
+      ],
+      [
+        "src/lib/LinkedDictionary.ts",
+        [
+          3,
+          0,
+          3,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/LinkedDictionary.ts",
+        [
+          43,
+          0,
+          239,
+          28
+        ],
+        "export default class LinkedDictionary<K, V> extends Dictionary<K, V> {\n    private head: HeadOrTailLinkedDictionaryPair<K, V>; // Head Identifier of the list.  "
+      ],
+      [
+        "src/lib/LinkedList.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/LinkedList.ts",
+        [
+          2,
+          0,
+          2,
+          35
+        ],
+        "import * as arrays from './arrays';"
+      ],
+      [
+        "src/lib/LinkedList.ts",
+        [
+          5,
+          0,
+          8,
+          1
+        ],
+        "export interface ILinkedListNode<T> {\n    element: T;\n    next: ILinkedListNode<T> | null;\n}"
+      ],
+      [
+        "src/lib/LinkedList.ts",
+        [
+          10,
+          0,
+          405,
+          23
+        ],
+        "export default class LinkedList<T> {\n\n    /**\n     * First node in the list\n     * @type {Object}\n     * @private\n     */\n    public firstNode: ILinkedListNode<"
+      ],
+      [
+        "src/lib/MultiDictionary.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/MultiDictionary.ts",
+        [
+          2,
+          0,
+          2,
+          38
+        ],
+        "import Dictionary from './Dictionary';"
+      ],
+      [
+        "src/lib/MultiDictionary.ts",
+        [
+          3,
+          0,
+          3,
+          35
+        ],
+        "import * as arrays from './arrays';"
+      ],
+      [
+        "src/lib/MultiDictionary.ts",
+        [
+          5,
+          0,
+          180,
+          27
+        ],
+        "export default class MultiDictionary<K, V> {\n\n    // Cannot do:\n    // class MultiDictionary<K,V> extends Dictionary<K,Array<V>> {\n    // Since we want to reuse"
+      ],
+      [
+        "src/lib/MultiRootTree.ts",
+        [
+          9,
+          0,
+          14,
+          1
+        ],
+        "export interface FlatTreeNode {\n    id: string;\n    level: number;\n    hasParent: boolean;\n    childrenCount: number;\n}"
+      ],
+      [
+        "src/lib/MultiRootTree.ts",
+        [
+          16,
+          0,
+          482,
+          1
+        ],
+        "export default class MultiRootTree {\n\n    rootIds: Array<string>;\n    nodes: { [id: string]: Array<string> };\n\n    constructor(rootIds: Array<string> = [], node"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          2,
+          0,
+          2,
+          26
+        ],
+        "import Heap from './Heap';"
+      ],
+      [
+        "src/lib/PriorityQueue.ts",
+        [
+          4,
+          0,
+          120,
+          26
+        ],
+        "export default class PriorityQueue<T> {\n\n    private heap: Heap<T>;\n    /**\n     * Creates an empty priority queue.\n     * @class <p>In a priority queue each el"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          2,
+          0,
+          2,
+          38
+        ],
+        "import LinkedList from './LinkedList';"
+      ],
+      [
+        "src/lib/Queue.ts",
+        [
+          4,
+          0,
+          122,
+          17
+        ],
+        "export default class Queue<T> {\n\n    /**\n     * List containing the elements.\n     * @type collections.LinkedList\n     * @private\n     */\n    private list: Link"
+      ],
+      [
+        "src/lib/Set.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/Set.ts",
+        [
+          3,
+          0,
+          3,
+          35
+        ],
+        "import * as arrays from './arrays';"
+      ],
+      [
+        "src/lib/Set.ts",
+        [
+          5,
+          0,
+          5,
+          38
+        ],
+        "import Dictionary from './Dictionary';"
+      ],
+      [
+        "src/lib/Set.ts",
+        [
+          7,
+          0,
+          190,
+          14
+        ],
+        "export default class Set<T> {\n\n    /**\n     * Dictionary key and value holds the elements in the set.\n     * @type {Object}\n     * @protected\n     */\n    protec"
+      ],
+      [
+        "src/lib/Stack.ts",
+        [
+          1,
+          0,
+          1,
+          38
+        ],
+        "import LinkedList from './LinkedList';"
+      ],
+      [
+        "src/lib/Stack.ts",
+        [
+          2,
+          0,
+          2,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/Stack.ts",
+        [
+          4,
+          0,
+          109,
+          17
+        ],
+        "export default class Stack<T> {\n    /**\n     * List containing the elements.\n     * @type collections.LinkedList\n     * @private\n     */\n    private list: Linke"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          1,
+          0,
+          1,
+          31
+        ],
+        "import * as util from './util';"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          13,
+          0,
+          22,
+          1
+        ],
+        "export function indexOf<T>(array: T[], item: T, equalsFunction?: util.IEqualsFunction<T>): number {\n    const equals = equalsFunction || util.defaultEquals;\n   "
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          34,
+          0,
+          43,
+          1
+        ],
+        "export function lastIndexOf<T>(array: T[], item: T, equalsFunction?: util.IEqualsFunction<T>): number {\n    const equals = equalsFunction || util.defaultEquals;"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          53,
+          0,
+          55,
+          1
+        ],
+        "export function contains<T>(array: T[], item: T, equalsFunction?: util.IEqualsFunction<T>): boolean {\n    return indexOf(array, item, equalsFunction) >= 0;\n}"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          66,
+          0,
+          73,
+          1
+        ],
+        "export function remove<T>(array: T[], item: T, equalsFunction?: util.IEqualsFunction<T>): boolean {\n    const index = indexOf(array, item, equalsFunction);\n    "
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          85,
+          0,
+          95,
+          1
+        ],
+        "export function frequency<T>(array: T[], item: T, equalsFunction?: util.IEqualsFunction<T>): number {\n    const equals = equalsFunction || util.defaultEquals;\n "
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          108,
+          0,
+          121,
+          1
+        ],
+        "export function equals<T>(array1: T[], array2: T[], equalsFunction?: util.IEqualsFunction<T>): boolean {\n    const equals = equalsFunction || util.defaultEquals"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          128,
+          0,
+          130,
+          1
+        ],
+        "export function copy<T>(array: T[]): T[] {\n    return array.concat();\n}"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          139,
+          0,
+          147,
+          1
+        ],
+        "export function swap<T>(array: T[], i: number, j: number): boolean {\n    if (i < 0 || i >= array.length || j < 0 || j >= array.length) {\n        return false;\n "
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          149,
+          0,
+          151,
+          1
+        ],
+        "export function toString<T>(array: T[]): string {\n    return '[' + array.toString() + ']';\n}"
+      ],
+      [
+        "src/lib/arrays.ts",
+        [
+          161,
+          0,
+          167,
+          1
+        ],
+        "export function forEach<T>(array: T[], callback: util.ILoopFunction<T>): void {\n    for (const ele of array) {\n        if (callback(ele) === false) {\n          "
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          7,
+          0,
+          7,
+          36
+        ],
+        "import * as _arrays from './arrays';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          8,
+          0,
+          8,
+          28
+        ],
+        "export var arrays = _arrays;"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          9,
+          0,
+          9,
+          37
+        ],
+        "export {default as Bag} from './Bag';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          10,
+          0,
+          10,
+          43
+        ],
+        "export {default as BSTree} from './BSTree';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          11,
+          0,
+          11,
+          47
+        ],
+        "export {default as BSTreeKV} from './BSTreeKV';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          12,
+          0,
+          12,
+          51
+        ],
+        "export {default as Dictionary} from './Dictionary';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          13,
+          0,
+          13,
+          39
+        ],
+        "export {default as Heap} from './Heap';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          14,
+          0,
+          14,
+          63
+        ],
+        "export {default as LinkedDictionary} from './LinkedDictionary';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          15,
+          0,
+          15,
+          51
+        ],
+        "export {default as LinkedList} from './LinkedList';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          16,
+          0,
+          16,
+          61
+        ],
+        "export {default as MultiDictionary} from './MultiDictionary';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          17,
+          0,
+          17,
+          65
+        ],
+        "export {default as FactoryDictionary} from './FactoryDictionary';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          18,
+          0,
+          18,
+          65
+        ],
+        "export {default as DefaultDictionary} from './FactoryDictionary';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          19,
+          0,
+          19,
+          41
+        ],
+        "export {default as Queue} from './Queue';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          20,
+          0,
+          20,
+          57
+        ],
+        "export {default as PriorityQueue} from './PriorityQueue';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          21,
+          0,
+          21,
+          37
+        ],
+        "export {default as Set} from './Set';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          22,
+          0,
+          22,
+          41
+        ],
+        "export {default as Stack} from './Stack';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          23,
+          0,
+          23,
+          57
+        ],
+        "export {default as MultiRootTree} from './MultiRootTree';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          24,
+          0,
+          24,
+          32
+        ],
+        "import * as _util from './util';"
+      ],
+      [
+        "src/lib/index.ts",
+        [
+          25,
+          0,
+          25,
+          24
+        ],
+        "export var util = _util;"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          2,
+          0,
+          4,
+          2
+        ],
+        "export const has = function(obj: any, prop: any) {\n    return _hasOwnProperty.call(obj, prop);\n};"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          12,
+          0,
+          14,
+          1
+        ],
+        "export interface ICompareFunction<T> {\n    (a: T, b: T): number;\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          19,
+          0,
+          21,
+          1
+        ],
+        "export interface IEqualsFunction<T> {\n    (a: T, b: T): boolean;\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          26,
+          0,
+          28,
+          1
+        ],
+        "export interface ILoopFunction<T> {\n    (a: T): boolean | void;\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          34,
+          0,
+          42,
+          1
+        ],
+        "export function defaultCompare<T>(a: T, b: T): number {\n    if (a < b) {\n        return -1;\n    } else if (a === b) {\n        return 0;\n    } else {\n        ret"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          48,
+          0,
+          50,
+          1
+        ],
+        "export function defaultEquals<T>(a: T, b: T): boolean {\n    return a === b;\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          56,
+          0,
+          66,
+          1
+        ],
+        "export function defaultToString(item: any): string {\n    if (item === null) {\n        return 'COLLECTION_NULL';\n    } else if (isUndefined(item)) {\n        retu"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          71,
+          0,
+          93,
+          1
+        ],
+        "export function makeString<T>(item: T, join: string = ','): string {\n    if (item === null) {\n        return 'COLLECTION_NULL';\n    } else if (isUndefined(item)"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          99,
+          0,
+          101,
+          1
+        ],
+        "export function isFunction(func: any): boolean {\n    return (typeof func) === 'function';\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          107,
+          0,
+          109,
+          1
+        ],
+        "export function isUndefined(obj: any): obj is undefined {\n    return (typeof obj) === 'undefined';\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          115,
+          0,
+          117,
+          1
+        ],
+        "export function isString(obj: any): boolean {\n    return Object.prototype.toString.call(obj) === '[object String]';\n}"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          123,
+          0,
+          139,
+          1
+        ],
+        "export function reverseCompareFunction<T>(compareFunction?: ICompareFunction<T>): ICompareFunction<T> {\n    if (isUndefined(compareFunction) || !isFunction(comp"
+      ],
+      [
+        "src/lib/util.ts",
+        [
+          145,
+          0,
+          149,
+          1
+        ],
+        "export function compareToEquals<T>(compareFunction: ICompareFunction<T>): IEqualsFunction<T> {\n    return function(a: T, b: T) {\n        return compareFunction("
+      ],
+      [
+        "src/test/arraysTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/arraysTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/arraysTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/bagTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/bagTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/bagTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/bsTreeKVTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/bsTreeKVTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/bsTreeKVTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/bsTreeTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/bsTreeTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/bsTreeTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/dictionaryTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/dictionaryTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/dictionaryTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/factoryDictionaryTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/factoryDictionaryTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/factoryDictionaryTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/heapTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/heapTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/heapTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/linkedListTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/linkedListTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/linkedListTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/multiDictionaryTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/multiDictionaryTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/multiDictionaryTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/multiRootTreeTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/multiRootTreeTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/multiRootTreeTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/priorityQueueTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/queueTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/setTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/setTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/setTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/stackTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as collections from '../lib/index';"
+      ],
+      [
+        "src/test/stackTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/stackTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ],
+      [
+        "src/test/utilTest.ts",
+        [
+          1,
+          0,
+          1,
+          44
+        ],
+        "import * as Collections from '../lib/index';"
+      ],
+      [
+        "src/test/utilTest.ts",
+        [
+          3,
+          0,
+          3,
+          39
+        ],
+        "import * as assert from 'power-assert';"
+      ],
+      [
+        "src/test/utilTest.ts",
+        [
+          4,
+          0,
+          4,
+          28
+        ],
+        "import {expect} from 'chai';"
+      ]
+    ],
+    "pack": "ba9aee82f3663478735c966e7c2020c717c4877e0e4f01a0906d793305c8fb21",
+    "query": "dequeue",
+    "scope": [
+      "examples/CollectionsDemo/app.ts",
+      "examples/SimpleDemo/index.ts",
+      "src/lib/BSTree.ts",
+      "src/lib/BSTreeKV.ts",
+      "src/lib/Bag.ts",
+      "src/lib/Dictionary.ts",
+      "src/lib/FactoryDictionary.ts",
+      "src/lib/Heap.ts",
+      "src/lib/LinkedDictionary.ts",
+      "src/lib/LinkedList.ts",
+      "src/lib/MultiDictionary.ts",
+      "src/lib/MultiRootTree.ts",
+      "src/lib/PriorityQueue.ts",
+      "src/lib/Queue.ts",
+      "src/lib/Set.ts",
+      "src/lib/Stack.ts",
+      "src/lib/arrays.ts",
+      "src/lib/index.ts",
+      "src/lib/util.ts"
+    ],
+    "snapshot": "11693346c56edfef13452fcc304b59d22f3dc5690e650e3ee4b1c14af694ef4c",
+    "status": "ambiguous",
+    "tests": [
+      "src/test/arraysTest.ts",
+      "src/test/bagTest.ts",
+      "src/test/bsTreeKVTest.ts",
+      "src/test/bsTreeTest.ts",
+      "src/test/dictionaryTest.ts",
+      "src/test/factoryDictionaryTest.ts",
+      "src/test/heapTest.ts",
+      "src/test/linkedListTest.ts",
+      "src/test/multiDictionaryTest.ts",
+      "src/test/multiRootTreeTest.ts",
+      "src/test/priorityQueueTest.ts",
+      "src/test/queueTest.ts",
+      "src/test/setTest.ts",
+      "src/test/stackTest.ts",
+      "src/test/utilTest.ts"
+    ]
+  }
+}

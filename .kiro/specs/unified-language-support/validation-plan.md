@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Full-root alternatives
+
+**Group 267 · Revise · 2026-12-18.** [R349](prototype-gate.md#full-root-alternatives)
+retained two TypeScript declarations and statically linked the Queue
+test through the barrel export. Two controls rejected changed source
+and actual test snapshots. Full Java scope hit the native 256-file
+inventory limit before parsing. Runtime binding and Java build context
+remain open.
+
 ## Full-distribution bindings
 
 **Group 266 · Revise · 2026-12-18.** [R348](prototype-gate.md#full-distribution-bindings)

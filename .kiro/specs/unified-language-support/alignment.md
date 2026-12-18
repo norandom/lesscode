@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Full-root alternatives · 2026-12-18.** [R349](prototype-gate.md#full-root-alternatives)
+kept both TypeScript declarations, proposed Queue from the test import
+and export, and invalidated source and test changes. Java full-root
+analysis stopped at 256 files. Installed qualification stays open.
+
 **Full-distribution bindings · 2026-12-18.** [R348](prototype-gate.md#full-distribution-bindings)
 found unique Python, JavaScript and Rust candidates and test leads
 with incomplete binding and role evidence. Changed inputs became

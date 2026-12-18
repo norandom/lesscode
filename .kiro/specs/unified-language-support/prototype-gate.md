@@ -864,6 +864,17 @@ dual-role file was classified only as test. Preserve these source
 role and binding gaps. Carry TypeScript and Java alternatives
 forward under reviewed scope.
 
+## Full-root alternatives
+
+Group 267 · Revise · 2026-12-18.
+[R349](../../../docs/research/2026-12-18/18-full-root-alternatives.md)
+retained both TypeScript `dequeue` declarations. The actual Queue
+constructor and barrel export favor the Queue source for static review.
+Source and actual-test changes made the prior snapshot stale. The native
+Java command stopped at the 256-file limit on a 728-file combined root.
+The jars lack a build root. Neither result qualifies runtime binding
+or a complete five-language selection path.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

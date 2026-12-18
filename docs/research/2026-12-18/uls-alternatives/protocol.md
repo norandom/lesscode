@@ -25,3 +25,11 @@ GiB, 2 GiB scratch. No build, execution or new dependency. One
 apparatus correction. Stop the affected claim on a false resolved
 binding, missing alternatives, missing build context or a stale
 review accepted as current. Retain all negatives, costs and omissions.
+
+## Archive merge correction at 12:05 UTC
+
+The first setup check found different overview.html bytes in the
+source and test jars. No native command had run. Preserve both jar
+hashes and the conflict. Combine only nonconflicting paths for the
+read-only lead command and retain source overview.html in the merged
+root. This consumes the apparatus correction allowance.
