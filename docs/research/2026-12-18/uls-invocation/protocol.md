@@ -67,3 +67,17 @@ separately. Count both, including changed callers and helper cost.
 Target at most 400 added native lines and 750 new support lines.
 Report paired command durations and end-to-end costs separately.
 Do not infer installed performance, general resolution or compression.
+
+## Python apparatus amendment at 09:03 UTC
+
+The pytest failure display echoed delimiters from the assertion
+source before the event stream. Both plain and observed tests
+failed with the same changed state. The first parser reported an
+incomplete attempt. Preserve that result and both raw logs. Require
+the exact begin line with invocation and process IDs and all
+subsequent lines through the last delimiter in order. Check that
+hypothesis on both original logs first. The corrected collector
+has a new adapter digest. Its publication test needs its own native
+refusal in a separate fixture. Do not copy a selection, reuse a
+verdict or rerun static discovery. Carry forward the original
+clock, command count and runtime. All other expectations stay fixed.
