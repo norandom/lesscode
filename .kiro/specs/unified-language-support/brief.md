@@ -11,6 +11,7 @@
 [R387](../../../docs/research/2026-12-18/56-java-add-fault.md) found one Java public queue-state difference in the original selected test.
 [R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md) found one same-error Rust public state difference in the original selected test.
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md) keeps the five-language feature gate at revise after a combined review.
+[R390](../../../docs/research/2026-12-18/59-attempt-compact-boundary.md) carries the archived original Python attempt into a partial compact candidate with four refusals; the ordinary reader still requires a complete checked base/step pair.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its

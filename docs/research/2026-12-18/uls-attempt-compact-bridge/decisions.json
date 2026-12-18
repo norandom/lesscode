@@ -1,0 +1,6 @@
+{
+  "changed-attempt": "refused: attempt ID",
+  "changed-source": "refused: source digest",
+  "missing-frame": "refused: executed frames",
+  "false-complete": "refused: record status"
+}

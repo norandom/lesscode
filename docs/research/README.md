@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R389 Five-language gate review (2026-12-18)
+## Latest · R390 Original Python attempt at compact boundary (2026-12-18)
+
+The [partial input bridge](2026-12-18/59-attempt-compact-boundary.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#attempt-to-compact-boundary).
+
+## R389 Five-language gate review (2026-12-18)
 
 The [combined feasibility review](2026-12-18/58-five-language-gate-review.md)
 informs the [current gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition).

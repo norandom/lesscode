@@ -48,6 +48,9 @@ together. R386 found incompatible research records under one v2 marker.
 The owner selected R365's compact nested invocation shape for the next
 feasibility prototype and retained the full five-language release
 scope; the gate remains revise.
+[R390](../../../docs/research/2026-12-18/59-attempt-compact-boundary.md)
+preserved the archived original Python attempt as a partial compact
+candidate, but the ordinary reader requires a complete checked pair.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |
@@ -1336,6 +1339,18 @@ The gate remains revise.
   an ambiguity, a missing tool, a shared erroneous model, a stale
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
+
+## Attempt to compact boundary
+
+[R390](../../../docs/research/2026-12-18/59-attempt-compact-boundary.md)
+verified the archived R385 original-distribution attempt against its
+native and worker artifacts, mapped it to an explicitly partial R365
+compact candidate and refused four altered records. The candidate has
+no checked repaired side, ordered effect stream, loaded artifact
+digests or ordinary test digest. R365's reader requires a regenerated
+two-sided complete object with no open obligations, so this boundary
+does not pass `step check`, `record` or `guard`. Preserve the partial
+evidence; do not infer a publication chain or language qualification.
 
 ## Decision rules
 

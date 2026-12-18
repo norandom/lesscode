@@ -1,0 +1,51 @@
+{
+  "schema": "uls-shared-v2",
+  "language": "python",
+  "run": "cdfa8cba4e8578cf887a2e36b087a499",
+  "status": "partial",
+  "open": [
+    {
+      "side": "base",
+      "kind": "native-incomplete"
+    },
+    {
+      "side": "base",
+      "kind": "observer-scope-incomplete"
+    },
+    {
+      "side": "base",
+      "kind": "ordered-effects-missing"
+    },
+    {
+      "side": "base",
+      "kind": "loaded-artifacts-missing"
+    },
+    {
+      "side": "step",
+      "kind": "checked-side-missing"
+    },
+    {
+      "side": "step",
+      "kind": "protected-repair-missing"
+    }
+  ],
+  "sides": {
+    "base": {
+      "source": {
+        "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+        "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+      },
+      "test": null,
+      "calls": null,
+      "references": []
+    },
+    "step": null
+  },
+  "input_witness": {
+    "schema": "uls-run-v1",
+    "attempt_id": "cdfa8cba4e8578cf887a2e36b087a499",
+    "snapshot": "dc78c4c6231ff05dbce6cef8218940695f0177e0eb9195fa37d7e1f7eaedb89c",
+    "native_sha256": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+    "worker_sha256": "95d233070c3acdd795b7689961800b1790b0e28fca70e7b526714799d59afefa"
+  }
+}
