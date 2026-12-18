@@ -1,0 +1,16 @@
+{
+  "complete_commit": "cd365eb",
+  "partial_commit": "3469673",
+  "selected_run": "925693a763172f44852d8d8e09c6a21e14dbb5abb36cc986bb10546c3e29ccad",
+  "selected_status": "refused",
+  "selected_reasons": [
+    "the project's tests do not pass on the step (test step, exit Some(1); the whole output is in /trial/jobs/py/partial/step-run/first-run-w1-2.log)"
+  ],
+  "partial_evidence_exists": false,
+  "kit": {
+    "review.json": "e141bdc0cd068706b784cb20c51b339ce537a5c7fa14f1aa887e8a4d939e77f8",
+    "observe.py": "b89695b223b6a7b72d6412f84411df4a9573c2030c41587f7cee509245793e9f",
+    "runner.sh": "0352730fe97b703780ef33d2126a7e2272c0befa05216043407c6cf707e1bbdc"
+  },
+  "binary_sha256": "3fa2a4024f6d4e35ab99f2da7bbc43beeb160c6c9f1595a35ec77e4919287bb4"
+}

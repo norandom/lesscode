@@ -1,0 +1,5 @@
+f50f835765a98cd36a81698667f7d19dd7a339ec0bcb49e78662a034dff02d32  docs/research/2026-12-18/uls-compact-live-partial/evidence/jobs.tar.xz
+dc581fb6e1a739545c3884c2ac6e7446af1b896f61fa653eba1ad67afb7e2ccb  docs/research/2026-12-18/uls-compact-live-partial/evidence/manifest.json
+46bec33a9981fe60b610036586168d6a0a26bc7b9142741cc89f8559ceb40468  docs/research/2026-12-18/uls-compact-live-partial/evidence/private.tar.xz
+e141bdc0cd068706b784cb20c51b339ce537a5c7fa14f1aa887e8a4d939e77f8  docs/research/2026-12-18/uls-compact-live-partial/evidence/review.json
+f8382390cb42610627384a188e1bf6edcb5c0445a81e5925adb99a89b670fdcb  docs/research/2026-12-18/uls-compact-live-partial/evidence/session.bundle

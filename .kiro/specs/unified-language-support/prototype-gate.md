@@ -1340,6 +1340,17 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Live compact partial check
+
+[R396](../../../docs/research/2026-12-18/65-live-compact-partial-stop.md)
+reconstructed the frozen R365 kit and reproduced complete adapted
+Python `step check`, `record` and committed `guard`. An unresolved
+direct-child fault check refused after its project test failed and
+wrote only a private verdict, no partial compact evidence. The
+partial producer contract selected by the owner therefore remains
+unimplemented; its dependent record/guard and altered-record controls
+were not run.
+
 ## Compact partial record control
 
 [R395](../../../docs/research/2026-12-18/64-compact-partial-record.md)

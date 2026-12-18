@@ -18,6 +18,7 @@
 The owner selected [partial check evidence with complete publication](partial-publication-decision.md#owner-decision--2026-12-18) for the next feasibility prototype; the ordinary reader has not implemented this contract.
 [R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md) stopped a frozen R365 ordinary-reader replay at missing active review state before partial controls; no new publication behavior was established.
 [R395](../../../docs/research/2026-12-18/64-compact-partial-record.md) restored the reviewed container, accepted the complete fixture, refused two partial record controls without a ledger, and accepted restored complete evidence; partial check emission remains untested.
+[R396](../../../docs/research/2026-12-18/65-live-compact-partial-stop.md) reproduced complete adapted Python check/record/guard, but an unresolved fault check wrote only a refusal verdict and no partial compact evidence; the selected producer contract remains unimplemented.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its

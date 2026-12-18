@@ -1,0 +1,2 @@
+step trial: refused
+  the project's tests do not pass on the step (test step, exit Some(1); the whole output is in /trial/jobs/py/partial/step-run/first-run-w1-2.log)

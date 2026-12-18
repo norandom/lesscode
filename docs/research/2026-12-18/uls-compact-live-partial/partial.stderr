@@ -1,0 +1,3 @@
+replaying protected predecessor cb2539af32325d7964e3b3d77d87d378f9b16759
+copy 1: the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/py/partial/historical/step-run/first-run-w1-1.log); trying once more when no other copy is in its first run
+copy 1: the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/py/partial/step-run/first-run-w1-1.log); trying once more when no other copy is in its first run
