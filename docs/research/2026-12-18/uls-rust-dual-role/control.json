@@ -1,0 +1,18 @@
+{
+  "source_sha256": "36c1f436a473cd2800a5f8b032cb99c08a643d55c3fd55d27d5f82507f9d1840",
+  "roles": [
+    "product"
+  ],
+  "product": [
+    {
+      "line": 23,
+      "declaration": "pub struct EncodeUtf8Error;"
+    },
+    {
+      "line": 32,
+      "declaration": "pub unsafe fn encode_utf8(ch: char, ptr: *mut u8, len: usize) -> Result<usize, EncodeUtf8Error>"
+    }
+  ],
+  "tests": [],
+  "execution_limits": []
+}

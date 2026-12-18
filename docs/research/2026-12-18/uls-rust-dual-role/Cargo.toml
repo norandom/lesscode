@@ -1,0 +1,8 @@
+[package]
+name = "rust_dual_role_probe"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ast-grep-core = "=0.51.0"
+ast-grep-language = { version = "=0.51.0", default-features = false, features = ["tree-sitter-rust"] }

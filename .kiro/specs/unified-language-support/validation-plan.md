@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Rust dual role
+
+**Group 279 · Bounded role-set prototype supported · 2026-12-18.**
+[R361](prototype-gate.md#rust-dual-role) found product and embedded
+test syntax in one pinned Rust source file. Removing two test
+attributes removed the test role but kept product declarations.
+The Miri limit and native selection integration remain open.
+
 ## Five-language record
 
 **Group 278 · Representation supported, integration open · 2026-12-18.**

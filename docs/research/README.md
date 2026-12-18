@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R360 Five-language evidence record (2026-12-18)
+## Latest · R361 Rust dual-role source (2026-12-18)
+
+The [role prototype](2026-12-18/30-rust-dual-role.md)
+informs the [A-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-dual-role).
+
+## R360 Five-language evidence record (2026-12-18)
 
 The [record trial](2026-12-18/29-five-language-record.md)
 informs the [A/B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#five-language-record).

@@ -1,0 +1,46 @@
+{
+  "source_sha256": "1de50e1d6045af2b3496426492315ba774986f9bc8301ffa391de861a08cc9cb",
+  "roles": [
+    "product",
+    "test"
+  ],
+  "product": [
+    {
+      "line": 23,
+      "declaration": "pub struct EncodeUtf8Error;"
+    },
+    {
+      "line": 32,
+      "declaration": "pub unsafe fn encode_utf8(ch: char, ptr: *mut u8, len: usize) -> Result<usize, EncodeUtf8Error>"
+    }
+  ],
+  "tests": [
+    {
+      "line": 60,
+      "declaration": "fn test_encode_utf8() {",
+      "attributes": [
+        [
+          58,
+          "#[test]"
+        ],
+        [
+          59,
+          "#[cfg_attr(miri, ignore)]"
+        ]
+      ]
+    },
+    {
+      "line": 79,
+      "declaration": "fn test_encode_utf8_oob() {",
+      "attributes": [
+        [
+          78,
+          "#[test]"
+        ]
+      ]
+    }
+  ],
+  "execution_limits": [
+    "miri-ignore"
+  ]
+}

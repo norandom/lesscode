@@ -1001,6 +1001,17 @@ record and required gaps were hand-coded, and no existing code was
 removed. Automatic extraction, ordinary command integration and a
 whole replacement cost remain open. The feature gate remains revise.
 
+## Rust dual role
+
+Group 279 · Bounded role-set prototype supported · 2026-12-18.
+[R361](../../../docs/research/2026-12-18/30-rust-dual-role.md)
+parsed the pinned `src/char.rs` and preserved both product and test
+roles. Removing two `#[test]` attributes changed the source hash
+and removed the test role while retaining product declarations.
+The Miri ignore attribute remains a test-execution limit. Native
+scope integration and broader component selection remain open.
+The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

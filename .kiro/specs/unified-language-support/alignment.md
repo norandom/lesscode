@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Rust dual role · 2026-12-18.** [R361](prototype-gate.md#rust-dual-role)
+identified product and test syntax in the same source file, with a
+test-attribute control. Native scope selection still lacks this
+role-set behavior.
+
 **Five-language record · 2026-12-18.** [R360](prototype-gate.md#five-language-record)
 represented five partial results and refused five altered records.
 This was a hand-coded schema trial. It does not qualify automatic
