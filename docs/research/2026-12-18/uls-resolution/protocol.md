@@ -65,3 +65,17 @@ including 65 logged commands per target, 540 summed seconds, 25
 minutes from first live command, 60 seconds per invocation or 180
 per native step, two diagnosed apparatus corrections per target and
 two archive audits. Report additional work under its own hypothesis.
+
+## Diagnostic amendment at 08:11 UTC
+
+The accepted Java repair has two timeouts classified as other.
+Keep the completed checks unchanged. Neither mutation may be
+classified as detected. The source suggests both mutants let the
+end cursor exceed its valid range. An insertion may then throw
+before the membership read. The iterator may cycle without finding
+the removed element. Compare the original with both exact source
+digests using at most six next calls after one ordinary insertion.
+Reject this explanation if the cursor terminates normally or the
+same problem occurs on the reference. This diagnostic uses six
+remaining Java build and test commands within the original limits.
+No rerun of an existing outcome, new limit or generation change.
