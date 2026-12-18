@@ -34,6 +34,8 @@ reproduction in five clean clones with supplied roots and policy.
 after a policy change. Recovery diagnostics remain incomplete.
 [Automatic replay](#automatic-replay) removed branch movement on
 the five immediate-parent histories. Java remains unresolved.
+[Both replay readers](#replay-readers) agreed across 30 publications.
+The new reader gives a recovery action for both policy failures.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -783,8 +785,13 @@ See the [remaining limits](remaining-work.md#ordinary-replay).
 
 ## Replay readers
 
-Group 260 · [Frozen comparison](../../../docs/research/2026-12-18/uls-readers/protocol.md)
-of publication readers, retained decisions and policy recovery.
+Group 260 · Revise · 2026-12-18. [R342](../../../docs/research/2026-12-18/11-replay-readers.md)
+compared R339 and R341 across 30 publication histories. Both passes
+agreed on 312 pairs with active policy. Each pass refused all 64
+missing or changed policy controls. The new reader explained how
+to recheck. Keep the receipt format for this trial. Five excluded
+Java cases and installed migration remain open. See the
+[observation decision](remaining-work.md#post-error-observation).
 
 ## Evidence to freeze before execution
 

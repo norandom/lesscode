@@ -43,6 +43,9 @@ allowed local reproduction in five fresh clones. [Publication](prototype-gate.md
 stopped when review changed. [Automatic replay](prototype-gate.md#automatic-replay)
 preserved checkout contents for the five histories. The [four follow-up bundles](remaining-work.md#follow-up-bundles)
 retain the [limits on ordinary replay](remaining-work.md#ordinary-replay).
+[Reader checks](prototype-gate.md#replay-readers) preserved decisions on
+30 histories. The next [observation decision](remaining-work.md#post-error-observation)
+concerns evidence lost when a state read stalls after an error.
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

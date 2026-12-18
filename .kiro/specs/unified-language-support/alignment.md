@@ -209,6 +209,12 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Replay readers · 2026-12-18.** [R342](prototype-gate.md#replay-readers)
+preserved all 312 paired decisions with active policy. Both readers
+refused publication when policy changed or disappeared. R341 gave
+a recovery action for both failures. The changed policy message
+still covers revision mismatch too. Keep installed migration open.
+
 **Automatic replay · 2026-12-18.** [R341](prototype-gate.md#automatic-replay)
 removed controller-directed checkout changes for the five repairs.
 Four published locally. Keep both Java timeouts explicit. The

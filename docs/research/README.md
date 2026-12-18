@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R341 The native check replayed a parent without moving the checkout (2026-12-18)
+## Latest · R342 Automatic replay preserved older publication decisions (2026-12-18)
+
+The [reader comparison](2026-12-18/11-replay-readers.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#replay-readers).
+
+## R341 The native check replayed a parent without moving the checkout (2026-12-18)
 
 The [native trial](2026-12-18/10-automatic-replay.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#automatic-replay).

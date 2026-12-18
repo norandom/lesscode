@@ -1,5 +1,17 @@
 # Unified language support validation
 
+## Replay readers
+
+**Group 260 · Revise · 2026-12-18.** [R342](prototype-gate.md#replay-readers)
+completed the [frozen controls](../../../docs/research/2026-12-18/uls-readers/protocol.md).
+Two independent extractions reproduced 688 commands each. Require
+the same exit and trimmed output on all 312 pairs with active
+review. Only the exact selection fixture passed both commands.
+Both readers refused changed and absent policy. The R341 reader
+gave a recovery action in all 32 of its policy refusals. Ledger
+bytes stayed unchanged. Retain the five Java exclusions. These
+fixtures cover local readers and give no installed qualification.
+
 ## Automatic replay
 
 **Group 259 · Revise · 2026-12-18.** [R341](prototype-gate.md#automatic-replay)

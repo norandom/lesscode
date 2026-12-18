@@ -1,7 +1,7 @@
 # R342 · Did automatic replay preserve older publication decisions?
 
 H-ULS-260 · 2026-12-18 · Preregistered successor to
-[R340](09-active-review.md) and [R341](10-automatic-replay.md)
+[R340](../09-active-review.md) and [R341](../10-automatic-replay.md)
 under the [approved scope](../../../../.kiro/specs/unified-language-support/remaining-work.md#ordinary-replay).
 The [gate](../../../../.kiro/specs/unified-language-support/prototype-gate.md#replay-readers)
 covers C.3 and D.2, particularly 8.2–5.

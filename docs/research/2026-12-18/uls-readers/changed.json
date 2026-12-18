@@ -1,0 +1,290 @@
+[
+  [
+    339,
+    "old",
+    "py",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "py",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "js",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "js",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "ts",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "ts",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "rs",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    339,
+    "old",
+    "rs",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    339,
+    "new",
+    "py",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "py",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "js",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "js",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "ts",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "ts",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "rs",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    339,
+    "new",
+    "rs",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "old",
+    "py",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "py",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "js",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "js",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "ts",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "ts",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "rs",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision"
+  ],
+  [
+    341,
+    "old",
+    "rs",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision"
+  ],
+  [
+    341,
+    "new",
+    "py",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "py",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "js",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "js",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "ts",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "ts",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "rs",
+    "changed",
+    "guard",
+    1,
+    "main: refused: inactive policy or revision, select the reviewed revision and run step check"
+  ],
+  [
+    341,
+    "new",
+    "rs",
+    "changed",
+    "record",
+    1,
+    "step trial: not recorded: inactive policy or revision, select the reviewed revision and run step check"
+  ]
+]

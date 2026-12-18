@@ -1,0 +1,290 @@
+[
+  [
+    339,
+    "old",
+    "py",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "py",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "js",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "js",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "ts",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "ts",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "rs",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "old",
+    "rs",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    339,
+    "new",
+    "py",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "py",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "js",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "js",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "ts",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "ts",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "rs",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    339,
+    "new",
+    "rs",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "old",
+    "py",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "py",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "js",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "js",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "ts",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "ts",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "rs",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "old",
+    "rs",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    341,
+    "new",
+    "py",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "py",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "js",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "js",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "ts",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "ts",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "rs",
+    "missing",
+    "guard",
+    1,
+    "main: refused: missing active review, restore the reviewed policy and run step check"
+  ],
+  [
+    341,
+    "new",
+    "rs",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: missing active review, restore the reviewed policy and run step check"
+  ]
+]

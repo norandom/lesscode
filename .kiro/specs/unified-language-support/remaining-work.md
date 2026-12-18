@@ -2,11 +2,11 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The native replay trial is complete.**
-After [group 259](../../task_259_handover.md), the [gate](prototype-gate.md#current-disposition)
+**Native replay and reader checks are complete.**
+After [group 260](../../task_260_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [follow-up bundles](#follow-up-bundles). Their shared
-decision concerns [ordinary replay](#ordinary-replay).
+decision concerns [post-error observation](#post-error-observation).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
@@ -40,10 +40,10 @@ tasks require a separate approved design and task plan.
 
 | Bundle | Work to carry together | Exit evidence and dependency |
 | --- | --- | --- |
-| A · Can the workflow reconstruct the reviewed scope? | A.1, A.2, A.3 together for all five. Reconstruct parent context, dialect, imports and plan from a reviewed revision without relying on preassigned file roles. Include ambiguous queues, indirect Java tests and mixed Rust files. | Change a parent or omit an input and require a gap. On an unchanged review, require the same snapshot at discovery, measurement, planning and mutation. Advance each reviewed slice independently. |
-| B · Which calls and effects can be claimed? | B.1, B.2, B.3 for each A slice. Relate receiver writes, aliases and five divergent dispatch cases to process entry, load evidence, ordered state and errors. Keep loader bytes distinct from file, resource and executable hashes. Compare actual caller sets on both sides, including Rust’s five added callers. | Distinguish the correct cross-file target and an earlier write behind an equal error. Withhold the affected claim when an alternative can change it. Report missing runtime evidence separately from structural results. |
-| C · Which attempts may be published? | C.1, C.2, C.3 on the same A and B evidence. Link the protected refusal through intervening attempts, interruption and transfer to both publication commands. Move beyond the controller’s immediate-parent case. Keep ambiguous history, Java wraparound timeouts and SG56 together. | Match both sides to the plan and scope each claim to the commands actually observed. Preserve the refusal and partial observations when a required result is open. Recheck in isolated exports without moving the developer’s branch or importing selection state. |
-| D · What transfers across components and releases? | D.1 and D.2 with both endpoints, emitted artifacts and all receipt versions. Separate crossing cost from observation and count published and raw bytes together. Reserve D.3 for delivery. | Compare actual requests even when replies agree. Preserve earlier outcomes. Distinguish missing review, changed policy and unsupported formats with recovery instructions. After phase approvals and implementation, qualify all five installed paths with costs and platform results. |
+| A · Can the workflow reconstruct the reviewed scope? | A.1, A.2, A.3 together for all five. Pin the reviewed inputs and independent references for the [proposed trial](#post-error-observation). Reconstruct parent context, dialect, imports and plan from a reviewed revision without relying on preassigned file roles. Include ambiguous queues, indirect Java tests and mixed Rust files. | Change a parent or omit an input and require a gap. On an unchanged review, require the same snapshot at discovery, measurement, planning and mutation. Advance each reviewed slice independently. |
+| B · Which calls and effects can be claimed? | B.1, B.2, B.3 for each A slice. Check whether an unexpected exception can be preserved before a state read stalls. Relate receiver writes, aliases and five divergent dispatch cases to process entry, load evidence, ordered state and errors. Keep loader bytes distinct from file, resource and executable hashes. Compare actual caller sets on both sides, including Rust’s five added callers. | Distinguish the correct cross-file target and an earlier write behind an equal error. Withhold the affected claim when an alternative can change it. Report missing runtime evidence separately from structural results. |
+| C · Which attempts may be published? | C.1, C.2, C.3 on the same A and B evidence. Link the protected refusal through intervening attempts, interruption and transfer to both publication commands. Retain the native immediate-parent checks as controls. Broader histories need separate evidence. Keep ambiguous history, Java wraparound timeouts and SG56 together. | Match both sides to the plan and scope each claim to the commands actually observed. Preserve the refusal and partial observations when a required result is open. Recheck in isolated exports without moving the developer’s branch or importing selection state. |
+| D · What transfers across components and releases? | D.1 and D.2 with both endpoints, emitted artifacts and all receipt versions. Separate crossing cost from observation and count published and raw bytes together. Reserve D.3 for delivery. | Compare actual requests even when replies agree. Preserve the 30 reader histories. Separate policy mismatch from revision mismatch and explain recovery for unsupported formats. After phase approvals and implementation, qualify all five installed paths with costs and platform results. |
 
 Use [the current results](#bundle-disposition) to avoid repeating
 closed trials. The [observation scope](#ordinary-test-observation)
@@ -141,9 +141,9 @@ defer adopting the copied rule set.
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | [R339](prototype-gate.md#reviewed-revision) enforced five supplied roots. Independent root selection and missing project context remain open. Production grammar adoption remains separate. |
 | `A.3` | [R331](prototype-gate.md#transfer-without-file-labels) preserved two competing queue declarations and missed the legacy Java test. A Rust source file with inline tests was classified as a test. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. Require the same reviewed inputs for planning and execution, including effective callers on both sides. |
 | `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R333](prototype-gate.md#receiver-selection) generated all five checks on runnable slices. Establish module identity and distinguish aliases from reassignment. Retain the five divergent dispatch cases and the limits of each runtime. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. [R335](prototype-gate.md#native-worker-collection) published four repairs locally and refused the incomplete Java result. | [R339](prototype-gate.md#reviewed-revision) replayed five faults and published four different repairs under controller supervision. Require ordinary replay, preserve SG56 and keep unobserved loads explicit. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. [R335](prototype-gate.md#native-worker-collection) published four repairs locally and refused the incomplete Java result. | [R339](prototype-gate.md#reviewed-revision) replayed five faults and published four different repairs under controller supervision. [R341](prototype-gate.md#automatic-replay) repeated the five checks without moving the checkout. Preserve both Java timeouts, SG56 and unobserved loads. History beyond one protected parent remains open. |
 | `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R337 refused the changed request from the marked JS test despite equal UUIDs. | Treat the two endpoints as separate components and verify the source to emit mapping without hand-selected roles. |
-| `D.2` | [R336](prototype-gate.md#native-receipt-compatibility) preserved 14 earlier acceptances in local fixtures. [R338](prototype-gate.md#invocation-compatibility) preserved 18 earlier histories. [R340](prototype-gate.md#active-review) retained 22 earlier histories and refused inactive review. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
+| `D.2` | [R336](prototype-gate.md#native-receipt-compatibility) preserved 14 earlier acceptances in local fixtures. [R338](prototype-gate.md#invocation-compatibility) preserved 18 earlier histories. [R340](prototype-gate.md#active-review) retained 22 earlier histories and refused inactive review. [R342](prototype-gate.md#replay-readers) preserved decisions on 30 histories and supplied recovery actions. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
 ## Execution evidence decision
@@ -292,10 +292,38 @@ fault and a merge could not establish a repair.
 
 Retain the immediate-parent limit. Missing or multiple predecessors
 need explicit resolution. Results remain conditional on a supplied
-review and policy, fresh output paths and a stable checkout. Compare
-earlier readers and policy recovery messages on the same fixtures.
+review and policy, fresh output paths and a stable checkout. [R342](prototype-gate.md#replay-readers)
+completed the reader comparison and policy controls. The readers
+agreed on all 312 pairs. Missing or changed review blocked both
+commands. The new reader explained how to recheck.
 The [Java diagnosis](../../../docs/research/2026-12-18/10-automatic-replay.md#java-timeout-diagnosis)
 is provisional. The two timeouts remain open.
+
+## Post-error observation
+
+**Proposed scope decision · 2026-12-18.** The current generated test
+reads the queue after catching an exception. A damaged iterator can
+prevent the test from reporting a public difference it already saw.
+The two R341 deadlines alone cannot establish that sequence.
+
+Under 5.2 and 6.1–3, decide whether to test an earlier comparison
+with the independent reference in disposable builds. This changes
+which observations a generated check can retain before completing
+its state reads. Keep every missing required observation open.
+
+| One bounded assignment | Evidence and controls |
+| --- | --- |
+| A · Fix the comparison | Freeze the five reviewed slices, references, original inputs, mutants, workloads and existing deadlines. Keep a known stall and the two Java wraparound cases distinguishable. |
+| B · Observe the error in order | Compare the actual outcome to the independent reference before reading potentially damaged state. Retain the ordered prefix and any confirmed difference. Require state on expected errors, including the same error with and without a prior write. Use a stall with no confirmed difference to test incomplete evidence. |
+| C · Replay and publish | Carry the five checks through native replay. Require reproducible evidence for any changed mutation result. Refuse stale or substituted observations. Withhold acceptance when required evidence is missing. Preserve earlier timeouts unchanged. |
+| D · Check transfer and cost | Repeat the JS request and TS handler controls behind equal replies. Check reader compatibility on affected publications and report generation cost, time and evidence bytes. Keep D.3 for delivery. |
+
+**Recommendation.** Test the earlier comparison as one A–D bundle.
+It adds an intermediate comparison and requires separating a confirmed
+difference from unobserved state. Retaining the final assertion alone
+keeps the generator simpler and leaves the Java diagnosis unresolved.
+Longer deadlines would change the comparison and may still encounter
+an unbounded read. Freeze a separate protocol after the scope decision.
 
 ## How to advance
 
