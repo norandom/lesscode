@@ -1,6 +1,27 @@
 {
  "files": [
   {
+   "path": "scope/discovery/inventory/component.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Component context, roles and operation status",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/inventory.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Read-only repository inventory and snapshot",
+   "disposition": null
+  },
+  {
+   "path": "adapters/capabilities.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Structural identities, aliases and available grammars",
+   "disposition": null
+  },
+  {
    "path": "scope/paths.rs",
    "max_logical_units": 300,
    "owner": "responsibility-discovery",

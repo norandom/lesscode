@@ -30,7 +30,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
 ## Tasks
 
 - [ ] 1. A · Select the complete reviewed scope · PROCEED
-  - [ ] 1.1 Inventory components and report capabilities before selection
+  - [x] 1.1 Inventory components and report capabilities before selection
     - Start with the existing budget checker. Verify a missing inventory entry and an over-limit file fail. Reconcile the inventories and capture the four shipped packs, CLI aliases and Python discovery outputs for comparison.
     - In discovery, the registry and CLI, enumerate nested packages, builds, entry points, generated copies, references and overlapping source, test and tooling roles. Bind paths, bytes, ancestor configuration, limits and exclusions to a stable snapshot.
     - Verify the same parent CommonJS conflict under a narrowed root, a changed manifest, a Rust file with embedded tests and unavailable tooling. Report supported, partial, unsupported or unverified per operation with locations, versions and fallback checks. Reject conflicting selections without a default language.

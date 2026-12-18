@@ -9,6 +9,7 @@ use serde::Serialize;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use crate::adapters::capabilities::normalize_lang;
 use crate::adapters::driver::cli::{self as driver_cli, emit_json};
 use crate::adapters::driver::measure::{measure, Size};
 use crate::adapters::driver::registry::embedded;
@@ -19,33 +20,21 @@ pub mod cli_hook;
 
 #[derive(Subcommand, Debug, Clone)]
 pub enum DeconvoluteCommand {
-    /// Suggest a reviewable Python scope from one function. Reads up to 100 Python files.
-    Discover {
-        #[arg(long, value_parser = ["python"])]
-        lang: String,
-        /// Repository root. Other paths are relative to it.
+    /// Survey a repository without running its code. No language is selected by default.
+    Inventory {
         #[arg(long)]
         root: PathBuf,
-        /// Python import root. Repeat for disjoint trees.
-        #[arg(long, required = true)]
-        source_root: Vec<String>,
-        /// Separate test directory. Repeat for disjoint trees.
-        #[arg(long)]
-        test_root: Vec<String>,
-        /// Include a manifest or lock file in the snapshot. Repeat as needed.
-        #[arg(long)]
-        reference: Vec<String>,
-        #[arg(long)]
-        file: String,
-        #[arg(long)]
-        function: String,
-        /// One-based declaration line when the name alone is ambiguous.
-        #[arg(long)]
-        line: Option<usize>,
-        /// Refuse a changed inventory before producing suggestions.
+        /// Check a language choice against the complete inventory.
+        #[arg(long, requires = "file")]
+        lang: Option<String>,
+        #[arg(long, requires = "lang")]
+        file: Vec<String>,
+        /// Refuse a different manifest, file or capability inventory.
         #[arg(long)]
         expect_snapshot: Option<String>,
     },
+    /// Suggest a reviewable Python scope from one function. Reads up to 100 Python files.
+    Discover(DiscoverArgs),
     /// List the sites, state writes, function boundaries and declared gaps of a file.
     Analyze {
         #[arg(long)]
@@ -164,44 +153,26 @@ fn read_text(path: &Path) -> Result<String, String> {
     fs::read_to_string(path).map_err(|e| format!("Cannot read {}: {e}", path.display()))
 }
 
-fn normalize_lang(lang: &str) -> Result<&'static str, String> {
-    match lang.to_lowercase().as_str() {
-        "rust" | "rs" => Ok("rust"),
-        "java" => Ok("java"),
-        "typescript" | "ts" => Ok("typescript"),
-        "python" | "py" => Ok("python"),
-        _ => Err(format!(
-            "Unsupported language '{lang}'. Supported: rust, java, typescript, python"
-        )),
-    }
-}
-
 pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
     match cmd {
-        DeconvoluteCommand::Discover {
+        DeconvoluteCommand::Inventory {
             root,
-            source_root,
-            test_root,
-            reference,
+            lang,
             file,
-            function,
-            line,
             expect_snapshot,
-            ..
         } => {
-            let inventory = crate::scope::discovery::Inventory::read(
-                &root,
-                &source_root,
-                &test_root,
-                &reference,
-            )
-            .map_err(|e| e.to_string())?;
-            let report = inventory
-                .discover(&file, &function, line, expect_snapshot.as_deref())
-                .map_err(|e| e.to_string())?;
+            let report =
+                crate::scope::discovery::inventory::read(&root, expect_snapshot.as_deref())?;
+            if let Some(name) = lang {
+                let language = normalize_lang(&name)?;
+                for path in file {
+                    report.select(&path, language)?;
+                }
+            }
             emit_json(&report, None)?;
             Ok(0)
         }
+        DeconvoluteCommand::Discover(args) => args.execute(),
         DeconvoluteCommand::Analyze {
             lang,
             source,
@@ -289,4 +260,54 @@ fn run_density(
     };
     emit_json(&receipt, out)?;
     Ok(if passed { 0 } else { 1 })
+}
+
+#[derive(clap::Args, Debug, Clone)]
+pub struct DiscoverArgs {
+    #[arg(long, value_parser = ["python"])]
+    lang: String,
+    /// Repository root. Other paths are relative to it.
+    #[arg(long)]
+    root: PathBuf,
+    /// Python import root. Repeat for disjoint trees.
+    #[arg(long, required = true)]
+    source_root: Vec<String>,
+    /// Separate test directory. Repeat for disjoint trees.
+    #[arg(long)]
+    test_root: Vec<String>,
+    /// Include a manifest or lock file in the snapshot. Repeat as needed.
+    #[arg(long)]
+    reference: Vec<String>,
+    #[arg(long)]
+    file: String,
+    #[arg(long)]
+    function: String,
+    /// One-based declaration line when the name alone is ambiguous.
+    #[arg(long)]
+    line: Option<usize>,
+    /// Refuse a changed inventory before producing suggestions.
+    #[arg(long)]
+    expect_snapshot: Option<String>,
+}
+
+impl DiscoverArgs {
+    fn execute(self) -> Result<u8, String> {
+        let inventory = crate::scope::discovery::Inventory::read(
+            &self.root,
+            &self.source_root,
+            &self.test_root,
+            &self.reference,
+        )
+        .map_err(|e| e.to_string())?;
+        let report = inventory
+            .discover(
+                &self.file,
+                &self.function,
+                self.line,
+                self.expect_snapshot.as_deref(),
+            )
+            .map_err(|e| e.to_string())?;
+        emit_json(&report, None)?;
+        Ok(0)
+    }
 }

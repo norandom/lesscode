@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created": "2026-11-07",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "metric": "physical lines + rust-syntax-units-v1 (syn + proc-macro2 span-locations, already in native/Cargo.lock, defined by the checker foundation task)",
   "limits": {
     "physical_per_file": 400,
@@ -38,6 +38,15 @@
       "root": ".",
       "mode": "all",
       "owners": [
+        {
+          "spec": "unified-language-support",
+          "include": [
+            "native/src/adapters/capabilities.rs",
+            "native/src/scope/discovery/inventory.rs",
+            "native/src/scope/discovery/inventory/component.rs"
+          ],
+          "note": "Reviewed inventory, independent structural capabilities and selected scope. Keep existing per-file ownership and limits for shared modules."
+        },
         {
           "spec": "solver-guided-reduction",
           "include": [
