@@ -27,6 +27,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-342](../../../docs/research/2026-12-18/uls-native-attempts/protocol.md)
+freezes the native mutation and original worker check for B. It keeps
+production blocked pending the combined evidence.
+
 | Group | Verified scope | Remaining boundary |
 | --- | --- | --- |
 | A | [R405](../../../docs/research/2026-12-18/74-required-js-review.md) required review, preserved 16 legacy outcomes and passed 35 focused tests. [R407](../../../docs/research/2026-12-18/76-selection-budgets.md) brought both oversized functions under the original limits with identical CLI results. [R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed native suites on five runners and installed SG56. Linux Dagger failed seven checks on stale locks. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) corrected both locks and passed all six jobs. | The candidate passes platform checks. The owner approved the pinned grammar for A. Keep the environment-supplied review distinct from a native plan. |
