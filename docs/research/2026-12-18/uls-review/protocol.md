@@ -62,3 +62,17 @@ Python and shell lines, no new dependencies. Report end-to-end
 recheck time and storage including raw receipts. Aim for under
 300,000 combined repair bytes across five. A separate bounded
 comparison may use the archived histories to check legacy meaning.
+
+## Adapter routing amendment at 09:46 UTC
+
+The first kit applied R337's pytest-specific correction to all five
+targets. Both opening logs on Java, JS and TS stopped at the explicit
+Python-only assertion before a candidate test. Preserve the incomplete
+attempts. Hold the unused Rust seed out of the first batch. Keep Python
+on the corrected route. For the other four use exactly the R337
+non-Python adapter and verify its original hash before use. Recompute
+the policy digest and declaration for those four. Use new clones and
+selections. Preserve reference measurements and all prior commands,
+time and failures. Repeat declaration-dependent checks only where
+the adapter changed. Never reuse an earlier refusal. All other
+expectations and budgets remain unchanged.
