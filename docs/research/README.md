@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R386 Shared receipt contract audit (2026-12-18)
+## Latest · R387 Java add-state fault (2026-12-18)
+
+The [original Java test control](2026-12-18/56-java-add-fault.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-add-fault).
+
+## R386 Shared receipt contract audit (2026-12-18)
 
 The [wire-shape audit](2026-12-18/55-shared-receipt-contract-audit.md)
 informs the [C/D gate](../../.kiro/specs/unified-language-support/prototype-gate.md#shared-receipt-contract-audit) and [owner decision](../../.kiro/specs/unified-language-support/record-contract-decision.md#wire-shape-follow-up--2026-12-18).

@@ -1285,6 +1285,16 @@ process-bound record is a separate evidence model. The
 is material. Preserve all artifacts and the revise gate; do not combine
 reader claims across shapes.
 
+## Java add fault
+
+Group 305 · One public Java effect supported · 2026-12-18.
+[R387](../../../docs/research/2026-12-18/56-java-add-fault.md)
+ran the original selected `CircularFifoQueueTest#testRemoveError1` to
+pass, then changed only the stored element in `add` to null in scratch.
+The rebuilt target class failed the unchanged test on the visible queue
+contents. Native test-lead discovery and ordinary step refusal remain
+open. The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

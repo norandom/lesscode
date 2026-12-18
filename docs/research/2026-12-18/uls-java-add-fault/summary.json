@@ -1,0 +1,22 @@
+{
+  "status": "bounded-pass",
+  "baseline_tests": {
+    "run": 1,
+    "failures": 0
+  },
+  "mutant_tests": {
+    "run": 1,
+    "failures": 1
+  },
+  "changed_hashes": [
+    "src/main/java/org/apache/commons/collections4/queue/CircularFifoQueue.java",
+    "target/classes/org/apache/commons/collections4/queue/CircularFifoQueue.class"
+  ],
+  "public_expected": "[1, 2, 3, 4, 5]",
+  "public_actual": "[null, null, null, null, null]",
+  "open": [
+    "native-test-lead-missing",
+    "ordinary-step-refusal-unchecked",
+    "other-java-paths-unchecked"
+  ]
+}

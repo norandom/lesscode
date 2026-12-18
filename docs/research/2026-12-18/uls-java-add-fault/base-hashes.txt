@@ -1,0 +1,4 @@
+73900f641fcefa9d3edd4f4e2fd3bfdadaa0fbf9c368caa8b4f456569d1ffc44  src/main/java/org/apache/commons/collections4/queue/CircularFifoQueue.java
+c6cf2ac3147618547143181f9e3d3aa83e057f6a013e475cdac39b5c43fc657e  src/test/java/org/apache/commons/collections4/queue/CircularFifoQueueTest.java
+ff4bd6cec599a9676d0cd835a5888fa16367452a694b5761494b25ecee89d9e1  target/classes/org/apache/commons/collections4/queue/CircularFifoQueue.class
+c47a4d7eaf75711edabdfdce3c0bd3d915f11b5e1b49e0b151e52d7d9481cc77  target/test-classes/org/apache/commons/collections4/queue/CircularFifoQueueTest.class

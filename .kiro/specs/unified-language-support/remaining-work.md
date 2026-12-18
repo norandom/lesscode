@@ -87,6 +87,11 @@ research records sharing the `uls-shared-v2` marker are not wire
 compatible. The [canonical shape decision](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
 precedes the next shared-reader integration trial.
 
+[R387](prototype-gate.md#java-add-fault) showed the original Java
+test catches one changed queue state write with distinct compiled target
+hashes and an unchanged test class. Native receiver-aware discovery and
+ordinary publication remain open.
+
 ## Remaining evidence
 
 ### A · Scope and selection
