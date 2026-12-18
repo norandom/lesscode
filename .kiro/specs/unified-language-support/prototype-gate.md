@@ -769,6 +769,11 @@ blocked both commands on the four new publications. Both 528-command
 passes matched. Upgrade readers before writing the new field and
 identify missing review explicitly. See the [remaining scope](remaining-work.md#ordinary-replay).
 
+## Automatic replay
+
+Group 259 · [R341 protocol](../../../docs/research/2026-12-18/uls-automatic/protocol.md)
+for native replay under the approved [scope](remaining-work.md#ordinary-replay).
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

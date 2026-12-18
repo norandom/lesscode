@@ -282,7 +282,7 @@ explain the required recheck.
 
 ## Ordinary replay
 
-**Next scope decision.** R339 used a controller to check a historical
+**Approved for isolated evaluation · 2026-12-18.** R339 used a controller to check a historical
 revision and move a disposable branch forward. The workflow still
 needs to support a fresh checkout under 8.1 without per-edit scripts.
 The reader archives contain no execution of an ordinary command
