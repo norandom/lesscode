@@ -1,0 +1,6 @@
+{
+  "mixed-attempt": "refused: attempt ID: step",
+  "changed-present-source": "refused: source identity: step",
+  "missing-fault-frame": "refused: executed frames: step",
+  "false-complete": "refused: candidate mismatch"
+}

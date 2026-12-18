@@ -1340,6 +1340,17 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Python fail-prefix pair
+
+[R393](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)
+verified a fresh original-distribution Python clean/fault pair under
+one process attempt. The clean side passed with five observed frames;
+the fault side failed its first assertion with one. Both native
+discoveries proposed five sites but remained incomplete. A partial
+candidate retained 11 open obligations, and four altered inputs were
+refused. No R365 call references, independent ordered effects,
+protected repair or ordinary publication were produced.
+
 ## Python paired attempt stop
 
 [R392](../../../docs/research/2026-12-18/61-python-paired-attempt-stop.md)

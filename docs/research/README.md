@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R392 Current Python paired attempt stopped (2026-12-18)
+## Latest · R393 Original Python fail-prefix pair (2026-12-18)
+
+The [verified partial pair](2026-12-18/62-python-fail-prefix-pair.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-fail-prefix-pair).
+
+## R392 Current Python paired attempt stopped (2026-12-18)
 
 The [captured pair and verifier stop](2026-12-18/61-python-paired-attempt-stop.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-paired-attempt-stop).

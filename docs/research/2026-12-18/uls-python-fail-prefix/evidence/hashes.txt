@@ -1,0 +1,9 @@
+293bc53111342eaafd608bb86d514bca6701ece2c95ca9c019e776ad39f08665  docs/research/2026-12-18/uls-python-fail-prefix/evidence/base.log.gz
+0ec3e67c4cb84834c36aaa715041119fb0a1ca45b74de1635ba66a0d16d979b6  docs/research/2026-12-18/uls-python-fail-prefix/evidence/candidate.json
+7b65aa19912a91e9e36327f2a9d63ae569f61d9fa7a5a88dfe6e8eb329d63683  docs/research/2026-12-18/uls-python-fail-prefix/evidence/install.log.gz
+9713da7f580d6abd9ad9616a2d03d93956e595bac4c9e8afd88c1182526d2e3f  docs/research/2026-12-18/uls-python-fail-prefix/evidence/manifest.json
+d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1  docs/research/2026-12-18/uls-python-fail-prefix/evidence/native-base.json
+75c4dc64f576ed92540bc9975f574b17b897daf6fe9a37f52cafc7450e7194d3  docs/research/2026-12-18/uls-python-fail-prefix/evidence/native-step.json
+b3d0f504bf2c9bd8ed7c36fa3368e38cb6cb3b1d24eaca3a24b120b149e46b2a  docs/research/2026-12-18/uls-python-fail-prefix/evidence/step.log.gz
+82faab533b4d226480c4127f2846bd07eb682d72a2ef0ae86b3f58d9e53b8322  docs/research/2026-12-18/uls-python-fail-prefix/evidence/worker-base.json
+a6260b765a6a9544885aa75f1bb1d40a8f5c5490d699ed1386bc37117ba421ef  docs/research/2026-12-18/uls-python-fail-prefix/evidence/worker-step.json

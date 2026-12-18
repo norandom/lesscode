@@ -1,0 +1,90 @@
+{
+  "schema": "uls-paired-run-v1",
+  "attempt_id": "dfe07108e01af5d856ef87dc574b481e",
+  "archive_sha256": "5482bfef7849c25dc3c6dd53a6173ae4795da2a41a80faea6700d9f5846c5da6",
+  "native_binary_sha256": "ae3718fb6e56f4121ca848eb4e13f1bfe4f9acb9d1c6d6c4a8b1a4c55b54c5a8",
+  "container_image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "test_nodeid": "tests/test_more.py::SeekableTest::test_relative_seek",
+  "source_sha256": {
+    "base": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "step": "dfc2afbd49ab11ebe188087b45fd52c73eeea6da19d7e37fd6eee167a6d75c6e"
+  },
+  "test_sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+  "commands": {
+    "native-base": [
+      "/home/mc/.cache/lesscode/uls-native-python-edge-288-evidence/core",
+      "deconvolute",
+      "discover",
+      "--lang",
+      "python",
+      "--root",
+      "/home/mc/.cache/lesscode/uls-python-fail-prefix-312/base",
+      "--source-root",
+      "more_itertools",
+      "--test-root",
+      "tests",
+      "--reference",
+      "pyproject.toml",
+      "--file",
+      "more_itertools/more.py",
+      "--function",
+      "relative_seek"
+    ],
+    "native-step": [
+      "/home/mc/.cache/lesscode/uls-native-python-edge-288-evidence/core",
+      "deconvolute",
+      "discover",
+      "--lang",
+      "python",
+      "--root",
+      "/home/mc/.cache/lesscode/uls-python-fail-prefix-312/step",
+      "--source-root",
+      "more_itertools",
+      "--test-root",
+      "tests",
+      "--reference",
+      "pyproject.toml",
+      "--file",
+      "more_itertools/more.py",
+      "--function",
+      "relative_seek"
+    ],
+    "tests": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus=2",
+      "--memory=1g",
+      "--user",
+      "1000:1000",
+      "-v",
+      "/home/mc/.cache/lesscode/uls-python-fail-prefix-312:/trial",
+      "-e",
+      "PYTHONPATH=/trial:/trial/pip",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "LESSCODE_ATTEMPT_ID=dfe07108e01af5d856ef87dc574b481e",
+      "python:3.12-slim",
+      "sh",
+      "-c",
+      "python -m pip install --target /trial/pip --no-cache-dir --disable-pip-version-check pytest==8.3.4 pytest-xdist==3.6.1 > /trial/install.log 2>&1 || exit 20\ncd /trial/base && python -m pytest tests/test_more.py::SeekableTest::test_relative_seek -p witness_plugin -n 2 -q > /trial/base.log 2>&1\necho $? > /trial/base.exit\ncd /trial/step && python -m pytest tests/test_more.py::SeekableTest::test_relative_seek -p witness_plugin -n 2 -q > /trial/step.log 2>&1\necho $? > /trial/step.exit\n"
+    ]
+  },
+  "exits": {
+    "native-base": 0,
+    "native-step": 0,
+    "container": 0,
+    "base": 0,
+    "step": 1
+  },
+  "artifact_sha256": {
+    "native-base.json": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+    "native-step.json": "75c4dc64f576ed92540bc9975f574b17b897daf6fe9a37f52cafc7450e7194d3",
+    "worker-base.json": "82faab533b4d226480c4127f2846bd07eb682d72a2ef0ae86b3f58d9e53b8322",
+    "worker-step.json": "a6260b765a6a9544885aa75f1bb1d40a8f5c5490d699ed1386bc37117ba421ef",
+    "base.log": "2032da6a6927d91465ae1556dc30bb73829afea5b831ffdf25a26fc1906d52d3",
+    "step.log": "fa95aee507264eeb9eca0efb3131d3bdc88765f7740ff254d20e04d088d76a08",
+    "install.log": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+  }
+}

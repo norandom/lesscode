@@ -1,0 +1,72 @@
+{
+  "schema": "uls-shared-v2",
+  "language": "python",
+  "run": "dfe07108e01af5d856ef87dc574b481e",
+  "status": "partial",
+  "sides": {
+    "base": {
+      "source": {
+        "more_itertools/more.py": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+        "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+      },
+      "test": null,
+      "calls": null,
+      "references": []
+    },
+    "step": {
+      "source": {
+        "more_itertools/more.py": "dfc2afbd49ab11ebe188087b45fd52c73eeea6da19d7e37fd6eee167a6d75c6e",
+        "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b"
+      },
+      "test": null,
+      "calls": null,
+      "references": []
+    }
+  },
+  "open": [
+    {
+      "side": "base",
+      "kind": "native-incomplete"
+    },
+    {
+      "side": "base",
+      "kind": "ordered-effects-missing"
+    },
+    {
+      "side": "base",
+      "kind": "loaded-artifacts-missing"
+    },
+    {
+      "side": "base",
+      "kind": "ordinary-test-digest-missing"
+    },
+    {
+      "side": "step",
+      "kind": "native-incomplete"
+    },
+    {
+      "side": "step",
+      "kind": "ordered-effects-missing"
+    },
+    {
+      "side": "step",
+      "kind": "loaded-artifacts-missing"
+    },
+    {
+      "side": "step",
+      "kind": "ordinary-test-digest-missing"
+    },
+    {
+      "side": "step",
+      "kind": "failed-public-test"
+    },
+    {
+      "side": "step",
+      "kind": "unexecuted-native-sites"
+    },
+    {
+      "side": "step",
+      "kind": "protected-repair-missing"
+    }
+  ]
+}

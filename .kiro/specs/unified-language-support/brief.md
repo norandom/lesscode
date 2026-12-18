@@ -14,6 +14,7 @@
 [R390](../../../docs/research/2026-12-18/59-attempt-compact-boundary.md) carries the archived original Python attempt into a partial compact candidate with four refusals; the ordinary reader still requires a complete checked base/step pair.
 [R391](../../../docs/research/2026-12-18/60-native-python-edge-test.md) passed 9/9 focused native discovery tests for the R370 overlay but stopped on its 3 GiB target-growth cap; the gate remains revise.
 [R392](../../../docs/research/2026-12-18/61-python-paired-attempt-stop.md) captured clean and faulty original Python sides under one attempt ID, but stopped verification when the first-assertion fault yielded one frame instead of five; controls and publication are unexecuted.
+[R393](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md) verified a fresh partial original Python pair with an observed failure prefix and four altered-input refusals; ordinary publication and protected repair remain open.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its
