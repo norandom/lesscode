@@ -14,3 +14,15 @@ The owner selected the compact R365 invocation shape and retained the approved f
 ## Recommendation
 
 Choose **A** for the next bounded feasibility prototype. Keep partial evidence inspectable while withholding acceptance and publication until a fresh complete check. It fits the previously selected compact shape with fewer ledger and migration changes. Freeze a real original-distribution `step check` protocol first; require partial evidence emission, record/guard refusal, changed-source and mixed-attempt controls, preserved v3 decisions and an explicit whole-replacement cost. R393 does not itself meet those checks. The prototype gate remains **revise**, with design approval pending and production tasks absent.
+
+## Owner decision · 2026-12-18
+
+The owner selected **A · Partial check evidence, complete publication**.
+For the next bounded feasibility prototype, keep a checked partial
+compact receipt inspectable in `step check` evidence with explicit open
+obligations. `step record` and committed `guard` must withhold acceptance
+until a fresh complete check resolves them. Preserve earlier reader
+decisions and challenge changed source, missing effects, mixed attempts
+and false completion. This is a feasibility contract choice, not design
+approval, task approval or production authorization. The gate remains
+**revise**.
