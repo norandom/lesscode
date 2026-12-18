@@ -16,6 +16,7 @@
 [R392](../../../docs/research/2026-12-18/61-python-paired-attempt-stop.md) captured clean and faulty original Python sides under one attempt ID, but stopped verification when the first-assertion fault yielded one frame instead of five; controls and publication are unexecuted.
 [R393](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md) verified a fresh partial original Python pair with an observed failure prefix and four altered-input refusals; ordinary publication and protected repair remain open.
 The owner selected [partial check evidence with complete publication](partial-publication-decision.md#owner-decision--2026-12-18) for the next feasibility prototype; the ordinary reader has not implemented this contract.
+[R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md) stopped a frozen R365 ordinary-reader replay at missing active review state before partial controls; no new publication behavior was established.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its

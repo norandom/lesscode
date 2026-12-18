@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R393 Original Python fail-prefix pair (2026-12-18)
+## Latest · R394 Compact partial record replay stop (2026-12-18)
+
+The [missing review-state stop](2026-12-18/63-compact-partial-record-stop.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#compact-partial-record-replay).
+
+## R393 Original Python fail-prefix pair (2026-12-18)
 
 The [verified partial pair](2026-12-18/62-python-fail-prefix-pair.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-fail-prefix-pair).

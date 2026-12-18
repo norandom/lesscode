@@ -1340,6 +1340,16 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Compact partial record replay
+
+[R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md)
+attempted to reconstruct the frozen R365 ordinary publication fixture
+for a partial receipt control. The complete baseline `step record`
+refused a missing active review because the archived session and
+private observation bundle lacked that state. Its partial controls
+were not run. The selected owner contract remains unverified in
+ordinary commands.
+
 ## Python fail-prefix pair
 
 [R393](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)

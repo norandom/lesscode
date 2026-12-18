@@ -1,0 +1,11 @@
+{
+  "fixture_revision": "e681c57",
+  "binary_sha256": "3fa2a4024f6d4e35ab99f2da7bbc43beeb160c6c9f1595a35ec77e4919287bb4",
+  "bundle_sha256": "4241cc8620101643b0c52af3111dae95aebe32b6d75c07908677f010cd990df0",
+  "private_sha256": "287ba0bdd0a499ccece89600bfa08cadfc71e733bc49c1990fd27447e1744243",
+  "baseline": {
+    "exit": 1,
+    "stdout": "step trial: not recorded: missing active review, restore the reviewed policy and run step check\n"
+  },
+  "controls": "not run"
+}
