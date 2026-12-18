@@ -1,0 +1,5 @@
+First wrapper attempt, 2026-12-18 UTC. Native binary did not start.
+exit=127
+env: 'timeout': No such file or directory
+Cause: PATH=/absent was set before resolving the timeout wrapper.
+Correction: call timeout outside the absent-PATH native environment.

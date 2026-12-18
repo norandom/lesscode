@@ -898,6 +898,18 @@ changed. This resolves the two original `dequeue` alternatives for
 that CommonJS test path. Other TypeScript paths, effects and installed
 qualification remain open. The feature gate remains revise.
 
+## Java component selection
+
+Group 270 · Revise · 2026-12-18.
+[R352](../../../docs/research/2026-12-18/21-java-component-selection.md)
+selected 114 Java paths from a complete 728-file archive inventory,
+retaining all queue-package files, target mentions and imported parents.
+The native result kept 30 `add` declarations and four signature gaps.
+It named only CollectionUtilsTest as a test lead and missed the included
+CircularFifoQueueTest with direct calls. Source and actual test changes
+became stale; omitting the test jar removed all leads. The missing
+binding and build root keep Java coverage provisional.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

@@ -1,0 +1,19 @@
+{
+  "without_test": {
+    "exit": 0,
+    "stderr": "",
+    "leads": [],
+    "status": "ambiguous",
+    "complete": false
+  },
+  "source": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java"
+  },
+  "test": {
+    "exit": 3,
+    "stderr": "error: stale input\n",
+    "file": "org/apache/commons/collections4/queue/CircularFifoQueueTest.java"
+  }
+}

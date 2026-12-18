@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Java component selection · 2026-12-18.** [R352](prototype-gate.md#java-component-selection)
+fit a 114-file queue component under the native limit but missed
+the actual CircularFifoQueue test lead. Native ambiguity, signature
+gaps and the missing build root still block Java qualification.
+
 **TypeScript clean binding · 2026-12-18.** [R351](prototype-gate.md#typescript-clean-binding)
 resolved the Queue versus PriorityQueue declaration for one pinned
 CommonJS test path. Both clean builds succeeded and the swapped

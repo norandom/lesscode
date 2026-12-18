@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Java component selection
+
+**Group 270 · Revise · 2026-12-18.**
+[R352](prototype-gate.md#java-component-selection) fit 114 reviewed
+Java files under the native limit, retained 429 excluded Java files,
+and kept 30 `add` alternatives. The only native test lead was
+unrelated to the target. The actual target test was included and
+contains direct calls. Stale and omission controls passed. Java
+binding and execution remain open.
+
 ## TypeScript clean binding
 
 **Group 269 · Bounded path supported · 2026-12-18.**

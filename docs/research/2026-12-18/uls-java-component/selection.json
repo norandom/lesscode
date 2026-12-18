@@ -1,0 +1,579 @@
+{
+  "all_java": 543,
+  "selected_entries": 114,
+  "selected_paths": 114,
+  "excluded_entries": 429,
+  "selected": [
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Bag.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/BoundedCollection.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/CircularFifoQueue.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Closure.java",
+      "reason": "import or parent of org/apache/commons/collections4/functors/ClosureTransformer.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Equator.java",
+      "reason": "import or parent of org/apache/commons/collections4/functors/DefaultEquator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Factory.java",
+      "reason": "import or parent of org/apache/commons/collections4/functors/FactoryTransformer.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/FluentIterable.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/ZippingIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/FunctorException.java",
+      "reason": "import or parent of org/apache/commons/collections4/functors/InstantiateTransformer.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/IteratorUtils.java",
+      "reason": "import or parent of org/apache/commons/collections4/multiset/AbstractMultiSet.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/MapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyMapIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/MultiSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/OrderedIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyOrderedIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/OrderedMapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyOrderedMapIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Predicate.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/PredicatedQueueTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/QueueUtils.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/ResettableIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyOrderedMapIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/ResettableListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/ArrayListIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Transformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/TransformedQueueTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/TransformerUtils.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/TransformedCollectionTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/Unmodifiable.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/UnmodifiableQueue.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/bag/AbstractMapBag.java",
+      "reason": "import or parent of org/apache/commons/collections4/bag/HashBag.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/bag/HashBag.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/bag/PredicatedBag.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/collection/AbstractCollectionDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/AbstractQueueDecorator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/collection/PredicatedCollection.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/collection/SynchronizedCollection.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/collection/TransformedCollection.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/collection/UnmodifiableCollection.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/ChainedTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/CloneTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/ClosureTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/ConstantTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/DefaultEquator.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/EqualPredicate.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/ExceptionTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/FactoryTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/IfTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/InstantiateTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/InvokerTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/MapTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/NOPTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/NotNullPredicate.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/PredicateTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/StringValueTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/SwitchTransformer.java",
+      "reason": "import or parent of org/apache/commons/collections4/TransformerUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/functors/TruePredicate.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/PredicatedQueueTest.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/AbstractEmptyIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/AbstractEmptyMapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/EmptyOrderedMapIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/AbstractIteratorDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/multiset/AbstractMapMultiSet.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/AbstractListIteratorDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/list/PredicatedList.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/AbstractUntypedIteratorDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/AbstractIteratorDecorator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ArrayIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ArrayListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/BoundedIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/CollatingIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EmptyIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EmptyListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EmptyMapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EmptyOrderedIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EmptyOrderedMapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/EnumerationIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/FilterIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/FilterListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/IteratorChain.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/IteratorEnumeration.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/IteratorIterable.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ListIteratorWrapper.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/LoopingIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/LoopingListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/NodeListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ObjectArrayIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ObjectArrayListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ObjectGraphIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/PeekingIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/PushbackIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/SingletonIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/SingletonListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/SkippingIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/TransformIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/UnmodifiableIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/UnmodifiableQueue.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/UnmodifiableListIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/UnmodifiableMapIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/iterators/ZippingIterator.java",
+      "reason": "import or parent of org/apache/commons/collections4/IteratorUtils.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/list/AbstractListDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/list/AbstractSerializableListDecorator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/list/AbstractSerializableListDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/list/UnmodifiableList.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/list/PredicatedList.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/list/UnmodifiableList.java",
+      "reason": "import or parent of org/apache/commons/collections4/iterators/CollatingIterator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/multiset/AbstractMapMultiSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/multiset/HashMultiSet.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/multiset/AbstractMultiSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/multiset/AbstractMapMultiSet.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/multiset/HashMultiSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/multiset/PredicatedMultiSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/AbstractQueueDecorator.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/PredicatedQueue.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/SynchronizedQueue.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/TransformedQueue.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/UnmodifiableQueue.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/queue/package-info.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/set/AbstractSerializableSetDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/set/UnmodifiableSet.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/set/AbstractSetDecorator.java",
+      "reason": "import or parent of org/apache/commons/collections4/set/AbstractSerializableSetDecorator.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/set/PredicatedSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/PredicatedCollection.java"
+    },
+    {
+      "kind": "source",
+      "path": "org/apache/commons/collections4/set/UnmodifiableSet.java",
+      "reason": "import or parent of org/apache/commons/collections4/bag/AbstractMapBag.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/AbstractObjectTest.java",
+      "reason": "import or parent of org/apache/commons/collections4/collection/AbstractCollectionTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/BulkTest.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/SynchronizedQueueTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/CollectionUtilsTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/MockTestCase.java",
+      "reason": "import or parent of org/apache/commons/collections4/CollectionUtilsTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/collection/AbstractCollectionTest.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/TransformedQueueTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/collection/PredicatedCollectionTest.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/PredicatedQueueTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/collection/TransformedCollectionTest.java",
+      "reason": "import or parent of org/apache/commons/collections4/queue/TransformedQueueTest.java"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/AbstractQueueTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/CircularFifoQueueTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/PredicatedQueueTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/SynchronizedQueueTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/TransformedQueueTest.java",
+      "reason": "queue package or target mention"
+    },
+    {
+      "kind": "test",
+      "path": "org/apache/commons/collections4/queue/UnmodifiableQueueTest.java",
+      "reason": "queue package or target mention"
+    }
+  ],
+  "omitted_target_mentions": []
+}
