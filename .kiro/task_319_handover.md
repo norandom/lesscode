@@ -25,3 +25,15 @@ warnings; tasks missing is expected.
 Home had about 232 GiB free, the disposable lesscode cache was
 1,616,948 KiB, and shared `native/target` was 11,485,932 KiB at the
 last measured group. No build was started for this reconciliation.
+
+## Amendment · 2026-12-18
+
+The statement above that a fresh original-distribution attempt is
+required overstates the evidence. R365 already has a working adapted
+Python check → record → guard integration; R393 already captured an
+original-distribution paired attempt. The mismatched test and attempt
+identities bar directly splicing R393 and R397 records, but do not by
+themselves prove that R393 must be rerun. First test whether the
+retained R393 artifacts can be bound to an exact review and consumed
+by the ordinary reader using the existing Python path. Recapture only
+if that check identifies a concrete missing or stale input.

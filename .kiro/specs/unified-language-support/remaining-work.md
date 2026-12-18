@@ -6,13 +6,18 @@
 [group 318](../../task_318_handover.md), the
 [gate](prototype-gate.md#current-disposition) remains at **revise**.
 None of the five installed language paths has met the complete minimum;
-the 12 A–D items remain open. The latest [private partial producer](../../../docs/research/2026-12-18/66-native-partial-overlay.md)
-and [original Python paired attempt](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)
-use different reviewed test bytes and attempt identities. They cannot
-be merged into one current ordinary receipt. The next C bundle needs
-one newly reviewed original-distribution scope and attempt that carries
-native, worker and ordinary check evidence together, then a protected
-repair and reader controls. A and B gaps for the other four languages
+the 12 A–D items remain open. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
+already demonstrated an adapted Python check, record and committed guard.
+The [R393 original-distribution pair](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)
+already has native and worker receipts under one attempt. The latest
+[private partial producer](../../../docs/research/2026-12-18/66-native-partial-overlay.md)
+uses different reviewed test bytes and an attempt identity from R393;
+those records cannot simply be spliced into one receipt. The next C
+bundle should first test whether the retained original-distribution
+artifacts can be checked by the ordinary reader under an exact review,
+reuse the existing Python publication path and add only the missing
+partial-evidence boundary. Rerun Python only if the preserved identities
+or inputs cannot support that check. A and B gaps for the other four languages
 can advance independently. See the [combined results](#bundle-disposition)
 and [follow-up bundles](#follow-up-bundles).
 The item labels organize evidence. The [phase record](spec.json)
@@ -220,10 +225,10 @@ Reuse the [R316 controls](prototype-gate.md#repeated-checks).
 C.2 and C.3 can be examined independently with existing evidence.
 The [R393 original-distribution pair](prototype-gate.md#python-fail-prefix-pair)
 and [R397 native partial producer](prototype-gate.md#native-partial-producer-overlay)
-use different reviewed test bytes and attempt IDs. A fresh review and
-current attempt are required before these mechanisms can be evaluated
-together through ordinary commands; archived identities cannot be
-spliced into that result.
+use different reviewed test bytes and attempt IDs. Preserve both as
+separate evidence. Reuse R365's working Python publication path and
+test an exact ordinary-reader binding for R393 before proposing a new
+capture; archived identities cannot simply be spliced into one result.
 The combined result requires C.1 to associate the actual execution
 with the selected attempt. [R363](prototype-gate.md#shared-receipt-integration) stopped an integrated v2 trial at an incompatible archived Python selection and absent current publication fixture. [R364](prototype-gate.md#python-versioned-receipt) then passed the adapted Python invocation through ordinary record and guard with a v4 shared record; full-distribution selection remains open. [R365](prototype-gate.md#compact-shared-receipt) removed most duplication, yet the compact record still costs 2,596 bytes more than v3 and removes no code. [R360](prototype-gate.md#five-language-record) represented five partial results but did not integrate its producer or consumer into those attempts.
 
