@@ -1,0 +1,214 @@
+{
+  "receipt": "deconvolution-run-v1",
+  "driver": "2.5.1",
+  "language": "java",
+  "pack_sha256": "a2be6bb7e4ec08b2d4ddce3bd32de6dae7faf890ebac26479283755d09971337",
+  "config_sha256": "c846b9f54119476425e7f2e4816ff504ecab75b58aab7f8c2ea76a1eb2bead7b",
+  "test_files_sha256": "8d974a02a8ee9d795319e8e08ce5f8c5a2d883606650e7ebca84ff522191b2be",
+  "source_files_sha256": {
+    "org/apache/commons/collections4/queue/CircularFifoQueue.java": "2185fefef36ecd32e197352d9f88f33f6a8910dc7c2dd1940ea109a52355d3fa"
+  },
+  "sites": 22,
+  "sites_not_selected": 132,
+  "sites_without_operator": [
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 238,
+      "start_column": 51,
+      "end_line": 238,
+      "end_column": 53,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 238,
+      "start_column": 61,
+      "end_line": 238,
+      "end_column": 63,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 242,
+      "start_column": 28,
+      "end_line": 242,
+      "end_column": 30,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 243,
+      "start_column": 18,
+      "end_line": 243,
+      "end_column": 20,
+      "text": "()"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "state_write",
+      "node_kind": "update_expression",
+      "start_line": 246,
+      "start_column": 17,
+      "end_line": 246,
+      "end_column": 22,
+      "text": "end++"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "failure_state",
+      "node_kind": "return_statement",
+      "start_line": 290,
+      "start_column": 8,
+      "end_line": 290,
+      "end_column": 28,
+      "text": "return add(element);"
+    },
+    {
+      "file": "org/apache/commons/collections4/queue/CircularFifoQueue.java",
+      "kind": "call_argument",
+      "node_kind": "argument_list",
+      "start_line": 290,
+      "start_column": 18,
+      "end_line": 290,
+      "end_column": 27,
+      "text": "(element)"
+    }
+  ],
+  "invalid_before_run": 0,
+  "annotation_decisions": null,
+  "counts_by_class": {},
+  "counts_by_kind": {},
+  "incomplete": false,
+  "mutants": [],
+  "workers": [
+    {
+      "collection": [
+        {
+          "actual": "ok/false|ok/false|java.lang.NullPointerException/false|ok/false|",
+          "events": [
+            "SITE_IN_0",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_0",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_2",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_2",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_3",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_3"
+          ],
+          "exit": 1,
+          "files": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "2185fefef36ecd32e197352d9f88f33f6a8910dc7c2dd1940ea109a52355d3fa",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "7e2abb9a215032117a0bf0a87c3d8f353331c3e546a3fd8da1cc4e3990883e37"
+          },
+          "id": "4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-0",
+          "loaded": {
+            "classes/org/apache/commons/collections4/queue/AmplifiedTest.class": "a18d11c7922594bc29a744435e00e8fcce51b5dee2b405ec886cda1d2638ecb2",
+            "classes/org/apache/commons/collections4/queue/CircularFifoQueue.class": "3290ce4a26a63576dd1518d5ca1d928ff68ec796154c15279e6971ff69ec95c9"
+          },
+          "observed": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "3adb0fb6feca0536c2763f1ca14f8e1ea409e422fae7fa8070bc9aed5fbdc43a",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "690133a79a821af257d426e3aa925afdc4194f6963645eeeb8bd07b9b4024fba"
+          },
+          "ok": true,
+          "output": "6acf2ba65d6a9aba20aac7b95f9ef112f8930d3dfbe571f9001df33942b82189",
+          "phase": "open",
+          "pid": 933,
+          "plain": "ok/false|ok/false|java.lang.NullPointerException/false|ok/false|",
+          "plan": "ec03edff703587e888cb4a2a0fed94593896c600bfcc3711e3be4d6cc74afcf2",
+          "seconds": [
+            1.6472853729999999,
+            1.702932956,
+            1.8451720740000002
+          ]
+        },
+        {
+          "actual": "ok/false|ok/false|java.lang.NullPointerException/false|ok/false|",
+          "events": [
+            "SITE_IN_0",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_0",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_1",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_2",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_2",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_IN_3",
+            "ULS-a88cc569200f084e-236-4",
+            "SITE_OUT_3"
+          ],
+          "exit": 1,
+          "files": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "2185fefef36ecd32e197352d9f88f33f6a8910dc7c2dd1940ea109a52355d3fa",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "7e2abb9a215032117a0bf0a87c3d8f353331c3e546a3fd8da1cc4e3990883e37"
+          },
+          "id": "4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-1",
+          "loaded": {
+            "classes/org/apache/commons/collections4/queue/AmplifiedTest.class": "a18d11c7922594bc29a744435e00e8fcce51b5dee2b405ec886cda1d2638ecb2",
+            "classes/org/apache/commons/collections4/queue/CircularFifoQueue.class": "3290ce4a26a63576dd1518d5ca1d928ff68ec796154c15279e6971ff69ec95c9"
+          },
+          "observed": {
+            "org/apache/commons/collections4/queue/CircularFifoQueue.java": "3adb0fb6feca0536c2763f1ca14f8e1ea409e422fae7fa8070bc9aed5fbdc43a",
+            "org/apache/commons/collections4/queue/CircularFifoQueueTest.java": "690133a79a821af257d426e3aa925afdc4194f6963645eeeb8bd07b9b4024fba"
+          },
+          "ok": true,
+          "output": "2a527bd442b394211c00de3f24065fdf0a6f19ac09348d8644241aea1cd9630c",
+          "phase": "open",
+          "pid": 1027,
+          "plain": "ok/false|ok/false|java.lang.NullPointerException/false|ok/false|",
+          "plan": "ec03edff703587e888cb4a2a0fed94593896c600bfcc3711e3be4d6cc74afcf2",
+          "seconds": [
+            1.667604199,
+            1.6873953259999999,
+            1.829808364
+          ]
+        }
+      ],
+      "worker": 1,
+      "recovered": null,
+      "baseline_s": [
+        0.964034965,
+        0.723360361
+      ],
+      "limits_s": [],
+      "mutants_run": 0,
+      "closing_baseline_passed": null,
+      "closing_failure": null,
+      "stopped": "the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/java/revised2/historical/step-run/first-run-w1-2.log)\n451742-step-open-1:1027\nSITE_OUT_2\nHIT=4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-1:1027\nHIT=4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-1:1027\nHIT=4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-1:1027\nSITE_IN_3\nHIT=4a948f2faf3cf79ea0f679b7a15777df903219bdf793c7a05efb4856f6451742-step-open-1:1027\nSITE_OUT_3",
+      "retried": "the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/java/revised2/historical/step-run/first-run-w1-1.log)"
+    }
+  ],
+  "void": "no working copy could run the unmutated tests: the unmutated tests do not pass in this copy (test step, exit Some(1); the whole output is in /trial/jobs/java/revised2/historical/step-run/first-run-w1-2.log)"
+}

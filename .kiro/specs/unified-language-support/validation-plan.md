@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Native early observation
+
+**Group 263 · Revise · 2026-12-18.** [R345](prototype-gate.md#native-early-observation)
+ran two native checks. An adapter-only change left both timeouts.
+A newly bound committed generated test killed both exact Java mutants.
+The local publication, fresh clone, stale source, changed policy,
+two readers and archived four-language crossing checks passed.
+A synthetic no-difference stall remained incomplete. Native generator
+output is the remaining core feasibility check.
+
 ## Post-error observation
 
 **Group 261 · Revise · 2026-12-18.** The [R343 probe](prototype-gate.md#post-error-observation)

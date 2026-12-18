@@ -1,0 +1,30 @@
+[
+  {
+    "action": "record",
+    "returncode": 0,
+    "stdout": "step trial: recorded as accepted\n",
+    "stderr": ""
+  },
+  {
+    "action": "guard",
+    "returncode": 0,
+    "stdout": "main: accepted\n",
+    "stderr": ""
+  },
+  {
+    "ledger_sha256": "75b02cbb334029cbae2c97a12010133ec7ddbb825ff8b68b5482c69103cdafd9",
+    "revision": "649e2c9446dedb34f52e1a202c6127eef314f403"
+  },
+  {
+    "action": "record",
+    "returncode": 1,
+    "stdout": "step trial: not recorded: missing counterexample\n",
+    "stderr": ""
+  },
+  {
+    "action": "guard",
+    "returncode": 1,
+    "stdout": "main: refused: missing counterexample\n",
+    "stderr": ""
+  }
+]

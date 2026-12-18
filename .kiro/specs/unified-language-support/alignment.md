@@ -212,8 +212,9 @@ individual mutation loads, broader dispatch and review authority open.
 **Post-error observation · 2026-12-18.** [R343](prototype-gate.md#post-error-observation)
 confirmed an early Java exception in two direct source edits.
 The first probe normalized CRLF. [R344](prototype-gate.md#exact-java-mutations)
-matched both archived mutant hashes. Preserve both
-timeouts and require native evidence before any publication claim.
+matched both archived mutant hashes. The [native trial](prototype-gate.md#native-early-observation)
+killed both exact Java mutants in a revised fixture and published locally.
+The ordinary generator remains open.
 
 **Replay readers · 2026-12-18.** [R342](prototype-gate.md#replay-readers)
 preserved all 312 paired decisions with active policy. Both readers

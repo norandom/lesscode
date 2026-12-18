@@ -328,8 +328,10 @@ and [R343 probe](prototype-gate.md#post-error-observation) found two
 early Java exception differences. The first probe normalized CRLF. [R344](prototype-gate.md#exact-java-mutations)
 matched both archived mutation hashes. The native timeout classifications
 and publication claim still stay open.
-Advance only with exact mutant bytes and a newly bound observer
-policy. Keep the four other languages and crossing as transfer
+The [native trial](prototype-gate.md#native-early-observation)
+used exact mutant bytes and a new reviewed policy. It accepted the
+Java repair locally. Advance with a bounded generation check before
+claiming ordinary support. Keep the four other languages and crossing as transfer
 controls in the same assignment.
 
 ## How to advance

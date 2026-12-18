@@ -23,3 +23,21 @@ R341 target and pinned dependencies. At most one build of 420 seconds,
 900 summed seconds per language, two audits of 90 seconds and 4 GiB
 scratch. Two diagnosed apparatus corrections. Record costs and
 unobserved loads. No production edit.
+
+## Correction at 11:06 UTC
+
+The first revised adapter ran after mutation classification. Its
+changed outcome check could not affect the committed generated test.
+The native check returned incomplete with both timeout classes
+unchanged. Preserve this result. The remaining one apparatus
+correction places the early comparison in the disposable base test,
+updates the derivation plan and reviewed tree, and reuses the same
+mutant source bytes and deadline. Do not retry the first history.
+
+## Policy control correction at 11:10 UTC
+
+The first policy fixture changed the size allowance but left the
+review identifier unchanged. Record reported the existing publication.
+Preserve that observation. The permitted final apparatus correction
+recomputes the review digest as in R342, then repeats the policy
+control. No further retry of this control.

@@ -814,6 +814,18 @@ state read. This corrects R343's hash mismatch. Both original
 native timeout classifications and publication limits remain
 open until a bound native observer checks them.
 
+## Native early observation
+
+Group 263 · Revise · 2026-12-18.
+[R345](../../../docs/research/2026-12-18/14-native-early-observation.md)
+bound the early Java comparison to a revised test, plan, reviewed tree
+and policy in a disposable history. The native check accepted after
+both exact wraparound mutations changed from timeout to killed.
+Record and guard accepted locally and refused fresh, stale and
+changed-policy controls. Two readers agreed. The product generator
+was not changed. Continue with a bounded generation check before
+claiming ordinary support.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
