@@ -1189,6 +1189,17 @@ entry in each worker and different head/tail states on distinct loaded
 source hashes. The added test and observer are not installed; native
 receipt and current-attempt guard remain open. The feature gate remains revise.
 
+## JavaScript evidence join
+
+Group 296 · Changed-test partial evidence match supported · 2026-12-18.
+[R378](../../../docs/research/2026-12-18/47-javascript-evidence-join.md)
+showed that R377's added test invalidated the old native snapshot. A fresh
+frozen lead result matched source and test bytes and a scratch partial
+record kept original and mutant Inspector effects separate. Five altered
+records were refused. The producer's final console summary failed after
+writing the verified artifacts; the current installed reader and mutant
+native scope were not exercised. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

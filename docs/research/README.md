@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R377 JavaScript undefined regression (2026-12-18)
+## Latest · R378 JavaScript evidence join (2026-12-18)
+
+The [changed-test native-worker join](2026-12-18/47-javascript-evidence-join.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-evidence-join).
+
+## R377 JavaScript undefined regression (2026-12-18)
 
 The [actual AVA occupancy control](2026-12-18/46-javascript-undefined-regression.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#javascript-undefined-regression).

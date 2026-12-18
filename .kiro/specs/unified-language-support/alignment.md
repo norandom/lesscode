@@ -459,3 +459,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) observed ordered private head/tail states in seven original AVA empty-branch calls. The suite did not exercise `undefined`, and the trace did not enter the native current-attempt workflow, so installed qualification is unchanged.
 
 [R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) observed `undefined` occupancy in an added disposable AVA test and rejected the head-write fault through iteration. The regression and Inspector observer remain outside the installed workflow, so qualification is unchanged.
+
+[R378](../../../docs/research/2026-12-18/47-javascript-evidence-join.md) matched the changed JavaScript test to a fresh native lead and original worker effects, with the mutant kept separate in a partial scratch record. The current installed reader was not exercised; qualification is unchanged.

@@ -1,0 +1,20 @@
+{
+  "stale": {
+    "exit": 3,
+    "seconds": 0.015,
+    "stderr": "error: stale input\n"
+  },
+  "current": {
+    "exit": 0,
+    "seconds": 0.015,
+    "stderr": "",
+    "snapshot": "ecbef99bb98f7a0921636878d2a0cdc7f75d30e20ae984dc384a8b868d02dcdf",
+    "complete": false,
+    "status": "candidate",
+    "declarations": 1,
+    "leads": [
+      "test.js"
+    ],
+    "gaps": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "false-complete": "refused",
+  "changed-test-digest": "refused",
+  "changed-mutant-source": "refused",
+  "erased-mutant-effect": "refused",
+  "mixed-source-test": "refused"
+}

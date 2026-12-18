@@ -656,3 +656,5 @@ regressions to check before migration.
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) captured 56 private-state samples and seven ordered empty-branch sequences in that original AVA worker. Its inputs did not include `undefined`, and no native current-attempt reader consumed the trace.
 
 [R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) added a disposable AVA `undefined` occupancy regression: the original seven tests passed, while the known head-write mutant failed on public iteration with divergent Inspector head/tail states. The test and observer remain uninstalled.
+
+[R378](../../../docs/research/2026-12-18/47-javascript-evidence-join.md) refused the old snapshot after that added test and joined fresh native source/test hashes to separate original and mutant Inspector effects in a partial scratch record. Five altered copies were refused; the final producer print failed and no ordinary reader ran.

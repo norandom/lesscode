@@ -1,0 +1,116 @@
+{
+  "schema": "uls-shared-v2",
+  "language": "javascript",
+  "status": "partial",
+  "native_snapshot": "ecbef99bb98f7a0921636878d2a0cdc7f75d30e20ae984dc384a8b868d02dcdf",
+  "native_output_sha256": "2c8bebaf14490a9151ce9c9f8c127c7083eee176eabf1568d66ab4ded00fdc26",
+  "declarations": [
+    [
+      "index.js",
+      [
+        24,
+        1,
+        36,
+        2
+      ],
+      "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+    ]
+  ],
+  "test_leads": [
+    "test.js"
+  ],
+  "native_gaps": [],
+  "sides": {
+    "base": {
+      "source": {
+        "path": "index.js",
+        "sha256": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+      },
+      "test": {
+        "path": "test.js",
+        "sha256": "59a474bbe307cea18577f4026001cc7a6075b3a72c94aec4ba44fa120869ca38"
+      },
+      "event_artifact": "uls-js-undefined-regression/base-events.jsonl",
+      "event_sha256": "69b9c1e498ef7727bbacb4693727ceec3ed107058c5dfbac7f6dc009e65b1b64",
+      "worker_pid": 18,
+      "script_id": "571",
+      "observed_calls": 15,
+      "undefined_states": [
+        {
+          "line": 24,
+          "head": false,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 30,
+          "head": false,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 31,
+          "head": true,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 34,
+          "head": true,
+          "tail": true,
+          "size": 0
+        }
+      ],
+      "test_result": "7 tests passed"
+    },
+    "mutant": {
+      "source": {
+        "path": "index.js",
+        "sha256": "d72204b624ba67a472a5d5373295d356ba7871464602c70e5da6de575c13a116"
+      },
+      "test": {
+        "path": "test.js",
+        "sha256": "59a474bbe307cea18577f4026001cc7a6075b3a72c94aec4ba44fa120869ca38"
+      },
+      "event_artifact": "uls-js-undefined-regression/mutant-events.jsonl",
+      "event_sha256": "40512de6a8a2fe6429367f117e5d11befb8386d1a99d30203e6ed37e6466a0bc",
+      "worker_pid": 18,
+      "script_id": "573",
+      "observed_calls": 1,
+      "undefined_states": [
+        {
+          "line": 24,
+          "head": false,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 30,
+          "head": false,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 31,
+          "head": false,
+          "tail": false,
+          "size": 0
+        },
+        {
+          "line": 34,
+          "head": false,
+          "tail": true,
+          "size": 0
+        }
+      ],
+      "test_result": "1 test failed"
+    }
+  },
+  "open": [
+    "native-incomplete",
+    "binding-unverified",
+    "current-attempt-unbound",
+    "mutant-native-unreviewed",
+    "effect-order-incomplete"
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "complete": false,
+  "declarations": [
+    [
+      "index.js",
+      [
+        24,
+        1,
+        36,
+        2
+      ],
+      "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1"
+    ]
+  ],
+  "effects": [
+    [
+      "index.js",
+      [
+        28,
+        3,
+        28,
+        25
+      ],
+      "assignment_expression",
+      "this.#tail.next = node"
+    ],
+    [
+      "index.js",
+      [
+        29,
+        3,
+        29,
+        20
+      ],
+      "assignment_expression",
+      "this.#tail = node"
+    ],
+    [
+      "index.js",
+      [
+        31,
+        3,
+        31,
+        20
+      ],
+      "assignment_expression",
+      "this.#head = node"
+    ],
+    [
+      "index.js",
+      [
+        32,
+        3,
+        32,
+        20
+      ],
+      "assignment_expression",
+      "this.#tail = node"
+    ],
+    [
+      "index.js",
+      [
+        35,
+        2,
+        35,
+        14
+      ],
+      "update_expression",
+      "this.#size++"
+    ]
+  ],
+  "entry": {
+    "after": "87efbd104e8452d1e8a9a81a6665689d175ceb5c2b8a4f86d5b7e742596953d1",
+    "insert": "console.error('ULS-e2b3e45bb9a4bd84-24-1');",
+    "marker": "ULS-e2b3e45bb9a4bd84-24-1",
+    "offset": 683
+  },
+  "files": {
+    ".editorconfig": "a6c981d9e5f90048850a8a59e79372701b58489ba29cccb5c5d273db3b77c4a3",
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/security.md": "cf00ea7fd49f2efefb2ac6db9da3850915d1b2c8c9cc54d74eace54e9fede183",
+    ".github/workflows/main.yml": "cbded81e18bbe0c79338689a6f5756fe39911e27c0d7d957dfb145c8ba47c6f3",
+    ".gitignore": "7699b345e5aeb2ad3c28f77e093c934d4a4243d73b8eebd2a3c54edbc1e96bdc",
+    ".npmrc": "f3fc23758ab91be5f94a8c5eaff433d1ccd6a206cf1d381d332eb63716009337",
+    "index.d.ts": "66313ad4653f65e3b8350942aad17385e92859665335db1cfe981c5351e64575",
+    "index.js": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1",
+    "index.test-d.ts": "db03508cd21263815cbb89c110a14d338bab15ba647dc8460bfa0ad9d8054468",
+    "license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+    "package.json": "57c36106923e10d7ee786ffc5d10bb39627edaa0035a5cfb84bf8b3db43d06eb",
+    "readme.md": "9290211191185408a897beed6247c7026c72c36605540bfcdb2120cfceb01ce1",
+    "test.js": "59a474bbe307cea18577f4026001cc7a6075b3a72c94aec4ba44fa120869ca38"
+  },
+  "gaps": [],
+  "hits": [
+    [
+      "test.js",
+      [
+        6,
+        1,
+        6,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        8,
+        1,
+        8,
+        19
+      ],
+      "queue.enqueue('\ud83c\udf08')"
+    ],
+    [
+      "test.js",
+      [
+        9,
+        1,
+        9,
+        20
+      ],
+      "queue.enqueue('\u2764\ufe0f')"
+    ],
+    [
+      "test.js",
+      [
+        18,
+        1,
+        18,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        26,
+        1,
+        26,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        28,
+        1,
+        28,
+        19
+      ],
+      "queue.enqueue('\ud83c\udf08')"
+    ],
+    [
+      "test.js",
+      [
+        39,
+        1,
+        39,
+        17
+      ],
+      "queue.enqueue(1)"
+    ],
+    [
+      "test.js",
+      [
+        42,
+        1,
+        42,
+        17
+      ],
+      "queue.enqueue(1)"
+    ],
+    [
+      "test.js",
+      [
+        43,
+        1,
+        43,
+        17
+      ],
+      "queue.enqueue(2)"
+    ],
+    [
+      "test.js",
+      [
+        44,
+        1,
+        44,
+        17
+      ],
+      "queue.enqueue(3)"
+    ],
+    [
+      "test.js",
+      [
+        54,
+        1,
+        54,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        56,
+        1,
+        56,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        68,
+        1,
+        68,
+        19
+      ],
+      "queue.enqueue('\ud83e\udd84')"
+    ],
+    [
+      "test.js",
+      [
+        69,
+        1,
+        69,
+        19
+      ],
+      "queue.enqueue('\ud83c\udf08')"
+    ],
+    [
+      "test.js",
+      [
+        81,
+        1,
+        81,
+        28
+      ],
+      "occupied.enqueue(undefined)"
+    ]
+  ],
+  "lang": "javascript",
+  "leads": [
+    "test.js"
+  ],
+  "links": [
+    [
+      "index.js",
+      [
+        15,
+        0,
+        78,
+        1
+      ],
+      "export default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value) {\n\t\tconst node = new Node(value);\n\n\t\tif (this.#head) "
+    ],
+    [
+      "test.js",
+      [
+        1,
+        0,
+        1,
+        23
+      ],
+      "import test from 'ava';"
+    ],
+    [
+      "test.js",
+      [
+        2,
+        0,
+        2,
+        31
+      ],
+      "import Queue from './index.js';"
+    ]
+  ],
+  "pack": "2a49dd0a544eeb3665fb6a2f3cc8169cd8854176b74b2c86a2735b4586d769b1",
+  "query": "enqueue",
+  "scope": [
+    "index.js"
+  ],
+  "snapshot": "ecbef99bb98f7a0921636878d2a0cdc7f75d30e20ae984dc384a8b868d02dcdf",
+  "status": "candidate",
+  "tests": [
+    "test.js"
+  ]
+}

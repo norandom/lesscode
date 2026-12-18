@@ -144,3 +144,5 @@ qualification and migration evidence against the approved scope.
 [R376](../../../docs/research/2026-12-18/45-javascript-ordered-effects.md) recorded head and tail transitions in the original passing AVA worker, while retaining the missing `undefined` input and current-attempt reader as open obligations.
 
 [R377](../../../docs/research/2026-12-18/46-javascript-undefined-regression.md) added the missing `undefined` input in a disposable AVA regression. Original source passed and the head-write mutant failed with divergent worker states; installation and native publication remain open.
+
+[R378](../../../docs/research/2026-12-18/47-javascript-evidence-join.md) refreshed the stale JavaScript native snapshot for that changed test and joined its partial scope to original and mutant worker effects. The installed reader remains open.

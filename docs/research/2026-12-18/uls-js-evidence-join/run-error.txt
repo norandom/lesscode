@@ -1,0 +1,3 @@
+After record.json and controls.json were written and their assertions passed, trial.py exited 1 while formatting its final console summary:
+NameError: name 'open_' is not defined. Did you mean: 'open'?
+The producer was not rerun. The saved record and five control results were inspected read-only.

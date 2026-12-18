@@ -140,6 +140,11 @@ remain open.
 in a disposable AVA regression: seven original tests passed and the known
 head-write fault failed on public iteration, with different private states
 in the two workers. The regression and observer are not installed.
+[R378](prototype-gate.md#javascript-evidence-join) refused the stale native
+snapshot after the added test, then matched a fresh partial lead to the
+original worker bytes and kept the mutant effects separate. Its producer
+console summary failed after verified artifacts, and it did not use an
+installed current-attempt reader.
 
 ### C · Ordinary checks and publication
 
