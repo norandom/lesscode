@@ -69,3 +69,15 @@ publication. Target at most 400 added native lines and 650 support
 lines, counting wiring, adapters, controllers, audit and controls.
 Report reused dependencies, binary growth, elapsed time and storage.
 No compression, general dispatch, installed or solver claim.
+
+## Apparatus amendment · 08:42 UTC
+
+The first altered launcher was committed to a branch called altered.
+The declaration still requested main. The selected candidate was
+9cc434b, the unmodified repair. Both worker copies and the receipt
+confirm it. The intended intervention at f679ad1 was never tested.
+Keep that acceptance and history. For each unexecuted JS control,
+name the intended branch main in the disposable repository while
+preserving the other branches and check the candidate ID. Continue
+under the same limits with identical native binary and adapters.
+No change to the expected outcomes or retry of the completed fault.
