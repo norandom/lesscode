@@ -1,0 +1,14 @@
+METHOD	115	testCircularFifoQueueCircular
+LOCAL	117	List<E>	list	new ArrayList<>()
+CALL	118	list	add
+CALL	119	list	add
+CALL	120	list	add
+LOCAL	121	Queue<E>	queue	new CircularFifoQueue<>(list)
+CALL	127	queue	add
+METHOD	197	testRemoveError1
+LOCAL	200	Queue<E>	fifo	new CircularFifoQueue<>(5)
+CALL	201	fifo	add
+CALL	202	fifo	add
+CALL	203	fifo	add
+CALL	204	fifo	add
+CALL	205	fifo	add

@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R358 Rust original ArrayString (2026-12-18)
+## Latest · R359 Java AST receiver lead (2026-12-18)
+
+The [receiver prototype](2026-12-18/28-java-ast-receiver.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-ast-receiver).
+
+## R358 Rust original ArrayString (2026-12-18)
 
 The [actual nextest control](2026-12-18/27-rust-original-arraystring.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-original-arraystring).

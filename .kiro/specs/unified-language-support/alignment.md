@@ -209,6 +209,12 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Java AST receiver · 2026-12-18.** [R359](prototype-gate.md#java-ast-receiver)
+proposed five direct Java queue test edges using syntax-tree local
+type and constructor evidence. A changed-type control removed them.
+The ordinary native lead still misses the test; general binding
+and installed qualification remain open.
+
 **Rust original ArrayString · 2026-12-18.** [R358](prototype-gate.md#rust-original-arraystring)
 passed one actual nextest case and rejected a length-update fault
 with a changed executable hash. Error-before-write, macro parsing,

@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Java AST receiver
+
+**Group 277 · Bounded receiver prototype supported · 2026-12-18.**
+[R359](prototype-gate.md#java-ast-receiver) parsed the actual Java
+queue test with pinned ast-grep/Tree-sitter dependencies. It proposed
+five direct target calls, excluded three List calls and left an
+interface call unresolved. Changing the local type removed the five
+direct proposals. Native integration and alias checks remain open.
+
 ## Rust original ArrayString
 
 **Group 276 · Bounded effect path supported · 2026-12-18.**

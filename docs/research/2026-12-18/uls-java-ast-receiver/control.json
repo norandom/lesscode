@@ -1,0 +1,83 @@
+[
+  {
+    "method": "testCircularFifoQueueCircular",
+    "line": 118,
+    "receiver": "list",
+    "name": "add",
+    "local_type": "List<E>",
+    "constructor": "new ArrayList<>()",
+    "status": "other_list"
+  },
+  {
+    "method": "testCircularFifoQueueCircular",
+    "line": 119,
+    "receiver": "list",
+    "name": "add",
+    "local_type": "List<E>",
+    "constructor": "new ArrayList<>()",
+    "status": "other_list"
+  },
+  {
+    "method": "testCircularFifoQueueCircular",
+    "line": 120,
+    "receiver": "list",
+    "name": "add",
+    "local_type": "List<E>",
+    "constructor": "new ArrayList<>()",
+    "status": "other_list"
+  },
+  {
+    "method": "testCircularFifoQueueCircular",
+    "line": 127,
+    "receiver": "queue",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(list)",
+    "status": "unresolved_interface"
+  },
+  {
+    "method": "testRemoveError1",
+    "line": 201,
+    "receiver": "fifo",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(5)",
+    "status": "unresolved_interface"
+  },
+  {
+    "method": "testRemoveError1",
+    "line": 202,
+    "receiver": "fifo",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(5)",
+    "status": "unresolved_interface"
+  },
+  {
+    "method": "testRemoveError1",
+    "line": 203,
+    "receiver": "fifo",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(5)",
+    "status": "unresolved_interface"
+  },
+  {
+    "method": "testRemoveError1",
+    "line": 204,
+    "receiver": "fifo",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(5)",
+    "status": "unresolved_interface"
+  },
+  {
+    "method": "testRemoveError1",
+    "line": 205,
+    "receiver": "fifo",
+    "name": "add",
+    "local_type": "Queue<E>",
+    "constructor": "new CircularFifoQueue<>(5)",
+    "status": "unresolved_interface"
+  }
+]

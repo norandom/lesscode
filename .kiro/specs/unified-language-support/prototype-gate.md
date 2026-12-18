@@ -979,6 +979,17 @@ capacity guard stayed intact. The native macro token gap, dual-role
 file classification, error path and broader unsafe semantics remain
 open. The feature gate remains revise.
 
+## Java AST receiver
+
+Group 277 · Bounded receiver prototype supported · 2026-12-18.
+[R359](../../../docs/research/2026-12-18/28-java-ast-receiver.md)
+used pinned ast-grep/Tree-sitter Java to identify five direct
+target proposals from a typed local. It excluded three List calls
+and left one interface call uncertain. Changing the local's type
+to Queue removed all direct proposals. Finality, reassignment,
+overloads, installed integration and the native missed test lead
+remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

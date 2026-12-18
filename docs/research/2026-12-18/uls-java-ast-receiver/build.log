@@ -1,0 +1,49 @@
+    Updating crates.io index
+     Locking 50 packages to highest compatible versions
+      Adding ast-grep-core v0.51.0 (available: v0.51.4)
+      Adding ast-grep-language v0.51.0 (available: v0.51.4)
+ Downloading crates ...
+  Downloaded cc v1.15.0
+  Downloaded toml_parser v1.1.7+spec-1.1.0
+  Downloaded borsh-derive v1.9.0
+  Downloaded globset v0.4.22
+  Downloaded ignore v0.4.35
+  Downloaded toml_edit v0.25.22+spec-1.1.0
+  Downloaded indexmap v2.15.0
+  Downloaded tree-sitter v0.27.3
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.4
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.18
+   Compiling cc v1.15.0
+   Compiling tree-sitter-language v0.1.9
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.12
+   Compiling regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling tree-sitter v0.27.3
+   Compiling serde_core v1.0.230
+   Compiling crossbeam-deque v0.8.8
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.2
+   Compiling tree-sitter-java v0.23.5
+   Compiling bstr v1.14.0
+   Compiling log v0.4.35
+   Compiling streaming-iterator v0.1.9
+   Compiling serde v1.0.230
+   Compiling bit-vec v0.10.2
+   Compiling same-file v1.0.6
+   Compiling bit-set v0.11.1
+   Compiling walkdir v2.5.1
+   Compiling globset v0.4.22
+   Compiling serde_derive v1.0.230
+   Compiling ignore v0.4.35
+   Compiling ast-grep-core v0.51.0
+   Compiling ast-grep-language v0.51.0
+   Compiling java_receiver_probe v0.1.0 (/home/mc/.cache/lesscode/uls-java-ast-277/kit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.85s
