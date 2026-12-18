@@ -1,14 +1,25 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-18T19:25:33+01:00",
+  "updated_at": "2026-12-18T21:14:00+01:00",
   "language": "en",
   "phase": "tasks-generated",
-  "topics": ["software-engineering"],
+  "topics": [
+    "software-engineering"
+  ],
   "approvals": {
-    "requirements": { "generated": true, "approved": true },
-    "design": { "generated": true, "approved": true },
-    "tasks": { "generated": true, "approved": true }
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": true
+    },
+    "tasks": {
+      "generated": true,
+      "approved": true
+    }
   },
   "requirements_approval": {
     "date": "2026-12-16",
@@ -20,7 +31,10 @@
     "date": "2026-12-18",
     "authority": "Owner response \"approved\" to the group 331 whole-architecture review",
     "revision": "6d79c174d2e26e8ea94c4e7a34373f6d2492af93",
-    "documents": ["design.md", "release-closure.md"],
+    "documents": [
+      "design.md",
+      "release-closure.md"
+    ],
     "scope": "Five-language architecture with A–D production groups blocked pending their real-code gates"
   },
   "tasks_approval": {
@@ -32,7 +46,20 @@
   "prototype_gate": {
     "status": "revise",
     "file": "prototype-gate.md",
-    "blocked_groups": ["A", "B", "C", "D"]
+    "blocked_groups": [
+      "B",
+      "C",
+      "D"
+    ],
+    "proceed_groups": [
+      "A"
+    ]
   },
-  "ready_for_implementation": false
+  "ready_for_implementation": true,
+  "dependency_approval": {
+    "date": "2026-12-18",
+    "authority": "Owner selected “Approve the pinned grammar for Group A production work” following R412",
+    "scope": "Enable tree-sitter-javascript 0.25.0 via ast-grep-language 0.51.0 in native, model and optimizer locks",
+    "candidate": "fee0dd31fffb0dffd85de1075942096223571aad"
+  }
 }

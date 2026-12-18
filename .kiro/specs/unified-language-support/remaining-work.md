@@ -6,8 +6,8 @@ architecture, baseline and acceptance matrix for these A–D items.
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Current work, 2026-12-18.** The owner approved the architecture.
-The approved [task plan](tasks.md) maps these twelve items to four blocked
-parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+The approved [task plan](tasks.md) maps these twelve items to four
+parents. A may proceed and B–D remain blocked. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
 entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)
@@ -42,7 +42,7 @@ has native and worker receipts under one attempt; [R401](../../../docs/research/
 produced public partial evidence on a different adapted run. Preserve
 their identities separately. See the [combined results](#bundle-disposition)
 and [follow-up bundles](#follow-up-bundles). The [phase record](spec.json)
-keeps implementation blocked during task review.
+now allows Group A only.
 
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
 reconciled the five target paths and real crossing. None met the
@@ -300,7 +300,7 @@ Linux qualification. [R412](../../../docs/research/2026-12-18/81-hosted-locks.md
 applied those two corrections to the isolated branch. All six jobs
 passed, including all seven previously blocked checks.
 
-**Decision for Group A.** Recommend enabling the existing optional
+**Owner decision for Group A, 2026-12-18.** The owner approved enabling the existing optional
 tree-sitter-javascript 0.25.0 feature through ast-grep-language 0.51.0
 for the production implementation. Keep the same pin and checksum in
 the native, model and guide-optimizer locks. This adds one MIT parser
@@ -311,8 +311,7 @@ three locks. Deferring the dependency keeps the four installed paths
 and leaves A blocked. Substituting TypeScript would violate independent
 JS admission.
 
-The owner authorized hosted qualification only. The [design](design.md#allowed-dependencies)
-requires a separate decision for production use. The proposal covers
+After hosted qualification the owner gave the separate [production approval](design.md#allowed-dependencies) for
 the grammar. Group A still has to implement reviewed native selection
 and verify the pack rules, snapshots and parity controls. Keep the
 trial environment variables and copied rules out of the acceptance

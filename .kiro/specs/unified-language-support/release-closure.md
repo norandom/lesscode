@@ -3,7 +3,7 @@
 **Architecture and [grouped task plan](tasks.md) approved · 2026-12-18.**
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
-remains at `revise`. All four production groups are blocked.
+remains at `revise`. Only Group A may proceed.
 The [post-approval matrix](prototype-gate.md#evidence-after-plan-approval)
 collects the original-project, compatibility and repair checks together.
 [R412](../../../docs/research/2026-12-18/81-hosted-locks.md) passed
@@ -11,7 +11,7 @@ all six hosted jobs after correcting the two downstream lockfiles
 that blocked [R411](../../../docs/research/2026-12-18/80-hosted-selection.md).
 The selector now has platform and installed SG56 evidence. The
 [production grammar decision](remaining-work.md#javascript-dependency-decision)
-remains open. The release still requires all five installed paths,
+was approved by the owner on 2026-12-18. The release still requires all five installed paths,
 the integrated crossing, ordinary publication under the new contract,
 migration, total cost and fresh CI on the release revision.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
@@ -129,14 +129,14 @@ release qualification remain open.
 
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
-| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Blocked** pending the production grammar decision. Only the bounded selector has been demonstrated. The production plan and pack still require implementation and verification. |
+| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Proceed** with A after the owner approved the pinned grammar. Only the bounded selector has been demonstrated. The production plan and pack still require implementation and verification. |
 | B · Binding and effects | Isolated Python/JS/TS/Java/Rust worker and binding trials, with R393 and R377 original witnesses | **Blocked** until a common selected producer binds real callers, loads and ordered effects on distinct targets, with adverse alternatives |
 | C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
 
 The selected compact shape, complete-only publication and full
 five-language scope are prior owner decisions. The JavaScript grammar
-dependency remains a proposed production addition, with its isolated
+dependency is approved for Group A, with its isolated
 cost and license recorded in [the dependency review](remaining-work.md#javascript-dependency-decision).
 The approved design conditions admission of the pinned JavaScript
 grammar on A's platform and legacy pack controls. Keep the compact
@@ -161,7 +161,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. No production group has passed.
+   the reviewed package and scope. A passed its entry gate. B–D remain blocked.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.

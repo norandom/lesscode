@@ -10,6 +10,11 @@ older runtime profile names below do not establish which commands
 invoke them today. New dependencies still require a decision and a
 bounded real-code prototype.
 
+On 2026-12-18 the owner [approved the pinned grammar](../specs/unified-language-support/remaining-work.md#javascript-dependency-decision)
+for Group A. Use tree-sitter-javascript 0.25.0 through the existing
+ast-grep-language 0.51.0 feature. Keep the native, model and optimizer
+lockfiles aligned. This approval covers no new runtime or observer.
+
 ## Historical adapter boundary — 2026-11-09
 
 The native Rust substrate (`lesscode-core`) is the sole production and reference engine, superseding the historical Python baseline (`src/lesscode_baseline/`), which is formally retired per owner instruction (2026-11-09) and preserved at commit `fd0b5b9` (indexed in `docs/archive/preserved-python-baseline.md`).
