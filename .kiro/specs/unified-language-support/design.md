@@ -751,6 +751,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R338](../../../docs/research/2026-12-18/07-invocation-compatibility.md) preserved both earlier formats. Only the matched local pair supported a new publication. | Under 8.2–3 check reader support before writing, explain migration and recheck in a fresh checkout. A prior publication cannot supply a missing refusal. | CLI, check, record, guard, installed guidance |
 | [R337](../../../docs/research/2026-12-18/06-ordinary-invocations.md) linked the fault across intervening refusals. Compact evidence increased combined storage. | Under 6.1–5 and 8.2 separate chronology from the selected counterexample, scope load claims to observed commands and count raw receipts. | Worker, review, record, guard |
 | [R336](../../../docs/research/2026-12-18/05-receipt-compatibility.md) preserved earlier decisions but older readers rejected the worker field. | Under 8.3 verify consumer capability first. Require a new check when selection is missing. Never infer new runtime evidence for a legacy acceptance. | CLI, reports, installed guidance, guard |
 | [R335](../../../docs/research/2026-12-18/04-worker-collection.md) linked each worker but the replay had its own loads. The same candidate followed two different refusals. | For 6.1–3 and 8.2 preserve the exact invocation and identified counterexample. An open mutation blocks the affected acceptance. | Worker, check, record, guard |

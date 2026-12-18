@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Invocation readers · 2026-12-18.** [R338](prototype-gate.md#invocation-compatibility)
+retained all earlier outcomes across the five languages. The four
+new publications needed the selected attempt and the counterexample
+on the new reader. Java had no eligible new publication.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

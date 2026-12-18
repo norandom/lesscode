@@ -1,0 +1,3602 @@
+[
+  [
+    331,
+    "py",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    331,
+    "py",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    331,
+    "py",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    331,
+    "js",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    331,
+    "js",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    331,
+    "ts",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    331,
+    "ts",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    331,
+    "java",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    331,
+    "java",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    331,
+    "rs",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    331,
+    "rs",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    332,
+    "py",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    332,
+    "py",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    332,
+    "js",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    332,
+    "js",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    332,
+    "ts",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    332,
+    "ts",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    332,
+    "rs",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    332,
+    "rs",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    333,
+    "py",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    333,
+    "py",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    333,
+    "js",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    333,
+    "js",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    333,
+    "ts",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    333,
+    "ts",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    333,
+    "java",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    333,
+    "java",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: org/apache/commons/collections4/queue/CircularFifoQueue.java changed after the verdict was written"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    333,
+    "rs",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    333,
+    "rs",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    335,
+    "py",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    335,
+    "py",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    335,
+    "js",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    335,
+    "js",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    335,
+    "ts",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    335,
+    "ts",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    335,
+    "rs",
+    "old",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    335,
+    "rs",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "fresh",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "fresh",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "no-selection",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "no-selection",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "no-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "no-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "changed-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "changed-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "different",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "different",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "restored",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "restored",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "stale",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "old",
+    "stale",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 341"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "no-selection",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "no-selection",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "no-fault",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "no-fault",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "changed-fault",
+    "guard",
+    1,
+    "main: refused: counterexample changed"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "changed-fault",
+    "record",
+    1,
+    "step trial: not recorded: counterexample changed"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    337,
+    "py",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: more_itertools/more.py changed after the verdict was written"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "fresh",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "fresh",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "no-selection",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "no-selection",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "no-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "no-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "changed-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "changed-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "different",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "different",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "restored",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "restored",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "stale",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "old",
+    "stale",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 294"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "no-selection",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "no-selection",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "no-fault",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "no-fault",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "changed-fault",
+    "guard",
+    1,
+    "main: refused: counterexample changed"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "changed-fault",
+    "record",
+    1,
+    "step trial: not recorded: counterexample changed"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: index.js changed after the verdict was written"
+  ],
+  [
+    337,
+    "js",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: index.js changed after the verdict was written"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "fresh",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "fresh",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "no-selection",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "no-selection",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "no-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "no-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "changed-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "changed-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "different",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "different",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "restored",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "restored",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "stale",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "old",
+    "stale",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 367"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "no-selection",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "no-selection",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "no-fault",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "no-fault",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "changed-fault",
+    "guard",
+    1,
+    "main: refused: counterexample changed"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "changed-fault",
+    "record",
+    1,
+    "step trial: not recorded: counterexample changed"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    337,
+    "ts",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/lib/Queue.ts changed after the verdict was written"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "fresh",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "fresh",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "no-selection",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "no-selection",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "no-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "no-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "changed-fault",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "changed-fault",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "different",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "different",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "restored",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "restored",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "stale",
+    "guard",
+    3,
+    "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "old",
+    "stale",
+    "record",
+    3,
+    "error: ./.kiro/specs/trial/step.json: not a step declaration: unknown field `invocation`, expected one of `select_run`, `worker`, `reference`, `report` at line 1 column 304"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "fresh",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "fresh",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "no-selection",
+    "guard",
+    1,
+    "main: refused: missing selected observation"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "no-selection",
+    "record",
+    1,
+    "step trial: not recorded: missing selected observation"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "no-fault",
+    "guard",
+    1,
+    "main: refused: missing counterexample"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "no-fault",
+    "record",
+    1,
+    "step trial: not recorded: missing counterexample"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "changed-fault",
+    "guard",
+    1,
+    "main: refused: counterexample changed"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "changed-fault",
+    "record",
+    1,
+    "step trial: not recorded: counterexample changed"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "different",
+    "guard",
+    1,
+    "main: refused: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "different",
+    "record",
+    1,
+    "step trial: not recorded: verdict differs from the selected check"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "restored",
+    "guard",
+    0,
+    "main: accepted"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "restored",
+    "record",
+    0,
+    "step trial: recorded already"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "stale",
+    "guard",
+    1,
+    "main: refused: src/array_string.rs changed after the verdict was written"
+  ],
+  [
+    337,
+    "rs",
+    "new",
+    "stale",
+    "record",
+    1,
+    "step trial: not recorded: src/array_string.rs changed after the verdict was written"
+  ]
+]

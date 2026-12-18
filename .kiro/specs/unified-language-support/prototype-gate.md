@@ -26,6 +26,8 @@ earlier results. New declarations need a capable reader.
 [Ordinary invocation](#ordinary-test-invocation) tied observed calls
 to the test process and the repair to its original refusal. Individual
 mutant loads and independent selection remain open.
+[Both readers](#invocation-compatibility) agreed on 18 older
+histories. Only the newer one understood invocation declarations.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -738,9 +740,12 @@ selection remain supplied. Preserve the [limits](remaining-work.md#ordinary-test
 
 ## Invocation compatibility
 
-Group 256 · [Frozen comparison](../../../docs/research/2026-12-18/uls-upgrade/protocol.md)
-of earlier, worker and invocation receipts under the same approved
-[study](remaining-work.md#ordinary-test-observation).
+Group 256 · Revise · 2026-12-18. [R338](../../../docs/research/2026-12-18/07-invocation-compatibility.md)
+preserved all 144 comparisons on 18 previous histories. On the four
+new publications only the new reader with both records and unchanged
+inputs succeeded. The old reader reported an unknown field. Require
+an upgrade explanation and fresh evidence for stronger claims.
+Both passes agreed on all 400 outcomes. See the [remaining decision](remaining-work.md#review-authority).
 
 ## Evidence to freeze before execution
 

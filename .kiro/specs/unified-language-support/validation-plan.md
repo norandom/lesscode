@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Invocation compatibility
+
+**Group 256 · Revise · 2026-12-18.** [R338](prototype-gate.md#invocation-compatibility)
+repeated 400 checks on 22 publications. Preserve the 144 comparisons
+on earlier histories. For each newer history retain the missing,
+unrelated, modified and stale controls for both commands. Check
+diagnostics and the unchanged ledger. A clean checkout still needs
+an independent way to rebuild review and repeat the protected check.
+
 ## Ordinary test invocation
 
 **Group 255 · Revise · 2026-12-18.** [R337](prototype-gate.md#ordinary-test-invocation)

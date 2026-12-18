@@ -2,10 +2,11 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The ordinary invocation study is complete.**
-After [group 255](../../task_255_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The coordinated invocation and compatibility studies are complete.**
+After [group 256](../../task_256_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
-and the [follow-up bundles](#follow-up-bundles).
+and the [follow-up bundles](#follow-up-bundles). Their shared
+decision concerns [review authority](#review-authority).
 The item labels organize evidence. The [phase record](spec.json)
 permits feasibility only. Production task numbers follow design approval.
 
@@ -42,7 +43,7 @@ tasks require a separate approved design and task plan.
 | A · Can the workflow reconstruct the reviewed scope? | A.1, A.2, A.3 together for all five. Derive the reviewed root, parent manifest, dialect, imports and plan independently of submitted fields. Include ambiguous queues, indirect Java tests and mixed Rust files. | Change a parent or omit an input and require a gap. On an unchanged review, require the same snapshot at discovery, measurement, planning and mutation. Advance each reviewed slice independently. |
 | B · Which calls and effects can be claimed? | B.1, B.2, B.3 for each A slice. Relate receiver writes, aliases and five divergent dispatch cases to process entry, load evidence, ordered state and errors. Keep loader bytes distinct from file, resource and executable hashes. | Distinguish the correct cross-file target and an earlier write behind an equal error. Withhold the affected claim when an alternative can change it. Report missing runtime evidence separately from structural results. |
 | C · Which attempts may be published? | C.1, C.2, C.3 on the same A and B evidence. Link the protected refusal through intervening attempts, interruption and transfer to both publication commands. Exercise repairs beyond exact restoration. Keep both Java timeouts and SG56 open. | Match both sides to the plan and scope each claim to the commands actually observed. Preserve the refusal and partial observations when a required result is open. Recheck a fresh checkout without copying selections. |
-| D · What transfers across components and releases? | D.1 and D.2 with both endpoints, emitted artifacts and all receipt versions. Separate crossing cost from observation and count published and raw bytes together. Reserve D.3 for delivery. | Compare actual requests even when replies agree. Preserve old semantics and require new evidence for stronger claims. After phase approvals and implementation, qualify all five installed paths with costs and platform results. |
+| D · What transfers across components and releases? | D.1 and D.2 with both endpoints, emitted artifacts and all receipt versions. Separate crossing cost from observation and count published and raw bytes together. Reserve D.3 for delivery. | Compare actual requests even when replies agree. Require a capable reader, unchanged earlier outcomes and a fresh check for stronger claims. After phase approvals and implementation, qualify all five installed paths with costs and platform results. |
 
 Use [the current results](#bundle-disposition) to avoid repeating
 closed trials. The [observation scope](#ordinary-test-observation)
@@ -142,7 +143,7 @@ defer adopting the copied rule set.
 | `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R333](prototype-gate.md#receiver-selection) generated all five checks on runnable slices. Establish module identity and distinguish aliases from reassignment. Retain the five divergent dispatch cases and the limits of each runtime. |
 | `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. [R335](prototype-gate.md#native-worker-collection) published four repairs locally and refused the incomplete Java result. | [R337](prototype-gate.md#ordinary-test-invocation) verified explicit repair identity in the ordinary test. Establish review authority and the limits of mutation evidence. Preserve SG56 and require a new check without selection. |
 | `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R337 refused the changed request from the marked JS test despite equal UUIDs. | Treat the two endpoints as separate components and verify the source to emit mapping without hand-selected roles. |
-| `D.2` | [R336](prototype-gate.md#native-receipt-compatibility) preserved 14 earlier acceptances in local fixtures. The older reader rejected worker declarations. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
+| `D.2` | [R336](prototype-gate.md#native-receipt-compatibility) preserved 14 earlier acceptances in local fixtures. [R338](prototype-gate.md#invocation-compatibility) preserved 18 earlier histories. Writers of either new format need upgraded readers. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
 ## Execution evidence decision
@@ -249,11 +250,45 @@ Four local publications passed. Two Java mutation timeouts remain
 open. Smaller evidence files and larger raw receipts together cost
 14% more. The JS timing includes additional crossing work.
 
-The archive can answer the reader compatibility question. It cannot
-establish who should supply the approved reference or which code
-each uninstrumented mutant loaded. The current review file comes
-from earlier fixtures. Treat that as a supplied input. Preserve
-the [four bundles](#follow-up-bundles) and the phase boundary.
+[R338](prototype-gate.md#invocation-compatibility) finished the reader
+comparison. Both passes agreed on 400 commands. The new reader
+preserved all earlier outcomes. The invocation format required
+both local records. The old reader could only report a parse error.
+Upgrade the reader first. Never transfer local selection to make a
+fresh checkout pass. Earlier evidence cannot identify the code
+loaded by individual uninstrumented mutants.
+
+## Review authority
+
+**Next scope decision.** Which input may establish the reviewed
+reference when the developer starts from a clean checkout? R337
+used an external read-only fixture and a controller-supplied fault
+identifier. R338 showed exactly what disappears on a fresh clone.
+Submitted fields alone cannot independently validate an omission.
+
+Recommend one local feasibility bundle using a separately selected
+reviewed Git revision and the active policy as inputs. Derive the
+inventory and obligations from that revision. Reproduce the original
+fault locally before accepting a repair. This avoids dependence on
+an external runner but requires access to the original history and
+additional execution. An unavailable revision or irreproducible
+failure must leave the affected claim open. A separately managed
+review service would change deployment, identity and dependencies.
+Retaining fixture files only supports the existing experiments.
+
+Carry A–D together under this choice. A reconstructs scope and rejects
+omissions. B checks independent observations against the reviewed
+inputs and retains unresolved alternatives. C replays the fault and
+checks a different valid repair in a fresh clone without copying
+state. D challenges the real crossing and both readers, including
+the cost of rechecking. Keep all five targets, Java timeouts and
+SG56 visible. Preserve the distinction between ordinary test
+observations and individual mutation results. Extending observers
+into every mutation would change execution and timing again.
+
+This proposal changes how the ordinary workflow establishes trust.
+The completed evaluation covered supplied references. No new
+authority, service, production work or delivery is approved.
 
 ## How to advance
 

@@ -37,8 +37,9 @@ still has its own loads. [Both readers](prototype-gate.md#native-receipt-compati
 agreed on the earlier histories. Older readers cannot use worker
 declarations. [In-process tests](prototype-gate.md#ordinary-test-invocation)
 linked the four publishable repairs to their actual refusals.
-Including raw receipts increased storage. See the [follow-up bundles](remaining-work.md#follow-up-bundles)
-and [observation scope](remaining-work.md#ordinary-test-observation).
+Including raw receipts increased storage. [Compatibility](prototype-gate.md#invocation-compatibility)
+held for 18 earlier publications. The [four follow-up bundles](remaining-work.md#follow-up-bundles)
+share a [review decision](remaining-work.md#review-authority).
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)
