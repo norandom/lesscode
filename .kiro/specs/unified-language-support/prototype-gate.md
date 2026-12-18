@@ -45,7 +45,9 @@ reconciles R364–R388 across all five languages, the actual crossing,
 reader migration and measured costs. No original-distribution path
 reaches native selection, checked observation and ordinary publication
 together. R386 found incompatible research records under one v2 marker.
-The canonical wire-shape choice is pending; the gate remains revise.
+The owner selected R365's compact nested invocation shape for the next
+feasibility prototype and retained the full five-language release
+scope; the gate remains revise.
 
 | Original gate question | Evidence and remaining condition |
 | --- | --- |

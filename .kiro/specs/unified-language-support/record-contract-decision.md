@@ -43,3 +43,15 @@ wire layout must be selected before the next integration prototype.
 historical artifacts unchanged and label the other v2-shaped research
 records as non-interoperable evidence models. This choice is not design,
 task or production approval; the feature gate remains **revise**.
+
+## Owner wire-shape and release-scope decision · 2026-12-18
+
+The owner accepted both recommendations. Use **A · Compact invocation
+shape** for the next bounded feasibility prototype: R365's nested
+`shared` object is the canonical reader candidate, and R385's
+single-attempt record is a separately named input witness. Preserve
+explicit partial obligations and the existing v3 reader decisions.
+Keep the approved **five-language** scope for the next major release;
+do not treat a one-language prototype as release qualification. These
+choices do not approve the provisional design, production tasks or
+implementation. The prototype gate remains **revise**.

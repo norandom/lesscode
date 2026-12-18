@@ -7,7 +7,7 @@
 [R383](../../../docs/research/2026-12-18/52-typescript-scriptid-effects.md) recovered one emitted Queue/LinkedList ordered effect path by script ID.
 [R384](../../../docs/research/2026-12-18/53-typescript-removal-fault.md) found the project test rejects one absent Queue removal effect.
 [R385](../../../docs/research/2026-12-18/54-python-attempt-reader.md) verified one process-bound Python partial receipt with five refusals; integration cost and publication remain open.
-[R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md) found incompatible records under one shared schema marker; the canonical wire shape is open.
+[R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md) found incompatible records under one shared schema marker. The owner selected R365's compact nested invocation shape for the next feasibility prototype and retained the full five-language release scope; the prototype gate remains revise.
 [R387](../../../docs/research/2026-12-18/56-java-add-fault.md) found one Java public queue-state difference in the original selected test.
 [R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md) found one same-error Rust public state difference in the original selected test.
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md) keeps the five-language feature gate at revise after a combined review.

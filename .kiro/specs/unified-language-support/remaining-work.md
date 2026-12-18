@@ -90,7 +90,8 @@ measured product replacement. Ordinary publication remains open.
 
 [R386](prototype-gate.md#shared-receipt-contract-audit) found that
 research records sharing the `uls-shared-v2` marker are not wire
-compatible. The [canonical shape decision](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
+compatible. The owner selected the compact nested invocation shape in
+the [canonical shape decision](record-contract-decision.md#owner-wire-shape-and-release-scope-decision--2026-12-18)
 precedes the next shared-reader integration trial.
 
 [R387](prototype-gate.md#java-add-fault) showed the original Java
