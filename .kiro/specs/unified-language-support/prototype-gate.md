@@ -640,6 +640,12 @@ installed adoption or smaller replacement was demonstrated.
 The [scope decision](remaining-work.md#probe-generation-decision)
 governs any expansion.
 
+## Generated state checks
+
+Group 250 · Approved for isolated evaluation on 2026-12-18.
+The [protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md)
+keeps reference generation separate from fault and oracle evaluation.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

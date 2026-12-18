@@ -177,7 +177,7 @@ Three original scopes yielded one declaration and a lead. The
 other two needed a narrower scope or a changed test convention.
 All five protected repairs passed locally. No phase approval follows.
 
-**Open architecture decision.** How should the workflow obtain
+**Approved for isolated evaluation on 2026-12-18.** How should the workflow obtain
 a state observation when a declaration and a test lead are known
 but the existing tests miss the effect? R331 supplied a client
 for each operation. More name rules address the discovery misses
@@ -192,8 +192,8 @@ selecting what to observe and generating a check. Keep the five
 independent clients hidden from generation. Require a located gap
 for missing evidence. Retain the ambiguous and mixed-role inputs,
 helper checks, dispatch alternatives, protected repairs, stale
-publication and crossing as controls. This needs a new bounded
-protocol and scope decision. It does not require an installed
+publication and crossing as controls. The [approved bounded
+protocol](../../../docs/research/2026-12-18/uls-generated/protocol.md) requires no installed
 dependency or a change to the minimum.
 
 ## How to advance
