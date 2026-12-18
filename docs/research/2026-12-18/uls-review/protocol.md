@@ -76,3 +76,13 @@ selections. Preserve reference measurements and all prior commands,
 time and failures. Repeat declaration-dependent checks only where
 the adapter changed. Never reuse an earlier refusal. All other
 expectations and budgets remain unchanged.
+
+## Reader launch amendment at 09:47 UTC
+
+The copied old binary lacked its executable mode. Python published
+locally but its first old record command ended at timeout's launch
+error 126. Preserve that result. The copied bytes matched the frozen
+digest. Restore the original mode before later reader invocations.
+Resume only the missing reader, fresh and stale controls from the
+same Python publication. No new fault or repair attempt. Retain the
+same ledger, time and command budget.
