@@ -27,6 +27,9 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-343](../../../docs/research/2026-12-18/uls-native-protection/protocol.md)
+freezes the final native producer check on both R409 protected inputs.
+
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md)
 verified [H-ULS-342](../../../docs/research/2026-12-18/uls-native-attempts/protocol.md)
 on acdc445b. Two ordinary native plans selected the mutants, original
