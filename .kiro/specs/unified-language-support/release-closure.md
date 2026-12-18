@@ -1,11 +1,9 @@
 # Unified language support · architecture and release closure
 
-**Provisional whole-spec view, 2026-12-18.** This is the single review
-surface for the approved [44 criteria](requirements.md), the
-[architecture](design.md), the [feasibility gate](prototype-gate.md)
-and the release checks. It is not a production task plan or a claim that
-the next major release is ready. Requirements are approved; the design
-is provisional; tasks are absent; the feature gate is `revise`.
+**Architecture approved · 2026-12-18.** The [grouped task plan](tasks.md)
+is ready for one owner review. It covers the [44 criteria](requirements.md)
+and [approved design](design.md). The [feature gate](prototype-gate.md)
+remains at `revise`. All four production groups are blocked.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
 individual research results and task children are internal. The owner
 reviews the whole architecture, then the whole grouped task plan.
@@ -107,17 +105,17 @@ acceptance map, not a claim that the current code passes it.
 
 ## Architecture review package · current decision
 
-The architecture is ready for **one whole-spec owner review under the
-blocked-parent Kiro sequence**. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
+The owner approved this package and the design at `6d79c174` with
+the following production gates blocked. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
 is the representative real-code feasibility result for the compact
 receipt: an adapted Python responsibility passed ordinary check, record
 and committed guard, four tampered records were refused and six legacy
 reader decisions agreed. Its observer and selection were supplied,
 and [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 shows the original Python and JavaScript attempts cannot be spliced
-into that result. Architecture approval would accept the selected
-component, adapter, observation and versioned-receipt boundaries,
-**not** claim that the original targets or release gate have passed.
+into that result. Approval covers the component, adapter, observation
+and versioned receipt boundaries. Original target verification and
+release qualification remain open.
 
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
@@ -130,11 +128,10 @@ The selected compact shape, complete-only publication and full
 five-language scope are prior owner decisions. The JavaScript grammar
 dependency remains a proposed production addition, with its isolated
 cost and license recorded in [the dependency review](remaining-work.md#javascript-dependency-decision).
-**Recommendation for this whole-architecture review:** retain those
-prior decisions; admit the pinned independent JavaScript grammar only
-after A's platform and legacy-pack controls pass; keep the versioned
-compact receipt with explicit partial obligations and complete-only
-ledger entries. C's gate must define and test exact canonical digest
+The approved design conditions admission of the pinned JavaScript
+grammar on A's platform and legacy pack controls. Keep the compact
+receipt with explicit partial obligations and complete-only ledger
+entries. C's gate must define and test exact canonical digest
 bytes before any production reader executes. The design keeps old
 reader meanings and SG56 behavior. Reapproval is
 required if an empirical group gate forces a change to the shared
@@ -153,32 +150,24 @@ individual evidence fields are internal.
    Python, distinct JavaScript, protected repair, crossing and
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
-2. **Architecture approval.** Review this whole-spec package and the
-   provisional `design.md` once, with the demonstrated R365 scope and
-   A–D empirical gates stated above. Record owner approval or requested
-   revisions. Approval cannot unlock a blocked parent or close the
-   feature gate.
-3. **Task approval and group execution.** After design approval,
-   generate one criterion-traceable `tasks.md` grouped by A selection,
-   B binding/effects, C ordinary checks/publication and D
-   integration/qualification. Mark the unpassed parents blocked and
-   obtain one owner task-plan approval. Run bounded gate work to unlock
-   each parent; implement its child tasks in the foreground, one commit
-   per completed task, with group review and handover.
+2. **Architecture approved.** The [phase record](spec.json) identifies
+   the reviewed package and scope. No production group has passed.
+3. **Task approval and group execution.** Review the [complete plan](tasks.md)
+   once. After approval, implement each eligible group in the foreground
+   when its dependencies and [gate](prototype-gate.md#production-group-gates)
+   pass. Review and commit each child and verify the parent as a whole.
 4. **Release qualification.** Run the common minimum on all five installed
    paths and the actual crossing. Recheck old CLI/receipt/report/guidance
    behavior and SG56 refusals, unavailable-toolchain isolation, platform
    jobs, installed artifacts and cost. The hosted Native core correctness
-   run on the last pushed commit must be green on every job, or its red
-   jobs and tests must be named. Only then may the release gate close.
+   run must be green on the release revision. Record red jobs and
+   failing tests in the handover and keep the release open.
 
 ## Task-group plan for the complete spec
 
-The following are **outcome-level groups**, not executable `tasks.md`.
-After architecture approval with the blocked gates recorded, generate child tasks
-under these four parents in one plan. The owner reviews that plan once;
-implementation, reviews, commits and handovers then proceed internally
-by eligible parent, without per-child prompts.
+The [implementation plan](tasks.md) assigns three children to each parent.
+The owner reviews the four outcomes together. Child reviews, commits and
+group handovers stay internal.
 
 | Group | Approved criteria | Group exit, including compatibility |
 | --- | --- | --- |

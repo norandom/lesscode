@@ -34,18 +34,19 @@ Java and Rust. Each conclusion must say which parts the tool established
 and where it ran out of evidence.
 
 [Requirements](requirements.md) · [Baseline](alignment.md)
-· [Provisional design](design.md) · [Prototype gate](prototype-gate.md)
+· [Approved architecture](design.md) · [Prototype gate](prototype-gate.md)
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Remaining work bundle](remaining-work.md)
-· [Next gate bundle](next-gate-bundle.md)
+· [Grouped task plan](tasks.md)
 · [Release closure](release-closure.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
 · [Current evidence](remaining-work.md#bundle-disposition) · [Shared-record decision](record-contract-decision.md)
 
 ## Current decision
 
-The [phase record](spec.json) remains at provisional design. The
-[gate](prototype-gate.md#current-disposition) requires revision.
+The owner approved the complete architecture on 2026-12-18. The
+[phase record](spec.json) shows the [task plan](tasks.md) awaiting review.
+The [gate](prototype-gate.md#current-disposition) remains at `revise`.
 [Generated probes](prototype-gate.md#native-instrumentation) exposed
 five state faults and supported one local Python publication.
 [Observer checks](prototype-gate.md#observer-references) recovered
@@ -123,10 +124,9 @@ universal type inference are outside the claim.
 
 The [SG56 plan](../solver-guided-reduction/tasks.md#what-remains-outside-the-plan)
 ends at installed Linux qualification. This is a separate specification.
-The requirements review is complete. After a successful prototype
-gate for the proposed scope, reconcile contradictions and submit
-the revised design for owner approval. Only then generate production
-tasks. Obtain owner approval of the task plan before implementation.
+The owner approved requirements and architecture. Review the [task plan](tasks.md)
+once. Production requires task approval, satisfied dependencies and a
+recorded `proceed` for the relevant [group gate](prototype-gate.md#production-group-gates).
 
 Treat the [A–D bundle](remaining-work.md) as one assignment under the
 [owner's decision rule](../../../AGENTS.md#when-to-involve-the-owner).

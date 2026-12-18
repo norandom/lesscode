@@ -18,13 +18,12 @@ stopped at its input preflight before a native build: the retained
 original and adapted source bytes match, but the selected tests and
 ordinary producer records do not. No combined gate result is accepted.
 Under the [blocked-parent Kiro sequence](../../steering/prototype-first.md#usefulness-for-an-extension--owner-direction-2026-12-18),
-R365's representative real-code receipt result may support one
-whole-architecture review while A–D empirical gates remain blocked.
-No production parent or release claim is unlocked by that review.
+R365 supported the architecture decision for the demonstrated scope.
 
-**Revise · 2026-12-18.** The [phase record](spec.json) permits
-provisional design work. Only the [requirements](requirements.md)
-have owner approval. No production tasks have been generated.
+**Revise · 2026-12-18.** The [phase record](spec.json) records owner
+approval of the requirements and architecture. The [grouped plan](tasks.md)
+awaits owner approval. All [production groups](#production-group-gates)
+remain blocked.
 The installed baseline already has structural packs and ordinary
 measurement, mutation and configured test execution for **Python,
 TypeScript, Java and Rust**; Python also has bounded discovery. See the
@@ -42,10 +41,8 @@ stops further additive compact-receipt overlays as the current
 feasibility route: the sequential scratch delta is net +86 Rust lines
 without an identified old implementation removed, and no original
 distribution has completed the required checked path. The full feature
-gate remains revise. A revised candidate must name the whole
-replacement and a finite stop/go prototype before another build.
-The [next gate bundle](next-gate-bundle.md) defines that one decision,
-its replacement preflight, combined A–D evidence, limits and stop rule.
+gate remains revise. The [closed replacement bundle](next-gate-bundle.md)
+retains its own preflight, evidence, limits and stop rule.
 [R398](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
 reconciles all twelve A–D items through R397 as one feasibility
 assignment. It retains R365's complete adapted Python path, R393's
@@ -110,6 +107,29 @@ Matching calls alone cannot justify `proceed`. Do not
 start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.
+
+## Production group gates
+
+Use these entry checks before the corresponding [production tasks](tasks.md).
+Apply the [decision rules](#decision-rules) separately to each mechanism.
+For each trial freeze the real inputs, oracle, controls, numeric limits
+and cost target before execution. Record the dated result, scope and
+evidence here and update the blocked groups in [spec.json](spec.json)
+together. Retain the group block on missing evidence, regression, or
+an accepted adverse case. Reopen affected gates when inputs or the
+mechanism change. Keep the feature and release decisions separate.
+
+| Group | Current state | Required evidence to enter production |
+| --- | --- | --- |
+| A | Blocked | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R318](#independent-javascript) left module conflicts and the pack-count test open. |
+| B | Blocked | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
+| C | Blocked | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
+| D | Blocked | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
+
+Research can exercise these checks in disposable copies. An individual
+fixture or a trial on one language cannot stand in for the required
+combined evidence. The [release decision](release-closure.md#release-claim-rule)
+requires fresh results against the actual deliverable.
 
 ## Evidence history
 

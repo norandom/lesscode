@@ -14,10 +14,10 @@
 
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
-records the source revision, CLI probes and evidence limits. There is
-no approval yet for the [provisional design](design.md) or production
-dependencies. The [JavaScript evaluation](prototype-gate.md#independent-javascript)
-was authorized in isolation only.
+records the source revision, CLI probes and evidence limits. The
+[approved architecture](design.md) keeps JavaScript adoption conditional
+on [group A](prototype-gate.md#production-group-gates). The earlier
+[JavaScript evaluation](prototype-gate.md#independent-javascript) was isolated.
 
 ## Starting point
 

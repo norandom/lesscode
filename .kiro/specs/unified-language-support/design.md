@@ -12,7 +12,9 @@
 [R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md) found one same-error Rust public state difference in the original selected test.
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md) keeps the five-language feature gate at revise after a combined review.
 
-**Provisional · 2026-12-18.** The owner approved all [44 acceptance criteria](requirements.md).
+**Architecture approved · 2026-12-18.** The owner approved the architecture
+at `6d79c174` with [all four production gates blocked](prototype-gate.md#production-group-gates).
+The [44 acceptance criteria](requirements.md) apply across the full release.
 The [feasibility gate](prototype-gate.md) requires revision after
 [Group A](../../../docs/research/2026-12-16/10-language-alignment-inventory.md),
 [Group B](../../../docs/research/2026-12-16/11-bindings-and-effects.md),
@@ -26,8 +28,8 @@ the [compiler study](../../../docs/research/2026-12-16/18-build-and-execution.md
 the [offline reader](../../../docs/research/2026-12-16/19-reading-execution-evidence.md)
 and the [Python cursor study](../../../docs/research/2026-12-17/01-python-cursor.md).
 The [five-target review](alignment.md#review-after-the-four-feasibility-groups)
-keeps every qualification open. This proposal has
-no design, production dependency, implementation or release approval.
+keeps every qualification open. The [grouped plan](tasks.md) awaits
+owner approval. Production adoption and release remain pending.
 
 The [current comparison](remaining-work.md#bundle-disposition)
 retains five incomplete paths. Both grammar and worker evaluations
@@ -46,7 +48,7 @@ the [selection and coverage limits](remaining-work.md#ordinary-test-observation)
 
 The [whole-spec architecture and release matrix](release-closure.md)
 are the current review surface. The four installed structural packs
-remain part of the baseline. This provisional design describes the
+remain part of the baseline. The approved architecture describes the
 shared additions needed to qualify one consistent five-language
 workflow; it does not reclassify the four existing paths as unsupported.
 
@@ -865,8 +867,7 @@ replacement cost remain open. The isolated dependency delta is known.
 Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks
 the affected production parent. The [whole-spec review](release-closure.md#architecture-review-package--current-decision)
-is now the one architecture approval package with R365's demonstrated
-boundary and A–D group gates explicit. Owner design approval permits
-one grouped task-plan review, not production execution of a blocked
-parent. A material change to the approved boundaries returns as one
+records the approved boundaries, R365's demonstrated scope and A–D
+group gates. The [task plan](tasks.md) is ready for one review.
+A material change to the approved boundaries returns as one
 whole-architecture revision.

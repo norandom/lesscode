@@ -5,7 +5,14 @@ architecture, baseline and acceptance matrix for these A–D items.
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Current work, 2026-12-18.** The [next gate bundle](next-gate-bundle.md)
+**Current work, 2026-12-18.** The owner approved the architecture.
+The [task plan](tasks.md) maps these twelve items to four blocked
+parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+preserves the separate original and adapted test identities. Use the
+[production group gates](prototype-gate.md#production-group-gates) for
+entry decisions.
+
+**Earlier evidence.** The [replacement bundle](next-gate-bundle.md)
 stopped at its read-only replacement preflight. [R403](../../../docs/research/2026-12-18/72-replacement-preflight.md)
 found no production path the compact receipt candidate could remove.
 No build ran. The four installed structural language paths remain
@@ -32,12 +39,9 @@ already demonstrated an adapted Python check, record and committed guard.
 The [R393 original-distribution pair](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md)
 has native and worker receipts under one attempt; [R401](../../../docs/research/2026-12-18/70-public-partial-check-stop.md)
 produced public partial evidence on a different adapted run. Preserve
-their identities rather than combining them. The next gate bundle
-uses these as controls and requires a whole replacement before further
-producer work. See the [combined results](#bundle-disposition) and
-[follow-up bundles](#follow-up-bundles).
-The item labels organize evidence. The [phase record](spec.json)
-permits feasibility only. Production task numbers follow design approval.
+their identities separately. See the [combined results](#bundle-disposition)
+and [follow-up bundles](#follow-up-bundles). The [phase record](spec.json)
+keeps implementation blocked during task review.
 
 [R389](../../../docs/research/2026-12-18/58-five-language-gate-review.md)
 reconciled the five target paths and real crossing. None met the
@@ -496,9 +500,8 @@ for a material dependency, architecture or scope decision, a blocker
 requiring input or a phase approval. The isolated JavaScript evaluation
 does not authorize production adoption.
 
-After a successful gate for the proposed scope, reconcile
-[contradictions](design.md#contradictions-and-disposition) and submit
-the revised design for owner approval. Generate production tasks only
-after that approval. Task approval and readiness precede implementation.
+Reconcile [contradictions](design.md#contradictions-and-disposition)
+against the approved architecture. Return material changes for review.
+Task approval and group readiness precede implementation.
 Keep the [deferred research and C/C++ extension](brief.md#order-of-work)
 outside this bundle.

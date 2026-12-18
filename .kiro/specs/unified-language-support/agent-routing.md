@@ -5,7 +5,9 @@ Read [spec.json](spec.json), the [brief](brief.md), the
 [A–D assignment](remaining-work.md) and the
 [current gate decision](prototype-gate.md#current-disposition).
 Use the [whole-spec release view](release-closure.md#owner-review-contract)
-for owner review granularity and the A–D group plan. The earlier
+for owner review granularity. The [grouped plan](tasks.md) awaits one
+task-plan approval. Check [each production gate](prototype-gate.md#production-group-gates)
+and dependencies independently of that approval. The earlier
 [whole-replacement bundle](next-gate-bundle.md) stopped at Stage 1;
 do not treat it as the active feasibility protocol or reopen its
 additive overlay chain. The approved requirements are unchanged.

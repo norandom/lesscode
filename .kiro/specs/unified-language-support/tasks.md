@@ -1,0 +1,137 @@
+# Unified language support · implementation plan
+
+**One plan for owner review · 2026-12-18.** The owner approved the
+[five-language architecture](release-closure.md#architecture-review-package--current-decision)
+at `6d79c174`. This plan covers all [44 criteria](requirements.md).
+Task approval is pending. All four production groups are **blocked**.
+
+## Decision and dependencies
+
+| Group | Entry evidence required in addition to plan approval | Outcome to verify together |
+| --- | --- | --- |
+| 1 · A · Blocked | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
+| 2 · B · Blocked | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
+| 3 · C · Blocked | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
+| 4 · D · Blocked | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
+
+Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
+before starting any child. A parent needs its own recorded `proceed` for the
+mechanism in use. Prototype work and independent migration checks may run
+before production. Preserve failed trials and their limits. An approved
+plan alone leaves every unpassed group blocked.
+
+Each numbered child corresponds to the [existing evidence map](remaining-work.md#remaining-evidence)
+in order (1.1 owns A.1 through 4.3 owning D.3). Within each parent work in
+number order. Apply the [design file plan](design.md#file-structure-plan)
+and the checks below to every child. Retain one reviewed scope across
+the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
+
+## Tasks
+
+- [ ] 1. A · Select the complete reviewed scope · BLOCKED
+  - [ ] 1.1 Inventory components and report capabilities before selection
+    - Start with the existing budget checker. Verify a missing inventory entry and an over-limit file fail. Reconcile the inventories and capture the four shipped packs, CLI aliases and Python discovery outputs for comparison.
+    - In discovery, the registry and CLI, enumerate nested packages, builds, entry points, generated copies, references and overlapping source, test and tooling roles. Bind paths, bytes, ancestor configuration, limits and exclusions to a stable snapshot.
+    - Verify the same parent CommonJS conflict under a narrowed root, a changed manifest, a Rust file with embedded tests and unavailable tooling. Report supported, partial, unsupported or unverified per operation with locations, versions and fallback checks. Reject conflicting selections without a default language.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Selection, Discovery_
+    - _Requirements: 1.1, 1.2, 1.3, 1.4_
+  - [ ] 1.2 Admit JavaScript independently and preserve the four existing drivers
+    - Apply the reviewed dependency decision in the native manifest and lock, register the JavaScript pack and route CLI selection through the compiled grammar and pack identities. Keep syntax rules in packs and preserve stored names.
+    - Check distinct JS and TS identities on identical bytes, package mode, extensionless launchers, default and side-effect imports with zero sites, malformed input, missing grammar, TS type export and conflicting dialects. A missing dependency edge must produce a located gap.
+    - Require independent admission and parity tests, including exact pack membership, model fixtures and unchanged legacy diagnostics. Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Selection_
+    - _Requirements: 2.1, 2.2, 2.4_
+  - [ ] 1.3 Use one snapshot for discovery, analysis, measurement, planning and mutation
+    - Extend the discovery index, imports, edges and review output. Traverse callers, callees, exports, reads, writes and direct and indirect test leads without executing project code. Show competing seeds with spans, traversal order and truncation. Preserve Python v1 and its 100-file limit.
+    - Compare related files together per language. Recheck the snapshot, actual functions and selected sites at plan and execution. Preserve omitted versus empty focus lists. Cover branches, writes, failures, ordering decisions and call arguments.
+    - Verify deterministic repeated output, line disambiguation, no hook execution, refusal on changed inputs, parseable mutations and separate detected, survived, invalid, timed out and unexecuted outcomes with operator, span, digest and test evidence.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Discovery, Selection, Workflow_
+    - _Requirements: 2.3, 2.5, 3.1, 3.2, 3.3, 3.4_
+
+- [ ] 2. B · Resolve calls and observe effects · BLOCKED
+  - [ ] 2.1 Trace the selected use through its actual caller and test
+    - In the shared binding records and five adapter resolvers, retain the use, declaration, alternatives, receiver, configuration and reasons for each exclusion. Keep name counts, resolved definitions and observed calls separate.
+    - Verify a direct cross-file call with a same-named alternative and the relevant test in each language. Reverse declaration order, change a receiver and shadow an observer helper. Require the justified choice or a located gap.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Resolution_
+    - _Requirements: 4.1_
+  - [ ] 2.2 Derive and compare independent ordered observations
+    - In the adapters, effects records and replay, bind each arm to its own sources, build configuration, tools, actual test entry, loaded artifacts and assumptions. Record inputs, prior state, guards, calls, conditional writes, values, errors and termination. Compare logical aliases and required order.
+    - Exercise Python imports, rebinding, truth, mutable aliases and exceptions, TS type erasure and emitted modules, JS receivers, coercion, missing properties, undefined, null and async order, Java overloads, virtual dispatch, exceptions and object updates, and Rust modules, features, traits, references, bounds, early returns and panics. Locate every unsupported operation.
+    - On each target use 2.1's call and test to distinguish a pre-error write and later read from an equal error without the write. Verify substituted build output, changed test bytes and reordered events cannot support agreement.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Resolution, Observation_
+    - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.4, 9.6_
+  - [ ] 2.3 Withhold conclusions that depend on unresolved effects
+    - Propagate gaps from each adapter to dependent observations with source locations and alternatives. Retain a confirmed difference and unrelated valid results even when another check is incomplete.
+    - For each target demonstrate two feasible providers with divergent public outcomes while observing just one. Require both alternatives and refusal of a complete verdict. Remove an event or its ordering evidence and check that no default replaces it.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Resolution, Observation_
+    - _Requirements: 4.2, 5.3, 9.7_
+
+- [ ] 3. C · Refuse, repair and publish · BLOCKED
+  - [ ] 3.1 Run isolated checks against an independent oracle
+    - In declarations, component planning, obligations and check, reconstruct required checks from active review. Select a fresh attempt before fallible work. Execute both revisions in isolated copies with the same recorded inputs, declared project tests, applicable mutations and independent concrete reference.
+    - Check actual worker and test entry, loaded artifacts and effects. Verify repeated clean results, equivalent changes, missing outputs, timeouts, altered tool identities and an interrupted retry. Keep an inspectable partial check with open obligations and preserve any confirmed difference.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Workflow, Observation_
+    - _Requirements: 6.1, 6.3_
+  - [ ] 3.2 Protect the original behavior and verify the repair
+    - In protection, repair handoff and obligation checks, refuse a public difference missed by the original suite. Save the input, prior state, ordered witness and first difference. Require a regression that passes the original and fails the fault. Replan after test changes and bind the fresh repair to that refusal and original reference.
+    - Demonstrate the sequence on each target, including an intervening failure and a mismatched predecessor. Preserve SG56 model coverage, tool identity, replay and bounded UNSAT requirements. Replay SAT witnesses and withhold acceptance on unknown or disagreement. With no applicable model, report only observed bounds and gaps.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Workflow, Observation_
+    - _Requirements: 6.2, 6.4, 6.5_
+  - [ ] 3.3 Bind ordinary check, record and committed guard to the selected attempt
+    - Integrate the compact versioned invocation with attempt selection, manifest, verdict and both readers. Define canonical bytes and digest vectors. Verify plan, scope, pack, grammar, adapter, revisions, build and test inputs, load and ordered effect references, obligations and decision against the selected run.
+    - Exercise the ordinary workflow from discovery through committed guard without per-edit scripts or a user model. Verify idempotent record and committed validation without project execution. Replay in a fresh checkout without copying private state. Require refusal when selection is unavailable.
+    - Test two runs on one commit, interrupted selection, stale source, missing events, mixed attempts, unknown versions and false completion after outer hashes are recomputed. Reach the partial-status check with otherwise valid evidence. Both readers must refuse and leave the ledger unchanged. Restore complete evidence and verify acceptance.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Workflow, Publication_
+    - _Requirements: 8.1, 8.2_
+
+- [ ] 4. D · Integrate, migrate and qualify · BLOCKED
+  - [ ] 4.1 Verify the real JavaScript to TypeScript crossing
+    - Connect the component plan, observation and verdict for the real launcher and emitted handler. Bind both endpoints, transformations, callers and direction to the reviewed revision. Retain the component outcomes alongside the integrated check.
+    - Show isolated passes with a boundary fault. Compare requests, responses, order, errors and state, including compensating changes with equal final output. Require a difference at the interface and withhold the joint verdict for a missing or stale endpoint.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Workflow, Observation, Qualification_
+    - _Requirements: 7.1, 7.2, 7.3, 9.3_
+  - [ ] 4.2 Verify migration, runtime isolation and published guidance
+    - In version dispatch, CLI and report consumers, preserve earlier configuration, discovery and receipt meanings or require explicit migration and recheck. Keep historical name counts separate from resolved calls. Compare all four legacy paths, the archived 30 publication histories and installed SG56 controls including all 20 publication refusals.
+    - Run structural operations without project runtimes or a model service. Remove one toolchain at a time and verify only dependent execution is blocked. Reconcile results with the README matrix, driver, steps, agent guides and installed skills. Record changed dependencies and any regressions.
+    - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
+    - _Boundary: Selection, Publication, Qualification_
+    - _Requirements: 8.3, 8.4, 8.5, 9.4_
+  - [ ] 4.3 Qualify the exact release revision and publish the evidence for review
+    - Own installed integration tests, CI evidence and the [release matrix](release-closure.md#one-release-acceptance-matrix). For each language run a real multi-file responsibility with its own oracle through all ordinary commands. Require unchanged and equivalent passes, a missed fault and distinguishing input, protected repair, ambiguity and stale refusal. Repeat the 2.2 and 2.3 minimum controls and 4.1 crossing.
+    - Audit shared modules and compare baseline and candidate totals and deltas for maintained code, helpers, callers, adapters, tests, configuration, tooling, dependencies, manual work and raw and published evidence. Report behavioral limits separately from cost and platform coverage.
+    - Test and evidence files are outside production caps. Recheck all maintained files with the budget command below. Require the existing Dagger pipeline and green hosted Native core correctness jobs on the release revision for Linux, macOS and Windows. Record missing or red jobs and failing tests. Keep release open until every required row passes and present one release decision.
+    - _Boundary: Qualification_
+    - _Requirements: 9.1, 9.2, 9.5_
+
+## Verification for every group
+
+Follow [complexity steering](../../steering/complexity.md#required-in-tasks).
+Register new files and responsibilities in the native budget configuration,
+Kiro inventory and breadth map. Check entire maintained files against the
+400 physical line, 300 syntax unit and 80 line function caps and existing
+ceilings. Use the current built binary from the repository root, save a
+fresh receipt per child and stop on missing scope or a breach.
+
+```sh
+lesscode-core budgets --config native/complexity-budgets.json --root native/src --out "$HOME/.cache/lesscode/uls-budgets.json"
+```
+
+Archive each receipt with its task before reusing the output path.
+Run [targeted tests](../../../docs/testing.md) with cargo-nextest and
+pytest-xdist where applicable, plus separate doctests and the affected
+[CI checks](../../../docs/ci-validation.md). Review each change inline,
+verify adverse controls and commit each completed child on main with
+its checkbox. Verify all children together against the parent outcome,
+check storage and cleanup, then record the evidence and gaps in one
+handover. Continue across eligible groups in the foreground. Preserve
+the [architecture review boundaries](release-closure.md#owner-review-contract)
+and keep release authorization separate.
