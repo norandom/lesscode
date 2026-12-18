@@ -759,6 +759,12 @@ two timeouts. Rust added five survivors on each side. The current
 scope still assumes selected roots, reviewed roles, a linear history
 and controller-assisted checkout. See the [limits](remaining-work.md#review-authority).
 
+## Active review
+
+Group 258 · [Frozen comparison](../../../docs/research/2026-12-18/uls-recheck/protocol.md)
+of earlier readers and the effect of replacing or withdrawing the
+active review at publication.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
