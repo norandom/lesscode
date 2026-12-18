@@ -27,6 +27,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-344](../../../docs/research/2026-12-18/uls-group-a-readers/protocol.md)
+freezes the pre-A and post-A production comparison on the 30 archived
+research publications. Compare active research policy separately.
+
 [R414](../../../docs/research/2026-12-18/83-native-protection.md)
 tested [H-ULS-343](../../../docs/research/2026-12-18/uls-native-protection/protocol.md)
 on both R409 protected inputs. Twelve native runs reproduced the two
