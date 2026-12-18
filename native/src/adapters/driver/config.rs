@@ -21,6 +21,9 @@ fn default_workers() -> usize {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RunConfig {
+    /// Reviewed component inventory of source_root. Store this configuration outside it.
+    #[serde(default)]
+    pub expect_snapshot: Option<String>,
     /// The language pack to use.
     pub language: String,
     /// The tree to copy; relative to the configuration file.
@@ -92,6 +95,16 @@ impl RunConfig {
             config.source_root = base.join(&config.source_root);
         }
         config.check()?;
+        let review = crate::scope::discovery::inventory::selection::Review {
+            review_root: config
+                .expect_snapshot
+                .as_ref()
+                .map(|_| config.source_root.clone()),
+            expect_snapshot: config.expect_snapshot.clone(),
+        };
+        config.language = review
+            .scope(&config.language, &config.source_root, &config.files)?
+            .to_owned();
         Ok(config)
     }
 
@@ -132,7 +145,7 @@ impl RunConfig {
 
     /// A stable text of everything that decides an outcome, for the store.
     pub fn identity(&self) -> String {
-        format!(
+        let mut id = format!(
             "{:?}|{:?}|{:?}|{:?}|{}|{}|{}|{:?}|{:?}|{:?}|{:?}|{:?}",
             self.setup,
             self.build,
@@ -146,7 +159,11 @@ impl RunConfig {
             self.error_output_patterns,
             self.runner_evidence_patterns,
             self.timeout_exit_codes
-        )
+        );
+        if let Some(snapshot) = &self.expect_snapshot {
+            id.push_str(&format!("|snapshot={snapshot}"));
+        }
+        id
     }
 }
 

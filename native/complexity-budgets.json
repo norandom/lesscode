@@ -1,6 +1,20 @@
 {
  "files": [
   {
+   "path": "scope/discovery/inventory/selection.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Review identity and language validation before structural operations",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/inventory/modules.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Located static dependencies and launcher checks",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/inventory/component.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",

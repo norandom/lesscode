@@ -4,6 +4,7 @@
 //! - REQ-DOG-2.1 through REQ-DOG-2.5, REQ-DOG-6.1 through REQ-DOG-6.3
 //! - `.kiro/specs/dogfood-self-application/design.md`
 
+use crate::scope::discovery::inventory::selection::Review;
 use clap::Subcommand;
 use serde::Serialize;
 use std::fs;
@@ -37,6 +38,8 @@ pub enum DeconvoluteCommand {
     Discover(DiscoverArgs),
     /// List the sites, state writes, function boundaries and declared gaps of a file.
     Analyze {
+        #[command(flatten)]
+        review: Review,
         #[arg(long)]
         lang: String,
         #[arg(long)]
@@ -49,6 +52,8 @@ pub enum DeconvoluteCommand {
     /// Count the calls among the files of a scope: per file the functions it
     /// declares and its calls to them, and the call edges between functions.
     MeasureScope {
+        #[command(flatten)]
+        review: Review,
         #[arg(long)]
         lang: String,
         #[arg(long)]
@@ -71,6 +76,8 @@ pub enum DeconvoluteCommand {
     },
     /// Write the mutants the language pack gives for a file.
     Mutate {
+        #[command(flatten)]
+        review: Review,
         #[arg(long)]
         lang: String,
         #[arg(long)]
@@ -87,6 +94,8 @@ pub enum DeconvoluteCommand {
     },
     /// Evaluate mechanical density reduction thresholds.
     Density {
+        #[command(flatten)]
+        review: Review,
         #[arg(long)]
         lang: String,
         #[arg(long)]
@@ -160,26 +169,16 @@ pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
             lang,
             file,
             expect_snapshot,
-        } => {
-            let report =
-                crate::scope::discovery::inventory::read(&root, expect_snapshot.as_deref())?;
-            if let Some(name) = lang {
-                let language = normalize_lang(&name)?;
-                for path in file {
-                    report.select(&path, language)?;
-                }
-            }
-            emit_json(&report, None)?;
-            Ok(0)
-        }
+        } => inventory(&root, lang, file, expect_snapshot.as_deref()),
         DeconvoluteCommand::Discover(args) => args.execute(),
         DeconvoluteCommand::Analyze {
+            review,
             lang,
             source,
             frame_spec,
             out,
         } => driver_cli::run_analyze(
-            normalize_lang(&lang)?,
+            review.check(&lang, &[&source])?,
             &source,
             frame_spec.as_deref(),
             out.as_deref(),
@@ -188,12 +187,19 @@ pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
             crate::adapters::driver::bound::run_bound_check(&target, &out)
         }
         DeconvoluteCommand::MeasureScope {
+            review,
             lang,
             root,
             file,
             out,
-        } => driver_cli::run_measure_scope(normalize_lang(&lang)?, &root, &file, out.as_deref()),
+        } => driver_cli::run_measure_scope(
+            review.scope(&lang, &root, &file)?,
+            &root,
+            &file,
+            out.as_deref(),
+        ),
         DeconvoluteCommand::Mutate {
+            review,
             lang,
             source,
             out_dir,
@@ -201,18 +207,24 @@ pub fn run(cmd: DeconvoluteCommand) -> Result<u8, String> {
             limit,
             seed,
         } => driver_cli::run_mutate(
-            normalize_lang(&lang)?,
+            review.check(&lang, &[&source])?,
             &source,
             &out_dir,
             out.as_deref(),
             limit.map(|limit| (limit, seed)),
         ),
         DeconvoluteCommand::Density {
+            review,
             lang,
             baseline,
             candidate,
             out,
-        } => run_density(&lang, &baseline, &candidate, out.as_deref()),
+        } => run_density(
+            review.check(&lang, &[&baseline, &candidate])?,
+            &baseline,
+            &candidate,
+            out.as_deref(),
+        ),
         DeconvoluteCommand::AdmitPack(args) => driver_cli::run_admit_pack(args),
         DeconvoluteCommand::Run(args) => run_run(args),
         DeconvoluteCommand::MergeAnnotations(args) => {
@@ -310,4 +322,21 @@ impl DiscoverArgs {
         emit_json(&report, None)?;
         Ok(0)
     }
+}
+
+fn inventory(
+    root: &Path,
+    lang: Option<String>,
+    files: Vec<String>,
+    expected: Option<&str>,
+) -> Result<u8, String> {
+    let report = crate::scope::discovery::inventory::read(root, expected)?;
+    if let Some(name) = lang {
+        let language = normalize_lang(&name)?;
+        for path in files {
+            report.select(&path, language)?;
+        }
+    }
+    emit_json(&report, None)?;
+    Ok(0)
 }

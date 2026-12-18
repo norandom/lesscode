@@ -37,7 +37,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Selection, Discovery_
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
-  - [ ] 1.2 Admit JavaScript independently and preserve the four existing drivers
+  - [x] 1.2 Admit JavaScript independently and preserve the four existing drivers
     - Apply the reviewed dependency decision in the native manifest and lock, register the JavaScript pack and route CLI selection through the compiled grammar and pack identities. Keep syntax rules in packs and preserve stored names.
     - Check distinct JS and TS identities on identical bytes, package mode, extensionless launchers, default and side-effect imports with zero sites, malformed input, missing grammar, TS type export and conflicting dialects. A missing dependency edge must produce a located gap.
     - Require independent admission and parity tests, including exact pack membership, model fixtures and unchanged legacy diagnostics. Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

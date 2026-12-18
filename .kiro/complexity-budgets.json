@@ -43,7 +43,9 @@
           "include": [
             "native/src/adapters/capabilities.rs",
             "native/src/scope/discovery/inventory.rs",
-            "native/src/scope/discovery/inventory/component.rs"
+            "native/src/scope/discovery/inventory/component.rs",
+            "native/src/scope/discovery/inventory/modules.rs",
+            "native/src/scope/discovery/inventory/selection.rs"
           ],
           "note": "Reviewed inventory, independent structural capabilities and selected scope. Keep existing per-file ownership and limits for shared modules."
         },

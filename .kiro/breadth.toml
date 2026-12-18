@@ -129,3 +129,9 @@ id = "uls-1.1"
 requirements = ["unified-language-support/requirements.md: 1.1 through 1.4"]
 scope = "Structural identities, aliases and available grammars; Read-only repository inventory and snapshot; Component context, roles and operation status"
 test_paths = ["native/tests/language_alignment.rs", "native/tests/discovery.rs"]
+
+[[capabilities]]
+id = "uls-2.1"
+requirements = ["unified-language-support/requirements.md: 2.1 2.2 2.4"]
+scope = "Located static dependencies and launcher checks; Review identity and language validation before structural operations"
+test_paths = ["native/tests/language_alignment.rs", "native/tests/driver_admission.rs", "native/tests/driver_parity.rs"]

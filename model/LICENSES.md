@@ -238,6 +238,7 @@ Generated from locked Cargo metadata; includes target-specific and optional lock
 | tracing-core | 0.1.36 | MIT |
 | tree-sitter | 0.27.2 | MIT |
 | tree-sitter-java | 0.23.5 | MIT |
+| tree-sitter-javascript | 0.25.0 | MIT |
 | tree-sitter-language | 0.1.9 | MIT |
 | tree-sitter-python | 0.25.0 | MIT |
 | tree-sitter-rust | 0.24.2 | MIT |

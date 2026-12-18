@@ -12,6 +12,12 @@ pub struct Language {
 
 const LANGUAGES: &[Language] = &[
     Language {
+        name: "javascript",
+        aliases: &["js"],
+        forms: &["js", "mjs", "cjs", "jsx", "node-entry"],
+        parser: "tree-sitter-javascript@0.25.0",
+    },
+    Language {
         name: "rust",
         aliases: &["rs"],
         forms: &["rs"],

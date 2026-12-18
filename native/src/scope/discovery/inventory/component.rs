@@ -7,6 +7,7 @@ use serde_json::{json, Value};
 #[derive(Serialize)]
 pub struct Component {
     pub sha256: String,
+    pub modules: Option<super::modules::Modules>,
     pub roles: Vec<&'static str>,
     pub language: Option<&'static str>,
     pub dialect: String,
@@ -207,7 +208,7 @@ fn mode(form: &str, pkg: Option<&Value>) -> Option<String> {
     match form {
         "mjs" | "mts" => Some("module".into()),
         "cjs" | "cts" => Some("commonjs".into()),
-        "js" | "jsx" | "ts" | "tsx" | "node" => Some(
+        "js" | "jsx" | "ts" | "tsx" | "node-entry" => Some(
             match pkg {
                 None => "unknown",
                 Some(p) if p.is_null() => "invalid package.json",
@@ -225,7 +226,7 @@ fn mode(form: &str, pkg: Option<&Value>) -> Option<String> {
 fn gap(form: &str, text: &str, module: Option<&str>, owner: Option<&str>) -> Option<String> {
     let reason = match form {
         "pyi" | "jsx" | "tsx" => "dialect needs a separate structural review",
-        "js" | "cjs" | "mjs" | "node" => match module {
+        "js" | "cjs" | "mjs" | "node-entry" => match module {
             Some("commonjs")
                 if text.lines().any(|l| {
                     l.trim().starts_with("export ") || l.trim().starts_with("import ")
@@ -289,13 +290,12 @@ fn describe_one(
         .extension()
         .and_then(|s| s.to_str())
         .unwrap_or_else(|| {
-            if entry
-                && text
-                    .lines()
-                    .next()
-                    .is_some_and(|s| s.starts_with("#!") && s.contains("node"))
+            if text
+                .lines()
+                .next()
+                .is_some_and(|s| s.starts_with("#!") && s.contains("node"))
             {
-                "node"
+                "node-entry"
             } else {
                 ""
             }
@@ -305,6 +305,7 @@ fn describe_one(
     let conflict = gap(form, text, module.as_deref(), owner);
     Component {
         sha256: digest(bytes),
+        modules: None,
         roles: roles(path, text, lang.is_some() || module.is_some(), entry),
         language: lang,
         dialect: form.to_owned(),

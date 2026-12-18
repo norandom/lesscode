@@ -62,7 +62,12 @@ fn base() -> (Value, String, String) {
 fn shipped_and_model_written_packs_are_admitted() {
     let shipped = packs_in(&repo().join("native/packs"));
     let written = packs_in(&repo().join("native/tests/fixtures/driver/model-packs"));
-    assert_eq!((shipped.len(), written.len()), (4, 2));
+    let names = |paths: &[PathBuf]| paths.iter().map(|p| pack_text(p).1).collect::<Vec<_>>();
+    assert_eq!(
+        names(&shipped),
+        ["java", "javascript", "python", "rust", "typescript"]
+    );
+    assert_eq!(names(&written), ["java", "typescript"]);
     for path in shipped.iter().chain(&written) {
         let (text, language) = pack_text(path);
         let result = admit(&text, &language).unwrap();

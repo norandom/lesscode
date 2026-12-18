@@ -5,6 +5,8 @@ use serde::Serialize;
 use std::{collections::BTreeMap, fs, path::Path};
 
 mod component;
+mod modules;
+pub mod selection;
 pub use component::Component;
 const MAX_ENTRIES: usize = 16384;
 const MAX_BYTES: u64 = 128 * 1024 * 1024;
@@ -120,7 +122,8 @@ pub fn read(root: &Path, expected: Option<&str>) -> Result<Inventory, String> {
     };
     scan.visit(root, "", 0)?;
     let capabilities = registry();
-    let files = component::describe(&scan.files, &capabilities);
+    let mut files = component::describe(&scan.files, &capabilities);
+    modules::collect(&mut files);
     let mut result = Inventory {
         receipt: "component-inventory-v1",
         root: root
