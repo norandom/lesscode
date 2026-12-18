@@ -1,0 +1,282 @@
+{
+  "baseline": {
+    "source": "more_itertools/more.py",
+    "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "export_sha256": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018",
+    "class": "seekable",
+    "method": "relative_seek",
+    "definition_line": 2941,
+    "exported": true,
+    "test_hashes": {
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+    },
+    "calls": [
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3370,
+        "receiver": "s",
+        "status": "bound",
+        "gap": null
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3372,
+        "receiver": "s",
+        "status": "bound",
+        "gap": null
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3374,
+        "receiver": "s",
+        "status": "bound",
+        "gap": null
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3378,
+        "receiver": "s",
+        "status": "bound",
+        "gap": null
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3380,
+        "receiver": "s",
+        "status": "bound",
+        "gap": null
+      }
+    ]
+  },
+  "other_constructor": {
+    "source": "more_itertools/more.py",
+    "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "export_sha256": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018",
+    "class": "seekable",
+    "method": "relative_seek",
+    "definition_line": 2941,
+    "exported": true,
+    "test_hashes": {
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "9e2e81a8d3aeef029ade07ab256af7eb7be8f15e90baab2421023b032d49d4a8",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+    },
+    "calls": [
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3370,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3372,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3374,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3378,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3380,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      }
+    ]
+  },
+  "receiver_reassigned": {
+    "source": "more_itertools/more.py",
+    "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "export_sha256": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018",
+    "class": "seekable",
+    "method": "relative_seek",
+    "definition_line": 2941,
+    "exported": true,
+    "test_hashes": {
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "8d7c786582d2ba7003f4843c36672ff544445397cbd6e286ef7051731809b27e",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+    },
+    "calls": [
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3371,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3373,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3375,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3379,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3381,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      }
+    ]
+  },
+  "import_shadowed": {
+    "source": "more_itertools/more.py",
+    "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "export_sha256": "c56f9e6e47884d145c67fb027e61608be7cacccfd42cdb7deb54ed707e64b018",
+    "class": "seekable",
+    "method": "relative_seek",
+    "definition_line": 2941,
+    "exported": true,
+    "test_hashes": {
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "0f7a6fb457ddfc8ba5e901911f6077bd7aa9cc2310887c8fada7f3ef2da812b0",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+    },
+    "calls": [
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3371,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3373,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3375,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3379,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3381,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      }
+    ]
+  },
+  "export_removed": {
+    "source": "more_itertools/more.py",
+    "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+    "export_sha256": "bd28d28a75f4b45d6104e205f52283077ce61771dd904cf8856690e64f2b347a",
+    "class": "seekable",
+    "method": "relative_seek",
+    "definition_line": 2941,
+    "exported": false,
+    "test_hashes": {
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+      "tests/test_recipes.py": "bf41eec9732edfd1910e78428e3d7bf68e499a4e3d355c85e22c852f3f0a149d"
+    },
+    "calls": [
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3370,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3372,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3374,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3378,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      },
+      {
+        "test": "tests/test_more.py",
+        "owner": "test_relative_seek",
+        "line": 3380,
+        "receiver": "s",
+        "status": "open",
+        "gap": "receiver-or-export-unverified"
+      }
+    ]
+  }
+}

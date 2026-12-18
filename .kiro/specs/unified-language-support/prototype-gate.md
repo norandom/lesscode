@@ -1078,6 +1078,17 @@ without the test root. It produced no direct or indirect lead for the
 actual `test_relative_seek` call, and the missing test had no located
 obligation. The frozen test-binding claim failed; the gate remains revise.
 
+## Python receiver chain
+
+Group 286 · Bounded static binding rule supported · 2026-12-18.
+[R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md)
+derived five real `test_relative_seek` call sites from package import,
+star reexport and local constructor syntax in the pinned full distribution.
+Four adverse variants left all five sites open. The 81-line scratch rule
+does not handle dynamic rebinding or run through native discovery, so the
+installed test edge, runtime identity and whole feature gate remain open.
+The disposition stays revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

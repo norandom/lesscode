@@ -124,3 +124,5 @@ qualification and migration evidence against the approved scope.
 [R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) derived five partial structural scope records from pinned native receipts, preserving ambiguity and gaps. Reviewed binding, effects and integration remain open.
 
 [R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped installed Python selection on the original distribution at a missing actual test edge; source and manifest stale controls passed. The five-language gate remains revise.
+
+[R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) supplied a bounded static rule for the five Python calls and refused four adverse variants. It remains scratch evidence, with native integration and dynamic gaps open.

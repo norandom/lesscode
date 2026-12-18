@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R367 Installed Python discovery (2026-12-18)
+## Latest · R368 Python receiver chain (2026-12-18)
+
+The [static binding trial](2026-12-18/37-python-receiver-chain.md)
+informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-receiver-chain).
+
+## R367 Installed Python discovery (2026-12-18)
 
 The [full-distribution negative control](2026-12-18/36-installed-python-discovery.md)
 informs the [A/B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#installed-python-discovery).

@@ -636,3 +636,5 @@ regressions to check before migration.
 [R366](../../../docs/research/2026-12-18/35-automatic-partial-scope.md) derived a partial five-language scope record from pinned native receipts and refused five alterations. The Java input remains a 114-file selected component; all role, binding and effect obligations remain open.
 
 [R367](../../../docs/research/2026-12-18/36-installed-python-discovery.md) stopped the installed Python full-distribution discovery claim: source and test were inventoried and stale inputs refused, but the actual `test_relative_seek` edge was missed. A native binding prototype must close this before a complete plan.
+
+[R368](../../../docs/research/2026-12-18/37-python-receiver-chain.md) recovered that Python test edge in an 81-line scratch syntax rule and withheld it under four adverse variants. Native integration, dynamic rebinding and whole replacement cost remain open.
