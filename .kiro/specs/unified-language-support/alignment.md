@@ -209,6 +209,12 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**TypeScript clean binding · 2026-12-18.** [R351](prototype-gate.md#typescript-clean-binding)
+resolved the Queue versus PriorityQueue declaration for one pinned
+CommonJS test path. Both clean builds succeeded and the swapped
+export changed loaded identity and four test outcomes. Installed
+qualification remains open.
+
 **TypeScript emitted binding · 2026-12-18.** [R350](prototype-gate.md#typescript-emitted-binding)
 observed a passing compiled Queue test and emitted Queue export. The
 swapped-export control failed compilation before four tests failed.

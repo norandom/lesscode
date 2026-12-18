@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## TypeScript clean binding
+
+**Group 269 · Bounded path supported · 2026-12-18.**
+[R351](prototype-gate.md#typescript-clean-binding) ran two successful
+clean builds. The actual Queue test passed six baseline cases.
+The changed barrel loaded PriorityQueue and failed four cases,
+with all other emitted file hashes unchanged. Keep this binding
+specific to the tested CommonJS path.
+
 ## TypeScript emitted binding
 
 **Group 268 · Revise · 2026-12-18.** [R350](prototype-gate.md#typescript-emitted-binding)

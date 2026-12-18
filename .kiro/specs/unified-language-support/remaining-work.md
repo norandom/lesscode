@@ -69,7 +69,7 @@ declarations for Python, JavaScript and Rust on full distributions.
 [R348](prototype-gate.md#full-distribution-bindings) found one native
 candidate and test lead in each but retained incomplete binding and
 file-role evidence.
-[R350](prototype-gate.md#typescript-emitted-binding) compiled the actual Queue test and exposed a clean-build control gap. [R349](prototype-gate.md#full-root-alternatives) retained both TypeScript alternatives. The Queue test and barrel export favor one static source; runtime binding remains open. Java full-root analysis stopped at the native 256-file cap on 728 files and still lacks a project build root. Filename-only role selection missed Rust tests.
+[R350](prototype-gate.md#typescript-emitted-binding) compiled the actual Queue test and exposed a clean-build control gap. [R351](prototype-gate.md#typescript-clean-binding) then resolved the tested CommonJS Queue export with two clean builds and a changed-export control. [R349](prototype-gate.md#full-root-alternatives) retained both TypeScript alternatives. The Queue test and barrel export favor one static source; runtime binding remains open. Java full-root analysis stopped at the native 256-file cap on 728 files and still lacks a project build root. Filename-only role selection missed Rust tests.
 
 ### B · Language evidence
 

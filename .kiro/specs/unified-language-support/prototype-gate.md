@@ -886,6 +886,18 @@ produced four test failures, but its compile exited nonzero with
 TS5055 after reusing `dist`. Treat the control as inconclusive.
 A clean rebuild is required before qualifying this runtime binding.
 
+## TypeScript clean binding
+
+Group 269 · Bounded path supported · 2026-12-18.
+[R351](../../../docs/research/2026-12-18/20-typescript-clean-binding.md)
+ran the pinned project's clean build and actual Queue test twice.
+Both builds exited zero. The baseline loaded Queue and passed six
+cases. One source barrel export changed the loaded constructor to
+PriorityQueue and failed four cases. Only the emitted barrel hash
+changed. This resolves the two original `dequeue` alternatives for
+that CommonJS test path. Other TypeScript paths, effects and installed
+qualification remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

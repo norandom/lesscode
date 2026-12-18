@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R350 TypeScript emitted binding (2026-12-18)
+## Latest · R351 Clean TypeScript binding (2026-12-18)
+
+The [clean control](2026-12-18/20-typescript-clean-binding.md)
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-clean-binding).
+
+## R350 TypeScript emitted binding (2026-12-18)
 
 The [build and test trial](2026-12-18/19-typescript-emitted-binding.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-emitted-binding).
