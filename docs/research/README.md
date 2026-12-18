@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R401 Public partial check evidence stop (2026-12-18)
+## Latest · R402 Additive receipt path exit review (2026-12-18)
+
+The [candidate stop decision](2026-12-18/71-additive-path-exit-review.md)
+informs the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition).
+
+## R401 Public partial check evidence stop (2026-12-18)
 
 The [bounded public producer and reader stop](2026-12-18/70-public-partial-check-stop.md)
 inform the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#public-partial-check-evidence).

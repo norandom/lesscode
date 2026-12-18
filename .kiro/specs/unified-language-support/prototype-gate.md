@@ -5,6 +5,13 @@
 **Revise · 2026-12-18.** The [phase record](spec.json) permits
 provisional design work. Only the [requirements](requirements.md)
 have owner approval. No production tasks have been generated.
+[R402](../../../docs/research/2026-12-18/71-additive-path-exit-review.md)
+stops further additive compact-receipt overlays as the current
+feasibility route: the sequential scratch delta is net +86 Rust lines
+without an identified old implementation removed, and no original
+distribution has completed the required checked path. The full feature
+gate remains revise. A revised candidate must name the whole
+replacement and a finite stop/go prototype before another build.
 [R398](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
 reconciles all twelve A–D items through R397 as one feasibility
 assignment. It retains R365's complete adapted Python path, R393's
