@@ -781,6 +781,11 @@ Two Java mutations timed out. The generated state read may loop
 after an unexpected exception. Keep that diagnosis provisional.
 See the [remaining limits](remaining-work.md#ordinary-replay).
 
+## Replay readers
+
+Group 260 · [Frozen comparison](../../../docs/research/2026-12-18/uls-readers/protocol.md)
+of publication readers, retained decisions and policy recovery.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
