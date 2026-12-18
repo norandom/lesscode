@@ -73,6 +73,10 @@ not establish ordered effects.
 Queue/LinkedList state from the original compiled TypeScript worker.
 Its native receipt and fault consequence remain open.
 
+[R384](prototype-gate.md#typescript-removal-fault) showed one changed
+TypeScript Queue removal fails the project size test with equal entry
+and after state. It has not been refused through ordinary step commands.
+
 ## Remaining evidence
 
 ### A · Scope and selection

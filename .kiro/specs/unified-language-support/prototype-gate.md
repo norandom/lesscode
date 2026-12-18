@@ -1251,6 +1251,17 @@ LinkedList removals and paired after states, each reducing list size by
 one; the empty path called no helper. Native receipt and fault checks
 remain open. The gate remains revise.
 
+## TypeScript removal fault
+
+Group 302 · One public fault consequence supported · 2026-12-18.
+[R384](../../../docs/research/2026-12-18/53-typescript-removal-fault.md)
+changed only the authored Queue removal call to a read in a disposable
+copy. The original size test failed `expected 4 to equal 3`; Inspector
+showed unchanged size/head before and after the call and no LinkedList
+removal pause. Emitted and loaded Queue bytes differed from R383, while
+test and other classes remained fixed. Ordinary step refusal remains
+open. The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

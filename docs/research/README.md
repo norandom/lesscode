@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R383 TypeScript script-ID effects (2026-12-18)
+## Latest · R384 TypeScript removal fault (2026-12-18)
+
+The [project-test fault control](2026-12-18/53-typescript-removal-fault.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-removal-fault).
+
+## R383 TypeScript script-ID effects (2026-12-18)
 
 The [corrected ordered trace](2026-12-18/52-typescript-scriptid-effects.md)
 informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-scriptid-effects).

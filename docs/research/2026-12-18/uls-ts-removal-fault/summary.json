@@ -1,0 +1,27 @@
+{
+  "status": "bounded-pass",
+  "changed_hashes": [
+    "src/lib/Queue.ts",
+    "dist/lib/Queue.js"
+  ],
+  "loaded_hashes": {
+    "Queue": "bfc16e551054354d96b24c4b168d923b7695fdd15e68c2973fe59621a5fe70b0",
+    "LinkedList": "5754b714aca4067fcab9cc9d4744f18700c7ff2276a2443e072b7230962cbabb",
+    "PriorityQueue": "f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3"
+  },
+  "entry_state": {
+    "n": 4,
+    "head": "a"
+  },
+  "after_state": {
+    "n": 4,
+    "head": "a"
+  },
+  "helper_pauses": 0,
+  "priority_pauses": 0,
+  "test_result": "failed: expected 4 to equal 3",
+  "open": [
+    "ordinary-step-refusal-unchecked",
+    "other-faults-unchecked"
+  ]
+}

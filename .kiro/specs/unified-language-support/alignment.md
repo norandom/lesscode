@@ -5,6 +5,7 @@
 [R381](../../../docs/research/2026-12-18/50-python-current-run.md) captures fresh native and worker receipts on one tree, while reader process identity stays open.
 [R382](../../../docs/research/2026-12-18/51-typescript-ordered-effects-stop.md) stopped TypeScript state observation after an Inspector frame URL mismatch.
 [R383](../../../docs/research/2026-12-18/52-typescript-scriptid-effects.md) recovered one emitted Queue/LinkedList ordered effect path by script ID.
+[R384](../../../docs/research/2026-12-18/53-typescript-removal-fault.md) found the project test rejects one absent Queue removal effect.
 
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
