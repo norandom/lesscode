@@ -1350,6 +1350,8 @@ discoveries proposed five sites but remained incomplete. A partial
 candidate retained 11 open obligations, and four altered inputs were
 refused. No R365 call references, independent ordered effects,
 protected repair or ordinary publication were produced.
+The [partial publication decision](partial-publication-decision.md)
+is pending owner input before changing the ordinary reader contract.
 
 ## Python paired attempt stop
 
