@@ -60,6 +60,10 @@ source and test bytes against archived native and worker receipts and
 refused five stale or overstated cases. It preserves an explicit
 `execution-not-current` obligation; current-attempt publication is open.
 
+[R381](prototype-gate.md#python-current-run) captured fresh native and
+xdist worker receipts on one extracted Python tree. The standalone reader
+matched them while keeping process identity and ordinary publication open.
+
 ## Remaining evidence
 
 ### A · Scope and selection

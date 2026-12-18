@@ -1221,6 +1221,16 @@ kept five static and five executed calls with `execution-not-current` open.
 Five source, test, worker and record changes were refused. Installed
 current-attempt check, record and guard remain open; the gate is revise.
 
+## Python current run
+
+Group 299 · Fresh receipt capture supported · 2026-12-18.
+[R381](../../../docs/research/2026-12-18/50-python-current-run.md)
+ran native discovery and a pytest-xdist worker against one newly extracted
+more-itertools tree. The reader accepted five native proposals and five
+executed frames with matching present bytes, but retains
+`execution-not-current` because it does not attest the Docker process.
+Ordinary check, record and guard remain open; the gate is revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

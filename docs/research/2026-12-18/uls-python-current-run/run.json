@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "5482bfef7849c25dc3c6dd53a6173ae4795da2a41a80faea6700d9f5846c5da6",
+  "native_binary_sha256": "ae3718fb6e56f4121ca848eb4e13f1bfe4f9acb9d1c6d6c4a8b1a4c55b54c5a8",
+  "container_image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "mount": "/home/mc/.cache/lesscode/uls-python-current-run-299:/trial",
+  "native_command": "core deconvolute discover --lang python --root <scratch>/more-itertools-10.5.0 --source-root more_itertools --test-root tests --reference pyproject.toml --file more_itertools/more.py --function relative_seek",
+  "test_command": "python -m pip install --target /trial/pip --no-cache-dir --disable-pip-version-check pytest==8.3.4 pytest-xdist==3.6.1 && cd /trial/more-itertools-10.5.0 && python -m pytest tests/test_more.py::SeekableTest::test_relative_seek -p witness_plugin -n 2 -q",
+  "reader_command": "read.py --root <scratch>/more-itertools-10.5.0 --native <scratch>/native.json --worker <scratch>/witness-more-itertools-10.5.0.json --test-log <scratch>/install-test.log",
+  "artifact_sha256": {
+    "native.json": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+    "worker.json": "57c9611bed0052994a2781f9105f6111245a2bc610a60fbcd57aad60e9c07a07",
+    "install-test.log": "936448f4c45f970e56212e32e4e213c4b8e4ba9421f48ff48928ebab3fe14778",
+    "record.json": "1321b67edf9ec8de8079301ec3b90af53c88d964dd57a4f73cfaba062153ab08"
+  }
+}
