@@ -325,8 +325,9 @@ keeps the generator simpler and leaves the Java diagnosis unresolved.
 Longer deadlines would change the comparison and may still encounter
 an unbounded read. The [first bounded protocol](../../../docs/research/2026-12-18/uls-outcome/protocol.md)
 and [R343 probe](prototype-gate.md#post-error-observation) found two
-early Java exception differences. Native mutation hashes did not
-match, so those two timeouts and the publication claim stay open.
+early Java exception differences. The first probe normalized CRLF. [R344](prototype-gate.md#exact-java-mutations)
+matched both archived mutation hashes. The native timeout classifications
+and publication claim still stay open.
 Advance only with exact mutant bytes and a newly bound observer
 policy. Keep the four other languages and crossing as transfer
 controls in the same assignment.

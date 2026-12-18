@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R343 Java outcome comparison (2026-12-18)
+## Latest · R344 Exact Java mutations (2026-12-18)
+
+The [byte-preserving comparison](2026-12-18/13-exact-java-mutations.md)
+corrects the [earlier probe](2026-12-18/12-post-error-observation.md)
+and informs the [gate](../../.kiro/specs/unified-language-support/prototype-gate.md#exact-java-mutations).
+
+## R343 Java outcome comparison (2026-12-18)
 
 The [bounded probe](2026-12-18/12-post-error-observation.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#post-error-observation).

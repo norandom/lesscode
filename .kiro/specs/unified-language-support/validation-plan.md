@@ -6,8 +6,8 @@
 used the archived Java reference and pinned JDK. Two wraparound
 edits yielded an unexpected exception before state read. Expected
 null errors still required state after zero and one prior write.
-The edit bytes differed from archived native mutation hashes.
-Native reclassification, a no-difference stall and publication
+[R344](prototype-gate.md#exact-java-mutations) corrected the CRLF handling
+and matched both mutation hashes. Native reclassification, a no-difference stall and publication
 remain unverified.
 
 ## Replay readers

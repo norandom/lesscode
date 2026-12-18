@@ -799,10 +799,20 @@ Group 261 · Revise · 2026-12-18. [R343](../../../docs/research/2026-12-18/12-p
 confirmed an unexpected exception before the queue read for two
 source edits at the archived Java timeout sites. The original source
 matched four reference outcomes and two expected null errors retained
-state checks. The edit bytes did not match the archived native
-mutation receipts. Keep both R341 timeouts and the native
+state checks. The first probe normalized CRLF and did not match the archived native
+mutation receipts. [R344](#exact-java-mutations) corrected the bytes. Keep both R341 timeouts and the native
 publication claim open. The next comparison needs exact generated
 mutants and a bound observer policy.
+
+## Exact Java mutations
+
+Group 262 · Revise · 2026-12-18.
+[R344](../../../docs/research/2026-12-18/13-exact-java-mutations.md)
+preserved CRLF bytes and matched both archived mutation hashes.
+Each direct probe confirmed an unexpected exception before the
+state read. This corrects R343's hash mismatch. Both original
+native timeout classifications and publication limits remain
+open until a bound native observer checks them.
 
 ## Evidence to freeze before execution
 

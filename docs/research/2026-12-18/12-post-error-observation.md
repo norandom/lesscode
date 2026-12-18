@@ -50,3 +50,12 @@ the amended generator, observer, plan, test and policy to exact
 mutant bytes, then repeat the crossing and reader controls.
 A synthetic no-difference stall remains untested. Keep the affected
 claim open under 6.3. No installed qualification or phase approval.
+
+## Dated amendment · 2026-12-18 at 10:57 UTC
+
+[R344](13-exact-java-mutations.md) identified CRLF normalization in
+this probe. Byte-preserving edits reproduce both archived mutation
+hashes and the same early exception outcomes. The earlier mismatch
+remains in this report as evidence of the apparatus error. Its claim
+that the edited source represented different mutations is withdrawn.
+Both original timeout receipts and the native publication gap remain.

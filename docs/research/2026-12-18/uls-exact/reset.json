@@ -1,0 +1,9 @@
+[
+  {
+    "case": "reset",
+    "returncode": 0,
+    "output": "CONFIRMED 0 java.lang.ArrayIndexOutOfBoundsException expected ok\n",
+    "stderr": "",
+    "seconds": 1.032
+  }
+]
