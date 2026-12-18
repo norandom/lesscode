@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R398 Collective A–D gate review (2026-12-18)
+## Latest · R399 Existing Python bridge preflight (2026-12-18)
+
+The [retained-witness input check](2026-12-18/68-existing-python-bridge.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#existing-python-bridge).
+
+## R398 Collective A–D gate review (2026-12-18)
 
 The [bundled feasibility disposition](2026-12-18/67-collective-uls-gate-review.md)
 updates the [unified-language gate](../../.kiro/specs/unified-language-support/prototype-gate.md#current-disposition).

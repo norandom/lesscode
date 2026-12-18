@@ -1345,6 +1345,19 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Existing Python bridge
+
+[R399](../../../docs/research/2026-12-18/68-existing-python-bridge.md)
+verified the retained R393 and R365 artifact digests and compared
+their ordinary compact fields. The original-distribution pair retains
+native proposals, worker frames and one attempt identity, but its
+partial candidate has null checked test digests and call pointers and
+no loaded/effect references. The adapted R365 accepted receipt has
+those fields under a different review and attempt. Direct reader
+reuse stops; no new execution or ordinary reader call was made. This
+does not prove a fresh Python capture is needed. The C-group and gate
+remain revise.
+
 ## Native partial producer overlay
 
 [R397](../../../docs/research/2026-12-18/66-native-partial-overlay.md)

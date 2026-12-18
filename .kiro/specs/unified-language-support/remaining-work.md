@@ -3,10 +3,13 @@
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
 **Release-readiness reconciliation, 2026-12-18.** After
-[group 321](../../task_321_handover.md), the
+[group 322](../../task_322_handover.md), the
 [gate](prototype-gate.md#current-disposition) remains at **revise**.
 The [collective review](../../../docs/research/2026-12-18/67-collective-uls-gate-review.md)
-assesses A–D together against the gate.
+assesses A–D together against the gate. The [R399 input check](../../../docs/research/2026-12-18/68-existing-python-bridge.md)
+found that R393's retained partial witness cannot directly enter the
+R365 reader because checked test, invocation calls and effect/load
+references are absent. It does not establish a need to rerun Python.
 None of the five installed language paths has met the complete minimum;
 the 12 A–D items remain open. [R365](../../../docs/research/2026-12-18/34-compact-shared-receipt.md)
 already demonstrated an adapted Python check, record and committed guard.

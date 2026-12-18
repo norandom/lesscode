@@ -1,0 +1,77 @@
+{
+  "input_sha256": {
+    "candidate.json": "0ec3e67c4cb84834c36aaa715041119fb0a1ca45b74de1635ba66a0d16d979b6",
+    "manifest.json": "9713da7f580d6abd9ad9616a2d03d93956e595bac4c9e8afd88c1182526d2e3f",
+    "worker-base.json": "82faab533b4d226480c4127f2846bd07eb682d72a2ef0ae86b3f58d9e53b8322",
+    "worker-step.json": "a6260b765a6a9544885aa75f1bb1d40a8f5c5490d699ed1386bc37117ba421ef",
+    "native-base.json": "d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1",
+    "native-step.json": "75c4dc64f576ed92540bc9975f574b17b897daf6fe9a37f52cafc7450e7194d3",
+    "r365-repair.evidence.json": "f1d6cae72379e75abaaa51e8356e64090f469dea45d0b55403d1807c48c81c19"
+  },
+  "r393_attempt": "dfe07108e01af5d856ef87dc574b481e",
+  "r365_attempt": "a621f002ed6adec710ac07262171ca84c2611fcfe15d68f68040315288c4ce27",
+  "test_source_matches_r365": false,
+  "sides": {
+    "base": {
+      "worker_frames": 5,
+      "native_complete": false,
+      "candidate_test_digest": null,
+      "candidate_call_pointer": null,
+      "candidate_references": 0,
+      "worker_frame_fields": [
+        "code_file",
+        "code_first_line",
+        "count",
+        "entry_cache_len",
+        "entry_index",
+        "receiver_type",
+        "return_cache_len",
+        "return_index"
+      ],
+      "compact_reference_count": 2,
+      "compact_call_pointer": "/base/calls"
+    },
+    "step": {
+      "worker_frames": 1,
+      "native_complete": false,
+      "candidate_test_digest": null,
+      "candidate_call_pointer": null,
+      "candidate_references": 0,
+      "worker_frame_fields": [
+        "code_file",
+        "code_first_line",
+        "count",
+        "entry_cache_len",
+        "entry_index",
+        "receiver_type",
+        "return_cache_len",
+        "return_index"
+      ],
+      "compact_reference_count": 2,
+      "compact_call_pointer": "/step/calls"
+    }
+  },
+  "open_obligations": [
+    "base:native-incomplete",
+    "base:ordered-effects-missing",
+    "base:loaded-artifacts-missing",
+    "base:ordinary-test-digest-missing",
+    "step:native-incomplete",
+    "step:ordered-effects-missing",
+    "step:loaded-artifacts-missing",
+    "step:ordinary-test-digest-missing",
+    "step:failed-public-test",
+    "step:unexecuted-native-sites",
+    "step:protected-repair-missing"
+  ],
+  "verdict": "cannot-directly-enter-r365-ordinary-reader",
+  "missing_inputs": [
+    "ordinary checked test digest on both sides",
+    "R365 invocation call arrays and pointers on both sides",
+    "independent loaded-artifact identity hashes on both sides",
+    "independent ordered-effect stream and hashes on both sides",
+    "exact reviewed policy for the R393 original test",
+    "protected repair and complete checked side"
+  ],
+  "reuse": "R393 source, test source, native proposals, worker frames and attempt identity remain usable as partial evidence; no new Python execution follows from this preflight alone"
+}
