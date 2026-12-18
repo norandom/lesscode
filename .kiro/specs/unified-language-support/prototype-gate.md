@@ -1340,6 +1340,19 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Native partial producer overlay
+
+[R397](../../../docs/research/2026-12-18/66-native-partial-overlay.md)
+added a disposable native branch that writes a versioned partial object
+into the private verdict of a refused adapted Python check. The complete
+check, record and committed guard passed; the refused branch failed its
+public test and ordinary record refused. Three altered records were
+refused by a research verifier, not the ordinary reader. The private
+partial is not itself digest-sealed or published as ordinary check
+evidence. Original-distribution binding, ordered effects, protected
+repair, whole replacement and five-language transfer remain open. The
+gate remains revise.
+
 ## Live compact partial check
 
 [R396](../../../docs/research/2026-12-18/65-live-compact-partial-stop.md)

@@ -1,0 +1,65 @@
+--- R365/check.rs
++++ R397/check.rs
+@@ -193,6 +193,10 @@
+                 verdict.repair=Some(selection::replay(context,args,pack,selected.as_ref().ok_or("missing selection")?)?);
+             }
+             judge_by_runs(context, pack, args, &mut verdict, watch)?;
++            if verdict.result != ACCEPTED && selected.is_some() {
++                let partial = partial_receipt(context,args,&verdict);
++                verdict.partial = partial;
++            }
+         }
+         verdict.write(context)?;
+         if let Some(active) = &selected {
+@@ -219,3 +223,31 @@
+     }
+     Ok(verdict.exit_code())
+ }
++
++// A refused reviewed check keeps its run-bound partial witness private.
++fn partial_receipt(c:&Context,args:&CheckArgs,v:&Verdict)->Option<serde_json::Value>{
++    use crate::specimen_runner::sha256_hex_bytes;
++    use serde_json::{json,Map,Value};
++    let run_id=v.run.as_deref()?;
++    let mut sides=Map::new();
++    let mut open=Vec::new();
++    for side in ["base","step"] {
++        let name=format!("{side}-run.json");
++        let raw=std::fs::read(args.work.join(&name)).ok()?;
++        if v.generated.get(&name)? != &sha256_hex_bytes(&raw) {return None}
++        let run:Value=serde_json::from_slice(&raw).ok()?;
++        let source=&run["source_files_sha256"];
++        let test=&run["test_files_sha256"];
++        if run["receipt"]!="deconvolution-run-v1" || run["language"]!=c.declaration.language
++            || !source.as_object().is_some_and(|x|!x.is_empty() && x.values().all(|v|v.as_str().is_some_and(|s|s.len()==64)))
++            || !test.as_str().is_some_and(|s|s.len()==64) {return None}
++        sides.insert(side.into(),json!({"source":source,"test":test,"calls":null,"references":[]}));
++        for kind in ["calls-unavailable","loaded-artifacts-missing","ordered-effects-missing","mutation-incomplete"] {
++            open.push(json!({"side":side,"kind":kind}));
++        }
++    }
++    open.push(json!({"side":"step","kind":"failed-public-test"}));
++    open.push(json!({"side":"step","kind":"protected-repair-missing"}));
++    Some(json!({"schema":"uls-shared-v2","language":c.declaration.language,
++        "run":run_id,"sides":sides,"status":"partial","open":open}))
++}
+--- R365/verdict.rs
++++ R397/verdict.rs
+@@ -58,6 +58,8 @@
+     pub repair: Option<serde_json::Value>,
+     #[serde(skip_serializing_if="Option::is_none")]
+     pub fault: Option<serde_json::Value>,
++    #[serde(skip_serializing_if="Option::is_none")]
++    pub partial: Option<serde_json::Value>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub run: Option<String>,
+     pub step: String,
+@@ -83,7 +85,7 @@
+         Verdict {
+             generated: BTreeMap::new(),
+             receipt: "step-verdict-v1",
+-            observation_sha256: None, repair:None, fault:None,
++            observation_sha256: None, repair:None, fault:None, partial:None,
+             collection_plan: context.declaration.observation_v1.as_ref().and_then(|o|o.worker.as_ref()).map(|r|r["plan"].clone()),
+             run: None,
+             step: context.declaration.step.clone(),

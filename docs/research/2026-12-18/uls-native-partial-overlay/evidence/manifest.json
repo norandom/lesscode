@@ -1,0 +1,23 @@
+{
+  "docs/research/2026-12-18/uls-native-partial-overlay/evidence/session.bundle": {
+    "bytes": 100304,
+    "sha256": "d97be6c517e986923c25fa4af5dfbfc30605735f3e8d8935ba906ce82a3fca7a"
+  },
+  "docs/research/2026-12-18/uls-native-partial-overlay/evidence/private.tar.xz": {
+    "bytes": 4704,
+    "sha256": "d1b9979005c2d1297495cccce9f26042dc1999398d4786e841cae80e1e59ef80"
+  },
+  "docs/research/2026-12-18/uls-native-partial-overlay/evidence/jobs.tar.xz": {
+    "bytes": 90812,
+    "sha256": "4ed9850ba2a02e9d7b26f99a95ce9abaf60ff5c289278f70bfdb53e26024fa06"
+  },
+  "/home/mc/.cache/lesscode/uls-native-partial-overlay-318-evidence/core": {
+    "bytes": 39099344,
+    "sha256": "76e89badce3cfa7f25a251a21db476f2ff7ee58fa971af5e112401448dbd5cba"
+  },
+  "commits": {
+    "main": "eb6b57daa6a516f0a2ef66111a2a473edd48857d",
+    "complete": "684ad96cc08e98b72cec6287b6a35a12b69c70b5"
+  },
+  "kit_review_sha256": "e141bdc0cd068706b784cb20c51b339ce537a5c7fa14f1aa887e8a4d939e77f8"
+}

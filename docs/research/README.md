@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R396 Live compact partial check stop (2026-12-18)
+## Latest · R397 Native partial producer overlay (2026-12-18)
+
+The [bounded private producer result](2026-12-18/66-native-partial-overlay.md)
+informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#native-partial-producer-overlay).
+
+## R396 Live compact partial check stop (2026-12-18)
 
 The [producer boundary stop](2026-12-18/65-live-compact-partial-stop.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#live-compact-partial-check).

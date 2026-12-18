@@ -1,0 +1,5 @@
+{
+  "changed-run-source": "refused: source digest: step",
+  "mixed-attempt": "refused: attempt ID",
+  "false-complete": "refused: partial obligations"
+}

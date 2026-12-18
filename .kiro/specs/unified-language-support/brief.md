@@ -19,6 +19,7 @@ The owner selected [partial check evidence with complete publication](partial-pu
 [R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md) stopped a frozen R365 ordinary-reader replay at missing active review state before partial controls; no new publication behavior was established.
 [R395](../../../docs/research/2026-12-18/64-compact-partial-record.md) restored the reviewed container, accepted the complete fixture, refused two partial record controls without a ledger, and accepted restored complete evidence; partial check emission remains untested.
 [R396](../../../docs/research/2026-12-18/65-live-compact-partial-stop.md) reproduced complete adapted Python check/record/guard, but an unresolved fault check wrote only a refusal verdict and no partial compact evidence; the selected producer contract remains unimplemented.
+[R397](../../../docs/research/2026-12-18/66-native-partial-overlay.md) demonstrated a scratch native private partial on the refused adapted Python check while complete check/record/guard passed and partial record refused. The partial is not ordinary check evidence or complete original-distribution proof; the gate remains revise.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its

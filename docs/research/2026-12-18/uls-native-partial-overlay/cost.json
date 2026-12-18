@@ -1,0 +1,10 @@
+{
+  "check.rs": {
+    "added_lines": 32,
+    "removed_lines": 0
+  },
+  "verdict.rs": {
+    "added_lines": 3,
+    "removed_lines": 1
+  }
+}
