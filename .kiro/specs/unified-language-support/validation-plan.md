@@ -1,5 +1,16 @@
 # Unified language support validation
 
+## Automatic replay
+
+**Group 259 · Revise · 2026-12-18.** [R341](prototype-gate.md#automatic-replay)
+matched 21 checkout snapshots. Retain the single-parent check,
+different repairs, non-reproducing predecessor, ambiguous and missing
+history, staged and untracked files, interrupted retry, mixed local
+evidence and equal-reply crossing. Compare mutation identities with
+the earlier two-command path on each side. Preserve Java's two open
+timeouts and Rust's five additional survivors. Verify recovery before
+adopting any change to how outputs are published.
+
 ## Active review
 
 **Group 258 · Revise · 2026-12-18.** [R340](prototype-gate.md#active-review)

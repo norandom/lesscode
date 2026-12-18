@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R340 Publication stopped when review changed or disappeared (2026-12-18)
+## Latest · R341 The native check replayed a parent without moving the checkout (2026-12-18)
+
+The [native trial](2026-12-18/10-automatic-replay.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#automatic-replay).
+
+## R340 Publication stopped when review changed or disappeared (2026-12-18)
 
 The [policy controls](2026-12-18/09-active-review.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#active-review).

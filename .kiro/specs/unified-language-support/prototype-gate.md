@@ -32,6 +32,8 @@ histories. Only the newer one understood invocation declarations.
 reproduction in five clean clones with supplied roots and policy.
 [Publication controls](#active-review) withheld the new claims
 after a policy change. Recovery diagnostics remain incomplete.
+[Automatic replay](#automatic-replay) removed branch movement on
+the five immediate-parent histories. Java remains unresolved.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -39,7 +41,7 @@ No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
 | B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. The focused worker distinguished the faults. Retain all unresolved alternatives. |
-| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R330 also refused a changed helper identity in a current Python report. [R339](#reviewed-revision) recovered a unique parent refusal. The controller still orchestrates replay. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R330 also refused a changed helper identity in a current Python report. [R339](#reviewed-revision) recovered a unique parent refusal. [R341](#automatic-replay) replaced the controller for immediate-parent checks. |
 | D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Generated placements preserved order. The reviewed roles and source to emit mapping still limit transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -771,8 +773,13 @@ identify missing review explicitly. See the [remaining scope](remaining-work.md#
 
 ## Automatic replay
 
-Group 259 · [R341 protocol](../../../docs/research/2026-12-18/uls-automatic/protocol.md)
-for native replay under the approved [scope](remaining-work.md#ordinary-replay).
+Group 259 · Revise · 2026-12-18. [R341](../../../docs/research/2026-12-18/10-automatic-replay.md)
+reproduced five faults in single native checks. Four repairs
+published locally. Every checkout comparison matched. The early
+mixed-change refusal left the later historical input check untested.
+Two Java mutations timed out. The generated state read may loop
+after an unexpected exception. Keep that diagnosis provisional.
+See the [remaining limits](remaining-work.md#ordinary-replay).
 
 ## Evidence to freeze before execution
 

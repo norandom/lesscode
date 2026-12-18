@@ -40,8 +40,9 @@ linked the four publishable repairs to their actual refusals.
 Including raw receipts increased storage. [Compatibility](prototype-gate.md#invocation-compatibility)
 held for 18 earlier publications. [Protected roots](prototype-gate.md#reviewed-revision)
 allowed local reproduction in five fresh clones. [Publication](prototype-gate.md#active-review)
-stopped when review changed. The [four follow-up bundles](remaining-work.md#follow-up-bundles)
-share a decision on [ordinary replay](remaining-work.md#ordinary-replay).
+stopped when review changed. [Automatic replay](prototype-gate.md#automatic-replay)
+preserved checkout contents for the five histories. The [four follow-up bundles](remaining-work.md#follow-up-bundles)
+retain the [limits on ordinary replay](remaining-work.md#ordinary-replay).
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

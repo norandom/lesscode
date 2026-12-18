@@ -209,6 +209,13 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Automatic replay · 2026-12-18.** [R341](prototype-gate.md#automatic-replay)
+removed controller-directed checkout changes for the five repairs.
+Four published locally. Keep both Java timeouts explicit. The
+generated read after an exception may not terminate when a mutation
+prevents wraparound. The source analysis does not prove which stack
+frame reached the deadline.
+
 **Review at publication · 2026-12-18.** [R340](prototype-gate.md#active-review)
 kept 22 earlier histories readable. The four R339 publications
 required both records and the active review. No new Java acceptance

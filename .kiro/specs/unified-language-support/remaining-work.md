@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The fresh checkout and active review studies are complete.**
-After [group 258](../../task_258_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The native replay trial is complete.**
+After [group 259](../../task_259_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [follow-up bundles](#follow-up-bundles). Their shared
 decision concerns [ordinary replay](#ordinary-replay).
@@ -282,28 +282,20 @@ explain the required recheck.
 
 ## Ordinary replay
 
-**Approved for isolated evaluation · 2026-12-18.** R339 used a controller to check a historical
-revision and move a disposable branch forward. The workflow still
-needs to support a fresh checkout under 8.1 without per-edit scripts.
-The reader archives contain no execution of an ordinary command
-that performs both steps.
+**Approved and exercised in isolation · 2026-12-18.** [R341](prototype-gate.md#automatic-replay)
+replaced the separate historical check and branch movement on five
+reviewed histories. All 21 check calls preserved HEAD, refs, index
+bytes, file contents and modes. Results stayed private until record.
+Four alternate repairs passed local publication. An interrupted retry
+invalidated the earlier success. A history without a reproducing
+fault and a merge could not establish a repair.
 
-Recommend one bounded A–D evaluation in which the native check
-orchestrates historical replay from read-only Git exports. Keep
-the reviewed revision and active policy explicit. Leave the user’s
-branch, files and index unchanged. Running historical project commands
-expands what one check executes. Restrict the proposed study to the
-same five reviewed inputs in offline disposable copies and measure
-the additional work. A separate explicit replay command makes that
-execution visible but adds a workflow step and a handoff to validate.
-
-Carry the [four groups](#follow-up-bundles) together. Include a
-missing and an ambiguous predecessor, interruptions, the five
-alternate repairs, unresolved Java sites, changed endpoint with
-equal reply, prior receipt versions and recovery diagnostics.
-Preserve existing solver obligations. Do not infer general dispatch
-or per-mutant loads. The approved trials are closed. No change of
-command behaviour or production implementation is approved.
+Retain the immediate-parent limit. Missing or multiple predecessors
+need explicit resolution. Results remain conditional on a supplied
+review and policy, fresh output paths and a stable checkout. Compare
+earlier readers and policy recovery messages on the same fixtures.
+The [Java diagnosis](../../../docs/research/2026-12-18/10-automatic-replay.md#java-timeout-diagnosis)
+is provisional. The two timeouts remain open.
 
 ## How to advance
 

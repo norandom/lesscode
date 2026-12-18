@@ -70,3 +70,12 @@ execution directory and partial history. This case cannot establish
 which historical inputs the later review would refuse. Verify those
 facts before running the unstarted cases on the same clone, clock
 and budget. Do not retry the refusal.
+
+## Java diagnosis at 10:06 UTC
+
+The same two required mutations timed out. Inspect the archived source
+and one bounded disassembly of the pinned JDK collection method to
+explain the repeated result. No new specimen execution. Limit to
+one read-only tool call, 15 seconds, within the Java allocation.
+A possible loop in the generated post-error read is a diagnostic
+hypothesis only. No timeout classification changes.

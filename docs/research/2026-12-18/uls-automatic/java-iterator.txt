@@ -1,0 +1,32 @@
+Fri Dec 18 10:06:46 UTC 2026
+bf6444f06ae5cbf53537b47917de26467d40db1570af4931609e2804edf02cb8  tools/openjdk/bin/javap
+timeout 15 /trial/tools/openjdk/bin/javap -c java.util.AbstractCollection
+  public boolean contains(java.lang.Object);
+    Code:
+       0: aload_0
+       1: invokevirtual #13                 // Method iterator:()Ljava/util/Iterator;
+       4: astore_2
+       5: aload_1
+       6: ifnonnull     29
+       9: aload_2
+      10: invokeinterface #17,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      15: ifeq          53
+      18: aload_2
+      19: invokeinterface #23,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      24: ifnonnull     9
+      27: iconst_1
+      28: ireturn
+      29: aload_2
+      30: invokeinterface #17,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      35: ifeq          53
+      38: aload_1
+      39: aload_2
+      40: invokeinterface #23,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      45: invokevirtual #27                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      48: ifeq          29
+      51: iconst_1
+      52: ireturn
+      53: iconst_0
+      54: ireturn
+
+Fri Dec 18 10:06:46 UTC 2026
