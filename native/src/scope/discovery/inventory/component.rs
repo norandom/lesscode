@@ -257,7 +257,7 @@ fn status(lang: Option<&str>, problem: Option<&str>, caps: &[Capability]) -> Val
     };
     json!({"analysis":structural,"measurement":structural,"mutation":structural,
         "reason":problem.or(unavailable).unwrap_or(if cap.is_none(){"no admitted grammar"}else{"pack available, clean parse required"}),
-        "discovery":if lang==Some("python"){"partial"}else{"unsupported"},
+        "discovery":if lang.is_some(){"partial"}else{"unsupported"},
         "execution":"unverified","requires":"configured project command and runtime",
         "fallback":"inspect paths and references without execution"})
 }

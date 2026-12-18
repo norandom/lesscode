@@ -24,6 +24,9 @@ pub struct RunConfig {
     /// Reviewed component inventory of source_root. Store this configuration outside it.
     #[serde(default)]
     pub expect_snapshot: Option<String>,
+    /// Exact related files from reviewed discovery.
+    #[serde(default)]
+    pub expect_scope: Option<String>,
     /// The language pack to use.
     pub language: String,
     /// The tree to copy; relative to the configuration file.
@@ -95,17 +98,20 @@ impl RunConfig {
             config.source_root = base.join(&config.source_root);
         }
         config.check()?;
+        config.language = config.review()?.to_owned();
+        Ok(config)
+    }
+
+    pub fn review(&self) -> Result<&'static str, String> {
         let review = crate::scope::discovery::inventory::selection::Review {
-            review_root: config
+            review_root: self
                 .expect_snapshot
                 .as_ref()
-                .map(|_| config.source_root.clone()),
-            expect_snapshot: config.expect_snapshot.clone(),
+                .map(|_| self.source_root.clone()),
+            expect_snapshot: self.expect_snapshot.clone(),
+            expect_scope: self.expect_scope.clone(),
         };
-        config.language = review
-            .scope(&config.language, &config.source_root, &config.files)?
-            .to_owned();
-        Ok(config)
+        review.scope(&self.language, &self.source_root, &self.files)
     }
 
     pub fn check(&self) -> Result<(), String> {

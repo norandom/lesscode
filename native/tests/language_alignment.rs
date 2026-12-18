@@ -309,3 +309,214 @@ fn launcher_copy_is_checked_in_its_own_package() {
     repo.put("dist/dep.js", "export const x = 1;");
     assert!(!gaps().contains("missing launcher dependency"));
 }
+
+#[test]
+fn discovery_and_measurement_share_the_source_population_in_all_five_languages() {
+    let samples = [
+        (
+            "python",
+            "py",
+            "def target(x):\n    if x: return 1\n    return 0\n",
+            "def wrapper(): return target(1)",
+            "def test_entry(): wrapper()",
+        ),
+        (
+            "js",
+            "js",
+            "export function target(x){if(x) return 1;return 0;}",
+            "function wrapper(){return target(1);}",
+            "function testEntry(){wrapper();}",
+        ),
+        (
+            "typescript",
+            "ts",
+            "function target(x:number){if(x) return 1;return 0;}",
+            "function wrapper(){return target(1);}",
+            "function testEntry(){wrapper();}",
+        ),
+        (
+            "rust",
+            "rs",
+            "fn target(x:bool)->i32 { if x {return 1;} 0 }",
+            "fn wrapper(){target(true);}",
+            "fn test_entry(){wrapper();}",
+        ),
+        (
+            "java",
+            "java",
+            "class A {int target(boolean x){if(x) return 1;return 0;}}",
+            "class B {void wrapper(){a.target(true);}}",
+            "class Test {void check(){b.wrapper();}}",
+        ),
+    ];
+    for (lang, ext, body, caller, test) in samples {
+        let repo = Repo::new(lang);
+        let seed = format!("src/a.{ext}");
+        let other = format!("src/b.{ext}");
+        let tests = format!("tests/check.{ext}");
+        repo.put(
+            "package.json",
+            r#"{"type":"module","scripts":{"test":"touch ran"}}"#,
+        );
+        repo.put(&seed, body);
+        repo.put(&other, caller);
+        repo.put(&tests, test);
+        let args = [
+            "discover",
+            "--reviewed",
+            "--root",
+            ".",
+            "--source-root",
+            "src",
+            "--test-root",
+            "tests",
+            "--lang",
+            lang,
+            "--file",
+            &seed,
+            "--function",
+            "target",
+        ];
+        let report = repo.ok(&args);
+        assert_eq!(report, repo.ok(&args));
+        assert_eq!(report["complete"], false);
+        assert_eq!(
+            report["source_files"],
+            serde_json::json!([seed, other]),
+            "{lang} {}",
+            report["graph"]
+        );
+        assert_eq!(
+            report["graph"]["indirect_tests"][0], tests,
+            "{lang} {}",
+            report["graph"]
+        );
+        assert!(report["test_gap"].is_null());
+        let inventory = repo.inventory();
+        assert_eq!(inventory["snapshot"], report["snapshot"]);
+        let digest = report["scope_sha256"].as_str().unwrap();
+        let mut measure = vec![
+            "measure-scope",
+            "--root",
+            ".",
+            "--lang",
+            lang,
+            "--expect-scope",
+            digest,
+            "--file",
+            &seed,
+        ];
+        assert!(!repo.reviewed(&measure, &inventory).status.success());
+        measure.extend(["--file", &other]);
+        let result = repo.reviewed(&measure, &inventory);
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let measured: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(measured["edges"], report["measurement"]["edges"]);
+        assert!(!repo.0.join("ran").exists());
+        let output = Repo::new(&format!("mutations-{lang}"));
+        let mutated = repo.reviewed(
+            &[
+                "mutate",
+                "--lang",
+                lang,
+                "--source",
+                &seed,
+                "--out-dir",
+                output.0.to_str().unwrap(),
+                "--limit",
+                "3",
+            ],
+            &inventory,
+        );
+        assert!(
+            mutated.status.success(),
+            "{lang}: {}",
+            String::from_utf8_lossy(&mutated.stderr)
+        );
+        let changes: Value = serde_json::from_slice(&mutated.stdout).unwrap();
+        let records = changes["mutants"].as_array().unwrap();
+        assert!(!records.is_empty());
+        for mutant in records {
+            let changed =
+                fs::read_to_string(output.0.join(mutant["file"].as_str().unwrap())).unwrap();
+            assert_ne!(changed, body);
+            assert_eq!(
+                lesscode_core::specimen_runner::sha256_hex_bytes(changed.as_bytes()),
+                mutant["sha256"]
+            );
+            lesscode_core::adapters::driver::tree::parse_clean(
+                &seed,
+                &changed,
+                report["language"].as_str().unwrap(),
+            )
+            .unwrap();
+        }
+        repo.put(&tests, "// changed");
+        assert!(!repo.reviewed(&measure, &inventory).status.success());
+    }
+}
+
+#[test]
+fn reviewed_seed_needs_a_location_and_ambiguous_calls_retain_candidates() {
+    let repo = Repo::new("duplicate");
+    repo.put(
+        "a.py",
+        "def f(x): return x\ndef f(x): return x + 1\ndef caller(): return f(1)",
+    );
+    repo.put("test.py", "def check(): caller()");
+    let mut args = vec![
+        "discover",
+        "--reviewed",
+        "--root",
+        ".",
+        "--lang",
+        "python",
+        "--file",
+        "a.py",
+        "--function",
+        "f",
+    ];
+    let result = repo.cli(&args);
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("ambiguous"));
+    args.extend(["--line", "2"]);
+    let report = repo.ok(&args);
+    assert_eq!(report["seed"][1], 1);
+    assert_eq!(
+        report["graph"]["declarations"]["f"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert!(!report["graph"]["unresolved"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn truncated_discovery_explains_why_it_has_no_reviewed_scope() {
+    let repo = Repo::new("truncated");
+    repo.put("a.py", "def f(): return 0");
+    for i in 0..256 {
+        repo.put(&format!("s{i:03}.py"), "# no calls");
+    }
+    let report = repo.ok(&[
+        "discover",
+        "--reviewed",
+        "--root",
+        ".",
+        "--lang",
+        "python",
+        "--file",
+        "a.py",
+        "--function",
+        "f",
+    ]);
+    assert_eq!(report["truncated"], true);
+    assert_eq!(report["omissions"]["s255.py"], "file limit");
+    assert!(report["scope_sha256"].is_null());
+    assert!(report["test_gap"].as_str().unwrap().contains("a.py"));
+}

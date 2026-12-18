@@ -34,7 +34,7 @@ pub enum DeconvoluteCommand {
         #[arg(long)]
         expect_snapshot: Option<String>,
     },
-    /// Suggest a reviewable Python scope from one function. Reads up to 100 Python files.
+    /// Discover a function's structural leads. Legacy Python mode reads up to 100 files.
     Discover(DiscoverArgs),
     /// List the sites, state writes, function boundaries and declared gaps of a file.
     Analyze {
@@ -276,13 +276,16 @@ fn run_density(
 
 #[derive(clap::Args, Debug, Clone)]
 pub struct DiscoverArgs {
-    #[arg(long, value_parser = ["python"])]
+    /// Use the component inventory and cross-file review for any admitted language.
+    #[arg(long)]
+    reviewed: bool,
+    #[arg(long)]
     lang: String,
     /// Repository root. Other paths are relative to it.
     #[arg(long)]
     root: PathBuf,
     /// Python import root. Repeat for disjoint trees.
-    #[arg(long, required = true)]
+    #[arg(long, required_unless_present = "reviewed")]
     source_root: Vec<String>,
     /// Separate test directory. Repeat for disjoint trees.
     #[arg(long)]
@@ -304,6 +307,24 @@ pub struct DiscoverArgs {
 
 impl DiscoverArgs {
     fn execute(self) -> Result<u8, String> {
+        if self.reviewed {
+            use crate::scope::discovery::{inventory, survey::Search};
+            let inventory = inventory::read(&self.root, self.expect_snapshot.as_deref())?;
+            let search = Search {
+                language: normalize_lang(&self.lang)?,
+                sources: &self.source_root,
+                tests: &self.test_root,
+                references: &self.reference,
+            };
+            emit_json(
+                &search.discover(&inventory, &self.file, &self.function, self.line)?,
+                None,
+            )?;
+            return Ok(0);
+        }
+        if self.lang != "python" {
+            return Err("select --reviewed for extended discovery".into());
+        }
         let inventory = crate::scope::discovery::Inventory::read(
             &self.root,
             &self.source_root,

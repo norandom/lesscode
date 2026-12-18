@@ -570,3 +570,87 @@ fn a_changed_test_file_makes_the_mutants_run_again() {
     let (_, receipt, _) = project.run(&plain, "plain", &[]);
     assert_eq!(receipt.get("test_files_sha256"), None);
 }
+
+#[test]
+fn the_reviewed_scope_survives_planning_and_refuses_a_changed_test() {
+    let p = Project::new("reviewed");
+    fs::create_dir(p.dir.join("project/tests")).unwrap();
+    let test = p.dir.join("project/tests/test_step.py");
+    fs::write(&test, "def test_step(): step(obj, 1)").unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+        .current_dir(&p.dir)
+        .args([
+            "deconvolute",
+            "discover",
+            "--reviewed",
+            "--lang",
+            "python",
+            "--root",
+            "project",
+            "--file",
+            "src/app.py",
+            "--function",
+            "step",
+        ])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{out:?}");
+    let review: Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(review["graph"]["direct_tests"][0], "tests/test_step.py");
+    let mut extra = json!({"expect_snapshot":review["snapshot"],"expect_scope":review["scope_sha256"],
+        "test_paths":["tests"]});
+    let config = p.config(&[], extra.clone());
+    let plan = |work: &str| {
+        Command::new(env!("CARGO_BIN_EXE_lesscode-core"))
+            .current_dir(&p.dir)
+            .args([
+                "step",
+                "plan",
+                "--config",
+                "run.json",
+                "--work",
+                work,
+                "--out",
+                "plan.json",
+            ])
+            .output()
+            .unwrap()
+    };
+    let planned = plan("review-plan");
+    assert!(planned.status.success(), "{planned:?}");
+    let run: Value =
+        serde_json::from_slice(&fs::read(p.dir.join("review-plan/plan-run.json")).unwrap())
+            .unwrap();
+    assert_eq!(run["review"]["scope_sha256"], review["scope_sha256"]);
+    assert_eq!(run["review"]["snapshot"], review["snapshot"]);
+    assert!(run["test_files_sha256"].is_string());
+    let changed = run["mutants"].as_array().unwrap();
+    assert!(!changed.is_empty());
+    assert_eq!(
+        run["review"]["planned"].as_array().unwrap().len(),
+        changed.len()
+    );
+    for m in changed {
+        let index = m["number"].as_u64().unwrap() as usize - 1;
+        for key in ["site", "operator", "sha256"] {
+            assert_eq!(run["review"]["planned"][index][key], m[key]);
+        }
+    }
+    let failing = p.config(&["--expect", "absent"], extra.clone());
+    let (status, failed, _) = p.run(&failing, "broken", &[]);
+    assert_eq!(status, Some(3));
+    assert_eq!(
+        failed["review"]["unexecuted"].as_array().unwrap().len(),
+        changed.len()
+    );
+    extra["functions"] = json!({"src/app.py":[]});
+    p.config(&[], extra);
+    let (_, empty, _) = p.run(&config, "no-focus", &[]);
+    assert_eq!(empty["review"]["planned"], json!([]));
+    fs::write(test, "def test_step(): step(obj, 2)").unwrap();
+    let stale = plan("stale");
+    assert!(!stale.status.success());
+    assert!(String::from_utf8_lossy(&stale.stderr).contains("stale inventory"));
+    assert!(!p.dir.join("stale/plan-run.json").exists());
+    assert_eq!(p.source(), APP);
+}

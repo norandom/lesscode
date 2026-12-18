@@ -43,7 +43,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Require independent admission and parity tests, including exact pack membership, model fixtures and unchanged legacy diagnostics. Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Selection_
     - _Requirements: 2.1, 2.2, 2.4_
-  - [ ] 1.3 Use one snapshot for discovery, analysis, measurement, planning and mutation
+  - [x] 1.3 Use one snapshot for discovery, analysis, measurement, planning and mutation
     - Extend the discovery index, imports, edges and review output. Traverse callers, callees, exports, reads, writes and direct and indirect test leads without executing project code. Show competing seeds with spans, traversal order and truncation. Preserve Python v1 and its 100-file limit.
     - Compare related files together per language. Recheck the snapshot, actual functions and selected sites at plan and execution. Preserve omitted versus empty focus lists. Cover branches, writes, failures, ordering decisions and call arguments.
     - Verify deterministic repeated output, line disambiguation, no hook execution, refusal on changed inputs, parseable mutations and separate detected, survived, invalid, timed out and unexecuted outcomes with operator, span, digest and test evidence.

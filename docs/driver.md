@@ -7,7 +7,9 @@ releases before, which were bound to this project's experiment specimens. Spec:
 
 The driver finds the places in a source file where behaviour is decided, plants small faults there
 (mutants), and can run a project's own tests to see which faults they catch. Everything it knows about a
-language is in a data pack; the same engine serves Rust, Python, TypeScript and Java.
+language's sites and operators is in a data pack. The current source tree
+also admits JavaScript separately from Rust, Python, TypeScript and Java.
+See [reviewed discovery](#reviewed-discovery) for the limits of this structural support.
 
 ## Commands
 
@@ -30,6 +32,56 @@ is the source root, lies inside it or contains it. The `step` commands `plan`, `
 `bound-check` runs the solver and the commands its target file names, as they are written, with the output
 directory as working directory. It makes no copy of a source tree; a command that writes to the tree it
 reads is the target file's responsibility.
+
+## Reviewed discovery
+
+Start at the repository boundary you intend to review. Keep reports,
+the run configuration and work directories outside that tree. For example,
+these commands inspect a JavaScript project without executing project code.
+
+```sh
+lesscode-core deconvolute inventory --root project
+lesscode-core deconvolute discover --reviewed --root project --lang js \
+  --source-root src --test-root tests --file src/queue.js --function shift
+```
+
+Inventory reports the files, overlapping roles, enclosing configuration,
+pack hashes, parser versions, module references, gaps and exclusions.
+It refuses links and stops at 16,384 entries, 48 directory levels or
+128 MiB of input. Version control, dependency and build caches listed
+in the output are excluded. Use a root that includes the parent package.
+The inventory never searches above it. For ambiguous declarations use
+`--line`. Python without `--reviewed` keeps discovery v1 and its 100-file
+limit.
+
+The reviewed form follows possible calls in both directions. Each
+graph reference points into the file's calls and candidate declarations.
+Locations use one-based lines and zero-based columns. Names, receiver
+expressions, read candidates and test leads require review. The command
+does not establish executed bindings, build equivalence or test coverage.
+It indexes at most 256 files per root and 512 total. Inspect omissions
+and test gaps before using its suggested source set. Truncation withholds
+the scope digest.
+
+For JavaScript, supply the review root and snapshot to analysis,
+measurement, mutation and density. For other languages these flags opt
+into the same check. Set SNAPSHOT and SCOPE to the returned `snapshot`
+and `scope_sha256`. Repeat `--file` for exactly the reviewed sources.
+
+```sh
+lesscode-core deconvolute measure-scope --lang js --root project \
+  --review-root project --expect-snapshot "$SNAPSHOT" --expect-scope "$SCOPE" \
+  --file src/queue.js --file src/consumer.js
+```
+
+Use the same directory as `source_root` in the external run configuration.
+Set `expect_snapshot` and `expect_scope` to those same values and list
+the related sources in `files`. Keep tests in `test_paths`. An omitted
+function list allows all sites in the file. An explicit empty list
+selects none. Both `step plan` and `deconvolute run` validate reviewed
+inputs before dispatch. The run receipt identifies planned changes,
+unexecuted jobs and test command digest. A changed input requires fresh
+review. These structural checks alone cannot authorize publication.
 
 ## Annotations and why to merge them
 
@@ -164,7 +216,7 @@ directory. The solver is not shipped; the target file names it.
 
 ## Language packs
 
-The shipped packs are `native/packs/{rust,python,typescript,java}.json`, at most 50 lines and 3,200 characters each (40 and 2,500
+The shipped packs are `native/packs/{rust,python,typescript,javascript,java}.json`, at most 50 lines and 3,200 characters each (40 and 2,500
 until 2026-11-23). A pack names
 the grammar's node kinds for each site kind and gives the operator templates. Its `calls` entry names the call
 nodes (`nodes`) and, per node kind, the field that leads on to the name a call is made under (`via`); a pack

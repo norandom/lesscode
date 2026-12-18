@@ -47,6 +47,8 @@ pub struct RunArgs {
 
 #[derive(Serialize)]
 struct RunReceipt<'a> {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    review: Option<serde_json::Value>,
     receipt: &'static str,
     driver: &'static str,
     language: &'a str,
@@ -203,20 +205,12 @@ pub fn run_run(args: RunArgs) -> Result<u8, String> {
         invalid,
         texts,
     } = planned(&source, &sites, pack, &identity)?;
-    let (jobs, mutants_not_selected) = only(jobs, &args.only)?;
-    tell(Event::Planned(&jobs));
-    let store = match args.no_reuse {
-        true => None,
-        false => Some(Store::open(&args.work.join("outcomes"))?),
-    };
-    let run_id = args.out.to_string_lossy().into_owned();
-    let workers = config.parallel(args.workers);
-    super::interrupt::install();
-    let batch = run_batch(&config, &args.work, jobs, store.as_ref(), workers, &run_id);
+    let (batch, review, mutants_not_selected) = execute(&config, &args, jobs)?;
     let (counts_by_class, counts_by_kind) = counts(&batch.mutants);
     let incomplete = counts_by_class.contains_key(ERROR);
     let void = batch.void.clone();
     let receipt = RunReceipt {
+        review,
         receipt: "deconvolution-run-v1",
         driver: env!("CARGO_PKG_VERSION"),
         language: &config.language,
@@ -262,4 +256,46 @@ fn counts(
         *kind.entry(mutant.class.clone()).or_default() += 1;
     }
     (by_class, by_kind)
+}
+
+/// Recheck after constructing the jobs. Keep every planned operator identifiable
+/// even if an unmutated run fails before a worker can take it.
+fn execute(
+    config: &RunConfig,
+    args: &RunArgs,
+    jobs: Vec<Job>,
+) -> Result<(BatchOutput, Option<serde_json::Value>, Option<usize>), String> {
+    let (jobs, mutants_not_selected) = only(jobs, &args.only)?;
+    config.review()?;
+    let mut review=config.expect_snapshot.as_ref().map(|snapshot|{
+        let planned:Vec<_>=jobs.iter().map(|j|serde_json::json!({
+            "number":j.number,"site":j.site,"operator":j.operator,"sha256":j.sha256
+        })).collect();
+        serde_json::json!({"snapshot":snapshot,"scope_sha256":config.expect_scope,
+            "source_files":config.files,"test_paths":config.test_paths,"functions":config.functions,
+            "test_command_sha256":sha256_hex_bytes(&serde_json::to_vec(&config.test).expect("argument vector")),"planned":planned})
+    });
+    tell(Event::Planned(&jobs));
+    let store = match args.no_reuse {
+        true => None,
+        false => Some(Store::open(&args.work.join("outcomes"))?),
+    };
+    let run_id = args.out.to_string_lossy().into_owned();
+    let workers = config.parallel(args.workers);
+    super::interrupt::install();
+    let batch = run_batch(config, &args.work, jobs, store.as_ref(), workers, &run_id);
+    if let Some(record) = &mut review {
+        config.review()?;
+        let completed: std::collections::BTreeSet<_> =
+            batch.mutants.iter().map(|m| m.number).collect();
+        let skipped: Vec<_> = record["planned"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|j| j["number"].as_u64())
+            .filter(|n| !completed.contains(&(*n as usize)))
+            .collect();
+        record["unexecuted"] = serde_json::json!(skipped);
+    }
+    Ok((batch, review, mutants_not_selected))
 }

@@ -21,7 +21,7 @@ struct Call {
 
 /// Follow the pack's fields from a call to its name. A call of what another
 /// call returns has no name.
-fn name_of(pack: &Pack, call: &SgNode<'_>) -> Option<String> {
+pub(crate) fn name_of(pack: &Pack, call: &SgNode<'_>) -> Option<String> {
     let mut node = call.clone();
     while let Some(field) = pack.calls.via.get(node.kind().as_ref()) {
         node = node.field(field)?;

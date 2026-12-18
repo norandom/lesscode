@@ -1,6 +1,27 @@
 {
  "files": [
   {
+   "path": "scope/discovery/traversal.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Bounded call traversal with alternatives and test leads",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/survey.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Read-only reviewed scope and multi-file measurement",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/leads.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Source locations, calls, state and module leads",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/inventory/selection.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",
