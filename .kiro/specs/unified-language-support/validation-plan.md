@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Reviewed revision
+
+**Group 257 · Revise · 2026-12-18.** [R339](prototype-gate.md#reviewed-revision)
+used an independently selected Git root, policy and actual reference
+run. Preserve the omitted file, extra input, relaxed limit, wrong
+policy, duplicate refusal and no replay controls. Compare each side
+against its own source digest. Retain the expanded caller sets and
+both unresolved Java sites. Require both commands to refuse a
+fresh copy without the local replay evidence.
+
 ## Invocation compatibility
 
 **Group 256 · Revise · 2026-12-18.** [R338](prototype-gate.md#invocation-compatibility)

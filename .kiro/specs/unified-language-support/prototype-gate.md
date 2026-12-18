@@ -28,6 +28,8 @@ to the test process and the repair to its original refusal. Individual
 mutant loads and independent selection remain open.
 [Both readers](#invocation-compatibility) agreed on 18 older
 histories. Only the newer one understood invocation declarations.
+[Reviewed revisions](#reviewed-revision) supported local fault
+reproduction in five clean clones with supplied roots and policy.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -749,9 +751,13 @@ Both passes agreed on all 400 outcomes. See the [remaining decision](remaining-w
 
 ## Reviewed revision
 
-Group 257 · [R339 protocol](../../../docs/research/2026-12-18/uls-review/protocol.md)
-for independent baseline reconstruction and local fault replay.
-The owner approved this isolated [bundle](remaining-work.md#review-authority).
+Group 257 · Revise · 2026-12-18. [R339](../../../docs/research/2026-12-18/08-reviewed-revision.md)
+reconstructed five plans from protected roots and rejected omissions,
+extra inputs, policy changes and repair before replay. Four different
+repairs passed with a unique local refusal for the parent. Java kept
+two timeouts. Rust added five survivors on each side. The current
+scope still assumes selected roots, reviewed roles, a linear history
+and controller-assisted checkout. See the [limits](remaining-work.md#review-authority).
 
 ## Evidence to freeze before execution
 

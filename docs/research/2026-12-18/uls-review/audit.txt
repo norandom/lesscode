@@ -1,0 +1,23 @@
+py selected ['relative_seek'] previous base triples missing 0
+py 13 19 116.246 [51.591, 59.509] accepted [] [11849, 17021, 11939, 17059]
+base {'killed': 4, 'survived': 1} []
+step {'killed': 4, 'survived': 1} []
+js selected ['enqueue'] previous base triples missing 0
+js 55 27 84.676 [24.267, 15.769] accepted [] [53327, 54883, 53410, 54893]
+base {'killed': 5, 'survived': 1} []
+step {'killed': 5, 'survived': 1} []
+ts selected ['dequeue'] previous base triples missing 0
+ts 11 25 72.724 [25.349, 31.079] accepted [] [13448, 16892, 13502, 16885]
+base {'killed': 3} []
+step {'killed': 3} []
+java selected ['add', 'offer'] previous base triples missing 0
+java 9 21 229.475 [86.512, 126.445] not_judged ['required mutation unresolved'] [14662, 32398, 14742, 33543]
+base {'killed': 10, 'survived': 2, 'timeout': 2} ['00d9e318a059', 'e154dd1b9bab']
+step {'killed': 10, 'survived': 2, 'timeout': 2} ['5ac9f991be3c', '5b10702c7465']
+rs selected ['clone_from', 'from', 'push_str', 'try_from', 'try_push_str', 'write_str'] previous base triples missing 0
+rs 16 18 123.934 [58.095, 63.94] accepted [] [11038, 21952, 11174, 36412]
+base {'killed': 4, 'survived': 5} []
+step {'killed': 4, 'survived': 5} []
+commands 110
+48 tagged calls [104324, 143146, 104767, 158792]
+2026-12-18T09:43:59.884560+00:00 2026-12-18T09:52:43.404161+00:00

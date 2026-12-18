@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The coordinated invocation and compatibility studies are complete.**
-After [group 256](../../task_256_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The fresh checkout study is complete.**
+After [group 257](../../task_257_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [follow-up bundles](#follow-up-bundles). Their shared
 decision concerns [review authority](#review-authority).
@@ -260,35 +260,22 @@ loaded by individual uninstrumented mutants.
 
 ## Review authority
 
-**Approved for isolated evaluation on 2026-12-18.** Which input may establish the reviewed
-reference when the developer starts from a clean checkout? R337
-used an external read-only fixture and a controller-supplied fault
-identifier. R338 showed exactly what disappears on a fresh clone.
-Submitted fields alone cannot independently validate an omission.
+**Approved and exercised in isolation · 2026-12-18.** [R339](prototype-gate.md#reviewed-revision)
+used an independently selected Git revision and active policy.
+All five clones recovered the original reference observations,
+rejected omitted inputs and reproduced the state fault without
+copying local selection. Four non-identical repairs passed record
+and guard. Java timed out at two wraparound sites. Rust included
+five additional callers and five additional survivors per side.
+Combined repair evidence and raw receipts grew 6.5%.
 
-Recommend one local feasibility bundle using a separately selected
-reviewed Git revision and the active policy as inputs. Derive the
-inventory and obligations from that revision. Reproduce the original
-fault locally before accepting a repair. This avoids dependence on
-an external runner but requires access to the original history and
-additional execution. An unavailable revision or irreproducible
-failure must leave the affected claim open. A separately managed
-review service would change deployment, identity and dependencies.
-Retaining fixture files only supports the existing experiments.
-
-Carry A–D together under this choice. A reconstructs scope and rejects
-omissions. B checks independent observations against the reviewed
-inputs and retains unresolved alternatives. C replays the fault and
-checks a different valid repair in a fresh clone without copying
-state. D challenges the real crossing and both readers, including
-the cost of rechecking. Keep all five targets, Java timeouts and
-SG56 visible. Preserve the distinction between ordinary test
-observations and individual mutation results. Extending observers
-into every mutation would change execution and timing again.
-
-This proposal changes how the ordinary workflow establishes trust.
-The completed evaluation covered supplied references. No new
-authority, service, production work or delivery is approved.
+The local route avoids a separate service. It requires the protected
+root, retained history, adapter inputs, role hints and extra execution.
+A controller still reconstructs review and advances the checkout.
+The native prototype identifies a unique refusal for an immediate
+parent only. Missing history or multiple plausible refusals must
+keep the affected claim open. Compare earlier readers and withdraw
+review on the same fixtures before choosing migration guidance.
 
 ## How to advance
 

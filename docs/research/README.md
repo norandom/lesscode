@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R338 Both local records mattered for the new repair (2026-12-18)
+## Latest · R339 Fresh clones reproduced their own fault records (2026-12-18)
+
+The [reviewed histories](2026-12-18/08-reviewed-revision.md) inform the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#reviewed-revision).
+
+## R338 Both local records mattered for the new repair (2026-12-18)
 
 The [reader comparison](2026-12-18/07-invocation-compatibility.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#invocation-compatibility).
