@@ -1,0 +1,22 @@
+{
+  "nodeid": "tests/test_more.py::SeekableTest::test_relative_seek",
+  "root": "/trial/step",
+  "source": "/trial/step/more_itertools/more.py",
+  "source_sha256": "dfc2afbd49ab11ebe188087b45fd52c73eeea6da19d7e37fd6eee167a6d75c6e",
+  "test": "/trial/step/tests/test_more.py",
+  "test_sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+  "calls": [
+    {
+      "code_file": "/trial/step/more_itertools/more.py",
+      "code_first_line": 2941,
+      "receiver_type": "more_itertools.more.seekable",
+      "count": 2,
+      "entry_index": null,
+      "entry_cache_len": 0,
+      "return_index": 0,
+      "return_cache_len": 0
+    }
+  ],
+  "attempt_id": "7e1da9e7ca280613d90b4322ea3268fe",
+  "worker_pid": 24
+}

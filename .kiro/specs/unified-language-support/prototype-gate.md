@@ -1340,6 +1340,17 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Python paired attempt stop
+
+[R392](../../../docs/research/2026-12-18/61-python-paired-attempt-stop.md)
+captured one original-distribution Python clean/fault attempt with two
+native receipts, two xdist worker receipts, unchanged original test
+bytes and a public `0` versus `2` assertion failure. The failed test
+stopped at its first call, yielding one worker frame versus five on
+base. Its frozen verifier demanded five on both sides and stopped;
+the correction allowance was exhausted. No compact candidate, adverse
+reader controls, repair or publication was completed.
+
 ## Native Python edge test gate
 
 [R391](../../../docs/research/2026-12-18/60-native-python-edge-test.md)

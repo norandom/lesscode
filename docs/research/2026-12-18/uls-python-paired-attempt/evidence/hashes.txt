@@ -1,0 +1,10 @@
+5482bfef7849c25dc3c6dd53a6173ae4795da2a41a80faea6700d9f5846c5da6  docs/research/2026-12-18/uls-python-paired-attempt/evidence/source.tar.gz
+096a3bcdd2540fe55695dac2ae623e4dd15303d2bae090dca0873b00157609d5  docs/research/2026-12-18/uls-python-paired-attempt/evidence/manifest.json
+d1a26576ba55ee458905f421bdcf8e57c6b572e3173a593eff29e94559b95de1  docs/research/2026-12-18/uls-python-paired-attempt/evidence/native-base.json
+75c4dc64f576ed92540bc9975f574b17b897daf6fe9a37f52cafc7450e7194d3  docs/research/2026-12-18/uls-python-paired-attempt/evidence/native-step.json
+47f5f5a344e9a4d42fb171b4c620b892cc239020f68c553b68d69255eec83a74  docs/research/2026-12-18/uls-python-paired-attempt/evidence/worker-base.json
+2a88e582c7ce5afa97f71def9595942afeb5173c4b0c6d0beb503af57dc4de32  docs/research/2026-12-18/uls-python-paired-attempt/evidence/worker-step.json
+eae38ada5184890d71b762c9a03f45b624e713de335a619c1b19fefcda224eaf  docs/research/2026-12-18/uls-python-paired-attempt/evidence/base.log.gz
+a6d5261866c5a4d4364a3510ee6946988df4eada1cd9ca735f02f78a52a3a532  docs/research/2026-12-18/uls-python-paired-attempt/evidence/step.log.gz
+d69cfa09851b2936ce46e1a52d8a79c19d3943bf0741369cbf53fed80693eefb  docs/research/2026-12-18/uls-python-paired-attempt/evidence/install.log.gz
+93d7f555fde074482b9b26c0b496cdd5c319dfa839409c800900cc45a24738f3  docs/research/2026-12-18/uls-python-paired-attempt/evidence/fault.diff.gz
