@@ -682,6 +682,13 @@ claim of completeness. The criterion trusts a separate execution.
 Review the historical receipts before assigning binding evidence.
 No installed or compression claim follows.
 
+## Receiver evidence in earlier results
+
+Group 252 · Archive review · 2026-12-18. Compare the three studies
+under the [history protocol](../../../docs/research/2026-12-18/uls-history/protocol.md).
+Test whether prior acceptances can establish receiver selection
+under C.1, C.3 and D.2 without changing their meaning.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
