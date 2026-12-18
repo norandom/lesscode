@@ -187,13 +187,13 @@ Java client still exposed the state change. Keep the four generated
 examples and the negative result. Do not select calls by their
 position or silently substitute a supplied assertion.
 
-**Open decision on receiver selection.** A wider search for nearby
+**Approved for isolated evaluation on 2026-12-18.** A wider search for nearby
 assertions alone still leaves the object unspecified. Supplying a
 receiver manually would make success depend on knowledge of each
 test. Requiring a runtime trace for all discovery would compromise
 the read-only path in 3.1 and 8.4.
 
-Recommend evaluating a native pass that relates each receiver
+Evaluate a [native pass](../../../docs/research/2026-12-18/uls-resolution/protocol.md) that relates each receiver
 to its construction, assignments and uses before generating checks.
 Keep static leads available without runtimes. Use execution as a
 separate check on observed dispatch. Require explicit alternatives

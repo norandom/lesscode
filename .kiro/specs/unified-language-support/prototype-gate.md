@@ -661,6 +661,12 @@ The driver trusts separate runs. Generated code is larger than the
 corresponding four clients. Keep the [receiver decision](remaining-work.md#probe-generation-decision)
 open. Neither installed alignment nor compression follows.
 
+## Receiver selection
+
+Group 251 · Approved for isolated evaluation on 2026-12-18.
+The [protocol](../../../docs/research/2026-12-18/uls-resolution/protocol.md)
+separates static selection, actual entry and generated protection.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
