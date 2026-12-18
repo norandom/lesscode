@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R335 The worker caught a changed request behind an unchanged reply (2026-12-18)
+## Latest · R336 Earlier acceptances kept their meaning in the new reader (2026-12-18)
+
+The [reader comparison](2026-12-18/05-receipt-compatibility.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#native-receipt-compatibility).
+
+## R335 The worker caught a changed request behind an unchanged reply (2026-12-18)
 
 The [worker trial](2026-12-18/04-worker-collection.md) informs the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#native-worker-collection).

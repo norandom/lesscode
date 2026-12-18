@@ -1,5 +1,14 @@
 # Unified language support validation
 
+## Native receipt compatibility
+
+**Group 254 · Revise · 2026-12-18.** [R336](prototype-gate.md#native-receipt-compatibility)
+compared 14 earlier and four worker publications. Retain the 288
+commands for regression, including the parse failure on the old
+reader and the unchanged ledger on every outcome. Require an
+actionable migration diagnostic when a consumer lacks support.
+Treat restoration of expected state as a test fixture only.
+
 ## Native worker collection
 
 **Group 253 · Revise · 2026-12-18.** [R335](prototype-gate.md#native-worker-collection)

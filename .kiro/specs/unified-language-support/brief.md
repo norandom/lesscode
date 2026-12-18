@@ -33,7 +33,10 @@ selected faults. Two Java mutation timeouts remain unresolved.
 The [archive review](prototype-gate.md#receiver-evidence-in-earlier-results)
 found four matching pairs with different plans. [Native collection](prototype-gate.md#native-worker-collection)
 passed four repairs and withheld the Java result. The traced replay
-still has its own loads. See the [follow-up bundles](remaining-work.md#follow-up-bundles).
+still has its own loads. [Both readers](prototype-gate.md#native-receipt-compatibility)
+agreed on the earlier histories. Older readers cannot use worker
+declarations. See the [follow-up bundles](remaining-work.md#follow-up-bundles)
+and [observation scope](remaining-work.md#ordinary-test-observation).
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

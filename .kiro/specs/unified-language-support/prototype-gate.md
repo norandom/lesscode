@@ -21,6 +21,8 @@ in both orders. The Java repair left two mutation timeouts.
 [Earlier results](#receiver-evidence-in-earlier-results) cannot establish
 the receiver analysis. [Native collection](#native-worker-collection)
 linked five plans and withheld the incomplete Java result.
+[Reader compatibility](#native-receipt-compatibility) held for
+earlier results. New declarations need a capable reader.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -712,9 +714,14 @@ meaning of prior refusals. Compare readers on historical results.
 
 ## Native receipt compatibility
 
-Group 254 · Compatibility review · 2026-12-18. Compare the native
-readers on earlier and current histories under the [bounded protocol](../../../docs/research/2026-12-18/uls-compatibility/protocol.md).
-Use only archived selections in disposable fixtures.
+Group 254 · Revise · 2026-12-18. [R336](../../../docs/research/2026-12-18/05-receipt-compatibility.md)
+completed the [compatibility review](../../../docs/research/2026-12-18/uls-compatibility/protocol.md).
+Both experimental readers agreed on 112 earlier cases. The older
+one rejected all new worker declarations at parse time. The newer
+one accepted the four worker publications only with their exact
+local selection fixtures. Preserve legacy meaning. Recheck without
+selection and upgrade consumers before emitting a new declaration.
+No remote trust or installed qualification follows.
 
 ## Evidence to freeze before execution
 

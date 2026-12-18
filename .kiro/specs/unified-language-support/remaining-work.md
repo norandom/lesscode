@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**Native worker collection is complete in isolation.**
-After [group 253](../../task_253_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The isolated worker and compatibility studies are complete.**
+After [group 254](../../task_254_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [follow-up bundles](#follow-up-bundles).
 The item labels organize evidence. The [phase record](spec.json)
@@ -45,8 +45,8 @@ tasks require a separate approved design and task plan.
 | D · What transfers across components and releases? | D.1 and D.2 with both endpoints and prior receipt versions. Reserve D.3 for delivery. | Compare actual requests even when replies agree. Preserve old semantics and require new evidence for stronger claims. After phase approvals and implementation, qualify all five installed paths with costs and platform results. |
 
 Use [the current results](#bundle-disposition) to avoid repeating
-closed trials. The [next decision](#publication-evidence-decision)
-determines the remaining experiment scope. The grouped work never
+closed trials. The [observation scope](#ordinary-test-observation)
+determines which runtime claims a follow-up can evaluate. The grouped work never
 requires a confirmation per row or language.
 
 ## Remaining evidence
@@ -142,7 +142,7 @@ defer adopting the copied rule set.
 | `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R333](prototype-gate.md#receiver-selection) generated all five checks on runnable slices. Establish module identity and distinguish aliases from reassignment. Retain the five divergent dispatch cases and the limits of each runtime. |
 | `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. [R335](prototype-gate.md#native-worker-collection) published four repairs locally and refused the incomplete Java result. | Bind loads to the ordinary invocation, verify reviewed inputs and repair identity, preserve SG56 and require a new check without selection. |
 | `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R335 refused the changed request inside the JS worker despite equal UUIDs. | Treat the two endpoints as separate components and verify the source to emit mapping without hand-selected roles. |
-| `D.2` | [R334](prototype-gate.md#receiver-evidence-in-earlier-results) verified 14 local acceptances. None established the receiver plan for the selected attempt. Keep the earlier substitution finding. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
+| `D.2` | [R336](prototype-gate.md#native-receipt-compatibility) preserved 14 earlier acceptances in local fixtures. The older reader rejected worker declarations. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
 
 ## Execution evidence decision
@@ -231,22 +231,38 @@ for the stronger claim.
 | The native check owns collection and starts the observers in its isolated workers | Reuses the selected attempt. The engine can check completeness before publication. | Needs an event format, worker integration and controls for observer interference. |
 | A separately trusted runner collects evidence and returns an authenticated report | Can span an external build farm and independently managed toolchains. | Adds a trust boundary, deployment and identity management. Requires a separate integration decision. |
 
-**Approved and completed in one disposable trial of native collection across
-A–D.** Compare all five languages and the real JS/TS crossing.
-Use distinct versioned evidence for the stronger claim. Carry the
-reviewed scope, plan, worker, loaded code and tests, actual calls,
-observations and required mutation outcomes through check, record
-and guard. Challenge stale, mixed, repeated and interrupted attempts.
-Preserve separate checks, earlier receipt semantics and SG56.
-Require a fresh check when the stronger evidence is missing. Keep
-timeouts open. No production format, dependency, service or phase
-approval is requested.
+[R335](prototype-gate.md#native-worker-collection) exercised native
+collection across all five languages and the real JS/TS crossing.
+The trial is closed. Four repairs passed local publication. Both
+commands refused the incomplete Java result. [R336](prototype-gate.md#native-receipt-compatibility)
+confirmed that the experimental readers agree on previous decisions.
+Upgrade readers before changing declarations. Missing local selection
+still requires a fresh check.
 
-[R335](prototype-gate.md#native-worker-collection) executed this
-choice. Four repairs passed publication. Both commands refused the
-Java timeouts. The worker compared closing output to a traced replay.
-The trial is closed. Review the two readers on archived acceptances
-under D.2 before selecting the next experiment.
+## Ordinary test observation
+
+**Proposed scope for one coordinated follow-up.** The current worker
+collects output from the ordinary closing test and traces another
+execution. An equal result cannot identify which files the first
+process loaded. The archived reports cannot recover that information.
+
+The material choice is whether to introduce observers into the
+project test process itself. This changes execution and may affect
+timing, loader behaviour and mutation classification. Keeping replay
+separate avoids that interference but leaves the original invocation
+unverified. Recommend evaluating in-process observation in disposable
+copies with paired unchanged runs and strict refusal on interference.
+
+Use the [four bundles](#follow-up-bundles) together. Select reviewed
+inputs independently of the submitted declaration. Trace actual
+loads and calls with each ordinary invocation across five languages
+and the crossing. Test changed build outputs, repeated and concurrent
+runs, and a repair after an unrelated refusal. Require an explicit
+link to the original counterexample. Check both receipt generations,
+missing selection, evidence size and runtime overhead. Keep Java
+timeouts and other unsupported cases open. Stop on interference or
+a false acceptance for the affected claim. No new package, external
+service, production work or delivery claim is included.
 
 ## How to advance
 

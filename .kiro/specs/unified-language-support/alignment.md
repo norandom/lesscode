@@ -194,6 +194,14 @@ self-assignment controls were refused. Keep the TS and Java raw
 gaps and the unresolved Java timeouts. Neither the repeated entry
 events nor the constructor spellings establish general resolution.
 
+**Worker evidence and compatibility · 2026-12-18.** [R335](prototype-gate.md#native-worker-collection)
+verified the closing result and a traced replay on each runnable
+slice. Four repairs passed both publication commands. Java retained
+two timeouts. The integrated worker detected both changed requests.
+[R336](prototype-gate.md#native-receipt-compatibility) confirmed that
+earlier outcomes survive under their original terms. No installed
+row changes. Keep actual ordinary loads and repair identity open.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and
