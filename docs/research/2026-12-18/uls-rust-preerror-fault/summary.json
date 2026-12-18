@@ -1,0 +1,20 @@
+{
+  "status": "bounded-pass",
+  "hashes": {
+    "archive_sha256": "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50",
+    "source_base_sha256": "9840c5b95af997584374467dfc365e4ab747175db8e0574be4f148454514fc8f",
+    "source_mutant_sha256": "f9ce2136535423b5cada98e75fe64dffb1bcf4b0ac65175d876c52383697ba4a",
+    "test_sha256": "19a9bce4b55506be9ffb7584f47dbfb1d59c66dbfaab55b7a28d827cc0411e78",
+    "manifest_sha256": "ed90cef00235d8e2b9a3027e11baed38b66a2cf6003bccd805c056c1ec70c722",
+    "lock_sha256": "05a7d675a6aa3e240b01b29fbd7dc7a828dbbea7a3a0a669e1dc653d626c49c8",
+    "binary_base_sha256": "da408908fc6e2f2d7655223afea7b90d4b2ea129ac2ee9f4472cfeb7228e80e7",
+    "binary_mutant_sha256": "a932ea2fce5d3f341a0d847912d350b23038b11f16afd82b92590c67119f17ae"
+  },
+  "baseline": "1 pass",
+  "mutant": "1 failure, x versus empty",
+  "open": [
+    "native-binding-incomplete",
+    "ordinary-step-refusal-unchecked",
+    "other-rust-paths-unchecked"
+  ]
+}

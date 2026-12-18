@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R387 Java add-state fault (2026-12-18)
+## Latest · R388 Rust pre-error state fault (2026-12-18)
+
+The [same-error state control](2026-12-18/57-rust-preerror-fault.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-preerror-fault).
+
+## R387 Java add-state fault (2026-12-18)
 
 The [original Java test control](2026-12-18/56-java-add-fault.md)
 informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#java-add-fault).

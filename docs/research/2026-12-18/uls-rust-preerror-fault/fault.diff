@@ -1,0 +1,10 @@
+--- original/src/array_string.rs
++++ mutant/src/array_string.rs
+@@ -283,6 +283,7 @@
+     /// ```
+     pub fn try_push_str<'a>(&mut self, s: &'a str) -> Result<(), CapacityError<&'a str>> {
+         if s.len() > self.capacity() - self.len() {
++            let _ = self.try_push('x');
+             return Err(CapacityError::new(s));
+         }
+         unsafe {

@@ -9,6 +9,7 @@
 [R385](../../../docs/research/2026-12-18/54-python-attempt-reader.md) verified one process-bound Python partial receipt with five refusals; integration cost and publication remain open.
 [R386](../../../docs/research/2026-12-18/55-shared-receipt-contract-audit.md) found incompatible records under one shared schema marker; the canonical wire shape is open.
 [R387](../../../docs/research/2026-12-18/56-java-add-fault.md) found one Java public queue-state difference in the original selected test.
+[R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md) found one same-error Rust public state difference in the original selected test.
 
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)

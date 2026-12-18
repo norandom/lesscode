@@ -92,6 +92,11 @@ test catches one changed queue state write with distinct compiled target
 hashes and an unchanged test class. Native receiver-aware discovery and
 ordinary publication remain open.
 
+[R388](prototype-gate.md#rust-preerror-fault) showed one Rust
+same-error different-state control on the original test with a changed
+executable and unchanged test. Native observation of the effect remains
+open.
+
 ## Remaining evidence
 
 ### A · Scope and selection

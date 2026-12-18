@@ -1295,6 +1295,16 @@ The rebuilt target class failed the unchanged test on the visible queue
 contents. Native test-lead discovery and ordinary step refusal remain
 open. The gate remains revise.
 
+## Rust pre-error fault
+
+Group 306 · One same-error state difference supported · 2026-12-18.
+[R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md)
+ran the original arrayvec test_string to pass, then inserted a safe
+capacity-checked push before the same capacity-error return. The
+unchanged selected test failed on "x" versus empty, with a rebuilt
+executable. Native effect observation and ordinary refusal remain open.
+The gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a
