@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R405–R410 Original calls, repairs and crossing (2026-12-18)
+## Latest · R411 Hosted selection and downstream locks (2026-12-18)
+
+[R411](2026-12-18/80-hosted-selection.md) passed five native suites
+and installed SG56 repair and publication. Linux Dagger failed seven
+checks because the model and optimizer locks did not include the JS
+grammar. Both corrected locks passed offline metadata validation.
+The [combined gate](../../.kiro/specs/unified-language-support/prototype-gate.md#evidence-after-plan-approval)
+remains open.
+
+## R405–R410 Original calls, repairs and crossing (2026-12-18)
 
 The [combined gate](../../.kiro/specs/unified-language-support/prototype-gate.md#evidence-after-plan-approval)
 keeps production blocked. [R405](2026-12-18/74-required-js-review.md)

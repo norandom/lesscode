@@ -10,7 +10,7 @@ The approved [task plan](tasks.md) maps these twelve items to four blocked
 parents. [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
-entry decisions. See [R405–R410](prototype-gate.md#evidence-after-plan-approval)
+entry decisions. See [R405–R411](prototype-gate.md#evidence-after-plan-approval)
 for the combined findings and unresolved production boundaries.
 
 **Earlier evidence.** The [replacement bundle](next-gate-bundle.md)
@@ -294,7 +294,11 @@ keeps the same grammar pin. It verifies the five shipped identities
 and both written fixtures and exercises independent JS admission.
 The [crossing comparison](../../../docs/research/2026-12-18/79-reviewed-crossing.md)
 retains an explicit negative for the earlier prototype diagnostic.
-Keep the production dependency decision subject to platform evidence.
+[R411](../../../docs/research/2026-12-18/80-hosted-selection.md) passed
+the native suites and SG56 controls. Two downstream lockfiles blocked
+Linux qualification. Their proposed corrections passed locked metadata
+resolution only. Keep the production dependency decision subject to
+platform evidence.
 
 ## Bundle disposition
 

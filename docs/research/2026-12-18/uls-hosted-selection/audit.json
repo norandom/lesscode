@@ -1,0 +1,75 @@
+[
+  {
+    "exits": 14,
+    "id": 17258783205,
+    "name": "native-core-macos-15-1",
+    "nonzero_exits": {},
+    "sha256": "00761eea2e9bb2695424970d703ff49f620b43ed1cd0f348474d9e4f3d74826b",
+    "size": 26247,
+    "summary": "Summary [ 100.246s] 690 tests run: 690 passed (1 slow), 1 skipped"
+  },
+  {
+    "exits": 14,
+    "id": 17261151158,
+    "name": "native-core-macos-15-intel-1",
+    "nonzero_exits": {},
+    "sha256": "d9be8dc624078da144cec5cb31b8e2042918de158a7fc8220e9a402703947d50",
+    "size": 26643,
+    "summary": "Summary [ 203.373s] 690 tests run: 690 passed (1 slow), 1 skipped"
+  },
+  {
+    "exits": 26,
+    "id": 17260812385,
+    "installed": {
+      "checksums": 39,
+      "committed_guards": [
+        [
+          "repair",
+          "2eefe318210a7b44abf4b45425ea928ab70ff27f",
+          "734de5bef2bf5d49347d78861e59fcd48ca9dea59ba7c714bad868651974bb42"
+        ],
+        [
+          "repeat",
+          "49335af16b359f21ac6dcf5e1db83aa9cadb43d7",
+          "452a4101c60a8e764552e14cecffbc28ce2092d074dc4eca0371f06a34a71bf7"
+        ]
+      ],
+      "refusals": {
+        "guard": 8,
+        "record": 12
+      }
+    },
+    "name": "native-core-ubuntu-24.04-1",
+    "nonzero_exits": {
+      "model-clippy.exit-code": 101,
+      "model-doctest.exit-code": 101,
+      "model-test.exit-code": 102,
+      "optimizer-clippy.exit-code": 101,
+      "optimizer-dry-run-gepa.exit-code": 101,
+      "optimizer-dry-run-mipro.exit-code": 101,
+      "overall.exit-code": 1,
+      "separation-model-source.exit-code": 102
+    },
+    "sha256": "10c99a2d546c4bf98d857b4dfc22e70d777d92bae78295af18401a1ff4e20b92",
+    "size": 5539521,
+    "summary": "Summary [  59.377s] 740 tests run: 740 passed, 31 skipped"
+  },
+  {
+    "exits": 14,
+    "id": 17260097067,
+    "name": "native-core-ubuntu-24.04-arm-1",
+    "nonzero_exits": {},
+    "sha256": "ff6df21f7f7383ca439f0c20aee280a7a2be491381c10817498d81134ed7ff4b",
+    "size": 26697,
+    "summary": "Summary [  51.947s] 720 tests run: 720 passed, 4 skipped"
+  },
+  {
+    "exits": 14,
+    "id": 17261060509,
+    "name": "native-core-windows-2025-1",
+    "nonzero_exits": {},
+    "sha256": "26e4bcdebc277cb9500b4db449e3e08e5dd58237cd92b8657d5e7077f5831c4f",
+    "size": 26167,
+    "summary": "Summary [ 139.751s] 689 tests run: 689 passed (1 slow), 1 skipped"
+  }
+]

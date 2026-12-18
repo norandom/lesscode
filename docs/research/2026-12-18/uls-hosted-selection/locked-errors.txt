@@ -1,0 +1,23 @@
+model-clippy.log exit 101
+error: cannot update the lock file /workspace/model/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+model-doctest.log exit 101
+error: cannot update the lock file /workspace/model/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+model-test.log exit 102
+error: cannot update the lock file /workspace/model/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+error: command `/usr/local/rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/cargo metadata '--format-version=1' --all-features --filter-platform x86_64-unknown-linux-gnu --locked` failed with exit status: 101
+optimizer-clippy.log exit 101
+error: cannot update the lock file /workspace/tools/guide-optimizer/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+optimizer-dry-run-gepa.log exit 101
+error: cannot update the lock file /workspace/tools/guide-optimizer/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+optimizer-dry-run-mipro.log exit 101
+error: cannot update the lock file /workspace/tools/guide-optimizer/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+separation-model-source.log exit 102
+error: cannot update the lock file /workspace/model/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+error: command `/usr/local/rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/cargo metadata '--format-version=1' --all-features --filter-platform x86_64-unknown-linux-gnu --locked` failed with exit status: 101

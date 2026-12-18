@@ -1,0 +1,75 @@
+{
+  "attempt": 1,
+  "conclusion": "failure",
+  "createdAt": "2026-12-18T19:20:39Z",
+  "event": "workflow_dispatch",
+  "headBranch": "verify/uls-r407-20261218",
+  "headSha": "b7a897bc75fb4ff0823e0fdce41fc4fb8d24cb3d",
+  "jobs": [
+    {
+      "completedAt": "2026-12-18T19:21:41Z",
+      "conclusion": "success",
+      "databaseId": 155395100182,
+      "failed_steps": [],
+      "name": "Step guard",
+      "startedAt": "2026-12-18T19:20:43Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395100182"
+    },
+    {
+      "completedAt": "2026-12-18T19:37:18Z",
+      "conclusion": "failure",
+      "databaseId": 155395100576,
+      "failed_steps": [
+        "Enforce Dagger check result"
+      ],
+      "name": "Native core Linux via Dagger",
+      "startedAt": "2026-12-18T19:20:43Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395100576"
+    },
+    {
+      "completedAt": "2026-12-18T19:30:27Z",
+      "conclusion": "success",
+      "databaseId": 155395100581,
+      "failed_steps": [],
+      "name": "Native core macos-15-intel",
+      "startedAt": "2026-12-18T19:20:43Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395100581"
+    },
+    {
+      "completedAt": "2026-12-18T19:26:23Z",
+      "conclusion": "success",
+      "databaseId": 155395100756,
+      "failed_steps": [],
+      "name": "Native core windows-2025",
+      "startedAt": "2026-12-18T19:20:43Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395100756"
+    },
+    {
+      "completedAt": "2026-12-18T19:24:40Z",
+      "conclusion": "success",
+      "databaseId": 155395100824,
+      "failed_steps": [],
+      "name": "Native core macos-15",
+      "startedAt": "2026-12-18T19:20:44Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395100824"
+    },
+    {
+      "completedAt": "2026-12-18T19:22:53Z",
+      "conclusion": "success",
+      "databaseId": 155395101055,
+      "failed_steps": [],
+      "name": "Native core ubuntu-24.04-arm",
+      "startedAt": "2026-12-18T19:20:45Z",
+      "status": "completed",
+      "url": "https://github.com/norandom/lesscode/actions/runs/50370288636/job/155395101055"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-18T19:37:18Z",
+  "url": "https://github.com/norandom/lesscode/actions/runs/50370288636"
+}
