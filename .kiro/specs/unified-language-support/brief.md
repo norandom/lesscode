@@ -12,7 +12,7 @@ and where it ran out of evidence.
 · [Validation plan](validation-plan.md) · [Roadmap](../../steering/roadmap.md)
 · [Remaining work bundle](remaining-work.md)
 · [Language progress](alignment.md#language-support-progress--2026-12-17)
-· [Current evidence](remaining-work.md#bundle-disposition)
+· [Current evidence](remaining-work.md#bundle-disposition) · [Shared-record decision](record-contract-decision.md)
 
 ## Current decision
 

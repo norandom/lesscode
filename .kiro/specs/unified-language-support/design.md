@@ -817,7 +817,7 @@ The following design-specific questions remain subject to the gate.
 See the [dependency review](remaining-work.md#javascript-dependency-decision)
 and [combined disposition](remaining-work.md#bundle-disposition).
 
-The common record format, component selection, observers and full
+The [shared-record architecture choice](record-contract-decision.md) is pending owner input. The common record format, component selection, observers and full
 replacement cost remain open. The isolated dependency delta is known.
 Record exact evidence and revise this design after feasibility work.
 An unresolved public contract, unverified minimum or failed gate blocks
