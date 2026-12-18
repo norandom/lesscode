@@ -1,0 +1,11 @@
+{
+  "fixture_revision": "e681c57",
+  "policy": "60bfd62c5a1d591230eb75a85dc60a12184520d82afeb0636b39832fb4aed71e",
+  "sha256": {
+    "review": "e141bdc0cd068706b784cb20c51b339ce537a5c7fa14f1aa887e8a4d939e77f8",
+    "binary": "3fa2a4024f6d4e35ab99f2da7bbc43beeb160c6c9f1595a35ec77e4919287bb4",
+    "bundle": "4241cc8620101643b0c52af3111dae95aebe32b6d75c07908677f010cd990df0",
+    "private": "287ba0bdd0a499ccece89600bfa08cadfc71e733bc49c1990fd27447e1744243"
+  },
+  "image": "sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+}

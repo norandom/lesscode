@@ -1340,6 +1340,17 @@ The gate remains revise.
   attempt and a repaired change. Reuse earlier controls where applicable
   and record every manual intervention.
 
+## Compact partial record control
+
+[R395](../../../docs/research/2026-12-18/64-compact-partial-record.md)
+restored the R339 active review in the pinned R365 container. The
+complete ordinary `step record` accepted; a partial compact
+observation and direct R393 candidate insertion each refused without
+a ledger; restored complete evidence accepted. The first partial
+control changed only completeness, status and its open obligation from
+the previously validated compact fixture. No new `step check` partial
+emission, guard run or original-distribution publication occurred.
+
 ## Compact partial record replay
 
 [R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md)

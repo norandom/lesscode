@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R394 Compact partial record replay stop (2026-12-18)
+## Latest · R395 Compact partial record control (2026-12-18)
+
+The [ordinary reader refusals](2026-12-18/64-compact-partial-record.md)
+inform the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#compact-partial-record-control).
+
+## R394 Compact partial record replay stop (2026-12-18)
 
 The [missing review-state stop](2026-12-18/63-compact-partial-record-stop.md)
 informs the [C-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#compact-partial-record-replay).

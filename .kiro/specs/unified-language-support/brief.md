@@ -17,6 +17,7 @@
 [R393](../../../docs/research/2026-12-18/62-python-fail-prefix-pair.md) verified a fresh partial original Python pair with an observed failure prefix and four altered-input refusals; ordinary publication and protected repair remain open.
 The owner selected [partial check evidence with complete publication](partial-publication-decision.md#owner-decision--2026-12-18) for the next feasibility prototype; the ordinary reader has not implemented this contract.
 [R394](../../../docs/research/2026-12-18/63-compact-partial-record-stop.md) stopped a frozen R365 ordinary-reader replay at missing active review state before partial controls; no new publication behavior was established.
+[R395](../../../docs/research/2026-12-18/64-compact-partial-record.md) restored the reviewed container, accepted the complete fixture, refused two partial record controls without a ledger, and accepted restored complete evidence; partial check emission remains untested.
 
 **Priority set and requirements approved by the owner on 2026-12-16.**
 A developer tracing one observable operation should be able to find its
