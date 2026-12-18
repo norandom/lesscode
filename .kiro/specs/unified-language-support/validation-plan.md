@@ -1,5 +1,13 @@
 # Unified language support validation
 
+## Active review
+
+**Group 258 · Revise · 2026-12-18.** [R340](prototype-gate.md#active-review)
+preserved 200 earlier comparisons. Retain all 528 outcomes, including
+the changed and absent policy controls at the publication revision
+with both local records intact. Require recovery instructions for
+an unsupported reader and a missing or inactive review.
+
 ## Reviewed revision
 
 **Group 257 · Revise · 2026-12-18.** [R339](prototype-gate.md#reviewed-revision)

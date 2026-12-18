@@ -1,0 +1,58 @@
+[
+  [
+    "py",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    "py",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    "js",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    "js",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    "ts",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    "ts",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ],
+  [
+    "rs",
+    "missing",
+    "guard",
+    1,
+    "main: refused: No such file or directory (os error 2)"
+  ],
+  [
+    "rs",
+    "missing",
+    "record",
+    1,
+    "step trial: not recorded: No such file or directory (os error 2)"
+  ]
+]

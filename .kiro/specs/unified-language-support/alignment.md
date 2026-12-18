@@ -209,6 +209,11 @@ class resources and Rust identified the executable. Four exact
 restorations passed locally. Java retained both timeouts. Keep
 individual mutation loads, broader dispatch and review authority open.
 
+**Review at publication · 2026-12-18.** [R340](prototype-gate.md#active-review)
+kept 22 earlier histories readable. The four R339 publications
+required both records and the active review. No new Java acceptance
+or installed qualification.
+
 **Reviewed roots · 2026-12-18.** [R339](prototype-gate.md#reviewed-revision)
 reconstructed protected inputs for five fresh clones. Four alternate
 repairs passed locally. Java retained both wraparound timeouts.

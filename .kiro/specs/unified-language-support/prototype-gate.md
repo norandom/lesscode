@@ -30,6 +30,8 @@ mutant loads and independent selection remain open.
 histories. Only the newer one understood invocation declarations.
 [Reviewed revisions](#reviewed-revision) supported local fault
 reproduction in five clean clones with supplied roots and policy.
+[Publication controls](#active-review) withheld the new claims
+after a policy change. Recovery diagnostics remain incomplete.
 See the [follow-up bundles](remaining-work.md#follow-up-bundles).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
@@ -37,7 +39,7 @@ No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 | --- | --- |
 | A · Inventory and selection | [Reviewed roots](#shared-review) preserved package context. [Static discovery](#static-leads) missed the Rust macro call. Bind the plan to independently selected inputs. |
 | B · Binding and effects | [Five comparisons](#test-transfer) show that a test and an observer can reach different calls. The focused worker distinguished the faults. Retain all unresolved alternatives. |
-| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R330 also refused a changed helper identity in a current Python report. Verify worker artifacts independently. |
+| C · Ordinary changes | [Local recheck](#local-recheck) worked without copying selection. R330 also refused a changed helper identity in a current Python report. [R339](#reviewed-revision) recovered a unique parent refusal. The controller still orchestrates replay. |
 | D · Transfer and integration | [Compensating edits](#compensating-edits) exposed a changed request behind equal replies. Generated placements preserved order. The reviewed roles and source to emit mapping still limit transfer. Installed qualification and migration remain open. |
 
 Review remaining gaps against the [decision rules](#decision-rules).
@@ -761,9 +763,11 @@ and controller-assisted checkout. See the [limits](remaining-work.md#review-auth
 
 ## Active review
 
-Group 258 · [Frozen comparison](../../../docs/research/2026-12-18/uls-recheck/protocol.md)
-of earlier readers and the effect of replacing or withdrawing the
-active review at publication.
+Group 258 · Revise · 2026-12-18. [R340](../../../docs/research/2026-12-18/09-active-review.md)
+preserved all 200 earlier comparisons. Changing or removing policy
+blocked both commands on the four new publications. Both 528-command
+passes matched. Upgrade readers before writing the new field and
+identify missing review explicitly. See the [remaining scope](remaining-work.md#ordinary-replay).
 
 ## Evidence to freeze before execution
 

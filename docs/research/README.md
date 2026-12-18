@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R339 Fresh clones reproduced their own fault records (2026-12-18)
+## Latest · R340 Publication stopped when review changed or disappeared (2026-12-18)
+
+The [policy controls](2026-12-18/09-active-review.md) inform the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#active-review).
+
+## R339 Fresh clones reproduced their own fault records (2026-12-18)
 
 The [reviewed histories](2026-12-18/08-reviewed-revision.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#reviewed-revision).
