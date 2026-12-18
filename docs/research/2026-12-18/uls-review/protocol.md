@@ -86,3 +86,13 @@ digest. Restore the original mode before later reader invocations.
 Resume only the missing reader, fresh and stale controls from the
 same Python publication. No new fault or repair attempt. Retain the
 same ledger, time and command budget.
+
+## Branch amendment at 09:48 UTC
+
+JS stopped before creating the crossing branch. Replay had left
+future at exactly the current main revision, so Git refused the
+attempt to reuse its name. Preserve the partial bundle, verify
+identical heads and the existing refusal, and rename the duplicate
+branch. Run only the unstarted crossing and publication controls.
+Keep the same selection directory and budget. This is the second
+and final JS apparatus correction.
