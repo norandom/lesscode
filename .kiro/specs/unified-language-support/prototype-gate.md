@@ -1123,6 +1123,18 @@ incomplete, but lacked a located gap for these calls. The binding rule is
 unsound under the required Python rebinding boundary. No build or nextest
 ran after the semantic stop; the feature gate remains revise.
 
+## Python runtime witness
+
+Group 290 · Bounded original-distribution execution supported · 2026-12-18.
+[R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md)
+recorded five ordered calls to the selected Python method in the original
+passing xdist worker, with loaded source and test hashes. Both R371
+package-member changes failed before the selected method and recorded zero
+such frames. The native static proposal had five edges for each changed
+copy, so executed binding must stay separate. Original-distribution
+ordinary publication, native observer integration, four-language transfer
+and whole replacement cost remain open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

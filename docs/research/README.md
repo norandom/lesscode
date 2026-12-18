@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R371 Dynamic Python package alias (2026-12-18)
+## Latest · R372 Python runtime witness (2026-12-18)
+
+The [original-distribution worker trace](2026-12-18/41-python-runtime-witness.md)
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#python-runtime-witness).
+
+## R371 Dynamic Python package alias (2026-12-18)
 
 The [binding counterexamples](2026-12-18/40-python-dynamic-alias.md)
 inform the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#dynamic-python-package-alias).

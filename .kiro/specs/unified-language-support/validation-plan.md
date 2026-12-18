@@ -644,3 +644,5 @@ regressions to check before migration.
 [R370](../../../docs/research/2026-12-18/39-corrected-native-python-edge.md) passed five native Python proposals, four adverse variants, two stale checks and legacy equality, but focused nextest never executed because the disposable tree lacked required compile-time files and target growth exceeded the frozen cap. Keep integration open.
 
 [R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md) stopped the conservative Python binding claim: direct package-member assignment and `setattr` each retained five incorrect native proposals. Require located rebinding gaps before any binding or coverage verdict.
+
+[R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) distinguished five loaded original Python method frames from zero in two rebinding failures using xdist worker source/test hashes. Carry ordered executed calls separately from static proposals; ordinary receipt and publication remain unproved.

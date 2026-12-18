@@ -1,0 +1,9 @@
+{
+  "nodeid": "tests/test_more.py::SeekableTest::test_relative_seek",
+  "root": "/trial/direct",
+  "source": "/trial/direct/more_itertools/more.py",
+  "source_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+  "test": "/trial/direct/tests/test_more.py",
+  "test_sha256": "7ca6c59037c02caf40466ce07cf364862154e9796693eb3411e0867861803225",
+  "calls": []
+}

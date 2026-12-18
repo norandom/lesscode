@@ -447,3 +447,5 @@ that design. A missing empirical result keeps the relevant gate open.
 [R370](../../../docs/research/2026-12-18/39-corrected-native-python-edge.md) proposed the five original Python test calls in a native scratch overlay with four adverse refusals and legacy equality. Focused native tests did not execute after missing compile-time files and budget exhaustion, so installed qualification is unchanged.
 
 [R371](../../../docs/research/2026-12-18/40-python-dynamic-alias.md) found five false native Python proposals under each of two package-member mutation controls. The binding claim is stopped and installed qualification remains open.
+
+[R372](../../../docs/research/2026-12-18/41-python-runtime-witness.md) observed five selected calls in the original Python xdist worker and zero in both rebinding failures, with loaded source and test hashes. Native observer integration and ordinary publication remain open, so installed qualification is unchanged.

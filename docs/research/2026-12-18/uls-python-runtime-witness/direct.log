@@ -1,0 +1,21 @@
+bringing up nodes...
+bringing up nodes...
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ SeekableTest.test_relative_seek ________________________
+[gw0] linux -- Python 3.12.16 /trial/.venv/bin/python
+
+self = <tests.test_more.SeekableTest testMethod=test_relative_seek>
+
+    def test_relative_seek(self):
+        iterable = [str(x) for x in range(5)]
+        mi.seekable = lambda iterable: object()
+        s = mi.seekable(iterable)
+>       s.relative_seek(2)
+E       AttributeError: 'object' object has no attribute 'relative_seek'
+
+tests/test_more.py:3371: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_more.py::SeekableTest::test_relative_seek - AttributeError:...
+1 failed in 1.36s
