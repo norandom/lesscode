@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R413 Original workers under native selection (2026-12-18)
+## Latest · R414 Protected native attempts (2026-12-18)
+
+[R414](2026-12-18/83-native-protection.md) matched both repaired
+states and found the missing native refusal history. [B and C](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+remain blocked.
+
+## R413 Original workers under native selection (2026-12-18)
 
 [R413](2026-12-18/82-native-attempts.md) verified both native mutation
 plans, 18 actual calls and 36 evidence refusals. [Group B](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)

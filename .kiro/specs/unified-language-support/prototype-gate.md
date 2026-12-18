@@ -27,8 +27,14 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-343](../../../docs/research/2026-12-18/uls-native-protection/protocol.md)
-freezes the final native producer check on both R409 protected inputs.
+[R414](../../../docs/research/2026-12-18/83-native-protection.md)
+tested [H-ULS-343](../../../docs/research/2026-12-18/uls-native-protection/protocol.md)
+on both R409 protected inputs. Twelve native runs reproduced the two
+divergent dispatches and both protected repairs. The external verifier
+rejected 52 adverse cases. The native mutation receipt contains no
+refusal history. Stop external history reconstruction as a route to
+acceptance. B still requires the selected producer to preserve unknown
+targets and enforce missing effects. C needs actual native history.
 
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md)
 verified [H-ULS-342](../../../docs/research/2026-12-18/uls-native-attempts/protocol.md)
