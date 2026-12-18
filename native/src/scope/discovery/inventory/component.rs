@@ -177,6 +177,7 @@ fn roles(path: &str, text: &str, source: bool, entry: bool) -> Vec<&'static str>
         result.push("entry");
     }
     if part(&["tests", "test", "__tests__"])
+        || Path::new(name).file_stem().is_some_and(|s| s == "test")
         || name.starts_with("test_")
         || name.ends_with("_test.py")
         || name.contains(".test.")
@@ -281,7 +282,7 @@ fn describe_one(
         .and_then(|p| path.strip_prefix(p));
     let entry = pkg.zip(relative).is_some_and(|(p, r)| {
         bin(p, r)
-            || ["main", "module"].iter().any(|k| {
+            || ["main", "module", "exports"].iter().any(|k| {
                 p[k].as_str()
                     .is_some_and(|s| s.strip_prefix("./").unwrap_or(s) == r)
             })

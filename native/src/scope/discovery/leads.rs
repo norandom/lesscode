@@ -43,10 +43,6 @@ pub fn collect(pack: &Pack, path: &str, data: &[u8]) -> Result<Leads, String> {
     let mut possible_reads = Vec::new();
     let mut truncated = false;
     for node in walk(&tree.root()) {
-        if calls.len() + possible_reads.len() + imports_and_exports.len() >= LIMIT {
-            truncated = true;
-            break;
-        }
         let kind = node.kind();
         let span = position(&node);
         let mention = || Mention {
@@ -54,7 +50,8 @@ pub fn collect(pack: &Pack, path: &str, data: &[u8]) -> Result<Leads, String> {
             text: node.text().into_owned(),
             span,
         };
-        if pack.calls.nodes.iter().any(|k| k == kind.as_ref()) {
+        let is_call = pack.calls.nodes.iter().any(|k| k == kind.as_ref());
+        if is_call {
             let caller = functions.iter().rposition(|f| f.covers((span.0, span.1)));
             calls.push(Call {
                 name: name_of(pack, &node),
@@ -82,6 +79,18 @@ pub fn collect(pack: &Pack, path: &str, data: &[u8]) -> Result<Leads, String> {
             | "identifier"
             | "field_identifier" => possible_reads.push(mention()),
             _ => (),
+        }
+        // Keep later calls and imports ahead of speculative identifier reads.
+        if calls.len() + possible_reads.len() + imports_and_exports.len() > LIMIT {
+            truncated = true;
+            if possible_reads.pop().is_none() {
+                if is_call {
+                    calls.pop();
+                } else {
+                    imports_and_exports.pop();
+                }
+                break;
+            }
         }
     }
     let writes = file_sites(pack, path, text)?

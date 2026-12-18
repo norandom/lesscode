@@ -133,7 +133,8 @@ impl Search<'_> {
             || pop.index.values().any(|l| l.truncated)
             || pop.omitted.values().any(|r| r == "file limit");
         let test_gap = graph.direct_tests.is_empty() && graph.indirect_tests.is_empty();
-        let incomplete = files.iter().any(|f| pop.omitted.contains_key(f)) || truncated;
+        let incomplete =
+            files.is_empty() || files.iter().any(|f| pop.omitted.contains_key(f)) || truncated;
         Ok(json!({
             "receipt":"responsibility-discovery-v2","language":self.language,
             "root":inventory.root,"snapshot":inventory.snapshot,"pack_sha256":measured.pack_sha256,

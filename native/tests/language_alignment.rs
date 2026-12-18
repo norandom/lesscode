@@ -520,3 +520,82 @@ fn truncated_discovery_explains_why_it_has_no_reviewed_scope() {
     assert!(report["scope_sha256"].is_null());
     assert!(report["test_gap"].as_str().unwrap().contains("a.py"));
 }
+
+#[test]
+fn root_test_is_a_lead_even_with_an_unavailable_runner() {
+    let repo = Repo::new("root-test");
+    repo.put(
+        "package.json",
+        r#"{"type":"module","exports":"./index.js"}"#,
+    );
+    repo.put(
+        "index.js",
+        "export class Queue { enqueue(x) { this.item = x; } }",
+    );
+    repo.put("test.js", "import test from 'ava';\nimport { Queue } from './index.js';\ntest('add', () => new Queue().enqueue(1));");
+    assert!(repo.inventory()["files"]["index.js"]["roles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|r| r == "entry"));
+    let report = repo.ok(&[
+        "discover",
+        "--reviewed",
+        "--root",
+        ".",
+        "--lang",
+        "js",
+        "--file",
+        "index.js",
+        "--function",
+        "enqueue",
+    ]);
+    assert_eq!(report["source_files"], serde_json::json!(["index.js"]));
+    assert_eq!(
+        report["graph"]["direct_tests"],
+        serde_json::json!(["test.js"])
+    );
+    assert!(report["omissions"]["test.js"]
+        .as_str()
+        .unwrap()
+        .contains("ava"));
+    assert!(report["test_gap"].is_null());
+}
+
+#[test]
+fn a_late_test_call_displaces_a_possible_read_without_hiding_truncation() {
+    let repo = Repo::new("late");
+    repo.put("a.py", "def target(): return 42");
+    repo.put(
+        "test.py",
+        &format!(
+            "def check():\n{}    target()\n",
+            format!("    [{}]\n", "x,".repeat(41)).repeat(100)
+        ),
+    );
+    let report = repo.ok(&[
+        "discover",
+        "--reviewed",
+        "--root",
+        ".",
+        "--lang",
+        "python",
+        "--file",
+        "a.py",
+        "--function",
+        "target",
+    ]);
+    assert_eq!(
+        report["graph"]["direct_tests"],
+        serde_json::json!(["test.py"])
+    );
+    assert_eq!(
+        report["leads"]["test.py"]["possible_reads"]
+            .as_array()
+            .unwrap()
+            .len(),
+        4095
+    );
+    assert_eq!(report["truncated"], true);
+    assert!(report["scope_sha256"].is_null());
+}
