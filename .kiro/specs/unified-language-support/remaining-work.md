@@ -2,8 +2,8 @@
 
 **One assignment · Four groups · Twelve open work items · 44 approved criteria**
 
-**The approved state check trial and both audits are complete.**
-After [group 250](../../task_250_handover.md), the [gate](prototype-gate.md#current-disposition)
+**The approved receiver trial is complete.**
+After [group 251](../../task_251_handover.md), the [gate](prototype-gate.md#current-disposition)
 remains at **revise**. See the [combined results](#bundle-disposition)
 and the [instrumentation architecture decision](#probe-generation-decision).
 The item labels organize evidence. The [phase record](spec.json)
@@ -118,8 +118,8 @@ defer adopting the copied rule set.
 | --- | --- | --- |
 | `A.1–2` | [R320](prototype-gate.md#shared-review) retained the parent conflict and located all four import forms. | A caller can omit the review. The workflow must supply the approved root and reject missing context. Production grammar adoption remains separate. |
 | `A.3` | [R331](prototype-gate.md#transfer-without-file-labels) preserved two competing queue declarations and missed the legacy Java test. A Rust source file with inline tests was classified as a test. | Preserve explicit gaps for opaque macro arguments, indirect tests and aliases. The ordinary plan, scope and mutation receipts still need the same authoritative inputs. |
-| `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R332](prototype-gate.md#generated-state-checks) generated four distinguishing checks. Resolve the Java receiver before selecting observations. Retain the five divergent dispatch cases and the limits of each runtime. |
-| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. R332 repeated the path with four generated checks. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The trial criteria trust separate focused reruns. |
+| `B.1–3` | [R330](prototype-gate.md#observer-references) retained 22 comparisons and the qualified Rust call. It refused both R329 helper collisions and every missing or changed provider. | [R333](prototype-gate.md#receiver-selection) generated all five checks on runnable slices. Establish module identity and distinguish aliases from reassignment. Retain the five divergent dispatch cases and the limits of each runtime. |
+| `C.1–3` | [R321](prototype-gate.md#local-recheck) reproduced the repair. R330 refused a changed helper digest even with the current run and events. R331 recorded five repairs with supplied checks. R333 used five generated checks, with two Java mutation timeouts left open. | Explain the mismatch, verify actual artifacts independently, preserve SG56 and require a new check without selection. The trial criteria trust separate focused reruns. |
 | `D.1` | [R330](prototype-gate.md#observer-references) exercised both endpoints on four builds. R332 located a changed request from the reference trace despite equal UUIDs. | Bind both loaded components to one publication attempt and verify the source to emit mapping without hand-selected roles. |
 | `D.2` | Prior receipt decisions survived, including one historical substitution. The isolated five-pack assertion passed. Missing Node preserved a structural gap. | Preserve historical meaning, require a new check for stronger claims, and update CLI, reports, installed guidance and matrix together after approval. |
 | `D.3` | No installed path qualified. | Delivery follows design, tasks and implementation. Report all platforms and whole replacement costs then. |
@@ -187,23 +187,14 @@ Java client still exposed the state change. Keep the four generated
 examples and the negative result. Do not select calls by their
 position or silently substitute a supplied assertion.
 
-**Approved for isolated evaluation on 2026-12-18.** A wider search for nearby
-assertions alone still leaves the object unspecified. Supplying a
-receiver manually would make success depend on knowledge of each
-test. Requiring a runtime trace for all discovery would compromise
-the read-only path in 3.1 and 8.4.
-
-Evaluate a [native pass](../../../docs/research/2026-12-18/uls-resolution/protocol.md) that relates each receiver
-to its construction, assignments and uses before generating checks.
-Keep static leads available without runtimes. Use execution as a
-separate check on observed dispatch. Require explicit alternatives
-when the evidence differs. This expands the generator's input from a
-single name match to competing uses across all five languages.
-Include the Java list and queue in both orders, a reassigned
-receiver, the Rust import, all existing fault and publication
-controls and the real crossing in one bounded evaluation. The
-closed protocol excludes retuning against the observed outcomes.
-The approved minimum and dependency policy remain unchanged.
+**Approved and completed on 2026-12-18.** [R333](prototype-gate.md#receiver-selection)
+ran the [receiver protocol](../../../docs/research/2026-12-18/uls-resolution/protocol.md)
+on the original and adapted slices. Both Java call orders now
+yield a distinguishing check. Five runnable slices yielded
+generated checks. All ten assignment challenges led to refusals.
+Keep the raw TS and Java gaps, unresolved dispatch and Java
+mutation timeouts visible. The next eligible review compares
+old and new receipts for evidence of the selected binding.
 
 ## How to advance
 

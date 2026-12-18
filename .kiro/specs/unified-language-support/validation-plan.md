@@ -1,5 +1,15 @@
 # Unified language support validation
 
+## Receiver selection
+
+**Group 251 · Revise · 2026-12-18.** [R333](prototype-gate.md#receiver-selection)
+completed the [receiver evaluation](../../../docs/research/2026-12-18/uls-resolution/protocol.md).
+Retain both Java orders, the constructor entries between variants,
+all self-assignment refusals, the recovered Rust import, the two
+original selection gaps and both timed-out Java mutation digests.
+Compare plan identity, observed calls and local publication
+separately. Preserve the original outcome on migration.
+
 ## Generated state checks
 
 **Group 250 · Revise · 2026-12-18.** [R332](prototype-gate.md#generated-state-checks)

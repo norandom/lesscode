@@ -27,8 +27,11 @@ single candidate and test lead in three of five original slices.
 [Generated assertions](prototype-gate.md#generated-state-checks)
 exposed four state changes using the runnable slices. The first
 Java match belonged to a list used to prepare a queue.
+[Receiver selection](prototype-gate.md#receiver-selection) recovered
+that call in both orders. Five generated checks now catch the
+selected faults. Two Java mutation timeouts remain unresolved.
 The [remaining decision](remaining-work.md#probe-generation-decision)
-concerns the evidence needed to select the correct receiver.
+concerns which evidence may support a published binding.
 Keep the
 [planning decision](design.md#reviewed-planning-decision),
 [language limits](alignment.md#language-support-progress--2026-12-17)

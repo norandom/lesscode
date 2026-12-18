@@ -187,6 +187,13 @@ wrong receiver. Its independent client caught the fault. Only
 Python and JS produced templates on unadapted inputs. Keep the
 original five dispatch uncertainties and all installed rows open.
 
+**Receiver selection · 2026-12-18.** [R333](prototype-gate.md#receiver-selection)
+recovered the Java queue and retained the other four generated
+checks. An ordinary Rust import now yields a template. All ten
+self-assignment controls were refused. Keep the TS and Java raw
+gaps and the unresolved Java timeouts. Neither the repeated entry
+events nor the constructor spellings establish general resolution.
+
 [R309](../../../docs/research/2026-12-17/01-python-cursor.md)
 adds Python evidence only. The remaining rows retain the earlier
 [delivery review](#review-after-the-four-feasibility-groups) and

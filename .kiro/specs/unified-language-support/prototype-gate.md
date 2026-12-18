@@ -16,7 +16,9 @@ yielded a single candidate and test lead in three of five original
 slices. Five adapted paths reached local publication with supplied
 state assertions. [Generated assertions](#generated-state-checks)
 distinguished four faults. In Java the setup list hid the intended
-queue call. See the [remaining scope](remaining-work.md#probe-generation-decision).
+queue call. [Receiver selection](#receiver-selection) recovered it
+in both orders. The Java repair left two mutation timeouts. See the
+[remaining scope](remaining-work.md#probe-generation-decision).
 No installed path is qualified. Preserve the [phase rules](agent-routing.md).
 
 | Original gate question | Evidence and remaining condition |
@@ -663,9 +665,22 @@ open. Neither installed alignment nor compression follows.
 
 ## Receiver selection
 
-Group 251 · Approved for isolated evaluation on 2026-12-18.
-The [protocol](../../../docs/research/2026-12-18/uls-resolution/protocol.md)
-separates static selection, actual entry and generated protection.
+Group 251 · Revise · 2026-12-18. [R333](../../../docs/research/2026-12-18/02-receiver-selection.md)
+completed the [receiver evaluation](../../../docs/research/2026-12-18/uls-resolution/protocol.md).
+All five runnable clients detected the assigned fault. The queue
+was chosen in either Java call order. Each self-assignment control
+withheld the affected check. The original Rust guard now permits
+the ordinary import. Keep the TS and Java original gaps. Record
+constructor spelling, observed entry and dispatch uncertainty
+separately. The 27 entries inside 22 variants cannot rule out other
+targets.
+
+All five local repairs reached record and guard. Both commands
+refused stale source on each. Java still had two mutation timeouts.
+Preserve the accepted local result while withholding a stronger
+claim of completeness. The criterion trusts a separate execution.
+Review the historical receipts before assigning binding evidence.
+No installed or compression claim follows.
 
 ## Evidence to freeze before execution
 

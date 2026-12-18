@@ -5,7 +5,12 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R332 Generated checks exposed four state faults and missed the Java receiver (2026-12-18)
+## Latest · R333 The generated Java check followed the queue in both call orders (2026-12-18)
+
+The [receiver trial](2026-12-18/02-receiver-selection.md) informs the
+[gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#receiver-selection).
+
+## R332 Generated checks exposed four state faults and missed the Java receiver (2026-12-18)
 
 The [generated checks](2026-12-18/01-generated-checks.md) inform the
 [gate decision](../../.kiro/specs/unified-language-support/prototype-gate.md#generated-state-checks).

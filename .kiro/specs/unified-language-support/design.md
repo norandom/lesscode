@@ -248,6 +248,17 @@ unsupported state is a gap even if the remaining comparisons pass.
 The retained traces are examples for regression. A test-derived
 assertion does not establish a general effect model.
 
+[R333](../../../docs/research/2026-12-18/02-receiver-selection.md)
+recovered the Java operation in both call orders. Retain the source
+and span of the enclosing declaration, the tested constructor,
+the receiver writes up to the observation and the competing uses.
+Give the proposal, actual entry and verified binding separate
+statuses. Recheck a change of receiver between the operation and
+its assertion. Isolate fixture activity from the observed interval.
+A changed spelling or a matching constructor alone cannot certify
+dispatch. Include the generation plan and the origin of the trace
+when deciding what a published result can support.
+
 ### Shared observations
 
 Use source-linked records for the supported subset. Adapters preserve
@@ -721,6 +732,7 @@ The following design-specific questions remain subject to the gate.
 
 | Authority and evidence | Disposition | Affected consumers |
 | --- | --- | --- |
+| [R333](../../../docs/research/2026-12-18/02-receiver-selection.md) reached five methods but the Java step accepted two unresolved timeouts as other. | Keep 4.1 bounded to observed executions. Preserve the local verdict and withhold the stronger claim under 6.3. Never infer a resolved binding from a legacy receipt under 8.3. | Discovery, checking, evidence consumers |
 | [R332](../../../docs/research/2026-12-18/01-generated-checks.md) derived four useful checks but selected the Java fixture list and rejected an ordinary Rust import. | Keep 4.1 and 8.1 open. Establish the receiver and observation together, preserve competing calls and recheck helper scope. | Discovery, resolution, generation, publication |
 | [R331](../../../docs/research/2026-12-17/23-unseen-selection.md) reached five methods after narrowing or adapting inputs. Each state check required an extra client. | Preserve leads and actual calls separately under 3.1–4.2. A manually selected assertion cannot close 8.1. Bind the input snapshot to execution under 8.2. | Inventory, discovery, worker, publication |
 | [R330](../../../docs/research/2026-12-17/22-observer-references.md) refused captured helpers but used fixed file roles and expression templates. | Retain the controls for 4.1 and 8.2. Require independent role selection and transfer before claiming 8.1. | Discovery, planning, worker, publication |
