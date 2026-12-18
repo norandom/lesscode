@@ -1200,6 +1200,17 @@ records were refused. The producer's final console summary failed after
 writing the verified artifacts; the current installed reader and mutant
 native scope were not exercised. The feature gate remains revise.
 
+## TypeScript Inspector binding
+
+Group 297 · One emitted method binding supported · 2026-12-18.
+[R379](../../../docs/research/2026-12-18/48-typescript-inspector.md)
+ran the clean compiled original Queue test: six Mocha passes, six Inspector
+pauses in emitted `Queue.dequeue`, zero in `PriorityQueue.dequeue`.
+Loaded script hashes matched the clean build, and the barrel Queue export
+was the Queue constructor only. This binds one actual emitted test path;
+ordered effects, ordinary native receipt transfer and other paths remain
+open. The feature gate remains revise.
+
 ## Evidence to freeze before execution
 
 - Select real multi-file responsibilities with callers, tests and a

@@ -50,6 +50,11 @@ closed trials. The [observation scope](#ordinary-test-observation)
 determines which runtime claims a follow-up can evaluate. The grouped work never
 requires a confirmation per row or language.
 
+[R379](prototype-gate.md#typescript-inspector-binding) observed the clean
+emitted TypeScript Queue test: six `Queue.dequeue` pauses, no
+`PriorityQueue.dequeue` pause and exact barrel constructor identity.
+The result covers one runtime path and remains a partial B-group claim.
+
 ## Remaining evidence
 
 ### A · Scope and selection

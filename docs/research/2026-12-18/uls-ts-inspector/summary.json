@@ -1,0 +1,30 @@
+{
+  "barrel_export": {
+    "priority": false,
+    "queue": true
+  },
+  "date_utc": "2026-12-18T14:30:06Z",
+  "limits": [
+    "one emitted Queue test path",
+    "no native adapter integration",
+    "no effect-order or five-language qualification"
+  ],
+  "loaded_emitted_hashes": {
+    "PriorityQueue": "f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3",
+    "Queue": "62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0"
+  },
+  "priority_queue_pauses": 0,
+  "queue_pauses": 6,
+  "source_and_emitted_hashes": {
+    "dist/lib/PriorityQueue.js": "f4ef4dfd1ca931fa14ba9277f9a646bb921c2fad2344b08a744524e104a01fc3",
+    "dist/lib/Queue.js": "62c73b08c53a56f352a74853e893823223da57da8158976e9d96b4ff068f9bd0",
+    "dist/lib/index.js": "b561c21151bad8866b202ecf2df45b7349d3ef147aecf210d19bb310da02686d",
+    "dist/test/queueTest.js": "c136d9705688d2f908647b0a8865dbed2954ef6f16181b045e4eba90f33df61a",
+    "src/lib/PriorityQueue.ts": "62bcf790e323014f457300bd06b190d477241ac62af611820951b98fef3cd777",
+    "src/lib/Queue.ts": "d648a4f053e27f189b55a1ae92415dd7f389de868baedc128dc6817ffd4d6976",
+    "src/lib/index.ts": "18f6c342ec3007caa01991bde554c8c8eeac262d0ac71b93301fea9e06efe372",
+    "src/test/queueTest.ts": "65c48c1f98cb561f8aadbd2183fa10cb7a06698583b10f81df4c985ceab7f107"
+  },
+  "status": "bounded-pass",
+  "test_passes": 6
+}

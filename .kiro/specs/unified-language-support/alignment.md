@@ -1,5 +1,7 @@
 # Current capabilities and proposed alignment
 
+[R379](../../../docs/research/2026-12-18/48-typescript-inspector.md) binds one clean emitted TypeScript Queue test path; the five-language gate remains revise.
+
 This gap analysis accompanies the [approved requirements](requirements.md).
 The [inventory](../../../docs/research/2026-12-16/09-language-support-inventory.md)
 records the source revision, CLI probes and evidence limits. There is

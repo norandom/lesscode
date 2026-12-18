@@ -1,5 +1,7 @@
 # Unified language support validation
 
+[R379](../../../docs/research/2026-12-18/48-typescript-inspector.md) binds one clean emitted TypeScript Queue test path; the five-language gate remains revise.
+
 ## Rust dual role
 
 **Group 279 · Bounded role-set prototype supported · 2026-12-18.**
