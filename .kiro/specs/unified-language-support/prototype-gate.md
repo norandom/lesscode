@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-349](../../../docs/research/2026-12-19/uls-dispatch/protocol.md)
+requires the same conditional use and unchanged project in both executions.
+Keep the counterexample independent from the sampled dispatch.
+
 [R418](../../../docs/research/2026-12-19/03-direct-effects.md)
 tested [H-ULS-348](../../../docs/research/2026-12-19/uls-direct-effects/protocol.md).
 All five direct 2.1 controls distinguished the observed pre-error write
