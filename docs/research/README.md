@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R415 Production reader parity and unsupported research history (2026-12-18)
+## Latest · R416 Native selection and missing state (2026-12-19)
+
+[R416](2026-12-19/01-native-producer.md) observed both original projects,
+retained unresolved providers and refused missing effects in the command.
+[Group B](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+can proceed within the demonstrated bounds.
+
+## R415 Production reader parity and unsupported research history (2026-12-18)
 
 [R415](2026-12-18/84-production-readers.md) verified unchanged production
 results in 312 pairs. Both binaries rejected the research declaration.

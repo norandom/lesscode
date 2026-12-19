@@ -4,14 +4,14 @@
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
-Groups B–D remain **blocked** by their entry checks.
+Group B has a [bounded proceed](prototype-gate.md#production-group-gates) for reviewed selection and observation. C and D remain **blocked**.
 
 ## Decision and dependencies
 
 | Group | Entry evidence required in addition to plan approval | Outcome to verify together |
 | --- | --- | --- |
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
-| 2 · B · Blocked | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
+| 2 · B · Proceed | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Blocked | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
 | 4 · D · Blocked | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
 
@@ -51,7 +51,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Discovery, Selection, Workflow_
     - _Requirements: 2.3, 2.5, 3.1, 3.2, 3.3, 3.4_
 
-- [ ] 2. B · Resolve calls and observe effects · BLOCKED
+- [ ] 2. B · Resolve calls and observe effects · PROCEED
   - [ ] 2.1 Trace the selected use through its actual caller and test
     - In the shared binding records and five adapter resolvers, retain the use, declaration, alternatives, receiver, configuration and reasons for each exclusion. Keep name counts, resolved definitions and observed calls separate.
     - Verify a direct cross-file call with a same-named alternative and the relevant test in each language. Reverse declaration order, change a receiver and shadow an observer helper. Require the justified choice or a located gap.

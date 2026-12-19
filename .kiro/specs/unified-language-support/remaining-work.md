@@ -5,10 +5,10 @@ architecture, baseline and acceptance matrix for these A–D items.
 
 **One assignment · Four groups · Nine open work items · 44 approved criteria**
 
-**Current work, 2026-12-18.** The owner approved the architecture.
+**Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
 parents. [Group A](verification/group-a.md) is complete on local main.
-B–D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+B is open within R416 bounds. C and D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
 entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)

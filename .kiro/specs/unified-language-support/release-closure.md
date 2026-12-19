@@ -4,13 +4,14 @@
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
-local main. Three of twelve child tasks are complete. The other nine
-remain blocked by evidence gates. All five languages now have structural
+local main. Three of twelve child tasks are complete. B is open within
+[R416](../../../docs/research/2026-12-19/01-native-producer.md)'s bounds.
+C and D remain blocked. All five languages now have structural
 drivers in source. No installed path has passed the full release minimum.
 
-**Remaining decision.** No further task approval is pending. The next
-technical gate is B. Require the selected producer to preserve alternative
-providers and refuse a missing effect even when the test passes.
+**Remaining decision.** No further task approval is pending. B now needs
+production verification of direct resolution, ordered observations and
+refusal on unresolved effects across all five languages.
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.
 [R414](../../../docs/research/2026-12-18/83-native-protection.md) verified
