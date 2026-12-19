@@ -143,7 +143,7 @@ after that, less code for the same behaviour.
 The matrix below describes the **source tree**. Release 2.5.1 has four
 packs and Python discovery. Check the installed version before using
 [reviewed discovery](docs/driver.md#reviewed-discovery) or the new
-[observed step](docs/steps.md#reviewed-observations). The [3.0.0 candidate](docs/releases/3.0.0.md)
+[observed step](docs/steps.md#reviewed-observations). [Release 3.0.0](docs/releases/3.0.0.md)
 includes five structural packs. For a known test call, use
 [caller selection](docs/driver.md#start-from-a-reviewed-test-call)
 to check the receiver and related sources on both revisions. Qualification of the shared workflow is

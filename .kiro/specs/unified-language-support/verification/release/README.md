@@ -1,10 +1,12 @@
 # Release review · Lesscode 3.0.0 · 2026-12-19
 
-**Recommendation** — Tag [827a1b28](https://github.com/norandom/lesscode/commit/827a1b289da6689e3ac4d10afdf2c53a2de7d696)
-as v3.0.0 after the owner accepts this review. All 15 tasks and
-[44 criteria](../../release-closure.md#complete-criteria-coverage)
-are covered. Publication is a separate decision. This evidence follows
-the measured commit on main. Changing that commit requires new evidence.
+**Published** — The owner approved [v3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0) at
+[827a1b28](https://github.com/norandom/lesscode/commit/827a1b289da6689e3ac4d10afdf2c53a2de7d696)
+after the [qualification review](https://github.com/norandom/lesscode/commit/3e92cea044c5673633140de327dd1d978994e856).
+The [signed publication](https://github.com/norandom/lesscode/actions/runs/50545670489)
+and [download checks](../../../../task_368_handover.md) passed. All 15 tasks
+and [44 criteria](../../release-closure.md#complete-criteria-coverage) are covered.
+These results apply to the tagged commit.
 
 ## Five original projects
 

@@ -4,7 +4,7 @@
 
 **2026-12-19 · All five production groups complete.** The
 [combined rehearsal](verification/release/README.md) passed for
-827a1b28. Publication awaits the separate owner decision. The dated
+827a1b28. The owner approved [v3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0) and publication passed. The dated
 limitations and superseded trial results below remain part of the record.
 
 ### Earlier decisions

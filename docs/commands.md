@@ -69,7 +69,7 @@ Build those separately if needed. The released CLI does not include them.
 
 ## Discovery and measurement
 
-These tables cover the **3.0.0 candidate**. Release 2.5.1 supports only the Python form of discovery. Prefix each core command with `lesscode-core`.
+These tables cover [Lesscode 3.0.0](releases/3.0.0.md). Release 2.5.1 supports only the Python form of discovery. Prefix each core command with `lesscode-core`.
 Use `lesscode-core --version` to check the binary and append `--help` to any core command or group
 for arguments. For example, `lesscode-core help step protect` lists the two protection commands.
 

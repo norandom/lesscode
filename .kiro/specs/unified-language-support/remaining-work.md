@@ -27,7 +27,7 @@ requires an independently pinned Git review for the new contract.
 **Current work, 2026-12-19.** The owner approved the [task plan](tasks.md).
 [Group A](verification/group-a.md) and [Group B](verification/group-b.md)
 passed their bounded checks. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
-migration and toolchain isolation. All 15 tasks passed. The owner release decision is pending.
+migration and toolchain isolation. All 15 tasks passed. The owner approved [v3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0), published from 827a1b28.
 See [combined evidence](prototype-gate.md#evidence-after-plan-approval).
 [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the

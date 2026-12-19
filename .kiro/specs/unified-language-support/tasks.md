@@ -5,7 +5,7 @@
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
 Group B passed [bounded binding and observation verification](verification/group-b.md). [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
-migration and toolchain isolation. All 15 tasks passed. The owner release decision is pending.
+migration and toolchain isolation. All 15 tasks passed. The owner approved [v3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0), published from 827a1b28.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
 [Approved corrective group](qualification-amendment.md) · 2026-12-19

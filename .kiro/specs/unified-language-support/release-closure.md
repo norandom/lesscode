@@ -5,7 +5,7 @@ The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 and all 15 tasks have passed. The [release review](verification/release/README.md)
 covers the five installed paths, integrated crossing, reader parity,
-platforms, cost and limits. The owner decision on v3.0.0 at 827a1b28 is pending.
+platforms, cost and limits. The owner approved [v3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0) at 827a1b28. [Publication and verification](../../task_368_handover.md) passed.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
 [Approved corrective group](qualification-amendment.md) · 2026-12-19
@@ -152,7 +152,7 @@ The table maps each approved requirement to its verified release evidence.
 | 6 · Compare and repair (6.1–6.5) | Clean/equivalent/fault/repair controls, required solver routing and bounded claims without a model | [C](verification/group-c.md) and D verified publication and fresh replay. Hosted SG56 preserved 20 refusals. |
 | 7 · Actual crossing (7.1–7.3) | Both JS/TS endpoints and transformations under one review; integrated fault and missing-endpoint refusal | D repeated all ten [crossing checks](verification/release/crossing.json.xz) and four dirty refusals. |
 | 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | C and D verified partial refusal, [migration](verification/release/migration.json), current selection, guidance and toolchain isolation. |
-| 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | [4.3](verification/release/README.md) passed for five original responsibilities. Publication awaits owner approval. |
+| 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | [4.3](verification/release/README.md) passed for five original responsibilities. The [signed release](https://github.com/norandom/lesscode/releases/tag/v3.0.0) is published. |
 
 ## Architecture review package · current decision
 
