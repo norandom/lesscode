@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R423 Isolated runner and receipt identity (2026-12-19)
+## Latest · R424 Exact mutation receipts (2026-12-19)
+
+[R424](2026-12-19/09-artifact-identity.md) verified both protected
+repairs and all 44 adverse reader cases. The Linux package preserved
+SG56 and the 312 legacy comparisons matched.
+[C may proceed](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+within those bounds.
+
+## R423 Isolated runner and receipt identity (2026-12-19)
 
 [R423](2026-12-19/08-runner-adapter.md) preserved both original
 decisions and matched 312 legacy checks. Three mutation digests drifted,

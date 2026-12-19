@@ -4,7 +4,7 @@
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
-Group B passed [bounded binding and observation verification](verification/group-b.md). C and D remain **blocked**.
+Group B passed [bounded binding and observation verification](verification/group-b.md). [R424](../../../docs/research/2026-12-19/09-artifact-identity.md) opens C within its demonstrated bounds. D remains **blocked**.
 
 ## Decision and dependencies
 
@@ -12,7 +12,7 @@ Group B passed [bounded binding and observation verification](verification/group
 | --- | --- | --- |
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
 | 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
-| 3 · C · Blocked | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
+| 3 · C · Proceed | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
 | 4 · D · Blocked | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
 
 Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
@@ -72,7 +72,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Resolution, Observation_
     - _Requirements: 4.2, 5.3, 9.7_
 
-- [ ] 3. C · Refuse, repair and publish · BLOCKED
+- [ ] 3. C · Refuse, repair and publish · PROCEED
   - [ ] 3.1 Run isolated checks against an independent oracle
     - In declarations, component planning, obligations and check, reconstruct required checks from active review. Select a fresh attempt before fallible work. Execute both revisions in isolated copies with the same recorded inputs, declared project tests, applicable mutations and independent concrete reference.
     - Check actual worker and test entry, loaded artifacts and effects. Verify repeated clean results, equivalent changes, missing outputs, timeouts, altered tool identities and an interrupted retry. Keep an inspectable partial check with open obligations and preserve any confirmed difference.

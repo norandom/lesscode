@@ -23,14 +23,17 @@ R365 supported the architecture decision for the demonstrated scope.
 **Revise · 2026-12-18.** The [phase record](spec.json) records owner
 approval of requirements, architecture and the [grouped plan](tasks.md).
 Group A passed [structural verification](verification/group-a.md).
-On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. [B verification](verification/group-b.md) then passed for the closed contracts. C and D remain blocked.
+On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. [B verification](verification/group-b.md) then passed for the closed contracts. C may proceed within R424 bounds. D remains blocked.
 The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
 [H-ULS-355](../../../docs/research/2026-12-19/uls-artifact-identity/protocol.md)
-tests exact mutation bytes under compact references and two additional
-substitutions on the original pair. C remains blocked pending the combined result.
+closed with [R424](../../../docs/research/2026-12-19/09-artifact-identity.md). Proceed for C on reviewed isolated runner
+observations, protected repairs, exact mutation bytes, compact typed
+references, private attempt selection and complete-only publication.
+Both original projects, all 312 reader pairs and the same-source Linux
+Dagger checks passed. No fixture identities or commands in production.
 
 [R423](../../../docs/research/2026-12-19/08-runner-adapter.md) closed
 [H-ULS-354](../../../docs/research/2026-12-19/uls-runner-adapter/protocol.md).
@@ -222,7 +225,7 @@ mechanism change. Keep the feature and release decisions separate.
 | --- | --- | --- |
 | A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
 | B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
-| C | Blocked | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
+| C | Proceed within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
 | D | Blocked | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 
 Research can exercise these checks in disposable copies. An individual

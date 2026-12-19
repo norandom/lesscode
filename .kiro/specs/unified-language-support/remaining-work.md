@@ -10,11 +10,11 @@ The approved [task plan](tasks.md) maps these twelve items to four
 parents. [Group A](verification/group-a.md) is complete on main.
 [R423](../../../docs/research/2026-12-19/08-runner-adapter.md) verified the in-process
 runner on both original projects. Require exact mutation artifact
-identity, valid costs and installed parity together before opening C.
+identity, valid costs and installed parity together for C entry. R424 met those conditions.
 [R422](../../../docs/research/2026-12-19/07-installed-routing.md) stopped the disposable
 C integration. Preserve versioned review, partial refusal and solver
 compatibility when testing a replacement inside the existing runner.
-[Group B](verification/group-b.md) passed for direct calls and closed observation contracts. C and D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+[Group B](verification/group-b.md) passed for direct calls and closed observation contracts. [R424](../../../docs/research/2026-12-19/09-artifact-identity.md) opens C for the reviewed shared runner with byte-preserving evidence. D remains blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
 entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)

@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T12:13:42+01:00",
+  "updated_at": "2026-12-19T12:44:24+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -47,16 +47,17 @@
     "status": "revise",
     "file": "prototype-gate.md",
     "blocked_groups": [
-      "C",
       "D"
     ],
-    "proceed_groups": [],
+    "proceed_groups": [
+      "C"
+    ],
     "completed_groups": [
       "A",
       "B"
     ]
   },
-  "ready_for_implementation": false,
+  "ready_for_implementation": true,
   "dependency_approval": {
     "date": "2026-12-18",
     "authority": "Owner selected “Approve the pinned grammar for Group A production work” following R412",

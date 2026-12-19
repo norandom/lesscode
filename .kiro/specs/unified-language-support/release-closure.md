@@ -7,7 +7,7 @@ remains at `revise`. [Group A](verification/group-a.md) is complete on
 main. [Group B](verification/group-b.md) is complete for the reviewed
 direct binding and observation controls. Six of twelve child tasks
 are complete.
-C and D remain blocked. All five languages now have structural
+C may proceed within R424 bounds. D remains blocked. All five languages now have structural
 drivers in source. No installed path has passed the full release minimum.
 
 **Remaining gate.** No further task approval is pending. C needs an
@@ -29,6 +29,8 @@ tests and formatting. It is excluded from production.
 [R423](../../../docs/research/2026-12-19/08-runner-adapter.md) restored both architecture checks
 and verified the local workflow. Three digests drifted, four budget
 tests failed and the installed run was blocked before execution.
+[R424](../../../docs/research/2026-12-19/09-artifact-identity.md) verified both projects, exact bytes and all installed Linux
+controls on one disposable candidate. This opens C production.
 D requires a capable reader,
 the integrated crossing and qualification of the exact release.
 [R415](../../../docs/research/2026-12-18/84-production-readers.md) found
@@ -162,7 +164,7 @@ release qualification remain open.
 | --- | --- | --- |
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
-| C · Ordinary decision | R423 proved local decisions and preserved the shared driver. R422 alone passed installed solver controls. | **Blocked** pending exact artifact identity, whole-file limits and installed checks on one candidate. |
+| C · Ordinary decision | R424 matched 312 legacy decisions, all 44 adverse reader cases and 20 SG56 refusals. | **Proceed** for the demonstrated shared runner and selection mechanism. Adapt without lab-specific inputs. |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
 
 The selected compact shape, complete-only publication and full
@@ -192,7 +194,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. A and B are complete for their tested bounds. C and D remain blocked.
+   the reviewed package and scope. A and B are complete for their tested bounds. C may proceed within R424 bounds. D remains blocked.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.
