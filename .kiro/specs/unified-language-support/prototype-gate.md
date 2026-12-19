@@ -28,6 +28,11 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-346](../../../docs/research/2026-12-19/uls-native-producer/protocol.md)
+tests whether native selection can keep unresolved providers and
+refuse missing effects inside the actual run on both distributions.
+Group B remains blocked pending the result.
+
 [R415](../../../docs/research/2026-12-18/84-production-readers.md)
 tested [H-ULS-344](../../../docs/research/2026-12-18/uls-group-a-readers/protocol.md)
 on all 30 archived research publications. Production before and after A
