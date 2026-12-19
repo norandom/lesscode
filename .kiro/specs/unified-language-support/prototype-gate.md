@@ -23,7 +23,7 @@ R365 supported the architecture decision for the demonstrated scope.
 **Revise · 2026-12-18.** The [phase record](spec.json) records owner
 approval of requirements, architecture and the [grouped plan](tasks.md).
 Group A passed [structural verification](verification/group-a.md).
-On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. C and D remain blocked.
+On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. [B verification](verification/group-b.md) then passed for the closed contracts. C and D remain blocked.
 The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
@@ -188,7 +188,7 @@ mechanism change. Keep the feature and release decisions separate.
 | Group | Current state | Required evidence to enter production |
 | --- | --- | --- |
 | A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
-| B | Proceed within R416 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
+| B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
 | C | Blocked | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
 | D | Blocked | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 

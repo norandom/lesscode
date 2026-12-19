@@ -3,12 +3,12 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · Seven open work items · 44 approved criteria**
+**One assignment · Four groups · Six open work items · 44 approved criteria**
 
 **Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
 parents. [Group A](verification/group-a.md) is complete on local main.
-[Direct binding](verification/group-b.md) is verified within its bounds. B continues with observations. C and D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
+[Group B](verification/group-b.md) passed for direct calls and closed observation contracts. C and D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for
 entry decisions. See [R405–R412](prototype-gate.md#evidence-after-plan-approval)

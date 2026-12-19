@@ -95,6 +95,7 @@ pub struct Observation<'a> {
     pub plan: &'a Plan,
     pub events: Vec<Event>,
     pub gaps: Vec<Gap>,
+    pub affected: BTreeMap<String, Vec<String>>,
 }
 
 fn digest(s: &str) -> bool {
@@ -236,13 +237,13 @@ impl Observation<'_> {
     }
 
     fn gap(&mut self, required: &str, reason: &str) {
+        let site = if required == "load" && self.plan.resolved.is_none() {
+            &self.plan.call
+        } else {
+            self.plan.locations.get(required).unwrap_or(&self.plan.call)
+        };
         self.gaps.push(Gap {
-            site: self
-                .plan
-                .locations
-                .get(required)
-                .unwrap_or(&self.plan.call)
-                .clone(),
+            site: site.clone(),
             required: required.into(),
             reason: reason.into(),
         })
@@ -287,13 +288,31 @@ pub fn derive<'a>(plan: &'a Plan, w: &Worker) -> Observation<'a> {
         plan,
         events: vec![],
         gaps: plan.unsupported.clone(),
+        affected: BTreeMap::new(),
     };
     if let Err(e) = result.collect(w) {
         result.gap("entry", e);
     }
+    result.affected = result.dependencies();
     result
 }
 
+impl Observation<'_> {
+    /// A missing prerequisite taints the rest of this operation only.
+    /// Input and earlier events stay available for diagnosis.
+    fn dependencies(&self) -> BTreeMap<String, Vec<String>> {
+        let Ok(keys) = self.plan.required() else {
+            return BTreeMap::from([("entry".into(), vec![self.plan.operation.clone()])]);
+        };
+        let mut result = BTreeMap::new();
+        for gap in &self.gaps {
+            let from = keys.iter().position(|k| *k == gap.required).unwrap_or(0);
+            let affected = keys[from..].iter().map(|s| s.to_string()).collect();
+            result.insert(gap.required.clone(), affected);
+        }
+        result
+    }
+}
 #[cfg(test)]
 pub(crate) fn unsupported_cases() -> [(&'static str, &'static [&'static str]); 5] {
     [

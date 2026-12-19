@@ -153,3 +153,9 @@ id = "uls-observation"
 requirements = ["unified-language-support/requirements.md: 4.3 through 4.7, 5.1, 5.2, 5.4, 9.6"]
 scope = "Verified caller states and ordered project effects; Independent replay of direct observation arms"
 test_paths = ["native/src/step/effect_replay.rs", "native/adapters/fixtures/direct-effects.json"]
+
+[[capabilities]]
+id = "uls-dispatch"
+requirements = ["unified-language-support/requirements.md: 4.2, 5.3, 9.7"]
+scope = "Unresolved dispatch, dependent effects and preservation of independent decisions"
+test_paths = ["native/src/step/effect_replay.rs", "native/adapters/fixtures/conditional-effects.json"]

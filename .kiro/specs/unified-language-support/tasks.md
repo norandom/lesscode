@@ -4,14 +4,14 @@
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
-Group B has a [bounded proceed](prototype-gate.md#production-group-gates) for reviewed selection and observation. C and D remain **blocked**.
+Group B passed [bounded binding and observation verification](verification/group-b.md). C and D remain **blocked**.
 
 ## Decision and dependencies
 
 | Group | Entry evidence required in addition to plan approval | Outcome to verify together |
 | --- | --- | --- |
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
-| 2 · B · Proceed | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
+| 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Blocked | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
 | 4 · D · Blocked | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
 
@@ -51,7 +51,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Discovery, Selection, Workflow_
     - _Requirements: 2.3, 2.5, 3.1, 3.2, 3.3, 3.4_
 
-- [ ] 2. B · Resolve calls and observe effects · PROCEED
+- [x] 2. B · Resolve calls and observe effects · COMPLETE
   - [x] 2.1 Trace the selected use through its actual caller and test
     - In the shared binding records and five adapter resolvers, retain the use, declaration, alternatives, receiver, configuration and reasons for each exclusion. Keep name counts, resolved definitions and observed calls separate.
     - Verify a direct cross-file call with a same-named alternative and the relevant test in each language. Reverse declaration order, change a receiver and shadow an observer helper. Require the justified choice or a located gap.
@@ -65,7 +65,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Resolution, Observation_
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.4, 9.6_
-  - [ ] 2.3 Withhold conclusions that depend on unresolved effects
+  - [x] 2.3 Withhold conclusions that depend on unresolved effects
     - Propagate gaps from each adapter to dependent observations with source locations and alternatives. Retain a confirmed difference and unrelated valid results even when another check is incomplete.
     - For each target demonstrate two feasible providers with divergent public outcomes while observing just one. Require both alternatives and refusal of a complete verdict. Remove an event or its ordering evidence and check that no default replaces it.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

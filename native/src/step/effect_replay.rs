@@ -68,6 +68,36 @@ pub fn compare<'a>(a: &'a Plan, left: &Worker, b: &'a Plan, right: &Worker) -> C
     }
 }
 
+/// Retain per-operation evidence even when a sibling could not be verified.
+#[derive(Debug, Serialize)]
+pub struct Review<'a> {
+    pub comparisons: Vec<Comparison<'a>>,
+    pub differences: Vec<usize>,
+    pub incomplete: Vec<usize>,
+}
+impl Review<'_> {
+    pub fn agrees(&self) -> bool {
+        !self.comparisons.is_empty() && self.comparisons.iter().all(Comparison::agrees)
+    }
+}
+pub fn review(comparisons: Vec<Comparison<'_>>) -> Review<'_> {
+    let mut differences = vec![];
+    let mut incomplete = vec![];
+    for (i, pair) in comparisons.iter().enumerate() {
+        if pair.issue.is_some() || !pair.original.gaps.is_empty() || !pair.candidate.gaps.is_empty()
+        {
+            incomplete.push(i);
+        }
+        if pair.first_difference.is_some() {
+            differences.push(i);
+        }
+    }
+    Review {
+        comparisons,
+        differences,
+        incomplete,
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -229,5 +259,79 @@ mod tests {
             let changed = compare(&unresolved, &a.worker(), &c.plan, &c.worker());
             assert!(changed.first_difference.is_some() && !changed.original.gaps.is_empty());
         }
+    }
+
+    #[test]
+    fn one_sample_cannot_resolve_conditional_dispatch() {
+        let text = include_str!("../../adapters/fixtures/conditional-effects.json");
+        let records: BTreeMap<String, BTreeMap<String, Capture>> =
+            serde_json::from_str(text).unwrap();
+        assert_eq!(records.len(), 5);
+        for (lang, arms) in records {
+            let a = &arms["sample"];
+            let b = &arms["again"];
+            let c = &arms["other"];
+            let repeated = compare(&a.plan, &a.worker(), &b.plan, &b.worker());
+            assert!(
+                !repeated.agrees()
+                    && repeated.issue.is_none()
+                    && repeated.first_difference.is_none()
+            );
+            for result in [&repeated.original, &repeated.candidate] {
+                assert_eq!(result.gaps.len(), 1, "{lang} {result:?}");
+                assert_eq!(result.gaps[0].required, "load");
+                assert_eq!(result.gaps[0].site, result.plan.call);
+                let affected = &result.affected;
+                assert!(affected["load"].iter().any(|k| k == "read"));
+                assert!(!affected["load"].iter().any(|k| k == "before"));
+                assert!(result.events.iter().any(|e| e.effect == Effect::Read(1)));
+                assert!(result.plan.alternatives.contains(&a.plan.definition));
+                assert!(result.plan.alternatives.contains(&c.plan.definition));
+            }
+            assert_eq!(a.plan.call, c.plan.call);
+            assert_ne!(a.plan.inputs.snapshot, c.plan.inputs.snapshot);
+            fn sources(p: &Plan) -> BTreeMap<&str, &str> {
+                p.inputs
+                    .artifacts
+                    .iter()
+                    .filter(|(k, _)| k.starts_with("src/"))
+                    .map(|(k, v)| (k.as_str(), v.as_str()))
+                    .collect()
+            }
+            assert_eq!(sources(&a.plan), sources(&c.plan));
+            assert_ne!(a.plan.definition, c.plan.definition);
+            let other = derive(&c.plan, &c.worker());
+            assert!(other.events.iter().any(|e| e.effect == Effect::Read(0)));
+            assert_eq!(other.gaps.len(), 1);
+        }
+    }
+
+    #[test]
+    fn unrelated_checks_keep_their_own_decisions() {
+        assert!(!review(vec![]).agrees());
+        let cases = corpus();
+        let mut pairs = Vec::new();
+        for group in cases.values() {
+            let a = &group["base"];
+            let b = &group["repeat"];
+            let c = &group["omit"];
+            let d = &group["equal"];
+            pairs.push(compare(&a.plan, &a.worker(), &b.plan, &b.worker()));
+            pairs.push(compare(&a.plan, &a.worker(), &c.plan, &c.worker()));
+            pairs.push(compare(
+                &a.plan,
+                &a.worker(),
+                &d.plan,
+                &Worker {
+                    events: "",
+                    ..d.worker()
+                },
+            ));
+        }
+        let result = review(pairs);
+        assert!(!result.agrees());
+        assert_eq!(result.differences, [1, 4, 7, 10, 13]);
+        assert_eq!(result.incomplete, [2, 5, 8, 11, 14]);
+        assert!(result.comparisons.iter().step_by(3).all(Comparison::agrees));
     }
 }

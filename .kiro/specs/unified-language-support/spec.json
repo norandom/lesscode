@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T10:16:00+01:00",
+  "updated_at": "2026-12-19T10:20:03+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -50,14 +50,13 @@
       "C",
       "D"
     ],
-    "proceed_groups": [
-      "B"
-    ],
+    "proceed_groups": [],
     "completed_groups": [
-      "A"
+      "A",
+      "B"
     ]
   },
-  "ready_for_implementation": true,
+  "ready_for_implementation": false,
   "dependency_approval": {
     "date": "2026-12-18",
     "authority": "Owner selected “Approve the pinned grammar for Group A production work” following R412",
@@ -65,6 +64,7 @@
     "candidate": "fee0dd31fffb0dffd85de1075942096223571aad"
   },
   "implementation_evidence": {
-    "A": "verification/group-a.md"
+    "A": "verification/group-a.md",
+    "B": "verification/group-b.md"
   }
 }

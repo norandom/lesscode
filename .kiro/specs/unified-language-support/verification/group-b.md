@@ -41,8 +41,8 @@ The local archive ~/.cache/lesscode/uls-binding-347-evidence retains
 38,908 KiB of logs, CLI matrix, evaluator and receipts. See the
 [cleanup record](../../../task_345_handover.md). No runtime dependency
 change. The shared producer in [R416](../../../../docs/research/2026-12-19/01-native-producer.md)
-was a feasibility result. The public pre-error state contrast and
-unresolved effect checks in 2.2–2.3 still require production evidence.
+was a feasibility result. The next two sections cover the production
+checks for the pre-error state contrast and unresolved effects.
 
 ## 2.2 Ordered observation · 2026-12-19
 
@@ -88,3 +88,29 @@ denied, 336 focused tests and separate doctests (zero) passed. The
 whole-file receipt has seven existing dispositions and no failures.
 Replay lives in a separate portable step module because the existing
 threshold replay is restricted to Linux x86-64.
+
+## 2.3 Unresolved effects and combined result · 2026-12-19
+
+[R419](../../../../docs/research/2026-12-19/04-conditional-dispatch.md)
+ran 15 project tests on unchanged source and test bytes. The
+[replay fixture](../../../../native/adapters/fixtures/conditional-effects.json)
+retains separate snapshots for the two repeats and the other provider.
+On each language, one observed provider leaves both choices at the call
+site. The load gap affects the later read. Earlier input remains visible.
+The alternate run confirms the read can differ. The aggregate review
+test preserves five agreements and five differences alongside five
+incomplete cases. Empty evidence cannot agree. Event removal and order
+controls run with the direct cases.
+
+Inline review, formatting, Clippy with warnings denied, 338 focused
+nextest cases and zero doctests passed in the same Linux toolchain.
+The [final receipt](2.3-budgets.json.xz) covers 166 files, 159 within
+budget and seven existing dispositions. No exceedances or missing or
+unlisted files. Native source including tests added 1,335 lines and
+removed five against 993382ed. No new dependencies in B.
+
+B passes for these closed contracts. The five larger project sites in
+[R417](../../../../docs/research/2026-12-19/02-equal-error-comparison.md)
+remain unresolved. Reviewed project logs and static selection cannot
+by themselves qualify installed behavior or authorize publication.
+C still needs fresh ordinary checks, refusal, repair and both readers.
