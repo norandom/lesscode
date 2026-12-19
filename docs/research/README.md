@@ -5,7 +5,17 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R426 Compensating requests and migration (2026-12-19)
+## Latest · R427–428 Portable attempts and reviewed pairs (2026-12-19)
+
+[R427](2026-12-19/12-portable-replay.md) verified five nested
+publication histories and 312 migration pairs. Its combined compiler
+call timed out. [R428](2026-12-19/13-endpoint-pair.md) verified a
+prebuilt pair against the earlier full manifest, rejected three
+substitutions and reproduced all 20 real traces.
+[D](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+still requires the scanner verdict, SG56 and hosted results.
+
+## R426 Compensating requests and migration (2026-12-19)
 
 [R426](2026-12-19/11-integrated-candidate.md) detected all four
 changed requests under equal downstream results. Five interface

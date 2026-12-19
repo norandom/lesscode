@@ -28,6 +28,16 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[R427](../../../docs/research/2026-12-19/12-portable-replay.md)
+verified short local paths under a long root on all five fixtures and
+matched the historical comparison on the f4a083b1 native tree. Its
+combined compiler invocation timed out. [R428](../../../docs/research/2026-12-19/13-endpoint-pair.md)
+reproduced the exact prebuilt pair from the three successful builds
+and verified 20 real traces and three substitution refusals under
+one new operator pin. This supports a reviewed prebuilt boundary
+only. Retain the clean-build timeout, runtime limitations and
+separate installed and hosted conditions. D remains blocked.
+
 [R426](../../../docs/research/2026-12-19/11-integrated-candidate.md)
 tested 8164a645 against the original uuid crossing under an
 independently reviewed Git policy. Its external join caught all four
