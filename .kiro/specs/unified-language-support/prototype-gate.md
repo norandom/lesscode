@@ -31,9 +31,12 @@ The full feature and release remain at `revise`.
 [H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md)
 freezes the separate installed solver and override compatibility check.
 
-[H-ULS-352](../../../docs/research/2026-12-19/uls-review-version/protocol.md)
-tests whether authority can be selected by an explicit review version
-without changing legacy solver decisions. Production remains blocked.
+[R421](../../../docs/research/2026-12-19/06-review-version.md)
+tested [H-ULS-352](../../../docs/research/2026-12-19/uls-review-version/protocol.md).
+Both original projects passed partial refusal and complete local
+publication with explicit review version selection. All 312 historical
+production decisions matched. Eighteen focused tests lacked an example.
+Keep C blocked pending the installed package assessment.
 
 [R420](../../../docs/research/2026-12-19/05-selected-publication.md)
 closed [H-ULS-351](../../../docs/research/2026-12-19/uls-selected-publication/protocol.md)

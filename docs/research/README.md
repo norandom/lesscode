@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R420 Selected publication (2026-12-19)
+## Latest · R421 Explicit review version (2026-12-19)
+
+[R421](2026-12-19/06-review-version.md) demonstrated complete and
+partial local decisions on both original projects with versioned
+review and matched 312 old decisions. [C](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+still requires the installed controls.
+
+## R420 Selected publication (2026-12-19)
 
 [R420](2026-12-19/05-selected-publication.md) published both protected
 repairs locally. The [C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)

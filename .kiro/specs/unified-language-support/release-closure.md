@@ -21,8 +21,9 @@ both ordinary mutation runs to fresh worker output.
 the two protected repairs externally. [R420](../../../docs/research/2026-12-19/05-selected-publication.md)
 linked both histories inside a disposable native check. Both complete
 repairs reached record and guard, but only JavaScript demonstrated
-the partial policy. C still needs the Python controls and evidence
-that version dispatch preserves existing solver and legacy decisions.
+the partial policy. [R421](../../../docs/research/2026-12-19/06-review-version.md) then
+verified both partial paths under explicit review versions, matched all
+312 legacy outcomes and left the installed solver assessment open.
 D requires a capable reader,
 the integrated crossing and qualification of the exact release.
 [R415](../../../docs/research/2026-12-18/84-production-readers.md) found
