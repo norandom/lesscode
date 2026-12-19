@@ -28,6 +28,11 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-347](../../../docs/research/2026-12-19/uls-state-comparison/protocol.md)
+tests direct reuse of the production binding rules on R300 and a single
+comparison for the six equal-error witnesses. Preserve unresolved calls
+and missing worker evidence separately.
+
 [R416](../../../docs/research/2026-12-19/01-native-producer.md)
 verified [H-ULS-346](../../../docs/research/2026-12-19/uls-native-producer/protocol.md)
 on the original Python and JavaScript callers and their protected inputs.
