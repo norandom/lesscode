@@ -28,8 +28,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md)
-freezes the separate installed solver and override compatibility check.
+[R422](../../../docs/research/2026-12-19/07-installed-routing.md) closed
+[H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md).
+The installed solver and override controls passed. Stop this fixture
+integration. Four budget tests, two architecture tests and formatting
+failed. Keep C blocked. Any replacement must retain the adapter and
+runner boundaries and pass the combined checks without raising limits.
 
 [R421](../../../docs/research/2026-12-19/06-review-version.md)
 tested [H-ULS-352](../../../docs/research/2026-12-19/uls-review-version/protocol.md).

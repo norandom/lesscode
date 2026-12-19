@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R421 Explicit review version (2026-12-19)
+## Latest · R422 Installed solver and concrete override (2026-12-19)
+
+[R422](2026-12-19/07-installed-routing.md) preserved installed SG56
+and refused concrete overrides. Six integration tests and formatting
+failed. [C remains blocked](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates).
+
+## R421 Explicit review version (2026-12-19)
 
 [R421](2026-12-19/06-review-version.md) demonstrated complete and
 partial local decisions on both original projects with versioned

@@ -7,7 +7,10 @@ architecture, baseline and acceptance matrix for these A–D items.
 
 **Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
-parents. [Group A](verification/group-a.md) is complete on local main.
+parents. [Group A](verification/group-a.md) is complete on main.
+[R422](../../../docs/research/2026-12-19/07-installed-routing.md) stopped the disposable
+C integration. Preserve versioned review, partial refusal and solver
+compatibility when testing a replacement inside the existing runner.
 [Group B](verification/group-b.md) passed for direct calls and closed observation contracts. C and D remain blocked. See the [combined evidence](prototype-gate.md#evidence-after-plan-approval). [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
 [production group gates](prototype-gate.md#production-group-gates) for

@@ -10,11 +10,10 @@ are complete.
 C and D remain blocked. All five languages now have structural
 drivers in source. No installed path has passed the full release minimum.
 
-**Remaining decision.** No further task approval is pending. C requires a
-fresh selected check on the original Python and JavaScript projects,
-a linked refusal and repair, and successful ordinary publication and
-committed guard with the adverse controls. B's internal Rust replay
-does not authorize a ledger entry.
+**Remaining gate.** No further task approval is pending. C needs an
+integration that uses the shared runner and language adapters within
+the existing budgets. B's internal Rust replay does not authorize a
+ledger entry. The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.
 [R414](../../../docs/research/2026-12-18/83-native-protection.md) verified
@@ -24,6 +23,9 @@ repairs reached record and guard, but only JavaScript demonstrated
 the partial policy. [R421](../../../docs/research/2026-12-19/06-review-version.md) then
 verified both partial paths under explicit review versions, matched all
 312 legacy outcomes and left the installed solver assessment open.
+[R422](../../../docs/research/2026-12-19/07-installed-routing.md) preserved the installed
+solver and all 20 refusals. The disposable integration failed six
+tests and formatting. It is excluded from production.
 D requires a capable reader,
 the integrated crossing and qualification of the exact release.
 [R415](../../../docs/research/2026-12-18/84-production-readers.md) found
@@ -157,7 +159,7 @@ release qualification remain open.
 | --- | --- | --- |
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
-| C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
+| C · Ordinary decision | R421 proved local partial and complete decisions on the original pair. R422 passed installed solver controls. | **Blocked** by the shared-engine, process, formatting and budget failures in the trial. A revised candidate must pass the combined gate. |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
 
 The selected compact shape, complete-only publication and full
