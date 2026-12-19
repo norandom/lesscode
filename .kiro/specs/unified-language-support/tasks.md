@@ -85,7 +85,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Workflow, Observation_
     - _Requirements: 6.2, 6.4, 6.5_
-  - [ ] 3.3 Bind ordinary check, record and committed guard to the selected attempt
+  - [x] 3.3 Bind ordinary check, record and committed guard to the selected attempt
     - Integrate the compact versioned invocation with attempt selection, manifest, verdict and both readers. Define canonical bytes and digest vectors. Verify plan, scope, pack, grammar, adapter, revisions, build and test inputs, load and ordered effect references, obligations and decision against the selected run.
     - Exercise the ordinary workflow from discovery through committed guard without per-edit scripts or a user model. Verify idempotent record and committed validation without project execution. Replay in a fresh checkout without copying private state. Require refusal when selection is unavailable.
     - Test two runs on one commit, interrupted selection, stale source, missing events, mixed attempts, unknown versions and false completion after outer hashes are recomputed. Reach the partial-status check with otherwise valid evidence. Both readers must refuse and leave the ledger unchanged. Restore complete evidence and verify acceptance.

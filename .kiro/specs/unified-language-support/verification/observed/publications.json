@@ -1,0 +1,266 @@
+{
+  "commands": [
+    "unselected guard 1",
+    "partial plan 0",
+    "partial check 2",
+    "partial record 1",
+    "partial guard 1",
+    "fault0 plan 0",
+    "fault0 check 1",
+    "fault1 plan 0",
+    "fault1 check 1",
+    "repair plan 0",
+    "repair check 0",
+    "repair record 0",
+    "repair guard 0"
+  ],
+  "results": {
+    "java": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "cb7bedbf7f0d29f7fc13e1fab7f21441919bb3300db13b939a91f00132ad932d",
+            "snapshot": "79b5f0d813f4dcf0e3925303d4c838c055fd57b08508f1d27bb2da89de0e5559",
+            "sources": [
+              "Meter.java"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "6edcadc20f704f18edab12d0fc0ab3415e5be6f9c7cae79d642c83c58b6f4ff9",
+            "snapshot": "2a03f6a5efb7cea5cf0687575b7e8753144b7b943d19a5595590ee2bc1a3b9a2",
+            "sources": [
+              "Meter.java"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "72079381b66d2a657bf40b3e2738f3815d891e86941d6a4e7d3e68309640d2c5",
+        "evidence": "3f0bf68bc58d1b3066c00f59b6ef85996de7ddcdae5406a673996b10a79afefb",
+        "ledger": "c0b28ebbb88c23538542a09aaef16b8804d7399f69d2c370ca575a4c76d77f5e",
+        "plan_sha256": "8b9a5c5df2ca73737ab67dd62ccc17c0b1f641a1f6ea391eecb2b16f471085c3",
+        "revision": "16410e7d3f340ac9aa2a5cf326f6dee9f1c34227",
+        "run": "83925dfaff20226794327378548e3692ac31cef006513db03437a8abefb76584"
+      },
+      "new": "c24bca82cd85acdda3e121cd8810af843da58e537c2bebdad2ab15926fe43aff",
+      "original": "83925dfaff20226794327378548e3692ac31cef006513db03437a8abefb76584",
+      "partial": "99e3ebd237b542d9745424c7b810799fc38871150d9800c4001070642cc24ea5",
+      "witnesses": [
+        "ae77a1b01ab6650872222de456a858925815877ef6be1e8c062c0d0962a8e9c8",
+        "a6557144e76daa58e21eb6da16f13be88809d6f6dd15b1ee28fd4fa80a61b7f6"
+      ]
+    },
+    "javascript": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "5434965a5c90fa363ad5059426c9861c1033378e9269d66491fbf6b8488664d7",
+            "snapshot": "7524c7eb4fe555d65367f807ad989c7a688cf470e8291ee3088b35bc467530f2",
+            "sources": [
+              "meter.js"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "31e186587f53f2e7e7658177e628934d904d9fe08477f041b5f2ea22f75a7fec",
+            "snapshot": "f7333cd136c762eb606d1706f8198fc635c54f21e0e98641766379f29bb9f763",
+            "sources": [
+              "meter.js"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "72079381b66d2a657bf40b3e2738f3815d891e86941d6a4e7d3e68309640d2c5",
+        "evidence": "0341052a887cdc473eca32e6b591e2db04646eeb35b21ae9b1b20541f1daeea2",
+        "ledger": "2e7d4937be38f227d2662b6c362fecf2e52a734512d43c2bc956346600817a1d",
+        "plan_sha256": "7adc4b7883596d342591b5834ff15ef8857b43186e2472ed0fe586903c0f3f7b",
+        "revision": "25eb458521e4d27d1bdba6bbf14f2c52eca194ff",
+        "run": "a3f5720434061e2c1e5aec3c52c0ed0a5783094807b8a0bfa20669de33385aae"
+      },
+      "new": "17b128535bc8acffec612dc6cf5c7bda88a3851164272214c351b370edaf7ef4",
+      "original": "a3f5720434061e2c1e5aec3c52c0ed0a5783094807b8a0bfa20669de33385aae",
+      "partial": "a46afe1c212a074258355c5477f7e9cc1bb771da2407ffca7be1da9e623b3a8a",
+      "witnesses": [
+        "061f99626870aea7fa26bbb92d1b80cb88942c6d047eb322b24a9c660d431be7",
+        "d641b696bd07b30379dfe62e6589da1bddd626c1564c2448f1169a42b31de3de"
+      ]
+    },
+    "js": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "8c155ea120197cfa3677630b7cbcb5cf9c29a1cf77d20d2fe64e9492ce3c52f2",
+            "snapshot": "9a16c3a95cfe64afb5397419537072e75795abf5abf4e291e82baae8b7f7fdc1",
+            "sources": [
+              "index.js",
+              "namesake.js"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "70441a284f729c67434bd0558921b88498638ecdde03c98dacd82a37ee7b3905",
+            "snapshot": "e9114ad6157ef85b9b685bfe177ab2d799f8757b7665aa91ddd9a2f34dca613d",
+            "sources": [
+              "index.js",
+              "namesake.js"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "10822e1ca0be16c1230bd3e43f0a7f07b7f1fc2d7f47ef4a224fc4a86ad1cc48",
+        "evidence": "c482e85bd893c1a3c3625683f42625a0e02606dab43d80020e919caecfad88e9",
+        "ledger": "2f32efca6560472c39e764f815a0e5943d51a67b5e62ad8bdbf3f171768667e8",
+        "plan_sha256": "a59a3577ea958219a998f5fe1d655768b2b6f7e7d4863a46fb544d161b530f22",
+        "revision": "ab281a74f552d41d2d6e986b1dabae49942ffa46",
+        "run": "3c149acb357ba2ed7c0d05b8e354950a7194f47298019f02c41e3b7f8a28d80e"
+      },
+      "new": "27f2c48c24eb995d10af541a913c0295c9cf53682b91e57d2e05bf2d7a377ad6",
+      "original": "3c149acb357ba2ed7c0d05b8e354950a7194f47298019f02c41e3b7f8a28d80e",
+      "partial": "f10fba59f014438dae5ebee7cfdff3b8aa3f282cc55ba504d600b29afa9792ca",
+      "witnesses": [
+        "910cd44d2ea50df1bc801bdbe4262b0799c38d4155d0acaffca72472f4462c13",
+        "4c175cabbc22df7cbb3d33425ac4efe86ffef210a6f123ddfd5fd83a90cccd80"
+      ]
+    },
+    "py": {
+      "discovery": {
+        "files": [
+          "docs/conf.py",
+          "more_itertools/more.py",
+          "more_itertools/more.pyi",
+          "more_itertools/namesake.py",
+          "more_itertools/recipes.py",
+          "more_itertools/recipes.pyi",
+          "namesake.py"
+        ],
+        "graph_size": 577,
+        "omissions": {
+          "more_itertools/__init__.pyi": "no package context: dialect needs a separate structural review",
+          "more_itertools/more.pyi": "no package context: dialect needs a separate structural review",
+          "more_itertools/recipes.pyi": "no package context: dialect needs a separate structural review"
+        },
+        "scope": null,
+        "snapshot": "fc9bcfb2240c90e8bc547a4e054becbad507fdc56b27f1b8f7e9461fe446e8f3",
+        "truncated": true
+      },
+      "new": "665d0c96070174392b55dd4b7c7ee0cc68c141ffa6e447a61c69eac5c1addcdd",
+      "original": "6d0d6a887b414b539c4cb6555de9c6c3818ced59a877cae28671a41bd3a69246",
+      "partial": "fda0f86de0f63201985e3c597bdd862cc76c5a02ad6db075c0f8460ef0d9f429",
+      "witnesses": [
+        "1141fdd1a81901b02584e2d396023b68344eb75727da486b0ba331da58431620",
+        "d8efbdead3e01b5bbb233e88a33f6f715bdf3b82921176f1b40a77a2fa4ce20d"
+      ]
+    },
+    "python": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "64e75915a262d1445f983a28f9b1a76300885585bbe0a05f0858de73c114bfc5",
+            "snapshot": "5ed34c18ee14e67e2431cb3109cd0f3a8059f05f9ae8747dfb3d30825265092f",
+            "sources": [
+              "meter.py"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "9880e2a1c2580879275187059e61cae16697e0f41ea56a0fbde374e709872fa0",
+            "snapshot": "541cd532c40283d3665c59698e1013e55cd008d41d37a2224b7d50e753b52673",
+            "sources": [
+              "meter.py"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "72079381b66d2a657bf40b3e2738f3815d891e86941d6a4e7d3e68309640d2c5",
+        "evidence": "d1747d0c50f9139804741c1ee1d92fdc64de1ef3360aa193830ca44bfcf1e8c8",
+        "ledger": "2a6e825e88be59667896b804b6ea0909f0d2b3b671016b427830f6cff8cf0943",
+        "plan_sha256": "1f6f426ade8832fcb64329e91d604827d1741b0a8a517cefe1d6b5f81ba68215",
+        "revision": "eae5607e94893450da95dfaaec8042a75aaaf54c",
+        "run": "b0d83dc61baac5df44c111237fd9d40fd5996763ce878198c948b3a392e41a0a"
+      },
+      "new": "a2dcaa0daf35df06670e417e854f4a8e7e6e1b276873908e9c7d81f5470de68f",
+      "original": "b0d83dc61baac5df44c111237fd9d40fd5996763ce878198c948b3a392e41a0a",
+      "partial": "343248d80753cfa728058a761cdc4ba2c0065454e86d6e75c37036aec5b24f09",
+      "witnesses": [
+        "9163f9c0c4e5dae6d8f1e948dbdcc38728628cbf9a279e99196dcf206a63a137",
+        "1f9533ec713eb57fe11655431e9a61e6b8807b53390daa4b0ec2f41d99b09fa8"
+      ]
+    },
+    "rust": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "3dea8721b637a2eb9b8346530206770ffa6f4f6af02e6bb2b4390392f45c91dc",
+            "snapshot": "0f89eedbd8111717c676e16dfc4811d234bd3038d4fe4abae1d14641738706ed",
+            "sources": [
+              "src/lib.rs"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "e2cdb40597315e7ed30a0ffc16a12ebef0014ca3118a772209bf9190e8125039",
+            "snapshot": "367d2a3691fad541edd4afe8a00fe9e84cb55e5b417d9e9e4ca37e95be13b75e",
+            "sources": [
+              "src/lib.rs"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "72079381b66d2a657bf40b3e2738f3815d891e86941d6a4e7d3e68309640d2c5",
+        "evidence": "72add90c30a3ce7ca4f7cd3864d1a357e77b3318ae4ba22a1f6f6d9d4b35f8cf",
+        "ledger": "0372fd9b3280b5933866206b143a2ef7568ecaac41d5e827e25ee1db3d3cb3a6",
+        "plan_sha256": "8268058a04704c87da823831ba7f1fa6aaa14196f7bce3b07b3d6aa6fb4c403b",
+        "revision": "856492af433143d87636dfe61d6eb6d57607e324",
+        "run": "b446ad38cb1947aefb0162c1f3bfb29daeaf324c99ce3ca3a27c1fac0dda03f1"
+      },
+      "new": "2078c9e611c6e2975163aa795529627c235072260339f1d246d759cd7d7e92e7",
+      "original": "b446ad38cb1947aefb0162c1f3bfb29daeaf324c99ce3ca3a27c1fac0dda03f1",
+      "partial": "2b38cf3b12e20a850b9d12fa3e1dbc58144959c7ea25990cd3eec7debf2bde46",
+      "witnesses": [
+        "533e23661bab2c70b1806a715e65c5a6f7232a577f58dbadba853dade32a4104",
+        "170bff8592b766630511b6b327100a68e4657e10ec3e581a004a10dada285a3b"
+      ]
+    },
+    "typescript": {
+      "discovery": {
+        "arms": {
+          "base": {
+            "links": 9,
+            "scope": "916f71b670cfc8981e562e25852729121f7da34b23a4aa83911c24aafe12b7a9",
+            "snapshot": "0429f31015c2d40fcfdcce7a6a8248f189a707863a42bdc092ccc61e35263c7d",
+            "sources": [
+              "meter.ts"
+            ]
+          },
+          "step": {
+            "links": 9,
+            "scope": "2a1031b61fc05728addf88e20014d06a0836a83d266904537abd78ed7b8e2d12",
+            "snapshot": "b6cdeacbb6d3e50c3dd6209b7ca7cb7362c24650a0635e864f95c41ee445720b",
+            "sources": [
+              "meter.ts"
+            ]
+          }
+        },
+        "controls": 2,
+        "engine": "72079381b66d2a657bf40b3e2738f3815d891e86941d6a4e7d3e68309640d2c5",
+        "evidence": "bc599ba33bcb61bd9c4bc6b95f6260139be6ad0ae20019971864727891907177",
+        "ledger": "672837228c7f9ad9e5b13716107ba250bd1c8f1c76cef3f99f12c4a4796caed8",
+        "plan_sha256": "f28bf9f9dacbc96c97b4da67107a8a008d21821d60e5aaf7f2012c1de9f129f3",
+        "revision": "339d221934c71d1135e39e5973823e6ba64c0b71",
+        "run": "cd318f7e15104541872df99a35ccfa4eaee10daa2e73f39f85d3d2ad5efe955c"
+      },
+      "new": "41fbbd0def23a6846fcfe2b9c0a4272e8fa7d4eac1f38a0f293a47ad12c15ee4",
+      "original": "cd318f7e15104541872df99a35ccfa4eaee10daa2e73f39f85d3d2ad5efe955c",
+      "partial": "45ef6894cab456e56badce33e47f9566e740a223c98bfb5c3d9327acaac2057d",
+      "witnesses": [
+        "10cffc62de4b0c11b43d574e71bfcdbc97d5ced95f01f176783e62b5db33a08c",
+        "8e5e4a0dc84de1665dfc4ccc5ec96294e2adbca73e6aa0a515be634da91907d5"
+      ]
+    }
+  }
+}

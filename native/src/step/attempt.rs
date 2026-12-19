@@ -78,13 +78,6 @@ impl Verified {
         let bytes =
             fs::read(path).map_err(|e| format!("no expected attempt, repeat step check: {e}"))?;
         let expected: Expected = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
-        let Status::Complete {
-            manifest_sha256,
-            verdict_sha256,
-        } = &expected.status
-        else {
-            return Err("required attempt did not complete".into());
-        };
         if expected.run.len() != 64
             || !expected.run.bytes().all(|b| b.is_ascii_hexdigit())
             || expected.candidate.as_ref() != Some(&c.revisions.step)
@@ -92,6 +85,17 @@ impl Verified {
         {
             return Err("stale or invalid attempt selection".into());
         }
+        if super::review_anchor::required() && matches!(expected.status, Status::Incomplete { .. })
+        {
+            return concrete::publication::partial(expected);
+        }
+        let Status::Complete {
+            manifest_sha256,
+            verdict_sha256,
+        } = &expected.status
+        else {
+            return Err("required attempt did not complete".into());
+        };
         Ok(Self {
             manifest_sha256: manifest_sha256.clone(),
             verdict_sha256: verdict_sha256.clone(),

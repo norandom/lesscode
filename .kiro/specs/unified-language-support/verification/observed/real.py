@@ -29,6 +29,7 @@ if py:tools+=['capture_worker.py','/trial/rt/pip/pytest/__init__.py','/trial/rt/
 else:tools+=['watch.cjs','/trial/rt/node','/trial/node_modules/ava/cli.js']
 d.update(observer='ordered-state-v1',test=tools[:2]+[lang],run=dict(timeout_floor_s=20,timeout_ceiling_s=60,workers=1))
 p=json.loads(Path('.kiro/observers.json').read_bytes())[0]
+if not py:d['scope']=sorted(p['sources'])
 p.update(observer=d['observer'],schema=2,observer_source='original.py',projection='review.json',tools={n:digest(n) for n in tools})
 Path('.kiro/observers.json').write_text(compact([p]))
 oracle=json.loads(Path('oracle.json').read_bytes())[lang][1]
@@ -61,3 +62,10 @@ for stage,rev in [('fault',fault),('second',second),('repair',base)]:
     print('open',doc['open'],flush=True)
     if stage!='repair':assert 'first' in doc
     else:assert not doc['open'] and len(doc['controls'])==2
+if os.getenv('EXPECTED')=='0':
+    for _ in range(2):
+        subprocess.run([core,'step','record','--declaration',decl],check=True)
+    assert len(Path('ledger').read_text().splitlines())==1
+    commit('evidence','ledger','verdict','evidence')
+    subprocess.run([core,'step','guard','--branch','main','--revision','HEAD'],check=True)
+    print(lang,'guard verified',flush=True)

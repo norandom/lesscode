@@ -88,3 +88,65 @@ the original-project fixes. The two original runs include them.
 The [173-file check](3.2-budgets.json.xz), formatting, strict Clippy
 and doctest command passed. The final targeted nextest run passed
 63 tests with 30 opt-in cases skipped. Publication remained withheld.
+
+## 3.3 · Selected publication
+
+The manifest is one `ordered-check-v1` document. Its
+`uls-shared-v2` invocation references each worker's test, loaded
+artifact and ordered states by JSON pointer under the two observations.
+Each reference digest is SHA-256 over compact UTF-8 JSON with sorted
+object keys, preserved array order, JSON escaping, no added newline
+and signed 64-bit integers. Encode other numbers as reviewed tagged
+values. The frozen [89 vectors](../../../../native/adapters/fixtures/ordered-digests.json)
+include invalid, noncanonical and reordered cases. Nested mutation
+reports preserve the driver's exact original UTF-8 bytes, including
+the spelling of durations. The verdict hash covers the emitted verdict
+file byte for byte.
+
+Both readers first check the private selection and exact evidence.
+They reconstruct the plan from Git and the local engine, check the
+reference pointers, refusal chain, obligations and verdict, and
+validate the protected control runs. The embedded engine digest binds
+the pack implementation, grammar and adapter. Verification requires
+the same binary. A fresh checkout needs a fresh local check. An
+incomplete attempt carries the two digests for inspection only. Its
+partial status prevents publication, even if an earlier run passed.
+
+The first reader tests expected an invocation error for a refusal.
+The actual record command uses exit 1 and reports the reason. The
+corrected tests require that code, the specific refusal and unchanged
+ledger bytes. One validator exceeded the function token cap. Separating
+verdict checks removed that breach.
+
+One compatibility control restored the original object by serializing
+a parsed verdict. The reader refused the reordered bytes both locally
+and under Dagger. The test now checks this refusal and restores the
+original file instead. All ten focused tests then passed.
+
+The independent [scope audit](observed/verify.py) found Java's caller
+classified as source when placed at the project root. It now lives
+under tests. The original queue search included both the implementation
+and its same-name alternative. Rerunning with both files found that
+the ordinary driver hashes only files with selected sites. Verification
+now checks each emitted source hash and every planted job against Git.
+The immutable trees, scope and inventory still bind the other files.
+The native fixture includes an additional unchanged source file.
+
+On the original Python project, full-root reviewed discovery returned
+a truncated graph and no scope digest. Its operator-selected
+`relative_seek` check, isolated test, regression and publication
+are bounded results. They cannot establish complete package coverage
+or substitute for requirement 9.1. The five interface histories
+exercise ordinary commands on small projects and are separate from
+the release matrix.
+
+The [publication summary](observed/publications.json) records seven
+fresh replays. All refused unselected or partial publication, detected
+both faults, accepted the repair and verified the committed guard.
+Five small projects and the original Python scope ran before the
+multi-file correction. The original JavaScript project ran after it.
+The final targeted suite passed 374 tests. Formatting, strict Clippy
+and doctests passed. The [175-file inventory](3.3-budgets.json.xz)
+retains seven existing dispositions. The first overlapping Dagger run
+timed out in the installed threshold suite. Combined verification
+on the committed source is separate from these task results.

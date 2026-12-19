@@ -171,6 +171,9 @@ impl super::Verified {
         c: &Context,
         mut read: impl FnMut(&str) -> Result<Vec<u8>, String>,
     ) -> Result<Value, String> {
+        if crate::step::review_anchor::required() {
+            return super::concrete::publication::validate(c, self, read);
+        }
         let out = &c.declaration.outputs;
         let v = self.verdict(c, &read(&out.verdict)?)?;
         let report = &v["comparison"];

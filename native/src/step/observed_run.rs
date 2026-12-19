@@ -53,7 +53,7 @@ impl Capture {
     }
 }
 
-fn unmet(receipt: &Value) -> Result<Vec<String>, String> {
+pub(super) fn unmet(receipt: &Value) -> Result<Vec<String>, String> {
     let rows = receipt["mutants"]
         .as_array()
         .ok_or("missing mutant outcomes")?;

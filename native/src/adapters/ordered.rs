@@ -22,11 +22,11 @@ pub(crate) struct Contract {
 }
 
 // Require tagged strings for non-integral values and language-specific sentinels.
-fn exact(v: &Value) -> bool {
+pub(crate) fn exact(v: &Value) -> bool {
     match v {
         Value::Array(a) => a.iter().all(exact),
         Value::Object(o) => o.values().all(exact),
-        Value::Number(n) => !n.is_f64(),
+        Value::Number(n) => n.is_i64(),
         _ => true,
     }
 }

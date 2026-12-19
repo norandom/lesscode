@@ -55,7 +55,7 @@ impl Case {
         let r = Repo::new(name);
         let exe = env::current_exe().unwrap();
         let mut d = json!({"step":"observed","spec":"observed","branch":"main","language":"python",
-            "observer":"ordered-state-v1","scope":[SOURCE],"test_paths":[TEST],
+            "observer":"ordered-state-v1","scope":[SOURCE,"src/other.py"],"test_paths":[TEST],
             "test":[exe,"--exact","worker"],"focus":{SOURCE:["step"]},
             "run":{"timeout_floor_s":5,"timeout_ceiling_s":10,"workers":1},
             "outputs":{"evidence":OUT,"verdict":VERDICT,"ledger":".kiro/steps/ledger.jsonl"}});
@@ -63,12 +63,13 @@ impl Case {
             "entry":"step","provider":"app","mutation":1,"assumptions":["integer input"],
             "declaration_sha256":sha(d.to_string().as_bytes()),"regression_sha256":sha(REGRESSION.as_bytes())});
         let policy = json!([{"schema":2,"branch":"main","step":"observed","observer":"ordered-state-v1",
-            "sources":["src"],"tests":[TEST],"build_inputs":["worker"],"observer_source":"worker",
+            "sources":[SOURCE,"src/other.py"],"tests":[TEST],"build_inputs":["worker"],"observer_source":"worker",
             "projection":"contract.json","tools":{(exe.to_str().unwrap()):sha(&fs::read(&exe).unwrap()),"worker":sha(mode.as_bytes())},
             "pairs":[{"component":"app","location":SOURCE,"language":"python","crossing":false,"observations":["ordered-state"]}]}]);
         let base = r.commit(
             &[
                 ("worker", mode),
+                ("src/other.py", "def other():\n    return 17\n"),
                 ("contract.json", &oracle.to_string()),
                 (".kiro/observers.json", &policy.to_string()),
             ],
@@ -111,7 +112,7 @@ impl Case {
 fn clean_equivalent_and_stale_runs() {
     let mut c = Case::new("observed", "active");
     c.run("plan", 0);
-    let status = c.run("check", 2);
+    let status = c.run("check", 0);
     let first = c.read(OUT);
     assert_eq!(first["open"], json!([]), "{status}");
     assert_eq!(
@@ -125,7 +126,7 @@ fn clean_equivalent_and_stale_runs() {
     assert!(c.run("check", 2).contains("stale"));
     c.r.work.set_file_name("equivalent");
     c.run("plan", 0);
-    let status = c.run("check", 2);
+    let status = c.run("check", 0);
     let next = c.read(OUT);
     assert_eq!(next["open"], json!([]), "{status}");
     assert_ne!(first["run"], next["run"]);
@@ -250,7 +251,7 @@ fn repair_replays_both_faults_with_the_new_test() {
     assert!(c.run("check", 2).contains("stale"));
     c.r.work.set_file_name("protected");
     c.run("plan", 0);
-    let response = c.run("check", 2);
+    let response = c.run("check", 0);
     let doc = c.read(OUT);
     assert_eq!(doc["open"], json!([]), "{response}");
     assert_eq!(doc["plan"]["prior_refusal"], ids[1]);
@@ -258,3 +259,6 @@ fn repair_replays_both_faults_with_the_new_test() {
         assert_eq!(doc["controls"][id.as_str().unwrap()]["calls"][0]["exit"], 1);
     }
 }
+
+#[path = "step_support/observed_publication.rs"]
+mod publication;

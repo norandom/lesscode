@@ -57,7 +57,8 @@ import {meter as call} from './meter';
         tools+=['/trial/rt/ts/lib/tsc.js']
     marker='// protected-input\n'
 elif language=='java':
-    source,test='Meter.java','Check.java'
+    Path('tests').mkdir()
+    source,test='Meter.java','tests/Check.java'
     body='class Meter {\n static int meter(int n) {\n if (n > 3) { return 5; }\n return n;\n }\n}\n'
     suite="""import java.nio.file.*;
 class Check {
@@ -139,3 +140,11 @@ for case in repair['plan']['witnesses']:
     r=repair['controls'][case['run']]
     assert r['calls'][0]['exit']==1 and r['calls'][0]['states']==case['observed']
 print(language,'repair verified',flush=True)
+if os.getenv('EXPECTED')=='0':
+    run('once','record',0)
+    before=Path(ledger).read_bytes()
+    run('twice','record',0)
+    assert before==Path(ledger).read_bytes()
+    commit('evidence',ledger,verdict,evidence)
+    run('committed','guard',0)
+    print(language,'guard verified',flush=True)

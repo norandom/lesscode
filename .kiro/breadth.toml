@@ -177,3 +177,9 @@ id = "uls-observed-repair"
 requirements = ["unified-language-support/requirements.md: 6.2, 6.4, 6.5"]
 scope = "Original and intervening observed refusals, protected repair and unchanged SG56 controls"
 test_paths = ["native/tests/step_observed.rs", "native/tests/threshold_workflow.rs"]
+
+[[capabilities]]
+id = "uls-observed-publication"
+requirements = ["unified-language-support/requirements.md: 8.1, 8.2"]
+scope = "Canonical invocation links, partial refusals and complete selected publication"
+test_paths = ["native/tests/step_observed.rs", "native/tests/step_support/observed_publication.rs", "native/adapters/fixtures/ordered-digests.json"]

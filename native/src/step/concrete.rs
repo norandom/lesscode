@@ -102,7 +102,7 @@ pub(in crate::step) fn judge(
         }
     }
     decide(v, &mut doc, gaps);
-    persist(c, a, v, &doc)
+    publication::persist(c, a, v, doc)
 }
 fn decide(v: &mut Verdict, doc: &mut Value, mut gaps: Vec<String>) {
     let obs = &doc["observations"];
@@ -134,29 +134,7 @@ fn decide(v: &mut Verdict, doc: &mut Value, mut gaps: Vec<String>) {
     doc["open"] = json!(gaps);
 }
 
-fn persist(c: &Context, a: &Attempt, v: &mut Verdict, doc: &Value) -> R<()> {
-    let outputs = &c.declaration.outputs;
-    let manifest = doc.to_string();
-    evidence::put(&c.repo, &outputs.evidence, manifest.as_bytes(), false)?;
-    if v.result == ACCEPTED {
-        v.not_judged("publication", "observed publication withheld");
-    }
-    let mut handoff = repair::handoff(doc);
-    v.comparison = Some(
-        json!({"status":"no-model","handoff":handoff,"bounds":doc["plan"]["contract"],"run":a.run(),"plan_sha256":a.plan(),
-        "manifest_sha256":digest(doc),"publication":"withheld","open":doc["open"],"first":doc["first"]}),
-    );
-    let bytes = serde_json::to_vec_pretty(v).map_err(|e| e.to_string())?;
-    evidence::put(&c.repo, &outputs.verdict, &bytes, false)?;
-    handoff["verdict"] = json!(sha(&bytes));
-    a.finish(
-        if v.result == REFUSED {
-            REFUSED
-        } else {
-            NOT_JUDGED
-        },
-        &v.reasons,
-        None,
-        Some(handoff),
-    )
-}
+#[path = "observation_publication.rs"]
+pub(super) mod publication;
+#[path = "observation_receipt.rs"]
+mod receipt;

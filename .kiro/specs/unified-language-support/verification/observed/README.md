@@ -42,3 +42,20 @@ python3 /trial/real.py /trial/core py originals
 The resulting directories contain private workflow state. Do not copy
 that state to a fresh checkout. The durable summaries identify the
 observations and control outcomes without granting publication rights.
+
+For publication, set `EXPECTED=0` for both scripts. Run
+`verify.py CORE FOLDER NAME` against the folder containing the selected
+history. It independently recomputes all pointer digests and calls
+reviewed discovery inside the exact base and step copies, whose roots
+participate in their snapshots. A separate export of identical files
+has a different root. A truncated search cannot prove that a reviewed
+projection spans a complete responsibility.
+
+Run `replay.py CORE SOURCE DEST` with absolute paths and a new directory
+under the disposable mount. It creates a private-state-free local clone
+of the published case in DEST. It expects inherited evidence to be
+refused. Checking the repair there before replaying its refusals must
+produce a partial observation. Both readers must reach the partial status
+and refuse. The script rechecks the refused commits and repair in order
+and verifies the resulting ledger and committed guard. Only the clone's
+local main reference moves. No worktrees or remote changes are involved.
