@@ -111,6 +111,12 @@ available on main. This decision concerns the new workflow.
 
 ### Original projects
 
+**2026-12-19 follow-up.** [R431](../prototype-gate.md#worker-follow-up)
+verified both workers and completed TypeScript protected replay in
+the prototype. Java's faulty state contradicted the prediction. Keep
+the [decision](../worker-oracle-decision.md) and all prototype outcomes
+separate from the production results below.
+
 **2026-12-19 update.** [R430](../prototype-gate.md#integrated-native-route)
 verified five original plans and three protected replays in the
 isolated prototype. The Java class evidence and TypeScript mutation

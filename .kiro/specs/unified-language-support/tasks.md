@@ -16,10 +16,11 @@ refused discovery. The two verified repairs cover selected inputs.
 The owner approved R as a single group before the remaining D exit.
 [R429](../../../docs/research/2026-12-19/14-original-scope.md) closed the
 standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
-matched five original scopes. Python, JavaScript and Rust completed
-protected replay in the prototype. Java and TypeScript remain open.
-Both evaluations per project are spent. R production and 4.3 remain
-blocked. See the [combined decision](integrated-route-decision.md).
+matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
+brings protected prototype replays to four of five. Python, JavaScript,
+Rust and TypeScript passed. Java stopped on a false prediction about
+the faulty queue. R production and 4.3 remain blocked pending the
+[Java decision](worker-oracle-decision.md) and a passing gate.
 
 ## Decision and dependencies
 

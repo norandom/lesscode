@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T18:46:54+01:00",
+  "updated_at": "2026-12-19T19:22:28+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -98,7 +98,7 @@
       "combined_rehearsal": "not-run"
     },
     "worker_followup": {
-      "status": "not-run",
+      "status": "revise",
       "authority": "Owner approved the combined Java and TypeScript follow-up",
       "revision": "c9c0318e08c0f2f75420ffaf6fb8014bd63390dc",
       "document": "integrated-route-decision.md",
@@ -108,7 +108,18 @@
         "java": 3,
         "typescript": 3
       },
-      "total_hours": 4
+      "total_hours": 4,
+      "deadline": "2026-12-19T22:46:54+01:00",
+      "evidence": "prototype-gate.md#worker-follow-up",
+      "evaluations_used": {
+        "java": 1,
+        "typescript": 2
+      },
+      "protected_replays": [
+        "typescript"
+      ],
+      "blocked_on": "java_fault_prediction",
+      "pending_decision": "worker-oracle-decision.md"
     }
   },
   "ready_for_implementation": false,

@@ -7,6 +7,11 @@ architecture, requirements, project selection and production plan.
 [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
 retains the evidence, including both failed worker checks.
 
+**Outcome on 2026-12-19.** [R431](prototype-gate.md#worker-follow-up)
+verified the two worker corrections. TypeScript completed fresh replay.
+Java stopped on the [adverse prediction](worker-oracle-decision.md).
+Preserve the following pre-execution decision and its limits.
+
 ## One release view
 
 | Gate | Established | Required before release |

@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R430 Integrated native route (2026-12-19)
+## Latest · R431 Java and TypeScript worker evidence (2026-12-19)
+
+[R431](2026-12-19/16-worker-proof.md) verified both worker fixes.
+Four of five protected prototype histories replayed. Java stopped when
+the faulty queue reported five instead of the predicted zero.
+[Group R](../../.kiro/specs/unified-language-support/prototype-gate.md#worker-follow-up)
+remains at revise.
+
+## R430 Integrated native route (2026-12-19)
 
 [R430](2026-12-19/15-integrated-route.md) verified five original plans
 and three protected histories with fresh replay. Java stopped at class

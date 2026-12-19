@@ -37,10 +37,11 @@ refused discovery. The two verified repairs cover selected inputs.
 The owner approved R as a single group before the remaining D exit.
 [R429](../../../docs/research/2026-12-19/14-original-scope.md) closed the
 standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
-matched five original scopes. Python, JavaScript and Rust completed
-protected replay in the prototype. Java and TypeScript remain open.
-Both evaluations per project are spent. R production and 4.3 remain
-blocked. See the [combined decision](integrated-route-decision.md).
+matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
+brings protected prototype replays to four of five. Python, JavaScript,
+Rust and TypeScript passed. Java stopped on a false prediction about
+the faulty queue. R production and 4.3 remain blocked pending the
+[Java decision](worker-oracle-decision.md) and a passing gate.
 
 **D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
 [C verification](verification/group-c.md) closes the installed and hosted
@@ -262,8 +263,20 @@ decision. A change to the approved minimum goes back to the owner.
 ## Worker follow-up
 
 [H-ULS-364](../../../docs/research/2026-12-19/uls-worker-proof/protocol.md)
-registers the approved four-hour follow-up for Java and TypeScript only.
-The other three histories stand. R production and D remain blocked.
+registered the approved four-hour follow-up for Java and TypeScript
+only. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
+**2026-12-19 · Revise.** TypeScript used two evaluations. The first
+stopped on the root suite title. The second verified all six original
+tests, caught the missed effect with the added regression and replayed
+the repaired history in a fresh clone. Preserve all four successes.
+
+Java used one evaluation. Both classes loaded from the expected location
+and all 52 original tests passed even with the fault. The queue reported
+five instead of the predicted zero. The normal case still reports one.
+The changed-oracle stop applies. The [pending decision](worker-oracle-decision.md)
+keeps the original deadline of 22:46:54 CET on 2026-12-19 and at most
+two further Java evaluations. R production, the combined rehearsal,
+4.3 and release remain blocked.
 
 ## Integrated native route
 
@@ -320,7 +333,7 @@ mechanism change. Keep the feature and release decisions separate.
 | A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
 | B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
 | C | Complete within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
-| R | Blocked by [R430](#integrated-native-route). Five original scopes and three protected histories. | Verify all five original responsibilities with the approved paired controls. Require the demonstrated mechanism for each dependent child. |
+| R | Blocked by [R431](#worker-follow-up). Five original scopes and four protected histories. | Verify all five original responsibilities with the approved paired controls. Require the demonstrated mechanism for each dependent child. |
 | D | 4.1 and 4.2 complete. 4.3 blocked on R. | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 
 Research can exercise these checks in disposable copies. An individual

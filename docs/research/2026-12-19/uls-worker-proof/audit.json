@@ -1,0 +1,196 @@
+{
+  "java1": {
+    "commands": 20,
+    "last": "missed",
+    "raw_exits": {
+      "0": 3
+    },
+    "seconds": 14.93,
+    "states": {
+      "missed": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "other": [
+        0,
+        "NullPointerException",
+        0
+      ],
+      "upstream": [
+        1,
+        "NullPointerException",
+        1
+      ]
+    },
+    "status": "R.2",
+    "workers": 3
+  },
+  "ts1": {
+    "commands": 36,
+    "last": "caught",
+    "raw_exits": {
+      "0": 44,
+      "2": 4,
+      "3": 15,
+      "compile": 8,
+      "refused-title": 1
+    },
+    "seconds": 536.5,
+    "states": {
+      "equivalent-test": [
+        [
+          "uls",
+          0
+        ],
+        "Error",
+        0
+      ],
+      "missed": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "other": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "selected-test": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "upstream": [
+        [
+          "uls",
+          0
+        ],
+        "Error",
+        0
+      ]
+    },
+    "status": "R.3",
+    "workers": 72
+  },
+  "ts2": {
+    "commands": 43,
+    "last": "replay",
+    "ordinary": {
+      "equivalent": {
+        "base": {
+          "invalid": 4,
+          "killed": 3,
+          "survived": 10
+        },
+        "step": {
+          "invalid": 4,
+          "killed": 3,
+          "survived": 10
+        }
+      },
+      "repair": {
+        "base": {
+          "killed": 3
+        },
+        "step": {
+          "killed": 3
+        }
+      },
+      "unchanged": {
+        "base": {
+          "killed": 3
+        },
+        "step": {
+          "killed": 3
+        }
+      }
+    },
+    "raw_exits": {
+      "0": 73,
+      "1": 5,
+      "2": 4,
+      "3": 23,
+      "4": 18,
+      "compile": 8
+    },
+    "replay": {
+      "new": "2287a048b6b5519c32ffc1309886ce639f5bec0533f066e63f6f82960a0dc43d",
+      "original": "49b14b7f4f9aba2ebf46bae8f3ddefcd8d2510735f1aa6fe34b470e020b1bb48",
+      "partial": "47471ab8dcffbb5de43132258ca5011956c0112e7860713f78b0b2ee424c59e3",
+      "witnesses": [
+        "a859f7fa92b3e2f30001fc5013df43d57c9ed0846e3f069f9e1ac6aed4b20869"
+      ]
+    },
+    "seconds": 1184.85,
+    "states": {
+      "caught": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "equivalent-test": [
+        [
+          "uls",
+          0
+        ],
+        "Error",
+        0
+      ],
+      "missed": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "other": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "restored": [
+        [
+          "uls",
+          0
+        ],
+        "Error",
+        0
+      ],
+      "selected-test": [
+        [
+          "uls",
+          1
+        ],
+        "Error",
+        1
+      ],
+      "upstream": [
+        [
+          "uls",
+          0
+        ],
+        "Error",
+        0
+      ]
+    },
+    "status": "passed",
+    "workers": 131
+  }
+}
