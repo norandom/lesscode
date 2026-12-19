@@ -3,14 +3,15 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · Two open work items · 44 approved criteria**
+**One assignment · Four groups · One open work item · 44 approved criteria**
 
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.
 
 **Current work, 2026-12-19.** The owner approved the [task plan](tasks.md).
 [Group A](verification/group-a.md) and [Group B](verification/group-b.md)
-passed their bounded checks. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
+passed their bounded checks. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
+migration and toolchain isolation. Five-language release qualification remains open.
 See [combined evidence](prototype-gate.md#evidence-after-plan-approval).
 [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the

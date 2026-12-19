@@ -124,7 +124,7 @@ That is the whole idea, in three moves:
    don't.
 
 A person or a model can write the change; the tool judges it and writes nothing
-itself. The same commands work on Python, TypeScript, Java and Rust. They are
+itself. The original commands cover Python, TypeScript, Java and Rust. They are
 described in [docs/steps.md](docs/steps.md), the reasoning in
 [docs/testability.md](docs/testability.md).
 
@@ -140,10 +140,15 @@ after that, less code for the same behaviour.
 
 ## What you can do with it today
 
-`lesscode-core` is one native binary for code written in Python, TypeScript,
-Java or Rust. The four are treated alike: what the tool knows about a language
-is a small data file, and it runs your project's own build and test commands,
-whatever they are (pytest, the Node test runner, Maven, Cargo). You give it
+The matrix below describes the **source tree**. Release 2.5.1 has four
+packs and Python discovery. Check the installed version before using
+[reviewed discovery](docs/driver.md#reviewed-discovery) or the new
+[observed step](docs/steps.md#reviewed-observations). Five structural
+packs are available on main. Qualification of the shared workflow is
+[tracked separately](.kiro/specs/unified-language-support/release-closure.md#one-release-acceptance-matrix).
+
+The native engine can analyze files without a project runtime. Running
+tests needs your own build tools and commands. You give it
 source files you already have, and it writes JSON receipts you can read in a
 review. No command changes
 your sources, and none of the commands in this table makes a network or model
@@ -153,14 +158,14 @@ to a model endpoint you configure.)
 
 | You want to know | Command | Works on |
 | --- | --- | --- |
-| Is this rewrite a substantial reduction or a cosmetic one? | `deconvolute density` | Python, TypeScript, Java, Rust |
-| Where does this file decide behaviour and write state? | `deconvolute analyze` | Python, TypeScript, Java, Rust |
-| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/agents.md#find-a-python-responsibility) | Python, up to 100 files |
-| Which functions of these files call which, by name? | `deconvolute measure-scope` | Python, TypeScript, Java, Rust |
+| Is this rewrite a substantial reduction or a cosmetic one? | `deconvolute density` | Python, TypeScript, JavaScript, Java, Rust |
+| Where does this file decide behaviour and write state? | `deconvolute analyze` | Python, TypeScript, JavaScript, Java, Rust |
+| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/agents.md#find-a-python-responsibility) | Legacy Python up to 100 files. With `--reviewed`, all five within the [inventory limits](docs/driver.md#reviewed-discovery) |
+| Which functions of these files call which, by name? | `deconvolute measure-scope` | Python, TypeScript, JavaScript, Java, Rust |
 | Do two versions of a piece of behaviour differ inside stated ranges? | `deconvolute bound-check` | any language; you supply the expressions, the commands and an SMT solver |
-| Which small faults can be planted in this file? | `deconvolute mutate` | Python, TypeScript, Java, Rust |
-| Which of those faults do my tests catch? | `deconvolute run` | the same four, with your own build and test commands |
-| After this small change, do my tests still pass and still catch planted faults as often as before? | `step check`, with `step plan`, `pin`, `record`, `guard` | the same four, in a Git repository; from release 1.2.0 |
+| Which small faults can be planted in this file? | `deconvolute mutate` | Python, TypeScript, JavaScript, Java, Rust |
+| Which of those faults do my tests catch? | `deconvolute run` | All five with project commands and required review inputs |
+| After this small change, do my tests still pass and still catch planted faults as often as before? | `step check`, with `step plan`, `pin`, `record`, `guard` | Original four in Git. [Observed checks](docs/steps.md#reviewed-observations) cover bounded projects in all five |
 | Is this language pack fit for use? | `deconvolute admit-pack` | any pack for a compiled-in grammar |
 | Are my files still within their agreed size ceilings? | `budgets` | Rust only so far |
 | Can a push be stopped when those ceilings are broken? | `deconvolute install-hook` | a Git repository with a budgets file (Rust only so far) |
@@ -337,7 +342,7 @@ already classed are kept and reused by the next run.
 
 ### 4. Hold files to size ceilings (Rust only so far)
 
-This is the one check that does not cover the other three languages yet.
+The budget command measures Rust files.
 Write a budgets file that names every `.rs` file under the root you govern:
 
 ```json
@@ -439,7 +444,7 @@ cannot accept a step; only the exit codes can.
   output outside the project directory needs the same care.
 - The step commands have been used on real steps in Python, TypeScript, Java
   and Rust projects, one to two steps each. That is a small sample.
-- Four languages have a pack. A fifth needs its grammar compiled into the
+- Five languages have a pack. Another needs its grammar compiled into the
   binary and a pack that `admit-pack` accepts.
 - The budget check reads the files in your working tree, not the commits being
   pushed. It is the one command that covers Rust only.

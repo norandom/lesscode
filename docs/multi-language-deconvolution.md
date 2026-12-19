@@ -4,6 +4,11 @@ This page describes `lesscode-core` as of release 1.2.0. The page it replaces, w
 per-language adapters that no longer exist, is kept in the
 [archive](archive/multi-language-deconvolution-2026-11-09.md) with its corrections.
 
+For the current source tree, see [reviewed discovery](driver.md#reviewed-discovery)
+and [observed steps](steps.md#reviewed-observations). These add independent
+JavaScript admission, five-language inventory and bounded checks to the
+historical architecture described below.
+
 ## One binary, four parts
 
 `lesscode-core` is a single Rust executable built from `native/`. It reads source files with tree-sitter

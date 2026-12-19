@@ -1,9 +1,10 @@
 # Refactoring in checked steps
 
 Status: part of `lesscode-core` from release 1.2.0 (spec
-[gradual-refactoring-steps](../.kiro/specs/gradual-refactoring-steps/design.md)). All commands
-below exist, and they work alike on Python, TypeScript, Java and Rust: the declaration names the language
-and your project's own test command. Six real steps have been taken with them from start to finish, in
+[gradual-refactoring-steps](../.kiro/specs/gradual-refactoring-steps/design.md)). The original workflow names
+one language and the project's test command. The source tree adds
+[reviewed observations](#reviewed-observations) for bounded cases across
+Python, TypeScript, JavaScript, Java and Rust. Six real steps have been taken with them from start to finish, in
 Python, TypeScript, Java and Rust projects ([examples](#examples)).
 
 Why it works this way, for readers new to the idea: [testability.md](testability.md).
@@ -569,6 +570,72 @@ Debian's `chromium` package, one line in the image does it:
 ```dockerfile
 RUN echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox"' > /etc/chromium.d/no-sandbox
 ```
+
+## Reviewed observations
+
+This section covers source builds with `ordered-state-v1`. Existing
+step declarations keep their old meaning. A project can add a bounded
+observation to the ordinary tests and fault checks. It needs a reviewed
+worker, fixed observation contract, tool identities and an independently
+reviewed Git base. The operator must trust the project commands and
+worker. Copies isolate builds and do not sandbox untrusted code.
+
+1. Review the project before the candidate. Keep the schema 2 policy
+   in `.kiro/observers.json` on the base commit. It maps the branch and
+   step to the observer, source files, tests, build inputs, tools,
+   projection and component locations. See the [five-language example
+   generator](../.kiro/specs/unified-language-support/verification/observed/five.py)
+   and [worker](../.kiro/specs/unified-language-support/verification/observed/worker.py).
+   They are test projects. Use the actual project's paths and commands.
+2. Pin the **full reviewed commit ID** outside the submitted repository
+   as `LESSCODE_REVIEW_REVISION`. Use the same ID in the declaration's
+   `base`. Commit the declaration and candidate on the reviewed branch.
+   Include the complete related production scope and list the test
+   separately. Commit test changes separately from implementation edits.
+3. Keep the pin in the operator environment through all four commands.
+   With the candidate checked out, use an external work directory.
+   The following assumes `decl` holds the repository-relative step path,
+   `work` is an absolute external path and `branch` names the step branch.
+
+```sh
+lesscode-core step plan --declaration "$decl" --work "$work" --out "$work/plan.json"
+lesscode-core step check --declaration "$decl" --work "$work"
+# Continue only after acceptance. Commit the ledger, verdict and evidence
+# after record and before guard.
+lesscode-core step record --declaration "$decl"
+# After committing the three outputs
+lesscode-core step guard --branch "$branch" --revision HEAD
+```
+
+**Read the result.** A plan fixes the original and candidate revisions,
+review, pack, engine and observation bounds. Check runs the declared
+commands in fresh copies. It checks the clean, mutated and repeated
+worker calls and compares ordered states on the reviewed inputs.
+`comparison.status` of `no-model` describes the method. Check the
+verdict and the invocation's open obligations before drawing a conclusion.
+Exit 1 reports a refusal. Exit 2 withholds judgment. Neither can publish.
+Keep the original refusal and use the reviewed regression to protect
+a repair. Replan against the same base. The repair replays prior refused
+inputs before accepting a new selection. An interrupted or superseded
+attempt requires a fresh check. Never transfer private Git attempt files
+to another checkout. Recheck the candidate there.
+
+**Mixed projects.** The [prebuilt import example](../.kiro/specs/unified-language-support/verification/crossing/README.md)
+adds four locations in order, the launcher source and deployed copy,
+then the TypeScript source and emitted handler. It needs a reviewed
+Node runtime and project probe. The primary mutation scope stays
+single-language. Read both component results and the real import under
+`boundary`. An unchanged output can hide a changed request. A missing
+endpoint leaves the integrated claim open. An accepted prebuilt pair
+says nothing about a different build or an unobserved crossing.
+
+**Migration.** Keep historical receipts and their original versions for
+audit. Legacy schema 1 and solver-backed steps retain their own rules.
+Do not set the new pin for them. An experimental `observation_v1`
+declaration needs a new review, a supported declaration and a full
+recheck. Renaming a field or reusing its ledger cannot migrate it.
+When the observer, tools, endpoint tuple or scope change, review a
+new base and run the workflow again. Keep unknown versions blocked.
 
 ## Examples
 

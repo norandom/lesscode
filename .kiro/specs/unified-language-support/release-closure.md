@@ -5,11 +5,11 @@ The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
 main. [Group B](verification/group-b.md) is complete for the reviewed
-direct binding and observation controls. Ten of twelve child tasks
-are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
+direct binding and observation controls. Eleven of twelve child tasks
+are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
+migration and toolchain isolation. Five-language release qualification remains open.
 
-**Remaining gate.** D passed the [prebuilt crossing](verification/group-d.md). Verify migration
-and runtime isolation, and qualify all five installed paths together.
+**Remaining gate.** D must qualify all five installed paths together.
 No installed path has passed the full release minimum.
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
@@ -114,10 +114,10 @@ inputs to qualification and cannot be spliced across attempt IDs.
 | --- | --- | --- | --- |
 | Python | Structural pack and bounded discovery | R365 adapted publication, R413 original native mutation and R414 protected attempts | Original multi-file selection, independent ordered effects, protected repair and complete ordinary publication in one current attempt |
 | TypeScript | Structural pack | R351 clean emitted Queue binding; R383 emitted ordered-effect path | Source-to-emit and test identity, type/value binding, same complete ordinary path |
-| JavaScript | Independent grammar and pack on local main | R413 original AVA mutation and R414 undefined occupancy | Verified worker observations and history in the same complete ordinary path |
+| JavaScript | Independent grammar and pack on main | R413 original AVA mutation and R414 undefined occupancy | Verified worker observations and history in the same complete ordinary path |
 | Java | Structural pack | R354 normalized build and passing tests; R355 receiver edge; R387 public difference | Native test lead and dispatch, ordered pre-error state, bounded ordinary repair/publication |
 | Rust | Structural pack and bounded SG56 provider | R358 original ArrayString fault; R361 dual-role file | Feature/trait binding, pre-error write, same complete ordinary path while SG56 controls remain green |
-| JS/TS crossing | Separate component checks only | R304 actual boundary fault and R378 partial JS evidence join | One installed integrated check with both endpoints, transformations and refusal for missing or stale endpoint |
+| JS/TS crossing | Reviewed prebuilt pair checked together | R304 actual boundary fault and R378 partial JS evidence join | Repeat the integrated check on the qualified revision and preserve missing and stale refusals |
 
 For **every language**, the release fixture must pass an unchanged
 baseline and equivalent edit, identify the correct cross-file call and
@@ -136,13 +136,13 @@ acceptance map, not a claim that the current code passes it.
 | Approved requirement | Required release evidence | Current disposition |
 | --- | --- | --- |
 | 1 · Component and available checks (1.1–1.4) | Inventory nested build/source/test/tool roles, dialect and conflicts before selecting; report capability per operation | Existing packs and Python discovery provide a base; mixed component and dialect selection remain open |
-| 2 · Structural driver (2.1–2.5) | Five independently admitted packs with matching ordinary site, measurement, mutation, test and parse behavior | Four installed packs pass their existing scope; independent JS is open |
-| 3 · Read-only discovery (3.1–3.4) | One snapshot yields source, caller, helper, state and direct/indirect test leads; ambiguity and truncation are explicit | Python bounded discovery exists; common five-target scope selection is open |
-| 4 · Binding (4.1–4.7) | Target-specific import/module/receiver/feature evidence selects correct cross-file definition or retains alternatives | Isolated binding trials exist; no five-target ordinary path is qualified |
-| 5 · Shared effects (5.1–5.4) | Independent arms preserve state, ordered writes, tagged values, errors, termination and located gaps | Worker and Inspector trials are partial; current ordinary receipts do not qualify all effects |
-| 6 · Compare and repair (6.1–6.5) | Clean/equivalent/fault/repair controls, required solver routing and bounded claims without a model | Existing SG56 must remain; new common repair path is open |
-| 7 · Actual crossing (7.1–7.3) | Both JS/TS endpoints and transformations under one review; integrated fault and missing-endpoint refusal | Isolated boundary witness exists; installed integrated verdict is open |
-| 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | Adapted compact Python publication exists; original complete and five-target migration are open |
+| 2 · Structural driver (2.1–2.5) | Five independently admitted packs with matching ordinary site, measurement, mutation, test and parse behavior | [A](verification/group-a.md) verified the five structural packs within their supported dialects |
+| 3 · Read-only discovery (3.1–3.4) | One snapshot yields source, caller, helper, state and direct/indirect test leads; ambiguity and truncation are explicit | A supplies reviewed discovery. Truncation and unresolved imports still affect original distributions. |
+| 4 · Binding (4.1–4.7) | Target-specific import/module/receiver/feature evidence selects correct cross-file definition or retains alternatives | [B](verification/group-b.md) verifies direct syntax. The original targets still require checked call and test identities. |
+| 5 · Shared effects (5.1–5.4) | Independent arms preserve state, ordered writes, tagged values, errors, termination and located gaps | B verifies ordered observations and gaps in replay. The full real-project matrix remains open. |
+| 6 · Compare and repair (6.1–6.5) | Clean/equivalent/fault/repair controls, required solver routing and bounded claims without a model | [C](verification/group-c.md) verifies reviewed repairs. SG56 remains separate. |
+| 7 · Actual crossing (7.1–7.3) | Both JS/TS endpoints and transformations under one review; integrated fault and missing-endpoint refusal | [4.1](verification/group-d.md) passed for the reviewed prebuilt pair including compensation and incomplete endpoints |
+| 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | C verifies publication. [4.2](verification/group-d.md) verifies reader parity, guidance and runtime isolation. |
 | 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | No complete installed new path qualifies; release gate remains open |
 
 ## Architecture review package · current decision

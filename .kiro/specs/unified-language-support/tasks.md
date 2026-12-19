@@ -4,7 +4,8 @@
 [five-language architecture](release-closure.md#architecture-review-package--current-decision)
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
-Group B passed [bounded binding and observation verification](verification/group-b.md). [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
+Group B passed [bounded binding and observation verification](verification/group-b.md). [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
+migration and toolchain isolation. Five-language release qualification remains open.
 
 ## Decision and dependencies
 
@@ -100,7 +101,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Workflow, Observation, Qualification_
     - _Requirements: 7.1, 7.2, 7.3, 9.3_
-  - [ ] 4.2 Verify migration, runtime isolation and published guidance
+  - [x] 4.2 Verify migration, runtime isolation and published guidance
     - In version dispatch, CLI and report consumers, preserve earlier configuration, discovery and receipt meanings or require explicit migration and recheck. Keep historical name counts separate from resolved calls. Compare all four legacy paths, the archived 30 publication histories and installed SG56 controls including all 20 publication refusals.
     - Run structural operations without project runtimes or a model service. Remove one toolchain at a time and verify only dependent execution is blocked. Reconcile results with the README matrix, driver, steps, agent guides and installed skills. Record changed dependencies and any regressions.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

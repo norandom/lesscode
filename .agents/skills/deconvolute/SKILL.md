@@ -1,6 +1,6 @@
 ---
 name: deconvolute
-description: Deconvolute coupled imperative and stateful code into isolated pure computational cores and thin imperative shells across Python, TypeScript, Java, and Rust. Drives native Rust lesscode-core for state-frame analysis, bounded finite-domain Cartesian verification, adverse mutation sensitivity, and mechanical density gating.
+description: Deconvolute coupled imperative and stateful code into isolated pure computational cores and thin imperative shells across Python, TypeScript, JavaScript, Java, and Rust where supported. Drives native Rust lesscode-core for state-frame analysis, bounded finite-domain Cartesian verification, adverse mutation sensitivity, and mechanical density gating.
 ---
 
 # State-Boundary Deconvolution Skill
@@ -118,7 +118,7 @@ Still true in 1.1.0:
 - The pre-push hook enforces complexity budgets only and treats every branch the same.
 
 ### From release 1.1.0: the agnostic driver
-`analyze` and `mutate` are served by one engine driven by language packs for Rust, Python, TypeScript and Java, and two commands are new. See the [driver guide](https://github.com/norandom/lesscode/blob/main/docs/driver.md).
+`analyze` and `mutate` are served by one engine driven by language packs for Rust, Python, TypeScript and Java. Current source builds also admit JavaScript. For JavaScript supply `--review-root` and `--expect-snapshot` from inventory. Refuse stale inputs and check the installed version. Keep historical name counts separate from resolved calls. See the [driver guide](https://github.com/norandom/lesscode/blob/main/docs/driver.md).
 ```powershell
 # Run the project's own tests against every planted fault, in copies of the source tree:
 lesscode-core deconvolute run --config <run-config.json> --work <work-dir> [--workers N] [--no-reuse] --out <receipt.json>

@@ -60,16 +60,20 @@ Lesscode's own results. Never reset a baseline to get a pass.
 ## Trace and measure the reviewed scope
 
 Use source navigation, references and tests in every relevant language.
-The current packs cover Rust, Java, TypeScript and Python. For each supported
+Check the installed version and commands. The source tree has packs for
+Rust, Java, JavaScript, TypeScript and Python. Release 2.5.1 lacks the
+independent JavaScript pack. For each supported
 language, pass related files together to `deconvolute measure-scope` with that
 language's `--lang` value. Keep the matching production paths in its plan and
 identify tests separately. Check cross-language contracts with integration
 evidence. Separate receipts cannot establish cross-language edges or a combined
 verdict. Count moved helpers and changed callers across the whole replacement.
 
-Only for a Python component already in scope, `deconvolute discover` can suggest
-direct relationships from a function. Review its one-hop, 100-file limit, imports,
-indirect tests and ambiguous names. Continue tracing beyond the scan as needed.
+Where available, run `deconvolute inventory` and `deconvolute discover --reviewed`
+for each relevant language. Use the reviewed root and snapshot for JavaScript
+operations. Legacy discovery is Python only with a one-hop, 100-file limit.
+Report ambiguity, exclusions and truncation. Name matches and separate
+component passes cannot prove a runtime crossing.
 
 ## Guide the user from discovery to one next step
 

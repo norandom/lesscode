@@ -63,7 +63,11 @@ a void run. Gate every next action on the exit code.
 
 ## Before you start
 
-- `lesscode-core` on `PATH`, a Git repository, a language with a pack (Rust, Python, TypeScript, Java).
+- `lesscode-core` on `PATH`, a Git repository, a language with a pack (Rust, Python, TypeScript, Java,
+  plus independent JavaScript on current source builds). Check the installed
+  command set. For an ordered observer, use the operator's independent
+  `LESSCODE_REVIEW_REVISION` for plan, check, record and guard. Preserve
+  incomplete attempts and recheck before publication.
 - A work directory outside the repository, not a drive root. Copies and stored outcomes live there.
 - The project's own test command, runnable from the repository root in a fresh copy of the repository.
   With Cargo and a global `CARGO_TARGET_DIR`, set `"env": {"CARGO_TARGET_DIR": "target"}`.

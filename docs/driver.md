@@ -33,6 +33,22 @@ is the source root, lies inside it or contains it. The `step` commands `plan`, `
 directory as working directory. It makes no copy of a source tree; a command that writes to the tree it
 reads is the target file's responsibility.
 
+## Reading previous results
+
+Existing pack names and legacy configurations keep their meanings.
+The fifth pack adds JavaScript with tree-sitter-javascript 0.25.0 through
+the existing ast-grep dependency. Release 2.5.1 had no independent
+JavaScript pack. Never reinterpret TypeScript receipts as JavaScript.
+Historical `measure-scope` edge counts remain name matches. Keep the
+original receipt when comparing counts. Re-run discovery with a reviewed
+snapshot to obtain current binding evidence.
+
+Inventory, discovery, analysis, measurement and mutation generation can
+run offline without a target toolchain or model service. A missing runtime
+blocks the commands that depend on it. Node may serve both JavaScript and
+TypeScript. Removing the TypeScript compiler alone need not block JavaScript.
+For execution evidence and migration see [reviewed observations](steps.md#reviewed-observations).
+
 ## Reviewed discovery
 
 Start at the repository boundary you intend to review. Keep reports,
@@ -254,5 +270,5 @@ offer. Hand-written control sets are in `native/tests/fixtures/driver/controls/`
 - Operators for an argument replaced by a value of another form, a dropped list element, a removed chained
   call, or what a process prints. Seven of the twelve hand-made controls of the earlier specimen gates had
   no driver mutant (R75); the call-argument operators added on 2026-11-11 reach one of them.
-- A fifth language: it needs a grammar compiled into the binary and an admitted pack.
+- An additional language needs a grammar compiled into the binary and an admitted pack.
 - Faster Rust runs: each mutant rebuilds the crate.

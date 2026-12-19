@@ -203,8 +203,13 @@ presence alone says nothing about where the validation lives.
 Measure related files together within each supported language. Verify the
 interfaces separately. If the library is missing and its behavior cannot
 be checked, describe the portion you can trace and decline an end-to-end
-verdict. The following example applies only after identifying a relevant
-Python component.
+verdict. For current source builds, start with [inventory and reviewed discovery](https://github.com/norandom/lesscode/blob/main/docs/driver.md#reviewed-discovery)
+for each of Python, TypeScript, JavaScript, Java and Rust. Recheck the
+snapshot after a change. Name edges and candidate calls need independent
+binding and execution evidence. Report structural gaps even when an
+[observed check](https://github.com/norandom/lesscode/blob/main/docs/steps.md#reviewed-observations) verifies a particular
+runtime path. A joint claim needs the integrated result for that path.
+The legacy example below applies only to Python.
 
 ### Find a Python responsibility
 
@@ -239,8 +244,8 @@ lesscode-core deconvolute measure-scope --lang python --root . --file src/checko
 ```
 
 Use the same reviewed production paths in the plan and list tests separately.
-For larger trees, other languages or binaries without discover, trace the
-relationships manually. Do not silently drop files to meet the limit.
+For a legacy binary or an incomplete scan, trace the remaining relationships
+manually and identify the unverified parts. Do not silently drop files to meet the limit.
 
 ### Why the files belong together
 
