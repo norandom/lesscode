@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-348](../../../docs/research/2026-12-19/uls-direct-effects/protocol.md)
+checks the direct 2.1 calls against actual toolchains under the closed
+project observation contract. R417’s broader gaps stay open.
+
 [R417](../../../docs/research/2026-12-19/02-equal-error-comparison.md)
 tested [H-ULS-347](../../../docs/research/2026-12-19/uls-state-comparison/protocol.md).
 The shared comparison distinguished all six archived equal-error cases
