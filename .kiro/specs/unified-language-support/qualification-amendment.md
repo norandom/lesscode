@@ -67,7 +67,7 @@ the initial paired allowance only for H-ULS-363. [R430](prototype-gate.md#integr
 exhausted both evaluations per original project. The next
 [group decision](integrated-route-decision.md) was approved on c9c0318e.
 [R431](prototype-gate.md#worker-follow-up) completed the TypeScript replay.
-Java hit the changed-oracle stop. The [pending proposal](worker-oracle-decision.md)
+Java hit the changed-oracle stop. The [approved correction](worker-oracle-decision.md)
 retains the evaluation ceiling and deadline.
 The initial design and plan limits below are historical for feasibility.
 

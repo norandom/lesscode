@@ -1,5 +1,9 @@
 # Group R · Java adverse state within the two-worker gate
 
+**A approved on 657c702c · 2026-12-19.** The [amendment](../../../docs/research/2026-12-19/uls-java-prediction/protocol.md)
+applies only to further Java evaluations within the original allowance.
+The first evaluation remains a failed prediction.
+
 **Proposed on 052adb0a.** Keep the [approved follow-up](integrated-route-decision.md)
 and [whole release matrix](release-closure.md). The frozen prototype
 planned all five original scopes. Python, JavaScript and Rust completed

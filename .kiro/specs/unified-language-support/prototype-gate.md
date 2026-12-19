@@ -40,8 +40,7 @@ standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-ro
 matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
 brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. Java stopped on a false prediction about
-the faulty queue. R production and 4.3 remain blocked pending the
-[Java decision](worker-oracle-decision.md) and a passing gate.
+the faulty queue. R production and 4.3 remain blocked pending Java replay under the [approved correction](worker-oracle-decision.md).
 
 **D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
 [C verification](verification/group-c.md) closes the installed and hosted
@@ -273,7 +272,7 @@ the repaired history in a fresh clone. Preserve all four successes.
 Java used one evaluation. Both classes loaded from the expected location
 and all 52 original tests passed even with the fault. The queue reported
 five instead of the predicted zero. The normal case still reports one.
-The changed-oracle stop applies. The [pending decision](worker-oracle-decision.md)
+The changed-oracle stop applies. The [approved decision](worker-oracle-decision.md)
 keeps the original deadline of 22:46:54 CET on 2026-12-19 and at most
 two further Java evaluations. R production, the combined rehearsal,
 4.3 and release remain blocked.

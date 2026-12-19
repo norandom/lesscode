@@ -24,8 +24,7 @@ standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-ro
 matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
 brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. Java stopped on a false prediction about
-the faulty queue. R production and 4.3 remain blocked pending the
-[Java decision](worker-oracle-decision.md) and a passing gate.
+the faulty queue. R production and 4.3 remain blocked pending Java replay under the [approved correction](worker-oracle-decision.md).
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
