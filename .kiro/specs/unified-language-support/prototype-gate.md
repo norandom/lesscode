@@ -28,6 +28,16 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[R426](../../../docs/research/2026-12-19/11-integrated-candidate.md)
+tested 8164a645 against the original uuid crossing under an
+independently reviewed Git policy. Its external join caught all four
+compensating edits. Five bounded interfaces passed publication and
+the 312 production reader comparisons agreed. The older research
+format still needs migration and recheck. The import-only structural
+refusal and dynamic gap remain. The stale scanner verdict on main and
+a Windows repair failure independently block D. Revalidate the shorter
+paths and updated scanner evidence together before production.
+
 [H-ULS-356](../../../docs/research/2026-12-19/uls-review-anchor/protocol.md)
 closed with [R425](../../../docs/research/2026-12-19/10-review-anchor.md).
 Proceed with the [independent review authority](production-review-authority.md)

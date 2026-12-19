@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R425 Independent Git review (2026-12-19)
+## Latest · R426 Compensating requests and migration (2026-12-19)
+
+[R426](2026-12-19/11-integrated-candidate.md) detected all four
+changed requests under equal downstream results. Five interface
+controls reached committed guard and 312 production reader pairs
+matched. The hosted step guard and Windows failures leave
+[D](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+blocked.
+
+## R425 Independent Git review (2026-12-19)
 
 [R425](2026-12-19/10-review-anchor.md) accepted two reviewed plans
 and refused 50 attempts to bypass the protected revision.
