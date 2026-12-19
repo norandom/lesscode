@@ -69,13 +69,14 @@ Build those separately if needed. The released CLI does not include them.
 
 ## Discovery and measurement
 
-The following tables cover the **v2.5.1** release. Prefix each core command with `lesscode-core`.
+These tables cover the **3.0.0 candidate**. Release 2.5.1 supports only the Python form of discovery. Prefix each core command with `lesscode-core`.
 Use `lesscode-core --version` to check the binary and append `--help` to any core command or group
 for arguments. For example, `lesscode-core help step protect` lists the two protection commands.
 
 | ID | Core command | Phase | What it does and what follows |
 | --- | --- | --- | --- |
-| D1 | `deconvolute discover` | 1 | Reads up to 100 Python files and suggests direct callers, helpers, possible tests and uncertainties around a function. Review indirect calls and missing files before D2. |
+| D0 | `deconvolute inventory` | 1 | Survey nested manifests, source roles, languages, exclusions and support. Keep the snapshot for review. |
+| D1 | `deconvolute discover` | 1 | Use `--reviewed` for all five languages. Supply [the original test call](driver.md#start-from-a-reviewed-test-call) to check a direct receiver. Review alternatives and missing files before D2. The legacy form reads up to 100 Python files. |
 | D2 | `deconvolute measure-scope` | 1, 4 | Counts functions and calls across the supplied files together. Include the same scope in T1 and account for changed callers and moved helpers when comparing. |
 | D3 | `deconvolute analyze` | 1 | Lists one file's functions, mutation sites, state writes and gaps. Inspect writes against an optional frame specification and use D2 for cross-file calls. |
 | D4 | `deconvolute admit-pack` | 2 | Checks a language pack before relying on its mutation rules in D5 or D7. |

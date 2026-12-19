@@ -209,6 +209,9 @@ snapshot after a change. Name edges and candidate calls need independent
 binding and execution evidence. Report structural gaps even when an
 [observed check](https://github.com/norandom/lesscode/blob/main/docs/steps.md#reviewed-observations) verifies a particular
 runtime path. A joint claim needs the integrated result for that path.
+For a known test call, [trace its receiver](https://github.com/norandom/lesscode/blob/main/docs/driver.md#start-from-a-reviewed-test-call)
+with the pinned snapshot, caller path and one-based call line. Confirm
+the exact test entry and check both committed source selections.
 The legacy example below applies only to Python.
 
 ### Find a Python responsibility

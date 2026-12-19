@@ -1,7 +1,7 @@
 # Lesscode
 
 [![DOI](https://zenodo.org/badge/1440672292.svg)](https://doi.org/10.5281/zenodo.23958363)
-[![Release](https://img.shields.io/badge/version-2.5.1-blue.svg)](https://github.com/norandom/lesscode/releases/tag/v2.5.1)
+[![Release](https://img.shields.io/github/v/release/norandom/lesscode)](https://github.com/norandom/lesscode/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
@@ -47,7 +47,7 @@ See [installation options and supported platforms](#install).
 configure a model. On Linux and macOS these setup steps use Python 3.9+.
 Codex, Mistral Vibe and OpenCode share one copy. Existing Claude Code, ZCode
 and Antigravity profiles get their own copies. See [agent setup](docs/agents.md)
-for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.5.1/lesscode-skills.zip)
+for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/latest/download/lesscode-skills.zip)
 and Claude Desktop uploads.
 
 Open a fresh agent session in your project and try this prompt.
@@ -143,8 +143,10 @@ after that, less code for the same behaviour.
 The matrix below describes the **source tree**. Release 2.5.1 has four
 packs and Python discovery. Check the installed version before using
 [reviewed discovery](docs/driver.md#reviewed-discovery) or the new
-[observed step](docs/steps.md#reviewed-observations). Five structural
-packs are available on main. Qualification of the shared workflow is
+[observed step](docs/steps.md#reviewed-observations). The [3.0.0 candidate](docs/releases/3.0.0.md)
+includes five structural packs. For a known test call, use
+[caller selection](docs/driver.md#start-from-a-reviewed-test-call)
+to check the receiver and related sources on both revisions. Qualification of the shared workflow is
 [tracked separately](.kiro/specs/unified-language-support/release-closure.md#one-release-acceptance-matrix).
 
 The native engine can analyze files without a project runtime. Running

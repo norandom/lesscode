@@ -71,7 +71,12 @@ verdict. Count moved helpers and changed callers across the whole replacement.
 
 Where available, run `deconvolute inventory` and `deconvolute discover --reviewed`
 for each relevant language. Use the reviewed root and snapshot for JavaScript
-operations. Legacy discovery is Python only with a one-hop, 100-file limit.
+operations. If the installed command supports `--caller` and the test
+is known, supply the original test path, `--call-line` and
+`--expect-snapshot`. Inspect the receiver, alternatives and test ancestry.
+The returned `scope` covers the related sources. Pass it to measurement
+with every source path. Keep tests and build inputs separate. Treat helper
+leads as bounded. Legacy discovery is Python only with a one-hop, 100-file limit.
 Report ambiguity, exclusions and truncation. Name matches and separate
 component passes cannot prove a runtime crossing.
 
