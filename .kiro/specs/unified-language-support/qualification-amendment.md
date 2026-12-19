@@ -60,6 +60,14 @@ new integration work but leaves all five qualification rows open.
 Changing the targets or lowering the common minimum would change the
 approved scope and is outside this recommendation.
 
+## Limit history
+
+The [approved integrated route](original-scope-decision.md) replaced
+the initial paired allowance only for H-ULS-363. [R430](prototype-gate.md#integrated-native-route)
+exhausted both evaluations per original project. The next
+[group decision](integrated-route-decision.md) remains proposed.
+The initial design and plan limits below are historical for feasibility.
+
 ## Plan integration and limits
 
 R runs between 4.2 and 4.3. Apply the [same verification and

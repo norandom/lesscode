@@ -6,6 +6,10 @@ integrated native prototype for the whole corrective group. This
 requires changing the [one-pair trial allowance](qualification-amendment.md#plan-integration-and-limits).
 The original allowance is exhausted. The [new protocol](../../../docs/research/2026-12-19/uls-native-route/protocol.md) applies to the integrated mechanism only.
 
+**Outcome.** [R430](prototype-gate.md#integrated-native-route) used the
+approved allowance and left two workers open. Retain the failed attempts.
+[Current group decision](integrated-route-decision.md).
+
 ## What the qualification attempt established
 
 [Group D](verification/group-d.md#original-projects) already covers the

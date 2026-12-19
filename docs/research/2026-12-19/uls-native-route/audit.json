@@ -1,0 +1,390 @@
+{
+  "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+  "rows": {
+    "java1": {
+      "candidate": 2,
+      "commands": 14,
+      "files": 734,
+      "inventory_sha": "81b2037cac95efc4cc29d976bcd9ac82bdd3e7c6c376fedbc7fc80bd977ae251",
+      "last": "unclear-plan",
+      "last_exit": 3,
+      "phase": "R.1",
+      "seconds": 4.55
+    },
+    "java2": {
+      "candidate": 4,
+      "commands": 18,
+      "declaration": 236,
+      "files": 734,
+      "helpers": {
+        "BoundedCollection": 35,
+        "isAtFullCapacity": 203,
+        "remove": 317
+      },
+      "inventory_sha": "81b2037cac95efc4cc29d976bcd9ac82bdd3e7c6c376fedbc7fc80bd977ae251",
+      "last": "upstream",
+      "last_exit": 91,
+      "phase": "R.2",
+      "seconds": 9.77,
+      "sources": 2,
+      "tests": 5
+    },
+    "js1": {
+      "candidate": 1,
+      "commands": 3,
+      "files": 13,
+      "inventory_sha": "8aef84cb156a2bc71050ed68cb875201f1ab8e03682c28a7f2934616fd8eade1",
+      "last": "omission",
+      "last_exit": 0,
+      "phase": "R.1",
+      "seconds": 0.13
+    },
+    "js2": {
+      "candidate": 4,
+      "commands": 37,
+      "declaration": 24,
+      "files": 13,
+      "helpers": {
+        "Node": 6
+      },
+      "inventory_sha": "8aef84cb156a2bc71050ed68cb875201f1ab8e03682c28a7f2934616fd8eade1",
+      "last": "replay",
+      "last_exit": 0,
+      "ordinary_counts": {
+        "base": {
+          "killed": 5,
+          "survived": 1
+        },
+        "step": {
+          "killed": 5,
+          "survived": 1
+        }
+      },
+      "phase": "passed",
+      "replay": {
+        "new": "1d84fb19f72698f56a8f828e59440bba4454659720b5e458dd567aaee67fb6d2",
+        "original": "77d901d6ebf499128d05572f5aad6f28c543065ea57fe2bce45f50b339e1b2f0",
+        "partial": "31a36ca23ec403bce1324541639185de619d06757a7696d5cf3b0703139875c3",
+        "witnesses": [
+          "83498f2f157af6e97b53a927bb2ddfc91ce1ed70daa28f37095e64bbd5a3729b"
+        ]
+      },
+      "seconds": 209.16,
+      "sources": 1,
+      "states": {
+        "caught": [
+          [
+            0,
+            1
+          ],
+          "Error",
+          0
+        ],
+        "equivalent-test": [
+          [
+            1,
+            1
+          ],
+          "Error",
+          1
+        ],
+        "missed": [
+          [
+            0,
+            1
+          ],
+          "Error",
+          0
+        ],
+        "other": [
+          [
+            0,
+            0
+          ],
+          "Error",
+          0
+        ],
+        "restored": [
+          [
+            1,
+            1
+          ],
+          "Error",
+          1
+        ],
+        "selected-test": [
+          [
+            0,
+            1
+          ],
+          "Error",
+          0
+        ],
+        "upstream": [
+          [
+            1,
+            1
+          ],
+          "Error",
+          1
+        ]
+      },
+      "tests": 1
+    },
+    "py1": {
+      "candidate": 2,
+      "commands": 12,
+      "files": 38,
+      "inventory_sha": "8c45de8dbf01fbacfbc497dfef926deeadcf447335d050bc6f70606eb84c7698",
+      "last": "unclear-plan",
+      "last_exit": 3,
+      "phase": "R.1",
+      "seconds": 55.84
+    },
+    "py2": {
+      "candidate": 4,
+      "commands": 37,
+      "declaration": 2941,
+      "files": 38,
+      "helpers": {
+        "consume": 150,
+        "seek": 2935
+      },
+      "inventory_sha": "8c45de8dbf01fbacfbc497dfef926deeadcf447335d050bc6f70606eb84c7698",
+      "last": "replay",
+      "last_exit": 0,
+      "ordinary_counts": {
+        "base": {
+          "killed": 4,
+          "survived": 1
+        },
+        "step": {
+          "killed": 4,
+          "survived": 1
+        }
+      },
+      "phase": "passed",
+      "replay": {
+        "new": "3b1435e9aa17f179b636a183389acf3da0ae18624f1da2bf34747d9c22f3fb0d",
+        "original": "1372622558e9d3f7e736f8b5909b136ba4aac83a5ad8b30f9432a35360fc20c3",
+        "partial": "624eabb495390fd244781b3dd6334489ae8154f4e6242d802c1fbf3cbe431365",
+        "witnesses": [
+          "07e74ec5f77fcf02763d3f422ad293d58654113e88ddaf936d3f3744357a551b"
+        ]
+      },
+      "seconds": 413.23,
+      "sources": 3,
+      "states": {
+        "caught": [
+          [
+            0,
+            []
+          ],
+          "LookupError",
+          0
+        ],
+        "equivalent-test": [
+          [
+            null,
+            [
+              0
+            ]
+          ],
+          "LookupError",
+          1
+        ],
+        "missed": [
+          [
+            0,
+            []
+          ],
+          "LookupError",
+          0
+        ],
+        "other": [
+          [
+            0,
+            []
+          ],
+          "LookupError",
+          0
+        ],
+        "restored": [
+          [
+            null,
+            [
+              0
+            ]
+          ],
+          "LookupError",
+          1
+        ],
+        "selected-test": [
+          [
+            0,
+            []
+          ],
+          "LookupError",
+          0
+        ],
+        "upstream": [
+          [
+            null,
+            [
+              0
+            ]
+          ],
+          "LookupError",
+          1
+        ]
+      },
+      "tests": 1
+    },
+    "rs1": {
+      "candidate": 3,
+      "commands": 24,
+      "files": 21,
+      "inventory_sha": "07205ee1f49f69f7b67adec8895e9915c13524b43ebfe62ac9152fcef3c7ba06",
+      "last": "unchanged-check",
+      "last_exit": 2,
+      "phase": "R.3",
+      "seconds": 40.33
+    },
+    "rs2": {
+      "candidate": 6,
+      "commands": 40,
+      "declaration": 284,
+      "files": 21,
+      "helpers": {
+        "CapacityError": 9,
+        "capacity": 166,
+        "len": 88,
+        "set_len": 404
+      },
+      "inventory_sha": "07205ee1f49f69f7b67adec8895e9915c13524b43ebfe62ac9152fcef3c7ba06",
+      "last": "replay",
+      "last_exit": 0,
+      "ordinary_counts": {
+        "base": {
+          "invalid": 2,
+          "killed": 2
+        },
+        "step": {
+          "invalid": 2,
+          "killed": 2
+        }
+      },
+      "phase": "passed",
+      "replay": {
+        "new": "38e1db7b5d195062406ce599b425d11c4532986a8bb10dbc800916b26c4b002a",
+        "original": "83b4e8ddf502fbddb6113dbc7d7ef03f9b7fac10d713b506598ef7042c652a3e",
+        "partial": "99ceb340e5806b4842f7a59815290a9568f53508ade18375d39c07e323c8a97f",
+        "witnesses": [
+          "c24c3ca3b948b04f76738e439de6c7fed565ad665ada6a86016236a70fad1ab7"
+        ]
+      },
+      "seconds": 305.27,
+      "sources": 7,
+      "states": {
+        "caught": [
+          1,
+          "CapacityError",
+          1
+        ],
+        "equivalent-test": [
+          0,
+          "CapacityError",
+          0
+        ],
+        "missed": [
+          1,
+          "CapacityError",
+          1
+        ],
+        "other": [
+          1,
+          "CapacityError",
+          1
+        ],
+        "restored": [
+          0,
+          "CapacityError",
+          0
+        ],
+        "selected-test": [
+          0,
+          "CapacityError",
+          0
+        ],
+        "upstream": [
+          0,
+          "CapacityError",
+          0
+        ]
+      },
+      "tests": 1
+    },
+    "ts1": {
+      "candidate": 2,
+      "commands": 18,
+      "files": 63,
+      "inventory_sha": "e53370f859755ece2192ca1ba78022d99d3ababf90d4442ea6917e3c975c772b",
+      "last": "unclear-plan",
+      "last_exit": 3,
+      "phase": "R.1",
+      "seconds": 63.69
+    },
+    "ts2": {
+      "candidate": 5,
+      "commands": 26,
+      "declaration": 45,
+      "files": 63,
+      "helpers": {
+        "LinkedList": 10,
+        "first": 85,
+        "removeElementAtIndex": 279
+      },
+      "inventory_sha": "e53370f859755ece2192ca1ba78022d99d3ababf90d4442ea6917e3c975c772b",
+      "last": "selected-test",
+      "last_exit": 91,
+      "phase": "R.3",
+      "seconds": 107.62,
+      "sources": 17,
+      "states": {
+        "equivalent-test": [
+          [
+            "uls",
+            0
+          ],
+          "Error",
+          0
+        ],
+        "missed": [
+          [
+            "uls",
+            1
+          ],
+          "Error",
+          1
+        ],
+        "other": [
+          [
+            "uls",
+            1
+          ],
+          "Error",
+          1
+        ],
+        "upstream": [
+          [
+            "uls",
+            0
+          ],
+          "Error",
+          0
+        ]
+      },
+      "tests": 1
+    }
+  }
+}

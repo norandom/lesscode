@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T18:13:15+01:00",
+  "updated_at": "2026-12-19T18:40:58+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -70,12 +70,33 @@
       "paired_sets_remaining": 0
     },
     "integrated_route": {
-      "status": "not-run",
+      "status": "revise",
       "authority": "Owner selected option A, integrated group and revised limit",
       "revision": "ed61388cd0295fc16f8cd0878944281d848f1de6",
       "document": "original-scope-decision.md",
       "protocol": "../../../docs/research/2026-12-19/uls-native-route/protocol.md",
-      "registered_at": "2026-12-19T18:13:15+01:00"
+      "registered_at": "2026-12-19T18:13:15+01:00",
+      "evidence": "prototype-gate.md#integrated-native-route",
+      "evaluations_used": {
+        "python": 2,
+        "javascript": 2,
+        "typescript": 2,
+        "java": 2,
+        "rust": 2
+      },
+      "evaluations_remaining": 0,
+      "original_plans": 5,
+      "protected_replays": [
+        "python",
+        "javascript",
+        "rust"
+      ],
+      "open_workers": [
+        "java",
+        "typescript"
+      ],
+      "combined_rehearsal": "not-run",
+      "pending_decision": "integrated-route-decision.md"
     }
   },
   "ready_for_implementation": false,

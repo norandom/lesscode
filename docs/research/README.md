@@ -5,7 +5,15 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R429 Original caller scope (2026-12-19)
+## Latest · R430 Integrated native route (2026-12-19)
+
+[R430](2026-12-19/15-integrated-route.md) verified five original plans
+and three protected histories with fresh replay. Java stopped at class
+origin verification. TypeScript stopped after three Mocha failures.
+All ten evaluations are spent. [Group R](../../.kiro/specs/unified-language-support/prototype-gate.md#integrated-native-route)
+remains at revise.
+
+## R429 Original caller scope (2026-12-19)
 
 [R429](2026-12-19/14-original-scope.md) traced five original test calls.
 Four source populations matched measurement and planning inputs.

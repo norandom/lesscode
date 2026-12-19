@@ -111,6 +111,12 @@ available on main. This decision concerns the new workflow.
 
 ### Original projects
 
+**2026-12-19 update.** [R430](../prototype-gate.md#integrated-native-route)
+verified five original plans and three protected replays in the
+isolated prototype. The Java class evidence and TypeScript mutation
+remain unqualified. The [remaining decision](../integrated-route-decision.md)
+keeps the original production qualification below intact.
+
 The engine SHA-256 was
 `bdf2007e9fa5642c461dca44da21983306a018b22eedb35a1a93b8715d906676`.
 The original inventory snapshots come from [six pinned source and
