@@ -159,3 +159,48 @@ reduction credit. SHA-256 of local receipts in ~/.cache/lesscode/ci345-evidence
 7abfe4fff62f30af8ff7e3003b387c044d3ce63bbf280e0314ad84d0879fdda3  step-run.json
 c845fec04ec54fd5caa6b48e2f0317e6508470b1c56757576b99c2376eb44b03  full-run.json
 ```
+
+## 2026-12-19 · Group C test tree renewal
+
+[Step guard](https://github.com/norandom/lesscode/actions/runs/50493327600/job/155800614847)
+refused 8164a645 after two new test files. All six scoped blobs and
+the declaration still matched the approved reduction. Repeated the
+Group A reconstruction above using the entire 116-file test tree from
+8164a64519d897f04230cd63b4ad8a62baa1a5a1 in the temporary index.
+The timestamp was `1797687409 +0100` for both identities. With this
+single-line message the new replay object was
+`fceca4cac10dd5b6862e7257d45b9eb659305702`.
+
+```text
+Replay the approved scanner reduction with the test tree of 8164a64519d897f04230cd63b4ad8a62baa1a5a1
+```
+
+The declared check accepted the replay. On main at 0cc9f25b the
+current reader recorded it and repeating record left the ledger
+unchanged. No override. The scanner tests passed 91 cases, the
+private event-order check and 11 frozen command comparisons.
+Rust 1.98.1 and nextest 0.9.143 ran in the offline compiler
+container with four workers and five Cargo build jobs. Increased
+the container CPU allowance from five to ten during the baseline
+after observing compiler contention. No timeout or test changed.
+
+The historical base retained its original 95 test files. It reported
+29 kills, seven survivors and timeouts 15, 18 and 26. The accepted
+candidate had 35 kills and timeouts 15 and 24, exactly as before.
+The independent no-reuse comparison on the full 8164a645 archive
+matched the candidate's source and test digests, mutation sites,
+operators and IDs. It had 30 kills and seven timeouts including
+25–29. All twelve closing baselines passed. The first targeted replay
+of 18 during concurrent builds also timed out. These additional
+timeouts are unresolved evidence, never additional kills or credit.
+The comparison checks the candidate and full test digests against
+each other and the original base against its prior receipt separately.
+
+SHA-256 of the original results in ~/.cache/lesscode/uls-verified-357-evidence/scan
+
+```text
+f311b366ba4e81dc081c011ea708d5d6c4f5f3f7ceb15fb9be32c95851f27a1a  base-run.json
+a7ac21764d1fbe7f81d01bda3119128bbf859af4ee7a6b22d4eacd6d428faf90  step-run.json
+12514139a347973b474cb3062634a3bf90cafb8fad72d186174d003ea01d125b  full-run.json
+e80d6e952fbe490f7d4669c8c49dd44b86c8baefae2c08f2517aeb4fa9a4e5ea  isolated18.json
+```

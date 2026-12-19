@@ -3,7 +3,7 @@
   "step": "surface-import-reduction",
   "spec": "surface-import-reduction",
   "base": "df7162995a4ac4aff90fc4ec9a1181e7efe7accd",
-  "revision": "064161bb8d494d87ef8812007a0c4442e0baf88d",
+  "revision": "fceca4cac10dd5b6862e7257d45b9eb659305702",
   "hashes": {
     "scope": {
       "native/src/jsonval.rs": "5c31a8fd940c3fde0fa02d223a4d2738e5dcdbf3",
@@ -13,14 +13,14 @@
       "native/src/regenerator.rs": "e72623e3d80f5ef2fdf641a2c757913a86bc0140",
       "native/src/surface.rs": "a7602caacbe3e639384e44915e7bb83a721e5e27"
     },
-    "tests": "6b2b87eecea66faa1f9ef08979cb7274eee16bc389fca0b22ddcf08b5f539a3e",
+    "tests": "8d52ba309460f9f9bc4a56fd9826a2183afa07bd6668b7e389b9b4e203009587",
     "declaration": "2f591732edd6838837bb06c751e9a747530a727a"
   },
   "checks": [
     {
       "name": "declaration and revisions",
       "result": "pass",
-      "detail": "base df71629, step 064161b"
+      "detail": "base df71629, step fceca4c"
     },
     {
       "name": "changes stay in scope",
@@ -109,9 +109,9 @@
       "file": "native/src/surface.rs",
       "function": "scan_imports",
       "before": {
-        "noticed": 10,
+        "noticed": 9,
         "unnoticed": 0,
-        "other": 2
+        "other": 3
       },
       "after": {
         "noticed": 8,
