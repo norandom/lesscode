@@ -78,6 +78,16 @@ pub fn run(declaration: &Declaration, work: &Path, request: Request) -> Result<F
     // hosts no faults on it.
     let there = |f: &&String| request.copy.join(f.as_str()).is_file();
     config["files"] = declaration.scope.iter().filter(there).cloned().collect();
+    if declaration.observer.as_deref() == Some("ordered-state-v1")
+        && super::review_anchor::required()
+    {
+        super::observed_run::bind(
+            &mut config,
+            request.copy,
+            &declaration.language,
+            &declaration.scope,
+        )?;
+    }
     let config_path = work.join(format!("{}-config.json", request.name));
     let receipt = format!("{}-run.json", request.name);
     let out = work.join(&receipt);

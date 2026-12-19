@@ -232,7 +232,9 @@ pub(super) const POLICY: &str = ".kiro/observers.json";
 
 impl Review {
     pub fn select(context: &super::context::Context) -> Result<Option<Self>, String> {
-        Self::from_base(&context.repo, &context.base_tree, &context.declaration)
+        let result = Self::from_base(&context.repo, &context.base_tree, &context.declaration)?;
+        super::review_anchor::verify(context, result.as_ref())?;
+        Ok(result)
     }
 
     pub fn from_base(
@@ -264,7 +266,8 @@ impl Review {
     }
 
     fn validate(&self, d: &Declaration) -> Result<(), String> {
-        if self.schema != 1 || self.observer.trim().is_empty() {
+        let concrete = self.schema == 2 && self.observer == "ordered-state-v1";
+        if !(self.schema == 1 || concrete) || self.observer.trim().is_empty() {
             return Err(format!("{POLICY}: unknown schema or empty observer"));
         }
         if d.observer.as_ref() != Some(&self.observer) {
@@ -272,7 +275,9 @@ impl Review {
         }
         self.check_inputs(d)?;
         for file in &d.scope {
-            if !self.pairs.iter().any(|pair| &pair.location == file) {
+            if !(concrete && self.sources.contains(file))
+                && !self.pairs.iter().any(|pair| &pair.location == file)
+            {
                 return Err(format!("{file} has no reviewed pair"));
             }
         }

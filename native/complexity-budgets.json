@@ -15,6 +15,13 @@
    "disposition": null
   },
   {
+   "path": "step/observed_run.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Isolated mutation execution and exact observation artifact identity",
+   "disposition": null
+  },
+  {
    "path": "adapters/binding/facts.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",
@@ -1190,6 +1197,41 @@
    "max_logical_units": 300,
    "owner": "native-deconvolution-closure",
    "allocation": "Token limit guard and causal refinement feedback bridge (task 6, REQ-NAT-6.1..6.2)",
+   "disposition": null
+  },
+  {
+   "path": "step/review_anchor.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
+   "disposition": null
+  },
+  {
+   "path": "step/concrete.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
+   "disposition": null
+  },
+  {
+   "path": "step/observation_plan.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
+   "disposition": null
+  },
+  {
+   "path": "step/observation_arm.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
+   "disposition": null
+  },
+  {
+   "path": "adapters/ordered.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
    "disposition": null
   }
  ]

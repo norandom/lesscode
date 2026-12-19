@@ -194,7 +194,12 @@ fn check(
     println!("step {}: {}", verdict.step, verdict.result);
     if let Some(comparison) = &verdict.comparison {
         println!(
-            "required solver: {} (attempt {})",
+            "{}: {} (attempt {})",
+            if super::review_anchor::required() {
+                "observations"
+            } else {
+                "required solver"
+            },
             comparison["status"].as_str().unwrap_or_default(),
             comparison["run"].as_str().unwrap_or_default()
         );

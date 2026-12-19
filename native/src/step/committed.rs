@@ -37,7 +37,7 @@ pub(super) fn reviewed(
     branch: &str,
 ) -> Result<Option<(Standing, Option<String>)>, String> {
     let parents = parents(repo, revision)?;
-    let mut required = selected(repo, tree, branch)?;
+    let mut required = crate::step::review_anchor::required() || selected(repo, tree, branch)?;
     if !required {
         for parent in &parents {
             if selected(repo, &trees::tree(repo, parent)?, branch)? {

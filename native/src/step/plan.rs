@@ -228,6 +228,9 @@ fn fault_run(args: &PlanArgs, out: PathBuf) -> Result<u8, String> {
 /// Exit 0 when the plan is complete, 2 when faults of the run have no
 /// class or required preflight is incomplete. Bad input or a void run exits 3.
 pub fn run_plan(mut args: PlanArgs) -> Result<u8, String> {
+    if super::review_anchor::required() && args.declaration.is_some() {
+        return super::attempt::concrete::plan(&args);
+    }
     let obligation = args
         .declaration
         .clone()

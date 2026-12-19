@@ -160,7 +160,7 @@ fn freeze(
     Ok((base, inputs))
 }
 
-fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String> {
+pub(super) fn destinations(args: &PlanArgs, repo: &Path, work: &Path) -> Result<(), String> {
     check_separate(repo, work)?;
     if work.exists() {
         return Err(format!(

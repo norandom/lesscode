@@ -12,6 +12,8 @@ use std::hash::{BuildHasher, RandomState};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Component, Path, PathBuf};
 
+#[path = "concrete.rs"]
+pub(super) mod concrete;
 #[path = "evidence.rs"]
 pub(super) mod evidence;
 #[path = "manifest.rs"]

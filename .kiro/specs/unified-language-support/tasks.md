@@ -73,7 +73,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Requirements: 4.2, 5.3, 9.7_
 
 - [ ] 3. C · Refuse, repair and publish · PROCEED
-  - [ ] 3.1 Run isolated checks against an independent oracle
+  - [x] 3.1 Run isolated checks against an independent oracle
     - In declarations, component planning, obligations and check, reconstruct required checks from active review. Select a fresh attempt before fallible work. Execute both revisions in isolated copies with the same recorded inputs, declared project tests, applicable mutations and independent concrete reference.
     - Check actual worker and test entry, loaded artifacts and effects. Verify repeated clean results, equivalent changes, missing outputs, timeouts, altered tool identities and an interrupted retry. Keep an inspectable partial check with open obligations and preserve any confirmed difference.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

@@ -159,3 +159,15 @@ id = "uls-dispatch"
 requirements = ["unified-language-support/requirements.md: 4.2, 5.3, 9.7"]
 scope = "Unresolved dispatch, dependent effects and preservation of independent decisions"
 test_paths = ["native/src/step/effect_replay.rs", "native/adapters/fixtures/conditional-effects.json"]
+
+[[capabilities]]
+id = "uls-reviewed-run"
+requirements = ["unified-language-support/requirements.md: 6.1, 6.3"]
+scope = "Capture a fresh reviewed mutation run and preserve its original bytes and incomplete outcomes"
+test_paths = ["native/tests/step_observed.rs"]
+
+[[capabilities]]
+id = "uls-concrete-check"
+requirements = ["unified-language-support/requirements.md: 6.1, 6.3"]
+scope = "Independent review, worker evidence, reference comparison and open obligations"
+test_paths = ["native/tests/step_observed.rs"]

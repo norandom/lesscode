@@ -79,6 +79,9 @@ pub(super) fn verified_entry(
 }
 
 pub(super) fn overridden(c: &Context, date: &str, reason: &str) -> Result<Entry, String> {
+    if super::review_anchor::required() {
+        return Err("concrete review requires complete observation".into());
+    }
     let reason = reason.trim();
     if reason.is_empty() {
         return Err("an override needs a reason".into());

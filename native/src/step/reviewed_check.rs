@@ -30,6 +30,9 @@ pub(super) fn judge(
     fs::create_dir_all(&attempts).map_err(|e| e.to_string())?;
     local.work = attempts.join(attempt.run());
     fs::create_dir(&local.work).map_err(|e| e.to_string())?;
+    if super::review_anchor::required() {
+        return super::attempt::concrete::judge(c, args, &local, attempt, verdict, ordinary);
+    }
     let mut report = json!({
         "run":attempt.run(), "plan_sha256":attempt.plan(), "prior_refusal":attempt.prior(),
         "status":"pending", "publication":"pending",

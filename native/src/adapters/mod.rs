@@ -10,6 +10,7 @@ pub mod capabilities;
 pub mod driver;
 pub mod effects;
 pub mod java;
+pub(crate) mod ordered;
 pub mod rust;
 pub mod typescript;
 
