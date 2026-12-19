@@ -329,3 +329,12 @@ pub(super) fn pin_control(context: &Context, copy: &Path) -> Result<process::Fin
     let limit = Duration::from_secs(config.timeout_ceiling_s);
     Ok(process::run(&d.test, copy, &d.env, limit))
 }
+
+/// Execute one reviewed component command inside a fresh project copy.
+pub(super) fn component(
+    root: &Path,
+    args: &[String],
+    env: &BTreeMap<String, String>,
+) -> process::Finished {
+    process::run(args, root, env, Duration::from_secs(30))
+}

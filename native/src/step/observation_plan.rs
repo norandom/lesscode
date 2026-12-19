@@ -58,7 +58,7 @@ fn command(c: &Context, r: &Review, p: &Contract) -> R<()> {
         || !d.scope.contains(&p.source)
         || d.scope.iter().any(|f| !c.base_tree.contains_key(f))
         || d.test_paths != [p.test.as_str()]
-        || r.pairs.len() != 1
+        || r.pairs.len() != if p.crossing.is_some() { 5 } else { 1 }
         || r.pairs[0].location != p.source
         || r.pairs[0].crossing
         || r.pairs[0].language != d.language
@@ -93,7 +93,7 @@ fn fixed(c: &Context, r: &Review, p: &Contract) -> R<()> {
         }
     }
     for path in trees::changed_paths(&c.base_tree, &c.step_tree) {
-        if path != p.source && path != p.test && path != c.path {
+        if path != p.source && path != p.test && path != c.path && !components::endpoint(r, &path) {
             return Err(format!("changed fixed input {path}"));
         }
     }
@@ -111,7 +111,9 @@ fn fixed(c: &Context, r: &Review, p: &Contract) -> R<()> {
             if !f.is_plain_file() {
                 return Err(format!("unsupported entry {}", f.path));
             }
-            if f.path != c.path {
+            if f.path != c.path
+                && !(components::endpoint(r, &f.path) && !c.step_tree.contains_key(&f.path))
+            {
                 files.insert(f.path, f.mode);
             }
         }
@@ -152,6 +154,9 @@ pub(super) fn select(c: &Context, prior: Option<&str>) -> R<Selection> {
         contract,
         review,
     };
+    if selection.contract.crossing.is_some() {
+        selection.plan["boundary"] = components::plan(c, &selection)?;
+    }
     selection.plan["prior_refusal"] = json!(prior);
     selection.plan["witnesses"] = json!(repair::history(c, &selection, prior)?);
     Ok(selection)

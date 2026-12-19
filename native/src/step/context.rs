@@ -74,8 +74,42 @@ impl Context {
             for file in judged {
                 context.same_as_committed(file)?;
             }
+            if super::review_anchor::required() {
+                if let Some(review) = super::declaration::Review::from_base(
+                    repo,
+                    &context.base_tree,
+                    &context.declaration,
+                )? {
+                    context.check_endpoints(&review)?;
+                }
+            }
         }
         Ok(context)
+    }
+
+    /// Prebuilt artifacts must match byte for byte, including line endings.
+    /// A deletion in the commit is evaluated as an open obligation by check.
+    fn check_endpoints(&self, review: &super::declaration::Review) -> Result<(), String> {
+        for pair in review.pairs.iter().filter(|p| p.crossing) {
+            let path = &pair.location;
+            if !super::declaration::inside(path) {
+                return Err("invalid crossing path".into());
+            }
+            if let Some(id) = self.step_tree.get(path) {
+                // Launchers may be executable. Reject redirected inputs and
+                // compare their exact bytes rather than normalizing as text.
+                let root = self.repo.canonicalize().map_err(|e| e.to_string())?;
+                let file = root.join(path);
+                if file.canonicalize().as_ref().ok() != Some(&file) || !file.is_file() {
+                    return Err(format!("missing or redirected endpoint {path}"));
+                }
+                let bytes = std::fs::read(file).map_err(|e| e.to_string())?;
+                if bytes != blob(&self.repo, id)? {
+                    return Err(format!("uncommitted endpoint {path}"));
+                }
+            }
+        }
+        Ok(())
     }
 
     /// A scope file or a file under a test path.

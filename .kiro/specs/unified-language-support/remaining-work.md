@@ -3,7 +3,7 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · Three open work items · 44 approved criteria**
+**One assignment · Four groups · Two open work items · 44 approved criteria**
 
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.

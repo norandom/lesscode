@@ -183,3 +183,9 @@ id = "uls-observed-publication"
 requirements = ["unified-language-support/requirements.md: 8.1, 8.2"]
 scope = "Canonical invocation links, partial refusals and complete selected publication"
 test_paths = ["native/tests/step_observed.rs", "native/tests/step_support/observed_publication.rs", "native/adapters/fixtures/ordered-digests.json"]
+
+[[capabilities]]
+id = "uls-import"
+requirements = ["unified-language-support/requirements.md: 7.1, 7.2, 7.3, 9.3"]
+scope = "Reviewed JavaScript launcher and emitted TypeScript handler, isolated outcomes and integrated request, call, response and exit"
+test_paths = ["native/src/adapters/import_trace.rs", ".kiro/specs/unified-language-support/verification/crossing/run.py"]

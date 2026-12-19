@@ -94,7 +94,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Requirements: 8.1, 8.2_
 
 - [ ] 4. D · Integrate, migrate and qualify · PROCEED
-  - [ ] 4.1 Verify the real JavaScript to TypeScript crossing
+  - [x] 4.1 Verify the real JavaScript to TypeScript crossing
     - Connect the component plan, observation and verdict for the real launcher and emitted handler. Bind both endpoints, transformations, callers and direction to the reviewed revision. Retain the component outcomes alongside the integrated check.
     - Show isolated passes with a boundary fault. Compare requests, responses, order, errors and state, including compensating changes with equal final output. Require a difference at the interface and withhold the joint verdict for a missing or stale endpoint.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

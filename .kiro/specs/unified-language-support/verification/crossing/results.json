@@ -1,0 +1,1706 @@
+{
+  "engine": "bdf2007e9fa5642c461dca44da21983306a018b22eedb35a1a93b8715d906676",
+  "arms": {
+    "base": {
+      "run": "647a0127c1679ea88f382476d5776d1a43bcd39733effac2030f92857e134051",
+      "digest": "b0f164a9756dfd86a69f8e9d0f51415c85be71fb572d34c1ae86fcc762e6d914",
+      "result": "accepted",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "caller": {
+      "run": "94758c8fd87262d0d296fde96b791b5d77ac8ca57c67a7be7eff595cf3e5faae",
+      "digest": "7bbf1d0781ffe382b5055c85b823cc247e187e718f049bcd07950bd6057ceb95",
+      "result": "refused",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "!example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ce603b14-cd5a-53f0-ba74-8d5a8e3984ff\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "!café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "f14214d4-e307-551c-8a31-6874911b9fae\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "! example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "! example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "a9c198c7-3cc9-598e-9dbb-0bfd1739af14\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "!example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ]
+      },
+      "differences": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "callee": {
+      "run": "68279a66289a14febf4a31e0a310e1dac60fcf4e77bbd5e07cc48cc3812562c4",
+      "digest": "169b5470a42dcba57e9d8ad11853d54eb1e44b2b44c168cc4728de1b3670574e",
+      "result": "accepted",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "both": {
+      "run": "e598fdc4ce90e3d80a7cd761af956f592cf177e44836ef137def64e026cebf2a",
+      "digest": "39a314f78ee15bae63f24cc43852dca51b1236b4c30b22e7c4d783a209fbde1a",
+      "result": "refused",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "! example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "!example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ]
+      },
+      "differences": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "restored": {
+      "run": "db9d5e56e590eefc6713ffbea21dd904eb604172bff2efc172f9de530b9481b0",
+      "digest": "eb297b99de8a76d00f11dab3588616c1027b1bb5bedd0cd5699f3efb8de9c424",
+      "result": "accepted",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "missing": {
+      "run": "2d385b8a584a5009ac5464471f900f0599d1bfeba6fec3f6b9dc3ae73a770ae9",
+      "digest": "86c243a77ce9b1768d36b05e746e6436aab38480e925dfba5b607da695deb029",
+      "result": "not_judged",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": []
+      },
+      "gap": "missing endpoint dist/esm/uuid-bin.js"
+    },
+    "stale0": {
+      "run": "73acc818139ed5735a1ca3bf627992e3629124ec9ccbcd28a533c1228de8dc3f",
+      "digest": "05d8f4633720be228597248c5fb329ae9b09c51025a23e1423a108c13ea7e2e3",
+      "result": "not_judged",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": []
+      },
+      "gap": "conflicting endpoint src/bin/uuid"
+    },
+    "stale1": {
+      "run": "e05426c3ac6136844d59dd92372f1cf6d34b32b9608679f3003d26fe7e51587c",
+      "digest": "57509e67e505faf36460386f866f5237b282824279592c1d2c9378e3655554e4",
+      "result": "not_judged",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": []
+      },
+      "gap": "conflicting endpoint src/bin/uuid"
+    },
+    "stale2": {
+      "run": "c959aac39a90bd01fee3c5da407189114e4ff2eba6514cafdcb985df50eefce0",
+      "digest": "15fc06d3893b93a5bb2ac21d5eded1e29468e17e1581bd650f425f882d45060f",
+      "result": "not_judged",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": []
+      },
+      "gap": "stale endpoint src/uuid-bin.ts"
+    },
+    "stale3": {
+      "run": "7679e2367bdf2abfaa3f016b9b2cb5ac15ec7f03a63e5ab0bfaf0e733f62e82c",
+      "digest": "e6adbf40dc2a96dee9b498aae05c3a7398b81e7f890afdae0469e0fd635774c6",
+      "result": "not_judged",
+      "components": {
+        "base": [
+          0,
+          19
+        ],
+        "step": [
+          0,
+          19
+        ]
+      },
+      "events": {
+        "base": [
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "cfbff0d1-9375-5685-968c-48ce8b15ae17\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "café",
+                "URL"
+              ]
+            ],
+            [
+              "call",
+              "café",
+              "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "79d4db4c-73a9-5cec-bd37-4fc862e2120d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                " example.com ",
+                "DNS"
+              ]
+            ],
+            [
+              "call",
+              " example.com ",
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+              []
+            ],
+            [
+              "stdout",
+              "ddd040ad-863e-5031-a4aa-df5d2da6056d\n"
+            ],
+            [
+              "exit",
+              0
+            ]
+          ],
+          [
+            [
+              "receive",
+              [
+                "v5",
+                "example.com",
+                " DNS "
+              ]
+            ],
+            [
+              "call",
+              "example.com",
+              " DNS ",
+              []
+            ],
+            [
+              "throw",
+              "TypeError",
+              "Invalid UUID"
+            ],
+            [
+              "exit",
+              1
+            ]
+          ]
+        ],
+        "step": []
+      },
+      "gap": "stale endpoint dist/esm/uuid-bin.js"
+    }
+  }
+}

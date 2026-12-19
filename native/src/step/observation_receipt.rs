@@ -31,14 +31,23 @@ pub(super) fn invocation(doc: &Value) -> Value {
     if let Some(i) = doc.get("first") {
         open.as_array_mut().unwrap().push(json!({"difference":i}));
     }
+    if let Some(changes) = doc["boundary"].get("differences") {
+        open.as_array_mut()
+            .unwrap()
+            .push(json!({"boundary":changes}));
+    }
     let status = if open == json!([]) {
         "complete"
     } else {
         "partial"
     };
-    json!({"schema":"uls-shared-v2","run":doc["run"],"language":doc["plan"]["language"],
+    let mut result = json!({"schema":"uls-shared-v2","run":doc["run"],"language":doc["plan"]["language"],
         "plan_sha256":doc["plan_sha256"],"status":status,"open":open,
-        "sides":{"base":links("base",&obs["base"]),"step":links("step",&obs["step"])}})
+        "sides":{"base":links("base",&obs["base"]),"step":links("step",&obs["step"])}});
+    if let Some(data) = doc.get("boundary") {
+        result["boundary"] = json!({"pointer":"/boundary","sha256":digest(data)});
+    }
+    result
 }
 
 // The driver stores raw hashes for files with selected mutation sites.
@@ -143,6 +152,7 @@ pub(super) fn complete(c: &Context, s: &Selection, doc: &Value) -> R<()> {
             return Err("incomplete ordinary checks".into());
         }
     }
+    components::complete(s, doc)?;
     controls(s, doc, id)?;
     criteria(c, &doc["ordinary"])
 }

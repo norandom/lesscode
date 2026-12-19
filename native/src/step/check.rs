@@ -49,14 +49,28 @@ fn short(hash: &str) -> &str {
 }
 
 /// Files the step changes that are neither in scope, nor tests, nor its own.
-fn outside_scope(context: &Context) -> Vec<String> {
+fn outside_scope(context: &Context) -> Result<Vec<String>, String> {
+    // Additional files are covered only by a pinned, mandatory crossing.
+    // The ordered plan validates the roles and both reviewed transformations.
+    let review = if super::review_anchor::required() {
+        super::declaration::Review::select(context)?
+    } else {
+        None
+    };
     let changed = changed_paths(&context.base_tree, &context.step_tree);
     let stray = changed
         .into_iter()
         .filter(|p| !context.is_judged(p) && !context.is_own(p));
-    stray
+    Ok(stray
+        .filter(|p| {
+            !review.as_ref().is_some_and(|r| {
+                r.pairs
+                    .iter()
+                    .any(|pair| pair.crossing && pair.location == *p)
+            })
+        })
         .map(|p| format!("{p} is changed and is outside the scope"))
-        .collect()
+        .collect())
 }
 
 /// Commits that change tests and code under test together: a pin in such a
@@ -163,7 +177,7 @@ fn check(
     );
     verdict.settle(
         "changes stay in scope",
-        outside_scope(context),
+        outside_scope(context)?,
         "only scope, tests and the step's own files change",
     );
     verdict.settle(

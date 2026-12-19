@@ -23,6 +23,8 @@ pub(in crate::step) use planning::plan;
 use planning::{select, Selection};
 #[path = "observation_arm.rs"]
 mod arm;
+#[path = "components.rs"]
+mod components;
 #[path = "observation_repair.rs"]
 mod repair;
 
@@ -93,6 +95,9 @@ pub(in crate::step) fn judge(
                 }
                 doc["observations"][side] = arm;
             }
+            if let Some(import) = &s.contract.crossing {
+                components::check(c, &s, import, local, v, &mut doc, &mut gaps);
+            }
             if let Err(e) = repair::control(c, &s, local, a, &mut doc) {
                 gaps.push(e);
             }
@@ -130,6 +135,14 @@ fn decide(v: &mut Verdict, doc: &mut Value, mut gaps: Vec<String>) {
         );
         v.result = REFUSED;
         doc["first"] = json!(i);
+    }
+    if let Some(changes) = doc["boundary"].get("differences") {
+        v.settle(
+            "integrated import",
+            vec![format!("boundary differences {changes}")],
+            "",
+        );
+        v.result = REFUSED;
     }
     doc["open"] = json!(gaps);
 }

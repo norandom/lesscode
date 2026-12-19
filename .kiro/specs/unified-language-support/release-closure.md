@@ -5,10 +5,10 @@ The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
 main. [Group B](verification/group-b.md) is complete for the reviewed
-direct binding and observation controls. Nine of twelve child tasks
+direct binding and observation controls. Ten of twelve child tasks
 are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
 
-**Remaining gate.** D must integrate the real crossing, verify migration
+**Remaining gate.** D passed the [prebuilt crossing](verification/group-d.md). Verify migration
 and runtime isolation, and qualify all five installed paths together.
 No installed path has passed the full release minimum.
 

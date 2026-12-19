@@ -1254,6 +1254,20 @@
    "owner": "unified-language-support",
    "allocation": "Bind exact invocation evidence to the selected check and both publication readers",
    "disposition": null
+  },
+  {
+   "path": "step/components.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Reviewed JS to TS endpoint pairs and ordered import observations",
+   "disposition": null
+  },
+  {
+   "path": "adapters/import_trace.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Reviewed JS to TS endpoint pairs and ordered import observations",
+   "disposition": null
   }
  ]
 }

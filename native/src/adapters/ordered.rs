@@ -18,7 +18,21 @@ pub(crate) struct Contract {
     pub mutant_states: Option<Vec<Value>>,
     pub assumptions: Vec<String>,
     pub mutation: usize,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub crossing: Option<Import>,
     pub regression_sha256: Option<String>,
+}
+
+/// One independently reviewed JS launcher and prebuilt TS handler.
+/// A tuple binds both transformations together. Never accept a mix of rows.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Import {
+    pub node: String,
+    pub probe: String,
+    pub request: String,
+    pub artifacts: [[String; 4]; 2],
+    pub inputs: Vec<Vec<String>>,
 }
 
 // Require tagged strings for non-integral values and language-specific sentinels.
