@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-351](../../../docs/research/2026-12-19/uls-selected-publication/protocol.md)
+freezes one C trial connecting the native writer and refusal chain
+to both readers on the two original projects. C remains blocked.
+
 [R419](../../../docs/research/2026-12-19/04-conditional-dispatch.md)
 verified [H-ULS-349](../../../docs/research/2026-12-19/uls-dispatch/protocol.md).
 The same use reached both providers on each unchanged project. A repeated
