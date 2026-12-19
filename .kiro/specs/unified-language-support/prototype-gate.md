@@ -28,11 +28,13 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-354](../../../docs/research/2026-12-19/uls-runner-adapter/protocol.md)
-freezes a different producer using the ordinary isolated runner in
-process. The adapter supplies a typed observation separately from the
-driver receipt. Require both original paths and installed compatibility
-on the same sources. C remains blocked pending verification.
+[R423](../../../docs/research/2026-12-19/08-runner-adapter.md) closed
+[H-ULS-354](../../../docs/research/2026-12-19/uls-runner-adapter/protocol.md).
+Both original projects and both architecture controls passed. Revise.
+Three regenerated mutation digests diverged. The publication function
+exceeded its cap and the last build failed. Docker Hub prevented the
+installed checks. Keep C blocked pending exact identity and combined
+verification on the same candidate.
 
 [R422](../../../docs/research/2026-12-19/07-installed-routing.md) closed
 [H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md).

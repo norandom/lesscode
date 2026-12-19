@@ -8,6 +8,9 @@ architecture, baseline and acceptance matrix for these A–D items.
 **Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
 parents. [Group A](verification/group-a.md) is complete on main.
+[R423](../../../docs/research/2026-12-19/08-runner-adapter.md) verified the in-process
+runner on both original projects. Require exact mutation artifact
+identity, valid costs and installed parity together before opening C.
 [R422](../../../docs/research/2026-12-19/07-installed-routing.md) stopped the disposable
 C integration. Preserve versioned review, partial refusal and solver
 compatibility when testing a replacement inside the existing runner.

@@ -26,6 +26,9 @@ verified both partial paths under explicit review versions, matched all
 [R422](../../../docs/research/2026-12-19/07-installed-routing.md) preserved the installed
 solver and all 20 refusals. The disposable integration failed six
 tests and formatting. It is excluded from production.
+[R423](../../../docs/research/2026-12-19/08-runner-adapter.md) restored both architecture checks
+and verified the local workflow. Three digests drifted, four budget
+tests failed and the installed run was blocked before execution.
 D requires a capable reader,
 the integrated crossing and qualification of the exact release.
 [R415](../../../docs/research/2026-12-18/84-production-readers.md) found
@@ -159,7 +162,7 @@ release qualification remain open.
 | --- | --- | --- |
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
-| C · Ordinary decision | R421 proved local partial and complete decisions on the original pair. R422 passed installed solver controls. | **Blocked** by the shared-engine, process, formatting and budget failures in the trial. A revised candidate must pass the combined gate. |
+| C · Ordinary decision | R423 proved local decisions and preserved the shared driver. R422 alone passed installed solver controls. | **Blocked** pending exact artifact identity, whole-file limits and installed checks on one candidate. |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
 
 The selected compact shape, complete-only publication and full

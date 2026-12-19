@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R422 Installed solver and concrete override (2026-12-19)
+## Latest · R423 Isolated runner and receipt identity (2026-12-19)
+
+[R423](2026-12-19/08-runner-adapter.md) preserved both original
+decisions and matched 312 legacy checks. Three mutation digests drifted,
+four budget tests failed and Docker Hub blocked the installed checks.
+[C stays blocked](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates).
+
+## R422 Installed solver and concrete override (2026-12-19)
 
 [R422](2026-12-19/07-installed-routing.md) preserved installed SG56
 and refused concrete overrides. Six integration tests and formatting
