@@ -19,8 +19,9 @@ At 4d475121 all six [hosted jobs](https://github.com/norandom/lesscode/actions/r
 passed. Four original graphs had no resolved calls and one project
 refused discovery. The two verified repairs cover selected inputs.
 The owner approved R as a single group before the remaining D exit.
-Run bounded feasibility first. R production and the 4.3 repeat are
-blocked pending evidence. No release authorization.
+[R429](../../../docs/research/2026-12-19/14-original-scope.md) used the
+five approved pairs. R production and 4.3 remain blocked. See the
+[combined disposition](original-scope-decision.md).
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked

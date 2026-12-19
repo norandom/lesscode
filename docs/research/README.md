@@ -5,7 +5,16 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R427–428 Portable attempts and reviewed pairs (2026-12-19)
+## Latest · R429 Original caller scope (2026-12-19)
+
+[R429](2026-12-19/14-original-scope.md) traced five original test calls.
+Four source populations matched measurement and planning inputs.
+TypeScript refused a local import. The helper audit found an incorrect
+Java location. Neither archived repair matched the full original scope
+and test. [Group R](../../.kiro/specs/unified-language-support/prototype-gate.md#original-scope)
+remains at revise after all five paired sets.
+
+## R427–428 Portable attempts and reviewed pairs (2026-12-19)
 
 [R427](2026-12-19/12-portable-replay.md) verified five nested
 publication histories and 312 migration pairs. Its combined compiler

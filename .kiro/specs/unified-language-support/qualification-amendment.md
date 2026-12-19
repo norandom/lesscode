@@ -48,7 +48,8 @@ This amendment retains the approved parser, registry, read-only discovery,
 isolated project builds, independent observations and compact receipt
 meaning. It grants no compiler execution during discovery, new library,
 unrestricted filesystem search, implicit test approval or weaker
-evidence. The empirical gates for new mechanisms are **not run**.
+evidence. [R429](prototype-gate.md#original-scope) returned **revise** for R.1.
+R.2 and R.3 were not run. The one paired set per project is spent.
 Before execution predeclare targets, controls, limits and stop rules
 under the [prototype policy](../../steering/prototype-first.md).
 An architecture or dependency change goes back for a combined decision.

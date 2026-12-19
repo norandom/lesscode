@@ -28,7 +28,9 @@ under the [repository instructions](../../../AGENTS.md).
 
 Apply the [decision rule](../../../AGENTS.md#when-to-involve-the-owner)
 and [check before ending the turn](../../../AGENTS.md#before-ending-an-execution-turn).
-The active assignment spans A–D. The twelve items organize evidence.
+The active assignment includes A–D and [R](qualification-amendment.md).
+The twelve original items retain criterion ownership. R adds three
+dependent checks before the 4.3 repeat.
 Keep the assignment active across commits, handovers and context
 compaction. A single study may answer only part of an item or supply
 evidence for several.
@@ -38,7 +40,7 @@ eligible action or the precise reason none is available. Use the
 [dependencies](remaining-work.md#one-bundle-four-decisions) to choose
 the next action and take it immediately. Check other languages and
 independent controls before treating a blocked path as a bundle stop.
-Keep deferred research outside A–D.
+Keep deferred research outside the approved groups.
 
 For each prototype, include its controls, analysis and gate decision
 in the same milestone. For implementation, select child IDs, review,

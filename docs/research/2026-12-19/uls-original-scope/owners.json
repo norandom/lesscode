@@ -1,0 +1,116 @@
+{
+  "java": {
+    "remove": [
+      {
+        "file": "main/org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "line": 317,
+        "owner_lines": [
+          53
+        ],
+        "same_enclosing_body": true,
+        "reported": false
+      },
+      {
+        "file": "main/org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "line": 393,
+        "owner_lines": [
+          53,
+          371
+        ],
+        "same_enclosing_body": false,
+        "reported": true
+      }
+    ],
+    "isAtFullCapacity": [
+      {
+        "file": "main/org/apache/commons/collections4/queue/CircularFifoQueue.java",
+        "line": 203,
+        "owner_lines": [
+          53
+        ],
+        "same_enclosing_body": true,
+        "reported": true
+      }
+    ]
+  },
+  "rs": {
+    "capacity": [
+      {
+        "file": "src/array_string.rs",
+        "line": 166,
+        "owner_lines": [
+          51
+        ],
+        "same_enclosing_body": true,
+        "reported": true
+      },
+      {
+        "file": "src/arrayvec.rs",
+        "line": 137,
+        "owner_lines": [
+          64
+        ],
+        "same_enclosing_body": false,
+        "reported": false
+      }
+    ],
+    "set_len": [
+      {
+        "file": "src/array_string.rs",
+        "line": 404,
+        "owner_lines": [
+          51
+        ],
+        "same_enclosing_body": true,
+        "reported": true
+      },
+      {
+        "file": "src/arrayvec.rs",
+        "line": 545,
+        "owner_lines": [
+          64
+        ],
+        "same_enclosing_body": false,
+        "reported": false
+      },
+      {
+        "file": "src/arrayvec.rs",
+        "line": 716,
+        "owner_lines": [
+          710
+        ],
+        "same_enclosing_body": false,
+        "reported": false
+      }
+    ],
+    "len": [
+      {
+        "file": "src/array_string.rs",
+        "line": 88,
+        "owner_lines": [
+          51
+        ],
+        "same_enclosing_body": true,
+        "reported": true
+      },
+      {
+        "file": "src/arrayvec.rs",
+        "line": 114,
+        "owner_lines": [
+          64
+        ],
+        "same_enclosing_body": false,
+        "reported": false
+      },
+      {
+        "file": "src/arrayvec.rs",
+        "line": 714,
+        "owner_lines": [
+          710
+        ],
+        "same_enclosing_body": false,
+        "reported": false
+      }
+    ]
+  }
+}

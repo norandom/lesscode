@@ -1,0 +1,110 @@
+{
+  "java": {
+    "declaration": 236,
+    "files": 734,
+    "snapshot": "7fedba538ea960bff9aa61dd932454a74937c19dafe534394faeebf3f14ee281",
+    "sources": [
+      "main/org/apache/commons/collections4/BoundedCollection.java",
+      "main/org/apache/commons/collections4/queue/CircularFifoQueue.java"
+    ],
+    "status": "matched",
+    "tests": [
+      "tests/org/apache/commons/collections4/AbstractObjectTest.java",
+      "tests/org/apache/commons/collections4/BulkTest.java",
+      "tests/org/apache/commons/collections4/collection/AbstractCollectionTest.java",
+      "tests/org/apache/commons/collections4/queue/AbstractQueueTest.java",
+      "tests/org/apache/commons/collections4/queue/CircularFifoQueueTest.java"
+    ]
+  },
+  "js": {
+    "declaration": 24,
+    "earlier_scope": [
+      "index.js",
+      "namesake.js"
+    ],
+    "earlier_scope_matches": false,
+    "earlier_sources": [
+      "index.js",
+      "namesake.js"
+    ],
+    "earlier_test_matches": false,
+    "files": 13,
+    "snapshot": "874ef909412dd1be1b568a74e72868c587fbfa9f504899362050c0b1974a676c",
+    "sources": [
+      "index.js"
+    ],
+    "status": "matched",
+    "tests": [
+      "test.js"
+    ]
+  },
+  "py": {
+    "declaration": 2941,
+    "earlier_scope": [
+      "more_itertools/more.py"
+    ],
+    "earlier_scope_matches": false,
+    "earlier_sources": [
+      "more_itertools/more.py",
+      "more_itertools/namesake.py"
+    ],
+    "earlier_test_matches": false,
+    "files": 38,
+    "snapshot": "87842481337fe27cc8c9eef719021ebc0a7f9874ad69fdc84952ae36db19ee14",
+    "sources": [
+      "more_itertools/__init__.py",
+      "more_itertools/more.py",
+      "more_itertools/recipes.py"
+    ],
+    "status": "matched",
+    "tests": [
+      "tests/test_more.py"
+    ]
+  },
+  "rs": {
+    "declaration": 284,
+    "files": 21,
+    "snapshot": "f844bebe61d506d12a1184d031265dba221588de4653db5cd31b28df99c3d280",
+    "sources": [
+      "src/array_string.rs",
+      "src/arrayvec.rs",
+      "src/arrayvec_impl.rs",
+      "src/char.rs",
+      "src/errors.rs",
+      "src/lib.rs",
+      "src/utils.rs"
+    ],
+    "status": "matched",
+    "tests": [
+      "tests/tests.rs"
+    ]
+  },
+  "ts": {
+    "declaration": 45,
+    "files": 63,
+    "snapshot": "61c2dda0f6366ca781db984eba14940a0e57a4087da1abafba93c86f22690043",
+    "sources": [
+      "src/lib/BSTree.ts",
+      "src/lib/BSTreeKV.ts",
+      "src/lib/Bag.ts",
+      "src/lib/Dictionary.ts",
+      "src/lib/FactoryDictionary.ts",
+      "src/lib/Heap.ts",
+      "src/lib/LinkedDictionary.ts",
+      "src/lib/LinkedList.ts",
+      "src/lib/MultiDictionary.ts",
+      "src/lib/MultiRootTree.ts",
+      "src/lib/PriorityQueue.ts",
+      "src/lib/Queue.ts",
+      "src/lib/Set.ts",
+      "src/lib/Stack.ts",
+      "src/lib/arrays.ts",
+      "src/lib/index.ts",
+      "src/lib/util.ts"
+    ],
+    "status": "native measurement refused error: src/lib/BSTree.ts: src/lib/BSTree.ts:1: unresolved default dependency ./BSTreeKV\n",
+    "tests": [
+      "src/test/queueTest.ts"
+    ]
+  }
+}
