@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T18:01:21+01:00",
+  "updated_at": "2026-12-19T18:13:15+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -67,8 +67,15 @@
       "status": "revise",
       "evidence": "prototype-gate.md#original-scope",
       "paired_sets_used": 5,
-      "paired_sets_remaining": 0,
-      "pending_decision": "original-scope-decision.md"
+      "paired_sets_remaining": 0
+    },
+    "integrated_route": {
+      "status": "not-run",
+      "authority": "Owner selected option A, integrated group and revised limit",
+      "revision": "ed61388cd0295fc16f8cd0878944281d848f1de6",
+      "document": "original-scope-decision.md",
+      "protocol": "../../../docs/research/2026-12-19/uls-native-route/protocol.md",
+      "registered_at": "2026-12-19T18:13:15+01:00"
     }
   },
   "ready_for_implementation": false,

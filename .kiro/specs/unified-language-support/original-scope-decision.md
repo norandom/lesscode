@@ -1,10 +1,10 @@
 # Original project workflow · one decision for Group R
 
-**Recommendation.** Keep all five original projects and the approved
+**Option A approved by the owner on 2026-12-19 at ed61388c.** Keep all five original projects and the approved
 architecture. Replace the standalone selector experiment with one
 integrated native prototype for the whole corrective group. This
 requires changing the [one-pair trial allowance](qualification-amendment.md#plan-integration-and-limits).
-The original allowance is exhausted. This proposal grants no authority.
+The original allowance is exhausted. The [new protocol](../../../docs/research/2026-12-19/uls-native-route/protocol.md) applies to the integrated mechanism only.
 
 ## What the qualification attempt established
 
@@ -51,7 +51,7 @@ external authority, grammar, project substitution or release waiver.
 | Java | Same-package constructors, class hierarchy, overloads and nearest enclosing receiver | Distinguish the queue's remove from the anonymous iterator's remove in both declaration orders. Verify the actual test class path. |
 | Rust | Crate export, modules, feature selection, inherent and trait implementations | Show why the ArrayString helpers win independently of source order. Verify the pre-error write on the integration target. |
 
-## Proposed replacement limit
+## Approved replacement limit
 
 Keep R429 closed. Its immutable source hashes and negative evidence
 are the comparison baseline. Use a single isolated candidate across

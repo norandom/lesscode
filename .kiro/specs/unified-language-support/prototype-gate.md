@@ -256,6 +256,13 @@ start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.
 
+## Integrated native route
+
+The owner approved [option A](original-scope-decision.md) at ed61388c.
+[H-ULS-363](../../../docs/research/2026-12-19/uls-native-route/protocol.md)
+replaces the experiment limit for the integrated native mechanism.
+R production and the 4.3 repeat remain blocked pending the evidence.
+
 ## Original scope
 
 **2026-12-19 · R.1 revise.** [R429](../../../docs/research/2026-12-19/14-original-scope.md)
@@ -269,7 +276,7 @@ selection. The earlier observed repairs differ in reviewed scope and
 test bytes. No positive end-to-end plan is demonstrated on the original
 populations. Do not retry the same pairs or promote these results.
 R.2, R.3 and the 4.3 repeat are ineligible. The limits in the
-[decision package](original-scope-decision.md) are proposed only.
+[decision package](original-scope-decision.md) were proposed at that checkpoint. See the later integrated route decision.
 
 ## Production group gates
 
