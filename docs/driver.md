@@ -117,6 +117,41 @@ inputs before dispatch. The run receipt identifies planned changes,
 unexecuted jobs and test command digest. A changed input requires fresh
 review. These structural checks alone cannot authorize publication.
 
+### Start from a reviewed test call
+
+When a name has competing declarations, identify the call in the
+original test and pin the inventory snapshot. With a project rooted
+at `project`, a test at `test.js` calling `queue.enqueue` on line 6
+and the implementation in `index.js`, run
+
+```sh
+lesscode-core deconvolute discover --reviewed --root project --lang js \
+  --expect-snapshot "$SNAPSHOT" --caller test.js --call-line 6 \
+  --file index.js --function enqueue
+```
+
+This form uses the inventory root and the selected call in place of
+the source, test and reference filters or a declaration line. Inspect
+`route.sources`, `route.tests`, constructor assignment, receiver,
+declaration, alternatives, local edges and external packages together.
+Pass the returned `scope` digest to `--expect-scope` and supply every
+source to measurement. Keep the tests separate. Pin `call_line` in
+the [reviewed observation](steps.md#reviewed-observations) to repeat
+selection on both committed trees.
+
+The supported paths are direct Python package aliases and star exports,
+JavaScript default class imports in ES modules, TypeScript namespace
+imports through a value barrel with a CommonJS build and a setup hook,
+packaged Java classes under main and tests, and inherent Rust methods
+re-exported by an explicit library with a declared test and default std
+feature. An extensionless relative TypeScript import requires a unique
+local .ts file and supported compiler options. Declared external test
+dependencies still need runtime checks. Ambiguous assignments, unresolved
+local edges, missing roles and selections above 256 files or 4,096 edges
+stop this lookup. Helper leads follow identifiers for two rounds. Review
+further calls and state manually before accepting the scope. Only worker
+observations can establish which artifacts actually ran.
+
 ## Annotations and why to merge them
 
 `run --annotations A` mutates only the sites a list of annotations names; each annotation is validated and a

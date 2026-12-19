@@ -1,6 +1,34 @@
 {
  "files": [
   {
+   "path": "scope/discovery/inventory/route/caller.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Reaching assignment and direct test call validation",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/inventory/route.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Reviewed direct test caller and receiver method selection",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/inventory/route/providers.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Bounded package and module traversal for caller selection",
+   "disposition": null
+  },
+  {
+   "path": "scope/discovery/inventory/route/tests.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Caller selection and competing provider controls",
+   "disposition": null
+  },
+  {
    "path": "adapters/effects.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",

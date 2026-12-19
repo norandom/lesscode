@@ -152,7 +152,7 @@ fn mark_executable(_path: &Path) -> std::io::Result<()> {
 }
 
 /// The next answer of `git cat-file --batch`, which must be for `hash`.
-fn next_blob(reader: &mut impl BufRead, hash: &str) -> Result<Vec<u8>, String> {
+fn next_blob(reader: &mut impl BufRead, hash: &str, limit: usize) -> Result<Vec<u8>, String> {
     let mut header = String::new();
     reader.read_line(&mut header).map_err(|e| e.to_string())?;
     let size = header
@@ -162,10 +162,44 @@ fn next_blob(reader: &mut impl BufRead, hash: &str) -> Result<Vec<u8>, String> {
         .and_then(|s| s.parse::<usize>().ok())
         .filter(|_| header.starts_with(hash))
         .ok_or_else(|| format!("git cat-file: unexpected answer {header:?}"))?;
-    let mut content = vec![0; size + 1];
+    if size > limit {
+        return Err("scope byte limit".into());
+    }
+    let mut content = vec![0; size.checked_add(1).ok_or("invalid blob size")?];
     reader.read_exact(&mut content).map_err(|e| e.to_string())?;
     content.pop();
     Ok(content)
+}
+
+/// Stream the requested committed blobs without unbounded buffering.
+pub(super) fn batch<'a, T: 'a>(
+    repo: &Path,
+    mut entries: impl Iterator<Item = (&'a T, &'a str)>,
+    mut remaining: usize,
+    mut consume: impl FnMut(&T, Vec<u8>) -> Result<(), String>,
+) -> Result<(), String> {
+    let io = |e: std::io::Error| e.to_string();
+    let mut child = command(repo, &["cat-file", "--batch"])?
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .map_err(io)?;
+    let mut input = child.stdin.take().expect("piped");
+    let mut reader = BufReader::new(child.stdout.take().expect("piped"));
+    let result = entries.try_for_each(|(key, hash)| {
+        writeln!(input, "{hash}").map_err(io)?;
+        let bytes = next_blob(&mut reader, hash, remaining)?;
+        remaining -= bytes.len();
+        consume(key, bytes)
+    });
+    drop(input);
+    drop(reader);
+    let status = child.wait().map_err(io)?;
+    result?;
+    if !status.success() {
+        return Err("cannot read committed scope".into());
+    }
+    Ok(())
 }
 
 /// Write the plain files among `entries` below `dest`, reading their
@@ -190,33 +224,23 @@ pub fn write_entries(
         }
     }
     std::fs::create_dir_all(dest).map_err(io)?;
-    let mut child = command(repo, &["cat-file", "--batch"])?
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .map_err(|e| format!("Cannot start git: {e}"))?;
-    let mut stdin = child.stdin.take().expect("piped");
-    let wanted: Vec<u8> = blobs
-        .iter()
-        .flat_map(|b| format!("{}\n", b.hash).into_bytes())
-        .collect();
-    let feeder = std::thread::spawn(move || stdin.write_all(&wanted));
-    let mut reader = BufReader::new(child.stdout.take().expect("piped"));
-    for blob in &blobs {
-        let content = next_blob(&mut reader, &blob.hash)?;
-        let path = target(dest, root, &blob.path)?;
-        if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent).map_err(io)?;
-        }
-        std::fs::write(&path, content).map_err(io)?;
-        if blob.mode == "100755" {
-            mark_executable(&path).map_err(io)?;
-        }
-        copied.files += 1;
-    }
-    drop(reader);
-    let _ = feeder.join();
-    child.wait().map_err(io)?;
+    batch(
+        repo,
+        blobs.iter().map(|b| (b, b.hash.as_str())),
+        usize::MAX,
+        |blob, content| {
+            let path = target(dest, root, &blob.path)?;
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).map_err(io)?;
+            }
+            std::fs::write(&path, content).map_err(io)?;
+            if blob.mode == "100755" {
+                mark_executable(&path).map_err(io)?;
+            }
+            copied.files += 1;
+            Ok(())
+        },
+    )?;
     Ok(copied)
 }
 

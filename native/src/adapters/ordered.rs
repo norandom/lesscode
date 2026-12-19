@@ -19,6 +19,8 @@ pub(crate) struct Contract {
     pub assumptions: Vec<String>,
     pub mutation: usize,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub call_line: Option<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub crossing: Option<Import>,
     pub regression_sha256: Option<String>,
 }
@@ -54,6 +56,9 @@ impl Contract {
                 .mutant_states
                 .as_ref()
                 .is_none_or(|a| !a.is_empty() && a.iter().all(exact))
+            && self
+                .call_line
+                .is_none_or(|line| line > 0 && self.crossing.is_none())
             && self.mutation > 0
             && !self.assumptions.is_empty()
             && self.assumptions.iter().all(|a| !a.trim().is_empty())

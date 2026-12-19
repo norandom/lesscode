@@ -154,6 +154,7 @@ pub(super) fn select(c: &Context, prior: Option<&str>) -> R<Selection> {
         contract,
         review,
     };
+    caller_routes(c, &mut selection)?;
     if selection.contract.crossing.is_some() {
         selection.plan["boundary"] = components::plan(c, &selection)?;
     }
@@ -162,6 +163,36 @@ pub(super) fn select(c: &Context, prior: Option<&str>) -> R<Selection> {
     Ok(selection)
 }
 
+fn caller_routes(c: &Context, selection: &mut Selection) -> R<()> {
+    if let Some(line) = selection.contract.call_line {
+        use crate::scope::discovery::inventory::{committed, route};
+        let p = &selection.contract;
+        let r = &selection.review;
+        for (arm, tree) in [("before", &c.base_tree), ("after", &c.step_tree)] {
+            let files = committed(&trees::blobs(&c.repo, tree)?)?;
+            let route = route::derive(
+                &files,
+                &c.declaration.language,
+                &p.test,
+                line,
+                &p.source,
+                &p.provider,
+            )?;
+            let sources = route.sources.iter().cloned().collect::<Vec<_>>();
+            if sources != c.declaration.scope
+                || sources != r.sources
+                || !route
+                    .tests
+                    .iter()
+                    .all(|f| f == &p.test || r.build_inputs.contains(f))
+            {
+                return Err("caller and reviewed population differ".into());
+            }
+            selection.plan[arm] = json!(route);
+        }
+    }
+    Ok(())
+}
 fn json_hash(t: &trees::Tree) -> R<String> {
     Ok(sha(&serde_json::to_vec(t).map_err(|e| e.to_string())?))
 }

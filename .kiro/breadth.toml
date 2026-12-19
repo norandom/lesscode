@@ -143,6 +143,12 @@ scope = "Source locations, calls, state and module leads; Read-only reviewed sco
 test_paths = ["native/tests/language_alignment.rs", "native/tests/discovery.rs", "native/tests/driver_run.rs"]
 
 [[capabilities]]
+id = "uls-original-callers"
+requirements = ["unified-language-support/requirements.md: 2.3 2.5 3.1 through 3.4 4.1"]
+scope = "Reaching assignment and direct test call validation; Reviewed direct test caller and receiver method selection; Bounded package and module traversal for caller selection; Caller selection and competing provider controls"
+test_paths = ["native/src/scope/discovery/inventory/route/tests.rs", "native/tests/language_alignment.rs"]
+
+[[capabilities]]
 id = "uls-4.1"
 requirements = ["unified-language-support/requirements.md: 4.1"]
 scope = "Direct declaration and caller evidence outside mutation boundaries; Located static choices and observer collisions; Python module alias evidence; JavaScript namespace and explicit export evidence; TypeScript compiler context for source values; Java closed signature evidence; Rust unconditional module evidence"

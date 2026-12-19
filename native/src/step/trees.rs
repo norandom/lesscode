@@ -88,3 +88,22 @@ pub fn pin_copy(
         .filter(|e| is_test(&e.path));
     write_entries(repo, code.chain(tests).collect(), "", dest)
 }
+
+/// Read a bounded committed population for the same inventory as discovery.
+pub(super) fn blobs(repo: &Path, tree: &Tree) -> Result<BTreeMap<String, Vec<u8>>, String> {
+    use crate::scope::discovery::inventory::{MAX_BYTES, MAX_ENTRIES};
+    if tree.len() > MAX_ENTRIES {
+        return Err("scope entry limit".into());
+    }
+    let mut files = BTreeMap::new();
+    super::revisions::batch(
+        repo,
+        tree.iter().map(|(p, h)| (p, h.as_str())),
+        MAX_BYTES as usize,
+        |path, bytes| {
+            files.insert(path.clone(), bytes);
+            Ok(())
+        },
+    )?;
+    Ok(files)
+}

@@ -39,6 +39,50 @@ fn target(path: &str, request: &str, files: &Files) -> Option<String> {
         }
     }
     let file = parts.join("/");
+    if path.ends_with(".ts") && std::path::Path::new(&file).extension().is_none() {
+        let config = files[path]
+            .context
+            .iter()
+            .find(|f| f.ends_with("tsconfig.json"))?;
+        let ts: serde_json::Value = serde_json::from_slice(&files[config].bytes).ok()?;
+        let opts = &ts["compilerOptions"];
+        if ts.get("extends").is_some()
+            || opts["module"] != "commonjs"
+            || [
+                "paths",
+                "baseUrl",
+                "rootDirs",
+                "moduleResolution",
+                "moduleSuffixes",
+                "allowJs",
+            ]
+            .iter()
+            .any(|k| opts.get(k).is_some())
+        {
+            return None;
+        }
+        let options = [
+            "",
+            ".ts",
+            ".tsx",
+            ".d.ts",
+            ".js",
+            ".jsx",
+            "/package.json",
+            "/index.ts",
+            "/index.js",
+            "/index.tsx",
+            "/index.d.ts",
+            "/index.jsx",
+        ];
+        let hits: Vec<_> = options
+            .iter()
+            .map(|s| format!("{file}{s}"))
+            .filter(|f| files.contains_key(f))
+            .collect();
+        let candidate = format!("{file}.ts");
+        return (hits.len() == 1 && hits[0] == candidate).then_some(candidate);
+    }
     files.contains_key(&file).then_some(file)
 }
 

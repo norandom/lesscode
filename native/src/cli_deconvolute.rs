@@ -279,6 +279,12 @@ pub struct DiscoverArgs {
     /// Use the component inventory and cross-file review for any admitted language.
     #[arg(long)]
     reviewed: bool,
+    /// Trace the reviewed receiver from this test file.
+    #[arg(long, requires_all=["reviewed","call_line","expect_snapshot"], conflicts_with_all=["line","source_root","test_root","reference"])]
+    caller: Option<String>,
+    /// One-based line of the direct method call in the test.
+    #[arg(long, requires = "caller")]
+    call_line: Option<usize>,
     #[arg(long)]
     lang: String,
     /// Repository root. Other paths are relative to it.
@@ -310,6 +316,18 @@ impl DiscoverArgs {
         if self.reviewed {
             use crate::scope::discovery::{inventory, survey::Search};
             let inventory = inventory::read(&self.root, self.expect_snapshot.as_deref())?;
+            if let (Some(caller), Some(line)) = (self.caller, self.call_line) {
+                let report = inventory::route::discover(
+                    &inventory,
+                    normalize_lang(&self.lang)?,
+                    &caller,
+                    line,
+                    &self.file,
+                    &self.function,
+                )?;
+                emit_json(&report, None)?;
+                return Ok(0);
+            }
             let search = Search {
                 language: normalize_lang(&self.lang)?,
                 sources: &self.source_root,

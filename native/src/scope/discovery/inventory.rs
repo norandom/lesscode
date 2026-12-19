@@ -6,10 +6,22 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 mod component;
 mod modules;
+pub mod route;
+pub(crate) fn committed(
+    input: &BTreeMap<String, Vec<u8>>,
+) -> Result<BTreeMap<String, Component>, String> {
+    if input.len() > MAX_ENTRIES || input.values().map(Vec::len).sum::<usize>() > MAX_BYTES as usize
+    {
+        return Err("scope budget".into());
+    }
+    let mut files = component::describe(input, &registry());
+    modules::collect(&mut files);
+    Ok(files)
+}
 pub mod selection;
 pub use component::Component;
-const MAX_ENTRIES: usize = 16384;
-const MAX_BYTES: u64 = 128 * 1024 * 1024;
+pub(crate) const MAX_ENTRIES: usize = 16384;
+pub(crate) const MAX_BYTES: u64 = 128 * 1024 * 1024;
 const MAX_DEPTH: usize = 48;
 
 #[derive(Serialize)]

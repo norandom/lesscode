@@ -132,7 +132,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Requirements: 9.1, 9.2, 9.5_
 
 - [ ] 5. R · Qualify the original responsibilities · PROCEED
-  - [ ] 5.1 R.1 · Recover a reviewable scope
+  - [x] 5.1 R.1 · Recover a reviewable scope
     - Follow the original caller, helpers, state, tests, configuration and competing definitions on the five unchanged inventories. Preserve the full build context. Verify omitted files, changed manifests and ambiguous providers block dependent claims. Require discovery, measurement and plan to select identical sources.
     - _Boundary: Discovery, Selection, Resolution_
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 4.1_
