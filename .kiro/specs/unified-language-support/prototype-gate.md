@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-355](../../../docs/research/2026-12-19/uls-artifact-identity/protocol.md)
+tests exact mutation bytes under compact references and two additional
+substitutions on the original pair. C remains blocked pending the combined result.
+
 [R423](../../../docs/research/2026-12-19/08-runner-adapter.md) closed
 [H-ULS-354](../../../docs/research/2026-12-19/uls-runner-adapter/protocol.md).
 Both original projects and both architecture controls passed. Revise.
