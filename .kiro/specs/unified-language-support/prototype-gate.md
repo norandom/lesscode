@@ -259,6 +259,12 @@ start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.
 
+## Worker follow-up
+
+[H-ULS-364](../../../docs/research/2026-12-19/uls-worker-proof/protocol.md)
+registers the approved four-hour follow-up for Java and TypeScript only.
+The other three histories stand. R production and D remain blocked.
+
 ## Integrated native route
 
 The owner approved [option A](original-scope-decision.md) at ed61388c.

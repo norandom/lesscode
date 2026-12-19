@@ -1,6 +1,6 @@
 # Group R · One remaining decision on the evaluation limit
 
-**Proposed, 2026-12-19.** The owner approved the
+**A approved, 2026-12-19 at c9c0318e.** [Registered controls](../../../docs/research/2026-12-19/uls-worker-proof/protocol.md). The owner approved the
 [integrated prototype](original-scope-decision.md). Both evaluations
 of each original have now been used. Keep the approved five-language
 architecture, requirements, project selection and production plan.

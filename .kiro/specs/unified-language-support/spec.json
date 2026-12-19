@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T18:40:58+01:00",
+  "updated_at": "2026-12-19T18:46:54+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -95,8 +95,20 @@
         "java",
         "typescript"
       ],
-      "combined_rehearsal": "not-run",
-      "pending_decision": "integrated-route-decision.md"
+      "combined_rehearsal": "not-run"
+    },
+    "worker_followup": {
+      "status": "not-run",
+      "authority": "Owner approved the combined Java and TypeScript follow-up",
+      "revision": "c9c0318e08c0f2f75420ffaf6fb8014bd63390dc",
+      "document": "integrated-route-decision.md",
+      "protocol": "../../../docs/research/2026-12-19/uls-worker-proof/protocol.md",
+      "registered_at": "2026-12-19T18:46:54+01:00",
+      "maximum_evaluations": {
+        "java": 3,
+        "typescript": 3
+      },
+      "total_hours": 4
     }
   },
   "ready_for_implementation": false,

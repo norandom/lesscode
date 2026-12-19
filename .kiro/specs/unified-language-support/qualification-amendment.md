@@ -65,7 +65,7 @@ approved scope and is outside this recommendation.
 The [approved integrated route](original-scope-decision.md) replaced
 the initial paired allowance only for H-ULS-363. [R430](prototype-gate.md#integrated-native-route)
 exhausted both evaluations per original project. The next
-[group decision](integrated-route-decision.md) remains proposed.
+[group decision](integrated-route-decision.md) was approved on c9c0318e.
 The initial design and plan limits below are historical for feasibility.
 
 ## Plan integration and limits
