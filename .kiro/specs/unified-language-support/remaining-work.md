@@ -5,6 +5,14 @@ architecture, baseline and acceptance matrix for these A–D items.
 
 **One assignment · Four groups · One open work item · 44 approved criteria**
 
+[Qualification attempt](verification/group-d.md#original-projects) ·
+[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+
+Four original graphs had no resolved calls and one project refused
+discovery. The two verified repairs cover selected inputs. Keep 4.3
+open and the next major release untagged. The proposal is outside
+the approved twelve children and has no production authority.
+
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.
 

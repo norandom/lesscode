@@ -28,6 +28,14 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[Qualification attempt](verification/group-d.md#original-projects) ·
+[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+
+Four original graphs had no resolved calls and one project refused
+discovery. The two verified repairs cover selected inputs. Keep 4.3
+open and the next major release untagged. The proposal is outside
+the approved twelve children and has no production authority.
+
 **D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
 [C verification](verification/group-c.md) closes the installed and hosted
 conditions on afdf22fe. Its native tree matches f4a083b1. R427 covers

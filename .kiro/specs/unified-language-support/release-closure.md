@@ -12,6 +12,14 @@ migration and toolchain isolation. Five-language release qualification remains o
 **Remaining gate.** D must qualify all five installed paths together.
 No installed path has passed the full release minimum.
 
+[Qualification attempt](verification/group-d.md#original-projects) ·
+[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+
+Four original graphs had no resolved calls and one project refused
+discovery. The two verified repairs cover selected inputs. Keep 4.3
+open and the next major release untagged. The proposal is outside
+the approved twelve children and has no production authority.
+
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.

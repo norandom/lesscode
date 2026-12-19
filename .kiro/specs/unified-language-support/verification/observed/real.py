@@ -2,6 +2,8 @@ from pathlib import Path
 import sys,os,subprocess,json,hashlib
 core,lang,store=sys.argv[1:]
 py=lang=='py'
+positive=os.getenv('POSITIVE')
+assert positive in (None,'unchanged','equivalent')
 home=Path('/trial')
 repo=home/store/lang
 repo.mkdir(parents=True)
@@ -41,15 +43,30 @@ Path('review.json').write_text(compact(contract))
 def commit(title,*files):
     git('add','-f','--',*files)
     git('commit','-qm',title)
+if positive:
+    # Freeze the existing regression in the review for both positive arms.
+    Path(test).write_bytes(blob(pin,test))
 commit('review','.')
 d['base']=os.environ['LESSCODE_REVIEW_REVISION']=git('rev-parse','HEAD').decode().strip()
 Path(decl).parent.mkdir(parents=True,exist_ok=True)
 Path(decl).write_text(compact(d))
 Path(test).write_bytes(blob(pin,test))
 commit('protect',decl,test)
-for stage,rev in [('fault',fault),('second',second),('repair',base)]:
-    Path(source).write_bytes(blob(rev,source))
-    commit(stage,source)
+stages=[('fault',fault),('second',second),('repair',base)]
+if positive:
+    stages=[(positive,eq if positive=='equivalent' else base)]
+for stage,rev in stages:
+    updated=blob(rev,source)
+    if stage=='equivalent' and not py:
+        # The archived extra parentheses increase syntax cost. Rename the local instead.
+        start,body=blob(base,source).split(b'\n\tenqueue(')
+        method,end=body.split(b'\n\tdequeue(')
+        assert method.count(b'node')==5 and b'queuedNode' not in method
+        updated=start+b'\n\tenqueue('+method.replace(b'node',b'queuedNode')+b'\n\tdequeue('+end
+    if stage!='unchanged':
+        assert updated!=Path(source).read_bytes()
+        Path(source).write_bytes(updated)
+        commit(stage,source)
     work=repo.parent/(lang+'-'+stage)
     for op in ('plan','check'):
         args=[core,'step',op,'--declaration',decl,'--work',str(work)]
@@ -57,10 +74,12 @@ for stage,rev in [('fault',fault),('second',second),('repair',base)]:
         r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
         print(lang,stage,op,r.returncode,r.stdout[-800:],flush=True)
         if r.returncode==3:sys.exit(1)
+        if positive:assert r.returncode==0
     doc=json.loads(Path('evidence').read_bytes())
     Path(str(work)+'.check').write_text(compact(doc))
     print('open',doc['open'],flush=True)
-    if stage!='repair':assert 'first' in doc
+    if positive:assert not doc['open'] and doc['invocation']['status']=='complete'
+    elif stage!='repair':assert 'first' in doc
     else:assert not doc['open'] and len(doc['controls'])==2
 if os.getenv('EXPECTED')=='0':
     for _ in range(2):

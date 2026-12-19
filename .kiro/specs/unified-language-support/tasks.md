@@ -7,6 +7,14 @@ Group A passed [structural verification](verification/group-a.md) after the owne
 Group B passed [bounded binding and observation verification](verification/group-b.md). [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
 migration and toolchain isolation. Five-language release qualification remains open.
 
+[Qualification attempt](verification/group-d.md#original-projects) ·
+[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+
+Four original graphs had no resolved calls and one project refused
+discovery. The two verified repairs cover selected inputs. Keep 4.3
+open and the next major release untagged. The proposal is outside
+the approved twelve children and has no production authority.
+
 ## Decision and dependencies
 
 | Group | Entry evidence required in addition to plan approval | Outcome to verify together |

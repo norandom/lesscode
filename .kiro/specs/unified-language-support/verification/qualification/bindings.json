@@ -1,0 +1,277 @@
+{
+  "java-again": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "UseTest.java"
+  },
+  "java-alternate": {
+    "gap": null,
+    "selected": [
+      "Early.java",
+      0
+    ],
+    "test": "UseTest.java"
+  },
+  "java-base": {
+    "gap": null,
+    "selected": [
+      "Late.java",
+      0
+    ],
+    "test": "UseTest.java"
+  },
+  "java-equal": {
+    "gap": null,
+    "selected": [
+      "Late.java",
+      0
+    ],
+    "test": "UseTest.java"
+  },
+  "java-omit": {
+    "gap": null,
+    "selected": [
+      "Late.java",
+      0
+    ],
+    "test": "UseTest.java"
+  },
+  "java-other": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "UseTest.java"
+  },
+  "java-repeat": {
+    "gap": null,
+    "selected": [
+      "Late.java",
+      0
+    ],
+    "test": "UseTest.java"
+  },
+  "java-sample": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "UseTest.java"
+  },
+  "javascript-again": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.js"
+  },
+  "javascript-alternate": {
+    "gap": null,
+    "selected": [
+      "early.js",
+      0
+    ],
+    "test": "use.test.js"
+  },
+  "javascript-base": {
+    "gap": null,
+    "selected": [
+      "late.js",
+      0
+    ],
+    "test": "use.test.js"
+  },
+  "javascript-equal": {
+    "gap": null,
+    "selected": [
+      "late.js",
+      0
+    ],
+    "test": "use.test.js"
+  },
+  "javascript-omit": {
+    "gap": null,
+    "selected": [
+      "late.js",
+      0
+    ],
+    "test": "use.test.js"
+  },
+  "javascript-other": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.js"
+  },
+  "javascript-repeat": {
+    "gap": null,
+    "selected": [
+      "late.js",
+      0
+    ],
+    "test": "use.test.js"
+  },
+  "javascript-sample": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.js"
+  },
+  "python-again": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "test_use.py"
+  },
+  "python-alternate": {
+    "gap": null,
+    "selected": [
+      "early.py",
+      0
+    ],
+    "test": "test_use.py"
+  },
+  "python-base": {
+    "gap": null,
+    "selected": [
+      "late.py",
+      0
+    ],
+    "test": "test_use.py"
+  },
+  "python-equal": {
+    "gap": null,
+    "selected": [
+      "late.py",
+      0
+    ],
+    "test": "test_use.py"
+  },
+  "python-omit": {
+    "gap": null,
+    "selected": [
+      "late.py",
+      0
+    ],
+    "test": "test_use.py"
+  },
+  "python-other": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "test_use.py"
+  },
+  "python-repeat": {
+    "gap": null,
+    "selected": [
+      "late.py",
+      0
+    ],
+    "test": "test_use.py"
+  },
+  "python-sample": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "test_use.py"
+  },
+  "rust-again": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "src/lib.rs"
+  },
+  "rust-alternate": {
+    "gap": null,
+    "selected": [
+      "src/early.rs",
+      0
+    ],
+    "test": "src/lib.rs"
+  },
+  "rust-base": {
+    "gap": null,
+    "selected": [
+      "src/late.rs",
+      0
+    ],
+    "test": "src/lib.rs"
+  },
+  "rust-equal": {
+    "gap": null,
+    "selected": [
+      "src/late.rs",
+      0
+    ],
+    "test": "src/lib.rs"
+  },
+  "rust-omit": {
+    "gap": null,
+    "selected": [
+      "src/late.rs",
+      0
+    ],
+    "test": "src/lib.rs"
+  },
+  "rust-other": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "src/lib.rs"
+  },
+  "rust-repeat": {
+    "gap": null,
+    "selected": [
+      "src/late.rs",
+      0
+    ],
+    "test": "src/lib.rs"
+  },
+  "rust-sample": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "src/lib.rs"
+  },
+  "typescript-again": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.ts"
+  },
+  "typescript-alternate": {
+    "gap": null,
+    "selected": [
+      "early.ts",
+      0
+    ],
+    "test": "use.test.ts"
+  },
+  "typescript-base": {
+    "gap": null,
+    "selected": [
+      "late.ts",
+      0
+    ],
+    "test": "use.test.ts"
+  },
+  "typescript-equal": {
+    "gap": null,
+    "selected": [
+      "late.ts",
+      0
+    ],
+    "test": "use.test.ts"
+  },
+  "typescript-omit": {
+    "gap": null,
+    "selected": [
+      "late.ts",
+      0
+    ],
+    "test": "use.test.ts"
+  },
+  "typescript-other": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.ts"
+  },
+  "typescript-repeat": {
+    "gap": null,
+    "selected": [
+      "late.ts",
+      0
+    ],
+    "test": "use.test.ts"
+  },
+  "typescript-sample": {
+    "gap": "no unique proven direct binding",
+    "selected": null,
+    "test": "use.test.ts"
+  }
+}
