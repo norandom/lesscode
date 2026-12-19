@@ -28,6 +28,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-354](../../../docs/research/2026-12-19/uls-runner-adapter/protocol.md)
+freezes a different producer using the ordinary isolated runner in
+process. The adapter supplies a typed observation separately from the
+driver receipt. Require both original paths and installed compatibility
+on the same sources. C remains blocked pending verification.
+
 [R422](../../../docs/research/2026-12-19/07-installed-routing.md) closed
 [H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md).
 The installed solver and override controls passed. Stop this fixture
