@@ -98,12 +98,19 @@ mod tests {
     fn registry_matches_the_binary_and_its_locks() {
         let packs = crate::adapters::driver::registry::shipped().unwrap();
         assert_eq!(packs.len(), LANGUAGES.len());
-        let lock = include_str!("../../Cargo.lock");
+        let lock = toml_edit::Document::parse(include_str!("../../Cargo.lock")).unwrap();
+        let packages = lock["package"].as_array_of_tables().unwrap();
         for entry in registry() {
             assert!(entry.unavailable.is_none());
             let lang = entry.language;
             let (name, version) = lang.parser.split_once('@').unwrap();
-            assert!(lock.contains(&format!("name = {name:?}\nversion = {version:?}")));
+            assert!(
+                packages.iter().any(|package| {
+                    package["name"].as_str() == Some(name)
+                        && package["version"].as_str() == Some(version)
+                }),
+                "missing locked parser {name}@{version}"
+            );
             for alias in lang.aliases {
                 assert_eq!(normalize_lang(alias).unwrap(), lang.name);
             }
