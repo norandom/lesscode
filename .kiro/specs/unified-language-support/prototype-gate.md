@@ -23,10 +23,20 @@ R365 supported the architecture decision for the demonstrated scope.
 **Revise · 2026-12-18.** The [phase record](spec.json) records owner
 approval of requirements, architecture and the [grouped plan](tasks.md).
 Group A passed [structural verification](verification/group-a.md).
-On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. [B verification](verification/group-b.md) then passed for the closed contracts. C may proceed within R424 bounds. D remains blocked.
+On 2026-12-19 the [production gates](#production-group-gates) opened B for the demonstrated mechanism. [B verification](verification/group-b.md) then passed for the closed contracts. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
 The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
+
+**D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
+[C verification](verification/group-c.md) closes the installed and hosted
+conditions on afdf22fe. Its native tree matches f4a083b1. R427 covers
+five bounded installed histories and 312 migration comparisons. R428
+covers the actual reviewed JS to TS pair, compensating changes and
+endpoint refusal. Together these permit production integration.
+An external join alone cannot qualify 4.1. Repeat installed, crossing,
+migration and platform checks on the release candidate.
+The following entries retain their original decisions.
 
 [R427](../../../docs/research/2026-12-19/12-portable-replay.md)
 verified short local paths under a long root on all five fixtures and
@@ -250,8 +260,8 @@ mechanism change. Keep the feature and release decisions separate.
 | --- | --- | --- |
 | A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
 | B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
-| C | Proceed within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
-| D | Blocked | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
+| C | Complete within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
+| D | Proceed for reviewed prebuilt inputs per R427–428 and C verification | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 
 Research can exercise these checks in disposable copies. An individual
 fixture or a trial on one language cannot stand in for the required

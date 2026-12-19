@@ -5,15 +5,14 @@ The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
 main. [Group B](verification/group-b.md) is complete for the reviewed
-direct binding and observation controls. Six of twelve child tasks
-are complete.
-C may proceed within R424 bounds. D remains blocked. All five languages now have structural
-drivers in source. No installed path has passed the full release minimum.
+direct binding and observation controls. Nine of twelve child tasks
+are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
 
-**Remaining gate.** No further task approval is pending. C needs an
-integration that uses the shared runner and language adapters within
-the existing budgets. B's internal Rust replay does not authorize a
-ledger entry. The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
+**Remaining gate.** D must integrate the real crossing, verify migration
+and runtime isolation, and qualify all five installed paths together.
+No installed path has passed the full release minimum.
+
+**Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.
 [R414](../../../docs/research/2026-12-18/83-native-protection.md) verified
@@ -164,8 +163,8 @@ release qualification remain open.
 | --- | --- | --- |
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
-| C · Ordinary decision | R424 matched 312 legacy decisions, all 44 adverse reader cases and 20 SG56 refusals. | **Proceed** for the demonstrated shared runner and selection mechanism. Adapt without lab-specific inputs. |
-| D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
+| C · Ordinary decision | R424 matched 312 legacy decisions, all 44 adverse reader cases and 20 SG56 refusals. | **Complete** within the [verified bounds](verification/group-c.md). |
+| D · Integration and release | R427–428, five installed controls, 30 histories, SG56 and hosted checks | **Proceed** with the reviewed prebuilt pair. Repeat qualification on the final revision. |
 
 The selected compact shape, complete-only publication and full
 five-language scope are prior owner decisions. The JavaScript grammar
@@ -194,7 +193,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. A and B are complete for their tested bounds. C may proceed within R424 bounds. D remains blocked.
+   the reviewed package and scope. A and B are complete for their tested bounds. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.

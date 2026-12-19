@@ -204,3 +204,26 @@ a7ac21764d1fbe7f81d01bda3119128bbf859af4ee7a6b22d4eacd6d428faf90  step-run.json
 12514139a347973b474cb3062634a3bf90cafb8fad72d186174d003ea01d125b  full-run.json
 e80d6e952fbe490f7d4669c8c49dd44b86c8baefae2c08f2517aeb4fa9a4e5ea  isolated18.json
 ```
+
+### Serial timing controls on 2026-12-19
+
+Once the three complete runs ended, ran each extra timeout with
+`deconvolute run`, the respective original configuration and work
+directory, `--workers 1 --no-reuse` and either `--only 18` on
+the base or `--only 25,26,27,28,29` on the full comparison.
+The source and test digests and each selected mutant hash matched
+the original run. Both closing baselines passed. The 180 second
+limit was unchanged. Mutation 18 was killed in 18.07 seconds. The
+five full comparison cases were killed in 22.85–24.15 seconds.
+These observations are consistent with build contention. Preserve
+the original verdict and timed-out receipts. The two recurring
+traversal timeouts remain unresolved. The hosted
+[guard](https://github.com/norandom/lesscode/actions/runs/50499385968/job/155819108214)
+accepted afdf22fe.
+
+Additional receipts in the same scan directory
+
+```text
+38f45d7de873d8a96090b0da0a78ca30f4a327ff533aaa75448af10282dbce0a  serial-base.json
+b1c60a9a0a959cad80453ca8a28cef56206cd516ae89d9e58e048e53bf045a56  serial-full.json
+```

@@ -169,3 +169,25 @@ Inline review traced both IDs through capture, control and publication.
 The two focused suites passed all 14 tests on Linux. Formatting, strict
 Clippy, the doctest command and the [whole inventory](3.3-paths.json.xz)
 passed. The Windows result needs separate confirmation.
+
+## Combined verification · 2026-12-19
+
+[All six jobs](https://github.com/norandom/lesscode/actions/runs/50499385968)
+passed at afdf22fe10734d595a5929d8a791101812967ea3, including Windows
+repair, both macOS runners, Linux ARM, Linux Dagger and the
+[renewed guard](../../surface-import-reduction/fault-evidence.md).
+The Linux export matched that revision. All 26 exit records were zero,
+775 tests passed with 31 skips, the SG56 manifest verified and all 12
+record and eight guard refusals were present. This supersedes the
+red Windows and guard jobs on 8164a645. Local overlapping runs also
+hit installed first-fault and preflight timeouts. The later local
+export was interrupted after the core suite passed. Use the complete
+hosted Dagger export as the combined Linux result.
+
+Inline review checked that publication derives the reviewed contract
+from the independent pin, that partial evidence remains inspectable
+without authorizing either reader and that repair replays both faults.
+This closes C for the bounded inputs. The Python whole-root discovery
+limit, migration of research histories and the clean combined compiler
+timeout remain visible in D. Neither five small histories nor a
+prebuilt pair demonstrates five full real-project workflows.
