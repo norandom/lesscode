@@ -18,9 +18,12 @@ does not authorize a ledger entry.
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.
 [R414](../../../docs/research/2026-12-18/83-native-protection.md) verified
-the two protected repairs externally. The native run cannot establish
-the refusal history. C requires ordinary check, record and committed
-guard on the same eligible evidence. D requires a capable reader,
+the two protected repairs externally. [R420](../../../docs/research/2026-12-19/05-selected-publication.md)
+linked both histories inside a disposable native check. Both complete
+repairs reached record and guard, but only JavaScript demonstrated
+the partial policy. C still needs the Python controls and evidence
+that version dispatch preserves existing solver and legacy decisions.
+D requires a capable reader,
 the integrated crossing and qualification of the exact release.
 [R415](../../../docs/research/2026-12-18/84-production-readers.md) found
 unchanged production behavior across 312 conditions. Both production

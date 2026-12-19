@@ -28,9 +28,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-351](../../../docs/research/2026-12-19/uls-selected-publication/protocol.md)
-freezes one C trial connecting the native writer and refusal chain
-to both readers on the two original projects. C remains blocked.
+[R420](../../../docs/research/2026-12-19/05-selected-publication.md)
+closed [H-ULS-351](../../../docs/research/2026-12-19/uls-selected-publication/protocol.md)
+at its apparatus limit. Both repairs reached record and guard. Only
+JavaScript verified the partial policy and all adverse controls.
+Keep C blocked. A new review must distinguish the observation version
+from the legacy solver requirement and use independent worker evidence.
 
 [R419](../../../docs/research/2026-12-19/04-conditional-dispatch.md)
 verified [H-ULS-349](../../../docs/research/2026-12-19/uls-dispatch/protocol.md).

@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R419 Conditional dispatch (2026-12-19)
+## Latest · R420 Selected publication (2026-12-19)
+
+[R420](2026-12-19/05-selected-publication.md) published both protected
+repairs locally. The [C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+remains blocked. Only JavaScript reached both partial refusals before
+the trial exhausted its correction allowance.
+
+## R419 Conditional dispatch (2026-12-19)
 
 [R419](2026-12-19/04-conditional-dispatch.md) reached two different
 outcomes at one unchanged use in each language. The [B control](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
