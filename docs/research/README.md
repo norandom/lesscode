@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R416 Native selection and missing state (2026-12-19)
+## Latest · R417 Equal errors and unresolved real callers (2026-12-19)
+
+[R417](2026-12-19/02-equal-error-comparison.md) distinguished six state
+changes behind identical errors. All five real binding paths need more
+than the direct rules. [B](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+retains separate production checks.
+
+## R416 Native selection and missing state (2026-12-19)
 
 [R416](2026-12-19/01-native-producer.md) observed both original projects,
 retained unresolved providers and refused missing effects in the command.

@@ -149,7 +149,7 @@ release qualification remain open.
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
-| B · Binding and effects | Isolated Python/JS/TS/Java/Rust worker and binding trials, with R393 and R377 original witnesses | **Blocked** until a common selected producer binds real callers, loads and ordered effects on distinct targets, with adverse alternatives |
+| B · Binding and effects | R416 shared native producer, [2.1 direct resolution](verification/group-b.md) and R417 equal-error comparison | **Proceed within tested bounds**. Production observation and unresolved effects remain open. R417's real calls require further binding evidence. |
 | C · Ordinary decision | R365 adapted Python publication and reader controls; R401 refused public partial on another adapted attempt | **Blocked** until current partial and complete original-target attempts pass check/record/guard, stale controls and protected repair |
 | D · Integration and release | Archived crossing witness, 30-history reader replay and existing four-language baseline | **Blocked** until actual integrated crossing, five installed paths, migration, SG56 and hosted platform qualification pass |
 

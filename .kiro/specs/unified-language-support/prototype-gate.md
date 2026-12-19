@@ -28,9 +28,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-347](../../../docs/research/2026-12-19/uls-state-comparison/protocol.md)
-tests direct reuse of the production binding rules on R300 and a single
-comparison for the six equal-error witnesses. Preserve unresolved calls
+[R417](../../../docs/research/2026-12-19/02-equal-error-comparison.md)
+tested [H-ULS-347](../../../docs/research/2026-12-19/uls-state-comparison/protocol.md).
+The shared comparison distinguished all six archived equal-error cases
+and withheld agreement on incomplete controls. Direct reuse of discovery
+alone stopped on all five real callers. Proceed only for the ordered
+comparison of already verified observations. Preserve unresolved calls
 and missing worker evidence separately.
 
 [R416](../../../docs/research/2026-12-19/01-native-producer.md)
