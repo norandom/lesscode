@@ -150,3 +150,22 @@ and doctests passed. The [175-file inventory](3.3-budgets.json.xz)
 retains seven existing dispositions. The first overlapping Dagger run
 timed out in the installed threshold suite. Combined verification
 on the committed source is separate from these task results.
+
+## Platform follow-up
+
+[Windows on 8164a645](https://github.com/norandom/lesscode/actions/runs/50493327600/job/155800615111)
+passed 722 of 723 tests. The repair control could not read a worker
+event list. Its working directory repeated the full 64-character
+attempt ID and added another 64-character refusal ID below the attempt
+root. This was the only arm needing both IDs in one path. Short local
+directories now distinguish the base, candidate and numbered witnesses.
+The private attempt root, exclusive directory creation, full worker
+ticket and verification against the selected fault are unchanged.
+The failure now includes the original collection gaps. The scope
+audit follows the new location. For archived results use the script
+at the corresponding revision.
+
+Inline review traced both IDs through capture, control and publication.
+The two focused suites passed all 14 tests on Linux. Formatting, strict
+Clippy, the doctest command and the [whole inventory](3.3-paths.json.xz)
+passed. The Windows result needs separate confirmation.

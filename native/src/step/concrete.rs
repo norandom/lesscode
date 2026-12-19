@@ -87,7 +87,7 @@ pub(in crate::step) fn judge(
                 Err(e) => gaps.push(e),
             }
             for side in ["base", "step"] {
-                let arm = arm::observe(c, &s, local, a.run(), side);
+                let arm = arm::observe(c, &s, local, a.run(), side, &format!("observe-{side}"));
                 if arm["open"] != json!([]) {
                     gaps.push(format!("{side}: {}", arm["open"]));
                 }

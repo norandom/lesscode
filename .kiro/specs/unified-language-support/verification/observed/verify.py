@@ -26,7 +26,7 @@ def verify(core,folder,repo,original):
         row=doc['observations'][side]
         assert sha(row['artifact'].encode())==row['receipt_sha256']
         receipt=json.loads(row['artifact'])
-        root=work/'attempts'/doc['run']/row['ticket']/'src'
+        root=work/'attempts'/doc['run']/('observe-'+side)/'src'
         source=plan['contract']['source']
         method=plan['contract']['provider']
         args=[str(core),'deconvolute','discover','--reviewed','--root',str(root),'--lang',plan['language'],'--file',source,'--function',method]

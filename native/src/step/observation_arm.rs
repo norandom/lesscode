@@ -23,10 +23,11 @@ pub(super) fn observe(
     local: &CheckArgs,
     run: &str,
     side: &str,
+    directory: &str,
 ) -> Value {
     let ticket = format!("{run}-{side}");
     let mut result = json!({"ticket":ticket,"open":[]});
-    if let Err(reason) = collect(c, s, local, side, &ticket, &mut result) {
+    if let Err(reason) = collect(c, s, local, side, directory, &ticket, &mut result) {
         result["open"].as_array_mut().unwrap().push(json!(reason));
     }
     result
@@ -37,11 +38,14 @@ fn collect(
     s: &Selection,
     local: &CheckArgs,
     side: &str,
+    directory: &str,
     ticket: &str,
     out: &mut Value,
 ) -> R<()> {
     tools(c, s)?;
-    let root = local.work.canonicalize().map_err(io)?.join(ticket);
+    // The parent already identifies this attempt. Keep the two full IDs
+    // in the worker protocol, outside the path used to launch processes.
+    let root = local.work.canonicalize().map_err(io)?.join(directory);
     fs::create_dir(&root).map_err(io)?;
     let src = root.join("src");
     isolate(c, s, side, &src)?;

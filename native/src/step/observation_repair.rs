@@ -81,9 +81,9 @@ pub(super) fn control(
     if s.plan["test"] == s.plan["original_test"] {
         return Err("protect the refused input with the reviewed regression and replan".into());
     }
-    for case in cases {
+    for (index, case) in cases.iter().enumerate() {
         let side = case["run"].as_str().ok_or("missing refusal ID")?;
-        let replay = arm::observe(c, s, local, a.run(), side);
+        let replay = arm::observe(c, s, local, a.run(), side, &format!("fault-{index}"));
         doc["controls"][side] = replay;
         validate(s, a.run(), case, &doc["controls"][side])?;
     }
@@ -94,7 +94,7 @@ pub(super) fn validate(s: &Selection, id: &str, case: &Value, row: &Value) -> R<
     let side = case["run"].as_str().ok_or("missing fault ID")?;
     let ticket = format!("{id}-{side}");
     let calls: Vec<Invocation> = serde_json::from_value(row["calls"].clone())
-        .map_err(|e| format!("no observed regression: {e}"))?;
+        .map_err(|e| format!("no observed regression: {e}, gaps: {}", row["open"]))?;
     if calls.len() != 2
         || calls[0].exit != 1
         || row["ticket"] != ticket
