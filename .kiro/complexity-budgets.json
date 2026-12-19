@@ -41,6 +41,13 @@
         {
           "spec": "unified-language-support",
           "include": [
+            "native/src/adapters/binding/facts.rs",
+            "native/src/adapters/binding.rs",
+            "native/src/adapters/python/binding.rs",
+            "native/src/adapters/javascript/binding.rs",
+            "native/src/adapters/typescript/binding.rs",
+            "native/src/adapters/java/binding.rs",
+            "native/src/adapters/rust/binding.rs",
             "native/src/adapters/capabilities.rs",
             "native/src/scope/discovery/inventory.rs",
             "native/src/scope/discovery/inventory/component.rs",

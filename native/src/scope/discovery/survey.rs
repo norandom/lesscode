@@ -129,13 +129,20 @@ impl Search<'_> {
         let graph = Graph::explore(&pop.index, seed.clone(), &pop.tests);
         let (files, measured) = pop.measure(inventory, self.language, &graph)?;
         let scope = inventory::selection::scope_digest(&inventory.snapshot, self.language, &files);
-        let truncated = graph.truncated
-            || pop.index.values().any(|l| l.truncated)
-            || pop.omitted.values().any(|r| r == "file limit");
+        let truncated = pop.truncated(&graph);
         let test_gap = graph.direct_tests.is_empty() && graph.indirect_tests.is_empty();
         let incomplete =
             files.is_empty() || files.iter().any(|f| pop.omitted.contains_key(f)) || truncated;
+        let bindings = crate::adapters::binding::resolve(
+            self.language,
+            inventory,
+            &pop.index,
+            &graph,
+            &pop.tests,
+            truncated || !pop.omitted.is_empty(),
+        )?;
         Ok(json!({
+            "bindings":bindings,
             "receipt":"responsibility-discovery-v2","language":self.language,
             "root":inventory.root,"snapshot":inventory.snapshot,"pack_sha256":measured.pack_sha256,
             "source_roots":self.sources,"test_roots":self.tests,
@@ -152,6 +159,12 @@ impl Search<'_> {
 }
 
 impl Population {
+    fn truncated(&self, graph: &Graph) -> bool {
+        graph.truncated
+            || self.index.values().any(|l| l.truncated)
+            || self.omitted.values().any(|r| r == "file limit")
+    }
+
     fn measure(
         &self,
         inventory: &Inventory,

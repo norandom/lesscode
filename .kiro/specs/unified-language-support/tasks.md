@@ -52,7 +52,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Requirements: 2.3, 2.5, 3.1, 3.2, 3.3, 3.4_
 
 - [ ] 2. B · Resolve calls and observe effects · PROCEED
-  - [ ] 2.1 Trace the selected use through its actual caller and test
+  - [x] 2.1 Trace the selected use through its actual caller and test
     - In the shared binding records and five adapter resolvers, retain the use, declaration, alternatives, receiver, configuration and reasons for each exclusion. Keep name counts, resolved definitions and observed calls separate.
     - Verify a direct cross-file call with a same-named alternative and the relevant test in each language. Reverse declaration order, change a receiver and shadow an observer helper. Require the justified choice or a located gap.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

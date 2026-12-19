@@ -7,7 +7,7 @@
 # Per-spec scope guards live in .kiro/specs/<spec>/breath.toml (mmhmem convention).
 
 [meta]
-updated = "2026-12-18"
+updated = "2026-12-19"
 note = "SG56 covers the installed Linux x64 trial only. The 2026-11-07 audit and solution-first amendment supersede the historical plans below. Current requirements replace N1-N10. The deferred plans remain unapproved for execution."
 
 [[capabilities]]
@@ -141,3 +141,9 @@ id = "uls-2.3"
 requirements = ["unified-language-support/requirements.md: 2.3 2.5 3.1 through 3.4"]
 scope = "Source locations, calls, state and module leads; Read-only reviewed scope and multi-file measurement; Bounded call traversal with alternatives and test leads"
 test_paths = ["native/tests/language_alignment.rs", "native/tests/discovery.rs", "native/tests/driver_run.rs"]
+
+[[capabilities]]
+id = "uls-4.1"
+requirements = ["unified-language-support/requirements.md: 4.1"]
+scope = "Direct declaration and caller evidence outside mutation boundaries; Located static choices and observer collisions; Python module alias evidence; JavaScript namespace and explicit export evidence; TypeScript compiler context for source values; Java closed signature evidence; Rust unconditional module evidence"
+test_paths = ["native/src/adapters/binding.rs"]

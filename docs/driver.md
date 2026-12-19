@@ -63,6 +63,24 @@ It indexes at most 256 files per root and 512 total. Inspect omissions
 and test gaps before using its suggested source set. Truncation withholds
 the scope digest.
 
+In reviewed discovery, `bindings` separates static choices from the
+graph's name matches. Each `use` identifies the path and zero-based call
+index in `leads`. The caller includes its name and location, including
+Rust test functions excluded from mutation. Look up a `static_target`
+or alternative by file and zero-based function index. Each alternative
+retains its basis or gap and points to configuration in the same snapshot.
+The test flag describes a file role. Discovery leaves `observed_target`
+empty. An observer name collision records where a proposed helper would
+conflict. A clear name alone cannot authorize instrumentation.
+
+The direct rules cover flat Python module aliases, explicit JS namespace
+imports of exported functions, TS namespace value imports with an explicit
+source extension under the supported bundler configuration, final Java
+classes with a unique public static zero-argument method in the unnamed
+package, and unconditional Rust file modules declared in a standard
+crate root. Review the assumptions and gaps for each site. A missing
+target leaves the call open. Historical name counts stay unchanged.
+
 For JavaScript, supply the review root and snapshot to analysis,
 measurement, mutation and density. For other languages these flags opt
 into the same check. Set SNAPSHOT and SCOPE to the returned `snapshot`

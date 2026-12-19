@@ -4,13 +4,13 @@
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
-local main. Three of twelve child tasks are complete. B is open within
+main. [Four of twelve child tasks are complete](verification/group-b.md). B is open within
 [R416](../../../docs/research/2026-12-19/01-native-producer.md)'s bounds.
 C and D remain blocked. All five languages now have structural
 drivers in source. No installed path has passed the full release minimum.
 
 **Remaining decision.** No further task approval is pending. B now needs
-production verification of direct resolution, ordered observations and
+production verification of ordered observations and
 refusal on unresolved effects across all five languages.
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
 both ordinary mutation runs to fresh worker output.
@@ -180,7 +180,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. A passed its entry gate. B–D remain blocked.
+   the reviewed package and scope. A is complete and B has a bounded proceed. C and D remain blocked.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.

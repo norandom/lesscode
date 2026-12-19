@@ -1,6 +1,55 @@
 {
  "files": [
   {
+   "path": "adapters/binding/facts.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Direct declaration and caller evidence outside mutation boundaries",
+   "disposition": null
+  },
+  {
+   "path": "adapters/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Located static choices and observer collisions",
+   "disposition": null
+  },
+  {
+   "path": "adapters/python/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Python module alias evidence",
+   "disposition": null
+  },
+  {
+   "path": "adapters/javascript/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "JavaScript namespace and explicit export evidence",
+   "disposition": null
+  },
+  {
+   "path": "adapters/typescript/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "TypeScript compiler context for source values",
+   "disposition": null
+  },
+  {
+   "path": "adapters/java/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Java closed signature evidence",
+   "disposition": null
+  },
+  {
+   "path": "adapters/rust/binding.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Rust unconditional module evidence",
+   "disposition": null
+  },
+  {
    "path": "scope/discovery/traversal.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",

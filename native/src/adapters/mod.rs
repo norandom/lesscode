@@ -5,6 +5,7 @@
 //! - `.kiro/specs/typescript-deconvolution-adapter/design.md`
 //! - `.kiro/specs/java-deconvolution-unification/design.md`
 
+pub(crate) mod binding;
 pub mod capabilities;
 pub mod driver;
 pub mod java;
