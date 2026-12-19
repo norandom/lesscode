@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T20:27:41+01:00",
+  "updated_at": "2026-12-19T21:07:38+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -53,16 +53,15 @@
   "prototype_gate": {
     "status": "proceed",
     "file": "prototype-gate.md",
-    "blocked_groups": [
-      "D"
-    ],
+    "blocked_groups": [],
     "proceed_groups": [
-      "R"
+      "D"
     ],
     "completed_groups": [
       "A",
       "B",
-      "C"
+      "C",
+      "R"
     ],
     "original_scope": {
       "status": "revise",

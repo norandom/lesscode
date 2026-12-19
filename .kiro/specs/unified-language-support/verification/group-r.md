@@ -62,3 +62,38 @@ All 307 nextest cases passed. Formatting, strict Clippy and the separate
 doctest command passed with no doctests. All 181 files were accounted
 for with seven unchanged dispositions. No budget exceeded. These checks
 stop before protection and positive publication.
+
+## 5.3 · Protected original histories · 2026-12-19
+
+[Complete results](original/history.json.xz) · [Budgets](5.3-budgets.json.xz)
+· [Reproduction](original/README.md)
+
+All five passed 211 commands on the same installed production build
+as 5.2. No change to the publication reader was required. The same
+ordinary check selects the immutable plan, the worker and the refusal
+for each history. Each original missed the distinguishing fault. Each
+added regression failed on the fault and passed after the repair.
+Each accepted history published one row after duplicate record, passed
+committed guard and was independently reconstructed in a fresh clone.
+
+| Original | Unchanged killed / survived / invalid | Repaired killed / survived / invalid |
+| --- | --- | --- |
+| more-itertools | 4 / 1 / 0 | 4 / 1 / 0 |
+| yocto-queue | 4 / 2 / 0 | 5 / 1 / 0 |
+| typescript-collections | 3 / 0 / 0 | 3 / 0 / 0 |
+| Commons Collections | 11 / 3 / 0 | 12 / 2 / 0 |
+| arrayvec | 2 / 0 / 2 | 2 / 0 / 2 |
+
+These are ordinary per-side counts. The independent sentinel regression
+can catch the injected fault without changing the ordinary mutation
+score. The equivalent TypeScript and Rust edits had different planned
+sets, retained in the report. No compiler error counted as a kill.
+Each fresh history refused unselected guard and partial record and
+guard, reproduced the negative witness and used a new repair run and
+six fresh workers. Verified all five Git bundles and reaudited the
+extracted archive, including the 86 scope and 171 binding commands.
+
+The new budget receipt matches 5.2 byte for byte. The same engine and
+source passed its 307 nextest cases and strict Clippy at 5.2. The
+approved R group is complete. Repeat all original histories and the
+full D matrix on the exact candidate before release.

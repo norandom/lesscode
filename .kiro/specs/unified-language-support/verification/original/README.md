@@ -47,3 +47,7 @@ reports by selections, ordered states, failure controls and test
 identities. Timings, worker IDs, temporary paths, engine hashes and
 new Git commits vary. The archive is evidence of the tested commands
 and selected inputs. Keep the raw logs and histories for diagnosis.
+
+[Protected histories](history.json.xz) include the fresh repair run,
+negative witness controls and separate ordinary counts. Inspect invalid
+and surviving mutations independently of the sentinel test.

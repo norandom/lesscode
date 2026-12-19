@@ -18,8 +18,8 @@ matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker
 brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
-All five passed prototype replay. R production may proceed. The installed
-release still requires the complete R and D exits.
+[Production R](verification/group-r.md) completed all five protected
+histories. Only the exact release qualification in 4.3 remains.
 
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.

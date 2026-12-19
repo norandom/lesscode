@@ -20,8 +20,8 @@ matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker
 brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
-All five passed prototype replay. R production may proceed. The installed
-release still requires the complete R and D exits.
+[Production R](verification/group-r.md) completed all five protected
+histories. Only the exact release qualification in 4.3 remains.
 
 ## Decision and dependencies
 
@@ -30,8 +30,8 @@ release still requires the complete R and D exits.
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
 | 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Complete | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
-| 4 · D · 4.3 blocked on R | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
-| 5 · R · Proceed | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
+| 4 · D · 4.3 ready | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
+| 5 · R · Complete | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
 
 Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
 before starting any child. A parent needs its own recorded `proceed` for the
@@ -111,7 +111,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Workflow, Publication_
     - _Requirements: 8.1, 8.2_
 
-- [ ] 4. D · Integrate, migrate and qualify · 4.3 BLOCKED ON R
+- [ ] 4. D · Integrate, migrate and qualify · 4.3 READY
   - [x] 4.1 Verify the real JavaScript to TypeScript crossing
     - Connect the component plan, observation and verdict for the real launcher and emitted handler. Bind both endpoints, transformations, callers and direction to the reviewed revision. Retain the component outcomes alongside the integrated check.
     - Show isolated passes with a boundary fault. Compare requests, responses, order, errors and state, including compensating changes with equal final output. Require a difference at the interface and withhold the joint verdict for a missing or stale endpoint.
@@ -131,7 +131,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Qualification_
     - _Requirements: 9.1, 9.2, 9.5_
 
-- [ ] 5. R · Qualify the original responsibilities · PROCEED
+- [x] 5. R · Qualify the original responsibilities · COMPLETE
   - [x] 5.1 R.1 · Recover a reviewable scope
     - Follow the original caller, helpers, state, tests, configuration and competing definitions on the five unchanged inventories. Preserve the full build context. Verify omitted files, changed manifests and ambiguous providers block dependent claims. Require discovery, measurement and plan to select identical sources.
     - _Boundary: Discovery, Selection, Resolution_
@@ -140,7 +140,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Demonstrate the correct cross-file selection, alternate dispatch, original test and loaded artifact. Exercise pre-error writes, later reads, missing events and substituted artifacts on each path. Keep unresolved effects open.
     - _Boundary: Resolution, Observation_
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.4, 9.6, 9.7_
-  - [ ] 5.3 R.3 · Publish original histories after 5.1 and 5.2
+  - [x] 5.3 R.3 · Publish original histories after 5.1 and 5.2
     - On each complete reviewed selection require unchanged and equivalent passes, an upstream-missed fault with independent distinguishing input, protection, repair, record, guard and fresh replay. Use the existing Git pin and partial policy.
     - _Boundary: Workflow, Publication, Qualification_
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 8.1, 8.2, 9.1, 9.2_
