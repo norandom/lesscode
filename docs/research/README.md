@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R418 Direct pre-error effects (2026-12-19)
+## Latest · R419 Conditional dispatch (2026-12-19)
+
+[R419](2026-12-19/04-conditional-dispatch.md) reached two different
+outcomes at one unchanged use in each language. The [B control](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+withheld agreement after observing the first choice.
+
+## R418 Direct pre-error effects (2026-12-19)
 
 [R418](2026-12-19/03-direct-effects.md) exercised the five direct
 callers in 25 actual project tests. The

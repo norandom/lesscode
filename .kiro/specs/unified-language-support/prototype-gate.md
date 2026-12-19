@@ -28,9 +28,11 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-349](../../../docs/research/2026-12-19/uls-dispatch/protocol.md)
-requires the same conditional use and unchanged project in both executions.
-Keep the counterexample independent from the sampled dispatch.
+[R419](../../../docs/research/2026-12-19/04-conditional-dispatch.md)
+verified [H-ULS-349](../../../docs/research/2026-12-19/uls-dispatch/protocol.md).
+The same use reached both providers on each unchanged project. A repeated
+sample left the alternative unresolved. Proceed with 2.3 for these
+reviewed obligations and preserve independent results.
 
 [R418](../../../docs/research/2026-12-19/03-direct-effects.md)
 tested [H-ULS-348](../../../docs/research/2026-12-19/uls-direct-effects/protocol.md).
