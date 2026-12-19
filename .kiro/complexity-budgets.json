@@ -50,6 +50,7 @@
             "native/src/adapters/rust/binding.rs",
             "native/src/adapters/effects.rs",
             "native/src/step/effect_replay.rs",
+            "native/src/step/observation_repair.rs",
             "native/src/step/review_anchor.rs",
             "native/src/step/concrete.rs",
             "native/src/step/observation_plan.rs",

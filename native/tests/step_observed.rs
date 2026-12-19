@@ -223,3 +223,38 @@ fn observation_preserves_exact_bytes_and_incomplete_runs() {
     assert!(!stale.exists());
     assert_eq!(fs::read_to_string(p.dir.join(SOURCE)).unwrap(), APP);
 }
+
+#[test]
+fn repair_replays_both_faults_with_the_new_test() {
+    let mut c = Case::new("observed-repair", "active");
+    let mut ids = Vec::new();
+    for fault in ["0", "7"] {
+        c.change(&APP.replace("state.total = a", &format!("state.total = {fault}")));
+        c.r.work.set_file_name(fault);
+        c.run("plan", 0);
+        c.run("check", 1);
+        let v = c.read(VERDICT);
+        let report = &v["comparison"];
+        ids.push(report["run"].clone());
+        let w = &report["handoff"]["witnesses"][0];
+        assert_eq!(w["run"], ids[0]);
+        assert_eq!(w["input"], 2);
+        assert_eq!(w["prior"], 0);
+        assert_eq!(w["first"], 0);
+        assert_eq!(w["reference"], json!([2]));
+        assert_eq!(w["observed"], json!([0]));
+    }
+    c.r.git(&["clean", "-fdq"]);
+    c.r.commit(&[(TEST, REGRESSION)], "protect");
+    c.change(APP);
+    assert!(c.run("check", 2).contains("stale"));
+    c.r.work.set_file_name("protected");
+    c.run("plan", 0);
+    let response = c.run("check", 2);
+    let doc = c.read(OUT);
+    assert_eq!(doc["open"], json!([]), "{response}");
+    assert_eq!(doc["plan"]["prior_refusal"], ids[1]);
+    for id in ids {
+        assert_eq!(doc["controls"][id.as_str().unwrap()]["calls"][0]["exit"], 1);
+    }
+}

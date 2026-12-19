@@ -44,12 +44,7 @@ fn collect(
     let root = local.work.canonicalize().map_err(io)?.join(ticket);
     fs::create_dir(&root).map_err(io)?;
     let src = root.join("src");
-    let r = &c.revisions;
-    if side == "base" {
-        trees::pin_copy(&c.repo, &r.base, &r.step, |p| p == s.contract.test, &src)?;
-    } else {
-        trees::fresh_copy(&c.repo, &r.step, &src)?;
-    }
+    isolate(c, s, side, &src)?;
     let d = &c.declaration;
     let mut config = d.run_config_json(&src, &d.focus)?;
     observed_run::bind(&mut config, &src, &d.language, &d.scope)?;
@@ -106,10 +101,29 @@ pub(super) fn compare(
     ordered::Selection {
         contract: &s.contract,
         attempt: ticket,
-        source_hash: s.plan[format!("{side}_source")]
-            .as_str()
-            .ok_or("missing source")?,
+        source_hash: if matches!(side, "base" | "step") {
+            &s.plan[format!("{side}_source")]
+        } else {
+            &repair::fault(s, side)?["source"]
+        }
+        .as_str()
+        .ok_or("missing source")?,
         test_hash: s.plan["test"].as_str().ok_or("missing test")?,
     }
     .compare(&receipt, calls)
+}
+
+fn isolate(c: &Context, s: &Selection, side: &str, src: &Path) -> R<()> {
+    let r = &c.revisions;
+    if side == "base" {
+        trees::pin_copy(&c.repo, &r.base, &r.step, |p| p == s.contract.test, src)?;
+    } else if side == "step" {
+        trees::fresh_copy(&c.repo, &r.step, src)?;
+    } else {
+        let refused = repair::fault(s, side)?["candidate"]
+            .as_str()
+            .ok_or("missing refused candidate")?;
+        trees::pin_copy(&c.repo, refused, &r.step, |p| p == s.contract.test, src)?;
+    }
+    Ok(())
 }

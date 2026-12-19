@@ -79,7 +79,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Workflow, Observation_
     - _Requirements: 6.1, 6.3_
-  - [ ] 3.2 Protect the original behavior and verify the repair
+  - [x] 3.2 Protect the original behavior and verify the repair
     - In protection, repair handoff and obligation checks, refuse a public difference missed by the original suite. Save the input, prior state, ordered witness and first difference. Require a regression that passes the original and fails the fault. Replan after test changes and bind the fresh repair to that refusal and original reference.
     - Demonstrate the sequence on each target, including an intervening failure and a mismatched predecessor. Preserve SG56 model coverage, tool identity, replay and bounded UNSAT requirements. Replay SAT witnesses and withhold acceptance on unknown or disagreement. With no applicable model, report only observed bounds and gaps.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).

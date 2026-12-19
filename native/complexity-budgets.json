@@ -1233,6 +1233,13 @@
    "owner": "unified-language-support",
    "allocation": "Operator-pinned plans, isolated observations and explicit open obligations",
    "disposition": null
+  },
+  {
+   "path": "step/observation_repair.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Bind observed repair controls to refused ancestors and their original input",
+   "disposition": null
   }
  ]
 }

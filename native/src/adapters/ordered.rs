@@ -15,6 +15,7 @@ pub(crate) struct Contract {
     pub input: Value,
     pub initial: Value,
     pub states: Vec<Value>,
+    pub mutant_states: Option<Vec<Value>>,
     pub assumptions: Vec<String>,
     pub mutation: usize,
     pub regression_sha256: Option<String>,
@@ -35,6 +36,10 @@ impl Contract {
         !self.entry.trim().is_empty()
             && !self.provider.trim().is_empty()
             && !self.states.is_empty()
+            && self
+                .mutant_states
+                .as_ref()
+                .is_none_or(|a| !a.is_empty() && a.iter().all(exact))
             && self.mutation > 0
             && !self.assumptions.is_empty()
             && self.assumptions.iter().all(|a| !a.trim().is_empty())
@@ -81,7 +86,11 @@ impl Selection<'_> {
         if row.input != c.input || row.initial != c.initial || i64::from(row.exit) != status {
             return Err("unexpected input, initial state or exit".into());
         }
-        if row.states.len() != c.states.len() || !row.states.iter().all(exact) {
+        let shape = match &c.mutant_states {
+            Some(expected) if hash != self.source_hash => expected == &row.states,
+            _ => row.states.len() == c.states.len(),
+        };
+        if !shape || !row.states.iter().all(exact) {
             return Err("missing or unsupported ordered state".into());
         }
         Ok(())

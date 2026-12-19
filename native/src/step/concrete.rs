@@ -23,9 +23,14 @@ pub(in crate::step) use planning::plan;
 use planning::{select, Selection};
 #[path = "observation_arm.rs"]
 mod arm;
+#[path = "observation_repair.rs"]
+mod repair;
 
 fn planned(c: &Context, args: &CheckArgs, a: &Attempt) -> R<Selection> {
-    let s = select(c)?;
+    if repair::latest(c, None)?.as_deref() != a.prior() {
+        return Err("refusal changed".into());
+    }
+    let s = select(c, a.prior())?;
     let plan = evidence::disk(&args.work, "obligation.json")?;
     if args.workers.is_some_and(|n| n != 1)
         || a.plan() != Some(&digest(&s.plan))
@@ -88,6 +93,9 @@ pub(in crate::step) fn judge(
                 }
                 doc["observations"][side] = arm;
             }
+            if let Err(e) = repair::control(c, &s, local, a, &mut doc) {
+                gaps.push(e);
+            }
             if let Err(e) = planned(c, args, a) {
                 gaps.push(e);
             }
@@ -133,13 +141,14 @@ fn persist(c: &Context, a: &Attempt, v: &mut Verdict, doc: &Value) -> R<()> {
     if v.result == ACCEPTED {
         v.not_judged("publication", "observed publication withheld");
     }
+    let mut handoff = repair::handoff(doc);
     v.comparison = Some(
-        json!({"status":"no-model","run":a.run(),"plan_sha256":a.plan(),
+        json!({"status":"no-model","handoff":handoff,"bounds":doc["plan"]["contract"],"run":a.run(),"plan_sha256":a.plan(),
         "manifest_sha256":digest(doc),"publication":"withheld","open":doc["open"],"first":doc["first"]}),
     );
     let bytes = serde_json::to_vec_pretty(v).map_err(|e| e.to_string())?;
     evidence::put(&c.repo, &outputs.verdict, &bytes, false)?;
-    let handoff = json!({"manifest":digest(doc),"verdict":sha(&bytes)});
+    handoff["verdict"] = json!(sha(&bytes));
     a.finish(
         if v.result == REFUSED {
             REFUSED

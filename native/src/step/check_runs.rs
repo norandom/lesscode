@@ -241,7 +241,21 @@ fn run_side(
     watch: Option<&Arc<CheckWatch>>,
 ) -> Result<FaultRun, String> {
     let revision = [&context.revisions.base, &context.revisions.step][index];
-    fresh_copy(&context.repo, revision, request.copy)?;
+    if index == 0
+        && super::review_anchor::required()
+        && context.declaration.observer.as_deref() == Some("ordered-state-v1")
+    {
+        // Use the very same reviewed regression as the observed original.
+        super::trees::pin_copy(
+            &context.repo,
+            revision,
+            &context.revisions.step,
+            |p| context.declaration.test_paths.iter().any(|name| name == p),
+            request.copy,
+        )?;
+    } else {
+        fresh_copy(&context.repo, revision, request.copy)?;
+    }
     let _listening = watch.map(|w| w.side(index, context));
     run(&context.declaration, &args.work, request)
 }

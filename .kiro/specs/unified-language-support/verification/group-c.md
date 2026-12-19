@@ -46,3 +46,45 @@ The recorded pairs identify the run and compact sorted evidence digest.
 These are controls for the interface, separate from real target and
 release evidence. Formatting, strict Clippy and the doctest command
 passed. Nextest passed 369 selected tests with 30 opt-in cases skipped.
+
+## 3.2 · Regression and repair
+
+A refusal keeps the reviewed input, initial state, preceding state,
+original states, actual states, first difference, refused revision
+and source and test identities. Planning reads the selected history
+from the private attempt writer. An explicit `--protect-refusal` must
+name the latest refusal. The plan binds the entire sequence, including
+earlier faults, to the same reviewed reference and ancestor chain.
+
+The approved regression digest belongs to the original projection.
+Changing tests requires a new plan. Check runs the protected suite on
+the original and the repair, then substitutes those tests on each
+refused ancestor. A failure must be observed twice on the same input
+and reproduce the saved difference. A failed launch, timeout, different
+error or different set of states cannot establish protection. The
+ordinary mutations still run and no observation replaces an applicable
+model. Schema 1 continues to use the SG56 solver and replay path.
+
+[Reproduction](observed/README.md) distinguishes five interface fixtures
+from the two original projects. The five initially missed faults were
+followed by a second refusal, wrong predecessor, test change, stale plan
+and a replan. The real histories reuse the already protected tests and
+the two distinct faults in each project. JavaScript first differs at
+state 2 and Python at state 1.
+
+The first original run revealed a real early exit. A killed mutation
+produced two states instead of the four required from clean code.
+The operator can now specify the exact mutant sequence independently.
+Both clean observations must still supply the full sequence. The next
+run reproduced each refused difference twice but the ordinary original
+arm could not find a regression introduced later. It correctly withheld
+acceptance. The original now receives the same reviewed test file as
+the candidate in both comparisons. An overlong collector was split
+at the source-copy boundary. No limits changed.
+
+[All seven repairs](observed/repairs.json) passed their original,
+repair and two negative controls. The five interface runs preceded
+the original-project fixes. The two original runs include them.
+The [173-file check](3.2-budgets.json.xz), formatting, strict Clippy
+and doctest command passed. The final targeted nextest run passed
+63 tests with 30 opt-in cases skipped. Publication remained withheld.

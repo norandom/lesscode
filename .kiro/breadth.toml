@@ -171,3 +171,9 @@ id = "uls-concrete-check"
 requirements = ["unified-language-support/requirements.md: 6.1, 6.3"]
 scope = "Independent review, worker evidence, reference comparison and open obligations"
 test_paths = ["native/tests/step_observed.rs"]
+
+[[capabilities]]
+id = "uls-observed-repair"
+requirements = ["unified-language-support/requirements.md: 6.2, 6.4, 6.5"]
+scope = "Original and intervening observed refusals, protected repair and unchanged SG56 controls"
+test_paths = ["native/tests/step_observed.rs", "native/tests/threshold_workflow.rs"]

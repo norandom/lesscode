@@ -123,7 +123,7 @@ fn fixed(c: &Context, r: &Review, p: &Contract) -> R<()> {
     Ok(())
 }
 
-pub(super) fn select(c: &Context) -> R<Selection> {
+pub(super) fn select(c: &Context, prior: Option<&str>) -> R<Selection> {
     obligation::mapping(c)?;
     evidence::outputs(c)?;
     let review = Review::select(c)?.ok_or("missing review")?;
@@ -147,11 +147,14 @@ pub(super) fn select(c: &Context) -> R<Selection> {
         "base_source":hash(&c.base_tree,&contract.source)?,"step_source":hash(&c.step_tree,&contract.source)?,
         "original_test":before,"test":tests,"pack":pack.digest,"engine":engine,
         "tree":json_hash(&c.step_tree)?,"declaration":c.path});
-    Ok(Selection {
+    let mut selection = Selection {
         plan,
         contract,
         review,
-    })
+    };
+    selection.plan["prior_refusal"] = json!(prior);
+    selection.plan["witnesses"] = json!(repair::history(c, &selection, prior)?);
+    Ok(selection)
 }
 
 fn json_hash(t: &trees::Tree) -> R<String> {
@@ -162,7 +165,6 @@ pub(in crate::step) fn plan(args: &PlanArgs) -> R<u8> {
     let path = args.declaration.as_deref().ok_or("missing declaration")?;
     if !crate::step::declaration::inside(path)
         || args.solver_path.is_some()
-        || args.protect_refusal.is_some()
         || args.minimized_input.is_some()
         || args.workers.is_some_and(|n| n != 1)
     {
@@ -171,7 +173,9 @@ pub(in crate::step) fn plan(args: &PlanArgs) -> R<u8> {
     let repo = args.repo.canonicalize().map_err(io)?;
     let work = std::path::absolute(&args.work).map_err(io)?;
     obligation::destinations(args, &repo, &work)?;
-    let selection = select(&Context::open(&repo, path)?)?;
+    let c = Context::open(&repo, path)?;
+    let prior = repair::latest(&c, args.protect_refusal.as_deref())?;
+    let selection = select(&c, prior.as_deref())?;
     fs::create_dir_all(&work).map_err(io)?;
     fs::write(work.join("obligation.json"), selection.plan.to_string()).map_err(io)?;
     crate::adapters::driver::cli::emit_json(&selection.plan, Some(&args.out))?;

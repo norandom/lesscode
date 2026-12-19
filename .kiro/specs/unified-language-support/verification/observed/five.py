@@ -119,3 +119,23 @@ commit('fault',source)
 run('fault','plan',0)
 fault=run('fault','check',1)
 assert fault['first']==0 and not fault['open'],fault['open']
+
+Path(source).write_text(body.replace('return n','return 8'))
+commit('intervening fault',source)
+run('second','plan',0)
+second=run('second','check',1)
+assert second['plan']['witnesses'][0]['run']==fault['run'] and second['first']==0
+Path(test).write_text(suite+marker)
+commit('protect',test)
+Path(source).write_text(body)
+commit('repair',source)
+assert 'wrong refusal predecessor' in run('wrong','plan',3,'--protect-refusal',fault['run'])
+assert 'stale' in run('second','check',2)['open'][0]
+run('repair','plan',0,'--protect-refusal',second['run'])
+repair=run('repair','check',int(os.getenv('EXPECTED','2')))
+assert repair['open']==[],repair['open']
+assert set(repair['controls'])=={fault['run'],second['run']}
+for case in repair['plan']['witnesses']:
+    r=repair['controls'][case['run']]
+    assert r['calls'][0]['exit']==1 and r['calls'][0]['states']==case['observed']
+print(language,'repair verified',flush=True)
