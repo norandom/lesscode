@@ -5,7 +5,7 @@ The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
 main. [Group B](verification/group-b.md) is complete for the reviewed
-direct binding and observation controls. Eleven of twelve child tasks
+direct binding and observation controls. Eleven of fifteen child tasks
 are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
 migration and toolchain isolation. Five-language release qualification remains open.
 
@@ -13,12 +13,14 @@ migration and toolchain isolation. Five-language release qualification remains o
 No installed path has passed the full release minimum.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
-[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+[Approved corrective group](qualification-amendment.md) · 2026-12-19
 
-Four original graphs had no resolved calls and one project refused
-discovery. The two verified repairs cover selected inputs. Keep 4.3
-open and the next major release untagged. The proposal is outside
-the approved twelve children and has no production authority.
+At 4d475121 all six [hosted jobs](https://github.com/norandom/lesscode/actions/runs/50509594641)
+passed. Four original graphs had no resolved calls and one project
+refused discovery. The two verified repairs cover selected inputs.
+The owner approved R as a single group before the remaining D exit.
+Run bounded feasibility first. R production and the 4.3 repeat are
+blocked pending evidence. No release authorization.
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
@@ -172,7 +174,7 @@ release qualification remain open.
 | A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
 | B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
 | C · Ordinary decision | R424 matched 312 legacy decisions, all 44 adverse reader cases and 20 SG56 refusals. | **Complete** within the [verified bounds](verification/group-c.md). |
-| D · Integration and release | R427–428, five installed controls, 30 histories, SG56 and hosted checks | **Proceed** with the reviewed prebuilt pair. Repeat qualification on the final revision. |
+| D · Integration and release | R427–428, five installed controls, 30 histories, SG56 and hosted checks | 4.1 and 4.2 passed. Repeat qualification after R on the final revision. |
 
 The selected compact shape, complete-only publication and full
 five-language scope are prior owner decisions. The JavaScript grammar
@@ -201,7 +203,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. A and B are complete for their tested bounds. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D may proceed with reviewed prebuilt endpoints. Release qualification remains open.
+   the reviewed package and scope. A and B are complete for their tested bounds. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D passed 4.1 and 4.2. The remaining release exit depends on R.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.

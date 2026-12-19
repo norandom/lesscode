@@ -1,10 +1,10 @@
-# Original project qualification · proposed amendment
+# Original project qualification · approved amendment
 
 [Release evidence](verification/group-d.md#original-projects)
 · [Approved plan](tasks.md) · [Architecture](design.md)
 · [Criteria](requirements.md)
 
-**Decision requested at plan level.** Keep all five targets and the
+**Approved at plan level on 2026-12-19 against 4d475121.** Keep all five targets and the
 existing architecture. Add one corrective group for the original
 project gaps before repeating 4.3. Keep this in unified-language-support.
 Do not start a second spec. The current 4.3 authorizes qualification
@@ -19,7 +19,7 @@ raising file caps alone or running more synthetic histories cannot
 supply that chain. The installed crossing, compatibility, SG56 and
 existing bounded behavior must stay green.
 
-## Recommended group · qualify the five original responsibilities
+## Approved group · qualify the five original responsibilities
 
 Retain requirements 1–9 and all A–D exits. The items below revisit
 existing criteria and do not add release criteria. One review covers
@@ -44,7 +44,7 @@ checks moving. Report one combined outcome and retain every refusal.
 | Commons Collections | Preserve the full build context while following the queue test hierarchy and packaged receiver. Verify overload and virtual alternatives on the tested class path. |
 | arrayvec | Retain in-file tests, module and feature configuration, receiver and trait alternatives. Verify pre-error state on the loaded integration target. Preserve solver routing. |
 
-This proposal retains the approved parser, registry, read-only discovery,
+This amendment retains the approved parser, registry, read-only discovery,
 isolated project builds, independent observations and compact receipt
 meaning. It grants no compiler execution during discovery, new library,
 unrestricted filesystem search, implicit test approval or weaker
@@ -61,7 +61,7 @@ approved scope and is outside this recommendation.
 
 ## Plan integration and limits
 
-R is proposed between 4.2 and 4.3. Apply the [same verification and
+R runs between 4.2 and 4.3. Apply the [same verification and
 budget rules](tasks.md#verification-for-every-group) to each child.
 R.1 covers 1.1–1.4, 2.1–2.5, 3.1–3.4 and 4.1. R.2 depends on R.1 for
 the relevant path and covers 4.2–4.7, 5.1–5.4, 9.6 and 9.7. R.3
@@ -69,7 +69,7 @@ depends on both and covers 6.1–6.5, 8.1–8.2, 9.1 and 9.2.
 Each uses the existing file plan and retains the original criterion
 owner. The D exit rechecks 7.1–7.3, 8.3–8.5 and 9.3–9.5. Retain the
 existing task history, the three completed parent groups and the
-unfinished D exit. The proposal does not itself approve implementation.
+unfinished D exit. Owner approval of R retains the empirical gates.
 
 The feasibility set is the five [pinned distributions](verification/migration/projects.json)
 and the existing crossing. Allow one paired control set per project and

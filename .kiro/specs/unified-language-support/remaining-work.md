@@ -3,15 +3,17 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · One open work item · 44 approved criteria**
+**One assignment · Five groups · Four open work items · 44 approved criteria**
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
-[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+[Approved corrective group](qualification-amendment.md) · 2026-12-19
 
-Four original graphs had no resolved calls and one project refused
-discovery. The two verified repairs cover selected inputs. Keep 4.3
-open and the next major release untagged. The proposal is outside
-the approved twelve children and has no production authority.
+At 4d475121 all six [hosted jobs](https://github.com/norandom/lesscode/actions/runs/50509594641)
+passed. Four original graphs had no resolved calls and one project
+refused discovery. The two verified repairs cover selected inputs.
+The owner approved R as a single group before the remaining D exit.
+Run bounded feasibility first. R production and the 4.3 repeat are
+blocked pending evidence. No release authorization.
 
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.

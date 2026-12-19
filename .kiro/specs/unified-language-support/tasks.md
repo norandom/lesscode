@@ -8,12 +8,14 @@ Group B passed [bounded binding and observation verification](verification/group
 migration and toolchain isolation. Five-language release qualification remains open.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
-[Proposed corrective group](qualification-amendment.md) · 2026-12-19
+[Approved corrective group](qualification-amendment.md) · 2026-12-19
 
-Four original graphs had no resolved calls and one project refused
-discovery. The two verified repairs cover selected inputs. Keep 4.3
-open and the next major release untagged. The proposal is outside
-the approved twelve children and has no production authority.
+At 4d475121 all six [hosted jobs](https://github.com/norandom/lesscode/actions/runs/50509594641)
+passed. Four original graphs had no resolved calls and one project
+refused discovery. The two verified repairs cover selected inputs.
+The owner approved R as a single group before the remaining D exit.
+Run bounded feasibility first. R production and the 4.3 repeat are
+blocked pending evidence. No release authorization.
 
 ## Decision and dependencies
 
@@ -22,7 +24,8 @@ the approved twelve children and has no production authority.
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
 | 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Complete | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
-| 4 · D · Proceed | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
+| 4 · D · 4.3 blocked on R | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
+| 5 · R · Blocked | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
 
 Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
 before starting any child. A parent needs its own recorded `proceed` for the
@@ -30,7 +33,7 @@ mechanism in use. Prototype work and independent migration checks may run
 before production. Preserve failed trials and their limits. An approved
 plan alone leaves every unpassed group blocked.
 
-Each numbered child corresponds to the [existing evidence map](remaining-work.md#remaining-evidence)
+Each original A–D child corresponds to the [existing evidence map](remaining-work.md#remaining-evidence)
 in order (1.1 owns A.1 through 4.3 owning D.3). Within each parent work in
 number order. Apply the [design file plan](design.md#file-structure-plan)
 and the checks below to every child. Retain one reviewed scope across
@@ -102,7 +105,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Workflow, Publication_
     - _Requirements: 8.1, 8.2_
 
-- [ ] 4. D · Integrate, migrate and qualify · PROCEED
+- [ ] 4. D · Integrate, migrate and qualify · 4.3 BLOCKED ON R
   - [x] 4.1 Verify the real JavaScript to TypeScript crossing
     - Connect the component plan, observation and verdict for the real launcher and emitted handler. Bind both endpoints, transformations, callers and direction to the reviewed revision. Retain the component outcomes alongside the integrated check.
     - Show isolated passes with a boundary fault. Compare requests, responses, order, errors and state, including compensating changes with equal final output. Require a difference at the interface and withhold the joint verdict for a missing or stale endpoint.
@@ -121,6 +124,25 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Test and evidence files are outside production caps. Recheck all maintained files with the budget command below. Require the existing Dagger pipeline and green hosted Native core correctness jobs on the release revision for Linux, macOS and Windows. Record missing or red jobs and failing tests. Keep release open until every required row passes and present one release decision.
     - _Boundary: Qualification_
     - _Requirements: 9.1, 9.2, 9.5_
+
+- [ ] 5. R · Qualify the original responsibilities · BLOCKED
+  - [ ] 5.1 R.1 · Recover a reviewable scope
+    - Follow the original caller, helpers, state, tests, configuration and competing definitions on the five unchanged inventories. Preserve the full build context. Verify omitted files, changed manifests and ambiguous providers block dependent claims. Require discovery, measurement and plan to select identical sources.
+    - _Boundary: Discovery, Selection, Resolution_
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 4.1_
+  - [ ] 5.2 R.2 · Bind observations to the original callers after 5.1
+    - Demonstrate the correct cross-file selection, alternate dispatch, original test and loaded artifact. Exercise pre-error writes, later reads, missing events and substituted artifacts on each path. Keep unresolved effects open.
+    - _Boundary: Resolution, Observation_
+    - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.4, 9.6, 9.7_
+  - [ ] 5.3 R.3 · Publish original histories after 5.1 and 5.2
+    - On each complete reviewed selection require unchanged and equivalent passes, an upstream-missed fault with independent distinguishing input, protection, repair, record, guard and fresh replay. Use the existing Git pin and partial policy.
+    - _Boundary: Workflow, Publication, Qualification_
+    - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 8.1, 8.2, 9.1, 9.2_
+
+R rechecks existing criteria without transferring their ownership.
+Use the [approved limits](qualification-amendment.md#plan-integration-and-limits)
+and whole-file checks below for each child. After R repeat 4.1 and
+4.2 together with 4.3 on the exact candidate.
 
 ## Verification for every group
 
