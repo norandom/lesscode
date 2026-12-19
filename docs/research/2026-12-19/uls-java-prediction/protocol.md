@@ -17,3 +17,15 @@ defect permits a third. The four-hour window ends 2026-12-19 at
 22:46:54 CET. Keep all existing resource limits. Stop the affected
 path on any failed condition. Require a passing combined gate before
 Group R production.
+
+## 2026-12-19 · apparatus correction before evaluation three
+
+Evaluation two reached committed guard. Git refused the history bundle
+because both the branch and a directory were named main. The qualified
+ref refs/heads/main exported the same commit and passed bundle verification
+without executing project code. Use that ref for the last evaluation.
+The second run used the R431 worker containing the TypeScript title fix.
+Only the Node function differs. Restore and check the exact first worker
+and validators from the archived frozen1 directory. Both synthetic tests
+passed with those bytes. Preserve the stopped run and its script hashes.
+The existing deadline, Java predictions and all controls stand.

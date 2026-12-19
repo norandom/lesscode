@@ -39,8 +39,10 @@ The owner approved R as a single group before the remaining D exit.
 standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
 matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
 brings protected prototype replays to four of five. Python, JavaScript,
-Rust and TypeScript passed. Java stopped on a false prediction about
-the faulty queue. R production and 4.3 remain blocked pending Java replay under the [approved correction](worker-oracle-decision.md).
+Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
+completed Java under the [approved correction](worker-oracle-decision.md).
+All five passed prototype replay. R production may proceed. The installed
+release still requires the complete R and D exits.
 
 **D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
 [C verification](verification/group-c.md) closes the installed and hosted
@@ -259,6 +261,17 @@ start another study solely because the preceding one ended. A further
 prototype needs a changed hypothesis or scope tied to a remaining
 decision. A change to the approved minimum goes back to the owner.
 
+## Java prediction
+
+**2026-12-19 · Proceed for R only.** [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
+verified the [combined matrix](../../../docs/research/2026-12-19/uls-java-prediction/matrix.json).
+The owner approved the revised Java fault prediction. The second run
+stopped at Git export. The third completed protected replay with the
+original worker after disambiguating the branch. Java used all three
+evaluations. TypeScript remains closed after two. Keep the four earlier
+histories. R.1–R.3 may proceed within this demonstrated mechanism.
+D depends on production R. The release rehearsal remains unused.
+
 ## Worker follow-up
 
 [H-ULS-364](../../../docs/research/2026-12-19/uls-worker-proof/protocol.md)
@@ -332,7 +345,7 @@ mechanism change. Keep the feature and release decisions separate.
 | A | Complete | Show independent JS grammar and pack admission on real source, actual launcher and import edges, parent and nested module conflicts, and stale snapshot refusal. Verify the four legacy paths, Python v1, admission fixtures and platform controls before grammar adoption. [R405 and R407](#evidence-after-plan-approval) cover the earlier R318 pack-count and module cases in isolation. R411 and R412 verified installed and hosted controls with the same native tree. The owner approved the [production grammar](remaining-work.md#javascript-dependency-decision) on 2026-12-18. Proceed only for structural selection, reviewed scope and discovery. R405 and R407 exercised legacy parity, a removed and restored dependency, and stale refusal on real inputs. R410 detected changed requests and refused the absent handler. Preserve its diagnostic disagreement for D. No inference of executed bindings or effects. |
 | B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
 | C | Complete within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
-| R | Blocked by [R431](#worker-follow-up). Five original scopes and four protected histories. | Verify all five original responsibilities with the approved paired controls. Require the demonstrated mechanism for each dependent child. |
+| R | Proceed under [R432](#java-prediction). Five protected prototype histories. | Verify all five original responsibilities with the approved paired controls. Require the demonstrated mechanism for each dependent child. |
 | D | 4.1 and 4.2 complete. 4.3 blocked on R. | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 
 Research can exercise these checks in disposable copies. An individual

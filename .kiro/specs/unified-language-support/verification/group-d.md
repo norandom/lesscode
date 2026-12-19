@@ -111,6 +111,9 @@ available on main. This decision concerns the new workflow.
 
 ### Original projects
 
+**2026-12-19 · [R432](../prototype-gate.md#java-prediction) passed the combined prototype gate.**
+Production R may proceed. Release qualification remains separate.
+
 **2026-12-19 follow-up.** [R431](../prototype-gate.md#worker-follow-up)
 verified both workers and completed TypeScript protected replay in
 the prototype. Java's faulty state contradicted the prediction. Keep

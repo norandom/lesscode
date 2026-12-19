@@ -1,5 +1,8 @@
 # Original project qualification · approved amendment
 
+**2026-12-19 · [R432](prototype-gate.md#java-prediction) passed the combined prototype gate.**
+Production R may proceed. Release qualification remains separate.
+
 [Release evidence](verification/group-d.md#original-projects)
 · [Approved plan](tasks.md) · [Architecture](design.md)
 · [Criteria](requirements.md)

@@ -1,0 +1,156 @@
+{
+  "java3": {
+    "alternate": [
+      0,
+      "NullPointerException",
+      0
+    ],
+    "declaration": 236,
+    "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+    "fault": [
+      5,
+      "NullPointerException",
+      5
+    ],
+    "files": 734,
+    "original": [
+      1,
+      "NullPointerException",
+      1
+    ],
+    "receiver": "CircularFifoQueue",
+    "repair": "e5070e6b5b5854190d7777696514a39faefa784ac598a51889460afeec58cebd",
+    "replay": "c338df20f9fcaf3f560a086102a119f6673249fb8a35ada15b6a621c12e31b63",
+    "sources": 2,
+    "tests": 5
+  },
+  "js2": {
+    "alternate": [
+      [
+        0,
+        0
+      ],
+      "Error",
+      0
+    ],
+    "declaration": 24,
+    "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+    "fault": [
+      [
+        0,
+        1
+      ],
+      "Error",
+      0
+    ],
+    "files": 13,
+    "original": [
+      [
+        1,
+        1
+      ],
+      "Error",
+      1
+    ],
+    "receiver": "Queue",
+    "repair": "77d901d6ebf499128d05572f5aad6f28c543065ea57fe2bce45f50b339e1b2f0",
+    "replay": "1d84fb19f72698f56a8f828e59440bba4454659720b5e458dd567aaee67fb6d2",
+    "sources": 1,
+    "tests": 1
+  },
+  "py2": {
+    "alternate": [
+      [
+        0,
+        []
+      ],
+      "LookupError",
+      0
+    ],
+    "declaration": 2941,
+    "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+    "fault": [
+      [
+        0,
+        []
+      ],
+      "LookupError",
+      0
+    ],
+    "files": 38,
+    "original": [
+      [
+        null,
+        [
+          0
+        ]
+      ],
+      "LookupError",
+      1
+    ],
+    "receiver": "seekable",
+    "repair": "1372622558e9d3f7e736f8b5909b136ba4aac83a5ad8b30f9432a35360fc20c3",
+    "replay": "3b1435e9aa17f179b636a183389acf3da0ae18624f1da2bf34747d9c22f3fb0d",
+    "sources": 3,
+    "tests": 1
+  },
+  "rs2": {
+    "alternate": [
+      1,
+      "CapacityError",
+      1
+    ],
+    "declaration": 284,
+    "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+    "fault": [
+      1,
+      "CapacityError",
+      1
+    ],
+    "files": 21,
+    "original": [
+      0,
+      "CapacityError",
+      0
+    ],
+    "receiver": "ArrayString",
+    "repair": "83b4e8ddf502fbddb6113dbc7d7ef03f9b7fac10d713b506598ef7042c652a3e",
+    "replay": "38e1db7b5d195062406ce599b425d11c4532986a8bb10dbc800916b26c4b002a",
+    "sources": 7,
+    "tests": 1
+  },
+  "ts2": {
+    "alternate": [
+      [
+        "uls",
+        1
+      ],
+      "Error",
+      1
+    ],
+    "declaration": 45,
+    "engine": "b2af20ae892bce9064d6f5547ad0ff3609f3a5800bb93543dc323d018a96011f",
+    "fault": [
+      [
+        "uls",
+        1
+      ],
+      "Error",
+      1
+    ],
+    "files": 63,
+    "original": [
+      [
+        "uls",
+        0
+      ],
+      "Error",
+      0
+    ],
+    "receiver": "Queue",
+    "repair": "49b14b7f4f9aba2ebf46bae8f3ddefcd8d2510735f1aa6fe34b470e020b1bb48",
+    "replay": "2287a048b6b5519c32ffc1309886ce639f5bec0533f066e63f6f82960a0dc43d",
+    "sources": 17,
+    "tests": 1
+  }
+}

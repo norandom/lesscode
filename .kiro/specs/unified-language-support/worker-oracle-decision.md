@@ -1,5 +1,8 @@
 # Group R · Java adverse state within the two-worker gate
 
+**2026-12-19 · [R432](prototype-gate.md#java-prediction) passed the combined prototype gate.**
+Production R may proceed. Release qualification remains separate.
+
 **A approved on 657c702c · 2026-12-19.** The [amendment](../../../docs/research/2026-12-19/uls-java-prediction/protocol.md)
 applies only to further Java evaluations within the original allowance.
 The first evaluation remains a failed prediction.

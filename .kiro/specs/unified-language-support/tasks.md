@@ -18,8 +18,10 @@ The owner approved R as a single group before the remaining D exit.
 standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
 matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
 brings protected prototype replays to four of five. Python, JavaScript,
-Rust and TypeScript passed. Java stopped on a false prediction about
-the faulty queue. R production and 4.3 remain blocked pending Java replay under the [approved correction](worker-oracle-decision.md).
+Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
+completed Java under the [approved correction](worker-oracle-decision.md).
+All five passed prototype replay. R production may proceed. The installed
+release still requires the complete R and D exits.
 
 ## Decision and dependencies
 
@@ -29,7 +31,7 @@ the faulty queue. R production and 4.3 remain blocked pending Java replay under 
 | 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Complete | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
 | 4 · D · 4.3 blocked on R | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
-| 5 · R · Blocked | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
+| 5 · R · Proceed | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
 
 Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
 before starting any child. A parent needs its own recorded `proceed` for the
@@ -129,7 +131,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Qualification_
     - _Requirements: 9.1, 9.2, 9.5_
 
-- [ ] 5. R · Qualify the original responsibilities · BLOCKED
+- [ ] 5. R · Qualify the original responsibilities · PROCEED
   - [ ] 5.1 R.1 · Recover a reviewable scope
     - Follow the original caller, helpers, state, tests, configuration and competing definitions on the five unchanged inventories. Preserve the full build context. Verify omitted files, changed manifests and ambiguous providers block dependent claims. Require discovery, measurement and plan to select identical sources.
     - _Boundary: Discovery, Selection, Resolution_

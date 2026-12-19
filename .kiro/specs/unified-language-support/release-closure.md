@@ -23,8 +23,10 @@ The owner approved R as a single group before the remaining D exit.
 standalone experiment. [R430](../../../docs/research/2026-12-19/15-integrated-route.md)
 matched five original scopes. [R431](../../../docs/research/2026-12-19/16-worker-proof.md)
 brings protected prototype replays to four of five. Python, JavaScript,
-Rust and TypeScript passed. Java stopped on a false prediction about
-the faulty queue. R production and 4.3 remain blocked pending Java replay under the [approved correction](worker-oracle-decision.md).
+Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
+completed Java under the [approved correction](worker-oracle-decision.md).
+All five passed prototype replay. R production may proceed. The installed
+release still requires the complete R and D exits.
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked

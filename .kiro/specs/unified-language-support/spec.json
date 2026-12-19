@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T19:43:14+01:00",
+  "updated_at": "2026-12-19T20:00:55+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -51,13 +51,14 @@
     }
   },
   "prototype_gate": {
-    "status": "revise",
+    "status": "proceed",
     "file": "prototype-gate.md",
     "blocked_groups": [
-      "R",
       "D"
     ],
-    "proceed_groups": [],
+    "proceed_groups": [
+      "R"
+    ],
     "completed_groups": [
       "A",
       "B",
@@ -98,7 +99,7 @@
       "combined_rehearsal": "not-run"
     },
     "worker_followup": {
-      "status": "revise",
+      "status": "proceed",
       "authority": "Owner approved the combined Java and TypeScript follow-up",
       "revision": "c9c0318e08c0f2f75420ffaf6fb8014bd63390dc",
       "document": "integrated-route-decision.md",
@@ -110,15 +111,15 @@
       },
       "total_hours": 4,
       "deadline": "2026-12-19T22:46:54+01:00",
-      "evidence": "prototype-gate.md#worker-follow-up",
+      "evidence": "prototype-gate.md#java-prediction",
       "evaluations_used": {
-        "java": 1,
+        "java": 3,
         "typescript": 2
       },
       "protected_replays": [
-        "typescript"
+        "typescript",
+        "java"
       ],
-      "blocked_on": "java_protected_replay",
       "amendment": {
         "authority": "Owner approved option A after checkpoint 364",
         "revision": "657c702c6bfcbaa7d3e62c31ac6554758940a921",
@@ -131,9 +132,21 @@
           5
         ]
       }
+    },
+    "combined_originals": {
+      "status": "proceed",
+      "evidence": "../../../docs/research/2026-12-19/uls-java-prediction/matrix.json",
+      "protected_replays": [
+        "python",
+        "javascript",
+        "typescript",
+        "java",
+        "rust"
+      ],
+      "combined_rehearsal": "not-run"
     }
   },
-  "ready_for_implementation": false,
+  "ready_for_implementation": true,
   "dependency_approval": {
     "date": "2026-12-18",
     "authority": "Owner selected “Approve the pinned grammar for Group A production work” following R412",

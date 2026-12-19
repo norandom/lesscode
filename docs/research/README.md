@@ -5,7 +5,13 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R431 Java and TypeScript worker evidence (2026-12-19)
+## Latest · R432 Java closure and combined prototype (2026-12-19)
+
+[R432](2026-12-19/17-java-prediction.md) completed Java protected replay.
+The five-project matrix permits [Group R production](../../.kiro/specs/unified-language-support/prototype-gate.md#java-prediction).
+The installed workflow still needs qualification.
+
+## R431 Java and TypeScript worker evidence (2026-12-19)
 
 [R431](2026-12-19/16-worker-proof.md) verified both worker fixes.
 Four of five protected prototype histories replayed. Java stopped when

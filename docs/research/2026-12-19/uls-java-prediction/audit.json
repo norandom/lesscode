@@ -1,0 +1,138 @@
+{
+  "java2": {
+    "commands": 38,
+    "last": "commit-guard",
+    "raw_exits": {
+      "0": 49,
+      "1": 80
+    },
+    "seconds": 344.01,
+    "states": {
+      "caught": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "equivalent-test": [
+        1,
+        "NullPointerException",
+        1
+      ],
+      "missed": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "other": [
+        0,
+        "NullPointerException",
+        0
+      ],
+      "restored": [
+        1,
+        "NullPointerException",
+        1
+      ],
+      "selected-test": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "upstream": [
+        1,
+        "NullPointerException",
+        1
+      ]
+    },
+    "status": "R.3",
+    "workers": 129
+  },
+  "java3": {
+    "commands": 39,
+    "last": "replay",
+    "ordinary": {
+      "equivalent": {
+        "base": {
+          "killed": 11,
+          "survived": 3
+        },
+        "step": {
+          "killed": 11,
+          "survived": 3
+        }
+      },
+      "repair": {
+        "base": {
+          "killed": 12,
+          "survived": 2
+        },
+        "step": {
+          "killed": 12,
+          "survived": 2
+        }
+      },
+      "unchanged": {
+        "base": {
+          "killed": 11,
+          "survived": 3
+        },
+        "step": {
+          "killed": 11,
+          "survived": 3
+        }
+      }
+    },
+    "raw_exits": {
+      "0": 77,
+      "1": 136
+    },
+    "replay": {
+      "new": "c338df20f9fcaf3f560a086102a119f6673249fb8a35ada15b6a621c12e31b63",
+      "original": "e5070e6b5b5854190d7777696514a39faefa784ac598a51889460afeec58cebd",
+      "partial": "f3bf033c11b9753fbce1ba498977a8600c4ee5d20aa03739158d73838752e271",
+      "witnesses": [
+        "ec417f8faa48e3311a189b895d61ed66934ebe47f7325b11a689d52468723a4f"
+      ]
+    },
+    "seconds": 565.83,
+    "states": {
+      "caught": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "equivalent-test": [
+        1,
+        "NullPointerException",
+        1
+      ],
+      "missed": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "other": [
+        0,
+        "NullPointerException",
+        0
+      ],
+      "restored": [
+        1,
+        "NullPointerException",
+        1
+      ],
+      "selected-test": [
+        5,
+        "NullPointerException",
+        5
+      ],
+      "upstream": [
+        1,
+        "NullPointerException",
+        1
+      ]
+    },
+    "status": "passed",
+    "workers": 213
+  }
+}
