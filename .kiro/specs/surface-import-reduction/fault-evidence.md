@@ -114,3 +114,48 @@ SHA-256 of local receipts in `~/.cache/lesscode/ci206-evidence/`
 7601bd09edf4ec39877fb3abd2f841ea111b8c4606114cf381c9ce92b8fb366f  step-run.json
 122cd4edca30158b4d00b1f338df4677eefa6746d6e3fef359f91a3e456e5376  full-run.json
 ```
+
+## 2026-12-19 · Group A test tree renewal
+
+[Hosted run 50465206220](https://github.com/norandom/lesscode/actions/runs/50465206220)
+refused the changed test tree. The scanner sources, focus and declaration
+were unchanged. Restored the existing evidence by replaying the reduction
+with all 114 test paths from 7e67ed28176f5f93db0d836aba057f46e6f9ab3f.
+Used only main, the current checkout and a temporary bare object store
+and index under ~/.cache/lesscode. No extra checkout or production branch.
+
+To reconstruct the candidate, read b8440a7687f003016d42bc5be6e8c2bf92a889cc
+into the temporary index, replace the entire native/tests subtree with
+the tree above and use that base as the single parent. Set both identities
+to Codex <codex@localhost> with timestamp `1797668957 +0100`.
+Use this exact commit message with one trailing newline.
+
+```text
+Replay the approved scanner reduction with the test tree of 7e67ed28176f5f93db0d836aba057f46e6f9ab3f
+```
+
+This yields `064161bb8d494d87ef8812007a0c4442e0baf88d`. Checked
+the declaration, all six scoped sources and tests against the actual
+revision. The unchanged step check ran with the replay object as HEAD
+in the temporary store. The additional no-reuse comparison used the
+whole 7e67ed28 source archive and changed only the candidate root.
+Rust 1.98.1 and nextest 0.9.143 ran all three populations. The original
+91 surface and regenerator tests, private event order test and 11
+frozen CLI comparisons passed.
+
+Every mutant number, site, operator, digest and classification matched
+the prior renewal. No reused outcomes. The baseline had 30 kills, seven
+survivors and timeouts 15 and 26. Both candidate runs had 35 kills and
+timeouts 15 and 24, with identical source and test digests. The two
+traversal timeouts remain unresolved. All twelve closing baselines passed.
+
+On actual main at 993382ed the unchanged reader accepted the
+[verdict](verdict.json). Repeating record left the
+[ledger](../../steps/ledger.jsonl) identical. No override or new
+reduction credit. SHA-256 of local receipts in ~/.cache/lesscode/ci345-evidence
+
+```text
+8507297f924e586cc8a73b5263ded8a76125dc7f2173f8637ee03dff82bfebae  base-run.json
+7abfe4fff62f30af8ff7e3003b387c044d3ce63bbf280e0314ad84d0879fdda3  step-run.json
+c845fec04ec54fd5caa6b48e2f0317e6508470b1c56757576b99c2376eb44b03  full-run.json
+```
