@@ -58,7 +58,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Resolution_
     - _Requirements: 4.1_
-  - [ ] 2.2 Derive and compare independent ordered observations
+  - [x] 2.2 Derive and compare independent ordered observations
     - In the adapters, effects records and replay, bind each arm to its own sources, build configuration, tools, actual test entry, loaded artifacts and assumptions. Record inputs, prior state, guards, calls, conditional writes, values, errors and termination. Compare logical aliases and required order.
     - Exercise Python imports, rebinding, truth, mutable aliases and exceptions, TS type erasure and emitted modules, JS receivers, coercion, missing properties, undefined, null and async order, Java overloads, virtual dispatch, exceptions and object updates, and Rust modules, features, traits, references, bounds, early returns and panics. Locate every unsupported operation.
     - On each target use 2.1's call and test to distinguish a pre-error write and later read from an equal error without the write. Verify substituted build output, changed test bytes and reordered events cannot support agreement.

@@ -48,6 +48,8 @@
             "native/src/adapters/typescript/binding.rs",
             "native/src/adapters/java/binding.rs",
             "native/src/adapters/rust/binding.rs",
+            "native/src/adapters/effects.rs",
+            "native/src/step/effect_replay.rs",
             "native/src/adapters/capabilities.rs",
             "native/src/scope/discovery/inventory.rs",
             "native/src/scope/discovery/inventory/component.rs",

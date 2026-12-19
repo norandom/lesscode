@@ -1,0 +1,2692 @@
+{
+  "java": {
+    "alternate": {
+      "events": "entry file:/w/java-alternate/out/UseTest.class\ninput account\nbefore 0\nload file:/w/java-alternate/out/Early.class\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Early.java"
+          },
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Late.java"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "9c3cfb598becd8486f039953932e8c28553be67234b21489d92172acc0c3f7a9",
+        "call": {
+          "column": 8,
+          "line": 8,
+          "path": "src/UseTest.java"
+        },
+        "definition": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Early.java"
+        },
+        "entry": "file:/w/java-alternate/out/UseTest.class",
+        "inputs": {
+          "artifacts": {
+            "out/Early.class": "6f2989e9b4646b95b250fbdc90046eaaef54c8851881332203642163487e4ec2",
+            "out/Late.class": "ab87a51a90e7dd0707facb570e219cc0ffd90ee660efbab486d98057e6eeaf99",
+            "out/State.class": "579b0cb77feaeb29e95dee71799fc9e002236eee4ce84135af2e22eb698acba7",
+            "out/UseTest.class": "a56fb1cab6d18e8bcceb6b91ca01bd4fde6d27b35a46e4550732430ef5e6817b",
+            "src/Early.java": "0bf0d99591922ba607cf06c528f43972f9957ac37745f7182a492823ae86ad4a",
+            "src/Late.java": "aa2a3eef8321dbefa638bfe9bfcd70bf547e968722964322aa2aa3ea8fb8ca96",
+            "src/UseTest.java": "65f2a085cabd961d1bac120992ce767a482f5a11e059cca804d950087e33ee4f"
+          },
+          "command": [
+            "java",
+            "-Xlog:class+load=info:stderr",
+            "-cp",
+            "../out",
+            "UseTest"
+          ],
+          "snapshot": "46bf9039c724895f267772eef82ca7d101289ea1d453d0ea0dd5638ad99b363c",
+          "tools": {
+            "commands": "e189cfecc61e9656305655be30e3e359ecbf2aeb0edb627c735fc83a18ec8026",
+            "image": "a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+          }
+        },
+        "language": "java",
+        "loaded": "file:/w/java-alternate/out/Early.class",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/UseTest.java"
+          },
+          "error": {
+            "column": 0,
+            "line": 9,
+            "path": "src/UseTest.java"
+          },
+          "exit": {
+            "column": 0,
+            "line": 12,
+            "path": "src/UseTest.java"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/Early.java"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/UseTest.java"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/Early.java"
+          },
+          "read": {
+            "column": 0,
+            "line": 11,
+            "path": "src/UseTest.java"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Early.java"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "base": {
+      "events": "entry file:/w/java-base/out/UseTest.class\ninput account\nbefore 0\nload file:/w/java-base/out/Late.class\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Early.java"
+          },
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Late.java"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "61a12054b4c08fd8bd4c10f0970f156f4365811fb02b11ae2867f38941c423c2",
+        "call": {
+          "column": 8,
+          "line": 8,
+          "path": "src/UseTest.java"
+        },
+        "definition": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "entry": "file:/w/java-base/out/UseTest.class",
+        "inputs": {
+          "artifacts": {
+            "out/Early.class": "6f2989e9b4646b95b250fbdc90046eaaef54c8851881332203642163487e4ec2",
+            "out/Late.class": "ab87a51a90e7dd0707facb570e219cc0ffd90ee660efbab486d98057e6eeaf99",
+            "out/State.class": "579b0cb77feaeb29e95dee71799fc9e002236eee4ce84135af2e22eb698acba7",
+            "out/UseTest.class": "0ed82541decd321761bc91ae845fd7d6a7b7cdacd16b7e8873e632865cba1625",
+            "src/Early.java": "0bf0d99591922ba607cf06c528f43972f9957ac37745f7182a492823ae86ad4a",
+            "src/Late.java": "aa2a3eef8321dbefa638bfe9bfcd70bf547e968722964322aa2aa3ea8fb8ca96",
+            "src/UseTest.java": "e2530643bb8d91291e2c2eb47bd883bf51b3a2a1c93008140a908f23a25bc035"
+          },
+          "command": [
+            "java",
+            "-Xlog:class+load=info:stderr",
+            "-cp",
+            "../out",
+            "UseTest"
+          ],
+          "snapshot": "d33d4436eb634671dca1b6ac1ac52195783c7da2c0a7ae393dac22dddf4cd30e",
+          "tools": {
+            "commands": "e189cfecc61e9656305655be30e3e359ecbf2aeb0edb627c735fc83a18ec8026",
+            "image": "a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+          }
+        },
+        "language": "java",
+        "loaded": "file:/w/java-base/out/Late.class",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/UseTest.java"
+          },
+          "error": {
+            "column": 0,
+            "line": 9,
+            "path": "src/UseTest.java"
+          },
+          "exit": {
+            "column": 0,
+            "line": 12,
+            "path": "src/UseTest.java"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/Late.java"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/UseTest.java"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/Late.java"
+          },
+          "read": {
+            "column": 0,
+            "line": 11,
+            "path": "src/UseTest.java"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/Late.java"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "equal": {
+      "events": "entry file:/w/java-equal/out/UseTest.class\ninput account\nbefore 0\nload file:/w/java-equal/out/Late.class\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Early.java"
+          },
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Late.java"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "7c4527bf980a7cd3ebf73fc8e08f4ba02df7e46f16f8ddcab9304cda6f602efa",
+        "call": {
+          "column": 8,
+          "line": 8,
+          "path": "src/UseTest.java"
+        },
+        "definition": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "entry": "file:/w/java-equal/out/UseTest.class",
+        "inputs": {
+          "artifacts": {
+            "out/Early.class": "6f2989e9b4646b95b250fbdc90046eaaef54c8851881332203642163487e4ec2",
+            "out/Late.class": "ab87a51a90e7dd0707facb570e219cc0ffd90ee660efbab486d98057e6eeaf99",
+            "out/State.class": "579b0cb77feaeb29e95dee71799fc9e002236eee4ce84135af2e22eb698acba7",
+            "out/UseTest.class": "0ed82541decd321761bc91ae845fd7d6a7b7cdacd16b7e8873e632865cba1625",
+            "src/Early.java": "0bf0d99591922ba607cf06c528f43972f9957ac37745f7182a492823ae86ad4a",
+            "src/Late.java": "9f73d34c7b1dab940c4a41260b6e572ac56ac165e213623c7a0157825f0793fa",
+            "src/UseTest.java": "e2530643bb8d91291e2c2eb47bd883bf51b3a2a1c93008140a908f23a25bc035"
+          },
+          "command": [
+            "java",
+            "-Xlog:class+load=info:stderr",
+            "-cp",
+            "../out",
+            "UseTest"
+          ],
+          "snapshot": "4decbd6a32179ec8b474d68a41f8adf72d14d979118c4e20f187720da70a5c92",
+          "tools": {
+            "commands": "e189cfecc61e9656305655be30e3e359ecbf2aeb0edb627c735fc83a18ec8026",
+            "image": "a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+          }
+        },
+        "language": "java",
+        "loaded": "file:/w/java-equal/out/Late.class",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/UseTest.java"
+          },
+          "error": {
+            "column": 0,
+            "line": 9,
+            "path": "src/UseTest.java"
+          },
+          "exit": {
+            "column": 0,
+            "line": 12,
+            "path": "src/UseTest.java"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/Late.java"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/UseTest.java"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/Late.java"
+          },
+          "read": {
+            "column": 0,
+            "line": 11,
+            "path": "src/UseTest.java"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/Late.java"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "omit": {
+      "events": "entry file:/w/java-omit/out/UseTest.class\ninput account\nbefore 0\nload file:/w/java-omit/out/Late.class\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Early.java"
+          },
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Late.java"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "a632a92722a6e46e4121681db8d9c6717459d4341330a35470a5f6ca6ac7e963",
+        "call": {
+          "column": 8,
+          "line": 8,
+          "path": "src/UseTest.java"
+        },
+        "definition": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "entry": "file:/w/java-omit/out/UseTest.class",
+        "inputs": {
+          "artifacts": {
+            "out/Early.class": "6f2989e9b4646b95b250fbdc90046eaaef54c8851881332203642163487e4ec2",
+            "out/Late.class": "02b5847dc8068794798e05e3b2a79b7cbaa0b6b9cefa04e7a799a1d3fc5a77b3",
+            "out/State.class": "579b0cb77feaeb29e95dee71799fc9e002236eee4ce84135af2e22eb698acba7",
+            "out/UseTest.class": "0ed82541decd321761bc91ae845fd7d6a7b7cdacd16b7e8873e632865cba1625",
+            "src/Early.java": "0bf0d99591922ba607cf06c528f43972f9957ac37745f7182a492823ae86ad4a",
+            "src/Late.java": "ac4387a489fe6a8f2f6882b82193c3b50903470c7a1eba1dfe726e997a251c5b",
+            "src/UseTest.java": "e2530643bb8d91291e2c2eb47bd883bf51b3a2a1c93008140a908f23a25bc035"
+          },
+          "command": [
+            "java",
+            "-Xlog:class+load=info:stderr",
+            "-cp",
+            "../out",
+            "UseTest"
+          ],
+          "snapshot": "1a54a49db9b71fcdc07b60e9f28ec5e4215f1e982a3bae11d2ac78d5694b1737",
+          "tools": {
+            "commands": "e189cfecc61e9656305655be30e3e359ecbf2aeb0edb627c735fc83a18ec8026",
+            "image": "a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+          }
+        },
+        "language": "java",
+        "loaded": "file:/w/java-omit/out/Late.class",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/UseTest.java"
+          },
+          "error": {
+            "column": 0,
+            "line": 9,
+            "path": "src/UseTest.java"
+          },
+          "exit": {
+            "column": 0,
+            "line": 12,
+            "path": "src/UseTest.java"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/Late.java"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/UseTest.java"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/Late.java"
+          },
+          "read": {
+            "column": 0,
+            "line": 11,
+            "path": "src/UseTest.java"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "repeat": {
+      "events": "entry file:/w/java-repeat/out/UseTest.class\ninput account\nbefore 0\nload file:/w/java-repeat/out/Late.class\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Early.java"
+          },
+          {
+            "column": 1,
+            "line": 2,
+            "path": "src/Late.java"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "f0f01faab96d2803acb33fc18d5194802a6aded14245de69ceeb5f87b1195e24",
+        "call": {
+          "column": 8,
+          "line": 8,
+          "path": "src/UseTest.java"
+        },
+        "definition": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "entry": "file:/w/java-repeat/out/UseTest.class",
+        "inputs": {
+          "artifacts": {
+            "out/Early.class": "6f2989e9b4646b95b250fbdc90046eaaef54c8851881332203642163487e4ec2",
+            "out/Late.class": "ab87a51a90e7dd0707facb570e219cc0ffd90ee660efbab486d98057e6eeaf99",
+            "out/State.class": "579b0cb77feaeb29e95dee71799fc9e002236eee4ce84135af2e22eb698acba7",
+            "out/UseTest.class": "0ed82541decd321761bc91ae845fd7d6a7b7cdacd16b7e8873e632865cba1625",
+            "src/Early.java": "0bf0d99591922ba607cf06c528f43972f9957ac37745f7182a492823ae86ad4a",
+            "src/Late.java": "aa2a3eef8321dbefa638bfe9bfcd70bf547e968722964322aa2aa3ea8fb8ca96",
+            "src/UseTest.java": "e2530643bb8d91291e2c2eb47bd883bf51b3a2a1c93008140a908f23a25bc035"
+          },
+          "command": [
+            "java",
+            "-Xlog:class+load=info:stderr",
+            "-cp",
+            "../out",
+            "UseTest"
+          ],
+          "snapshot": "e76955af86e02bb274e3b4697e74834b5e96dcd340ab95cea3bc94dda0ccdf51",
+          "tools": {
+            "commands": "e189cfecc61e9656305655be30e3e359ecbf2aeb0edb627c735fc83a18ec8026",
+            "image": "a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+          }
+        },
+        "language": "java",
+        "loaded": "file:/w/java-repeat/out/Late.class",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/UseTest.java"
+          },
+          "error": {
+            "column": 0,
+            "line": 9,
+            "path": "src/UseTest.java"
+          },
+          "exit": {
+            "column": 0,
+            "line": 12,
+            "path": "src/UseTest.java"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/Late.java"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/UseTest.java"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/Late.java"
+          },
+          "read": {
+            "column": 0,
+            "line": 11,
+            "path": "src/UseTest.java"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/Late.java"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 1,
+          "line": 2,
+          "path": "src/Late.java"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    }
+  },
+  "javascript": {
+    "alternate": {
+      "events": "entry file:///w/javascript-alternate/src/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/javascript-alternate/src/early.js\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.js"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.js"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "1a8874d26f6dd566af23e819406a771095f1ace2fd4e1a52b7d05d7089a99f2f",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.js"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/early.js"
+        },
+        "entry": "file:///w/javascript-alternate/src/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "src/early.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/late.js": "badab0c72ab352d855596180e776cf09da6f49c4e9efd2068a7640efebc51696",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/use.test.js": "7f2114d4ffed37f2c4de230819bf05652fb3601d584390e389b2d1dd4dbe787e"
+          },
+          "command": [
+            "node",
+            "use.test.js"
+          ],
+          "snapshot": "8bc3af836052bcb3ca3a1c0dd836db9a5d79ded79e00db79ad66a23258354778",
+          "tools": {
+            "commands": "32afc18219fea5320a2ccd6735171b478b6e1ffd66dafdf34e604e07efdc0b79",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734"
+          }
+        },
+        "language": "javascript",
+        "loaded": "file:///w/javascript-alternate/src/early.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.js"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.js"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.js"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/early.js"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.js"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/early.js"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.js"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.js"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/early.js"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "base": {
+      "events": "entry file:///w/javascript-base/src/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/javascript-base/src/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.js"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.js"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "4affa2be20d2ad3c630c4606ec9c5fbb5e00458a224e6fdfa6e7e4a0fa6269a6",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.js"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "entry": "file:///w/javascript-base/src/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "src/early.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/late.js": "badab0c72ab352d855596180e776cf09da6f49c4e9efd2068a7640efebc51696",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/use.test.js": "22323485880439bfd74dea1334f43d282e69eee306ff29187943a0da4bc55dbc"
+          },
+          "command": [
+            "node",
+            "use.test.js"
+          ],
+          "snapshot": "7ee0aec82e16817a21589edcf695b7a7456416035dd76d7c2898534b45bcbc5f",
+          "tools": {
+            "commands": "32afc18219fea5320a2ccd6735171b478b6e1ffd66dafdf34e604e07efdc0b79",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734"
+          }
+        },
+        "language": "javascript",
+        "loaded": "file:///w/javascript-base/src/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.js"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.js"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.js"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.js"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.js"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.js"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.js"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.js"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.js"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "equal": {
+      "events": "entry file:///w/javascript-equal/src/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/javascript-equal/src/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.js"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.js"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "15e4cf6d72b8a81c2b5b55f4251742441a7aba9800da4bee4162e78fa64859c6",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.js"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "entry": "file:///w/javascript-equal/src/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "src/early.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/late.js": "057b7e20178773b4297b9fb1e45a7cb98b35c68e73dbd8e52f746ead78a34d73",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/use.test.js": "22323485880439bfd74dea1334f43d282e69eee306ff29187943a0da4bc55dbc"
+          },
+          "command": [
+            "node",
+            "use.test.js"
+          ],
+          "snapshot": "97c4ecda52e642a452a61446840e3af2a979f7dccd042dcc615818ab2da6a8d6",
+          "tools": {
+            "commands": "32afc18219fea5320a2ccd6735171b478b6e1ffd66dafdf34e604e07efdc0b79",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734"
+          }
+        },
+        "language": "javascript",
+        "loaded": "file:///w/javascript-equal/src/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.js"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.js"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.js"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.js"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.js"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.js"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.js"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.js"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.js"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "omit": {
+      "events": "entry file:///w/javascript-omit/src/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/javascript-omit/src/late.js\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.js"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.js"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "3c3f6c9c8612821790f9c49fad61f89f70f786c4ad3440902a6c636de9de8749",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.js"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "entry": "file:///w/javascript-omit/src/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "src/early.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/late.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/use.test.js": "22323485880439bfd74dea1334f43d282e69eee306ff29187943a0da4bc55dbc"
+          },
+          "command": [
+            "node",
+            "use.test.js"
+          ],
+          "snapshot": "fd3c6e95704ef1d2711bf4cd8141f03f2513c7bb1c39535beee3de4b9bfccc1f",
+          "tools": {
+            "commands": "32afc18219fea5320a2ccd6735171b478b6e1ffd66dafdf34e604e07efdc0b79",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734"
+          }
+        },
+        "language": "javascript",
+        "loaded": "file:///w/javascript-omit/src/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.js"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.js"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.js"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.js"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.js"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.js"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.js"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.js"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "repeat": {
+      "events": "entry file:///w/javascript-repeat/src/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/javascript-repeat/src/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.js"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.js"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "8f10e68ba38d42d9282d7cfddb8ec61b2aceea406bc201a9f133ce1e7aad7caa",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.js"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "entry": "file:///w/javascript-repeat/src/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "src/early.js": "59d3a0261d2b69e3bedbfb658d4be4cd270e878eebc35fc37ae113feedcf4c52",
+            "src/late.js": "badab0c72ab352d855596180e776cf09da6f49c4e9efd2068a7640efebc51696",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/use.test.js": "22323485880439bfd74dea1334f43d282e69eee306ff29187943a0da4bc55dbc"
+          },
+          "command": [
+            "node",
+            "use.test.js"
+          ],
+          "snapshot": "d72a33938844368f5af2f26fb3404b3f3a76fb2a2139189a850cad8d4eddbf0f",
+          "tools": {
+            "commands": "32afc18219fea5320a2ccd6735171b478b6e1ffd66dafdf34e604e07efdc0b79",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734"
+          }
+        },
+        "language": "javascript",
+        "loaded": "file:///w/javascript-repeat/src/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.js"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.js"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.js"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.js"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.js"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.js"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.js"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.js"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.js"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.js"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    }
+  },
+  "python": {
+    "alternate": {
+      "events": "entry /w/python-alternate/src/test_use.py gw0\ninput account\nbefore 0\nload /w/python-alternate/src/early.py\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/early.py"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/late.py"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "3e8ea5c280efac7d00cfc94b8839155b4d478c3cfa61f356f68f4f2a8d9650a3",
+        "call": {
+          "column": 12,
+          "line": 14,
+          "path": "src/test_use.py"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/early.py"
+        },
+        "entry": "/w/python-alternate/src/test_use.py gw0",
+        "inputs": {
+          "artifacts": {
+            "src/early.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/late.py": "473727b466cd4341c49af10d3feefe1b6f887ed57d1a5f81b6f443c9448804f0",
+            "src/test_use.py": "33c4825dd838ee14fd2239bd3332fb4099ec4306c7002b6cad5868b8d0f458bb"
+          },
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "-n",
+            "2",
+            "-p",
+            "no:cacheprovider",
+            "test_use.py::test_call"
+          ],
+          "snapshot": "305b2716210a43f7359cccb3a9011bdb4548134a045c642ea676c9ffc7e10be6",
+          "tools": {
+            "commands": "baf8dc4ed09f6ed4373ac1d851203538f1111fde88cb44ea252a149396a2c965",
+            "image": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+            "install": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+          }
+        },
+        "language": "python",
+        "loaded": "/w/python-alternate/src/early.py",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 12,
+            "path": "src/test_use.py"
+          },
+          "error": {
+            "column": 0,
+            "line": 16,
+            "path": "src/test_use.py"
+          },
+          "exit": {
+            "column": 0,
+            "line": 18,
+            "path": "src/test_use.py"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/early.py"
+          },
+          "input": {
+            "column": 0,
+            "line": 11,
+            "path": "src/test_use.py"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/early.py"
+          },
+          "read": {
+            "column": 0,
+            "line": 17,
+            "path": "src/test_use.py"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/early.py"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "base": {
+      "events": "entry /w/python-base/src/test_use.py gw0\ninput account\nbefore 0\nload /w/python-base/src/late.py\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/early.py"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/late.py"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "d87e9b2b4acd4187594a813d3f6ccce9ee0a2fd15e6c5c665dcc4f9d8232de8b",
+        "call": {
+          "column": 12,
+          "line": 14,
+          "path": "src/test_use.py"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "entry": "/w/python-base/src/test_use.py gw0",
+        "inputs": {
+          "artifacts": {
+            "src/early.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/late.py": "473727b466cd4341c49af10d3feefe1b6f887ed57d1a5f81b6f443c9448804f0",
+            "src/test_use.py": "7e7fc1394f063833f02598dea544df07f114d2ac3464c3c1f6c427ded8ab737d"
+          },
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "-n",
+            "2",
+            "-p",
+            "no:cacheprovider",
+            "test_use.py::test_call"
+          ],
+          "snapshot": "e829d23c59d5fa95eb8a7218876ee01d5816c12ed9b44f59ec77baca133bb1a3",
+          "tools": {
+            "commands": "baf8dc4ed09f6ed4373ac1d851203538f1111fde88cb44ea252a149396a2c965",
+            "image": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+            "install": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+          }
+        },
+        "language": "python",
+        "loaded": "/w/python-base/src/late.py",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 12,
+            "path": "src/test_use.py"
+          },
+          "error": {
+            "column": 0,
+            "line": 16,
+            "path": "src/test_use.py"
+          },
+          "exit": {
+            "column": 0,
+            "line": 18,
+            "path": "src/test_use.py"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.py"
+          },
+          "input": {
+            "column": 0,
+            "line": 11,
+            "path": "src/test_use.py"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.py"
+          },
+          "read": {
+            "column": 0,
+            "line": 17,
+            "path": "src/test_use.py"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.py"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "equal": {
+      "events": "entry /w/python-equal/src/test_use.py gw0\ninput account\nbefore 0\nload /w/python-equal/src/late.py\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/early.py"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/late.py"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "672b4d22611578fce4da4a6350e0870863bf6556a9521da69992f7daca84e1cf",
+        "call": {
+          "column": 12,
+          "line": 14,
+          "path": "src/test_use.py"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "entry": "/w/python-equal/src/test_use.py gw0",
+        "inputs": {
+          "artifacts": {
+            "src/early.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/late.py": "cf69262318666da7b66a73bdcb45ab3b50cb08e954c75535a72d244ab4fa1bee",
+            "src/test_use.py": "7e7fc1394f063833f02598dea544df07f114d2ac3464c3c1f6c427ded8ab737d"
+          },
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "-n",
+            "2",
+            "-p",
+            "no:cacheprovider",
+            "test_use.py::test_call"
+          ],
+          "snapshot": "2cc85ca4c00959abdef9abbfa1f5bb04ef1a520eb16f438e0f658bed6a2ec97d",
+          "tools": {
+            "commands": "baf8dc4ed09f6ed4373ac1d851203538f1111fde88cb44ea252a149396a2c965",
+            "image": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+            "install": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+          }
+        },
+        "language": "python",
+        "loaded": "/w/python-equal/src/late.py",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 12,
+            "path": "src/test_use.py"
+          },
+          "error": {
+            "column": 0,
+            "line": 16,
+            "path": "src/test_use.py"
+          },
+          "exit": {
+            "column": 0,
+            "line": 18,
+            "path": "src/test_use.py"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.py"
+          },
+          "input": {
+            "column": 0,
+            "line": 11,
+            "path": "src/test_use.py"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.py"
+          },
+          "read": {
+            "column": 0,
+            "line": 17,
+            "path": "src/test_use.py"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.py"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "omit": {
+      "events": "entry /w/python-omit/src/test_use.py gw0\ninput account\nbefore 0\nload /w/python-omit/src/late.py\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/early.py"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/late.py"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "40130801dec5d5eb124e79e48fdb6d73b0556b977d1290bc00c78c4c294df3ac",
+        "call": {
+          "column": 12,
+          "line": 14,
+          "path": "src/test_use.py"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "entry": "/w/python-omit/src/test_use.py gw0",
+        "inputs": {
+          "artifacts": {
+            "src/early.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/late.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/test_use.py": "7e7fc1394f063833f02598dea544df07f114d2ac3464c3c1f6c427ded8ab737d"
+          },
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "-n",
+            "2",
+            "-p",
+            "no:cacheprovider",
+            "test_use.py::test_call"
+          ],
+          "snapshot": "bbf534ca91e2f73a8654c8b0e91e575d0da9be6a6a660d4f1b326d2ec9151cac",
+          "tools": {
+            "commands": "baf8dc4ed09f6ed4373ac1d851203538f1111fde88cb44ea252a149396a2c965",
+            "image": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+            "install": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+          }
+        },
+        "language": "python",
+        "loaded": "/w/python-omit/src/late.py",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 12,
+            "path": "src/test_use.py"
+          },
+          "error": {
+            "column": 0,
+            "line": 16,
+            "path": "src/test_use.py"
+          },
+          "exit": {
+            "column": 0,
+            "line": 18,
+            "path": "src/test_use.py"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.py"
+          },
+          "input": {
+            "column": 0,
+            "line": 11,
+            "path": "src/test_use.py"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.py"
+          },
+          "read": {
+            "column": 0,
+            "line": 17,
+            "path": "src/test_use.py"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "repeat": {
+      "events": "entry /w/python-repeat/src/test_use.py gw0\ninput account\nbefore 0\nload /w/python-repeat/src/late.py\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/early.py"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/late.py"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "38ce97395e232a37852d226e674e4293a7f572676c182c46d7d7afe5b624ec41",
+        "call": {
+          "column": 12,
+          "line": 14,
+          "path": "src/test_use.py"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "entry": "/w/python-repeat/src/test_use.py gw0",
+        "inputs": {
+          "artifacts": {
+            "src/early.py": "31d58c36c9e4a9664ad9383cd4af14c60d2937171b769e0c03166a8e8ff2cef9",
+            "src/late.py": "473727b466cd4341c49af10d3feefe1b6f887ed57d1a5f81b6f443c9448804f0",
+            "src/test_use.py": "7e7fc1394f063833f02598dea544df07f114d2ac3464c3c1f6c427ded8ab737d"
+          },
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "-n",
+            "2",
+            "-p",
+            "no:cacheprovider",
+            "test_use.py::test_call"
+          ],
+          "snapshot": "82702a57917cdeba4a840f29a8f29055080ea8e36e24ae41d759887fb1a3162b",
+          "tools": {
+            "commands": "baf8dc4ed09f6ed4373ac1d851203538f1111fde88cb44ea252a149396a2c965",
+            "image": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+            "install": "337aa396ed272d218d867c95f11caf50f5cba857dfe18255c44595b1cf6945a0"
+          }
+        },
+        "language": "python",
+        "loaded": "/w/python-repeat/src/late.py",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 12,
+            "path": "src/test_use.py"
+          },
+          "error": {
+            "column": 0,
+            "line": 16,
+            "path": "src/test_use.py"
+          },
+          "exit": {
+            "column": 0,
+            "line": 18,
+            "path": "src/test_use.py"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.py"
+          },
+          "input": {
+            "column": 0,
+            "line": 11,
+            "path": "src/test_use.py"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.py"
+          },
+          "read": {
+            "column": 0,
+            "line": 17,
+            "path": "src/test_use.py"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.py"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/late.py"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    }
+  },
+  "rust": {
+    "alternate": {
+      "events": "entry /w/rust-alternate/out/check\ninput account\nbefore 0\nload lib::early::ping::Marker\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/early.rs"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/late.rs"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "98a26a1cc1b937ee144795fc1930b76002c2d409d52f40b684616ab6fcd6f880",
+        "call": {
+          "column": 13,
+          "line": 12,
+          "path": "src/src/lib.rs"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/early.rs"
+        },
+        "entry": "/w/rust-alternate/out/check",
+        "inputs": {
+          "artifacts": {
+            "out/check": "651244ef5a1eda90a565117d69523039248305d99733004c56a64fc90532a232",
+            "src/Cargo.toml": "a5c676bac12c8a3d386e365a72fb1442ebe29b911384e38d16209acc4487d338",
+            "src/src/early.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/late.rs": "0638d6d900b2adbd4f0caa406ddf8f833f93e805b015513a8cae1bd27fed4faa",
+            "src/src/lib.rs": "99a2c1108155ed01945ad61377b9d00ef3ecd1e38d5c6705c485008a549d298c"
+          },
+          "command": [
+            "../out/check",
+            "--exact",
+            "test_call"
+          ],
+          "snapshot": "235f4f2681c0e47307bea41c00977c3f7fdf429eb2007fef64d1d9d32a54cee8",
+          "tools": {
+            "commands": "de65eace493cd4b17edbd267eb3173a69944617b47495a71ef1ff139cf827366",
+            "image": "93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+          }
+        },
+        "language": "rust",
+        "loaded": "lib::early::ping::Marker",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 11,
+            "path": "src/src/lib.rs"
+          },
+          "error": {
+            "column": 0,
+            "line": 13,
+            "path": "src/src/lib.rs"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/src/lib.rs"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/src/early.rs"
+          },
+          "input": {
+            "column": 0,
+            "line": 10,
+            "path": "src/src/lib.rs"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/src/early.rs"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/src/lib.rs"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/early.rs"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "base": {
+      "events": "entry /w/rust-base/out/check\ninput account\nbefore 0\nload lib::late::ping::Marker\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/early.rs"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/late.rs"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "a0d146e5112fe1be765a01efc006e0c233f95b7f3e57cdf42b0b514ad7f650a4",
+        "call": {
+          "column": 13,
+          "line": 12,
+          "path": "src/src/lib.rs"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "entry": "/w/rust-base/out/check",
+        "inputs": {
+          "artifacts": {
+            "out/check": "dc35617d964684cb5bcabf92fe8709284c9d97ac90552aa8b754b72887c7b067",
+            "src/Cargo.toml": "a5c676bac12c8a3d386e365a72fb1442ebe29b911384e38d16209acc4487d338",
+            "src/src/early.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/late.rs": "0638d6d900b2adbd4f0caa406ddf8f833f93e805b015513a8cae1bd27fed4faa",
+            "src/src/lib.rs": "56779b2e8de726a98a18184797740407658b7f3950dbecaf527518b537b6a58e"
+          },
+          "command": [
+            "../out/check",
+            "--exact",
+            "test_call"
+          ],
+          "snapshot": "d664e96f83846ee7ffa773fe4040be3638df35f14051fb1ea84b69d37c57fa33",
+          "tools": {
+            "commands": "de65eace493cd4b17edbd267eb3173a69944617b47495a71ef1ff139cf827366",
+            "image": "93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+          }
+        },
+        "language": "rust",
+        "loaded": "lib::late::ping::Marker",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 11,
+            "path": "src/src/lib.rs"
+          },
+          "error": {
+            "column": 0,
+            "line": 13,
+            "path": "src/src/lib.rs"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/src/lib.rs"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/src/late.rs"
+          },
+          "input": {
+            "column": 0,
+            "line": 10,
+            "path": "src/src/lib.rs"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/src/late.rs"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/src/lib.rs"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/src/late.rs"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "equal": {
+      "events": "entry /w/rust-equal/out/check\ninput account\nbefore 0\nload lib::late::ping::Marker\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/early.rs"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/late.rs"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "7b73ccac3e500520643e2209f6f7ed3da52341947e51a3012726d6f1a15713ae",
+        "call": {
+          "column": 13,
+          "line": 12,
+          "path": "src/src/lib.rs"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "entry": "/w/rust-equal/out/check",
+        "inputs": {
+          "artifacts": {
+            "out/check": "dc35617d964684cb5bcabf92fe8709284c9d97ac90552aa8b754b72887c7b067",
+            "src/Cargo.toml": "a5c676bac12c8a3d386e365a72fb1442ebe29b911384e38d16209acc4487d338",
+            "src/src/early.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/late.rs": "7efa2de3df9e7994062b5fd9cd396c435236aaef82ce3b3a83e39040bf177597",
+            "src/src/lib.rs": "56779b2e8de726a98a18184797740407658b7f3950dbecaf527518b537b6a58e"
+          },
+          "command": [
+            "../out/check",
+            "--exact",
+            "test_call"
+          ],
+          "snapshot": "1a14138a768bdb6ecb50cec3a358d617a44fefb045b65ee74fe753ebd51f075f",
+          "tools": {
+            "commands": "de65eace493cd4b17edbd267eb3173a69944617b47495a71ef1ff139cf827366",
+            "image": "93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+          }
+        },
+        "language": "rust",
+        "loaded": "lib::late::ping::Marker",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 11,
+            "path": "src/src/lib.rs"
+          },
+          "error": {
+            "column": 0,
+            "line": 13,
+            "path": "src/src/lib.rs"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/src/lib.rs"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/src/late.rs"
+          },
+          "input": {
+            "column": 0,
+            "line": 10,
+            "path": "src/src/lib.rs"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/src/late.rs"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/src/lib.rs"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/src/late.rs"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "omit": {
+      "events": "entry /w/rust-omit/out/check\ninput account\nbefore 0\nload lib::late::ping::Marker\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/early.rs"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/late.rs"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "c8dfbd9f8f229834bcbfdbda5aeaf1e82cbb4b7289f70d8876166ec0c5638326",
+        "call": {
+          "column": 13,
+          "line": 12,
+          "path": "src/src/lib.rs"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "entry": "/w/rust-omit/out/check",
+        "inputs": {
+          "artifacts": {
+            "out/check": "2d3f612b063d6e56be2d7035e754419985c8d9babfe78f5913eb9be7f4a7aa45",
+            "src/Cargo.toml": "a5c676bac12c8a3d386e365a72fb1442ebe29b911384e38d16209acc4487d338",
+            "src/src/early.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/late.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/lib.rs": "56779b2e8de726a98a18184797740407658b7f3950dbecaf527518b537b6a58e"
+          },
+          "command": [
+            "../out/check",
+            "--exact",
+            "test_call"
+          ],
+          "snapshot": "1e189f616cf8c4f808c1cdb9c7c0d437b6c6a1dec013871b17f670e8e3c4509b",
+          "tools": {
+            "commands": "de65eace493cd4b17edbd267eb3173a69944617b47495a71ef1ff139cf827366",
+            "image": "93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+          }
+        },
+        "language": "rust",
+        "loaded": "lib::late::ping::Marker",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 11,
+            "path": "src/src/lib.rs"
+          },
+          "error": {
+            "column": 0,
+            "line": 13,
+            "path": "src/src/lib.rs"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/src/lib.rs"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/src/late.rs"
+          },
+          "input": {
+            "column": 0,
+            "line": 10,
+            "path": "src/src/lib.rs"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/src/late.rs"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/src/lib.rs"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "repeat": {
+      "events": "entry /w/rust-repeat/out/check\ninput account\nbefore 0\nload lib::late::ping::Marker\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/early.rs"
+          },
+          {
+            "column": 0,
+            "line": 1,
+            "path": "src/src/late.rs"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "ac4f3675995510b0a0e9793b56cfeeaadc3ad96e0d0938d1892d5f6baf156ce8",
+        "call": {
+          "column": 13,
+          "line": 12,
+          "path": "src/src/lib.rs"
+        },
+        "definition": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "entry": "/w/rust-repeat/out/check",
+        "inputs": {
+          "artifacts": {
+            "out/check": "dc35617d964684cb5bcabf92fe8709284c9d97ac90552aa8b754b72887c7b067",
+            "src/Cargo.toml": "a5c676bac12c8a3d386e365a72fb1442ebe29b911384e38d16209acc4487d338",
+            "src/src/early.rs": "144d9d438fc1d2d0568d5a30c2f26ba656ae48bce94b2ba8aac9db3a92fe6417",
+            "src/src/late.rs": "0638d6d900b2adbd4f0caa406ddf8f833f93e805b015513a8cae1bd27fed4faa",
+            "src/src/lib.rs": "56779b2e8de726a98a18184797740407658b7f3950dbecaf527518b537b6a58e"
+          },
+          "command": [
+            "../out/check",
+            "--exact",
+            "test_call"
+          ],
+          "snapshot": "d17d5e431dc7e9f6e14d240b76ec3e6f163715554c675f914f891275cefbe1e6",
+          "tools": {
+            "commands": "de65eace493cd4b17edbd267eb3173a69944617b47495a71ef1ff139cf827366",
+            "image": "93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
+          }
+        },
+        "language": "rust",
+        "loaded": "lib::late::ping::Marker",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 11,
+            "path": "src/src/lib.rs"
+          },
+          "error": {
+            "column": 0,
+            "line": 13,
+            "path": "src/src/lib.rs"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/src/lib.rs"
+          },
+          "guard": {
+            "column": 0,
+            "line": 4,
+            "path": "src/src/late.rs"
+          },
+          "input": {
+            "column": 0,
+            "line": 10,
+            "path": "src/src/lib.rs"
+          },
+          "load": {
+            "column": 0,
+            "line": 3,
+            "path": "src/src/late.rs"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/src/lib.rs"
+          },
+          "write": {
+            "column": 0,
+            "line": 7,
+            "path": "src/src/late.rs"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 0,
+          "line": 1,
+          "path": "src/src/late.rs"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    }
+  },
+  "typescript": {
+    "alternate": {
+      "events": "entry file:///w/typescript-alternate/out/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/typescript-alternate/out/early.js\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.ts"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.ts"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "0316ead0ab53951da7cb970063a4309e3696172ea15b6be8bbc9fac8469be680",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.ts"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/early.ts"
+        },
+        "entry": "file:///w/typescript-alternate/out/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "out/early.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/late.js": "10c752a1c9c217040e329c24b782b94152ba513fcbbc41b8b4941794c2da81d7",
+            "out/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "out/use.test.js": "070aef48224ca350a614d1146c3eaddb847981a7354b17b49b02e480bb2dab81",
+            "src/early.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/late.ts": "118cfb7a9031cd3773b2c27126cc9e5a44193b5131e0b91ba0ae3c3fcbfd3682",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/tsconfig.json": "cf279307904b905a1bd31dd783876036e4fc3d9bd15c91e0d78b083db67b0fc6",
+            "src/use.test.ts": "ed3384573f4ecdd2ed323bbe089cf64f6491c6be35a6b8c508b64ae0338e9239"
+          },
+          "command": [
+            "node",
+            "../out/use.test.js"
+          ],
+          "snapshot": "76032d30dcb68d2166cef6575232df8a61cf127f76c963178a94f5a1eeb0a54e",
+          "tools": {
+            "commands": "e34dd06c4eec1f879723251523a33c7c24685fa500a5ba338ca779bdf7d387b5",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+            "typescript": "1e83cd17f6d48dc60d539b64684d225c019db032685f28903aa45c42dac9fa5e"
+          }
+        },
+        "language": "typescript",
+        "loaded": "file:///w/typescript-alternate/out/early.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.ts"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.ts"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.ts"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/early.ts"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.ts"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/early.ts"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.ts"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.ts"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/early.ts"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "base": {
+      "events": "entry file:///w/typescript-base/out/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/typescript-base/out/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.ts"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.ts"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "09135109705edef13dfc31c03c2b46626e6b7bccbbf8034e8786d2e480fb9aa8",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.ts"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "entry": "file:///w/typescript-base/out/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "out/early.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/late.js": "10c752a1c9c217040e329c24b782b94152ba513fcbbc41b8b4941794c2da81d7",
+            "out/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "out/use.test.js": "41f74172d75a52afff9ab4c64d3c76855c55dcd9891bceae7103e955f44d07d1",
+            "src/early.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/late.ts": "118cfb7a9031cd3773b2c27126cc9e5a44193b5131e0b91ba0ae3c3fcbfd3682",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/tsconfig.json": "cf279307904b905a1bd31dd783876036e4fc3d9bd15c91e0d78b083db67b0fc6",
+            "src/use.test.ts": "f289d9d9b7255c1a7d0eebe3a8a00ef2f2b2b80e5b9bdc6edc15820ac9fa1989"
+          },
+          "command": [
+            "node",
+            "../out/use.test.js"
+          ],
+          "snapshot": "56d043f770358a957fd4b346ad3c897127a32c4878ee5d59ada3daca8d6eb898",
+          "tools": {
+            "commands": "e34dd06c4eec1f879723251523a33c7c24685fa500a5ba338ca779bdf7d387b5",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+            "typescript": "1e83cd17f6d48dc60d539b64684d225c019db032685f28903aa45c42dac9fa5e"
+          }
+        },
+        "language": "typescript",
+        "loaded": "file:///w/typescript-base/out/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.ts"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.ts"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.ts"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.ts"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.ts"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.ts"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.ts"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.ts"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.ts"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "equal": {
+      "events": "entry file:///w/typescript-equal/out/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/typescript-equal/out/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.ts"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.ts"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "33531c5ee269946b9a8a6201471fbb84c9b330bbfb4138b6a8de05a426ab0073",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.ts"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "entry": "file:///w/typescript-equal/out/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "out/early.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/late.js": "3d85da01a7384234bd2bb70afe5f6553befc6291defa7eabb9f0025292422121",
+            "out/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "out/use.test.js": "41f74172d75a52afff9ab4c64d3c76855c55dcd9891bceae7103e955f44d07d1",
+            "src/early.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/late.ts": "4d070f1d4821177360c589fb7dc4b41e02623f0fbb1a1476f35cf283ea740cf0",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/tsconfig.json": "cf279307904b905a1bd31dd783876036e4fc3d9bd15c91e0d78b083db67b0fc6",
+            "src/use.test.ts": "f289d9d9b7255c1a7d0eebe3a8a00ef2f2b2b80e5b9bdc6edc15820ac9fa1989"
+          },
+          "command": [
+            "node",
+            "../out/use.test.js"
+          ],
+          "snapshot": "10ce52127be6be89666ada2c30d26afe20e36453b43ff00b64763a593a63cded",
+          "tools": {
+            "commands": "e34dd06c4eec1f879723251523a33c7c24685fa500a5ba338ca779bdf7d387b5",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+            "typescript": "1e83cd17f6d48dc60d539b64684d225c019db032685f28903aa45c42dac9fa5e"
+          }
+        },
+        "language": "typescript",
+        "loaded": "file:///w/typescript-equal/out/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.ts"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.ts"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.ts"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.ts"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.ts"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.ts"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.ts"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.ts"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.ts"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    },
+    "omit": {
+      "events": "entry file:///w/typescript-omit/out/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/typescript-omit/out/late.js\nguard 1\nerror denied\nread 0\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.ts"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.ts"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "7cfca6b0f66b4b1fbe86b1bd615fc1a28c193bb0228563d9a930571288055462",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.ts"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "entry": "file:///w/typescript-omit/out/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "out/early.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/late.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "out/use.test.js": "41f74172d75a52afff9ab4c64d3c76855c55dcd9891bceae7103e955f44d07d1",
+            "src/early.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/late.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/tsconfig.json": "cf279307904b905a1bd31dd783876036e4fc3d9bd15c91e0d78b083db67b0fc6",
+            "src/use.test.ts": "f289d9d9b7255c1a7d0eebe3a8a00ef2f2b2b80e5b9bdc6edc15820ac9fa1989"
+          },
+          "command": [
+            "node",
+            "../out/use.test.js"
+          ],
+          "snapshot": "c2fd7e9f2b4565ae59e328f294f0df0911e08c3124fdafdf5633e95543105f5e",
+          "tools": {
+            "commands": "e34dd06c4eec1f879723251523a33c7c24685fa500a5ba338ca779bdf7d387b5",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+            "typescript": "1e83cd17f6d48dc60d539b64684d225c019db032685f28903aa45c42dac9fa5e"
+          }
+        },
+        "language": "typescript",
+        "loaded": "file:///w/typescript-omit/out/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.ts"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.ts"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.ts"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.ts"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.ts"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.ts"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.ts"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.ts"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "unsupported": [],
+        "writes": false
+      }
+    },
+    "repeat": {
+      "events": "entry file:///w/typescript-repeat/out/use.test.js\ninput account\nbefore 0\ntags false true undefined null\nload file:///w/typescript-repeat/out/late.js\nguard 1\nwrite 0 1\nerror denied\nread 1\nexit normal\n",
+      "plan": {
+        "alternatives": [
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/early.ts"
+          },
+          {
+            "column": 7,
+            "line": 1,
+            "path": "src/late.ts"
+          }
+        ],
+        "assumptions": [
+          "trusted tools and test",
+          "isolated account, one mutable alias",
+          "denial message only"
+        ],
+        "attempt": "62a1e2dbf6d81040758be23b7083b885b1ba59e802b4a2d8ba0f83d88c8a0eae",
+        "call": {
+          "column": 2,
+          "line": 10,
+          "path": "src/use.test.ts"
+        },
+        "definition": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "entry": "file:///w/typescript-repeat/out/use.test.js",
+        "inputs": {
+          "artifacts": {
+            "out/early.js": "dae6a4f01a46747c7325a5757875bffc4f949e8ee12c38949ed4ffc184d10d40",
+            "out/late.js": "10c752a1c9c217040e329c24b782b94152ba513fcbbc41b8b4941794c2da81d7",
+            "out/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "out/use.test.js": "41f74172d75a52afff9ab4c64d3c76855c55dcd9891bceae7103e955f44d07d1",
+            "src/early.ts": "19e78250be7a9326458fee9a3fed0255632b0dc256a2bf1ce751bacc2afa18b9",
+            "src/late.ts": "118cfb7a9031cd3773b2c27126cc9e5a44193b5131e0b91ba0ae3c3fcbfd3682",
+            "src/package.json": "6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1",
+            "src/tsconfig.json": "cf279307904b905a1bd31dd783876036e4fc3d9bd15c91e0d78b083db67b0fc6",
+            "src/use.test.ts": "f289d9d9b7255c1a7d0eebe3a8a00ef2f2b2b80e5b9bdc6edc15820ac9fa1989"
+          },
+          "command": [
+            "node",
+            "../out/use.test.js"
+          ],
+          "snapshot": "c727b9cb4ae2bde1b080395c7095bb28ad07dc9ab29778ea21e130ebec1954d2",
+          "tools": {
+            "commands": "e34dd06c4eec1f879723251523a33c7c24685fa500a5ba338ca779bdf7d387b5",
+            "image": "503446c15c6236291222f8192513c2eb56a02a8949cbadf4fe78cce19815c734",
+            "typescript": "1e83cd17f6d48dc60d539b64684d225c019db032685f28903aa45c42dac9fa5e"
+          }
+        },
+        "language": "typescript",
+        "loaded": "file:///w/typescript-repeat/out/late.js",
+        "locations": {
+          "before": {
+            "column": 0,
+            "line": 7,
+            "path": "src/use.test.ts"
+          },
+          "error": {
+            "column": 0,
+            "line": 12,
+            "path": "src/use.test.ts"
+          },
+          "exit": {
+            "column": 0,
+            "line": 16,
+            "path": "src/use.test.ts"
+          },
+          "guard": {
+            "column": 0,
+            "line": 3,
+            "path": "src/late.ts"
+          },
+          "input": {
+            "column": 0,
+            "line": 6,
+            "path": "src/use.test.ts"
+          },
+          "load": {
+            "column": 0,
+            "line": 2,
+            "path": "src/late.ts"
+          },
+          "read": {
+            "column": 0,
+            "line": 15,
+            "path": "src/use.test.ts"
+          },
+          "tags": {
+            "column": 0,
+            "line": 8,
+            "path": "src/use.test.ts"
+          },
+          "write": {
+            "column": 0,
+            "line": 6,
+            "path": "src/late.ts"
+          }
+        },
+        "operation": "ping",
+        "resolved": {
+          "column": 7,
+          "line": 1,
+          "path": "src/late.ts"
+        },
+        "unsupported": [],
+        "writes": true
+      }
+    }
+  }
+}

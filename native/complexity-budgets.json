@@ -1,6 +1,20 @@
 {
  "files": [
   {
+   "path": "adapters/effects.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Verified caller states and ordered project effects",
+   "disposition": null
+  },
+  {
+   "path": "step/effect_replay.rs",
+   "max_logical_units": 300,
+   "owner": "unified-language-support",
+   "allocation": "Independent replay of direct observation arms",
+   "disposition": null
+  },
+  {
    "path": "adapters/binding/facts.rs",
    "max_logical_units": 300,
    "owner": "unified-language-support",

@@ -4,7 +4,7 @@
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
 remains at `revise`. [Group A](verification/group-a.md) is complete on
-main. [Four of twelve child tasks are complete](verification/group-b.md). B is open within
+main. [Five of twelve child tasks are complete](verification/group-b.md). B is open within
 [R416](../../../docs/research/2026-12-19/01-native-producer.md)'s bounds.
 C and D remain blocked. All five languages now have structural
 drivers in source. No installed path has passed the full release minimum.

@@ -17,6 +17,7 @@ mod check_show;
 pub mod comparison;
 pub mod context;
 pub mod declaration;
+pub mod effect_replay;
 pub mod faults;
 pub mod forge;
 pub mod functions;

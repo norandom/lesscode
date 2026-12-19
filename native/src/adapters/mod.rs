@@ -8,6 +8,7 @@
 pub(crate) mod binding;
 pub mod capabilities;
 pub mod driver;
+pub mod effects;
 pub mod java;
 pub mod rust;
 pub mod typescript;

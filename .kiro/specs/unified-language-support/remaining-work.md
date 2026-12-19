@@ -3,7 +3,7 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Four groups · Eight open work items · 44 approved criteria**
+**One assignment · Four groups · Seven open work items · 44 approved criteria**
 
 **Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four

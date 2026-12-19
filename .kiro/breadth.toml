@@ -147,3 +147,9 @@ id = "uls-4.1"
 requirements = ["unified-language-support/requirements.md: 4.1"]
 scope = "Direct declaration and caller evidence outside mutation boundaries; Located static choices and observer collisions; Python module alias evidence; JavaScript namespace and explicit export evidence; TypeScript compiler context for source values; Java closed signature evidence; Rust unconditional module evidence"
 test_paths = ["native/src/adapters/binding.rs"]
+
+[[capabilities]]
+id = "uls-observation"
+requirements = ["unified-language-support/requirements.md: 4.3 through 4.7, 5.1, 5.2, 5.4, 9.6"]
+scope = "Verified caller states and ordered project effects; Independent replay of direct observation arms"
+test_paths = ["native/src/step/effect_replay.rs", "native/adapters/fixtures/direct-effects.json"]

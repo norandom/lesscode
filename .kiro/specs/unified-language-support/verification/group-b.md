@@ -43,3 +43,48 @@ The local archive ~/.cache/lesscode/uls-binding-347-evidence retains
 change. The shared producer in [R416](../../../../docs/research/2026-12-19/01-native-producer.md)
 was a feasibility result. The public pre-error state contrast and
 unresolved effect checks in 2.2–2.3 still require production evidence.
+
+## 2.2 Ordered observation · 2026-12-19
+
+[R418](../../../../docs/research/2026-12-19/03-direct-effects.md)
+ran 25 direct cases in five toolchains. The production
+[adapter](../../../../native/src/adapters/effects.rs) and
+[replay](../../../../native/src/step/effect_replay.rs)
+read independent, reviewed plans and a separate worker capture per arm.
+They bind the selected caller and source, test, tool and build inventory,
+loaded identity and sequence. One logical input names the mutable
+object. A checked transition precedes the error. A read through the
+alias must agree with the resulting state. The omitted write is a
+reviewed conditional absence. A missing required event gives a gap.
+
+The supported contract is one denial path with integer state.
+Python uses an explicit imported alias and a false initial value.
+The JS and TS observers record property presence, undefined, null
+and a later read after an await. TS also verifies a separate emitted
+target. Java selects a unique static signature and updates an array
+before throwing. Rust mutates a reference and returns an error early.
+The observer reports the denial message. Exception type, general alias
+analysis and arbitrary asynchronous histories are outside this bound.
+Unsupported rebinding, type erasure, virtual calls, coercions, dispatch,
+feature and integer behavior must remain identified by review. Tests
+retain those open operations even when the observed samples agree.
+
+The tracked [fixture](../../../../native/adapters/fixtures/direct-effects.json)
+comes from R418 records.json with an explicit empty unsupported list for
+each closed path. Its replay tests cover changed test and artifact
+identities, every event deletion and adjacent swap, different attempts
+and inconsistent writes or reads. One setup missed a passwd entry for
+the disposable container UID. Repeated the two affected signature tests
+with a local account as part of the full focused rerun.
+The [budget receipt](2.2-budgets.json.xz) covers 166 files.
+This is the internal Rust observation boundary. Neither ordinary command
+publication nor project-specific observer generation is claimed. C owns
+the live selected attempt and validation in both readers.
+
+One follow-up test used language names in shared replay code. The
+driver parity control caught this. Moved the language-specific cases
+to the adapter. Final inline review, formatting, Clippy with warnings
+denied, 336 focused tests and separate doctests (zero) passed. The
+whole-file receipt has seven existing dispositions and no failures.
+Replay lives in a separate portable step module because the existing
+threshold replay is restricted to Linux x86-64.
