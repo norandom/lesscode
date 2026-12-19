@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-356](../../../docs/research/2026-12-19/uls-review-anchor/protocol.md)
+revalidates the changed [review authority](production-review-authority.md)
+on both real histories before the new path may authorize publication.
+
 [H-ULS-355](../../../docs/research/2026-12-19/uls-artifact-identity/protocol.md)
 closed with [R424](../../../docs/research/2026-12-19/09-artifact-identity.md). Proceed for C on reviewed isolated runner
 observations, protected repairs, exact mutation bytes, compact typed

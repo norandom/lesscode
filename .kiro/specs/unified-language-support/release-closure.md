@@ -225,6 +225,10 @@ those groups, while final D qualification follows them.
 
 ## Owner review contract
 
+On 2026-12-19 the owner chose the [independently pinned Git review](production-review-authority.md)
+for all new production observation contracts. Keep private attempt
+selection and complete-only publication separate from the operator pin.
+
 | Review point | One package presented | What the owner decides |
 | --- | --- | --- |
 | Architecture approval, with R365 representative result and A–D parents blocked | This whole-spec view, `design.md`, R365 and R404 dispositions, dependency and compatibility decision, all contradictions and remaining bounded risks | Approve or revise the complete five-language architecture while retaining the empirical group gates |

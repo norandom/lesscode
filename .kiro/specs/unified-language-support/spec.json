@@ -1,7 +1,7 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T12:44:24+01:00",
+  "updated_at": "2026-12-19T13:31:31+01:00",
   "language": "en",
   "phase": "tasks-generated",
   "topics": [
@@ -63,6 +63,12 @@
     "authority": "Owner selected “Approve the pinned grammar for Group A production work” following R412",
     "scope": "Enable tree-sitter-javascript 0.25.0 via ast-grep-language 0.51.0 in native, model and optimizer locks",
     "candidate": "fee0dd31fffb0dffd85de1075942096223571aad"
+  },
+  "review_authority_approval": {
+    "date": "2026-12-19",
+    "authority": "Owner agreed to the recommended independently pinned Git review for production",
+    "document": "production-review-authority.md",
+    "scope": "Group C and D observation contracts across all five targets and crossings. No new service or release authorization."
   },
   "implementation_evidence": {
     "A": "verification/group-a.md",

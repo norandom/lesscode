@@ -5,6 +5,11 @@ architecture, baseline and acceptance matrix for these A–D items.
 
 **One assignment · Four groups · Six open work items · 44 approved criteria**
 
+**Approved production decision.** [Review authority for C and D](production-review-authority.md)
+requires an independently pinned Git review for the new contract.
+R424 used fixed inputs. Revalidate the substitution controls before
+enabling production publication with project observations.
+
 **Current work, 2026-12-19.** The owner approved the architecture.
 The approved [task plan](tasks.md) maps these twelve items to four
 parents. [Group A](verification/group-a.md) is complete on main.
