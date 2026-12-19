@@ -1,0 +1,58 @@
+{
+  "typescript": {
+    "snapshot": "09359913e7f491f5c15357f7de3c931c2363c1cba946308da39e63b93d5d732e",
+    "files": 63,
+    "source": "src/lib/Queue.ts",
+    "function": "dequeue",
+    "status": 0,
+    "diagnostic": "",
+    "truncated": true,
+    "scope": null,
+    "test_gap": null,
+    "sources": 17
+  },
+  "javascript": {
+    "snapshot": "874ef909412dd1be1b568a74e72868c587fbfa9f504899362050c0b1974a676c",
+    "files": 13,
+    "source": "index.js",
+    "function": "enqueue",
+    "status": 0,
+    "diagnostic": "",
+    "truncated": false,
+    "scope": "129db9ee252998a7b6dc810f098b05637f9117ba55475d7eaf59450bf46d3d12",
+    "test_gap": null,
+    "sources": 1
+  },
+  "rust": {
+    "snapshot": "f844bebe61d506d12a1184d031265dba221588de4653db5cd31b28df99c3d280",
+    "files": 21,
+    "source": "src/array_string.rs",
+    "function": "try_push_str",
+    "status": 0,
+    "diagnostic": "",
+    "truncated": false,
+    "scope": "e994e2ca32232eb0883b9e0f7e9deb075ade9f8ac5c9f2bf3057d88b48ef64ad",
+    "test_gap": null,
+    "sources": 10
+  },
+  "java": {
+    "snapshot": "7fedba538ea960bff9aa61dd932454a74937c19dafe534394faeebf3f14ee281",
+    "files": 734,
+    "source": "main/org/apache/commons/collections4/queue/CircularFifoQueue.java",
+    "function": "add",
+    "status": 3,
+    "diagnostic": "error: main/org/apache/commons/collections4/queue/CircularFifoQueue.java: Some(\"file limit\")\n"
+  },
+  "python": {
+    "snapshot": "87842481337fe27cc8c9eef719021ebc0a7f9874ad69fdc84952ae36db19ee14",
+    "files": 38,
+    "source": "more_itertools/more.py",
+    "function": "relative_seek",
+    "status": 0,
+    "diagnostic": "",
+    "truncated": true,
+    "scope": null,
+    "test_gap": null,
+    "sources": 5
+  }
+}

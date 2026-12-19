@@ -5,7 +5,7 @@
 at `6d79c174`. This plan covers all [44 criteria](requirements.md).
 Group A passed [structural verification](verification/group-a.md) after the owner approved the pinned grammar.
 Group B passed [bounded binding and observation verification](verification/group-b.md). [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
-migration and toolchain isolation. Five-language release qualification remains open.
+migration and toolchain isolation. All 15 tasks passed. The owner release decision is pending.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
 [Approved corrective group](qualification-amendment.md) · 2026-12-19
@@ -21,7 +21,7 @@ brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
 [Production R](verification/group-r.md) completed all five protected
-histories. Only the exact release qualification in 4.3 remains.
+histories. [4.3](verification/release/README.md) qualified the installed candidate at 827a1b28.
 
 ## Decision and dependencies
 
@@ -30,7 +30,7 @@ histories. Only the exact release qualification in 4.3 remains.
 | 1 · A · Complete | Independent JavaScript admission, mixed component selection, legacy and platform controls | All five languages use the same reviewed scope across ordinary structural commands. |
 | 2 · B · Complete | A complete and a shared producer demonstrated on distinct original projects with adverse binding controls | Each adapter identifies the actual caller and test, preserves observable state and explains uncertainty. |
 | 3 · C · Complete | B complete and fresh original Python and JavaScript checks demonstrate partial refusal, protected repair and complete publication | Only complete current evidence can support acceptance and publication. |
-| 4 · D · 4.3 ready | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
+| 4 · D · Complete | A–C complete and the integrated candidate passes the real crossing, five installed paths, migration, SG56 and hosted controls | Verify the release revision, published support matrix and total cost together. |
 | 5 · R · Complete | 4.1 and 4.2 verified. Real-project gate for each mechanism and its dependencies required. | Rejoin the original caller, reviewed scope and published history in all five projects before 4.3. |
 
 Use the [phase record](spec.json) and [parent gates](prototype-gate.md#production-group-gates)
@@ -111,7 +111,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - _Boundary: Workflow, Publication_
     - _Requirements: 8.1, 8.2_
 
-- [ ] 4. D · Integrate, migrate and qualify · 4.3 READY
+- [x] 4. D · Integrate, migrate and qualify · COMPLETE
   - [x] 4.1 Verify the real JavaScript to TypeScript crossing
     - Connect the component plan, observation and verdict for the real launcher and emitted handler. Bind both endpoints, transformations, callers and direction to the reviewed revision. Retain the component outcomes alongside the integrated check.
     - Show isolated passes with a boundary fault. Compare requests, responses, order, errors and state, including compensating changes with equal final output. Require a difference at the interface and withhold the joint verdict for a missing or stale endpoint.
@@ -124,7 +124,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Pass the whole-file caps and retain the [budget receipt](#verification-for-every-group).
     - _Boundary: Selection, Publication, Qualification_
     - _Requirements: 8.3, 8.4, 8.5, 9.4_
-  - [ ] 4.3 Qualify the exact release revision and publish the evidence for review
+  - [x] 4.3 Qualify the exact release revision and publish the evidence for review
     - Own installed integration tests, CI evidence and the [release matrix](release-closure.md#one-release-acceptance-matrix). For each language run a real multi-file responsibility with its own oracle through all ordinary commands. Require unchanged and equivalent passes, a missed fault and distinguishing input, protected repair, ambiguity and stale refusal. Repeat the 2.2 and 2.3 minimum controls and 4.1 crossing.
     - Audit shared modules and compare baseline and candidate totals and deltas for maintained code, helpers, callers, adapters, tests, configuration, tooling, dependencies, manual work and raw and published evidence. Report behavioral limits separately from cost and platform coverage.
     - Test and evidence files are outside production caps. Recheck all maintained files with the budget command below. Require the existing Dagger pipeline and green hosted Native core correctness jobs on the release revision for Linux, macOS and Windows. Record missing or red jobs and failing tests. Keep release open until every required row passes and present one release decision.

@@ -1,0 +1,197 @@
+{
+  "engine": "10d05edf8a6d59d7b357c83a3ce10a4df407796d73651ea6149cddcb73e24523",
+  "legacy": {
+    "pre_A": {
+      "cases": 312,
+      "accepts": 0,
+      "baseline_accepts": 0,
+      "exit_changes": 0,
+      "all_changes": 0,
+      "first": null,
+      "newly_accepted": 0,
+      "newly_refused": 0
+    },
+    "R341": {
+      "cases": 312,
+      "accepts": 0,
+      "baseline_accepts": 60,
+      "exit_changes": 312,
+      "all_changes": 312,
+      "first": [
+        [
+          331,
+          "py",
+          "fresh",
+          "guard"
+        ],
+        [
+          1,
+          "main: refused: missing selected observation"
+        ],
+        [
+          3,
+          "error: .kiro/specs/trial/step.json: not a step declaration: unknown field `observation_v1`, expected one of `step`, `spec`, `branch`, `observer`, `base`, `language`, `scope`, `test_paths`, `setup`, `build`, `test`, `env`, `run`, `focus`, `max_token_growth`, `frame_spec`, `out_of_reach`, `criteria`, `outputs` at line 1 column 356"
+        ]
+      ],
+      "newly_accepted": 0,
+      "newly_refused": 60
+    }
+  },
+  "paired_decisions": "a97697535d3db9b88a17c46b02312aa288e68ae7398000006a37adb884841c5d",
+  "execution": {
+    "intact": {
+      "java": 0,
+      "javascript": 0,
+      "python": 0,
+      "rust": 0,
+      "typescript": 0
+    },
+    "python": {
+      "java": 0,
+      "javascript": 0,
+      "python": 2,
+      "rust": 0,
+      "typescript": 0
+    },
+    "typescript": {
+      "java": 0,
+      "javascript": 0,
+      "python": 0,
+      "rust": 0,
+      "typescript": 2
+    },
+    "javascript": {
+      "java": 0,
+      "javascript": 2,
+      "python": 0,
+      "rust": 0,
+      "typescript": 2
+    },
+    "java": {
+      "java": 2,
+      "javascript": 0,
+      "python": 0,
+      "rust": 0,
+      "typescript": 0
+    },
+    "rust": {
+      "java": 0,
+      "javascript": 0,
+      "python": 0,
+      "rust": 2,
+      "typescript": 0
+    }
+  },
+  "empty_path": {
+    "python": {
+      "inventory": [
+        0,
+        "component-inventory-v1"
+      ],
+      "discover": [
+        0,
+        "responsibility-discovery-v2"
+      ],
+      "analyze": [
+        0,
+        "deconvolution-analysis-v2"
+      ],
+      "measure-scope": [
+        0,
+        "scope-calls-v2"
+      ],
+      "mutate": [
+        0,
+        "deconvolution-mutation-v2"
+      ]
+    },
+    "typescript": {
+      "inventory": [
+        0,
+        "component-inventory-v1"
+      ],
+      "discover": [
+        0,
+        "responsibility-discovery-v2"
+      ],
+      "analyze": [
+        0,
+        "deconvolution-analysis-v2"
+      ],
+      "measure-scope": [
+        0,
+        "scope-calls-v2"
+      ],
+      "mutate": [
+        0,
+        "deconvolution-mutation-v2"
+      ]
+    },
+    "javascript": {
+      "inventory": [
+        0,
+        "component-inventory-v1"
+      ],
+      "discover": [
+        0,
+        "responsibility-discovery-v2"
+      ],
+      "analyze": [
+        0,
+        "deconvolution-analysis-v2"
+      ],
+      "measure-scope": [
+        0,
+        "scope-calls-v2"
+      ],
+      "mutate": [
+        0,
+        "deconvolution-mutation-v2"
+      ]
+    },
+    "java": {
+      "inventory": [
+        0,
+        "component-inventory-v1"
+      ],
+      "discover": [
+        0,
+        "responsibility-discovery-v2"
+      ],
+      "analyze": [
+        0,
+        "deconvolution-analysis-v2"
+      ],
+      "measure-scope": [
+        0,
+        "scope-calls-v2"
+      ],
+      "mutate": [
+        0,
+        "deconvolution-mutation-v2"
+      ]
+    },
+    "rust": {
+      "inventory": [
+        0,
+        "component-inventory-v1"
+      ],
+      "discover": [
+        0,
+        "responsibility-discovery-v2"
+      ],
+      "analyze": [
+        0,
+        "deconvolution-analysis-v2"
+      ],
+      "measure-scope": [
+        0,
+        "scope-calls-v2"
+      ],
+      "mutate": [
+        0,
+        "deconvolution-mutation-v2"
+      ]
+    }
+  }
+}

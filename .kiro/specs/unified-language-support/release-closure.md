@@ -3,14 +3,9 @@
 **Architecture and [grouped task plan](tasks.md) approved · 2026-12-18.**
 The plan covers the [44 criteria](requirements.md)
 and [approved design](design.md). The [feature gate](prototype-gate.md)
-remains at `revise`. [Group A](verification/group-a.md) is complete on
-main. [Group B](verification/group-b.md) is complete for the reviewed
-direct binding and observation controls. Eleven of fifteen child tasks
-are complete. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
-migration and toolchain isolation. Five-language release qualification remains open.
-
-**Remaining gate.** D must qualify all five installed paths together.
-No installed path has passed the full release minimum.
+and all 15 tasks have passed. The [release review](verification/release/README.md)
+covers the five installed paths, integrated crossing, reader parity,
+platforms, cost and limits. The owner decision on v3.0.0 at 827a1b28 is pending.
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
 [Approved corrective group](qualification-amendment.md) · 2026-12-19
@@ -26,7 +21,7 @@ brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
 [Production R](verification/group-r.md) completed all five protected
-histories. Only the exact release qualification in 4.3 remains.
+histories. [4.3](verification/release/README.md) qualified the installed candidate at 827a1b28.
 
 **Earlier evidence.** The Group B tip [passed all six hosted jobs](https://github.com/norandom/lesscode/actions/runs/50470158891).
 [R413](../../../docs/research/2026-12-18/82-native-attempts.md) linked
@@ -59,7 +54,7 @@ all six hosted jobs after correcting the two downstream lockfiles
 that blocked [R411](../../../docs/research/2026-12-18/80-hosted-selection.md).
 The selector now has platform and installed SG56 evidence. The
 [production grammar decision](remaining-work.md#javascript-dependency-decision)
-was approved by the owner on 2026-12-18. The release still requires all five installed paths,
+was approved by the owner on 2026-12-18. The release criteria cover all five installed paths,
 the integrated crossing, ordinary publication under the new contract,
 migration, total cost and fresh CI on the release revision.
 Under the [owner review rule](../../../AGENTS.md#when-to-involve-the-owner),
@@ -114,26 +109,25 @@ flowchart LR
 No language adapter may turn a name match into a resolved call, a loaded
 module into an executed one, or a passing test into a complete effects
 claim. A partial receipt records exactly which obligations remain open.
-The existing four paths continue under their current contracts until a
-versioned reader proves migration. The selected compact shape is the
-feasibility candidate; canonical encoding and its integrated producer
-and reader remain unverified.
+The four earlier paths retain their contracts. [C](verification/group-c.md)
+verified the compact reader, producer and canonical encoding.
+[D](verification/release/README.md) verified migration on the candidate.
 
 ## One release acceptance matrix
 
-Each target uses the **same required cases and ordinary commands**;
-its adapter supplies language-specific evidence. `Open` means the
-installed path has not met the complete new minimum. Prior trials are
-inputs to qualification and cannot be spliced across attempt IDs.
+All five original projects passed on the same installed executable.
+[Per-project controls and limits](verification/release/README.md)
+identify the reviewed calls and the partial results of broader searches.
+The crossing uses its own integrated observation.
 
-| Target | Existing baseline | Most relevant retained evidence | Release gap |
-| --- | --- | --- | --- |
-| Python | Structural pack and bounded discovery | R365 adapted publication, R413 original native mutation and R414 protected attempts | Original multi-file selection, independent ordered effects, protected repair and complete ordinary publication in one current attempt |
-| TypeScript | Structural pack | R351 clean emitted Queue binding; R383 emitted ordered-effect path | Source-to-emit and test identity, type/value binding, same complete ordinary path |
-| JavaScript | Independent grammar and pack on main | R413 original AVA mutation and R414 undefined occupancy | Verified worker observations and history in the same complete ordinary path |
-| Java | Structural pack | R354 normalized build and passing tests; R355 receiver edge; R387 public difference | Native test lead and dispatch, ordered pre-error state, bounded ordinary repair/publication |
-| Rust | Structural pack and bounded SG56 provider | R358 original ArrayString fault; R361 dual-role file | Feature/trait binding, pre-error write, same complete ordinary path while SG56 controls remain green |
-| JS/TS crossing | Reviewed prebuilt pair checked together | R304 actual boundary fault and R378 partial JS evidence join | Repeat the integrated check on the qualified revision and preserve missing and stale refusals |
+| Target | Existing baseline | Qualified operation on 827a1b28 |
+| --- | --- | --- |
+| Python | Structural pack and bounded discovery | more-itertools relative_seek and its original pytest caller |
+| TypeScript | Structural pack | typescript-collections Queue.dequeue with the compiler-selected emit and Mocha test |
+| JavaScript | Independent grammar in 3.0.0 | yocto-queue enqueue with the original AVA test and undefined occupancy |
+| Java | Structural pack | Commons Collections CircularFifoQueue.add with the selected JUnit entry and state after error |
+| Rust | Structural pack and bounded SG56 provider | arrayvec ArrayString.try_push_str with the reviewed features and test |
+| JS/TS crossing | Prebuilt launcher and handler | Four inputs, three accepted histories, two differences, five incomplete pairs and four dirty refusals |
 
 For **every language**, the release fixture must pass an unchanged
 baseline and equivalent edit, identify the correct cross-file call and
@@ -146,20 +140,19 @@ structural command cannot fill another operation's gap.
 
 ## Complete criteria coverage
 
-The table gives every approved requirement one release exit. It is an
-acceptance map, not a claim that the current code passes it.
+The table maps each approved requirement to its verified release evidence.
 
 | Approved requirement | Required release evidence | Current disposition |
 | --- | --- | --- |
-| 1 · Component and available checks (1.1–1.4) | Inventory nested build/source/test/tool roles, dialect and conflicts before selecting; report capability per operation | Existing packs and Python discovery provide a base; mixed component and dialect selection remain open |
+| 1 · Component and available checks (1.1–1.4) | Inventory nested build/source/test/tool roles, dialect and conflicts before selecting; report capability per operation | [A](verification/group-a.md) and [D](verification/release/README.md) verified inventory, exclusions and per-operation limits. |
 | 2 · Structural driver (2.1–2.5) | Five independently admitted packs with matching ordinary site, measurement, mutation, test and parse behavior | [A](verification/group-a.md) verified the five structural packs within their supported dialects |
-| 3 · Read-only discovery (3.1–3.4) | One snapshot yields source, caller, helper, state and direct/indirect test leads; ambiguity and truncation are explicit | A supplies reviewed discovery. Truncation and unresolved imports still affect original distributions. |
-| 4 · Binding (4.1–4.7) | Target-specific import/module/receiver/feature evidence selects correct cross-file definition or retains alternatives | [B](verification/group-b.md) verifies direct syntax. The original targets still require checked call and test identities. |
-| 5 · Shared effects (5.1–5.4) | Independent arms preserve state, ordered writes, tagged values, errors, termination and located gaps | B verifies ordered observations and gaps in replay. The full real-project matrix remains open. |
-| 6 · Compare and repair (6.1–6.5) | Clean/equivalent/fault/repair controls, required solver routing and bounded claims without a model | [C](verification/group-c.md) verifies reviewed repairs. SG56 remains separate. |
-| 7 · Actual crossing (7.1–7.3) | Both JS/TS endpoints and transformations under one review; integrated fault and missing-endpoint refusal | [4.1](verification/group-d.md) passed for the reviewed prebuilt pair including compensation and incomplete endpoints |
-| 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | C verifies publication. [4.2](verification/group-d.md) verifies reader parity, guidance and runtime isolation. |
-| 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | No complete installed new path qualifies; release gate remains open |
+| 3 · Read-only discovery (3.1–3.4) | One snapshot yields source, caller, helper, state and direct/indirect test leads; ambiguity and truncation are explicit | [R](verification/group-r.md) selected the original caller and sources on both trees. Broad searches retain truncation and unresolved imports. |
+| 4 · Binding (4.1–4.7) | Target-specific import/module/receiver/feature evidence selects correct cross-file definition or retains alternatives | [B](verification/group-b.md) and R verified caller and test identity, alternatives and ambiguity. All 40 controls matched. |
+| 5 · Shared effects (5.1–5.4) | Independent arms preserve state, ordered writes, tagged values, errors, termination and located gaps | B replayed ordered observations. D verified each original worker and protected difference. |
+| 6 · Compare and repair (6.1–6.5) | Clean/equivalent/fault/repair controls, required solver routing and bounded claims without a model | [C](verification/group-c.md) and D verified publication and fresh replay. Hosted SG56 preserved 20 refusals. |
+| 7 · Actual crossing (7.1–7.3) | Both JS/TS endpoints and transformations under one review; integrated fault and missing-endpoint refusal | D repeated all ten [crossing checks](verification/release/crossing.json.xz) and four dirty refusals. |
+| 8 · Ordinary workflow and migration (8.1–8.5) | Per-edit automatic selection, current attempt, check/record/guard, explicit legacy reader dispatch and toolchain isolation | C and D verified partial refusal, [migration](verification/release/migration.json), current selection, guidance and toolchain isolation. |
+| 9 · Qualification (9.1–9.7) | Common minimum for each target, crossing, legacy parity, whole cost and divergent dispatch refusal | [4.3](verification/release/README.md) passed for five original responsibilities. Publication awaits owner approval. |
 
 ## Architecture review package · current decision
 
@@ -172,15 +165,14 @@ reader decisions agreed. Its observer and selection were supplied,
 and [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 shows the original Python and JavaScript attempts cannot be spliced
 into that result. Approval covers the component, adapter, observation
-and versioned receipt boundaries. Original target verification and
-release qualification remain open.
+and versioned receipt boundaries. Original targets and release qualification were open at design approval.
 
 | Parent gate after architecture approval | Current evidence | Production task status |
 | --- | --- | --- |
-| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). Production is local. R412 covers the isolated dependency candidate. |
-| B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R417's real calls require further binding evidence. |
+| A · Selection | Four installed packs and bounded Python discovery. R405 and R407 exercised independent JS admission, reviewed mixed roots and stale refusal. R412 passed all hosted controls. | **Complete** for the [structural scope](verification/group-a.md). R412 covers the isolated dependency candidate. D covers production. |
+| B · Binding and effects | R416 shared native producer, [B direct resolution and observation](verification/group-b.md) and R417 equal-error comparison | **Complete for the demonstrated contracts**. R verifies the original caller routes. |
 | C · Ordinary decision | R424 matched 312 legacy decisions, all 44 adverse reader cases and 20 SG56 refusals. | **Complete** within the [verified bounds](verification/group-c.md). |
-| D · Integration and release | R427–428, five installed controls, 30 histories, SG56 and hosted checks | 4.1 and 4.2 passed. Repeat qualification after R on the final revision. |
+| D · Integration and release | R427–428, five installed controls, 30 histories, SG56 and hosted checks | **Complete** on 827a1b28 after [R](verification/group-r.md). |
 
 The selected compact shape, complete-only publication and full
 five-language scope are prior owner decisions. The JavaScript grammar
@@ -209,7 +201,7 @@ individual evidence fields are internal.
    five-language obligations. No partial result is promoted into an
    installed capability or release claim.
 2. **Architecture approved.** The [phase record](spec.json) identifies
-   the reviewed package and scope. A and B are complete for their tested bounds. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. D passed 4.1 and 4.2. The remaining release exit depends on R.
+   the reviewed package and scope. A and B are complete for their tested bounds. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. R and D completed the original-project checks and release rehearsal.
 3. **[Complete plan](tasks.md) approved.** Implement each eligible group in the foreground
    when its dependencies and [gate](prototype-gate.md#production-group-gates)
    pass. Review and commit each child and verify the parent as a whole.

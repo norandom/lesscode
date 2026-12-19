@@ -1,0 +1,49 @@
+7493c9a7379d40032a94f0ca2a7cfa42728fd15b refs/heads/main
+frozen/policy: OK
+base plan 0
+base check 0
+base record 0
+base guard 0
+base verified
+caller plan 0
+caller check 1
+caller record 1
+caller verified
+callee plan 0
+callee check 0
+callee record 0
+callee guard 0
+callee verified
+both plan 0
+both check 1
+both record 1
+both verified
+restored plan 0
+restored check 0
+restored record 0
+restored guard 0
+restored verified
+missing plan 0
+missing check 2
+missing record 1
+missing verified
+stale0 plan 0
+stale0 check 2
+stale0 record 1
+stale0 verified
+stale1 plan 0
+stale1 check 2
+stale1 record 1
+stale1 verified
+stale2 plan 0
+stale2 check 2
+stale2 record 1
+stale2 verified
+stale3 plan 0
+stale3 check 2
+stale3 record 1
+stale3 verified
+refused src/bin/uuid
+refused dist/esm/bin/uuid
+refused src/uuid-bin.ts
+refused dist/esm/uuid-bin.js

@@ -1,0 +1,117 @@
+{
+  "javascript": {
+    "complete": false,
+    "truncated": false,
+    "scope": "129db9ee252998a7b6dc810f098b05637f9117ba55475d7eaf59450bf46d3d12",
+    "lead_files": 1,
+    "omitted": 1,
+    "sources": 1,
+    "uses": 64,
+    "resolved": 0,
+    "analyze": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "4db0a978edb3bdf0c1e7c19f8399f5e4382e83c7ae3983125828ae74cb785cc9"
+    },
+    "measure-scope": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "309794c52c81f97e9ea89eea390e6898d0a12b0e90042e60adeaf0ab01585c83"
+    },
+    "mutate": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "2650d731d374a1fe175cfb6efe15ad3a2cc0d6adcb5290ec8686b56982d67b09"
+    },
+    "mutants": 17
+  },
+  "rust": {
+    "complete": false,
+    "truncated": false,
+    "scope": "e994e2ca32232eb0883b9e0f7e9deb075ade9f8ac5c9f2bf3057d88b48ef64ad",
+    "lead_files": 4,
+    "omitted": 0,
+    "sources": 10,
+    "uses": 846,
+    "resolved": 0,
+    "analyze": {
+      "status": 1,
+      "diagnostic": "",
+      "stdout": "7a93cc0f12e98c3d2e19cd2a5cac245a793fde93281edac8b3999a321ac1391a"
+    },
+    "measure-scope": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "b19aea4920d96bffa469dcec84ae3abbab852aa529547a95f19348806570ce15"
+    },
+    "mutate": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "d152a0a15da7c3ad35cfc63f502bdb1ab6aedf3d931cd3c365c161e8f78ef61f"
+    },
+    "mutants": 32
+  },
+  "typescript": {
+    "complete": false,
+    "truncated": true,
+    "scope": null,
+    "lead_files": 15,
+    "omitted": 16,
+    "sources": 17,
+    "uses": 2547,
+    "resolved": 0,
+    "analyze": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "01fe5f7bb876470fec0624cd87e68e19b4efdc06735a50dcde60f8b791978723"
+    },
+    "mutate": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "046bffec4e0f1c966426d5a8f4503b720242aa7b7e57f40308dcfd993a1753bd"
+    },
+    "mutants": 10
+  },
+  "java": {
+    "complete": false,
+    "truncated": true,
+    "scope": null,
+    "lead_files": 15,
+    "omitted": 202,
+    "sources": 214,
+    "uses": 263,
+    "resolved": 0,
+    "analyze": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "998e912b90a3221c2b0661c3a532eba5f4de720e603622f7266b8df2d1a62c56"
+    },
+    "mutate": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "d0e753b03e7474a3095a3f96271cd73a6e4c704cbf01f4974feab201d0deb942"
+    },
+    "mutants": 105
+  },
+  "python": {
+    "complete": false,
+    "truncated": true,
+    "scope": null,
+    "lead_files": 3,
+    "omitted": 3,
+    "sources": 5,
+    "uses": 4726,
+    "resolved": 0,
+    "analyze": {
+      "status": 1,
+      "diagnostic": "",
+      "stdout": "c551cd18eceeb196defd32a5d59d0fe968695b2779a07d189b069fb50d2286a2"
+    },
+    "mutate": {
+      "status": 0,
+      "diagnostic": "",
+      "stdout": "c549d86490fe1568a343d237e13e04c75df8a4af80b3f7bbdc3d78274e787e9e"
+    },
+    "mutants": 1363
+  }
+}

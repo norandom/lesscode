@@ -2,6 +2,13 @@
 
 ## Current disposition
 
+**2026-12-19 · All five production groups complete.** The
+[combined rehearsal](verification/release/README.md) passed for
+827a1b28. Publication awaits the separate owner decision. The dated
+limitations and superseded trial results below remain part of the record.
+
+### Earlier decisions
+
 Review the [whole-spec architecture and release matrix](release-closure.md)
 before treating an individual prototype as language or release support.
 The next candidate is an additive five-language capability under
@@ -42,7 +49,7 @@ brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
 [Production R](verification/group-r.md) completed all five protected
-histories. Only the exact release qualification in 4.3 remains.
+histories. [4.3](verification/release/README.md) qualified the installed candidate at 827a1b28.
 
 **D entry · 2026-12-19 · proceed for reviewed prebuilt inputs.**
 [C verification](verification/group-c.md) closes the installed and hosted
@@ -346,7 +353,7 @@ mechanism change. Keep the feature and release decisions separate.
 | B | Complete within R416 and R418–419 bounds, 2026-12-19 | Demonstrate a common producer on original Python and JavaScript callers with real test entry, loaded artifacts and independent ordered effects. Show correct namesake selection, divergent unresolved alternatives and missing-effect refusal. Keep unsupported language mechanisms blocked. |
 | C | Complete within [R424](#evidence-after-plan-approval) bounds, 2026-12-19 | Use fresh selected attempts on both original targets. Verify canonical digest vectors, inspectable partial evidence and actual partial-status refusal by both readers, protected repair, ordinary complete publication and committed guard. Challenge stale, mixed and falsely complete receipts. Preserve legacy and SG56 decisions. R404 ruled out direct reuse of adapted results. |
 | R | Complete. [Five protected production histories](verification/group-r.md). | Verify all five original responsibilities with the approved paired controls. Require the demonstrated mechanism for each dependent child. |
-| D | Proceed with 4.3 after 4.1, 4.2 and R. | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
+| D | Complete. [Combined rehearsal](verification/release/README.md). | Use an isolated candidate to verify the real JS/TS crossing including compensating changes and a missing endpoint, five installed paths, migration, SG56 and hosted platform results. Repeat qualification on the final release revision before closing D. |
 
 Research can exercise these checks in disposable copies. An individual
 fixture or a trial on one language cannot stand in for the required

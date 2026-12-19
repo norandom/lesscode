@@ -1,0 +1,95 @@
+{
+  "correctness": {
+    "jobs": {
+      "Native core Linux via Dagger": "success",
+      "Native core macos-15": "success",
+      "Native core macos-15-intel": "success",
+      "Native core ubuntu-24.04-arm": "success",
+      "Native core windows-2025": "success",
+      "Step guard": "success"
+    },
+    "run": 50534175405
+  },
+  "engine": "10d05edf8a6d59d7b357c83a3ce10a4df407796d73651ea6149cddcb73e24523",
+  "linux": {
+    "exits": {
+      "build.exit-code": 0,
+      "cargo.exit-code": 0,
+      "clippy.exit-code": 0,
+      "doctest.exit-code": 0,
+      "fmt.exit-code": 0,
+      "help.exit-code": 0,
+      "model-budgets.exit-code": 0,
+      "model-clippy.exit-code": 0,
+      "model-doctest.exit-code": 0,
+      "model-fmt.exit-code": 0,
+      "model-test.exit-code": 0,
+      "nextest.exit-code": 0,
+      "optimizer-clippy.exit-code": 0,
+      "optimizer-dry-run-gepa.exit-code": 0,
+      "optimizer-dry-run-mipro.exit-code": 0,
+      "optimizer-fmt.exit-code": 0,
+      "overall.exit-code": 0,
+      "platform.exit-code": 0,
+      "rustc.exit-code": 0,
+      "separation-lock.exit-code": 0,
+      "separation-model-source.exit-code": 0,
+      "separation-suites.exit-code": 0,
+      "sg56-budgets.exit-code": 0,
+      "sg56-install.exit-code": 0,
+      "sg56-project.exit-code": 0,
+      "test.exit-code": 0
+    },
+    "sg56": "7949d1faf5312b03be209f2502f4ca2d43e0c827a974393a574d0a70d627ab5b",
+    "tests": "Summary [  85.293s] 790 tests run: 790 passed, 31 skipped"
+  },
+  "packaging": {
+    "jobs": {
+      "Build aarch64-apple-darwin": "success",
+      "Build aarch64-unknown-linux-gnu": "success",
+      "Build x86_64-apple-darwin": "success",
+      "Build x86_64-pc-windows-msvc": "success",
+      "Build x86_64-unknown-linux-gnu": "success",
+      "Sign and publish release": "skipped"
+    },
+    "run": 50534232015
+  },
+  "revision": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+  "unsigned": [
+    {
+      "digest": "sha256:0ae573230eab212ae0df698819204162afb85922393dbea37e17bf52f176038f",
+      "expired": false,
+      "name": "lesscode-x86_64-pc-windows-msvc",
+      "sha": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+      "size_in_bytes": 8086533
+    },
+    {
+      "digest": "sha256:879587e87f3d882b31830e0132903a6726494bbb58a18653861a056e0bdde97d",
+      "expired": false,
+      "name": "lesscode-x86_64-apple-darwin",
+      "sha": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+      "size_in_bytes": 8635776
+    },
+    {
+      "digest": "sha256:601c507ea49755ccdbfac625497c434daabe2703506ec1d96c25710e2807e033",
+      "expired": false,
+      "name": "lesscode-aarch64-apple-darwin",
+      "sha": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+      "size_in_bytes": 8185578
+    },
+    {
+      "digest": "sha256:b4e7315171cf10c74004b6321f37538d12d13b1e71035038dd99ac4c41f444e6",
+      "expired": false,
+      "name": "lesscode-aarch64-unknown-linux-gnu",
+      "sha": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+      "size_in_bytes": 8616015
+    },
+    {
+      "digest": "sha256:7827d0d54252c20e1a11a2723e6bfbfa43685b2a3b92756d4fc52833f1aa3820",
+      "expired": false,
+      "name": "lesscode-x86_64-unknown-linux-gnu",
+      "sha": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+      "size_in_bytes": 9569430
+    }
+  ]
+}

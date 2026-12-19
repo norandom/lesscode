@@ -1,0 +1,533 @@
+{
+  "comparisons": {
+    "76890830abe69f37a96ed3710e2fd0a8f8988c77": {
+      "delta": {
+        "cargo manifests and locks": {
+          "added": 5,
+          "bytes": 28138,
+          "deletions": 5,
+          "insertions": 38,
+          "modified": 4
+        },
+        "common adapters": {
+          "added": 6,
+          "bytes": 53352,
+          "deletions": 31,
+          "insertions": 1594,
+          "modified": 8
+        },
+        "distributed skills": {
+          "bytes": 1843,
+          "deletions": 13,
+          "insertions": 30,
+          "modified": 4
+        },
+        "language adapters": {
+          "added": 14,
+          "bytes": 77984,
+          "deletions": 0,
+          "insertions": 2346,
+          "modified": 1
+        },
+        "other Kiro": {
+          "added": 327,
+          "bytes": 1279445,
+          "modified": 9
+        },
+        "other documentation": {
+          "added": 3,
+          "bytes": 42056,
+          "modified": 20
+        },
+        "other engine": {
+          "bytes": 2714,
+          "deletions": 85,
+          "insertions": 173,
+          "modified": 4
+        },
+        "other native files and configuration": {
+          "added": 1,
+          "bytes": 19294,
+          "deletions": 38,
+          "insertions": 518,
+          "modified": 12
+        },
+        "other tracked files": {
+          "bytes": 7785,
+          "deletions": 0,
+          "insertions": 25,
+          "modified": 3
+        },
+        "published qualification": {
+          "added": 71,
+          "bytes": 494793
+        },
+        "research and archives": {
+          "added": 2481,
+          "bytes": 31535088,
+          "modified": 1
+        },
+        "scope": {
+          "added": 11,
+          "bytes": 73370,
+          "deletions": 0,
+          "insertions": 2144,
+          "modified": 1
+        },
+        "step": {
+          "added": 25,
+          "bytes": 204558,
+          "deletions": 97,
+          "insertions": 5786,
+          "modified": 15
+        },
+        "tests and fixtures": {
+          "added": 24,
+          "bytes": 1052883,
+          "deletions": 6,
+          "insertions": 8865,
+          "modified": 7
+        },
+        "tooling and CI": {
+          "added": 1,
+          "bytes": 6049,
+          "deletions": 6,
+          "insertions": 93,
+          "modified": 4
+        }
+      },
+      "engine_paths": {
+        "native/src/adapters/binding.rs": "added",
+        "native/src/adapters/binding/facts.rs": "added",
+        "native/src/adapters/capabilities.rs": "added",
+        "native/src/adapters/driver/calls.rs": "modified",
+        "native/src/adapters/driver/config.rs": "modified",
+        "native/src/adapters/driver/measure.rs": "modified",
+        "native/src/adapters/driver/registry.rs": "modified",
+        "native/src/adapters/driver/run_command.rs": "modified",
+        "native/src/adapters/driver/sites.rs": "modified",
+        "native/src/adapters/driver/solver.rs": "modified",
+        "native/src/adapters/effects.rs": "added",
+        "native/src/adapters/import_trace.rs": "added",
+        "native/src/adapters/java/binding.rs": "added",
+        "native/src/adapters/javascript/binding.rs": "added",
+        "native/src/adapters/mod.rs": "modified",
+        "native/src/adapters/ordered.rs": "added",
+        "native/src/adapters/python/binding.rs": "added",
+        "native/src/adapters/rust/binding.rs": "added",
+        "native/src/adapters/rust/mod.rs": "modified",
+        "native/src/adapters/rust/threshold.rs": "added",
+        "native/src/adapters/rust/threshold/effects.rs": "added",
+        "native/src/adapters/rust/threshold/eval.rs": "added",
+        "native/src/adapters/rust/threshold/expr.rs": "added",
+        "native/src/adapters/rust/threshold/observer.rs": "added",
+        "native/src/adapters/rust/threshold/observer/build.rs": "added",
+        "native/src/adapters/rust/threshold/observer/capture.rs": "added",
+        "native/src/adapters/rust/threshold/predict.rs": "added",
+        "native/src/adapters/rust/threshold/record.rs": "added",
+        "native/src/adapters/typescript/binding.rs": "added",
+        "native/src/budgets.rs": "modified",
+        "native/src/cli_deconvolute.rs": "modified",
+        "native/src/dashboard/vocabulary.rs": "modified",
+        "native/src/scope/discovery.rs": "modified",
+        "native/src/scope/discovery/inventory.rs": "added",
+        "native/src/scope/discovery/inventory/component.rs": "added",
+        "native/src/scope/discovery/inventory/modules.rs": "added",
+        "native/src/scope/discovery/inventory/route.rs": "added",
+        "native/src/scope/discovery/inventory/route/caller.rs": "added",
+        "native/src/scope/discovery/inventory/route/providers.rs": "added",
+        "native/src/scope/discovery/inventory/route/tests.rs": "added",
+        "native/src/scope/discovery/inventory/selection.rs": "added",
+        "native/src/scope/discovery/leads.rs": "added",
+        "native/src/scope/discovery/survey.rs": "added",
+        "native/src/scope/discovery/traversal.rs": "added",
+        "native/src/step/attempt.rs": "added",
+        "native/src/step/check.rs": "modified",
+        "native/src/step/check_runs.rs": "modified",
+        "native/src/step/committed.rs": "added",
+        "native/src/step/comparison.rs": "added",
+        "native/src/step/comparison_calibration.rs": "added",
+        "native/src/step/comparison_domain.rs": "added",
+        "native/src/step/comparison_replay.rs": "added",
+        "native/src/step/comparison_solver.rs": "added",
+        "native/src/step/components.rs": "added",
+        "native/src/step/concrete.rs": "added",
+        "native/src/step/context.rs": "modified",
+        "native/src/step/declaration.rs": "modified",
+        "native/src/step/effect_replay.rs": "added",
+        "native/src/step/evidence.rs": "added",
+        "native/src/step/faults.rs": "modified",
+        "native/src/step/functions.rs": "modified",
+        "native/src/step/guard.rs": "modified",
+        "native/src/step/ledger.rs": "modified",
+        "native/src/step/manifest.rs": "added",
+        "native/src/step/mod.rs": "modified",
+        "native/src/step/obligation.rs": "added",
+        "native/src/step/observation_arm.rs": "added",
+        "native/src/step/observation_plan.rs": "added",
+        "native/src/step/observation_publication.rs": "added",
+        "native/src/step/observation_receipt.rs": "added",
+        "native/src/step/observation_repair.rs": "added",
+        "native/src/step/observed_run.rs": "added",
+        "native/src/step/plan.rs": "modified",
+        "native/src/step/plan_page.rs": "modified",
+        "native/src/step/preflight.rs": "added",
+        "native/src/step/protected_retry.rs": "added",
+        "native/src/step/record.rs": "modified",
+        "native/src/step/repair_handoff.rs": "added",
+        "native/src/step/review_anchor.rs": "added",
+        "native/src/step/reviewed_check.rs": "added",
+        "native/src/step/revisions.rs": "modified",
+        "native/src/step/submitted_plan.rs": "added",
+        "native/src/step/trees.rs": "modified",
+        "native/src/step/verdict.rs": "modified",
+        "native/src/surface.rs": "modified"
+      }
+    },
+    "85261a254be316f3bd6a78c2e59e75647693fd44": {
+      "delta": {
+        "cargo manifests and locks": {
+          "bytes": 881,
+          "deletions": 5,
+          "insertions": 38,
+          "modified": 4
+        },
+        "common adapters": {
+          "added": 6,
+          "bytes": 49357,
+          "deletions": 15,
+          "insertions": 1477,
+          "modified": 6
+        },
+        "distributed skills": {
+          "bytes": 1094,
+          "deletions": 7,
+          "insertions": 20,
+          "modified": 3
+        },
+        "language adapters": {
+          "added": 5,
+          "bytes": 7201,
+          "deletions": 0,
+          "insertions": 193
+        },
+        "other Kiro": {
+          "added": 39,
+          "bytes": 128792,
+          "modified": 15
+        },
+        "other documentation": {
+          "added": 1,
+          "bytes": 15026,
+          "modified": 6
+        },
+        "other engine": {
+          "bytes": 3159,
+          "deletions": 59,
+          "insertions": 153,
+          "modified": 1
+        },
+        "other native files and configuration": {
+          "added": 1,
+          "bytes": 10561,
+          "deletions": 0,
+          "insertions": 285,
+          "modified": 3
+        },
+        "other tracked files": {
+          "bytes": 1197,
+          "deletions": 0,
+          "insertions": 25,
+          "modified": 2
+        },
+        "published qualification": {
+          "added": 71,
+          "bytes": 494793
+        },
+        "research and archives": {
+          "added": 263,
+          "bytes": 4419810,
+          "modified": 1
+        },
+        "scope": {
+          "added": 11,
+          "bytes": 73370,
+          "deletions": 0,
+          "insertions": 2144,
+          "modified": 1
+        },
+        "step": {
+          "added": 10,
+          "bytes": 70096,
+          "deletions": 47,
+          "insertions": 1977,
+          "modified": 15
+        },
+        "tests and fixtures": {
+          "added": 6,
+          "bytes": 202869,
+          "deletions": 2,
+          "insertions": 5402,
+          "modified": 3
+        }
+      },
+      "engine_paths": {
+        "native/src/adapters/binding.rs": "added",
+        "native/src/adapters/binding/facts.rs": "added",
+        "native/src/adapters/capabilities.rs": "added",
+        "native/src/adapters/driver/calls.rs": "modified",
+        "native/src/adapters/driver/config.rs": "modified",
+        "native/src/adapters/driver/registry.rs": "modified",
+        "native/src/adapters/driver/run_command.rs": "modified",
+        "native/src/adapters/driver/sites.rs": "modified",
+        "native/src/adapters/effects.rs": "added",
+        "native/src/adapters/import_trace.rs": "added",
+        "native/src/adapters/java/binding.rs": "added",
+        "native/src/adapters/javascript/binding.rs": "added",
+        "native/src/adapters/mod.rs": "modified",
+        "native/src/adapters/ordered.rs": "added",
+        "native/src/adapters/python/binding.rs": "added",
+        "native/src/adapters/rust/binding.rs": "added",
+        "native/src/adapters/typescript/binding.rs": "added",
+        "native/src/cli_deconvolute.rs": "modified",
+        "native/src/scope/discovery.rs": "modified",
+        "native/src/scope/discovery/inventory.rs": "added",
+        "native/src/scope/discovery/inventory/component.rs": "added",
+        "native/src/scope/discovery/inventory/modules.rs": "added",
+        "native/src/scope/discovery/inventory/route.rs": "added",
+        "native/src/scope/discovery/inventory/route/caller.rs": "added",
+        "native/src/scope/discovery/inventory/route/providers.rs": "added",
+        "native/src/scope/discovery/inventory/route/tests.rs": "added",
+        "native/src/scope/discovery/inventory/selection.rs": "added",
+        "native/src/scope/discovery/leads.rs": "added",
+        "native/src/scope/discovery/survey.rs": "added",
+        "native/src/scope/discovery/traversal.rs": "added",
+        "native/src/step/attempt.rs": "modified",
+        "native/src/step/check.rs": "modified",
+        "native/src/step/check_runs.rs": "modified",
+        "native/src/step/committed.rs": "modified",
+        "native/src/step/components.rs": "added",
+        "native/src/step/concrete.rs": "added",
+        "native/src/step/context.rs": "modified",
+        "native/src/step/declaration.rs": "modified",
+        "native/src/step/effect_replay.rs": "added",
+        "native/src/step/evidence.rs": "modified",
+        "native/src/step/faults.rs": "modified",
+        "native/src/step/mod.rs": "modified",
+        "native/src/step/obligation.rs": "modified",
+        "native/src/step/observation_arm.rs": "added",
+        "native/src/step/observation_plan.rs": "added",
+        "native/src/step/observation_publication.rs": "added",
+        "native/src/step/observation_receipt.rs": "added",
+        "native/src/step/observation_repair.rs": "added",
+        "native/src/step/observed_run.rs": "added",
+        "native/src/step/plan.rs": "modified",
+        "native/src/step/record.rs": "modified",
+        "native/src/step/review_anchor.rs": "added",
+        "native/src/step/reviewed_check.rs": "modified",
+        "native/src/step/revisions.rs": "modified",
+        "native/src/step/trees.rs": "modified"
+      }
+    }
+  },
+  "revisions": [
+    "76890830abe69f37a96ed3710e2fd0a8f8988c77",
+    "85261a254be316f3bd6a78c2e59e75647693fd44",
+    "827a1b289da6689e3ac4d10afdf2c53a2de7d696"
+  ],
+  "totals": {
+    "76890830abe69f37a96ed3710e2fd0a8f8988c77": {
+      "cargo manifests and locks": {
+        "bytes": 564555,
+        "files": 23
+      },
+      "common adapters": {
+        "bytes": 233981,
+        "files": 32,
+        "rs_lines": 6537
+      },
+      "distributed skills": {
+        "bytes": 102419,
+        "files": 10
+      },
+      "language adapters": {
+        "bytes": 5046,
+        "files": 3,
+        "rs_lines": 171
+      },
+      "other Kiro": {
+        "bytes": 3231861,
+        "files": 380
+      },
+      "other documentation": {
+        "bytes": 80613654,
+        "files": 4119
+      },
+      "other engine": {
+        "bytes": 742246,
+        "files": 45,
+        "rs_lines": 20370
+      },
+      "other native files and configuration": {
+        "bytes": 1666553,
+        "files": 44
+      },
+      "other tracked files": {
+        "bytes": 29805735,
+        "files": 101
+      },
+      "research and archives": {
+        "bytes": 2036655,
+        "files": 279
+      },
+      "scope": {
+        "bytes": 28246,
+        "files": 6,
+        "rs_lines": 824
+      },
+      "step": {
+        "bytes": 313292,
+        "files": 39,
+        "rs_lines": 8296
+      },
+      "tests and fixtures": {
+        "bytes": 1330624,
+        "files": 98
+      },
+      "tooling and CI": {
+        "bytes": 702041,
+        "files": 145
+      }
+    },
+    "827a1b289da6689e3ac4d10afdf2c53a2de7d696": {
+      "cargo manifests and locks": {
+        "bytes": 592693,
+        "files": 28
+      },
+      "common adapters": {
+        "bytes": 287333,
+        "files": 38,
+        "rs_lines": 8100
+      },
+      "distributed skills": {
+        "bytes": 104262,
+        "files": 10
+      },
+      "language adapters": {
+        "bytes": 83030,
+        "files": 17,
+        "rs_lines": 2517
+      },
+      "other Kiro": {
+        "bytes": 4511306,
+        "files": 707
+      },
+      "other documentation": {
+        "bytes": 80655710,
+        "files": 4122
+      },
+      "other engine": {
+        "bytes": 744960,
+        "files": 45,
+        "rs_lines": 20458
+      },
+      "other native files and configuration": {
+        "bytes": 1685847,
+        "files": 45
+      },
+      "other tracked files": {
+        "bytes": 29813520,
+        "files": 101
+      },
+      "published qualification": {
+        "bytes": 494793,
+        "files": 71
+      },
+      "research and archives": {
+        "bytes": 33571743,
+        "files": 2760
+      },
+      "scope": {
+        "bytes": 101616,
+        "files": 17,
+        "rs_lines": 2968
+      },
+      "step": {
+        "bytes": 517850,
+        "files": 64,
+        "rs_lines": 13985
+      },
+      "tests and fixtures": {
+        "bytes": 2383507,
+        "files": 122
+      },
+      "tooling and CI": {
+        "bytes": 708090,
+        "files": 146
+      }
+    },
+    "85261a254be316f3bd6a78c2e59e75647693fd44": {
+      "cargo manifests and locks": {
+        "bytes": 591812,
+        "files": 28
+      },
+      "common adapters": {
+        "bytes": 237976,
+        "files": 32,
+        "rs_lines": 6638
+      },
+      "distributed skills": {
+        "bytes": 103168,
+        "files": 10
+      },
+      "language adapters": {
+        "bytes": 75829,
+        "files": 12,
+        "rs_lines": 2324
+      },
+      "other Kiro": {
+        "bytes": 4382514,
+        "files": 668
+      },
+      "other documentation": {
+        "bytes": 80640684,
+        "files": 4121
+      },
+      "other engine": {
+        "bytes": 741801,
+        "files": 45,
+        "rs_lines": 20364
+      },
+      "other native files and configuration": {
+        "bytes": 1675286,
+        "files": 44
+      },
+      "other tracked files": {
+        "bytes": 29812323,
+        "files": 101
+      },
+      "research and archives": {
+        "bytes": 29151933,
+        "files": 2497
+      },
+      "scope": {
+        "bytes": 28246,
+        "files": 6,
+        "rs_lines": 824
+      },
+      "step": {
+        "bytes": 447754,
+        "files": 54,
+        "rs_lines": 12055
+      },
+      "tests and fixtures": {
+        "bytes": 2180638,
+        "files": 116
+      },
+      "tooling and CI": {
+        "bytes": 708090,
+        "files": 146
+      }
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Group D · Integration and qualification
 
+## 4.3 · Qualified candidate · 2026-12-19
+
+[Complete release review](release/README.md) for 827a1b28. All five
+installed histories passed together with the repeated 4.1 and 4.2
+checks. The earlier attempt below remains evidence for its own revision.
+
 ## 4.1 · JavaScript to TypeScript · 2026-12-19
 
 [Replay and inputs](crossing/README.md) · [Results](crossing/results.json)
@@ -96,7 +102,7 @@ installed project refused all 12 record and eight guard controls.
 The [Group C handover](https://github.com/norandom/lesscode/actions/runs/50504508181)
 also passed all six jobs.
 
-## 4.3 · Qualification attempt · 2026-12-19 · Open
+## 4.3 · Earlier qualification attempt · 2026-12-19 · Superseded
 
 **Do not release.** The installed build from 9ac3beb5 passed the
 crossing and the small five-language controls. None of the five

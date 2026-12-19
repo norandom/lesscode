@@ -1,9 +1,10 @@
 {
   "feature_name": "unified-language-support",
   "created_at": "2026-12-16T18:16:36+01:00",
-  "updated_at": "2026-12-19T21:07:38+01:00",
+  "updated_at": "2026-12-19T22:01:04+01:00",
   "language": "en",
   "phase": "tasks-generated",
+  "implementation_status": "complete",
   "topics": [
     "software-engineering"
   ],
@@ -54,14 +55,13 @@
     "status": "proceed",
     "file": "prototype-gate.md",
     "blocked_groups": [],
-    "proceed_groups": [
-      "D"
-    ],
+    "proceed_groups": [],
     "completed_groups": [
       "A",
       "B",
       "C",
-      "R"
+      "R",
+      "D"
     ],
     "original_scope": {
       "status": "revise",
@@ -142,7 +142,7 @@
         "java",
         "rust"
       ],
-      "combined_rehearsal": "not-run"
+      "combined_rehearsal": "passed"
     }
   },
   "ready_for_implementation": true,
@@ -164,5 +164,12 @@
     "C": "verification/group-c.md",
     "D": "verification/group-d.md",
     "R": "verification/group-r.md"
+  },
+  "qualification": {
+    "version": "3.0.0",
+    "revision": "827a1b289da6689e3ac4d10afdf2c53a2de7d696",
+    "status": "passed",
+    "evidence": "verification/release/README.md",
+    "release_decision": "pending"
   }
 }

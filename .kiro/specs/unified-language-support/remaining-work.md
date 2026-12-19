@@ -3,7 +3,7 @@
 The [whole-spec release view](release-closure.md) is the consolidated
 architecture, baseline and acceptance matrix for these A–D items.
 
-**One assignment · Five groups · Four open work items · 44 approved criteria**
+**One assignment · Five groups · 15 of 15 complete · 44 approved criteria**
 
 [Qualification attempt](verification/group-d.md#original-projects) ·
 [Approved corrective group](qualification-amendment.md) · 2026-12-19
@@ -19,7 +19,7 @@ brings protected prototype replays to four of five. Python, JavaScript,
 Rust and TypeScript passed. [R432](../../../docs/research/2026-12-19/17-java-prediction.md)
 completed Java under the [approved correction](worker-oracle-decision.md).
 [Production R](verification/group-r.md) completed all five protected
-histories. Only the exact release qualification in 4.3 remains.
+histories. [4.3](verification/release/README.md) qualified the installed candidate at 827a1b28.
 
 **Approved production decision.** [Review authority for C and D](production-review-authority.md)
 requires an independently pinned Git review for the new contract.
@@ -27,7 +27,7 @@ requires an independently pinned Git review for the new contract.
 **Current work, 2026-12-19.** The owner approved the [task plan](tasks.md).
 [Group A](verification/group-a.md) and [Group B](verification/group-b.md)
 passed their bounded checks. [Group C](verification/group-c.md) passed for the reviewed runner and publication contracts. [Group D](verification/group-d.md) verified the reviewed crossing,
-migration and toolchain isolation. Five-language release qualification remains open.
+migration and toolchain isolation. All 15 tasks passed. The owner release decision is pending.
 See [combined evidence](prototype-gate.md#evidence-after-plan-approval).
 [R404](../../../docs/research/2026-12-18/73-integrated-capability-preflight.md)
 preserves the separate original and adapted test identities. Use the
@@ -71,6 +71,8 @@ reconciled the five target paths and real crossing. None met the
 prototype proceed rule or installed qualification. The canonical
 [wire-shape choice](record-contract-decision.md#wire-shape-follow-up--2026-12-18)
 was exercised in the bounded studies reviewed by R402.
+
+The sections below retain the original bundle, evidence gaps and decisions at each stage. The [release review](verification/release/README.md) supersedes their status for 827a1b28.
 
 ## One bundle, four decisions
 
