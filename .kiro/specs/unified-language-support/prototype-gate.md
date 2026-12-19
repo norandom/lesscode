@@ -28,6 +28,10 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-352](../../../docs/research/2026-12-19/uls-review-version/protocol.md)
+tests whether authority can be selected by an explicit review version
+without changing legacy solver decisions. Production remains blocked.
+
 [R420](../../../docs/research/2026-12-19/05-selected-publication.md)
 closed [H-ULS-351](../../../docs/research/2026-12-19/uls-selected-publication/protocol.md)
 at its apparatus limit. Both repairs reached record and guard. Only
