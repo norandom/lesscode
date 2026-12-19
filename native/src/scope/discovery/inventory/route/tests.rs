@@ -159,3 +159,45 @@ fn overloads_cannot_select_an_arbitrary_declaration() {
         .unwrap_err()
         .contains("2 candidates"));
 }
+
+#[test]
+fn distinguishes_literal_and_computed_entries() {
+    for (title, want) in [("'runs'", Some("runs")), ("getTitle()", None)] {
+        let test =
+            format!("import A from './a.js';test({title}, t=>{{ const v = new A(); v.run(); }});");
+        let files = [
+            ("t.js", test.as_str()),
+            ("a.js", "export default class A{run(){}}"),
+            ("package.json", r#"{"type":"module"}"#),
+        ];
+        let r = check("javascript", "t.js", "a.js", &files).unwrap();
+        assert_eq!(r.entry.as_deref(), want);
+    }
+}
+
+#[test]
+fn binds_hook_receiver_to_inner_test_title() {
+    let files=[
+        ("t.ts","import * as p from './m'; describe('suite',function(){ beforeEach(function(){v=new p.A();});it('case',function(){v.run();});});"),
+        ("m.ts","export {default as A} from './A';"),
+        ("A.ts","export default class A{run(){}}"),
+        ("tsconfig.json",r#"{"compilerOptions":{"module":"commonjs"}}"#),
+        ("package.json","{}"),
+    ];
+    let r = check("typescript", "t.ts", "A.ts", &files).unwrap();
+    assert_eq!(r.entry.as_deref(), Some("case"));
+}
+
+#[test]
+fn declared_test_package_is_only_an_external_edge() {
+    let mut files=[
+        ("t.js","import test from 'runner';import A from './a.js';test('works',t=>{const v=new A();v.run();});"),
+        ("a.js","export default class A{run(){}}"),
+        ("package.json",r#"{"type":"module"}"#)
+    ];
+    assert!(check("javascript", "t.js", "a.js", &files).is_err());
+    files[2].1 = r#"{"type":"module","devDependencies":{"runner":"1"}}"#;
+    let r = check("javascript", "t.js", "a.js", &files).unwrap();
+    assert_eq!(r.external, Set::from(["runner".into()]));
+    assert_eq!(r.sources, Set::from(["a.js".into()]));
+}

@@ -587,6 +587,16 @@ worker. Copies isolate builds and do not sandbox untrusted code.
    generator](../.kiro/specs/unified-language-support/verification/observed/five.py)
    and [worker](../.kiro/specs/unified-language-support/verification/observed/worker.py).
    They are test projects. Use the actual project's paths and commands.
+   For a [direct caller](driver.md#start-from-a-reviewed-test-call),
+   add the one-based `call_line` to the reviewed projection. Use the
+   original test path and exact test name in `entry`. For JavaScript
+   and TypeScript use the literal first argument of `test` or `it`.
+   Use the method or function name for Java, Python and Rust. The
+   provider is the method called on that line. Keep each additional
+   test ancestor in the policy's build inputs. Planning reconstructs
+   the selection on both committed trees and rejects a different test
+   name, competing receiver or changed source population. The optional
+   line applies to a single component. Crossings use their own contract.
 2. Pin the **full reviewed commit ID** outside the submitted repository
    as `LESSCODE_REVIEW_REVISION`. Use the same ID in the declaration's
    `base`. Commit the declaration and candidate on the reviewed branch.

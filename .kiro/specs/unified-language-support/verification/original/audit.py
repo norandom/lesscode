@@ -47,6 +47,8 @@ def audit(key):
                   build_inputs=plan['review']['build_inputs'], tool_hashes=r['tools'],
                   steps=codes, seconds=round(r['end']-r['start'],3))
     if phase!='scope':
+        assert route['entry']==plan['contract']['entry'] and codes['foreign-entry-plan']>0
+        assert codes['entry-record']==codes['provider-record']==1
         for name,(row,proof) in r['workers'].items():
             identities=[row['loaded'][1],row['test'][1]]
             if key=='py':
@@ -54,7 +56,11 @@ def audit(key):
             elif key=='js':
                 assert proof['artifacts']==identities and proof['loaded'][0][:2]==identities
             elif key=='rs':
-                assert len(proof['binary'])==len(proof['library'])==64 and 'Summary' in proof['run']
+                assert len(proof['binary'])==len(proof['library'])==64
+                if name in ('selected-test','caught'):
+                    assert row['exit']==1 and proof['run']=='error: test run failed'
+                else:
+                    assert row['exit']==0 and 'Summary' in proof['run'] and 'passed' in proof['run']
             else:
                 assert row['worker'] == proof['worker']
                 assert proof==read(trial/'worker-log'/phase/key/row['worker']/'proof.json')

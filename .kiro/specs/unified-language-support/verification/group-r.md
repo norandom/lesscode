@@ -33,3 +33,32 @@ running failed on the missing result. The completed audit passed.
 This path supports the explicit forms in the [driver guide](../../../../docs/driver.md#start-from-a-reviewed-test-call).
 Two rounds of identifier leads require human inspection. No runtime
 binding or publication is inferred from this child.
+
+## 5.2 · Bind the original caller · 2026-12-19
+
+[Five-project audit](original/binding.json.xz) · [Reproduction](original/README.md)
+· [Budgets](5.2-budgets.json.xz)
+
+The engine checks the actual enclosing method or function, or the
+literal test title of the inner callback. A setup hook can supply the
+receiver but cannot supply that callback's identity. Both committed
+trees must lead to the reviewed entry. A computed title stays unbound.
+The installed build ran 171 commands. Each original refused an independently
+pinned wrong test, ambiguous constructor and changed manifest. Each
+verified the selected artifact, observed the differing alternate, kept
+the original exception and exposed the first state difference before
+the later read. Each refused publication of a substituted provider,
+entry or artifact and missing or reordered observations.
+
+The alternate and fault coincide on the sampled Python, Rust and
+TypeScript states. These remain different mechanisms. Ambiguous static
+selection is still refused. Worker evidence is specific to the reviewed
+tools, build and test. Inline review corrected an audit assumption that
+nextest always ends with its summary. On expected failures it ends with
+the failure message. Require both the worker exit and the corresponding
+terminal message. The worker checks the exact test name and count.
+
+All 307 nextest cases passed. Formatting, strict Clippy and the separate
+doctest command passed with no doctests. All 181 files were accounted
+for with seven unchanged dispositions. No budget exceeded. These checks
+stop before protection and positive publication.

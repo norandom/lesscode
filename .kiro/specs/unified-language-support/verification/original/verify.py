@@ -32,6 +32,15 @@ if key in ('ts','java'):
     substitute('shutil.copy(here/f,f)', "shutil.copy((here if f=='loads.cjs' else probe)/f,f)")
     os.environ['PROOF_DIR'] = str(trial/'worker-log'/phase/key)
     Path(os.environ['PROOF_DIR']).mkdir(parents=True)
+if phase != 'scope':
+    # Change the independently reviewed entry, keeping the caller and test bytes.
+    substitute("if stage=='unclear':", "if stage in ('unclear','foreign-entry'):")
+    substitute("    plan('unchanged')", """    plan('unchanged')
+    negative('foreign-entry',(P('review.json'),compact(dict(c,entry='other case')).encode()),
+        b'caller does not belong to the reviewed test entry')""")
+    substitute("['artifact','missing','reorder']", "['artifact','missing','reorder','provider','entry']")
+    substitute("        if name=='artifact':", """        if name in ('provider','entry'):first[name]='other'
+        if name=='artifact':""")
 # Stop only when the requested child has exercised all of its frozen controls.
 if phase == 'scope':
     substitute("report['phase']='R.2'", "report['phase']='passed';return")

@@ -136,7 +136,7 @@ the entire workflow for Python, TypeScript, JavaScript, Java and Rust.
     - Follow the original caller, helpers, state, tests, configuration and competing definitions on the five unchanged inventories. Preserve the full build context. Verify omitted files, changed manifests and ambiguous providers block dependent claims. Require discovery, measurement and plan to select identical sources.
     - _Boundary: Discovery, Selection, Resolution_
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 4.1_
-  - [ ] 5.2 R.2 · Bind observations to the original callers after 5.1
+  - [x] 5.2 R.2 · Bind observations to the original callers after 5.1
     - Demonstrate the correct cross-file selection, alternate dispatch, original test and loaded artifact. Exercise pre-error writes, later reads, missing events and substituted artifacts on each path. Keep unresolved effects open.
     - _Boundary: Resolution, Observation_
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.4, 9.6, 9.7_

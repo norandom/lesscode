@@ -39,6 +39,7 @@ pub(super) fn call(
             )
         })
         .collect();
+    r.entry = entry(frames.first().ok_or("no test frame")?);
     let frame = if l == "typescript" {
         frames.last()
     } else {
@@ -115,4 +116,34 @@ fn constructor(path: &str, assign: usize, rhs: &str, lang: &str) -> R<String> {
         return Err(bad());
     }
     Ok(ctor.to_owned())
+}
+
+/// Match a declared test name or a literal test/it title. A computed title
+/// can still be inspected in discovery but cannot anchor a reviewed run.
+fn entry(frame: &SgNode) -> Option<String> {
+    if let Some(id) = frame.field("name") {
+        if !matches!(
+            frame.kind().as_ref(),
+            "function_expression" | "arrow_function"
+        ) {
+            return Some(id.text().into_owned());
+        }
+    }
+    let args = frame.parent()?;
+    let call = args.parent()?;
+    if args.kind() != "arguments"
+        || call.kind() != "call_expression"
+        || !matches!(call.field("function")?.text().as_ref(), "it" | "test")
+    {
+        return None;
+    }
+    let mut items = args.children().filter(|n| n.is_named());
+    let title = items.next()?;
+    if title.kind() != "string" || items.next()?.range() != frame.range() || items.next().is_some()
+    {
+        return None;
+    }
+    let value = title.text();
+    let label = value.get(1..value.len().checked_sub(1)?)?;
+    (!label.is_empty() && !label.contains('\\')).then(|| label.to_owned())
 }

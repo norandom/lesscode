@@ -20,6 +20,7 @@ type R<T> = Result<T, String>;
 pub struct Route {
     pub sources: Set<String>,
     pub tests: Set<String>,
+    pub entry: Option<String>,
     edges: Set<(String, String)>,
     external: Set<String>,
     owner: String,

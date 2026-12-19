@@ -178,6 +178,9 @@ fn caller_routes(c: &Context, selection: &mut Selection) -> R<()> {
                 &p.source,
                 &p.provider,
             )?;
+            if route.entry.as_deref() != Some(&p.entry) {
+                return Err("caller does not belong to the reviewed test entry".into());
+            }
             let sources = route.sources.iter().cloned().collect::<Vec<_>>();
             if sources != c.declaration.scope
                 || sources != r.sources
