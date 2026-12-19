@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R424 Exact mutation receipts (2026-12-19)
+## Latest · R425 Independent Git review (2026-12-19)
+
+[R425](2026-12-19/10-review-anchor.md) accepted two reviewed plans
+and refused 50 attempts to bypass the protected revision.
+[C](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+can use the independent pin with local selection.
+
+## R424 Exact mutation receipts (2026-12-19)
 
 [R424](2026-12-19/09-artifact-identity.md) verified both protected
 repairs and all 44 adverse reader cases. The Linux package preserved
