@@ -5,7 +5,14 @@ to read older results. In native code-size measurements, the historical
 field `tokens` counts syntax tree leaves. New prose reserves tokens for
 AI usage. The original reports and receipts retain their wording.
 
-## Latest · R417 Equal errors and unresolved real callers (2026-12-19)
+## Latest · R418 Direct pre-error effects (2026-12-19)
+
+[R418](2026-12-19/03-direct-effects.md) exercised the five direct
+callers in 25 actual project tests. The
+[B gate](../../.kiro/specs/unified-language-support/prototype-gate.md#production-group-gates)
+supports the closed observation contract. Runtime ambiguity stays open.
+
+## R417 Equal errors and unresolved real callers (2026-12-19)
 
 [R417](2026-12-19/02-equal-error-comparison.md) distinguished six state
 changes behind identical errors. All five real binding paths need more

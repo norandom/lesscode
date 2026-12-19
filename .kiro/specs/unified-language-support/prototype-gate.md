@@ -28,9 +28,12 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
-[H-ULS-348](../../../docs/research/2026-12-19/uls-direct-effects/protocol.md)
-checks the direct 2.1 calls against actual toolchains under the closed
-project observation contract. R417’s broader gaps stay open.
+[R418](../../../docs/research/2026-12-19/03-direct-effects.md)
+tested [H-ULS-348](../../../docs/research/2026-12-19/uls-direct-effects/protocol.md).
+All five direct 2.1 controls distinguished the observed pre-error write
+and subsequent read. Proceed with 2.2 under the demonstrated project
+observation contract. Keep the actual unresolved dispatch control for
+2.3 and preserve R417's broader gaps.
 
 [R417](../../../docs/research/2026-12-19/02-equal-error-comparison.md)
 tested [H-ULS-347](../../../docs/research/2026-12-19/uls-state-comparison/protocol.md).
