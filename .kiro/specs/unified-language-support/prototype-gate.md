@@ -28,6 +28,9 @@ The full feature and release remain at `revise`.
 
 ### Evidence after plan approval
 
+[H-ULS-353](../../../docs/research/2026-12-19/uls-installed-routing/protocol.md)
+freezes the separate installed solver and override compatibility check.
+
 [H-ULS-352](../../../docs/research/2026-12-19/uls-review-version/protocol.md)
 tests whether authority can be selected by an explicit review version
 without changing legacy solver decisions. Production remains blocked.
