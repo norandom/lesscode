@@ -11,22 +11,46 @@ the code involved, plants faults in disposable copies to find gaps in your
 tests, and measures how much code a proposed rewrite actually removes.
 You choose what to change. The agent can write the edit and run the checks.
 
-[Install](#install) · [Agent quickstart](#quickstart) · [Upgrade from 2.5.1](#upgrade-from-251) · [Measured reductions](#how-much-smaller-does-the-code-get)
+[Install](#install) · [First agent prompt](#try-it-in-your-project) · [Optional LLM setup](#optional-llm-setup) · [Upgrade](#upgrade-from-251) · [Trial results](#how-much-smaller-does-the-code-get)
 
-## Install
+## Quickstart
 
-Install on the machine where your agent runs project commands. The
-[release installer](https://github.com/norandom/lesscode/releases/latest)
-installs `lesscode-core` and **five agent skills** for your user account.
-These commands skip the optional model helper and Kiro metrics tool.
-[Platforms, custom paths and signature checks](#installation-options) are below.
-Already have Lesscode? [Check the upgrade steps first](#upgrade-from-251).
+Imagine you maintain an online store. Two parts of checkout calculate a
+discount, and you want to keep just one. Start by asking your agent to
+trace an existing checkout test. You want to find out which calculation
+the test reaches and whether it covers an expired coupon.
 
-### Install the CLI
+**Can I use my codebase?** Lesscode 3.0.0 supports **Python, JavaScript,
+TypeScript, Java and Rust** for structural analysis and reviewed discovery.
+Use a Git checkout where your agent can run the project's own build and
+tests. In a mixed project, the agent should trace the full behavior,
+check any language boundary separately and flag missing coverage.
+[Support by command](#what-you-can-do-with-it-today) lists the limits.
 
-**Linux or macOS** — Use Python 3.9+ for the skills. Without Python, the
-installer skips the skills. Linux binaries need glibc 2.39 or newer.
-For older systems, [build from source](#build-from-source).
+**How much can I remove?** In [five measured comparisons](#how-much-smaller-does-the-code-get)
+the code got **5.6% to 18.8% smaller** by syntax tree leaves. All five
+fell short of the substantial reduction threshold. These figures apply
+to the selected code. There is no established whole-project percentage.
+For checkout, the first useful result might be a missing test.
+
+**Do I need to set up an LLM?** If you already use Codex, Claude Code
+or another [supported agent](docs/agents.md#install-globally-for-your-user),
+keep using its model. You can also [use the CLI by hand](#try-it-on-one-change).
+Only Lesscode's own generation features need the optional model setup below.
+
+### Install
+
+Run the installer on the machine where the agent opens your project.
+It installs `lesscode-core` and five skills for your user account.
+[Upgrading an existing installation?](#upgrade-from-251) Back up changed
+skills before rerunning it. See [installation options](#installation-options)
+for custom paths and signature checks.
+
+#### Install the CLI
+
+**Linux or macOS** — Python 3.9+ installs the skills. Without Python, the
+installer skips them. Linux binaries need glibc 2.39 or newer. For older
+systems, [build from source](#build-from-source).
 
 ```sh
 curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh |
@@ -38,8 +62,8 @@ lesscode-core --version
 The `export` applies to this shell. If needed, add the same line to your
 shell profile so a new agent terminal can find the binary.
 
-**Windows PowerShell** — No Python required. `LESSCODE_ADD_TO_PATH` adds the
-install directory to your user `PATH` for new terminals.
+**Windows PowerShell** — No Python required. The installer adds the
+directory to your user `PATH` for new terminals with the settings below.
 
 ```powershell
 $env:LESSCODE_WITH_MODEL = '0'
@@ -48,63 +72,83 @@ $env:LESSCODE_ADD_TO_PATH = '1'
 Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | Invoke-Expression
 ```
 
-### Add the five agent skills
+#### Add the five agent skills
 
-The same installer copies the skills to `~/.agents/skills/` for Codex,
-Mistral Vibe and OpenCode. It also checks for existing Claude Code, ZCode
-and Antigravity profiles. For a project-only install, a missing profile
-or Claude Desktop, see [agent setup](docs/agents.md).
+The installer does this automatically. Codex, Mistral Vibe and OpenCode
+share `~/.agents/skills/`. Existing Claude Code, ZCode and Antigravity
+profiles get separate copies. See [agent setup](docs/agents.md) for a
+project-only install, a missing profile or Claude Desktop.
+
+### Optional LLM setup
+
+**Using your agent? [Skip to your first prompt](#try-it-in-your-project).**
+A message about missing model settings is expected with the commands
+above. Discovery and checked refactors still work.
+
+For `regenerate run` or live guide optimization, change
+`LESSCODE_WITH_MODEL` from `0` to `1` in the install command and run it
+to install `lesscode-model`. Then open a new terminal.
+
+| Platform | Start the setup menu | Check saved settings offline |
+| --- | --- | --- |
+| Linux or macOS | `lesscode-setup.py` | `lesscode-setup.py --status` |
+| Windows PowerShell | `lesscode-setup.ps1` | `lesscode-setup.ps1 -Status` |
+
+1. Select your provider or a compatible local endpoint. Enter the model
+   ID and choose a reasoning level. Leave the default if unsure.
+2. Enter the API key at the hidden terminal prompt. Keep it out of chat
+   and shell commands.
+3. Review the endpoint and approve the built-in test if you want to
+   proceed. It can incur API charges. A successful test saves the profile
+   and key in `~/.lesscode/model.env` as plain text. Keep that file private.
+   Run the offline status command above to confirm the saved model.
+   See [guided setup](docs/model-endpoint.md#guided-setup) for details.
+
+### Try it in your project
 
 Open a **fresh agent session in the project you want to simplify**.
-Run `lesscode-core --version` in its terminal and look for
+Run `lesscode-core --version` in its terminal. For this release, expect
 `lesscode-core 3.0.0`. Ask the agent to list the five Lesscode skills.
 If any are missing, [check the skill locations](docs/agents.md#verify-in-a-new-session).
-A message about missing model settings is expected with this setup.
-Your agent uses its own model. Discovery and checked refactors need no
-separate Lesscode model API.
 
-## Quickstart
-
-### 1. Ask the agent to trace one behavior
-
-Paste this into Codex. In Claude Code, use `/lesscode-discovery` in
-place of `$lesscode-discovery`. Replace the example with a behavior you
-recognize in your project.
+**1. Trace the behavior without editing.** In Codex, paste the following.
+In Claude Code, start with `/lesscode-discovery`. Replace checkout with a
+behavior you know in your project.
 
 ```text
 $lesscode-discovery Trace how checkout applies a discount code.
 Use lesscode-core to inventory the components and languages first.
-Start at a real test, follow the call into the implementation, and show
-where the total changes.
-List the related files, tests, and any gaps in coverage. Tell me what
-could disappear, what would replace it, and how to verify the change.
-Stop before editing.
+Flag any unsupported part of this behavior before suggesting a change.
+Follow a real test through the callers and helpers to the total it changes.
+Are there two calculations we could combine? Which cases might the tests
+miss? Show the files, evidence and gaps. Stop before editing.
 ```
 
-Look for a specific test and call site, the implementation it reaches,
-the helpers and state it affects, and a proposed before/after comparison.
-If two implementations could receive the call, resolve that ambiguity
-before accepting a change. A mixed-language boundary needs its own check.
+For example, the agent might find that both the cart and payment code
+calculate discounts, but only the cart checks expiry. Removing one
+calculation now could change the price. Look for an answer that names
+the exact test, files, difference in behavior and proposed check.
 
-### 2. Protect the behavior and check one edit
-
-Once the scope looks right, continue in the same conversation.
+**2. Protect the behavior and check one edit.** If the agent found a
+similar gap, continue in the same conversation. Substitute the case it
+actually found.
 
 ```text
-Use the deconvolute skill to measure the related sources together.
-Use protect-before-reduce to find faults the tests miss. Add a regression
-for any missed behavior and show that it catches the fault.
-If the scope is covered, use refactor-in-steps for one small edit.
-Run the project tests and compare the same scope, including new helpers
-and changed callers. Show the diff, any missed faults, and the before
-and after counts of syntax tree leaves and named nodes.
-Explain any unverified behavior. Stop before committing.
+Use deconvolute to measure the related sources together. Use
+protect-before-reduce to add a test for an expired coupon. Show that it
+passes on the original code and fails when the expiry check is removed.
+If the two callers need the same rule, use refactor-in-steps to share it.
+Run the project tests. Include all helpers and changed callers in the
+comparison. Show the diff, missed faults, and before and after counts of
+syntax tree leaves and named nodes. Stop before committing.
 ```
 
-Ask for [`untangle-state`](.agents/skills/untangle-state/SKILL.md) if the
-difficulty is shared mutable state. Review the [step verdict](docs/steps.md)
-and [size verdict](#how-much-smaller-does-the-code-get) separately.
-An accepted edit can still save very little code.
+**3. Read the result.** A passing [step check](docs/steps.md) tells you
+which behavior checks passed. The [size verdict](#how-much-smaller-does-the-code-get)
+tells you how much code disappeared. An accepted edit can still have a
+`marginal` size verdict. If the two rules differ intentionally, keep them
+separate. If shared state is the problem, ask for `untangle-state` to
+compare the states each caller can change.
 
 [How the skills work together](docs/commands.md#how-one-skill-leads-to-the-next) · [Try the CLI without an agent](#try-it-on-one-change)
 
@@ -125,15 +169,19 @@ An accepted edit can still save very little code.
 
 ### Upgrade from 2.5.1
 
-1. **Update the CLI and the skills together.** Review and move the old
-   `lesscode-discovery`, `deconvolute`, `refactor-in-steps` and
-   `untangle-state` folders to a backup outside each
-   [personal skills directory](docs/agents.md#install-globally-for-your-user).
-   Keep local edits. `protect-before-reduce` is unchanged from 2.5.1.
-2. Rerun the [installer](#install-the-cli). It refuses to overwrite a
-   differing skill, even if it already copied the binary. Refresh any
-   [project-local copies](docs/agents.md#copy-the-skills-into-your-project)
-   separately and start a fresh agent session.
+**The installer downloads new skills but won't overwrite different
+copies.** It adds missing folders and keeps identical ones. If any
+installed skill differs, it stops before writing skills. The CLI
+may already have been updated, so check both.
+
+1. Move the four changed folders to a backup outside each personal skills
+   directory. They are `lesscode-discovery`, `deconvolute`,
+   `refactor-in-steps` and `untangle-state`. Keep local edits.
+   `protect-before-reduce` is unchanged from 2.5.1.
+2. Rerun the [installer](#install-the-cli). For a copyable command see
+   [back up and update the skills](docs/agents.md#back-up-and-update-the-skills).
+   Refresh [project-local copies](docs/agents.md#copy-the-skills-into-your-project)
+   separately. Start a fresh agent session and verify all five skills.
 3. Existing Python discovery and legacy receipts retain their original
    meaning. For ordered observations, create a new reviewed plan.
    For JavaScript, supply the review root and snapshot. See the
@@ -194,14 +242,6 @@ That is the whole idea, in three moves:
 See [checked steps](docs/steps.md) and [testability](docs/testability.md)
 for the commands and the limits of the evidence. The checked workflow
 can use a change written by a developer or an agent.
-
-### Do I need a model API?
-
-The CLI can discover code and check refactors without a model. For `regenerate run` or
-live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
-before starting. For guided setup, run the installer in an interactive
-terminal with `LESSCODE_WITH_MODEL` unset. For an offline status check use
-`lesscode-setup.ps1 -Status` in PowerShell or `lesscode-setup.py --status` on Linux and macOS.
 
 ### Onboarding an existing codebase
 

@@ -69,6 +69,47 @@ python3 scripts/install-skills.py --global
 python3 scripts/install-skills.py --global vibe claude-code antigravity
 ```
 
+## Back up and update the skills
+
+When moving from 2.5.1 to 3.0.0, four skills changed. The installer
+downloads their new files with the CLI but stops if any installed copy
+differs. It can leave the binary updated and the skills unchanged.
+
+**Linux and macOS with Bash** — Review the four folder names first.
+The commands below move those folders out of the known personal profiles,
+print the backup location and reinstall the CLI and skills. They leave
+`protect-before-reduce` in place and skip optional model and Kiro setup.
+
+```bash
+(
+  set -euo pipefail
+  backup=$(mktemp -d "$HOME/lesscode-backup.XXXXXX")
+  echo "Backup in $backup"
+  for p in .agents .claude .zcode .gemini/config; do
+    mkdir -p "$backup/$p"
+    for s in lesscode-discovery deconvolute refactor-in-steps untangle-state; do
+      dir="$HOME/$p/skills/$s"
+      if [ -d "$dir" ]; then mv "$dir" "$backup/$p/"; fi
+    done
+  done
+  curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
+  "$HOME/.local/bin/lesscode-core" --version
+)
+```
+
+**Windows PowerShell** — In the [personal locations](#install-globally-for-your-user)
+above, move the same four folders into a backup outside the skills
+directories. Keep each profile's backup separate. Rerun the
+[PowerShell installer](https://github.com/norandom/lesscode#install-the-cli)
+and open a new terminal.
+
+On all platforms, compare local customizations with the installed skills
+before restoring edits. If the installer names another conflicting
+directory, back it up and move it aside before retrying. Project-local
+copies require a [separate update](#copy-the-skills-into-your-project).
+[Verify in a fresh session](#verify-in-a-new-session) even if the binary
+already reports 3.0.0.
+
 ## Copy the skills into your project
 
 Download `lesscode-skills.zip` from the [release](https://github.com/norandom/lesscode/releases)
