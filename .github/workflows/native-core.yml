@@ -10,7 +10,26 @@ permissions:
   contents: read
 
 jobs:
+  docs:
+    name: Documentation links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      native: ${{ steps.check.outputs.native }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select checks and verify documentation
+        id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 tools/check_docs.py "$BASE"
+
   linux-dagger:
+    needs: docs
+    if: ${{ !cancelled() && needs.docs.outputs.native != 'false' }}
     name: Native core Linux via Dagger
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -37,6 +56,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   step-guard:
+    needs: docs
+    if: ${{ !cancelled() && needs.docs.outputs.native != 'false' }}
     # The repository holds itself to its own boundary: a step branch arrives
     # only with an accepted verdict, or an override on the ledger, for exactly
     # the content it has. The guard runs nothing; it reads the commit. A branch
@@ -60,6 +81,8 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: native/target/debug/lesscode-core step guard --branch "$BRANCH" --revision HEAD
   native:
+    needs: docs
+    if: ${{ !cancelled() && needs.docs.outputs.native != 'false' }}
     name: Native core ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
