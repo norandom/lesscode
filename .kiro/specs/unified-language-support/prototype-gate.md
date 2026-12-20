@@ -1549,6 +1549,7 @@ discarded every pause before state evaluation. No ordered-effect claim
 passed. The gate remains revise.
 
 ## TypeScript script-ID effects
+<a name="typescript-scriptid-effects"></a>
 
 Group 301 · One emitted effect path supported · 2026-12-18.
 [R383](../../../docs/research/2026-12-18/52-typescript-scriptid-effects.md)
@@ -1603,6 +1604,7 @@ contents. Native test-lead discovery and ordinary step refusal remain
 open. The gate remains revise.
 
 ## Rust pre-error fault
+<a name="rust-preerror-fault"></a>
 
 Group 306 · One same-error state difference supported · 2026-12-18.
 [R388](../../../docs/research/2026-12-18/57-rust-preerror-fault.md)

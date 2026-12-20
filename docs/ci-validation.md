@@ -1,5 +1,32 @@
 # Native platform evidence
 
+## Documentation-only changes
+
+The first job in [Native core correctness](../.github/workflows/native-core.yml)
+is `Documentation links`. It compares the previous push tip with the new
+commit on main, or the pull request base with the proposed merge. It checks
+both names of a renamed file.
+
+When every changed path is documentation, only this job runs. It skips
+Dagger, the step guard build and all four other platform builds.
+[The path rules](../tools/check_docs.py) cover the project README, agent
+instructions, Markdown under `docs/` and `.kiro/`, documentation images
+and selected native and model guides. A guide used by the optimizer
+(`docs/experiments/annotation-driver/pack-guide-v3.md`) and everything in
+`docs/examples/report-set/` are native test inputs. Changes to these files,
+agent skills, code, workflows or any unrecognized path run the full suite.
+
+The link check reads changed Markdown and rechecks the main guides and
+indexes for broken incoming links. It checks inline links, image paths,
+headings and named anchors, including GitHub links to this repository's
+main branch. It runs offline. Check external sites and downloads separately
+when editing those links.
+
+To check the last commit locally, run `python3 tools/check_docs.py HEAD^`
+at the repository root. This command reports the selection without starting
+a build. A missing comparison revision, an empty diff or a manual dispatch
+selects the full workflow.
+
 ## Rust core: Dagger and Actions
 
 `.github/workflows/native-core.yml` runs the Linux checks through the local
@@ -147,7 +174,7 @@ from the [reviewed history](research/2026-12-15/14-threshold-transfer.md).
 
 ## Step guard on this repository
 
-The job `Step guard` in the same workflow builds `lesscode-core` from the
+On full runs the job `Step guard` builds `lesscode-core` from the
 pushed commit and runs
 
 ```sh
@@ -156,8 +183,8 @@ lesscode-core step guard --branch "$BRANCH" --revision HEAD
 
 A branch that a step declaration names passes only with an accepted verdict,
 or an override on the ledger, for exactly the content it has
-([steps.md](steps.md#6-the-boundary-step-guard-and-the-hook)). Any other
-branch, `main` included, passes as "not a step branch". The checkout fetches
+([steps.md](steps.md#6-the-boundary-step-guard-and-the-hook)). Other
+branches pass as "not a step branch". The checkout fetches
 the whole history, because the guard reads the base commit of the step. To
 make the job a boundary, mark it as a required check for `main` in the
 repository settings; the workflow alone only reports.
@@ -201,13 +228,15 @@ resolves to the newest release. The install scripts rely on that.
 
 Starting the workflow by hand (`workflow_dispatch`) runs only the build stage.
 Use it to check packaging before tagging. The release workflow does not run
-the test suite; tag only a commit whose `Native core correctness` run is
-green. The Linux binaries link against the runner's glibc (2.39 on Ubuntu
+the test suite. Tag only a commit with a successful full `Native core correctness`
+run. If only documentation checks ran, dispatch `Native core correctness`
+manually on the release revision and verify all jobs before tagging.
+The Linux binaries link against the runner's glibc (2.39 on Ubuntu
 24.04).
 
-To cut a release: bump the version in `native/Cargo.toml`, `native/Cargo.lock`,
-`CITATION.cff`, `.zenodo.json` and the README badge; push; wait for green CI;
-push the tag; approve the `release` environment when asked. Zenodo archives
+To cut a release, bump the version in `native/Cargo.toml`, `native/Cargo.lock`,
+`CITATION.cff` and `.zenodo.json`. Push and wait for full CI to pass.
+Push the tag and approve the `release` environment when asked. Zenodo archives
 the release when it is published. The tag follows the core's version;
 `lesscode-model` states its own version from `model/Cargo.toml`.
 
