@@ -72,6 +72,25 @@ output file will be overwritten, even inside your source tree.
   the commits being pushed. [Choose a hook](adoption.md#what-to-run-before-a-push)
   based on which checks you need.
 
+## How language support works
+
+The [structural driver](../native/src/adapters/driver/) uses Tree-sitter
+grammars and [language packs](../native/packs/) to identify decisions,
+writes and calls. The [registry](../native/src/adapters/driver/registry.rs)
+binds the packs to the binary. A pack describes syntax. To follow an
+import to the right implementation, Lesscode also needs the project's
+build inputs and [reviewed discovery](driver.md#reviewed-discovery).
+An [observed step](steps.md#reviewed-observations) compares effects
+using the project's own toolchain.
+
+To add a language, compile its grammar into the engine, register a pack
+and run `deconvolute admit-pack` against [control cases](driver.md#language-packs).
+Check discovery and execution separately. Use a project with a real test,
+two plausible providers and a fault the test should catch. Require a gap
+when the provider is ambiguous. See the [five-language design](../.kiro/specs/unified-language-support/design.md)
+and [release checks](../.kiro/specs/unified-language-support/verification/release/README.md)
+for the full criteria.
+
 ## Research commands
 
 `prepare`, `compare`, `admission`, `surface` and `regenerate` use frozen

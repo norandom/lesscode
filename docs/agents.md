@@ -1,10 +1,12 @@
 # Install the Lesscode skills
 
-Install [lesscode-core](install.md) on the machine that runs the project tests.
+[Open the documentation index](https://github.com/norandom/lesscode/blob/main/docs/README.md) · [Follow the first change](https://github.com/norandom/lesscode/blob/main/docs/first-change.md)
+
+Install [lesscode-core](https://github.com/norandom/lesscode/blob/main/docs/install.md) on the machine that runs the project tests.
 Check `lesscode-core --version` in the agent's terminal. The binary measures code and runs
 checks. The five skills tell the agent how to choose the work and interpret those checks.
 
-Use the [project vocabulary](ontology.md) when reporting a change. Name
+Use the [project vocabulary](https://github.com/norandom/lesscode/blob/main/docs/ontology.md) when reporting a change. Name
 the system under test and the operation it provides before describing a
 test case. Report code size in syntax tree leaves and named syntax nodes.
 Reserve tokens for AI model usage.
@@ -17,7 +19,7 @@ for the phases, command outputs and next steps.
 Global here means available across projects for one OS account. Start a fresh agent session
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
-The [Lesscode installer](install.md)
+The [Lesscode installer](https://github.com/norandom/lesscode/blob/main/docs/install.md)
 sets up the five bundled skills using PowerShell on Windows or Python
 3.9+ on Linux and macOS. Check the locations your agent reads.
 
@@ -57,7 +59,7 @@ binary may already have been installed.
 
 1. Move the folder named in the message to a backup outside the skills
    directory. Keep customizations and use separate backups for each profile.
-2. Rerun the [installer](install.md).
+2. Rerun the [installer](https://github.com/norandom/lesscode/blob/main/docs/install.md).
    If it names another conflict, repeat for that folder.
 3. Check [project-local copies](#copy-the-skills-into-your-project)
    separately. [Verify all five skills in a fresh session](#verify-in-a-new-session)

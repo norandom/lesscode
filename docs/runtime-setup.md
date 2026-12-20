@@ -76,4 +76,4 @@ scope is configured separately; Git ignore rules do not define which source
 bytes the evaluator measures.
 
 Next: [install and probe the analyzers](analyzer-setup.md), then run the
-[unchanged fixture](../README.md#try-an-unchanged-pair-first).
+[unchanged fixture](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/README.md#try-an-unchanged-pair-first).

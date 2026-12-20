@@ -43,7 +43,7 @@ workflow. Choose new output names for every invocation:
 .\.venv\Scripts\lesscode-baseline.exe run --plan ../comparison-plan.json --out ../comparison-run
 ```
 
-On Linux/macOS use `.venv/bin/lesscode-baseline`; the [README](../README.md#try-an-unchanged-pair-first)
+On Linux/macOS use `.venv/bin/lesscode-baseline`; the [README](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/README.md#try-an-unchanged-pair-first)
 has the complete commands. The environment's module entry point accepts the same
 arguments, for example `uv.exe run --no-project --no-python-downloads --python .venv/Scripts/python.exe python -m lesscode_baseline --help`.
 `--help` and `--version`

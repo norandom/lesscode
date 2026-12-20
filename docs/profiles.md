@@ -35,7 +35,7 @@ Copy the example profile and its runner resources together when learning the
 format. For a different project, replace the check runner, expected IDs and
 resource list with that project's real executable contract. Required
 schema-version-1 fields are validated by
-[`Profile.from_dict`](../src/lesscode_baseline/contracts.py); unknown fields and
+[`Profile.from_dict`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/contracts.py); unknown fields and
 duplicate JSON keys fail rather than being ignored.
 
 ## Select the measured source
@@ -62,7 +62,7 @@ Use JUnit (`result_format: "junit"`) or the typed normalized evidence contract
 (`result_format: "normalized"`). The result file must be freshly produced at the
 declared path in the check copy. Expected IDs must match the reader's normalized
 identities; examine the fixture runner and
-[`tests/test_checks.py`](../tests/test_checks.py) for examples. Merely running
+[`tests/test_checks.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/tests/test_checks.py) for examples. Merely running
 `pytest`, `unittest` or another command with exit 0 does not supply a complete
 result inventory.
 

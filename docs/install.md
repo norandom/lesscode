@@ -43,7 +43,13 @@ then [check all five skills](agents.md#verify-in-a-new-session).
   and run the installer again. A binary update can succeed even if skill
   installation stops.
 
-[Try your first prompt](../README.md#quickstart).
+[Try your first prompt](../README.md#try-it-in-your-project) or
+[follow a complete example](first-change.md).
+
+If you opened `docs/agents.md` inside the 3.0.0 download, use the
+[online agent guide](https://github.com/norandom/lesscode/blob/main/docs/agents.md)
+for current download links and the [measurement glossary](ontology.md).
+The archive contains only the agent guide from this directory.
 
 ## Optional LLM setup
 

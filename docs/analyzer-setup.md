@@ -74,5 +74,5 @@ After a successful default installation, use
 `--tool-paths .tools/analyzers/entrypoints.json` when preparing a plan. A custom
 tool root produces its metadata there instead. Keep that environment in place
 while a prepared plan refers to it; rerunning setup requires a fresh tool root.
-Next: run the [unchanged fixture](../README.md#try-an-unchanged-pair-first) or
+Next: run the [unchanged fixture](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/README.md#try-an-unchanged-pair-first) or
 configure a [project-specific profile](profiles.md).

@@ -87,7 +87,7 @@ outside the demonstrated cases. An invalid mutant never counts as a kill.
   Read the [upgrade notes](../../../../../docs/releases/3.0.0.md),
   [driver](../../../../../docs/driver.md#start-from-a-reviewed-test-call)
   and [review contract](../../../../../docs/steps.md#reviewed-observations)
-  alongside the [capability matrix](../../../../../README.md#what-you-can-do-with-it-today).
+  alongside the [capability matrix](../../../../../docs/support.md#support-by-command).
   Existing Python discovery and legacy receipts retain their own rules.
 
 ## Platform verification

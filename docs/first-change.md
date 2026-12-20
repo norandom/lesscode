@@ -9,9 +9,19 @@ the rule that implements it and a test that would catch a mistake.
 
 ## Trace the rule
 
-Ask your agent to inventory the project with `lesscode-core`. Follow one
-real test through the callers and helpers that change the total. Check
-[language support](support.md) for each component and verify any
+For a fuller trace, paste this in Codex or replace the skill name with
+`/lesscode-discovery` in Claude Code.
+
+```text
+$lesscode-discovery Trace how checkout applies a discount code.
+Use lesscode-core to inventory the components and languages first.
+Follow a real test through the callers and helpers to the total it changes.
+Do the cart and payment service both check expiry? Show which cases the
+test covers, where coverage is missing and which files belong together.
+Flag anything you could not verify. Stop before editing.
+```
+
+Check [language support](support.md) for each component and verify any
 cross-language calls separately. If a necessary part is missing, stop
 and identify the missing evidence.
 

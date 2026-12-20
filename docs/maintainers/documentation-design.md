@@ -29,6 +29,17 @@ another team. Keep enforcement separate from the [trial](../adoption.md).
 | What should I see? | First change guide | Look for a test and the rule it exercises, or a gap. |
 | How do I go further? | Guides | Separate setup, edits, review and maintenance. |
 
+### Keep public links working
+
+When moving a section, keep shared bookmarks on the README and put
+the relevant guide link at the destination. Check the rendered GitHub
+page, including both installer commands and the image. Compare the
+linked measurements and trial records with the previous index.
+The release archive ships only `docs/agents.md` from this directory.
+Use full GitHub URLs for its links to other documents and verify the
+guide in isolation. Keep the [trial index](../evidence/README.md)
+separate from the [first change](../first-change.md).
+
 ## Earlier design records
 
 This is the COBESY composition plan behind the adopter README and technical

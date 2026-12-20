@@ -42,4 +42,4 @@ rewrite passed the check.
 
 [Read the recorded trial](research/2026-11-11/19-refused-pinned-accepted.md) · [Try a checked step](steps.md)
 
-[Lesscode documentation](README.md)
+[More trials and evidence](evidence/README.md) · [Lesscode documentation](README.md)

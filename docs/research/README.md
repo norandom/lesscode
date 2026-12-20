@@ -259,7 +259,7 @@ informs the [current gate](../../.kiro/specs/unified-language-support/prototype-
 ## R388 Rust pre-error state fault (2026-12-18)
 
 The [same-error state control](2026-12-18/57-rust-preerror-fault.md)
-informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-preerror-fault).
+informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate.md#rust-pre-error-fault).
 
 ## R387 Java add-state fault (2026-12-18)
 
@@ -284,7 +284,7 @@ informs the [B/C gate](../../.kiro/specs/unified-language-support/prototype-gate
 ## R383 TypeScript script-ID effects (2026-12-18)
 
 The [corrected ordered trace](2026-12-18/52-typescript-scriptid-effects.md)
-informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-scriptid-effects).
+informs the [B-group gate](../../.kiro/specs/unified-language-support/prototype-gate.md#typescript-script-id-effects).
 
 ## R382 TypeScript ordered-effect stop (2026-12-18)
 
@@ -1043,7 +1043,7 @@ release decisions remain separate.
 
 ## R241 Reduction decision (2026-12-13)
 
-[Owner amendment](2026-12-13/19-reduction-decision.md) makes independent registration optional and preserves [run matching](../../.kiro/specs/solver-guided-reduction/requirements.md#L83).
+[Owner amendment](2026-12-13/19-reduction-decision.md) makes independent registration optional and preserves [run matching](../../.kiro/specs/solver-guided-reduction/requirements.md#5-enforce-and-ship).
 
 ## R240 SMT repair in a second checkout (2026-12-13)
 

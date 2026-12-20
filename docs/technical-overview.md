@@ -51,17 +51,17 @@ flowchart TD
 
 | Module | Responsibility |
 | --- | --- |
-| [`contracts.py`](../src/lesscode_baseline/contracts.py) | Versioned records, strict JSON readers and serialization |
-| [`config.py`](../src/lesscode_baseline/config.py) | Profile loading, command resolution, tool bindings and integrity checks |
-| [`snapshot.py`](../src/lesscode_baseline/snapshot.py) | Source classification, byte identity and disposable workspaces |
-| [`metrics.py`](../src/lesscode_baseline/metrics.py) | Product-only staging, analyzer normalization and size definitions |
-| [`process.py`](../src/lesscode_baseline/process.py) | Bounded execution, logs and behavior-result readers |
-| [`process_windows.py`](../src/lesscode_baseline/process_windows.py) | Native Windows child-process lifecycle |
-| [`decision.py`](../src/lesscode_baseline/decision.py) | Metric compatibility, scalar thresholds and decision precedence |
-| [`report.py`](../src/lesscode_baseline/report.py) | Human summaries, atomic persistence and verified recovery |
-| [`evaluation.py`](../src/lesscode_baseline/evaluation.py) | Integration of the pair-evaluation lifecycle |
-| [`experiments.py`](../src/lesscode_baseline/experiments.py) | Trial reconciliation, confounding checks and descriptive aggregation |
-| [`cli.py`](../src/lesscode_baseline/cli.py) | Plan/run/summarize commands and exit mapping |
+| [`contracts.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/contracts.py) | Versioned records, strict JSON readers and serialization |
+| [`config.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/config.py) | Profile loading, command resolution, tool bindings and integrity checks |
+| [`snapshot.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/snapshot.py) | Source classification, byte identity and disposable workspaces |
+| [`metrics.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/metrics.py) | Product-only staging, analyzer normalization and size definitions |
+| [`process.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/process.py) | Bounded execution, logs and behavior-result readers |
+| [`process_windows.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/process_windows.py) | Native Windows child-process lifecycle |
+| [`decision.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/decision.py) | Metric compatibility, scalar thresholds and decision precedence |
+| [`report.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/report.py) | Human summaries, atomic persistence and verified recovery |
+| [`evaluation.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/evaluation.py) | Integration of the pair-evaluation lifecycle |
+| [`experiments.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/experiments.py) | Trial reconciliation, confounding checks and descriptive aggregation |
+| [`cli.py`](https://github.com/norandom/lesscode/blob/73c39e32cf217040bf9498ca99b26c77ef0da8b7/src/lesscode_baseline/cli.py) | Plan/run/summarize commands and exit mapping |
 
 Preparation reads a profile, identifies both source trees, resolves declared
 resources and commands, and probes fixed tool versions. It does not run project

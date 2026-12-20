@@ -31,7 +31,7 @@ This readmits retained ATS observations; it does not rerun them. The fresh
 actual external output, accepted result and equal specimen hashes. Retained
 [JSON](../evidence/native-core-readiness/ats-result.json) and
 [Markdown](../evidence/native-core-readiness/ats-report.md) contain the result.
-Use [the discovery recipe](../compression-procedure.md) to freeze a new manifest,
+Use [the supplied-pair recipe](../../.agents/skills/lesscode-discovery/references/native-workflow.md) to freeze a new manifest,
 run unchanged checks externally on both copies and supply their artifacts.
 `prepare --manifest MANIFEST --baseline ROOT --out FRESH.json` freezes the trial;
 `compare` requires that freeze, both roots, evidence and explicit artifact roots.

@@ -81,7 +81,7 @@ dispatch refusal under 9.6–9.7. The JS launcher and TS command crossed
 one actual Node interface. A separate observer identified two changed
 outcomes. Native checking and publication of that crossing remain open.
 
-The [published command matrix](../../../README.md#what-you-can-do-with-it-today)
+The [published command matrix](https://github.com/norandom/lesscode/blob/76890830abe69f37a96ed3710e2fd0a8f8988c77/README.md#what-you-can-do-with-it-today)
 distinguishes Python discovery, four structural choices and name-based
 calls. The [step guide](../../../docs/steps.md) describes the four
 mutation workflows. The [agent guidance](../../../docs/agents.md#check-a-mixed-project)
