@@ -1,5 +1,7 @@
 # Lesscode
 
+![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
+
 Lesscode helps your coding agent simplify code and check what your tests protect.
 
 ## Quickstart
