@@ -18,8 +18,12 @@ Global here means available across projects for one OS account. Start a fresh ag
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
 **From v2.5.0**, the standard installer includes the skills and sets them up
-automatically using PowerShell on Windows or Python 3.9+ on Linux and macOS. If you already
-installed v2.4.0 skills, review and move the older folders aside before upgrading.
+automatically using PowerShell on Windows or Python 3.9+ on Linux and macOS.
+For the [3.0.0 upgrade](https://github.com/norandom/lesscode#upgrade-from-251),
+back up the four changed skills from 2.5.1 outside each destination below.
+Move older or locally edited copies aside before rerunning the installer.
+Check project-local copies separately. The CLI version alone cannot tell
+you whether the skills were refreshed.
 
 **For v2.4.0 only**, the skills ship separately. Extract the entire
 [skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip)

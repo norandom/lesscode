@@ -6,99 +6,167 @@
 
 ![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
 
-Lesscode is for making a grown codebase smaller without losing features. Code
-that was written by hand, or by a model, often repeats what the project's
-framework, its libraries or the language already provide. Lesscode helps you
-find such places and check the change you make there.
+Lesscode helps a coding agent simplify one behavior at a time. It traces
+the code involved, plants faults in disposable copies to find gaps in your
+tests, and measures how much code a proposed rewrite actually removes.
+You choose what to change. The agent can write the edit and run the checks.
 
-A change counts when there is less code and less structure to maintain for the
-same features and the same public contracts. Moving code into another module,
-hiding it behind a wrapper or dropping a feature does not count. What a
-replacement brings with it counts too: its dependencies, its configuration and
-any difference in behaviour.
+[Install](#install) · [Agent quickstart](#quickstart) · [Upgrade from 2.5.1](#upgrade-from-251) · [Measured reductions](#how-much-smaller-does-the-code-get)
 
-The [software engineering vocabulary](docs/ontology.md) explains what
-Lesscode measures. Source size is counted in **syntax tree leaves**.
-**Tokens** refer to AI model usage.
+## Install
 
-## Quickstart
+Install on the machine where your agent runs project commands. The
+[release installer](https://github.com/norandom/lesscode/releases/latest)
+installs `lesscode-core` and **five agent skills** for your user account.
+These commands skip the optional model helper and Kiro metrics tool.
+[Platforms, custom paths and signature checks](#installation-options) are below.
+Already have Lesscode? [Check the upgrade steps first](#upgrade-from-251).
 
 ### Install the CLI
 
-**Linux or macOS**
+**Linux or macOS** — Use Python 3.9+ for the skills. Without Python, the
+installer skips the skills. Linux binaries need glibc 2.39 or newer.
+For older systems, [build from source](#build-from-source).
 
 ```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh |
+  LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
+export PATH="$HOME/.local/bin:$PATH"
+lesscode-core --version
 ```
 
-**Windows PowerShell**
+The `export` applies to this shell. If needed, add the same line to your
+shell profile so a new agent terminal can find the binary.
+
+**Windows PowerShell** — No Python required. `LESSCODE_ADD_TO_PATH` adds the
+install directory to your user `PATH` for new terminals.
 
 ```powershell
-irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex
+$env:LESSCODE_WITH_MODEL = '0'
+$env:LESSCODE_WITH_KIRO = '0'
+$env:LESSCODE_ADD_TO_PATH = '1'
+Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | Invoke-Expression
 ```
-
-Run `lesscode-core --version` in your project terminal. If the command is missing,
-add the directory printed by the installer to your `PATH` and open a new terminal.
-See [installation options and supported platforms](#install).
 
 ### Add the five agent skills
 
-**Windows needs only the built-in PowerShell** to install all five skills and
-configure a model. On Linux and macOS these setup steps use Python 3.9+.
-Codex, Mistral Vibe and OpenCode share one copy. Existing Claude Code, ZCode
-and Antigravity profiles get their own copies. See [agent setup](docs/agents.md)
-for upgrades, project-only installs, the standalone [skills ZIP](https://github.com/norandom/lesscode/releases/latest/download/lesscode-skills.zip)
-and Claude Desktop uploads.
+The same installer copies the skills to `~/.agents/skills/` for Codex,
+Mistral Vibe and OpenCode. It also checks for existing Claude Code, ZCode
+and Antigravity profiles. For a project-only install, a missing profile
+or Claude Desktop, see [agent setup](docs/agents.md).
 
-Open a fresh agent session in your project and try this prompt.
+Open a **fresh agent session in the project you want to simplify**.
+Run `lesscode-core --version` in its terminal and look for
+`lesscode-core 3.0.0`. Ask the agent to list the five Lesscode skills.
+If any are missing, [check the skill locations](docs/agents.md#verify-in-a-new-session).
+A message about missing model settings is expected with this setup.
+Your agent uses its own model. Discovery and checked refactors need no
+separate Lesscode model API.
 
-> Use lesscode-discovery. Survey the project and identify its components and
-> languages before choosing one behavior we could simplify. Trace its
-> callers, helpers, state changes and tests. Show what could disappear,
-> what would replace it and what the tests might miss. If you cannot assess
-> it reliably, explain the gap. Stop before editing.
+## Quickstart
 
-The agent should explain what it found and recommend one next step. To continue,
-say “Add the missing tests only” or “Proceed with the proposed refactor and
-check it.” [See how the skills work together](docs/commands.md#how-one-skill-leads-to-the-next).
+### 1. Ask the agent to trace one behavior
 
-### Do I need a model API?
+Paste this into Codex. In Claude Code, use `/lesscode-discovery` in
+place of `$lesscode-discovery`. Replace the example with a behavior you
+recognize in your project.
 
-Discovery, tests and checked refactors work offline. For `regenerate run` or
-live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
-before starting. The updated installer offers an arrow-key menu and a hidden
-key prompt. For Z.ai, select **GLM-5.3** and press **Enter** to keep **max**.
-You can skip setup and run it later. For an offline check use
-`lesscode-setup.ps1 -Status` in PowerShell or `lesscode-setup.py --status` on Linux and macOS.
+```text
+$lesscode-discovery Trace how checkout applies a discount code.
+Use lesscode-core to inventory the components and languages first.
+Start at a real test, follow the call into the implementation, and show
+where the total changes.
+List the related files, tests, and any gaps in coverage. Tell me what
+could disappear, what would replace it, and how to verify the change.
+Stop before editing.
+```
 
-### Onboarding an existing codebase
+Look for a specific test and call site, the implementation it reaches,
+the helpers and state it affects, and a proposed before/after comparison.
+If two implementations could receive the call, resolve that ambiguity
+before accepting a change. A mixed-language boundary needs its own check.
 
-Ask `lesscode-discovery` to survey the project and record its current metrics
-before edits. The [OpenIDEA kiro-cli option](docs/agents.md#brownfield-onboarding)
-is available from [v2.5.1](docs/releases/2.5.1.md). Accept the interactive
-offer or set `LESSCODE_WITH_KIRO=1` before installing. Use
-`LESSCODE_WITH_KIRO=only` to add it to an existing installation or
-`LESSCODE_WITH_KIRO=0` to skip the offer.
+### 2. Protect the behavior and check one edit
 
-### What should run before every push?
+Once the scope looks right, continue in the same conversation.
 
-**Keep push checks fast. Run fault tests when the change needs them.** Start
-with [one change and one reviewer](docs/adoption.md) before adding a hook.
+```text
+Use the deconvolute skill to measure the related sources together.
+Use protect-before-reduce to find faults the tests miss. Add a regression
+for any missed behavior and show that it catches the fault.
+If the scope is covered, use refactor-in-steps for one small edit.
+Run the project tests and compare the same scope, including new helpers
+and changed callers. Show the diff, any missed faults, and the before
+and after counts of syntax tree leaves and named nodes.
+Explain any unverified behavior. Stop before committing.
+```
 
-| When | What to do |
-| --- | --- |
-| Before a refactor | Trace one behavior with `lesscode-discovery`. Measure its files together and include them in `step plan` to see which planted faults the tests miss. |
-| Before editing risky code | Add tests for missed behavior. Use `step pin` to show each test passes on the original code and fails on the fault. |
-| After a declared step | Run `step check`, review the verdict and commit it. Recheck if the covered code, tests or declaration change. |
-| Before every push | Run your usual fast tests. For declared steps, use `step guard` to verify the committed verdict still matches. It reuses the result without rerunning fault tests. |
-| In CI | Run the project suite. If the team requires checked steps, enforce the guard on the pushed revision so a skipped local hook cannot bypass it. |
+Ask for [`untangle-state`](.agents/skills/untangle-state/SKILL.md) if the
+difficulty is shared mutable state. Review the [step verdict](docs/steps.md)
+and [size verdict](#how-much-smaller-does-the-code-get) separately.
+An accepted edit can still save very little code.
 
-For local automation, choose [`step install-hook`](docs/steps.md#6-the-boundary-step-guard-and-the-hook)
-for the guard and configured budgets, or [`deconvolute install-hook`](#5-stop-a-push-that-breaks-the-ceilings)
-for budgets alone. Both write the same Git hook. Neither runs your regular test suite.
-The guard passes branches with no declared step.
+[How the skills work together](docs/commands.md#how-one-skill-leads-to-the-next) · [Try the CLI without an agent](#try-it-on-one-change)
 
-[Browse all five skills and commands by phase](docs/commands.md) · [Try a change without an agent](#try-it-on-one-change)
+## What changed in 3.0.0
+
+- JavaScript now has its own grammar. Python, JavaScript, TypeScript,
+  Java and Rust share [reviewed discovery](docs/driver.md#reviewed-discovery).
+  A known [test call](docs/driver.md#start-from-a-reviewed-test-call)
+  can anchor the same selection of sources on both revisions.
+- [Observed steps](docs/steps.md#reviewed-observations) compare ordered
+  effects, including state changes before an error. Incomplete evidence
+  stays available for inspection and blocks recording and guard approval.
+- The [release checks](.kiro/specs/unified-language-support/verification/release/README.md)
+  covered one original project per language and a JavaScript-to-TypeScript
+  integration. They verified protected repairs and fresh replay. Broad
+  searches can still be incomplete, and project tests still require
+  the project's own toolchain.
+
+### Upgrade from 2.5.1
+
+1. **Update the CLI and the skills together.** Review and move the old
+   `lesscode-discovery`, `deconvolute`, `refactor-in-steps` and
+   `untangle-state` folders to a backup outside each
+   [personal skills directory](docs/agents.md#install-globally-for-your-user).
+   Keep local edits. `protect-before-reduce` is unchanged from 2.5.1.
+2. Rerun the [installer](#install-the-cli). It refuses to overwrite a
+   differing skill, even if it already copied the binary. Refresh any
+   [project-local copies](docs/agents.md#copy-the-skills-into-your-project)
+   separately and start a fresh agent session.
+3. Existing Python discovery and legacy receipts retain their original
+   meaning. For ordered observations, create a new reviewed plan.
+   For JavaScript, supply the review root and snapshot. See the
+   [upgrade notes](docs/releases/3.0.0.md#upgrading-from-251).
+
+## How much smaller does the code get?
+
+The [published comparisons](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)
+measured **5.6% to 18.8% fewer syntax tree leaves** across five source
+sets. All five size verdicts were `marginal`. The 3.0.0 release checks
+measured behavior and coverage. They provide no new reduction percentage
+for JavaScript or for a whole repository.
+
+| Rewrite | Leaves before → after | Fewer leaves | Fewer named nodes |
+| --- | ---: | ---: | ---: |
+| Java CSVPrinter | 1,420 → 1,341 | 5.6% | 4.4% |
+| Rust lifecycle | 1,846 → 1,716 | 7.0% | 7.5% |
+| Python lifecycle, 7 files | 11,241 → 10,400 | 7.5% | 8.3% |
+| Python report envelope, 6 files | 11,132 → 10,036 | 9.8% | 9.9% |
+| TypeScript degradation | 1,283 → 1,042 | 18.8% | 20.9% |
+
+A density `pass` requires at least **400 fewer leaves**, **20% fewer
+leaves** and **10% fewer named nodes** together. The Rust example
+removed 40.2% of lines with code but only 130 leaves.
+[Reproduce it](#1-measure-the-reduction) with the released CLI.
+
+For your own project, count changed callers, helpers and moved code.
+Report tests, configuration and dependencies separately. Check that the
+same behavior and public contracts survive. A smaller state space or
+fewer duplicated rules can still justify a marginal size result.
+The [counting rules](docs/ontology.md#source-size-and-ai-usage)
+reserve *tokens* for AI usage. The historical JSON field `tokens`
+counts syntax tree leaves.
 
 ## How it works
 
@@ -123,46 +191,57 @@ That is the whole idea, in three moves:
    `step check` answers accepted or refused, by exit code. You merge, or you
    don't.
 
-A person or a model can write the change; the tool judges it and writes nothing
-itself. The original commands cover Python, TypeScript, Java and Rust. They are
-described in [docs/steps.md](docs/steps.md), the reasoning in
-[docs/testability.md](docs/testability.md).
+See [checked steps](docs/steps.md) and [testability](docs/testability.md)
+for the commands and the limits of the evidence. The checked workflow
+can use a change written by a developer or an agent.
 
-All three moves are in the binary from release 1.2.0 (commands below). Letting
-a model do the rewriting exists as a research pipeline in this repository, not
-as a one-command workflow, and what it has delivered so far is modest: candidates that pass their tests and are 6%
-to 19% smaller by syntax tree leaf count ([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
+### Do I need a model API?
 
-[openidea-kiro](https://github.com/norandom/openidea-kiro) has your back while
-you do this: it checks that the specification stays free of contradictions and
-that a change does not make the code harder to change. Lesscode is the step
-after that, less code for the same behaviour.
+The CLI can discover code and check refactors without a model. For `regenerate run` or
+live guide optimization, [configure a model and check its response](docs/model-endpoint.md#guided-setup)
+before starting. For guided setup, run the installer in an interactive
+terminal with `LESSCODE_WITH_MODEL` unset. For an offline status check use
+`lesscode-setup.ps1 -Status` in PowerShell or `lesscode-setup.py --status` on Linux and macOS.
+
+### Onboarding an existing codebase
+
+Ask `lesscode-discovery` to survey the project and record its current metrics
+before edits. For [OpenIDEA kiro-cli](docs/agents.md#brownfield-onboarding),
+change the install command to use `LESSCODE_WITH_KIRO=1`. Use
+`LESSCODE_WITH_KIRO=only` to add it to an existing installation or
+`LESSCODE_WITH_KIRO=0` to skip the offer.
+
+### What should run before every push?
+
+**Keep push checks fast. Run fault tests when the change needs them.** Start
+with [one change and one reviewer](docs/adoption.md) before adding a hook.
+
+| When | What to do |
+| --- | --- |
+| Before a refactor | Trace one behavior with `lesscode-discovery`. Measure its files together and include them in `step plan` to see which planted faults the tests miss. |
+| Before editing risky code | Add tests for missed behavior. Use `step pin` to show each test passes on the original code and fails on the fault. |
+| After a declared step | Run `step check`, review the verdict and commit it. Recheck if the covered code, tests or declaration change. |
+| Before every push | Run your usual fast tests. For declared steps, use `step guard` to verify the committed verdict still matches. It reuses the result without rerunning fault tests. |
+| In CI | Run the project suite. If the team requires checked steps, enforce the guard on the pushed revision so a skipped local hook cannot bypass it. |
+
+For local automation, choose [`step install-hook`](docs/steps.md#6-the-boundary-step-guard-and-the-hook)
+for the guard and configured budgets, or [`deconvolute install-hook`](#5-stop-a-push-that-breaks-the-ceilings)
+for budgets alone. Both write the same Git hook. Neither runs your regular test suite.
+The guard passes branches with no declared step.
 
 ## What you can do with it today
 
-The matrix below describes the **source tree**. Release 2.5.1 has four
-packs and Python discovery. Check the installed version before using
-[reviewed discovery](docs/driver.md#reviewed-discovery) or the new
-[observed step](docs/steps.md#reviewed-observations). [Release 3.0.0](docs/releases/3.0.0.md)
-includes five structural packs. For a known test call, use
-[caller selection](docs/driver.md#start-from-a-reviewed-test-call)
-to check the receiver and related sources on both revisions. Qualification of the shared workflow is
-[tracked separately](.kiro/specs/unified-language-support/release-closure.md#one-release-acceptance-matrix).
-
-The native engine can analyze files without a project runtime. Running
-tests needs your own build tools and commands. You give it
-source files you already have, and it writes JSON receipts you can read in a
-review. No command changes
-your sources, and none of the commands in this table makes a network or model
-request. (The binary also holds the research commands named
-[further down](#what-is-not-checked); one of them, `regenerate`, sends a prompt
-to a model endpoint you configure.)
+The native engine can analyze source without a project runtime. Running
+tests needs your own build tools and commands. The CLI writes JSON
+receipts for review. The optional [research workflow](#what-is-not-checked)
+uses a configured model endpoint for regeneration.
 
 | You want to know | Command | Works on |
 | --- | --- | --- |
+| Which components and languages are present? | [`deconvolute inventory`](docs/driver.md#reviewed-discovery) | All five, with exclusions and support reported per component |
 | Is this rewrite a substantial reduction or a cosmetic one? | `deconvolute density` | Python, TypeScript, JavaScript, Java, Rust |
 | Where does this file decide behaviour and write state? | `deconvolute analyze` | Python, TypeScript, JavaScript, Java, Rust |
-| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/agents.md#find-a-python-responsibility) | Legacy Python up to 100 files. With `--reviewed`, all five within the [inventory limits](docs/driver.md#reviewed-discovery) |
+| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/driver.md#reviewed-discovery) | Legacy Python up to 100 files. With `--reviewed`, all five within the [inventory limits](docs/driver.md#reviewed-discovery) |
 | Which functions of these files call which, by name? | `deconvolute measure-scope` | Python, TypeScript, JavaScript, Java, Rust |
 | Do two versions of a piece of behaviour differ inside stated ranges? | `deconvolute bound-check` | any language; you supply the expressions, the commands and an SMT solver |
 | Which small faults can be planted in this file? | `deconvolute mutate` | Python, TypeScript, JavaScript, Java, Rust |
@@ -177,26 +256,21 @@ that execute your project's commands. They do so in copies of your source tree
 under a work directory you name, never in the tree itself, and they refuse a
 work directory inside or around the source. `deconvolute bound-check` runs the
 solver and the commands its target file names, as written, in a new output
-directory; it copies nothing. `step check` and `step record`
-write three files into your repository, at the places your step declaration
-names: a verdict, an evidence file and a ledger. Everything else only reads. `analyze`, `mutate` and `run` share one engine,
-described in [the agnostic driver](docs/driver.md); what it knows about a
-language is a data file of at most 40 lines (`native/packs/`), not code.
+directory. It copies nothing. `step check` writes a verdict and evidence.
+`step record` writes to the ledger. The hook installers change Git hooks.
+`analyze`, `mutate` and `run` share one engine,
+described in [the driver guide](docs/driver.md). Language packs define
+structural rules. Adapters handle language-specific resolution and observations.
 
 Read [what is not checked](#what-is-not-checked) before you rely on a result.
 Releases before 1.1.0 had different `analyze` and `mutate` commands, bound to
 this project's experiment specimens; their limits are in
 [R55](docs/research/2026-11-10/01-released-binary-adopter-dogfood.md).
 
-## Install
+## Installation options
 
-Use the [Quickstart installer](#quickstart) for your platform. It downloads the
-latest release, verifies the archive's SHA-256 digest and copies the binary
-into a directory you own without administrator privileges.
-
-From [v2.5.0](docs/releases/2.5.0.md), core archives include the
-[agent skills](#add-the-five-agent-skills) and guided model setup. The CLI works
-without Python on every platform.
+The [installer](#install-the-cli) checks the archive's SHA-256 digest
+and copies the binary to a user directory without administrator privileges.
 
 | Platform | Release archive | Default install directory |
 | --- | --- | --- |
@@ -208,10 +282,10 @@ without Python on every platform.
 
 Options, set as environment variables before running the script:
 
-- `LESSCODE_VERSION=1.0.1` installs that release instead of the latest.
+- `LESSCODE_VERSION=3.0.0` installs that release instead of the latest.
 - `LESSCODE_INSTALL_DIR=/some/dir` changes the target directory.
 - `LESSCODE_ADD_TO_PATH=1` (Windows only) appends the directory to your user
-  `PATH`. Without it the script prints the directory and leaves `PATH` alone.
+  `PATH`. The quickstart enables it. Without it the script leaves `PATH` alone.
   On Linux and macOS the script never edits shell profiles.
 - `LESSCODE_WITH_SKILLS=0` skips the per-user skill installation.
 - `LESSCODE_WITH_MODEL=1` installs the model helper without prompts. Set it
@@ -225,9 +299,8 @@ also download an archive and its `.sha256` file by hand from the
 [releases page](https://github.com/norandom/lesscode/releases/latest); each
 archive contains the binary, the license and the third-party notices.
 
-The install scripts check the SHA-256 digest of the download. From release 1.0.2 on, archives are also signed with the project's Ed25519 key and
-carry a GitHub provenance attestation; [release signing](docs/release-signing.md)
-shows how to verify them. Release 1.0.1 itself is not signed.
+See [release signing](docs/release-signing.md#verify-a-download) to verify
+the archive signature, installer checksums and GitHub build provenance.
 
 ### Build from source
 
@@ -244,23 +317,22 @@ The binary is written to `native/target/release/lesscode-core`
 
 ## Try it on one change
 
-Pick a rewrite you can already review by hand: the file before and the file
-after. Keep the receipts outside your source tree.
-
 ### 1. Measure the reduction
 
+From the root of a Lesscode checkout, compare the two Rust examples.
+
 ```sh
-lesscode-core deconvolute density --lang python \
-  --baseline before/ratelimit.py --candidate after/ratelimit.py \
-  --out receipts/density.json
+lesscode-core deconvolute density --lang rust \
+  --baseline native/adapters/rust/baseline_lifecycle.rs \
+  --candidate native/adapters/rust/candidate_lifecycle.rs
 ```
 
-`--lang` is `python`, `typescript`, `java` or `rust`. The command compares
-syntax tree leaves (`tokens` in JSON) and named syntax nodes (`nodes`).
-Both counts exclude comments. The [counting rules](docs/ontology.md#source-size-and-ai-usage)
-explain how the measures overlap. This repository keeps one complete pair you can run it on,
-a Rust one (`native/adapters/rust/baseline_lifecycle.rs` and
-`candidate_lifecycle.rs`, with `--lang rust`). Its receipt reads:
+This example exits with code 1 and prints a `marginal` receipt. For
+your own files, change both paths and choose `python`, `javascript`,
+`typescript`, `java` or `rust`. JavaScript also requires
+[`--review-root` and `--expect-snapshot`](docs/driver.md#reviewed-discovery).
+Use `--out` to save a receipt outside your source tree. The Rust
+receipt includes these values, rounded here for readability.
 
 ```json
 {
@@ -277,21 +349,8 @@ a Rust one (`native/adapters/rust/baseline_lifecycle.rs` and
 }
 ```
 
-This pair is the reason the command works this way. The candidate has 40%
-fewer lines and 7% fewer syntax tree leaves. Denser layout accounts for
-most of the difference. Releases up to 1.1.0 counted lines and reported this pair as
-`pass` ([R86](docs/research/2026-11-11/12-rust-candidate-built-and-measured.md)).
-The project's rewrites in the other languages measure the same way: 5.6%
-fewer syntax tree leaves for the Java one, 7.5% and 9.8% for two Python ones and 18.8%
-for the TypeScript one, where 24% to 44% fewer lines had been reported
-([R87](docs/research/2026-11-11/13-density-by-syntax-specimens-restated.md)).
-
-`pass` requires a drop of at least 400 syntax tree leaves and at least 20%
-of the initial leaf count, plus at least 10% fewer named syntax nodes.
-Anything less is reported as `marginal` with exit code
-1. A marginal verdict says the change is small; it does not say the change is
-wrong. Lines are in the receipt for information and do not count. A file that
-does not parse is refused with exit code 3.
+Both counts exclude comments. The [size thresholds](#how-much-smaller-does-the-code-get)
+ignore layout. A file that fails to parse gives exit code 3.
 
 ### 2. List the write sites
 
@@ -444,8 +503,8 @@ cannot accept a step; only the exit codes can.
   copies run each other's builds and the run is voided
   ([details](docs/driver.md#run-configuration)). A build tool that keeps its
   output outside the project directory needs the same care.
-- The step commands have been used on real steps in Python, TypeScript, Java
-  and Rust projects, one to two steps each. That is a small sample.
+- The five-language release check covered one reviewed responsibility
+  per project. It does not establish support for every framework or dialect.
 - Five languages have a pack. Another needs its grammar compiled into the
   binary and a pack that `admit-pack` accepts.
 - The budget check reads the files in your working tree, not the commits being
@@ -488,10 +547,8 @@ attempts and the revisions to its hypotheses.
 - [Research log](docs/research/README.md): the latest decision first, then the
   record by date.
 - [Multi-language synthesis (R53)](docs/research/2026-11-09/11-multi-language-deconvolution-synthesis.md):
-  four specimens in Python, TypeScript, Java and Rust, reported with 24% to 44%
-  fewer lines. Measured by syntax the same candidates have 6% to 19% fewer
-  syntax tree leaves (R87). Its behavioural figures (100 compared cases, all adverse controls
-  killed) are weaker than they read: see the next entry.
+  the original study reported line counts. [The later syntax measurements](#how-much-smaller-does-the-code-get)
+  separate layout changes from code removed. The next entry revisits the tests.
 - [The specimen controls rerun through the driver (R75)](docs/research/2026-11-11/01-specimen-controls-rerun-through-driver.md):
   what the earlier "4 of 4 killed" figures were, and what the project's own
   tests catch when the driver plants faults in the same code.
