@@ -1,5 +1,36 @@
 # Documentation design notes
 
+## Lesscode 3.0 quickstart, 2026-12-20
+
+The [README](../../README.md#quickstart) helps a maintainer trace one
+familiar behavior in their own project before allowing edits. The
+[documentation index](../README.md) groups the next decisions by task.
+
+### Framing and adoption
+
+We assume a maintainer wants evidence before letting an agent edit code.
+Team safety and accountability are unknown. Start with a read-only
+question. Treat gaps as findings about the tests. A missing test is a
+useful result even when the code stays unchanged.
+
+Ask a regular reviewer of that module to check the trace against a real
+test and caller. If the trace omits a necessary component or the agent
+changes files, stop and investigate. If the reviewer cannot use the result
+to decide what to test, revise the example before recommending it to
+another team. Keep enforcement separate from the [trial](../adoption.md).
+
+### Composition plan
+
+| Reader question | Where to answer it | Check |
+| --- | --- | --- |
+| Can I use this here? | Opening | Name the behavior, languages and existing agent setup. |
+| What do I install? | Quickstart | Show each platform command and the expected CLI version. |
+| What do I ask? | First prompt | Give a concrete question and scope it to discovery. |
+| What should I see? | End of quickstart | Look for a test and the rule it exercises, or a gap. |
+| How do I go further? | Guides | Separate setup, edits, review and maintenance. |
+
+## Earlier design records
+
 This is the COBESY composition plan behind the adopter README and technical
 guides. It records design assumptions, not findings from an audience study.
 Adopters can start at the [docs index](../README.md).

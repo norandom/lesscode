@@ -57,7 +57,7 @@ binary may already have been installed.
 
 1. Move the folder named in the message to a backup outside the skills
    directory. Keep customizations and use separate backups for each profile.
-2. Rerun the [installer](https://github.com/norandom/lesscode#install-the-cli).
+2. Rerun the [installer](https://github.com/norandom/lesscode#install).
    If it names another conflict, repeat for that folder.
 3. Check [project-local copies](#copy-the-skills-into-your-project)
    separately. [Verify all five skills in a fresh session](#verify-in-a-new-session)
