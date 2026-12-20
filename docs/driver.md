@@ -1,14 +1,9 @@
 # The agnostic driver
 
-Part of `lesscode-core` from release 1.1.0. It replaces the text-matching analysers and operators of the
-releases before, which were bound to this project's experiment specimens. Spec:
-`.kiro/specs/agnostic-annotation-driver/`. Evidence: research entries R65, R67 and R73 under
-`docs/research/2026-11-10/` and R75, R80 and R81 under `docs/research/2026-11-11/`.
-
 The driver finds the places in a source file where behaviour is decided, plants small faults there
 (mutants), and can run a project's own tests to see which faults they catch. Everything it knows about a
-language's sites and operators is in a data pack. The current source tree
-also admits JavaScript separately from Rust, Python, TypeScript and Java.
+language's sites and operators is in a data pack. Lesscode 3.0 supports
+JavaScript, Rust, Python, TypeScript and Java.
 See [reviewed discovery](#reviewed-discovery) for the limits of this structural support.
 
 ## Commands
@@ -22,32 +17,28 @@ input, unsupported language or a void run.
 | `measure-scope --lang L --root D --file F... [--out R]` | Counts calls by name among the files of a scope: per file the distinct function names (`names`, and their number) and the calls to them, and the edges caller file, caller, callee file, callee. A repeated call counts again as an occurrence and once as an edge. Matching is by name, so an edge is not proof of a call at run time | no |
 | `bound-check --target T --out D` | Compares versions of one behaviour inside stated ranges. The target file gives integer symbols with ranges and, per version, an SMT-LIB expression and a command that runs the real code. A pinned external solver is asked whether two expressions can differ; every case of the ranges is run through each command; a solver witness is run again on its own. Exit 1 when a pair differs and the difference was reproduced, 2 when expressions and commands disagree about where they differ | no; it writes into the new directory `D` |
 | `mutate --lang L --source F --out-dir D [--out R] [--limit N --seed S]` | Writes every valid mutant of a file into `D`, with a receipt naming site, operator and hash. Exit 1 when there is none | no |
-| `run --config C --work W [--workers N] [--annotations A] [--no-reuse] [--only N,...] --out R` | Mutates the configured files in copies under `W`, runs the project's commands against each mutant and classes it. With `functions` in the configuration (per file, a list of function names) only sites inside those functions are mutated; `--only` runs the mutants with the given numbers of a run with the same configuration. Both from release 1.2.0. Exit 2 when errors remain, 3 when the run is void | no; only the copies change, and each is restored and verified |
+| `run --config C --work W [--workers N] [--annotations A] [--no-reuse] [--only N,...] --out R` | Mutates the configured files in copies under `W`, runs the project's commands against each mutant and classes it. With `functions` in the configuration (per file, a list of function names) only sites inside those functions are mutated; `--only` runs the mutants with the given numbers of a run with the same configuration. Exit 2 when errors remain, 3 when the run is void | no; only the copies change, and each is restored and verified |
 | `admit-pack --pack P --lang L [--controls K --source-root S] [--out R]` | Checks a language pack before it is used. Exit 1 when it is rejected | no |
-| `merge-annotations --config C [--min N] --out M LIST...` | Validates several annotation lists and writes the annotations of the sites that at least N lists name (default 2), for use with `run --annotations`. Exit 1 when no site is kept. From release 1.1.1 | no |
+| `merge-annotations --config C [--min N] --out M LIST...` | Validates several annotation lists and writes the annotations of the sites that at least N lists name (default 2), for use with `run --annotations`. Exit 1 when no site is kept. | no |
 
 `run` executes a project's commands. It refuses a work directory that
 is the source root, lies inside it or contains it. The `step` commands `plan`, `pin` and `check`
-([refactoring in checked steps](steps.md), from release 1.2.0) run the same engine under the same rule.
+([refactoring in checked steps](steps.md)) run the same engine under the same rule.
 `bound-check` runs the solver and the commands its target file names, as they are written, with the output
 directory as working directory. It makes no copy of a source tree; a command that writes to the tree it
 reads is the target file's responsibility.
 
-## Reading previous results
+## Language support
 
-Existing pack names and legacy configurations keep their meanings.
-The fifth pack adds JavaScript with tree-sitter-javascript 0.25.0 through
-the existing ast-grep dependency. Release 2.5.1 had no independent
-JavaScript pack. Never reinterpret TypeScript receipts as JavaScript.
-Historical `measure-scope` edge counts remain name matches. Keep the
-original receipt when comparing counts. Re-run discovery with a reviewed
-snapshot to obtain current binding evidence.
+JavaScript uses its own grammar. Keep JavaScript and TypeScript
+receipts separate. The call counts from `measure-scope` are name matches.
+Use reviewed discovery with the current snapshot to check bindings.
 
 Inventory, discovery, analysis, measurement and mutation generation can
 run offline without a target toolchain or model service. A missing runtime
 blocks the commands that depend on it. Node may serve both JavaScript and
 TypeScript. Removing the TypeScript compiler alone need not block JavaScript.
-For execution evidence and migration see [reviewed observations](steps.md#reviewed-observations).
+For execution evidence see [reviewed observations](steps.md#reviewed-observations).
 
 ## Reviewed discovery
 
@@ -170,7 +161,7 @@ selection does not vary.
 | `state_write` | An assignment, an in-place update, or a call that stands alone as a statement | drop the statement |
 | `error_order` | A check that is directly followed by another check | swap the two |
 | `pure_shell_boundary` | A function or method definition | none; reported by `analyze` |
-| `call_argument` | The argument list of a call (a pack may leave this kind out) | swap a literal argument for its partner; empty a string argument; swap the first two arguments (Python and TypeScript packs only: in Java and Rust the swap rarely builds). At most two literal changes and one swap per call. A pack may name fields no caller sees (`skip_strings_in`: the node kind that gives a field its value, and the names); a string argument of a call that is the value of such a field is not emptied. The Rust pack names `label`, the debug name of wgpu and egui descriptors (from release 2.2.0, R188). A pack may also name the kinds of argument that are bound by name (`named_kinds`); the first two arguments are not swapped when either is one of them. The Python pack names `keyword_argument`: two keyword arguments mean the same in either order, and a keyword argument put before a positional one does not compile (from release 2.2.0, R190) |
+| `call_argument` | The argument list of a call (a pack may leave this kind out) | swap a literal argument for its partner; empty a string argument; swap the first two arguments (Python and TypeScript packs only: in Java and Rust the swap rarely builds). At most two literal changes and one swap per call. A pack may name fields no caller sees (`skip_strings_in`: the node kind that gives a field its value, and the names); a string argument of a call that is the value of such a field is not emptied. The Rust pack names `label`, the debug name of wgpu and egui descriptors. A pack may also name the kinds of argument that are bound by name (`named_kinds`); the first two arguments are not swapped when either is one of them. The Python pack names `keyword_argument`: two keyword arguments mean the same in either order, and a keyword argument put before a positional one does not compile |
 
 A mutant that does not parse, or differs from the original only in comments or white space, is not written
 and not run. A swap that says the same as the negation at the same site is left out.
@@ -226,9 +217,7 @@ A JSON file. Commands are argument vectors; nothing is passed through a shell.
 - `source_root` is relative to the configuration file. `setup` runs once in each fresh copy.
 - A copy under `W` is used again by later runs, with what its builds left in it. Before that, the files
   that changed or are new in the source root are copied into it and the files that are gone are removed;
-  if anything changed, `setup` runs again. This is new in release 1.2.0. Releases 1.1.0 and 1.1.1 used the
-  copy as it was, so after a change to a test or to a file that is not mutated they ran against the old
-  files. With those releases, use a fresh work directory after such a change.
+  if anything changed, `setup` runs again.
 - The time limit of a step is `timeout_factor` times the slowest unmutated run of that step, at least the
   floor and at most the ceiling. An argument containing `{limit_s}` receives that limit in seconds; with
   `timeout_exit_codes` this lets a command that works inside a container stop itself and be classed as a
@@ -243,8 +232,9 @@ A JSON file. Commands are argument vectors; nothing is passed through a shell.
   shows the end of the failing output.
 - Outcomes are stored under `W/outcomes` by the hash of the original file, the mutated text, the
   configuration and, where `test_paths` are declared, the files under them; they are reused by later runs
-  unless `--no-reuse` is given. A changed or added test file therefore makes the mutants run again (from
-  release 1.2.0; a store written by an earlier release no longer matches and is left alone; the receipt records the hash as `test_files_sha256`). Two limits remain: without
+  unless `--no-reuse` is given.
+  With `test_paths`, changing or adding a test file makes the mutants run again.
+  The receipt records the hash as `test_files_sha256`. Without
   `test_paths` the tests are not part of the key, and a change to another source file that is neither
   mutated nor a test is not seen. In both cases use `--no-reuse` or a fresh work directory.
 

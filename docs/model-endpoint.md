@@ -12,9 +12,9 @@ Sections 1 to 3 are enough to configure an endpoint and check it.
 
 ## Guided setup
 
-From v2.5.0, Windows uses the built-in PowerShell for the entire installation,
+On Windows, Lesscode 3.0 uses the built-in PowerShell for the entire installation,
 including the menu. Linux and macOS use Python 3.9+ for the menu. The installer
-places the setup script beside the CLI. Older installers support manual setup below.
+places the setup script beside the CLI.
 
 1. Choose the provider with **↑** or **↓** and **Enter**. You can also press
    the number shown. Skip to keep working offline.
@@ -66,21 +66,22 @@ do not need model access.
 
 ## 1. Install `lesscode-model`
 
-From release 2.0.0 there is a second archive per platform,
+Each platform has a separate helper archive,
 `lesscode-model-<target>`. The install scripts fetch it when you set
 `LESSCODE_WITH_MODEL=1`, and put it beside `lesscode-core`.
 
 Linux and macOS:
 
 ```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | LESSCODE_WITH_MODEL=1 sh
+curl -fsSL https://github.com/norandom/lesscode/releases/download/v3.0.0/install.sh | LESSCODE_VERSION=3.0.0 LESSCODE_WITH_MODEL=1 sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
+$env:LESSCODE_VERSION = '3.0.0'
 $env:LESSCODE_WITH_MODEL = '1'
-irm https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | iex
+Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v3.0.0/install.ps1 | Invoke-Expression
 ```
 
 From a checkout, build it with Rust 1.98.1:

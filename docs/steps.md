@@ -1,11 +1,8 @@
 # Refactoring in checked steps
 
-Status: part of `lesscode-core` from release 1.2.0 (spec
-[gradual-refactoring-steps](../.kiro/specs/gradual-refactoring-steps/design.md)). The original workflow names
-one language and the project's test command. The source tree adds
-[reviewed observations](#reviewed-observations) for bounded cases across
-Python, TypeScript, JavaScript, Java and Rust. Six real steps have been taken with them from start to finish, in
-Python, TypeScript, Java and Rust projects ([examples](#examples)).
+Lesscode 3.0 uses the project's test command to check a change.
+[Reviewed observations](#reviewed-observations) cover specific paths in
+Python, TypeScript, JavaScript, Java and Rust.
 
 Why it works this way, for readers new to the idea: [testability.md](testability.md).
 
@@ -112,11 +109,6 @@ The report is a single file and can be kept or sent. It holds the names of your 
 
 ## Protect what you will change: `step protect`
 
-Status: in `lesscode-core` from release 2.2.0 (spec
-[brownfield-test-stage](../.kiro/specs/brownfield-test-stage/design.md)). The stage was walked once by
-hand, on a renderer ([R184](research/2026-11-24/05-brownfield-stage-prototype.md)), and once with these
-two commands on another file of it ([R188](research/2026-11-24/09-protect-stage-yuv.md)).
-
 The brownfield test stage comes between a plan and a reduction. By default it protects every function of
 the plan in which the tests missed a planted fault; you can narrow it to the functions you are going to
 make smaller. The stage adds tests until each chosen function is protected enough, and it changes no
@@ -210,9 +202,7 @@ no `"approved"` mark (or `"approved": false`). Only the owner of the code approv
 `"approved": true` on the entries they accept and commit the file **signed with their own SSH key**.
 [Approving write-offs](approvals.md) sets up the key once and shows the one command. An approval in
 an unsigned commit, or one signed with a key that is not both in the project's signer list
-`.lesscode/allowed_signers` and among the account's signing keys on GitHub, does not count. The
-older fields `approved_by` and `approved_at` are still read, so older files parse, but they approve
-nothing.
+`.lesscode/allowed_signers` and among the account's signing keys on GitHub, does not count.
 
 Last, `step check` runs the faults of the chosen functions again with the new tests in place. Commit the
 verdict it writes. Remove the pins' copies first, or three pairs of copies stand at once (25.92 GiB on
@@ -384,7 +374,7 @@ same hashes. Its format is provisional until it is agreed with openidea-kiro.
 ```sh
 lesscode-core step record --declaration .kiro/specs/shape-checks/step.json
 lesscode-core step record --declaration .kiro/specs/shape-checks/step.json --override --reason "hotfix; pin follows in step 12"
-lesscode-core step record --release 1.2.0 --ledger .kiro/steps/ledger.jsonl
+lesscode-core step record --release 3.0.0 --ledger .kiro/steps/ledger.jsonl
 ```
 
 The ledger is a file of JSON lines in the repository, only ever appended. Each entry carries the hash of
@@ -639,12 +629,9 @@ single-language. Read both component results and the real import under
 endpoint leaves the integrated claim open. An accepted prebuilt pair
 says nothing about a different build or an unobserved crossing.
 
-**Migration.** Keep historical receipts and their original versions for
-audit. Legacy schema 1 and solver-backed steps retain their own rules.
-Do not set the new pin for them. An experimental `observation_v1`
-declaration needs a new review, a supported declaration and a full
-recheck. Renaming a field or reusing its ledger cannot migrate it.
-When the observer, tools, endpoint tuple or scope change, review a
+**Rechecking a step.** Keep the review pin specific to the observed
+step. Solver-backed steps have their own rules. When the observer,
+tools, endpoint tuple or scope change, review a
 new base and run the workflow again. Keep unknown versions blocked.
 
 ## Examples

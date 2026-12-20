@@ -17,29 +17,9 @@ for the phases, command outputs and next steps.
 Global here means available across projects for one OS account. Start a fresh agent session
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
-**From v2.5.0**, the standard installer includes the skills and sets them up
-automatically using PowerShell on Windows or Python 3.9+ on Linux and macOS.
-For the [3.0.0 upgrade](https://github.com/norandom/lesscode#upgrade-from-251),
-back up the four changed skills from 2.5.1 outside each destination below.
-Move older or locally edited copies aside before rerunning the installer.
-Check project-local copies separately. The CLI version alone cannot tell
-you whether the skills were refreshed.
-
-**For v2.4.0 only**, the skills ship separately. Extract the entire
-[skills ZIP](https://github.com/norandom/lesscode/releases/download/v2.4.0/lesscode-skills.zip)
-including hidden directories. From the extracted directory use Python 3.9+ with your
-home directory as the destination. Omit clients you do not use.
-
-```sh
-python3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
-```
-
-```powershell
-py -3 scripts/install-skills.py "$HOME" codex vibe opencode claude-code zcode
-```
-
-For Antigravity with v2.4.0, copy the five complete folders from the extracted
-`.agents/skills/` into `~/.gemini/config/skills/`. Its project and personal paths differ.
+The [Lesscode 3.0.0 installer](https://github.com/norandom/lesscode#install)
+sets up the five bundled skills using PowerShell on Windows or Python
+3.9+ on Linux and macOS. Check the locations your agent reads.
 
 | Client | Personal location | How the installer selects it |
 | --- | --- | --- |
@@ -71,51 +51,23 @@ python3 scripts/install-skills.py --global vibe claude-code antigravity
 
 ## Back up and update the skills
 
-When moving from 2.5.1 to 3.0.0, four skills changed. The installer
-downloads their new files with the CLI but stops if any installed copy
-differs. It can leave the binary updated and the skills unchanged.
+The 3.0.0 installer adds missing skills and keeps matching copies.
+If it reports a conflict, it stops before copying any skills. The
+binary may already have been installed.
 
-**Linux and macOS with Bash** — Review the four folder names first.
-The commands below move those folders out of the known personal profiles,
-print the backup location and reinstall the CLI and skills. They leave
-`protect-before-reduce` in place and skip optional model and Kiro setup.
-
-```bash
-(
-  set -euo pipefail
-  backup=$(mktemp -d "$HOME/lesscode-backup.XXXXXX")
-  echo "Backup in $backup"
-  for p in .agents .claude .zcode .gemini/config; do
-    mkdir -p "$backup/$p"
-    for s in lesscode-discovery deconvolute refactor-in-steps untangle-state; do
-      dir="$HOME/$p/skills/$s"
-      if [ -d "$dir" ]; then mv "$dir" "$backup/$p/"; fi
-    done
-  done
-  curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
-  "$HOME/.local/bin/lesscode-core" --version
-)
-```
-
-**Windows PowerShell** — In the [personal locations](#install-globally-for-your-user)
-above, move the same four folders into a backup outside the skills
-directories. Keep each profile's backup separate. Rerun the
-[PowerShell installer](https://github.com/norandom/lesscode#install-the-cli)
-and open a new terminal.
-
-On all platforms, compare local customizations with the installed skills
-before restoring edits. If the installer names another conflicting
-directory, back it up and move it aside before retrying. Project-local
-copies require a [separate update](#copy-the-skills-into-your-project).
-[Verify in a fresh session](#verify-in-a-new-session) even if the binary
-already reports 3.0.0.
+1. Move the folder named in the message to a backup outside the skills
+   directory. Keep customizations and use separate backups for each profile.
+2. Rerun the [installer](https://github.com/norandom/lesscode#install-the-cli).
+   If it names another conflict, repeat for that folder.
+3. Check [project-local copies](#copy-the-skills-into-your-project)
+   separately. [Verify all five skills in a fresh session](#verify-in-a-new-session)
+   and review personal changes before restoring them.
 
 ## Copy the skills into your project
 
-Download `lesscode-skills.zip` from the [release](https://github.com/norandom/lesscode/releases)
-that matches the binary and extract the entire archive, including the hidden `.agents` folder.
-If the release predates the bundle, use a checkout of Lesscode containing `scripts/install-skills.py`.
-From the extracted folder or checkout, use Python 3.9+ and name one or more agents.
+Download [lesscode-skills.zip](https://github.com/norandom/lesscode/releases/download/v3.0.0/lesscode-skills.zip)
+and extract the entire archive including the hidden `.agents` folder.
+From the extracted folder use Python 3.9+ and name one or more agents.
 Replace the example path with the root of the project you want to simplify.
 
 ```sh
@@ -140,7 +92,7 @@ For a manual install, copy the five complete subdirectories of `.agents/skills/`
 destination above. For example, Claude Code should see `.claude/skills/deconvolute/SKILL.md`
 and `.claude/skills/protect-before-reduce/templates/tasks.md`. Keep the references and templates.
 Clients sharing a destination need only one copy. The installer skips matching skill directories
-and stops on conflicts. To update, review and move the old five directories or ZIPs aside first.
+and stops on conflicts. Back up conflicting folders or ZIPs outside the destination before retrying.
 It leaves global settings, hooks and project instructions alone.
 
 For Claude Desktop run `python3 scripts/install-skills.py . claude-desktop` in the extracted
@@ -150,7 +102,7 @@ run the checks locally and supply the receipts. Never infer a pass from the inst
 
 ## Brownfield onboarding
 
-For an existing repository, the Lesscode installer (v2.5.1 or later) offers
+For an existing repository, the Lesscode 3.0.0 installer offers
 [OpenIDEA kiro-cli 1.1.0](https://github.com/norandom/openidea-kiro/releases/tag/v1.1.0)
 as an optional, separate executable.
 
@@ -164,14 +116,14 @@ as an optional, separate executable.
 On Linux x64 and macOS Intel or Apple Silicon, add just the CLI with this command.
 
 ```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/download/v2.5.1/install.sh | LESSCODE_WITH_KIRO=only sh
+curl -fsSL https://github.com/norandom/lesscode/releases/download/v3.0.0/install.sh | LESSCODE_WITH_KIRO=only sh
 ```
 
 On Windows x64, use PowerShell.
 
 ```powershell
 $env:LESSCODE_WITH_KIRO = 'only'
-try { Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v2.5.1/install.ps1 | Invoke-Expression } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
+try { Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v3.0.0/install.ps1 | Invoke-Expression } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
 ```
 
 The installer verifies the archive against the pinned SHA-256 digest and
@@ -248,7 +200,7 @@ presence alone says nothing about where the validation lives.
 Measure related files together within each supported language. Verify the
 interfaces separately. If the library is missing and its behavior cannot
 be checked, describe the portion you can trace and decline an end-to-end
-verdict. For current source builds, start with [inventory and reviewed discovery](https://github.com/norandom/lesscode/blob/main/docs/driver.md#reviewed-discovery)
+verdict. Start with [inventory and reviewed discovery](https://github.com/norandom/lesscode/blob/main/docs/driver.md#reviewed-discovery)
 for each of Python, TypeScript, JavaScript, Java and Rust. Recheck the
 snapshot after a change. Name edges and candidate calls need independent
 binding and execution evidence. Report structural gaps even when an
@@ -257,43 +209,22 @@ runtime path. A joint claim needs the integrated result for that path.
 For a known test call, [trace its receiver](https://github.com/norandom/lesscode/blob/main/docs/driver.md#start-from-a-reviewed-test-call)
 with the pinned snapshot, caller path and one-based call line. Confirm
 the exact test entry and check both committed source selections.
-The legacy example below applies only to Python.
 
 ### Find a Python responsibility
 
-With Lesscode 2.4.0 or later, start from a function whose behavior you can
-describe. For example, suppose checkout calls apply_discount in src/pricing.py.
-Run this at the project root with separate src and tests directories.
+Suppose checkout calls `apply_discount` in `src/pricing.py`. From the
+project root, inspect the inventory and request a reviewed search.
 
 ```sh
-lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount
+lesscode-core deconvolute inventory --root .
+lesscode-core deconvolute discover --reviewed --lang python --root . \
+  --source-root src --test-root tests --file src/pricing.py --function apply_discount
 ```
 
-The command reads up to 100 Python files without executing them. Repeat
-`--source-root` and `--test-root` for disjoint trees. Use repository-relative
-paths with forward slashes. Add `--line` with the declaration line for
-duplicate names. Include manifest or lock files with repeated `--reference`.
-Pass the returned `snapshot` back as `--expect-snapshot` to detect stale inputs.
-
-1. Inspect `calls.incoming`, `calls.outgoing` and `exports`. A target with
-   an unresolved resolver status and import evidence is a suggestion.
-   Check its import lines and any competing `calls.alternatives`.
-2. Read `calls.direct_tests` separately from `leads.indirect_tests`.
-   Inspect assignment sites and field mentions, especially different
-   receivers. Neither a name match nor a test call proves protection.
-3. Review exclusions, missing runtime contracts and calls beyond the
-   first hop. Record additions and omissions. The JSON always requires
-   review. A failed or truncated scan is insufficient for scope selection.
-
-After confirming checkout and pricing belong together, measure both.
-
-```sh
-lesscode-core deconvolute measure-scope --lang python --root . --file src/checkout.py --file src/pricing.py
-```
-
-Use the same reviewed production paths in the plan and list tests separately.
-For a legacy binary or an incomplete scan, trace the remaining relationships
-manually and identify the unverified parts. Do not silently drop files to meet the limit.
+Look for `src/checkout.py` and `src/pricing.py` in `source_files`.
+Check `tests`, `bindings`, `omissions` and `truncated`. A list of files
+can still have `complete: false`. Resolve missing evidence before relying
+on the result. Keep the snapshot and verify the actual test call.
 
 ### Why the files belong together
 
@@ -301,7 +232,7 @@ Suppose `checkout.py` calls `apply_discount` in `pricing.py`. Give the
 [driver](https://github.com/norandom/lesscode/blob/main/docs/driver.md) both files in one invocation from the project root.
 
 ```sh
-lesscode-core deconvolute measure-scope --lang python --root . --file checkout.py --file pricing.py
+lesscode-core deconvolute measure-scope --lang python --root . --file src/checkout.py --file src/pricing.py
 ```
 
 Separate runs cannot count the edge between them. The match is by name, so verify it in the

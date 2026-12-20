@@ -1,7 +1,7 @@
 # Lesscode
 
 [![DOI](https://zenodo.org/badge/1440672292.svg)](https://doi.org/10.5281/zenodo.23958363)
-[![Release](https://img.shields.io/github/v/release/norandom/lesscode)](https://github.com/norandom/lesscode/releases/latest)
+[![Release](https://img.shields.io/badge/release-v3.0.0-blue)](https://github.com/norandom/lesscode/releases/tag/v3.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ![Before: a tired developer eats a plate of spaghetti labelled with nested loops and conditions. After lesscode: the same developer, cheerful, with a bowl of vegetables labelled with single statements.](docs/images/before-after-lesscode.png)
@@ -11,7 +11,7 @@ the code involved, plants faults in disposable copies to find gaps in your
 tests, and measures how much code a proposed rewrite actually removes.
 You choose what to change. The agent can write the edit and run the checks.
 
-[Install](#install) · [First agent prompt](#try-it-in-your-project) · [Optional LLM setup](#optional-llm-setup) · [Upgrade](#upgrade-from-251) · [Trial results](#how-much-smaller-does-the-code-get)
+[Install](#install) · [First agent prompt](#try-it-in-your-project) · [Optional LLM setup](#optional-llm-setup) · [Trial results](#how-much-smaller-does-the-code-get)
 
 ## Quickstart
 
@@ -42,19 +42,17 @@ Only Lesscode's own generation features need the optional model setup below.
 
 Run the installer on the machine where the agent opens your project.
 It installs `lesscode-core` and five skills for your user account.
-[Upgrading an existing installation?](#upgrade-from-251) Back up changed
-skills before rerunning it. See [installation options](#installation-options)
-for custom paths and signature checks.
+See [installation options](#installation-options) for custom paths and
+signature checks.
 
 #### Install the CLI
 
 **Linux or macOS** — Python 3.9+ installs the skills. Without Python, the
-installer skips them. Linux binaries need glibc 2.39 or newer. For older
-systems, [build from source](#build-from-source).
+installer skips them. Linux binaries need glibc 2.39 or newer. If your system lacks it, [build from source](#build-from-source).
 
 ```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh |
-  LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
+curl -fsSL https://github.com/norandom/lesscode/releases/download/v3.0.0/install.sh |
+  LESSCODE_VERSION=3.0.0 LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
 export PATH="$HOME/.local/bin:$PATH"
 lesscode-core --version
 ```
@@ -66,10 +64,11 @@ shell profile so a new agent terminal can find the binary.
 directory to your user `PATH` for new terminals with the settings below.
 
 ```powershell
+$env:LESSCODE_VERSION = '3.0.0'
 $env:LESSCODE_WITH_MODEL = '0'
 $env:LESSCODE_WITH_KIRO = '0'
 $env:LESSCODE_ADD_TO_PATH = '1'
-Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | Invoke-Expression
+Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v3.0.0/install.ps1 | Invoke-Expression
 ```
 
 #### Add the five agent skills
@@ -77,7 +76,9 @@ Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/
 The installer does this automatically. Codex, Mistral Vibe and OpenCode
 share `~/.agents/skills/`. Existing Claude Code, ZCode and Antigravity
 profiles get separate copies. See [agent setup](docs/agents.md) for a
-project-only install, a missing profile or Claude Desktop.
+project-only install, a missing profile or Claude Desktop. If the
+installer reports a skill conflict, [back up the named directory](docs/agents.md#back-up-and-update-the-skills)
+and rerun the installer. Check the skills as well as the binary.
 
 ### Optional LLM setup
 
@@ -152,9 +153,9 @@ compare the states each caller can change.
 
 [How the skills work together](docs/commands.md#how-one-skill-leads-to-the-next) · [Try the CLI without an agent](#try-it-on-one-change)
 
-## What changed in 3.0.0
+## What Lesscode 3.0 checks
 
-- JavaScript now has its own grammar. Python, JavaScript, TypeScript,
+- JavaScript has its own grammar. Python, JavaScript, TypeScript,
   Java and Rust share [reviewed discovery](docs/driver.md#reviewed-discovery).
   A known [test call](docs/driver.md#start-from-a-reviewed-test-call)
   can anchor the same selection of sources on both revisions.
@@ -166,26 +167,6 @@ compare the states each caller can change.
   integration. They verified protected repairs and fresh replay. Broad
   searches can still be incomplete, and project tests still require
   the project's own toolchain.
-
-### Upgrade from 2.5.1
-
-**The installer downloads new skills but won't overwrite different
-copies.** It adds missing folders and keeps identical ones. If any
-installed skill differs, it stops before writing skills. The CLI
-may already have been updated, so check both.
-
-1. Move the four changed folders to a backup outside each personal skills
-   directory. They are `lesscode-discovery`, `deconvolute`,
-   `refactor-in-steps` and `untangle-state`. Keep local edits.
-   `protect-before-reduce` is unchanged from 2.5.1.
-2. Rerun the [installer](#install-the-cli). For a copyable command see
-   [back up and update the skills](docs/agents.md#back-up-and-update-the-skills).
-   Refresh [project-local copies](docs/agents.md#copy-the-skills-into-your-project)
-   separately. Start a fresh agent session and verify all five skills.
-3. Existing Python discovery and legacy receipts retain their original
-   meaning. For ordered observations, create a new reviewed plan.
-   For JavaScript, supply the review root and snapshot. See the
-   [upgrade notes](docs/releases/3.0.0.md#upgrading-from-251).
 
 ## How much smaller does the code get?
 
@@ -213,7 +194,7 @@ Report tests, configuration and dependencies separately. Check that the
 same behavior and public contracts survive. A smaller state space or
 fewer duplicated rules can still justify a marginal size result.
 The [counting rules](docs/ontology.md#source-size-and-ai-usage)
-reserve *tokens* for AI usage. The historical JSON field `tokens`
+reserve *tokens* for AI usage. The JSON field `tokens`
 counts syntax tree leaves.
 
 ## How it works
@@ -281,12 +262,12 @@ uses a configured model endpoint for regeneration.
 | Which components and languages are present? | [`deconvolute inventory`](docs/driver.md#reviewed-discovery) | All five, with exclusions and support reported per component |
 | Is this rewrite a substantial reduction or a cosmetic one? | `deconvolute density` | Python, TypeScript, JavaScript, Java, Rust |
 | Where does this file decide behaviour and write state? | `deconvolute analyze` | Python, TypeScript, JavaScript, Java, Rust |
-| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/driver.md#reviewed-discovery) | Legacy Python up to 100 files. With `--reviewed`, all five within the [inventory limits](docs/driver.md#reviewed-discovery) |
+| Which callers, helpers and tests should I inspect for one function? | [`deconvolute discover`](docs/driver.md#reviewed-discovery) | All five with `--reviewed` within the [inventory limits](docs/driver.md#reviewed-discovery) |
 | Which functions of these files call which, by name? | `deconvolute measure-scope` | Python, TypeScript, JavaScript, Java, Rust |
 | Do two versions of a piece of behaviour differ inside stated ranges? | `deconvolute bound-check` | any language; you supply the expressions, the commands and an SMT solver |
 | Which small faults can be planted in this file? | `deconvolute mutate` | Python, TypeScript, JavaScript, Java, Rust |
 | Which of those faults do my tests catch? | `deconvolute run` | All five with project commands and required review inputs |
-| After this small change, do my tests still pass and still catch planted faults as often as before? | `step check`, with `step plan`, `pin`, `record`, `guard` | Original four in Git. [Observed checks](docs/steps.md#reviewed-observations) cover bounded projects in all five |
+| After this small change, do my tests still pass and still catch planted faults as often as before? | `step check`, with `step plan`, `pin`, `record`, `guard` | All five in Git with [reviewed observations](docs/steps.md#reviewed-observations) and a project worker |
 | Is this language pack fit for use? | `deconvolute admit-pack` | any pack for a compiled-in grammar |
 | Are my files still within their agreed size ceilings? | `budgets` | Rust only so far |
 | Can a push be stopped when those ceilings are broken? | `deconvolute install-hook` | a Git repository with a budgets file (Rust only so far) |
@@ -303,9 +284,6 @@ described in [the driver guide](docs/driver.md). Language packs define
 structural rules. Adapters handle language-specific resolution and observations.
 
 Read [what is not checked](#what-is-not-checked) before you rely on a result.
-Releases before 1.1.0 had different `analyze` and `mutate` commands, bound to
-this project's experiment specimens; their limits are in
-[R55](docs/research/2026-11-10/01-released-binary-adopter-dogfood.md).
 
 ## Installation options
 
@@ -322,7 +300,7 @@ and copies the binary to a user directory without administrator privileges.
 
 Options, set as environment variables before running the script:
 
-- `LESSCODE_VERSION=3.0.0` installs that release instead of the latest.
+- `LESSCODE_VERSION=3.0.0` pins the installer to the version used in this guide.
 - `LESSCODE_INSTALL_DIR=/some/dir` changes the target directory.
 - `LESSCODE_ADD_TO_PATH=1` (Windows only) appends the directory to your user
   `PATH`. The quickstart enables it. Without it the script leaves `PATH` alone.
@@ -334,9 +312,9 @@ Options, set as environment variables before running the script:
   CI and noninteractive installs skip the menu.
 
 The Linux binaries are built on Ubuntu 24.04 and need glibc 2.39 or newer. On
-an older distribution, or on any other platform, build from source. You can
+systems without a compatible binary, build from source. You can
 also download an archive and its `.sha256` file by hand from the
-[releases page](https://github.com/norandom/lesscode/releases/latest); each
+[releases page](https://github.com/norandom/lesscode/releases/tag/v3.0.0); each
 archive contains the binary, the license and the third-party notices.
 
 See [release signing](docs/release-signing.md#verify-a-download) to verify
@@ -462,9 +440,7 @@ Paths are relative to `--root`. The size limits exclude comments and
 recognised test code. The defaults are 2,800 syntax tree leaves and 300
 logical units per file, with 560 leaves per function.
 Set `max_tokens`, `max_logical_units` or
-`max_fn_tokens` per file to change that. An entry written for release 1.1.1
-or earlier, with `max_physical_lines` or `max_fn_lines`, is still held to
-those ceilings in lines until you replace them. A `.rs` file that is not
+`max_fn_tokens` per file to change that. A `.rs` file that is not
 listed fails the check, as does a listed file that is missing or over a
 ceiling. Exit code 0 means every file is within budget. This
 repository's own file is [native/complexity-budgets.json](native/complexity-budgets.json).
@@ -495,7 +471,7 @@ Know these three things before you install it:
 
 ### 6. Refactor in checked steps
 
-From release 1.2.0. A step is one small change on one branch with one small
+A step is one small change on one branch with one small
 spec. You declare it in a file, commit the change, and
 ask:
 
@@ -549,10 +525,8 @@ cannot accept a step; only the exit codes can.
   binary and a pack that `admit-pack` accepts.
 - The budget check reads the files in your working tree, not the commits being
   pushed. It is the one command that covers Rust only.
-- The hook that `deconvolute install-hook` writes checks complexity budgets
-  only, and from release 1.0.2 it treats every branch the same. The hook that
-  `step install-hook` writes also runs the step guard. Version 1.0.1 prints a note on `refactor/*`
-  and `deconvolute/*` branches but performs no additional analysis on them.
+- `deconvolute install-hook` checks complexity budgets on every branch.
+  `step install-hook` also runs the step guard.
 - Receipts written with `--out` may be placed anywhere, including inside your
   source tree, and an existing file is overwritten.
 - An accepted step is not shown to behave the same. It passed your tests and
@@ -581,34 +555,13 @@ trial, when to stop, and what to settle before turning a check into a gate.
 
 ## Evidence
 
-The project keeps a dated research log with the experiments, the failed
-attempts and the revisions to its hypotheses.
-
-- [Research log](docs/research/README.md): the latest decision first, then the
-  record by date.
-- [Multi-language synthesis (R53)](docs/research/2026-11-09/11-multi-language-deconvolution-synthesis.md):
-  the original study reported line counts. [The later syntax measurements](#how-much-smaller-does-the-code-get)
-  separate layout changes from code removed. The next entry revisits the tests.
-- [The specimen controls rerun through the driver (R75)](docs/research/2026-11-11/01-specimen-controls-rerun-through-driver.md):
-  what the earlier "4 of 4 killed" figures were, and what the project's own
-  tests catch when the driver plants faults in the same code.
-- [Three real steps through the step commands (R92)](docs/research/2026-11-11/18-three-real-steps.md):
-  one each in Rust, Java and TypeScript, all accepted, with the numbers before
-  and after.
-- [A step that was refused, pinned and then accepted (R93)](docs/research/2026-11-11/19-refused-pinned-accepted.md),
-  and the fault in the driver that it uncovered.
-- [Native driver on five real scopes (R73)](docs/research/2026-11-10/19-native-driver-batches-on-gate-scopes.md):
-  `deconvolute run` gives 556 of 556 mutants the class the Python prototype gave.
-- [Self-application (R54)](docs/research/2026-11-09/12-dogfood-self-application-synthesis.md):
-  the native test suite on a clean clone and the pre-push hook tests.
-- [Released binary on this repository (R55)](docs/research/2026-11-10/01-released-binary-adopter-dogfood.md):
-  what an adopter's first session finds, including the gaps listed above.
-- [Proxy routing trial](docs/experiments/proxy-routing-trial/README.md): a real
-  replacement that removed 23 lines with 1,172 tests passing.
-
-Those results describe specific specimens under finite checks. They are not a
-claim that the tool will reduce your code by a similar amount, and they are not
-equivalence proofs.
+- [3.0.0 release verification](.kiro/specs/unified-language-support/verification/release/README.md)
+  covers the five projects, integrated JavaScript and TypeScript checks,
+  runtime requirements and unresolved cases.
+- [Size measurements](#how-much-smaller-does-the-code-get) and
+  [per-example receipts](docs/experiments/annotation-driver/results/density-v2/)
+  show how the rewrites compare. Test results and code size answer
+  separate questions.
 
 ## Documentation
 
@@ -622,24 +575,7 @@ equivalence proofs.
   and the [agent skill](.agents/skills/refactor-in-steps/SKILL.md)
 
 Native checks run on Linux x86_64 and aarch64, Windows x86_64, and macOS on
-Intel and Apple Silicon. The earlier Python prototype (`lesscode-baseline`) was
-retired at commit `fd0b5b9`; its guides remain under `docs/` and are marked as
-archived.
-
-## Where the project is going
-
-1. Steps that are harder than the ones taken so far: functions no test reaches,
-   which need a fake before they can be pinned, and per-test evidence that
-   [openidea-kiro](https://github.com/norandom/openidea-kiro) can accept for a
-   step's spec.
-2. Slice B, hardening against drift in model output: wherever a model writes
-   something the tool then relies on (today: a language pack), measure how
-   much its answers vary between runs and between models, and keep a
-   mechanical barrier that admits only what passes. Measured on two models
-   with two prompt-optimisation engines and closed for now; see the
-   [closing summary](docs/reports/slice-b-drift-hardening.md).
-3. Deterministic rewrites and synthesis: extend concolic extraction and bounded
-   synthesis to more language semantics and idiomatic transformations.
+Intel and Apple Silicon.
 
 ## License
 

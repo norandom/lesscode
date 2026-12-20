@@ -69,14 +69,14 @@ Build those separately if needed. The released CLI does not include them.
 
 ## Discovery and measurement
 
-These tables cover [Lesscode 3.0.0](releases/3.0.0.md). Release 2.5.1 supports only the Python form of discovery. Prefix each core command with `lesscode-core`.
+These tables cover [Lesscode 3.0.0](releases/3.0.0.md). Prefix each core command with `lesscode-core`.
 Use `lesscode-core --version` to check the binary and append `--help` to any core command or group
 for arguments. For example, `lesscode-core help step protect` lists the two protection commands.
 
 | ID | Core command | Phase | What it does and what follows |
 | --- | --- | --- | --- |
 | D0 | `deconvolute inventory` | 1 | Survey nested manifests, source roles, languages, exclusions and support. Keep the snapshot for review. |
-| D1 | `deconvolute discover` | 1 | Use `--reviewed` for all five languages. Supply [the original test call](driver.md#start-from-a-reviewed-test-call) to check a direct receiver. Review alternatives and missing files before D2. The legacy form reads up to 100 Python files. |
+| D1 | `deconvolute discover` | 1 | Use `--reviewed` for all five languages. Supply [the original test call](driver.md#start-from-a-reviewed-test-call) to check a direct receiver. Review alternatives and missing files before D2. |
 | D2 | `deconvolute measure-scope` | 1, 4 | Counts functions and calls across the supplied files together. Include the same scope in T1 and account for changed callers and moved helpers when comparing. |
 | D3 | `deconvolute analyze` | 1 | Lists one file's functions, mutation sites, state writes and gaps. Inspect writes against an optional frame specification and use D2 for cross-file calls. |
 | D4 | `deconvolute admit-pack` | 2 | Checks a language pack before relying on its mutation rules in D5 or D7. |
@@ -86,10 +86,11 @@ for arguments. For example, `lesscode-core help step protect` lists the two prot
 | D8 | `deconvolute bound-check` | 4 | Compares modeled expressions with a solver and runs the target's commands over stated cases. Report the bounds with the result. |
 | D9 | `deconvolute density` | 4 | Checks mechanical reduction thresholds between baseline and candidate. Review behavior and whole-scope costs separately. |
 
-For a project with these files, start at its root and review the first result before running the second command.
+Start at the project root. Review the inventory and the discovery results before measuring the selected files.
 
 ```sh
-lesscode-core deconvolute discover --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount
+lesscode-core deconvolute inventory --root .
+lesscode-core deconvolute discover --reviewed --lang python --root . --source-root src --test-root tests --file src/pricing.py --function apply_discount
 lesscode-core deconvolute measure-scope --lang python --root . --file src/checkout.py --file src/pricing.py
 ```
 
