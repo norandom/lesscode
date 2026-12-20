@@ -1,6 +1,6 @@
 # Lesscode 3.0 documentation
 
-[Quickstart](../README.md#quickstart) · [Release notes](releases/3.0.0.md) · [Download 3.0.0](https://github.com/norandom/lesscode/releases/tag/v3.0.0)
+[Quickstart](../README.md#quickstart) · [Latest release](https://github.com/norandom/lesscode/releases/latest) · [3.0 release notes](releases/3.0.0.md)
 
 ## Set up Lesscode
 
@@ -28,4 +28,4 @@
 - [Release evidence](../.kiro/specs/unified-language-support/verification/release/README.md) and [research log](research/README.md)
 - [Native core](../native/README.md) and [language support design](../.kiro/specs/unified-language-support/design.md)
 - [Testing](testing.md), [CI](ci-validation.md) and [release signing](release-signing.md)
-- [MIT license](../LICENSE), [third-party notices](../native/LICENSES.md) and [citation](../CITATION.cff)
+- [MIT license](../LICENSE), [third-party notices](../native/LICENSES.md), [citation](../CITATION.cff) and [Zenodo archive](https://doi.org/10.5281/zenodo.23958363)

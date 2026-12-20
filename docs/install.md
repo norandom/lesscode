@@ -1,15 +1,38 @@
-# Install Lesscode 3.0
+# Install Lesscode
 
-Follow the [install commands for your platform](../README.md#install).
-The installer verifies the archive digest and installs the CLI and skills
-for your user account. You don't need administrator privileges.
+Run the command for your platform on the machine where your coding agent
+works. It downloads the [latest release](https://github.com/norandom/lesscode/releases/latest),
+verifies the archive digest and installs `lesscode-core` and five skills
+for your account. You can use your agent's model without a separate API key.
+
+## Linux or macOS
+
+The skills need Python 3.9+. On Linux, the binary needs glibc 2.39+.
+
+```sh
+curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh |
+  LESSCODE_VERSION=latest LESSCODE_WITH_MODEL=0 LESSCODE_WITH_KIRO=0 sh
+export PATH="$HOME/.local/bin:$PATH"
+lesscode-core --version
+```
+
+## Windows PowerShell
+
+```powershell
+$env:LESSCODE_VERSION = 'latest'
+$env:LESSCODE_WITH_MODEL = '0'
+$env:LESSCODE_WITH_KIRO = '0'
+$env:LESSCODE_ADD_TO_PATH = '1'
+Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | Invoke-Expression
+```
 
 ## Check the installation
 
-In a fresh agent terminal, run `lesscode-core --version`. Expect
-`lesscode-core 3.0.0`. Then [check all five skills](agents.md#verify-in-a-new-session).
+In a fresh agent terminal, run `lesscode-core --version`. Compare the
+version with the [latest release](https://github.com/norandom/lesscode/releases/latest),
+then [check all five skills](agents.md#verify-in-a-new-session).
 
-- On Linux and macOS the quickstart sets `PATH` for one shell. Add
+- On Linux and macOS the command sets `PATH` for one shell. Add
   `export PATH="$HOME/.local/bin:$PATH"` to your shell profile if needed.
   Without Python 3.9+ the installer skips the skills. Install Python and retry.
 - On Windows, open a new terminal to pick up the user `PATH` change.
@@ -20,7 +43,7 @@ In a fresh agent terminal, run `lesscode-core --version`. Expect
   and run the installer again. A binary update can succeed even if skill
   installation stops.
 
-[Try your first prompt](../README.md#try-it-in-your-project).
+[Try your first prompt](../README.md#quickstart).
 
 ## Optional LLM setup
 
@@ -58,10 +81,10 @@ to install `lesscode-model`. Then open a new terminal.
 
 Set these environment variables before running the installer.
 
-- `LESSCODE_VERSION=3.0.0` pins the installer to the version used in this guide.
+- `LESSCODE_VERSION=latest` selects the latest release. This is the default.
 - `LESSCODE_INSTALL_DIR=/some/dir` changes the target directory.
 - `LESSCODE_ADD_TO_PATH=1` (Windows only) appends the directory to your user
-  `PATH`. The quickstart enables it. Without it the script leaves `PATH` alone.
+  `PATH`. The PowerShell command enables it. Without it the script leaves `PATH` alone.
   On Linux and macOS the script never edits shell profiles.
 - `LESSCODE_WITH_SKILLS=0` skips the per-user skill installation.
 - `LESSCODE_WITH_MODEL=1` installs the model helper without prompts. Set it
@@ -75,7 +98,7 @@ Set these environment variables before running the installer.
 The Linux binaries are built on Ubuntu 24.04 and need glibc 2.39 or newer. On
 systems without a compatible binary, build from source. You can
 also download an archive and its `.sha256` file by hand from the
-[releases page](https://github.com/norandom/lesscode/releases/tag/v3.0.0). Each
+[releases page](https://github.com/norandom/lesscode/releases/latest). Each
 archive contains the binary, the license and the third-party notices.
 
 See [release signing](release-signing.md#verify-a-download) to verify

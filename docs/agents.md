@@ -1,6 +1,6 @@
 # Install the Lesscode skills
 
-Install [lesscode-core](https://github.com/norandom/lesscode#install) on the machine that runs the project tests.
+Install [lesscode-core](install.md) on the machine that runs the project tests.
 Check `lesscode-core --version` in the agent's terminal. The binary measures code and runs
 checks. The five skills tell the agent how to choose the work and interpret those checks.
 
@@ -17,7 +17,7 @@ for the phases, command outputs and next steps.
 Global here means available across projects for one OS account. Start a fresh agent session
 after installation. No administrator access, shell profile changes or Git hooks are needed.
 
-The [Lesscode 3.0.0 installer](https://github.com/norandom/lesscode#install)
+The [Lesscode installer](install.md)
 sets up the five bundled skills using PowerShell on Windows or Python
 3.9+ on Linux and macOS. Check the locations your agent reads.
 
@@ -51,13 +51,13 @@ python3 scripts/install-skills.py --global vibe claude-code antigravity
 
 ## Back up and update the skills
 
-The 3.0.0 installer adds missing skills and keeps matching copies.
+The installer adds missing skills and keeps matching copies.
 If it reports a conflict, it stops before copying any skills. The
 binary may already have been installed.
 
 1. Move the folder named in the message to a backup outside the skills
    directory. Keep customizations and use separate backups for each profile.
-2. Rerun the [installer](https://github.com/norandom/lesscode#install).
+2. Rerun the [installer](install.md).
    If it names another conflict, repeat for that folder.
 3. Check [project-local copies](#copy-the-skills-into-your-project)
    separately. [Verify all five skills in a fresh session](#verify-in-a-new-session)
@@ -65,7 +65,7 @@ binary may already have been installed.
 
 ## Copy the skills into your project
 
-Download [lesscode-skills.zip](https://github.com/norandom/lesscode/releases/download/v3.0.0/lesscode-skills.zip)
+Download [lesscode-skills.zip](https://github.com/norandom/lesscode/releases/latest/download/lesscode-skills.zip)
 and extract the entire archive including the hidden `.agents` folder.
 From the extracted folder use Python 3.9+ and name one or more agents.
 Replace the example path with the root of the project you want to simplify.
@@ -102,7 +102,7 @@ run the checks locally and supply the receipts. Never infer a pass from the inst
 
 ## Brownfield onboarding
 
-For an existing repository, the Lesscode 3.0.0 installer offers
+For an existing repository, the Lesscode installer offers
 [OpenIDEA kiro-cli 1.1.0](https://github.com/norandom/openidea-kiro/releases/tag/v1.1.0)
 as an optional, separate executable.
 
@@ -116,14 +116,14 @@ as an optional, separate executable.
 On Linux x64 and macOS Intel or Apple Silicon, add just the CLI with this command.
 
 ```sh
-curl -fsSL https://github.com/norandom/lesscode/releases/download/v3.0.0/install.sh | LESSCODE_WITH_KIRO=only sh
+curl -fsSL https://github.com/norandom/lesscode/releases/latest/download/install.sh | LESSCODE_WITH_KIRO=only sh
 ```
 
 On Windows x64, use PowerShell.
 
 ```powershell
 $env:LESSCODE_WITH_KIRO = 'only'
-try { Invoke-RestMethod https://github.com/norandom/lesscode/releases/download/v3.0.0/install.ps1 | Invoke-Expression } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
+try { Invoke-RestMethod https://github.com/norandom/lesscode/releases/latest/download/install.ps1 | Invoke-Expression } finally { Remove-Item Env:LESSCODE_WITH_KIRO }
 ```
 
 The installer verifies the archive against the pinned SHA-256 digest and

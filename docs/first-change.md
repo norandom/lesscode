@@ -2,7 +2,10 @@
 
 Suppose your store calculates discounts in both the cart and the payment
 service. Before sharing that code, check whether both places should reject
-expired coupons. Start with the [quickstart prompt](../README.md#try-it-in-your-project).
+expired coupons. Start with the [quickstart prompt](../README.md#quickstart).
+
+Replace checkout with a behavior you know in your own project. Look for
+the rule that implements it and a test that would catch a mistake.
 
 ## Trace the rule
 

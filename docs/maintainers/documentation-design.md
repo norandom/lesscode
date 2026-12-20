@@ -23,10 +23,10 @@ another team. Keep enforcement separate from the [trial](../adoption.md).
 
 | Reader question | Where to answer it | Check |
 | --- | --- | --- |
-| Can I use this here? | Opening | Name the behavior, languages and existing agent setup. |
-| What do I install? | Quickstart | Show each platform command and the expected CLI version. |
+| Can I use this here? | Opening | Name the benefit and link to language support. |
+| What do I install? | Quickstart | Link to the latest release and each platform command. |
 | What do I ask? | First prompt | Give a concrete question and scope it to discovery. |
-| What should I see? | End of quickstart | Look for a test and the rule it exercises, or a gap. |
+| What should I see? | First change guide | Look for a test and the rule it exercises, or a gap. |
 | How do I go further? | Guides | Separate setup, edits, review and maintenance. |
 
 ## Earlier design records

@@ -21,7 +21,7 @@ trial.
 
 ## Run a trial you can inspect
 
-1. [Install Lesscode](../README.md#install) and run `lesscode-core --version`.
+1. [Install Lesscode](install.md) and run `lesscode-core --version`.
 2. Check [language support and limits](support.md). Agree on the behavior
    and the test that should exercise it.
 3. [Trace the callers and helpers](driver.md#reviewed-discovery). Use

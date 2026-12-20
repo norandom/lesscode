@@ -1,18 +1,14 @@
 # Native capability-compression core
 
 This Rust 2021 package builds one library (`lesscode_core`) and one executable
-(`lesscode-core`). To use the tool without building it, install a release
-binary as described in the [project README](../README.md#install); this page
-is for building from source and for the license obligations.
+(`lesscode-core`). For a prebuilt binary, follow the
+[installation guide](../docs/install.md).
 
-The executable has two groups of commands. The `deconvolute` group and
-`budgets` work on plain source files and are described, with their measured
-limits, in the project README. From release 1.1.0 the `deconvolute` commands `analyze`,
-`measure-scope`, `bound-check`, `mutate`, `run` and `admit-pack` are served by one engine driven by language
-packs (`packs/`, compiled into the binary) for Rust, Python, TypeScript and
-Java; see [the agnostic driver](../docs/driver.md). From release 1.2.0 the
-`step` group judges one small change on a branch
-([refactoring in checked steps](../docs/steps.md)). Only `deconvolute run` and
+See [language support and limits](../docs/support.md) for the commands
+available in Python, JavaScript, TypeScript, Java and Rust. The
+[driver](../docs/driver.md) uses language packs compiled into the binary.
+The [step commands](../docs/steps.md) check one declared change at a time.
+Only `deconvolute run` and
 `step plan`, `step pin` and `step check` execute a project's own build and test
 commands, and they do so in copies of the source tree, never in the tree
 itself. `deconvolute bound-check` runs the solver and the commands that its
@@ -21,8 +17,7 @@ target file names, as written. The `prepare` and
 reviewed capability manifests and compare supplied Python, TypeScript and TSX
 source with source-bound external behavioral evidence. They write JSON and
 Markdown, count complete replacements and leave specimens unchanged. They
-never run project checks. The Python CLI that preceded this package was retired
-at commit `fd0b5b9`.
+never run project checks.
 
 Start with the [working paired example and scoped readiness](../docs/reports/native-core-readiness.md).
 `prepare --manifest MANIFEST --baseline ROOT --out FRESH.json` freezes the trial;
